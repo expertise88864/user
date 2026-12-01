@@ -294,6 +294,13 @@ class BuildTests(unittest.TestCase):
         self.assertIn('href="/exam/year-110#q-110-37"', leprosy)
         self.assertIn("pathologyoutlines.com/topic/skinnontumorleprosy.html", leprosy)
         self.assertIn("<em>Mycobacterium leprae</em>", leprosy)
+        # The intro counts the cards and the slide diagnoses that have none.
+        slide_names = {dx["name"] for q in self.data["slides"]["questions"] if q["type"] == "slide"
+                       for dx in q["dx"]}
+        missing = len(slide_names - set(cards))
+        self.assertIn(f"目前 {len(cards)} 張", page)
+        if missing:
+            self.assertIn(f"McKee 沒有專節的 {missing} 個診斷沒有重點卡", page)
         for html_ in served.values():
             self.assertNotRegex(re.sub(r"</?(em|b|h4|ul|li|div|p|span|a)\b[^>]*>", "", html_), r"[<>]")
 
@@ -306,6 +313,8 @@ class BuildTests(unittest.TestCase):
             (dict(good, high=[{"t": "<script>x</script>", "refs": [["M", "1"]]}]), "markup other than"),
             (dict(good, links=[{"site": "DermNet", "url": "https://example.com/x"}]), "link must be"),
             (dict(good, mcq=[{"id": "999-01", "topic": "x"}]), "unknown MCQ"),
+            (dict(good, stains=[{"t": gen.CARD_NONE, "refs": []}, *good["stains"]]), "only bullet"),
+            (dict(good, stains=[{"t": gen.CARD_NONE, "refs": [["M", "1"]]}]), "only bullet"),
         ]
         slides = gen.load_slides()
         qids = {q["id"] for q in self.data["questions"]}

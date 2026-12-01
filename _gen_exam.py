@@ -1462,7 +1462,10 @@ def load_slide_cards(slides: dict | None, qids: set[str]) -> dict[str, dict]:
                 # "<1 cm" and ">6 個月" are fine (escaped on output); any other tag is not.
                 if re.search(r"<\s*/?\s*[A-Za-z!?]", re.sub(r"</?(em|b)>", "", text)):
                     errors.append(f"{name!r}: {field} uses markup other than <em>/<b>: {text[:40]}")
-                if not refs and text != CARD_NONE:
+                # 課本未提及 marks a whole field McKee does not cover, so it stands alone and cites nothing.
+                if text == CARD_NONE and (refs or len(bullets) > 1):
+                    errors.append(f"{name!r}: {field}: {CARD_NONE} must be the field's only bullet, without refs")
+                elif not refs and text != CARD_NONE:
                     errors.append(f"{name!r}: {field} bullet has no McKee page: {text[:40]}")
                 if any(not (isinstance(r, list) and len(r) == 2 and r[0] == "M"
                             and isinstance(r[1], str) and r[1].isdigit()) for r in refs):
@@ -1595,6 +1598,7 @@ def slides_page(shell, slides: dict, card, cards: dict[str, dict] | None = None,
     tested_items = sum(1 for i in items if item_hits[i].get("slide"))
     photo_only = sum(1 for i in items if item_hits[i].get("photo") and not item_hits[i].get("slide"))
     off_list = sum(1 for name, hits in by_type["slide"].items() if not any(dx["ids"] for _, dx in hits))
+    no_card = sum(1 for name in by_type["slide"] if name not in (cards or {}))
     no_dx = sum(1 for q in qs if not q["dx"])
     blocks = slides["_meta"]["slide_block"]
 
@@ -1654,9 +1658,11 @@ def slides_page(shell, slides: dict, card, cards: dict[str, dict] | None = None,
         f'另有 {no_dx} 題的滿分答案不是病灶的診斷（例如鑑別診斷清單、病因或致病菌、外用藥強度排序），'
         '或只有選項代號，沒有列入；這些題目也不算在任何清單項目。</li>'
         '<li>只列診斷名稱與年份，不放題目原文與評分標準。</li>'
-        + (f'<li>玻片題診斷表的每一列可點「重點卡」，展開低倍、高倍、特殊染色／IHC、長得像的疾病與怎麼分。'
-           f"內容依 McKee's Pathology of the Skin 5th Edition 整理，每一點標頁碼（目前 {len(cards)} 張）；"
-           '看圖請點卡片下方的 PathologyOutlines 或 DermNet 連結。</li>' if cards else '')
+        + (f'<li>玻片題診斷表的診斷下方可點「重點卡」，展開低倍、高倍、特殊染色／IHC、長得像的疾病與怎麼分。'
+           f"內容依 McKee's Pathology of the Skin 5th Edition 整理，每一點標頁碼；"
+           f'課本沒寫的欄位標「{CARD_NONE}」。目前 {len(cards)} 張'
+           + (f'，McKee 沒有專節的 {no_card} 個診斷沒有重點卡' if no_card else '')
+           + '；看圖請點卡片下方的 PathologyOutlines 或 DermNet 連結。</li>' if cards else '')
         + '</ul>'
         f'<p class="ex-meta">來源：臺灣皮膚科醫學會 101–115 年度專科醫師甄審筆試實物測驗試題與標準答案、'
         f'{_ext("https://www.derma.org.tw/specialist/index.php?id=8", "甄審筆試出題參考範圍")}。'
