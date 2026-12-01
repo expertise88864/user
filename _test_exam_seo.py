@@ -253,6 +253,11 @@ class BuildTests(unittest.TestCase):
         self.assertRegex(html, r'data-state="(none|photo)"><th scope="row">Pemphigus foliaceus<')
         # 115-33 asks for the syndrome; the lesion's list item is not credited.
         self.assertIn('<th scope="row">Reed syndrome', html.split('id="sl-photo-h"')[1])
+        self.assertRegex(html, r'<tr data-s="reed syndrome [^"]*hlrcc[^"]*"><th scope="row">Reed syndrome')
+        # Scoring rules stay unpublished: no partial-credit wording anywhere.
+        tables = html.split('id="sl-slide-h"')[1]
+        self.assertNotIn("部分分數", tables)
+        self.assertNotIn("給分", tables)
         leio = re.search(r'<th scope="row">Pilar leiomyoma<.*?</tr>', html, re.S).group(0)
         self.assertNotIn("115-33", leio)
         self.assertIn("皮膚鏡（103-19、106-31）", html)
