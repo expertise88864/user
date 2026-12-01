@@ -4414,7 +4414,8 @@
      "name": "Fusarium",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4429,7 +4430,8 @@
       490
      ],
      "variant": "",
-     "also": "trichoblastoma"
+     "also": "trichoblastoma",
+     "note": ""
     }
    ]
   },
@@ -4444,7 +4446,8 @@
       399
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4459,7 +4462,8 @@
       125
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4474,7 +4478,8 @@
       466
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4489,7 +4494,8 @@
       462
      ],
      "variant": "plaque-type xanthogranuloma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4504,7 +4510,8 @@
       15
      ],
      "variant": "Mibelli type",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4519,7 +4526,8 @@
       532
      ],
      "variant": "mucinous (eccrine) carcinoma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4534,7 +4542,8 @@
       422
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4549,7 +4558,8 @@
       558
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4564,7 +4574,8 @@
       93
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4579,7 +4590,8 @@
       323
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4594,7 +4606,8 @@
       586
      ],
      "variant": "sclerosing perineurioma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4609,7 +4622,8 @@
       192
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4623,8 +4637,9 @@
      "ids": [
       29
      ],
-     "variant": "differential diagnosis",
-     "also": "pemphigus erythematosus, IgA pemphigus"
+     "variant": "",
+     "also": "pemphigus erythematosus, IgA pemphigus",
+     "note": "鑑別診斷題（寫出兩個）"
     }
    ]
   },
@@ -4639,7 +4654,8 @@
       613
      ],
      "variant": "angiolymphoid hyperplasia with eosinophilia",
-     "also": ""
+     "also": "",
+     "note": ""
     },
     {
      "name": "Eosinophilic pustular folliculitis",
@@ -4647,7 +4663,8 @@
       248
      ],
      "variant": "Ofuji disease",
-     "also": ""
+     "also": "",
+     "note": ""
     },
     {
      "name": "Incontinentia pigmenti",
@@ -4655,7 +4672,8 @@
       249
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4670,7 +4688,8 @@
       461
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4683,7 +4702,8 @@
      "name": "Keratolysis exfoliativa",
      "ids": [],
      "variant": "",
-     "also": "lamellar dyshidrosis"
+     "also": "lamellar dyshidrosis",
+     "note": ""
     }
    ]
   },
@@ -4696,7 +4716,8 @@
      "name": "Scarlet fever",
      "ids": [],
      "variant": "",
-     "also": "Kawasaki disease (strawberry tongue)"
+     "also": "Kawasaki disease (strawberry tongue)",
+     "note": ""
     }
    ]
   },
@@ -4711,7 +4732,8 @@
       287
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4724,7 +4746,8 @@
      "name": "Neonatal lupus erythematosus",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4739,7 +4762,8 @@
       84
      ],
      "variant": "chilblain",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4754,7 +4778,8 @@
       282
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4768,32 +4793,36 @@
      "ids": [
       396
      ],
-     "variant": "nodular BCC (dermoscopy)",
-     "also": ""
+     "variant": "nodular basal cell carcinoma",
+     "also": "",
+     "note": "皮膚鏡配對題"
     },
     {
      "name": "Actinic keratosis",
      "ids": [
       400
      ],
-     "variant": "dermoscopy",
-     "also": ""
+     "variant": "",
+     "also": "",
+     "note": "皮膚鏡配對題"
     },
     {
      "name": "Seborrheic keratosis",
      "ids": [
       392
      ],
-     "variant": "dermoscopy",
-     "also": ""
+     "variant": "",
+     "also": "",
+     "note": "皮膚鏡配對題"
     },
     {
      "name": "Lentigo maligna",
      "ids": [
       437
      ],
-     "variant": "dermoscopy",
-     "also": ""
+     "variant": "",
+     "also": "",
+     "note": "皮膚鏡配對題"
     }
    ]
   },
@@ -4808,7 +4837,8 @@
       352
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4823,7 +4853,8 @@
       202
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4838,7 +4869,8 @@
       473
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4853,7 +4885,8 @@
       288
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4866,7 +4899,8 @@
      "name": "Trichophyton tonsurans",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4881,7 +4915,8 @@
       498
      ],
      "variant": "(cystic) sebaceous adenoma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4896,7 +4931,8 @@
       24
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4911,7 +4947,8 @@
       28
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4926,7 +4963,8 @@
       117
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4941,7 +4979,8 @@
       114
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4956,7 +4995,8 @@
       345
      ],
      "variant": "Penicillium (Talaromyces) marneffei",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4971,7 +5011,8 @@
       408
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -4986,7 +5027,8 @@
       416
      ],
      "variant": "",
-     "also": "inverted type A nevus, proliferation nodule in intradermal nevus"
+     "also": "inverted type A nevus, proliferation nodule in intradermal nevus",
+     "note": ""
     }
    ]
   },
@@ -5001,7 +5043,8 @@
       438
      ],
      "variant": "cutaneous T-cell lymphoma",
-     "also": "pagetoid reticulosis"
+     "also": "pagetoid reticulosis",
+     "note": ""
     }
    ]
   },
@@ -5016,7 +5059,8 @@
       199
      ],
      "variant": "tophus",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5031,7 +5075,8 @@
       401
      ],
      "variant": "",
-     "also": "erythroplasia of Queyrat, bowenoid papulosis"
+     "also": "erythroplasia of Queyrat, bowenoid papulosis",
+     "note": ""
     },
     {
      "name": "Candidiasis",
@@ -5039,7 +5084,8 @@
       333
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5053,8 +5099,9 @@
      "ids": [
       422
      ],
-     "variant": "dermoscopy (starburst pattern)",
-     "also": ""
+     "variant": "pigmented Spitz nevus",
+     "also": "",
+     "note": "皮膚鏡（starburst pattern）"
     }
    ]
   },
@@ -5067,7 +5114,8 @@
      "name": "Addison's disease",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5080,7 +5128,8 @@
      "name": "Pachydermoperiostosis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5095,7 +5144,8 @@
       361
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5108,7 +5158,8 @@
      "name": "Jellyfish dermatitis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5123,7 +5174,8 @@
       260
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5138,7 +5190,8 @@
       55
      ],
      "variant": "pustular psoriasis of pregnancy",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5153,7 +5206,8 @@
       244
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5168,13 +5222,15 @@
       2
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     },
     {
      "name": "Superficial epidermolytic ichthyosis",
      "ids": [],
      "variant": "",
-     "also": "ichthyosis bullosa of Siemens"
+     "also": "ichthyosis bullosa of Siemens",
+     "note": ""
     }
    ]
   },
@@ -5189,7 +5245,8 @@
       298
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5204,7 +5261,8 @@
       312
      ],
      "variant": "erythema nodosum leprosum",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5219,7 +5277,8 @@
       288
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5234,7 +5293,8 @@
       468
      ],
      "variant": "mastocytoma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5249,7 +5309,8 @@
       490
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5264,7 +5325,8 @@
       466
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5279,7 +5341,8 @@
       172
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5294,7 +5357,8 @@
       104
      ],
      "variant": "hyaluronic acid filler",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5309,7 +5373,8 @@
       342
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5324,7 +5389,8 @@
       438
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5339,7 +5405,8 @@
       618
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5354,7 +5421,8 @@
       338
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5369,7 +5437,8 @@
       197
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5384,7 +5453,8 @@
       567
      ],
      "variant": "infantile digital fibroma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5399,7 +5469,8 @@
       115
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5414,7 +5485,8 @@
       287
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5427,7 +5499,8 @@
      "name": "Pediculosis pubis",
      "ids": [],
      "variant": "",
-     "also": "Phthirus pubis"
+     "also": "Phthirus pubis",
+     "note": ""
     }
    ]
   },
@@ -5440,7 +5513,8 @@
      "name": "Fiberglass dermatitis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5455,7 +5529,8 @@
       398
      ],
      "variant": "Gorlin syndrome",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5469,24 +5544,27 @@
      "ids": [
       396
      ],
-     "variant": "dermoscopy",
-     "also": ""
+     "variant": "",
+     "also": "",
+     "note": "皮膚鏡"
     },
     {
      "name": "Spitz nevus",
      "ids": [
       422
      ],
-     "variant": "dermoscopy",
-     "also": ""
+     "variant": "",
+     "also": "",
+     "note": "皮膚鏡"
     },
     {
      "name": "Melanoma",
      "ids": [
       435
      ],
-     "variant": "dermoscopy",
-     "also": ""
+     "variant": "",
+     "also": "",
+     "note": "皮膚鏡"
     }
    ]
   },
@@ -5499,7 +5577,8 @@
      "name": "Fissured tongue",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5514,7 +5593,8 @@
       139
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5529,7 +5609,8 @@
       189
      ],
      "variant": "Fabry disease",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5544,7 +5625,8 @@
       308
      ],
      "variant": "scrofuloderma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5557,7 +5639,8 @@
      "name": "Onychomadesis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5570,7 +5653,8 @@
      "name": "Pili torti",
      "ids": [],
      "variant": "",
-     "also": "Menkes disease"
+     "also": "Menkes disease",
+     "note": ""
     }
    ]
   },
@@ -5585,7 +5669,8 @@
       93
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5600,7 +5685,8 @@
       531
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5615,7 +5701,8 @@
       312
      ],
      "variant": "lepromatous / histoid leprosy",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5630,7 +5717,8 @@
       349
      ],
      "variant": "crusted (Norwegian) scabies",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5645,7 +5733,8 @@
       329
      ],
      "variant": "bullous tinea corporis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5658,7 +5747,8 @@
      "name": "Trichorrhexis invaginata",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5671,7 +5761,8 @@
      "name": "Curvularia",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5686,7 +5777,8 @@
       241
      ],
      "variant": "Sweet syndrome",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5701,7 +5793,8 @@
       447
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5716,7 +5809,8 @@
       342
      ],
      "variant": "phaeohyphomycotic cyst",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5731,7 +5825,8 @@
       25
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5746,7 +5841,8 @@
       375
      ],
      "variant": "chronic radiation dermatitis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5761,7 +5857,8 @@
       104
      ],
      "variant": "siliconoma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5776,7 +5873,8 @@
       585
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5791,7 +5889,8 @@
       611
      ],
      "variant": "targetoid hemosiderotic hemangioma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5804,7 +5903,8 @@
      "name": "EGFR inhibitor-associated eruption",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5819,7 +5919,8 @@
       464
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5832,7 +5933,8 @@
      "name": "Lymphogranuloma venereum",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5845,7 +5947,8 @@
      "name": "Cutaneous oxalosis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5866,7 +5969,8 @@
       406
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5879,7 +5983,8 @@
      "name": "Nevus anemicus",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5894,7 +5999,8 @@
       547
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5907,7 +6013,8 @@
      "name": "Hand-foot skin reaction",
      "ids": [],
      "variant": "",
-     "also": "hand-foot syndrome"
+     "also": "hand-foot syndrome",
+     "note": ""
     }
    ]
   },
@@ -5922,7 +6029,8 @@
       324
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5937,7 +6045,8 @@
       97
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5952,7 +6061,8 @@
       615
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5967,7 +6077,8 @@
       323
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5982,7 +6093,8 @@
       64
      ],
      "variant": "hypertrophic lichen planus",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -5997,7 +6109,8 @@
       317
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6012,7 +6125,8 @@
       585
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6027,7 +6141,8 @@
       507
      ],
      "variant": "",
-     "also": "tubulopapillary hidradenoma"
+     "also": "tubulopapillary hidradenoma",
+     "note": ""
     }
    ]
   },
@@ -6042,7 +6157,8 @@
       345
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6057,7 +6173,8 @@
       298
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6072,7 +6189,8 @@
       192
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6087,7 +6205,8 @@
       468
      ],
      "variant": "bullous mastocytoma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6100,7 +6219,8 @@
      "name": "Giant cell tumor of tendon sheath",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6113,7 +6233,8 @@
      "name": "Trichophyton interdigitale",
      "ids": [],
      "variant": "",
-     "also": "Trichophyton mentagrophytes"
+     "also": "Trichophyton mentagrophytes",
+     "note": ""
     }
    ]
   },
@@ -6128,7 +6249,8 @@
       564
      ],
      "variant": "myofibroma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6143,7 +6265,8 @@
       122
      ],
      "variant": "",
-     "also": "lupus panniculitis"
+     "also": "lupus panniculitis",
+     "note": ""
     }
    ]
   },
@@ -6158,7 +6281,8 @@
       320
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6173,7 +6297,8 @@
       160
      ],
      "variant": "secondary syphilis",
-     "also": ""
+     "also": "",
+     "note": "第二小題：plasmacytosis"
     }
    ]
   },
@@ -6188,7 +6313,8 @@
       297
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6203,7 +6329,8 @@
       312
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6218,7 +6345,8 @@
       349
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6233,7 +6361,8 @@
       287
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6248,7 +6377,8 @@
       117
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6263,7 +6393,8 @@
       190
      ],
      "variant": "systemic amyloidosis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6278,7 +6409,8 @@
       240
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6291,7 +6423,8 @@
      "name": "Dissecting cellulitis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6306,7 +6439,8 @@
       567
      ],
      "variant": "infantile digital fibroma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6321,7 +6455,8 @@
       94
      ],
      "variant": "",
-     "also": "pseudorheumatoid nodule, granuloma annulare"
+     "also": "pseudorheumatoid nodule, granuloma annulare",
+     "note": ""
     }
    ]
   },
@@ -6336,7 +6471,8 @@
       3
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6349,7 +6485,8 @@
      "name": "Epidermophyton floccosum",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6364,7 +6501,8 @@
       288
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6379,7 +6517,8 @@
       619
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6394,7 +6533,8 @@
       601
      ],
      "variant": "with intravascular pyogenic granuloma and papillary endothelial hyperplasia",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6409,7 +6549,8 @@
       191
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6424,7 +6565,8 @@
       450
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6439,7 +6581,8 @@
       65
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6454,7 +6597,8 @@
       341
      ],
      "variant": "eumycetoma (Scedosporium apiospermum)",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6469,7 +6613,8 @@
       510
      ],
      "variant": "chondroid syringoma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6484,7 +6629,8 @@
       580
      ],
      "variant": "plexiform schwannoma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6499,7 +6645,8 @@
       210
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6514,7 +6661,8 @@
       408
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6529,7 +6677,8 @@
       119
      ],
      "variant": "erythema induratum",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6544,7 +6693,8 @@
       18
      ],
      "variant": "epidermolysis bullosa pruriginosa",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6559,7 +6709,8 @@
       477
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6574,7 +6725,8 @@
       190
      ],
      "variant": "systemic amyloidosis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6589,7 +6741,8 @@
       381
      ],
      "variant": "frontal fibrosing alopecia",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6610,7 +6763,8 @@
       160
      ],
      "variant": "chancre; lues maligna",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6625,7 +6779,8 @@
       267
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6639,8 +6794,9 @@
      "ids": [
       438
      ],
-     "variant": "CD8+",
-     "also": ""
+     "variant": "",
+     "also": "",
+     "note": "第二小題：CD8+"
     }
    ]
   },
@@ -6653,7 +6809,8 @@
      "name": "Hereditary hemorrhagic telangiectasia",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6666,7 +6823,8 @@
      "name": "Lychee stink bug dermatitis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6681,7 +6839,8 @@
       492
      ],
      "variant": "fibrofolliculoma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6696,7 +6855,8 @@
       289
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6711,7 +6871,8 @@
       320
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6726,7 +6887,8 @@
       349
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6740,8 +6902,9 @@
      "ids": [
       396
      ],
-     "variant": "dermoscopy",
-     "also": ""
+     "variant": "",
+     "also": "",
+     "note": "皮膚鏡"
     }
    ]
   },
@@ -6754,7 +6917,8 @@
      "name": "Hand-foot skin reaction",
      "ids": [],
      "variant": "",
-     "also": "acquired palmoplantar keratoderma"
+     "also": "acquired palmoplantar keratoderma",
+     "note": ""
     }
    ]
   },
@@ -6769,7 +6933,8 @@
       53
      ],
      "variant": "miliaria crystallina",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6784,7 +6949,8 @@
       375
      ],
      "variant": "fluoroscopy-induced",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6797,7 +6963,8 @@
      "name": "Pachydermoperiostosis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6812,7 +6979,8 @@
       93
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6827,7 +6995,8 @@
       400
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6842,7 +7011,8 @@
       311
      ],
      "variant": "fish tank granuloma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6855,7 +7025,8 @@
      "name": "Acquired lymphangiectasia",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6868,7 +7039,8 @@
      "name": "LEOPARD syndrome",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6883,7 +7055,8 @@
       122
      ],
      "variant": "lupus panniculitis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6898,7 +7071,8 @@
       125
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6913,7 +7087,8 @@
       104
      ],
      "variant": "hyaluronic acid",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6928,7 +7103,8 @@
       435
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6943,7 +7119,8 @@
       2
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6958,7 +7135,8 @@
       221
      ],
      "variant": "zinc deficiency",
-     "also": "necrolytic migratory erythema"
+     "also": "necrolytic migratory erythema",
+     "note": ""
     }
    ]
   },
@@ -6973,7 +7151,8 @@
       438
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -6988,7 +7167,8 @@
       342
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7003,7 +7183,8 @@
       490
      ],
      "variant": "",
-     "also": "trichoblastoma"
+     "also": "trichoblastoma",
+     "note": ""
     }
    ]
   },
@@ -7018,7 +7199,8 @@
       323
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7033,7 +7215,8 @@
       172
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7048,7 +7231,8 @@
       93
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7063,7 +7247,8 @@
       291
      ],
      "variant": "CMV glossitis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7078,7 +7263,8 @@
       338
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7093,7 +7279,8 @@
       466
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7108,7 +7295,8 @@
       527
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7123,7 +7311,8 @@
       115
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7138,7 +7327,8 @@
       510
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7153,7 +7343,8 @@
       396
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7168,7 +7359,8 @@
       575
      ],
      "variant": "pigmented DFSP (Bednar tumor)",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7183,7 +7375,8 @@
       298
      ],
      "variant": "eczema coxsackium",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7198,7 +7391,8 @@
       324
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7211,7 +7405,8 @@
      "name": "Erythema ab igne",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7226,7 +7421,8 @@
       358
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7241,7 +7437,8 @@
       339
      ],
      "variant": "mucormycosis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7256,7 +7453,8 @@
       226
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7269,7 +7467,8 @@
      "name": "Dermatofibroma",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7284,7 +7483,8 @@
       494
      ],
      "variant": "Fordyce spots",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7297,7 +7497,8 @@
      "name": "Symmetrical drug-related intertriginous and flexural exanthema",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7312,7 +7513,8 @@
       303
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7327,7 +7529,8 @@
       384
      ],
      "variant": "",
-     "also": "Pseudomonas nail infection, subungual hemorrhage"
+     "also": "Pseudomonas nail infection, subungual hemorrhage",
+     "note": ""
     }
    ]
   },
@@ -7342,7 +7545,8 @@
       332
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7357,7 +7561,8 @@
       515
      ],
      "variant": "multiple eccrine hidrocystomas",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7370,7 +7575,8 @@
      "name": "Trichorrhexis nodosa",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7385,7 +7591,8 @@
       598
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7398,7 +7605,8 @@
      "name": "Ehlers-Danlos syndrome",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7411,7 +7619,8 @@
      "name": "Acquired lymphangiectasia",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7426,7 +7635,8 @@
       402
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7441,7 +7651,8 @@
       352
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7456,7 +7667,8 @@
       249
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7471,7 +7683,8 @@
       408
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     },
     {
      "name": "Bowen's disease",
@@ -7479,7 +7692,8 @@
       401
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7494,7 +7708,8 @@
       619
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7509,7 +7724,8 @@
       479
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7524,7 +7740,8 @@
       461
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7539,7 +7756,8 @@
       23
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7554,7 +7772,8 @@
       570
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7569,7 +7788,8 @@
       190
      ],
      "variant": "systemic (AL) amyloidosis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7582,7 +7802,8 @@
      "name": "Aspergillus fumigatus",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7597,7 +7818,8 @@
       288
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7612,7 +7834,8 @@
       298
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7627,7 +7850,8 @@
       420
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7642,7 +7866,8 @@
       300
      ],
      "variant": "bullous impetigo",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7657,7 +7882,8 @@
       508
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7672,7 +7898,8 @@
       349
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7687,7 +7914,8 @@
       104
      ],
      "variant": "suture granuloma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7702,7 +7930,8 @@
       381
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7717,7 +7946,8 @@
       122
      ],
      "variant": "lupus panniculitis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7732,7 +7962,8 @@
       35
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7747,7 +7978,8 @@
       126
      ],
      "variant": "intravascular pyogenic granuloma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7762,7 +7994,8 @@
       58
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7775,7 +8008,8 @@
      "name": "Measles",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7790,7 +8024,8 @@
       55
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7805,7 +8040,8 @@
       233
      ],
      "variant": "chrysiasis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7820,7 +8056,8 @@
       289
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7841,7 +8078,8 @@
       315
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7856,7 +8094,8 @@
       189
      ],
      "variant": "Fabry disease",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7871,7 +8110,8 @@
       460
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7884,7 +8124,8 @@
      "name": "Dyskeratosis congenita",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7899,7 +8140,8 @@
       254
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7914,7 +8156,8 @@
       290
      ],
      "variant": "postherpetic pseudohernia",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7929,7 +8172,8 @@
       222
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7942,7 +8186,8 @@
      "name": "Lymphangioma circumscriptum",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7957,7 +8202,8 @@
       160
      ],
      "variant": "rupioid syphilis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7972,7 +8218,8 @@
       240
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -7985,7 +8232,8 @@
      "name": "Muehrcke's nails",
      "ids": [],
      "variant": "",
-     "also": "Mees' lines, leukonychia striata"
+     "also": "Mees' lines, leukonychia striata",
+     "note": ""
     }
    ]
   },
@@ -7998,7 +8246,8 @@
      "name": "Flagellate erythema",
      "ids": [],
      "variant": "",
-     "also": "shiitake dermatitis, bleomycin, jellyfish, urticaria, adult-onset Still's disease, dermatomyositis"
+     "also": "shiitake dermatitis, bleomycin, jellyfish, urticaria, adult-onset Still's disease, dermatomyositis",
+     "note": ""
     }
    ]
   },
@@ -8013,7 +8262,8 @@
       361
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8026,7 +8276,8 @@
      "name": "Cutis verticis gyrata",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8047,7 +8298,8 @@
       340
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8062,7 +8314,8 @@
       93
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8077,7 +8330,8 @@
       312
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8092,7 +8346,8 @@
       604
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8107,7 +8362,8 @@
       96
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8122,7 +8378,8 @@
       98
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8137,7 +8394,8 @@
       92
      ],
      "variant": "interstitial granuloma annulare",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8152,7 +8410,8 @@
       466
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8167,7 +8426,8 @@
       575
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8182,7 +8442,8 @@
       117
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8197,7 +8458,8 @@
       114
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8212,7 +8474,8 @@
       332
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8227,7 +8490,8 @@
       339
      ],
      "variant": "mucormycosis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8242,7 +8506,8 @@
       493
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8257,7 +8522,8 @@
       614
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8272,7 +8538,8 @@
       122
      ],
      "variant": "lupus panniculitis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8287,7 +8554,8 @@
       97
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8302,7 +8570,8 @@
       398
      ],
      "variant": "Gorlin syndrome",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8316,8 +8585,9 @@
      "ids": [
       324
      ],
-     "variant": "Microsporum (Wood's lamp)",
-     "also": ""
+     "variant": "",
+     "also": "",
+     "note": "伍氏燈；答致病菌（Microsporum 等）"
     }
    ]
   },
@@ -8330,7 +8600,8 @@
      "name": "Blue rubber bleb nevus syndrome",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8343,7 +8614,8 @@
      "name": "Black hairy tongue",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8358,7 +8630,8 @@
       502
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8371,7 +8644,8 @@
      "name": "Alternaria",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8386,7 +8660,8 @@
       262
      ],
      "variant": "Buerger disease",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8406,8 +8681,9 @@
      "ids": [
       100
      ],
-     "variant": "cheilitis granulomatosa (Melkersson-Rosenthal syndrome)",
-     "also": ""
+     "variant": "cheilitis granulomatosa",
+     "also": "",
+     "note": "第二小題：Melkersson-Rosenthal syndrome"
     }
    ]
   },
@@ -8422,7 +8698,8 @@
       221
      ],
      "variant": "nutritional (zinc) deficiency",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8437,7 +8714,8 @@
       471
      ],
      "variant": "extramammary Paget disease",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8450,7 +8728,8 @@
      "name": "Aquagenic keratoderma",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8465,7 +8744,8 @@
       139
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8480,7 +8760,8 @@
       35
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8495,7 +8776,8 @@
       15
      ],
      "variant": "disseminated superficial actinic porokeratosis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8510,7 +8792,8 @@
       57
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8524,8 +8807,9 @@
      "ids": [
       438
      ],
-     "variant": "tumor stage",
-     "also": ""
+     "variant": "",
+     "also": "",
+     "note": "tumor stage 或 large cell transformation"
     }
    ]
   },
@@ -8545,8 +8829,9 @@
      "ids": [
       55
      ],
-     "variant": "paradoxical psoriasis (anti-TNF)",
-     "also": ""
+     "variant": "paradoxical psoriasis",
+     "also": "",
+     "note": "anti-TNF 治療後"
     }
    ]
   },
@@ -8561,7 +8846,8 @@
       160
      ],
      "variant": "secondary syphilis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8576,7 +8862,8 @@
       520
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8591,7 +8878,8 @@
       276
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8604,7 +8892,8 @@
      "name": "Methotrexate-induced epidermal necrosis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8619,7 +8908,8 @@
       125
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8634,7 +8924,8 @@
       514
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8649,7 +8940,8 @@
       248
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8664,7 +8956,8 @@
       38
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8679,7 +8972,8 @@
       342
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8694,7 +8988,8 @@
       109
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8707,7 +9002,8 @@
      "name": "Giant cell tumor of tendon sheath",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8722,7 +9018,8 @@
       221
      ],
      "variant": "acquired zinc deficiency",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8737,7 +9034,8 @@
       530
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8752,7 +9050,8 @@
       367
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8767,7 +9066,8 @@
       114
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8782,7 +9082,8 @@
       616
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8797,7 +9098,8 @@
       104
      ],
      "variant": "siliconoma",
-     "also": "paraffinoma, sclerosing lipogranuloma"
+     "also": "paraffinoma, sclerosing lipogranuloma",
+     "note": ""
     }
    ]
   },
@@ -8812,7 +9114,8 @@
       621
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8827,7 +9130,8 @@
       197
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8842,7 +9146,8 @@
       499
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8855,7 +9160,8 @@
      "name": "Epidermophyton floccosum",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8870,7 +9176,8 @@
       18
      ],
      "variant": "epidermolysis bullosa pruriginosa",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8885,7 +9192,8 @@
       349
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8900,7 +9208,8 @@
       160
      ],
      "variant": "condylomata lata",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8915,7 +9224,8 @@
       360
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8928,7 +9238,8 @@
      "name": "Scrub typhus",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8943,7 +9254,8 @@
       281
      ],
      "variant": "anti-MDA5 dermatomyositis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8958,7 +9270,8 @@
       36
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8973,7 +9286,8 @@
       55
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -8988,7 +9302,8 @@
       32
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9003,7 +9318,8 @@
       40
      ],
      "variant": "white dermographism",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9018,7 +9334,8 @@
       29
      ],
      "variant": "erythrodermic pemphigus foliaceus",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9033,7 +9350,8 @@
       406
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9048,7 +9366,8 @@
       358
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9063,7 +9382,8 @@
       276
      ],
      "variant": "discoid lupus erythematosus",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9078,7 +9398,8 @@
       15
      ],
      "variant": "Mibelli type",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9093,7 +9414,8 @@
       361
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9108,7 +9430,8 @@
       260
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9123,7 +9446,8 @@
       468
      ],
      "variant": "mastocytoma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9138,7 +9462,8 @@
       412
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9153,7 +9478,8 @@
       160
      ],
      "variant": "secondary syphilis (alopecia syphilitica)",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9168,7 +9494,8 @@
       101
      ],
      "variant": "lupus miliaris disseminatus faciei",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9183,7 +9510,8 @@
       244
      ],
      "variant": "persistent pruritic papules and plaques",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9198,7 +9526,8 @@
       461
      ],
      "variant": "congenital self-healing reticulohistiocytosis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9213,7 +9542,8 @@
       15
      ],
      "variant": "porokeratosis ptychotropica",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9228,7 +9558,8 @@
       338
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9243,7 +9574,8 @@
       323
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9258,7 +9590,8 @@
       17
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9273,7 +9606,8 @@
       341
      ],
      "variant": "eumycetoma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9288,7 +9622,8 @@
       249
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9303,7 +9638,8 @@
       312
      ],
      "variant": "borderline lepromatous / lepromatous leprosy",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9318,7 +9654,8 @@
       35
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9333,7 +9670,8 @@
       527
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9348,7 +9686,8 @@
       510
      ],
      "variant": "chondroid syringoma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9363,7 +9702,8 @@
       93
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9378,7 +9718,8 @@
       450
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9393,7 +9734,8 @@
       192
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9406,7 +9748,8 @@
      "name": "Lymphocytic thrombophilic arteritis",
      "ids": [],
      "variant": "",
-     "also": "macular arteritis"
+     "also": "macular arteritis",
+     "note": ""
     }
    ]
   },
@@ -9421,7 +9764,8 @@
       395
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9434,7 +9778,8 @@
      "name": "Scopulariopsis brevicaulis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9455,7 +9800,8 @@
       319
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9470,7 +9816,8 @@
       91
      ],
      "variant": "angiolupoid sarcoidosis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9485,7 +9832,8 @@
       287
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9500,7 +9848,8 @@
       203
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9515,7 +9864,8 @@
       26
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9530,7 +9880,8 @@
       545
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9545,7 +9896,8 @@
       226
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9558,7 +9910,8 @@
      "name": "Pachydermoperiostosis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9571,7 +9924,8 @@
      "name": "Terra firma-forme dermatosis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9586,7 +9940,8 @@
       277
      ],
      "variant": "diffuse cutaneous systemic sclerosis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9601,7 +9956,8 @@
       615
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9614,7 +9970,8 @@
      "name": "Jacquet erosive diaper dermatitis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9627,7 +9984,8 @@
      "name": "Infantile perianal pyramidal protrusion",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9640,7 +9998,8 @@
      "name": "Progressive mucinous histiocytosis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9655,7 +10014,8 @@
       352
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9670,7 +10030,8 @@
       469
      ],
      "variant": "carcinoma en cuirasse",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9683,7 +10044,8 @@
      "name": "Caterpillar dermatitis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9697,8 +10059,9 @@
      "ids": [
       435
      ],
-     "variant": "superficial spreading melanoma (dermoscopy)",
-     "also": ""
+     "variant": "superficial spreading melanoma",
+     "also": "",
+     "note": "皮膚鏡"
     }
    ]
   },
@@ -9712,8 +10075,9 @@
      "ids": [
       438
      ],
-     "variant": "staging (stage IIB)",
-     "also": ""
+     "variant": "",
+     "also": "",
+     "note": "考分期（stage IIB）"
     }
    ]
   },
@@ -9728,7 +10092,8 @@
       172
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9743,7 +10108,8 @@
       375
      ],
      "variant": "fluoroscopy-induced",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9756,7 +10122,8 @@
      "name": "Onychomatricoma",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9769,7 +10136,8 @@
      "name": "Elephantiasis nostras verrucosa",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9784,7 +10152,8 @@
       338
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9799,7 +10168,8 @@
       36
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9814,7 +10184,8 @@
       375
      ],
      "variant": "fluoroscopy-induced",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9829,7 +10200,8 @@
       92
      ],
      "variant": "",
-     "also": "annular elastolytic giant cell granuloma"
+     "also": "annular elastolytic giant cell granuloma",
+     "note": ""
     }
    ]
   },
@@ -9844,7 +10216,8 @@
       367
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9859,7 +10232,8 @@
       160
      ],
      "variant": "condylomata lata",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9874,7 +10248,8 @@
       323
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9889,7 +10264,8 @@
       24
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     },
     {
      "name": "Lupus erythematosus",
@@ -9897,7 +10273,8 @@
       276
      ],
      "variant": "discoid lupus erythematosus",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9912,7 +10289,8 @@
       64
      ],
      "variant": "hypertrophic lichen planus",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9927,7 +10305,8 @@
       508
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9942,7 +10321,8 @@
       610
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9957,7 +10337,8 @@
       466
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9972,7 +10353,8 @@
       520
      ],
      "variant": "clear cell syringoma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -9987,7 +10369,8 @@
       399
      ],
      "variant": "",
-     "also": "trichoblastoma, basal cell carcinoma"
+     "also": "trichoblastoma, basal cell carcinoma",
+     "note": ""
     }
    ]
   },
@@ -10002,7 +10385,8 @@
       4
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10017,7 +10401,8 @@
       58
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10030,7 +10415,8 @@
      "name": "Monilethrix",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10043,7 +10429,8 @@
      "name": "Measles",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10058,7 +10445,8 @@
       328
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10071,7 +10459,8 @@
      "name": "Phakomatosis pigmentovascularis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10086,7 +10475,8 @@
       318
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10101,7 +10491,8 @@
       398
      ],
      "variant": "Gorlin syndrome",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10116,7 +10507,8 @@
       55
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10131,7 +10523,8 @@
       339
      ],
      "variant": "rhinocerebral mucormycosis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10144,7 +10537,8 @@
      "name": "Histoplasma capsulatum",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10159,7 +10553,8 @@
       324
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10174,7 +10569,8 @@
       191
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10187,7 +10583,8 @@
      "name": "Pediculosis pubis",
      "ids": [],
      "variant": "",
-     "also": "phthiriasis palpebrarum"
+     "also": "phthiriasis palpebrarum",
+     "note": ""
     }
    ]
   },
@@ -10201,8 +10598,9 @@
      "ids": [
       153
      ],
-     "variant": "Hurley stage 3",
-     "also": ""
+     "variant": "",
+     "also": "",
+     "note": "考 Hurley 分期（stage 3）"
     }
    ]
   },
@@ -10215,7 +10613,8 @@
      "name": "Favre-Racouchot syndrome",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10230,7 +10629,8 @@
       289
      ],
      "variant": "herpetic whitlow",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10243,7 +10643,8 @@
      "name": "Flagellate erythema",
      "ids": [],
      "variant": "",
-     "also": "bleomycin"
+     "also": "bleomycin",
+     "note": ""
     }
    ]
   },
@@ -10256,7 +10657,8 @@
      "name": "Jarisch-Herxheimer reaction",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10271,7 +10673,8 @@
       220
      ],
      "variant": "malignant acanthosis nigricans",
-     "also": "florid cutaneous papillomatosis"
+     "also": "florid cutaneous papillomatosis",
+     "note": ""
     }
    ]
   },
@@ -10286,7 +10689,8 @@
       349
      ],
      "variant": "crusted (Norwegian) scabies",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10299,7 +10703,8 @@
      "name": "Hereditary hemorrhagic telangiectasia",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10314,7 +10719,8 @@
       51
      ],
      "variant": "Gianotti-Crosti syndrome",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10329,7 +10735,8 @@
       287
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10344,7 +10751,8 @@
       267
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10357,7 +10765,8 @@
      "name": "Dengue fever",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10372,7 +10781,8 @@
       408
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10387,7 +10797,8 @@
       484
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10402,7 +10813,8 @@
       613
      ],
      "variant": "",
-     "also": "angiolymphoid hyperplasia with eosinophilia"
+     "also": "angiolymphoid hyperplasia with eosinophilia",
+     "note": ""
     }
    ]
   },
@@ -10417,7 +10829,8 @@
       519
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10432,7 +10845,8 @@
       324
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10447,7 +10861,8 @@
       488
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10462,7 +10877,8 @@
       282
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10475,7 +10891,8 @@
      "name": "Smooth muscle hamartoma",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10490,7 +10907,8 @@
       461
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10505,7 +10923,8 @@
       621
      ],
      "variant": "glomuvenous malformation (glomangioma)",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10520,7 +10939,8 @@
       618
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10535,7 +10955,8 @@
       172
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10549,8 +10970,9 @@
      "ids": [
       595
      ],
-     "variant": "POEMS syndrome",
-     "also": ""
+     "variant": "",
+     "also": "POEMS syndrome, Crow-Fukase syndrome",
+     "note": ""
     }
    ]
   },
@@ -10565,7 +10987,8 @@
       323
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10579,8 +11002,9 @@
      "ids": [
       401
      ],
-     "variant": "subungual",
-     "also": ""
+     "variant": "subungual Bowen's disease",
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10595,7 +11019,8 @@
       192
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10610,7 +11035,8 @@
       276
      ],
      "variant": "subacute cutaneous lupus erythematosus",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10625,7 +11051,8 @@
       2
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10640,7 +11067,8 @@
       358
      ],
      "variant": "bullous prurigo pigmentosa",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10655,7 +11083,8 @@
       294
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10670,7 +11099,8 @@
       288
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10685,7 +11115,8 @@
       226
      ],
      "variant": "generalized bullous fixed drug eruption",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10700,7 +11131,8 @@
       460
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10715,7 +11147,8 @@
       298
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10728,7 +11161,8 @@
      "name": "Methotrexate-induced epidermal necrosis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10743,7 +11177,8 @@
       18
      ],
      "variant": "dystrophic EB pruriginosa",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10758,7 +11193,8 @@
       354
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10773,7 +11209,8 @@
       312
      ],
      "variant": "lepromatous leprosy",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10788,7 +11225,8 @@
       15
      ],
      "variant": "porokeratosis ptychotropica",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10803,7 +11241,8 @@
       332
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10816,7 +11255,8 @@
      "name": "Hand-foot skin reaction",
      "ids": [],
      "variant": "",
-     "also": "hand-foot syndrome"
+     "also": "hand-foot syndrome",
+     "note": ""
     }
    ]
   },
@@ -10831,7 +11271,8 @@
       547
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10844,7 +11285,8 @@
      "name": "Laugier-Hunziker syndrome",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10857,7 +11299,8 @@
      "name": "Pseudoverrucous papules and nodules",
      "ids": [],
      "variant": "",
-     "also": "granuloma gluteale adultorum"
+     "also": "granuloma gluteale adultorum",
+     "note": ""
     }
    ]
   },
@@ -10872,7 +11315,8 @@
       55
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10887,7 +11331,8 @@
       349
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10902,7 +11347,8 @@
       244
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10917,7 +11363,8 @@
       501
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10931,8 +11378,9 @@
      "ids": [
       229
      ],
-     "variant": "minocycline",
-     "also": ""
+     "variant": "minocycline-induced hyperpigmentation",
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10945,7 +11393,8 @@
      "name": "Phialophora verrucosa",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10960,7 +11409,8 @@
       125
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10975,7 +11425,8 @@
       115
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -10990,7 +11441,8 @@
       294
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11004,8 +11456,9 @@
      "ids": [
       401
      ],
-     "variant": "subungual",
-     "also": ""
+     "variant": "subungual Bowen's disease",
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11020,7 +11473,8 @@
       35
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11035,7 +11489,8 @@
       191
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11048,7 +11503,8 @@
      "name": "Onychomatricoma",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11063,7 +11519,8 @@
       109
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11078,7 +11535,8 @@
       422
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11093,7 +11551,8 @@
       447
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11108,7 +11567,8 @@
       48
      ],
      "variant": "acroangiodermatitis (pseudo-Kaposi sarcoma)",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11123,7 +11583,8 @@
       290
      ],
      "variant": "herpes zoster",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11138,7 +11599,8 @@
       297
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11153,7 +11615,8 @@
       312
      ],
      "variant": "lepromatous leprosy",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11168,7 +11631,8 @@
       585
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11181,7 +11645,8 @@
      "name": "Discoid facial dermatosis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11196,7 +11661,8 @@
       160
      ],
      "variant": "syphilitic gumma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11209,7 +11675,8 @@
      "name": "Dyschromatosis symmetrica hereditaria",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11222,7 +11689,8 @@
      "name": "Aspergillus terreus",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11237,7 +11705,8 @@
       240
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11252,7 +11721,8 @@
       452
      ],
      "variant": "HV-like lymphoproliferative disorder",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11267,7 +11737,8 @@
       36
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11282,7 +11753,8 @@
       56
      ],
      "variant": "reactive arthritis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11297,7 +11769,8 @@
       5
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11312,7 +11785,8 @@
       71
      ],
      "variant": "erythema multiforme major",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11327,7 +11801,8 @@
       222
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11342,7 +11817,8 @@
       466
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11356,8 +11832,9 @@
      "ids": [
       408
      ],
-     "variant": "Merkel cell polyomavirus, UV",
-     "also": ""
+     "variant": "",
+     "also": "",
+     "note": "答案是病因：Merkel cell polyomavirus、日光（UV）"
     }
    ]
   },
@@ -11372,7 +11849,8 @@
       254
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11387,7 +11865,8 @@
       209
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11400,7 +11879,8 @@
      "name": "Phakomatosis pigmentovascularis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11415,7 +11895,8 @@
       241
      ],
      "variant": "Sweet syndrome",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11428,7 +11909,8 @@
      "name": "Neonatal lupus erythematosus",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11443,7 +11925,8 @@
       449
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11458,7 +11941,8 @@
       352
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11471,7 +11955,8 @@
      "name": "Erythema infectiosum",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11486,7 +11971,8 @@
       330
      ],
      "variant": "Majocchi granuloma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11501,7 +11987,8 @@
       397
      ],
      "variant": "superficial BCC",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11516,7 +12003,8 @@
       618
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11529,7 +12017,8 @@
      "name": "Insulin-derived amyloidosis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11544,7 +12033,8 @@
       338
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11559,7 +12049,8 @@
       618
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11574,7 +12065,8 @@
       15
      ],
      "variant": "porokeratosis ptychotropica (verrucous porokeratosis)",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11589,7 +12081,8 @@
       8
      ],
      "variant": "epidermolytic palmoplantar keratoderma",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11604,7 +12097,8 @@
       37
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11619,7 +12113,8 @@
       340
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11634,7 +12129,8 @@
       520
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11649,7 +12145,8 @@
       149
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11664,7 +12161,8 @@
       191
      ],
      "variant": "lichen amyloidosis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11679,7 +12177,8 @@
       312
      ],
      "variant": "lepromatous / borderline lepromatous leprosy",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11694,7 +12193,8 @@
       438
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11709,7 +12209,8 @@
       114
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11724,7 +12225,8 @@
       288
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11739,7 +12241,8 @@
       575
      ],
      "variant": "pigmented DFSP (Bednar tumor)",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11754,7 +12257,8 @@
       93
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11769,7 +12273,8 @@
       508
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11782,7 +12287,8 @@
      "name": "Measles",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11797,7 +12303,8 @@
       361
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11810,7 +12317,8 @@
      "name": "Kawasaki disease",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11825,7 +12333,8 @@
       318
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11846,7 +12355,8 @@
       375
      ],
      "variant": "fluoroscopy-induced chronic radiation dermatitis",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11859,7 +12369,8 @@
      "name": "Monilethrix",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11874,7 +12385,8 @@
       5
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11889,7 +12401,8 @@
       613
      ],
      "variant": "angiolymphoid hyperplasia with eosinophilia",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11904,7 +12417,8 @@
       321
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11919,7 +12433,8 @@
       267
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11938,7 +12453,8 @@
      "name": "Methotrexate-induced epidermal necrosis",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11953,7 +12469,8 @@
       189
      ],
      "variant": "Fabry disease",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11967,8 +12484,9 @@
      "ids": [
       311
      ],
-     "variant": "fish tank granuloma (Mycobacterium marinum)",
-     "also": ""
+     "variant": "fish tank granuloma",
+     "also": "",
+     "note": "第二小題：Mycobacterium marinum"
     }
    ]
   },
@@ -11983,7 +12501,8 @@
       471
      ],
      "variant": "extramammary Paget disease",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -11998,7 +12517,8 @@
       590
      ],
      "variant": "Reed syndrome (HLRCC)",
-     "also": ""
+     "also": "",
+     "note": "題目問症候群"
     }
    ]
   },
@@ -12011,7 +12531,8 @@
      "name": "Dermatitis neglecta",
      "ids": [],
      "variant": "",
-     "also": "terra firma-forme dermatosis"
+     "also": "terra firma-forme dermatosis",
+     "note": ""
     }
    ]
   },
@@ -12026,7 +12547,8 @@
       160
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -12041,7 +12563,8 @@
       245
      ],
      "variant": "yellow urticaria",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -12054,7 +12577,8 @@
      "name": "Bier spots",
      "ids": [],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -12069,7 +12593,8 @@
       400
      ],
      "variant": "",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },
@@ -12084,7 +12609,8 @@
       220
      ],
      "variant": "malignant acanthosis nigricans",
-     "also": ""
+     "also": "",
+     "note": ""
     }
    ]
   },

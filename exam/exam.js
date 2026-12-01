@@ -1523,8 +1523,8 @@
       chapters.forEach(function (d) {
         var any = !!d.querySelector('tr[data-s]:not([hidden])');
         d.hidden = narrowed && !any;
-        if (terms.length && any) { d.open = true; d.setAttribute('data-sl-opened', ''); }
-        else if (!terms.length && d.hasAttribute('data-sl-opened')) {
+        if (narrowed && any) { d.open = true; d.setAttribute('data-sl-opened', ''); }
+        else if (!narrowed && d.hasAttribute('data-sl-opened')) {
           d.open = false; d.removeAttribute('data-sl-opened');
         }
       });

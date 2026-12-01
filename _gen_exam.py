@@ -1390,6 +1390,8 @@ def load_slides() -> dict | None:
         if q["type"] == "photo" and block and q["n"] <= block:
             errors.append(f"{where}: photo question inside the year's slide block")
         for dx in q["dx"]:
+            if any(not isinstance(dx.get(k), str) for k in ("variant", "also", "note")):
+                errors.append(f"{where}: variant, also and note must be strings")
             if not dx.get("name") or dx["name"] != dx["name"].strip():
                 errors.append(f"{where}: empty or padded diagnosis name")
             bad = [i for i in dx["ids"] if not 1 <= i <= 626]
@@ -1415,45 +1417,67 @@ def hit_label(q: dict) -> str:
     return f"{q['y']}-{q['n']}"
 
 
+def hit_tip(dx: dict) -> str:
+    parts = []
+    if dx.get("variant"):
+        parts.append(f"答案寫法：{dx['variant']}")
+    if dx.get("also"):
+        parts.append(f"也給滿分：{dx['also']}")
+    if dx.get("note"):
+        parts.append(f"附註：{dx['note']}")
+    return "；".join(parts)
+
+
 def slide_hits_html(hits: list[tuple[dict, dict]]) -> str:
     out = []
     for q, dx in sorted(hits, key=lambda h: (h[0]["y"], h[0]["n"])):
-        tip = dx.get("variant") or ""
+        tip = hit_tip(dx)
         title = f' title="{esc(tip)}"' if tip else ""
         out.append(f'<span class="sl-hit"{title}>{hit_label(q)}</span>')
     return "".join(out)
 
 
-def slide_dx_rows(groups: dict[str, list], items: dict[int, dict]) -> str:
+def per_hit(hits: list[tuple[dict, dict]], field: str) -> list[tuple[str, list[str]]]:
+    """Each distinct value of a diagnosis field with the questions it belongs to."""
+    seen: dict[str, list[str]] = {}
+    for q, dx in sorted(hits, key=lambda h: (h[0]["y"], h[0]["n"])):
+        if dx.get(field):
+            seen.setdefault(dx[field], []).append(hit_label(q))
+    return list(seen.items())
+
+
+def slide_dx_rows(groups: dict[str, list], items: dict[int, dict], same: dict[int, set]) -> str:
     def order(kv):
         hits = kv[1]
         return (-len({q["y"] for q, _ in hits}), -len(hits), kv[0].lower())
     rows = []
     for name, hits in sorted(groups.items(), key=order):
         years = len({q["y"] for q, _ in hits})
-        variants = list(dict.fromkeys(dx["variant"] for _, dx in hits if dx["variant"]))
-        also = list(dict.fromkeys(dx["also"] for _, dx in hits if dx["also"]))
-        ids = list(dict.fromkeys(i for _, dx in hits for i in dx["ids"]))
+        ids = sorted({j for _, dx in hits for i in dx["ids"] for j in same[i]},
+                     key=lambda i: (items[i]["ch"], i))
         listed = "".join(f'<span class="sl-item">Ch.{items[i]["ch"]} {esc(items[i]["name"])}</span>'
                          for i in ids) or '<span class="sl-off">清單外</span>'
         extra = ""
-        if variants:
-            extra += f'<span class="sl-sub">答案寫法：{esc("；".join(variants))}</span>'
-        if also:
-            extra += f'<span class="sl-sub">也給滿分：{esc("；".join(also))}</span>'
-        search = " ".join([name, *variants, *also, *(items[i]["name"] for i in ids)]).lower()
+        texts = []
+        for field, label in (("variant", "答案寫法"), ("also", "也給滿分"), ("note", "附註")):
+            values = per_hit(hits, field)
+            if values:
+                shown = "；".join(f"{v}（{'、'.join(where)}）" for v, where in values)
+                extra += f'<span class="sl-sub">{label}：{esc(shown)}</span>'
+                texts += [v for v, _ in values]
+        search = " ".join([name, *texts, *(items[i]["name"] for i in ids)]).lower()
         rows.append(
             f'<tr data-s="{esc(search)}"><th scope="row">{esc(name)}{extra}</th>'
             f'<td class="ex-num">{years}</td><td>{slide_hits_html(hits)}</td><td>{listed}</td></tr>')
     return "".join(rows)
 
 
-def slide_dx_table(caption_id: str, groups: dict[str, list], items: dict[int, dict]) -> str:
+def slide_dx_table(caption_id: str, groups: dict[str, list], items: dict[int, dict], same: dict[int, set]) -> str:
     return (
         f'<div class="ex-table-wrap"><table class="ex-table sl-table sl-dx" aria-labelledby="{caption_id}">'
         '<thead><tr><th scope="col">診斷</th><th scope="col">考過年數</th><th scope="col">年–題</th>'
         '<th scope="col">626 項清單</th></tr></thead>'
-        f'<tbody>{slide_dx_rows(groups, items)}</tbody></table></div>')
+        f'<tbody>{slide_dx_rows(groups, items, same)}</tbody></table></div>')
 
 
 def slides_page(shell, slides: dict, card) -> str:
@@ -1502,9 +1526,14 @@ def slides_page(shell, slides: dict, card) -> str:
             '<thead><tr><th scope="col">清單項目</th><th scope="col">玻片題</th><th scope="col">照片題</th>'
             f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div></details>')
 
+    def culture_cell(q: dict) -> str:
+        if not q["dx"]:
+            return "（答案為選項代號）"
+        return "；".join(esc(dx["name"]) + (f'<span class="sl-sub">也給滿分：{esc(dx["also"])}</span>'
+                                             if dx["also"] else "") for dx in q["dx"])
     culture_rows = "".join(
         f'<tr data-s="{esc(" ".join(dx["name"] + " " + dx["also"] for dx in q["dx"]).lower())}">'
-        f'<td>{hit_label(q)}</td><td>{esc("；".join(dx["name"] for dx in q["dx"])) or "（答案為選項代號）"}</td></tr>'
+        f'<td>{hit_label(q)}</td><td>{culture_cell(q)}</td></tr>'
         for q in qs if q["type"] == "culture")
     block_text = "、".join(f"{y} 年前 {n} 題" for y, n in sorted(blocks.items()))
     body = (
@@ -1522,7 +1551,8 @@ def slides_page(shell, slides: dict, card) -> str:
         '標準答案同時接受另一個名稱時，列在「也給滿分」。</li>'
         f'<li>題型依各年試題本的題目文字判斷：每年前段是顯微鏡玻片題（{block_text}），'
         '其後是臨床照片題（有些附印在題本上的病理照片）。真菌培養玻片另外列出，不對 626 項清單。</li>'
-        '<li>「年–題」如 <span class="sl-hit">109-3</span> 表示 109 年第 3 題；滑鼠移到上面可看到當年答案的寫法。</li>'
+        '<li>「年–題」如 <span class="sl-hit">109-3</span> 表示 109 年第 3 題；滑鼠移到上面可看到當年答案的寫法。'
+        '「答案寫法」「也給滿分」「附註」後面的括號是出現該寫法的年–題。</li>'
         '<li>626 項清單裡同一個疾病出現在不同章時（例如 verruciform xanthoma），每一章都會標記。</li>'
         '<li>113 年的實物測驗題本檔案與 114 年相同，113 年題型依答案內容推定。'
         f'另有 {no_dx} 題的答案不是診斷（例如外用藥強度排序、光動力治療的代謝物）或只有選項代號，沒有列入。</li>'
@@ -1541,7 +1571,7 @@ def slides_page(shell, slides: dict, card) -> str:
         f'<span class="ex-count">{len(by_type["slide"])} 個</span></h2>'
         '<p class="ex-meta">依考過的年數排序，年數相同時依題數。'
         f'「清單外」表示 626 項清單沒有對應項目（{off_list} 個）。</p>'
-        f'{slide_dx_table("sl-slide-h", by_type["slide"], items)}</section>'
+        f'{slide_dx_table("sl-slide-h", by_type["slide"], items, slides["same"])}</section>'
 
         '<section aria-labelledby="sl-list-h"><h2 class="ex-h2" id="sl-list-h">626 項清單逐章對照</h2>'
         f'<p class="ex-meta">玻片題考過 {tested_items} 項，從沒考過 {626 - tested_items} 項；'
@@ -1561,7 +1591,7 @@ def slides_page(shell, slides: dict, card) -> str:
         f'<section aria-labelledby="sl-photo-h"><h2 class="ex-h2 sl-h2" id="sl-photo-h">照片題考過的診斷'
         f'<span class="ex-count">{len(by_type["photo"])} 個</span></h2>'
         '<p class="ex-meta">臨床照片、皮膚鏡與題本附圖的題目，排序方式同上。</p>'
-        f'{slide_dx_table("sl-photo-h", by_type["photo"], items)}</section>'
+        f'{slide_dx_table("sl-photo-h", by_type["photo"], items, slides["same"])}</section>'
         '<p class="ex-pending sl-empty" hidden>沒有符合的診斷或清單項目，請換個關鍵字。</p>'
     )
     title = "皮膚科專科醫師考試實物測驗考過哪些"

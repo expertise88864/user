@@ -233,6 +233,24 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn('Measles', html.split('id="sl-photo-h"')[0].split('id="sl-slide-h"')[1])
         self.assertIn('href="/exam/slides"', self.files["index.html"])
 
+    def test_slides_rows_keep_each_answer_form_with_its_question(self):
+        html = self.files["slides.html"]
+        photo = html.split('id="sl-photo-h"')[1]
+        hfsr = re.search(r'<th scope="row">Hand-foot skin reaction.*?</tr>', photo, re.S).group(0)
+        self.assertIn("也給滿分：hand-foot syndrome（104-24、113-31）；acquired palmoplantar keratoderma（106-32）", hfsr)
+        # A hit on one chapter's row names every chapter listing the same entity.
+        slide = html.split('id="sl-slide-h"')[1].split('id="sl-list-h"')[0]
+        pg = re.search(r'<th scope="row">Pyogenic granuloma.*?</tr>', slide, re.S).group(0)
+        self.assertIn("Ch.11 Pyogenic granuloma", pg)
+        self.assertIn("Ch.35 Lobular capillary hemangioma", pg)
+        culture = html.split('id="sl-culture-h"')[1].split('id="sl-photo-h"')[0]
+        self.assertIn("Trichophyton interdigitale<span class=\"sl-sub\">也給滿分：Trichophyton mentagrophytes", culture)
+        # Context notes are labelled 附註, never shown as the answer's wording.
+        pf = re.search(r'<th scope="row">Pemphigus foliaceus.*?</tr>', slide, re.S).group(0)
+        self.assertIn("附註：鑑別診斷題（寫出兩個）（101-15）", pf)
+        self.assertNotIn("答案寫法：differential", html)
+        self.assertNotIn("答案寫法：dermoscopy", html)
+
     def test_slides_validation_rejects_a_photo_question_in_the_slide_block(self):
         data = json.loads(gen.SLIDES_PATH.read_text(encoding="utf-8"))
         data["questions"][1]["type"] = "photo"   # 101-2, inside 101's slide block
