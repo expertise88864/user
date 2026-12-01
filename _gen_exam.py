@@ -140,6 +140,7 @@ def load() -> dict:
             "zh_titles": zh_titles,
             "timemachine": timemachine, "mock": mock["questions"],
             "concepts": concept_data["concepts"], "concept_rule": concept_data["_meta"]["rule"],
+            "slides": load_slides(),
             "qmap": {q["id"]: q for q in questions}}
 
 
@@ -1344,6 +1345,234 @@ def info_page(shell, card) -> str:
                 jsonld_type="WebPage", body=body, page_kind="info", card=card)
 
 
+# ---------------------------------------------------------------- practical exam (實物測驗)
+# /exam/slides (author request 2026-12-01, step 1 of the 實物測驗 plan): which
+# diagnoses the 101–115 practical exams asked, mapped onto the society's
+# 626-item slide list. data/exam/slides.json is hand-curated from the official
+# answer keys (only the full-credit diagnosis counts; differential lists,
+# partial-credit answers and sub-question associations do not). Question text
+# and scoring rubrics are deliberately not published.
+SLIDES_PATH = DATA / "slides.json"
+SLIDE_YEARS = range(101, 116)
+SLIDE_TYPES = ("slide", "culture", "photo")
+# Rows of the 626 list that name the same entity under different wording.
+SLIDE_SAME = ({126, 607}, {36, 388})
+
+
+def slide_key(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", name.lower().replace("'s", "")).strip()
+
+
+def load_slides() -> dict | None:
+    if not SLIDES_PATH.exists():
+        return None
+    data = json.loads(SLIDES_PATH.read_text(encoding="utf-8"))
+    lst, qs = data["list"], data["questions"]
+    errors = []
+    if [it["id"] for it in lst] != list(range(1, 627)):
+        errors.append("list must hold ids 1–626 in order")
+    per_year = Counter(q["y"] for q in qs)
+    for y in SLIDE_YEARS:
+        want = 25 if y <= 105 else 40
+        if per_year.get(y) != want:
+            errors.append(f"{y}: {per_year.get(y)} questions, expected {want}")
+        if sorted(q["n"] for q in qs if q["y"] == y) != list(range(1, want + 1)):
+            errors.append(f"{y}: question numbers are not 1–{want}")
+    if set(per_year) - set(SLIDE_YEARS):
+        errors.append(f"unknown years {sorted(set(per_year) - set(SLIDE_YEARS))}")
+    for q in qs:
+        where = f"{q.get('y')}-{q.get('n')}"
+        if q.get("type") not in SLIDE_TYPES:
+            errors.append(f"{where}: unknown type {q.get('type')}")
+        block = data["_meta"]["slide_block"].get(str(q["y"]))
+        if q["type"] == "slide" and not (block and q["n"] <= block):
+            errors.append(f"{where}: slide question outside the year's slide block")
+        if q["type"] == "photo" and block and q["n"] <= block:
+            errors.append(f"{where}: photo question inside the year's slide block")
+        for dx in q["dx"]:
+            if not dx.get("name") or dx["name"] != dx["name"].strip():
+                errors.append(f"{where}: empty or padded diagnosis name")
+            bad = [i for i in dx["ids"] if not 1 <= i <= 626]
+            if bad or len(set(dx["ids"])) != len(dx["ids"]):
+                errors.append(f"{where}: invalid list ids {dx['ids']}")
+            if q["type"] == "culture" and dx["ids"]:
+                errors.append(f"{where}: a culture slide is not on the 626 histology list")
+    if errors:
+        raise SystemExit("slides.json is invalid:\n  " + "\n  ".join(errors))
+    # Same entity listed in several chapters: a hit marks every one of them.
+    groups: dict[str, set[int]] = defaultdict(set)
+    for it in lst:
+        groups[slide_key(it["name"])].add(it["id"])
+    same = {it["id"]: set(groups[slide_key(it["name"])]) for it in lst}
+    for ids in SLIDE_SAME:
+        for i in ids:
+            same[i] |= ids
+    data["same"] = same
+    return data
+
+
+def hit_label(q: dict) -> str:
+    return f"{q['y']}-{q['n']}"
+
+
+def slide_hits_html(hits: list[tuple[dict, dict]]) -> str:
+    out = []
+    for q, dx in sorted(hits, key=lambda h: (h[0]["y"], h[0]["n"])):
+        tip = dx.get("variant") or ""
+        title = f' title="{esc(tip)}"' if tip else ""
+        out.append(f'<span class="sl-hit"{title}>{hit_label(q)}</span>')
+    return "".join(out)
+
+
+def slide_dx_rows(groups: dict[str, list], items: dict[int, dict]) -> str:
+    def order(kv):
+        hits = kv[1]
+        return (-len({q["y"] for q, _ in hits}), -len(hits), kv[0].lower())
+    rows = []
+    for name, hits in sorted(groups.items(), key=order):
+        years = len({q["y"] for q, _ in hits})
+        variants = list(dict.fromkeys(dx["variant"] for _, dx in hits if dx["variant"]))
+        also = list(dict.fromkeys(dx["also"] for _, dx in hits if dx["also"]))
+        ids = list(dict.fromkeys(i for _, dx in hits for i in dx["ids"]))
+        listed = "".join(f'<span class="sl-item">Ch.{items[i]["ch"]} {esc(items[i]["name"])}</span>'
+                         for i in ids) or '<span class="sl-off">清單外</span>'
+        extra = ""
+        if variants:
+            extra += f'<span class="sl-sub">答案寫法：{esc("；".join(variants))}</span>'
+        if also:
+            extra += f'<span class="sl-sub">也給滿分：{esc("；".join(also))}</span>'
+        search = " ".join([name, *variants, *also, *(items[i]["name"] for i in ids)]).lower()
+        rows.append(
+            f'<tr data-s="{esc(search)}"><th scope="row">{esc(name)}{extra}</th>'
+            f'<td class="ex-num">{years}</td><td>{slide_hits_html(hits)}</td><td>{listed}</td></tr>')
+    return "".join(rows)
+
+
+def slide_dx_table(caption_id: str, groups: dict[str, list], items: dict[int, dict]) -> str:
+    return (
+        f'<div class="ex-table-wrap"><table class="ex-table sl-table sl-dx" aria-labelledby="{caption_id}">'
+        '<thead><tr><th scope="col">診斷</th><th scope="col">考過年數</th><th scope="col">年–題</th>'
+        '<th scope="col">626 項清單</th></tr></thead>'
+        f'<tbody>{slide_dx_rows(groups, items)}</tbody></table></div>')
+
+
+def slides_page(shell, slides: dict, card) -> str:
+    items = {it["id"]: it for it in slides["list"]}
+    qs = slides["questions"]
+    by_type: dict[str, dict[str, list]] = {t: defaultdict(list) for t in SLIDE_TYPES}
+    item_hits: dict[int, dict[str, list]] = defaultdict(lambda: defaultdict(list))
+    for q in qs:
+        for dx in q["dx"]:
+            by_type[q["type"]][dx["name"]].append((q, dx))
+            marked = set()
+            for i in dx["ids"]:
+                marked |= slides["same"][i]
+            for i in marked:
+                item_hits[i][q["type"]].append((q, dx))
+    n_slide = sum(1 for q in qs if q["type"] == "slide")
+    n_culture = sum(1 for q in qs if q["type"] == "culture")
+    n_photo = sum(1 for q in qs if q["type"] == "photo")
+    tested_items = sum(1 for i in items if item_hits[i].get("slide"))
+    photo_only = sum(1 for i in items if item_hits[i].get("photo") and not item_hits[i].get("slide"))
+    off_list = sum(1 for name, hits in by_type["slide"].items() if not any(dx["ids"] for _, dx in hits))
+    no_dx = sum(1 for q in qs if not q["dx"])
+    blocks = slides["_meta"]["slide_block"]
+
+    chapters: dict[int, list[dict]] = defaultdict(list)
+    for it in slides["list"]:
+        chapters[it["ch"]].append(it)
+    ch_html = []
+    for ch, its in sorted(chapters.items()):
+        rows = []
+        done = 0
+        for it in its:
+            hits = item_hits.get(it["id"], {})
+            s, p = hits.get("slide", []), hits.get("photo", [])
+            done += bool(s)
+            state = "slide" if s else ("photo" if p else "none")
+            sub = f'<span class="sl-sub">{esc(it["sub"])}</span>' if it["sub"] else ""
+            rows.append(
+                f'<tr data-s="{esc((it["name"] + " " + it["sub"]).lower())}" data-state="{state}">'
+                f'<th scope="row">{esc(it["name"])}{sub}</th>'
+                f'<td>{slide_hits_html(s) or "—"}</td><td>{slide_hits_html(p) or "—"}</td></tr>')
+        ch_html.append(
+            f'<details class="ex-part sl-ch" data-ch="{ch}"><summary>Ch.{ch} {esc(its[0]["chapter"])} '
+            f'<span class="ex-count">{len(its)} 項 · 玻片考過 {done} 項</span></summary>'
+            '<div class="ex-table-wrap"><table class="ex-table sl-table sl-list">'
+            '<thead><tr><th scope="col">清單項目</th><th scope="col">玻片題</th><th scope="col">照片題</th>'
+            f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div></details>')
+
+    culture_rows = "".join(
+        f'<tr data-s="{esc(" ".join(dx["name"] + " " + dx["also"] for dx in q["dx"]).lower())}">'
+        f'<td>{hit_label(q)}</td><td>{esc("；".join(dx["name"] for dx in q["dx"])) or "（答案為選項代號）"}</td></tr>'
+        for q in qs if q["type"] == "culture")
+    block_text = "、".join(f"{y} 年前 {n} 題" for y, n in sorted(blocks.items()))
+    body = (
+        '<p class="ex-kicker">實物測驗</p>'
+        '<h1 class="ex-h1">實物測驗：歷年考過哪些</h1>'
+        f'<p class="ex-lead">把 101–115 年實物測驗 {len(qs)} 題的標準答案逐題整理成「診斷 × 年份」，'
+        f'對到學會公告的 626 項「實物測驗（顯微鏡玻片）出題參考範圍」。其中顯微鏡玻片題 {n_slide} 題、'
+        f'真菌培養玻片 {n_culture} 題、臨床照片題 {n_photo} 題。</p>'
+        '<div class="sl-summary">'
+        f'<p><b>{len(by_type["slide"])}</b><span>玻片題考過的診斷</span></p>'
+        f'<p><b>{tested_items}</b><span>626 項中玻片題考過的項目</span></p>'
+        f'<p><b>{626 - tested_items}</b><span>玻片題從沒考過的項目</span></p></div>'
+        '<h2 class="ex-h2 ex-h2-sm">怎麼整理的</h2><ul class="ex-list sl-notes">'
+        '<li>只算標準答案給滿分的診斷。鑑別診斷清單、部分給分的答案、第二小題問的相關疾病或檢查都不算。'
+        '標準答案同時接受另一個名稱時，列在「也給滿分」。</li>'
+        f'<li>題型依各年試題本的題目文字判斷：每年前段是顯微鏡玻片題（{block_text}），'
+        '其後是臨床照片題（有些附印在題本上的病理照片）。真菌培養玻片另外列出，不對 626 項清單。</li>'
+        '<li>「年–題」如 <span class="sl-hit">109-3</span> 表示 109 年第 3 題；滑鼠移到上面可看到當年答案的寫法。</li>'
+        '<li>626 項清單裡同一個疾病出現在不同章時（例如 verruciform xanthoma），每一章都會標記。</li>'
+        '<li>113 年的實物測驗題本檔案與 114 年相同，113 年題型依答案內容推定。'
+        f'另有 {no_dx} 題的答案不是診斷（例如外用藥強度排序、光動力治療的代謝物）或只有選項代號，沒有列入。</li>'
+        '<li>只列診斷名稱與年份，不放題目原文與評分標準。</li></ul>'
+        f'<p class="ex-meta">來源：臺灣皮膚科醫學會 101–115 年度專科醫師甄審筆試實物測驗試題與標準答案、'
+        f'{_ext("https://www.derma.org.tw/specialist/index.php?id=8", "甄審筆試出題參考範圍")}。'
+        '116 年起參考書改用 McKee 第 6 版，清單章節以學會公告的清單為準。</p>'
+
+        '<div class="sl-tools" data-sl-tools hidden>'
+        '<label class="ex-search-label" for="sl-q">搜尋診斷或清單項目（英文）</label>'
+        '<input id="sl-q" class="ex-search-input" type="search" autocomplete="off" autocapitalize="off" '
+        'spellcheck="false" enterkeyhint="search" placeholder="例如 leprosy、amyloid、Rosai">'
+        '<p class="sl-status" role="status" aria-live="polite"></p></div>'
+
+        f'<section aria-labelledby="sl-slide-h"><h2 class="ex-h2 sl-h2" id="sl-slide-h">玻片題考過的診斷'
+        f'<span class="ex-count">{len(by_type["slide"])} 個</span></h2>'
+        '<p class="ex-meta">依考過的年數排序，年數相同時依題數。'
+        f'「清單外」表示 626 項清單沒有對應項目（{off_list} 個）。</p>'
+        f'{slide_dx_table("sl-slide-h", by_type["slide"], items)}</section>'
+
+        '<section aria-labelledby="sl-list-h"><h2 class="ex-h2" id="sl-list-h">626 項清單逐章對照</h2>'
+        f'<p class="ex-meta">玻片題考過 {tested_items} 項，從沒考過 {626 - tested_items} 項；'
+        f'其中 {photo_only} 項只在照片題出現過。點開各章看每一項考過的年份。</p>'
+        '<label class="ex-check sl-filter" hidden>顯示 <select class="ex-select" id="sl-state" aria-label="依考過與否篩選">'
+        '<option value="">全部項目</option><option value="slide">玻片題考過</option>'
+        '<option value="none">玻片題從沒考過</option></select></label>'
+        f'{"".join(ch_html)}</section>'
+
+        '<section aria-labelledby="sl-culture-h"><h2 class="ex-h2 sl-h2" id="sl-culture-h">真菌培養玻片'
+        f'<span class="ex-count">{n_culture} 題</span></h2>'
+        '<p class="ex-meta">培養菌落的玻片，要寫出菌名或選出菌種。</p>'
+        '<div class="ex-table-wrap"><table class="ex-table sl-table sl-culture" aria-labelledby="sl-culture-h">'
+        f'<thead><tr><th scope="col">年–題</th><th scope="col">菌種</th></tr></thead><tbody>{culture_rows}</tbody>'
+        '</table></div></section>'
+
+        f'<section aria-labelledby="sl-photo-h"><h2 class="ex-h2 sl-h2" id="sl-photo-h">照片題考過的診斷'
+        f'<span class="ex-count">{len(by_type["photo"])} 個</span></h2>'
+        '<p class="ex-meta">臨床照片、皮膚鏡與題本附圖的題目，排序方式同上。</p>'
+        f'{slide_dx_table("sl-photo-h", by_type["photo"], items)}</section>'
+        '<p class="ex-pending sl-empty" hidden>沒有符合的診斷或清單項目，請換個關鍵字。</p>'
+    )
+    title = "皮膚科專科醫師考試實物測驗考過哪些"
+    desc = (f"皮膚科專科醫師甄審實物測驗 101–115 年 {len(qs)} 題標準答案整理：玻片題考過的 "
+            f"{len(by_type['slide'])} 個診斷依年數排序，並逐章對照 626 項顯微鏡玻片出題範圍，"
+            "另列真菌培養玻片與臨床照片題。")
+    return page(shell, path="/exam/slides", title=f"{title}｜101–115 年玻片與 626 項清單 | 陳翊嘉醫師 · ChenDermatologist",
+                description=desc, og_title=title, crumbs=[("實物測驗", "/exam/slides")],
+                jsonld_type="CollectionPage", body=body, page_kind="slides", card=card)
+
+
 SEARCH_VERSION = [""]  # content hash of search-index.json, set by build()
 
 # Hidden until exam.js loads the index, so a page without JS shows no dead box.
@@ -1424,7 +1653,7 @@ def hub_page(shell, data, by_chapter, by_year, by_book, card) -> str:
         '<span class="ex-info-banner-go" aria-hidden="true">→</span></a>'
         '<h2 class="ex-h2 ex-h2-sm">目前甄審筆試出題參考範圍</h2>'
         f'<ol class="ex-refs">{refs}</ol>{NOTICE}'
-        # 考古卷 and 考點總覽 sit side by side (stacked on phones).
+        # 考古卷, 考點總覽 and 實物測驗 sit side by side (stacked on phones).
         '<div class="ex-hub-cards">'
         '<section class="ex-hub-card" aria-labelledby="hub-practice-h"><h2 class="ex-h2" id="hub-practice-h">考古卷</h2>'
         '<p class="ex-meta">選擇年份成卷，或從歷年考題隨機出題'
@@ -1435,6 +1664,11 @@ def hub_page(shell, data, by_chapter, by_year, by_book, card) -> str:
             '列出每次的考法、牽涉的章節與常見陷阱；可搜尋、依章節篩選。</p>'
             '<p class="ex-meta"><a class="ex-cta" href="/exam/concepts">看考點總覽</a></p></section>')
            if data["concepts"] else "") +
+        (('<section class="ex-hub-card" aria-labelledby="hub-slides-h"><h2 class="ex-h2" id="hub-slides-h">實物測驗</h2>'
+          f'<p class="ex-meta">101–115 年實物測驗 {len(data["slides"]["questions"])} 題的標準答案，'
+          '整理成玻片題考過的診斷與年份，並逐章對照 626 項玻片出題範圍。</p>'
+          '<p class="ex-meta"><a class="ex-cta" href="/exam/slides">看實物測驗總表</a></p></section>')
+         if data["slides"] else "") +
         '</div>'
         f'{SEARCH_BOX.format(index=f"/exam/search-index.json?v={SEARCH_VERSION[0]}")}'
         # Filled by exam.js from this device's reading places; hidden without JS or records.
@@ -1782,6 +2016,8 @@ def build(content_date: str | None = None) -> dict[str, str]:
     files["practice.html"] = practice_page(shell, data, by_year, by_chapter, len(data["mock"]), hub_card)
     files["review.html"] = review_page(shell, hub_card)
     files["info.html"] = info_page(shell, hub_card)
+    if data["slides"]:
+        files["slides.html"] = slides_page(shell, data["slides"], hub_card)
     if data["concepts"]:
         by_part: dict[int, list] = defaultdict(list)
         for c in data["concepts"]:
@@ -2036,7 +2272,31 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-more-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px 0 16px}
 .ex-more-count{font-size:12.5px;color:var(--muted)}
 .ex-more{flex:none;white-space:nowrap;border:1px solid #4d6358;border-radius:9999px;padding:6px 20px;font-size:13px;font-weight:600;background:#fff;color:#4d6358;cursor:pointer}
-.ex-hub-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:22px 0 6px}
+.ex-hub-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:22px 0 6px}
+.sl-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 6px}
+.sl-summary p{margin:0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:rgba(77,99,88,.05)}
+.sl-summary b{display:block;font-size:24px;color:#0c5159}
+.sl-summary span{font-size:12.5px;color:var(--ink-2)}
+.sl-notes{font-size:13.5px;line-height:1.8}
+.sl-tools{margin:20px 0 6px}
+.sl-tools[hidden],.sl-filter[hidden],.sl-empty[hidden],.sl-table tr[hidden],.sl-ch[hidden]{display:none}
+.sl-status{font-size:13px;color:var(--ink-2);margin:4px 0 0}
+.sl-status:empty{display:none}
+.sl-table th[scope="row"]{font-weight:600}
+.sl-dx th[scope="row"]{width:34%}
+.sl-dx td:nth-child(3){min-width:11em}
+.sl-h2 .ex-count{margin-left:8px;font-weight:400}
+@media (max-width:639px){.sl-dx thead,.sl-list thead{display:none}.sl-dx,.sl-list{border:0}.sl-dx tr,.sl-list tr{display:block;border:1px solid var(--border);border-width:1px 0 0;padding:8px 0}.sl-dx th,.sl-dx td,.sl-list th,.sl-list td{display:block;border:0;padding:2px 6px;width:auto;min-width:0}.sl-dx td:nth-child(2)::before{content:"考過年數 "}.sl-dx td:nth-child(2){text-align:left;font-size:12.5px;color:var(--ink-2)}.sl-list td:nth-child(2)::before{content:"玻片題 ";font-size:12px;color:var(--muted)}.sl-list td:nth-child(3)::before{content:"照片題 ";font-size:12px;color:var(--muted)}.sl-dx th[scope="row"],.sl-list th[scope="row"]{width:auto;background:none}}
+:root[data-theme="dark"] .sl-dx tr,:root[data-theme="dark"] .sl-list tr{border-color:#3a352c}
+.sl-sub{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
+.sl-hit{display:inline-block;white-space:nowrap;font-size:12px;line-height:1.5;padding:0 7px;margin:1px 4px 1px 0;border-radius:9999px;background:#e3ebe6;color:#24403a;font-variant-numeric:tabular-nums}
+.sl-item{display:block;font-size:12.5px}
+.sl-off{font-size:12.5px;color:var(--muted)}
+.sl-list td:not(:first-child){min-width:7em}
+.sl-filter{display:inline-flex;margin:4px 0 8px}
+:root[data-theme="dark"] .sl-summary p{border-color:#3a352c}
+:root[data-theme="dark"] .sl-summary b{color:#a4b5a8}
+:root[data-theme="dark"] .sl-hit{background:#3a352c;color:#e8e1d6}
 .ex-hub-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;padding:4px 18px 14px;background:rgba(77,99,88,.05)}
 .ex-hub-card .ex-h2{margin-top:12px}
 .ex-hub-card .ex-meta:last-child{margin-top:auto;padding-top:6px}

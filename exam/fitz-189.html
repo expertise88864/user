@@ -236,7 +236,31 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-more-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px 0 16px}
 .ex-more-count{font-size:12.5px;color:var(--muted)}
 .ex-more{flex:none;white-space:nowrap;border:1px solid #4d6358;border-radius:9999px;padding:6px 20px;font-size:13px;font-weight:600;background:#fff;color:#4d6358;cursor:pointer}
-.ex-hub-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:22px 0 6px}
+.ex-hub-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:22px 0 6px}
+.sl-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 6px}
+.sl-summary p{margin:0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:rgba(77,99,88,.05)}
+.sl-summary b{display:block;font-size:24px;color:#0c5159}
+.sl-summary span{font-size:12.5px;color:var(--ink-2)}
+.sl-notes{font-size:13.5px;line-height:1.8}
+.sl-tools{margin:20px 0 6px}
+.sl-tools[hidden],.sl-filter[hidden],.sl-empty[hidden],.sl-table tr[hidden],.sl-ch[hidden]{display:none}
+.sl-status{font-size:13px;color:var(--ink-2);margin:4px 0 0}
+.sl-status:empty{display:none}
+.sl-table th[scope="row"]{font-weight:600}
+.sl-dx th[scope="row"]{width:34%}
+.sl-dx td:nth-child(3){min-width:11em}
+.sl-h2 .ex-count{margin-left:8px;font-weight:400}
+@media (max-width:639px){.sl-dx thead,.sl-list thead{display:none}.sl-dx,.sl-list{border:0}.sl-dx tr,.sl-list tr{display:block;border:1px solid var(--border);border-width:1px 0 0;padding:8px 0}.sl-dx th,.sl-dx td,.sl-list th,.sl-list td{display:block;border:0;padding:2px 6px;width:auto;min-width:0}.sl-dx td:nth-child(2)::before{content:"考過年數 "}.sl-dx td:nth-child(2){text-align:left;font-size:12.5px;color:var(--ink-2)}.sl-list td:nth-child(2)::before{content:"玻片題 ";font-size:12px;color:var(--muted)}.sl-list td:nth-child(3)::before{content:"照片題 ";font-size:12px;color:var(--muted)}.sl-dx th[scope="row"],.sl-list th[scope="row"]{width:auto;background:none}}
+:root[data-theme="dark"] .sl-dx tr,:root[data-theme="dark"] .sl-list tr{border-color:#3a352c}
+.sl-sub{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
+.sl-hit{display:inline-block;white-space:nowrap;font-size:12px;line-height:1.5;padding:0 7px;margin:1px 4px 1px 0;border-radius:9999px;background:#e3ebe6;color:#24403a;font-variant-numeric:tabular-nums}
+.sl-item{display:block;font-size:12.5px}
+.sl-off{font-size:12.5px;color:var(--muted)}
+.sl-list td:not(:first-child){min-width:7em}
+.sl-filter{display:inline-flex;margin:4px 0 8px}
+:root[data-theme="dark"] .sl-summary p{border-color:#3a352c}
+:root[data-theme="dark"] .sl-summary b{color:#a4b5a8}
+:root[data-theme="dark"] .sl-hit{background:#3a352c;color:#e8e1d6}
 .ex-hub-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;padding:4px 18px 14px;background:rgba(77,99,88,.05)}
 .ex-hub-card .ex-h2{margin-top:12px}
 .ex-hub-card .ex-meta:last-child{margin-top:auto;padding-top:6px}
@@ -716,5 +740,5 @@ if (yr) yr.textContent = new Date().getFullYear();
 });</script>
 <!-- dn-spec-rules -->
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/blog/*"},{"not":{"href_matches":"/admin*"}},{"not":{"selector_matches":"[data-no-prerender]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"conservative"}]}</script>
-<script src="/exam/exam.js?v=cb949a32fa" defer></script>
+<script src="/exam/exam.js?v=94a881a40e" defer></script>
 </body></html>

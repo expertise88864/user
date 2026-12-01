@@ -1,7 +1,7 @@
 {
  "/exam": {
-  "hash": "2a3f0a5771d02d99",
-  "modified": "2026-11-18",
+  "hash": "303d1675c4bae37b",
+  "modified": "2026-12-01",
   "published": "2026-10-15"
  },
  "/exam/concepts": {
@@ -1273,6 +1273,11 @@
   "hash": "31dd5f9cc34b37ae",
   "modified": "2026-10-17",
   "published": "2026-10-15"
+ },
+ "/exam/slides": {
+  "hash": "f3b84f4c45d992c9",
+  "modified": "2026-12-01",
+  "published": "2026-12-01"
  },
  "/exam/year-101": {
   "hash": "6c58d2de72d0335c",

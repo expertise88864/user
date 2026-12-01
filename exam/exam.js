@@ -1488,6 +1488,57 @@
       rows.forEach(function (row) { tbody.appendChild(row); });
     });
   }
+  // /exam/slides: one search box filters every table on the page; the select
+  // narrows the 626-item list to items the slide questions did or did not ask.
+  function initSlides(tools) {
+    var input = document.getElementById('sl-q');
+    var state = document.getElementById('sl-state');
+    var status = tools.querySelector('.sl-status');
+    var empty = document.querySelector('.sl-empty');
+    var filter = document.querySelector('.sl-filter');
+    var rows = Array.prototype.slice.call(document.querySelectorAll('.sl-table tr[data-s]'));
+    var chapters = Array.prototype.slice.call(document.querySelectorAll('.sl-ch'));
+    tools.hidden = false;
+    if (filter) filter.hidden = false;
+    function apply() {
+      var terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      var want = state ? state.value : '';
+      var shown = { dx: 0, list: 0, culture: 0, photo: 0 };
+      rows.forEach(function (tr) {
+        var text = tr.getAttribute('data-s');
+        var ok = terms.every(function (t) { return text.indexOf(t) !== -1; });
+        var inList = !!tr.closest('.sl-list');
+        if (ok && inList && want) {
+          var tested = tr.getAttribute('data-state') === 'slide';
+          ok = want === 'slide' ? tested : !tested;
+        }
+        tr.hidden = !ok;
+        if (!ok) return;
+        if (inList) shown.list += 1;
+        else if (tr.closest('[aria-labelledby="sl-photo-h"]')) shown.photo += 1;
+        else if (tr.closest('.sl-culture')) shown.culture += 1;
+        else shown.dx += 1;
+      });
+      var narrowed = terms.length > 0 || !!want;
+      chapters.forEach(function (d) {
+        var any = !!d.querySelector('tr[data-s]:not([hidden])');
+        d.hidden = narrowed && !any;
+        if (terms.length && any) { d.open = true; d.setAttribute('data-sl-opened', ''); }
+        else if (!terms.length && d.hasAttribute('data-sl-opened')) {
+          d.open = false; d.removeAttribute('data-sl-opened');
+        }
+      });
+      var total = shown.dx + shown.list + shown.culture + shown.photo;
+      status.textContent = narrowed
+        ? '符合：玻片題診斷 ' + shown.dx + ' 個、清單項目 ' + shown.list + ' 項、真菌玻片 ' + shown.culture + ' 題、照片題診斷 ' + shown.photo + ' 個'
+        : '';
+      if (empty) empty.hidden = !(narrowed && total === 0);
+    }
+    input.addEventListener('input', apply);
+    if (state) state.addEventListener('change', apply);
+    apply();
+  }
+
   function initProgress() {
     var summaryEl = document.getElementById('ex-progress-summary');
     if (!storageWorks()) {
@@ -2371,6 +2422,8 @@
     var list = document.getElementById('ex-review-list');
     if (list) renderReview(list);
     if (document.querySelector('.ex-progress')) initProgress();
+    var slideTools = document.querySelector('[data-sl-tools]');
+    if (slideTools) initSlides(slideTools);
     document.querySelectorAll('.ex-anki').forEach(function (btn) {
       btn.addEventListener('click', function () {
         examData().then(function (data) {

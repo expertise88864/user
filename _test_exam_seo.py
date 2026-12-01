@@ -218,6 +218,32 @@ class BuildTests(unittest.TestCase):
                          | {"hub", "concepts", "mckee", "kantor"})
 
 
+    def test_slides_page_lists_every_item_once_and_counts_slide_hits(self):
+        html = self.files["slides.html"]
+        slides = self.data["slides"]
+        names = re.findall(r'<table class="ex-table sl-table sl-list">.*?</table>', html, re.S)
+        rows = [r for t in names for r in re.findall(r'<tr data-s=', t)]
+        self.assertEqual(len(rows), 626)
+        self.assertEqual(len(re.findall(r'<details class="ex-part sl-ch"', html)),
+                         len({it["ch"] for it in slides["list"]}))
+        # 109-3 (leprosy, slide block) marks the leprosy row; 115-17 (measles) is a photo question.
+        leprosy = re.search(r'data-state="slide"><th scope="row">Leprosy<.*?</tr>', html, re.S).group(0)
+        self.assertIn('>109-3<', leprosy)
+        self.assertIn('Measles', html.split('id="sl-photo-h"')[1])
+        self.assertNotIn('Measles', html.split('id="sl-photo-h"')[0].split('id="sl-slide-h"')[1])
+        self.assertIn('href="/exam/slides"', self.files["index.html"])
+
+    def test_slides_validation_rejects_a_photo_question_in_the_slide_block(self):
+        data = json.loads(gen.SLIDES_PATH.read_text(encoding="utf-8"))
+        data["questions"][1]["type"] = "photo"   # 101-2, inside 101's slide block
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp) / "slides.json"
+            bad.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            with patch.object(gen, "SLIDES_PATH", bad), self.assertRaises(SystemExit) as caught:
+                gen.load_slides()
+        self.assertIn("101-2: photo question inside the year's slide block", str(caught.exception))
+
+
 class CommittedOutputTests(unittest.TestCase):
     def test_sitemap_lastmod_is_each_pages_date_modified(self):
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")

@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://chendermatologist.com/exam</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/exam"/>
@@ -2111,6 +2111,14 @@
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/exam/review"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/exam/review"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/exam/slides</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/exam/slides"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/exam/slides"/>
   </url>
   <url>
     <loc>https://chendermatologist.com/exam/year-101</loc>
