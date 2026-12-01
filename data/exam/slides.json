@@ -4631,17 +4631,7 @@
    "y": 101,
    "n": 15,
    "type": "slide",
-   "dx": [
-    {
-     "name": "Pemphigus foliaceus",
-     "ids": [
-      29
-     ],
-     "variant": "",
-     "also": "pemphigus erythematosus, IgA pemphigus",
-     "note": "鑑別診斷題（寫出兩個）"
-    }
-   ]
+   "dx": []
   },
   {
    "y": 101,
@@ -4711,15 +4701,7 @@
    "y": 101,
    "n": 19,
    "type": "photo",
-   "dx": [
-    {
-     "name": "Scarlet fever",
-     "ids": [],
-     "variant": "",
-     "also": "Kawasaki disease (strawberry tongue)",
-     "note": ""
-    }
-   ]
+   "dx": []
   },
   {
    "y": 101,
@@ -5238,17 +5220,7 @@
    "y": 102,
    "n": 25,
    "type": "photo",
-   "dx": [
-    {
-     "name": "Hand, foot and mouth disease",
-     "ids": [
-      298
-     ],
-     "variant": "",
-     "also": "",
-     "note": ""
-    }
-   ]
+   "dx": []
   },
   {
    "y": 103,
@@ -6835,12 +6807,10 @@
    "dx": [
     {
      "name": "Birt-Hogg-Dube syndrome",
-     "ids": [
-      492
-     ],
-     "variant": "fibrofolliculoma",
+     "ids": [],
+     "variant": "",
      "also": "",
-     "note": ""
+     "note": "只寫 fibrofolliculoma 給部分分數"
     }
    ]
   },
@@ -8241,15 +8211,7 @@
    "y": 108,
    "n": 37,
    "type": "photo",
-   "dx": [
-    {
-     "name": "Flagellate erythema",
-     "ids": [],
-     "variant": "",
-     "also": "shiitake dermatitis, bleomycin, jellyfish, urticaria, adult-onset Still's disease, dermatomyositis",
-     "note": ""
-    }
-   ]
+   "dx": []
   },
   {
    "y": 108,
@@ -8579,17 +8541,7 @@
    "y": 109,
    "n": 19,
    "type": "photo",
-   "dx": [
-    {
-     "name": "Tinea capitis",
-     "ids": [
-      324
-     ],
-     "variant": "",
-     "also": "",
-     "note": "伍氏燈；答致病菌（Microsporum 等）"
-    }
-   ]
+   "dx": []
   },
   {
    "y": 109,
@@ -11826,17 +11778,7 @@
    "y": 114,
    "n": 28,
    "type": "photo",
-   "dx": [
-    {
-     "name": "Merkel cell carcinoma",
-     "ids": [
-      408
-     ],
-     "variant": "",
-     "also": "",
-     "note": "答案是病因：Merkel cell polyomavirus、日光（UV）"
-    }
-   ]
+   "dx": []
   },
   {
    "y": 114,
@@ -12512,13 +12454,11 @@
    "type": "photo",
    "dx": [
     {
-     "name": "Pilar leiomyoma",
-     "ids": [
-      590
-     ],
-     "variant": "Reed syndrome (HLRCC)",
-     "also": "",
-     "note": "題目問症候群"
+     "name": "Reed syndrome",
+     "ids": [],
+     "variant": "",
+     "also": "hereditary leiomyomatosis and renal cell cancer",
+     "note": "皮膚病灶為 pilar leiomyoma；第二小題：renal cell carcinoma"
     }
    ]
   },

@@ -246,8 +246,16 @@ class BuildTests(unittest.TestCase):
         culture = html.split('id="sl-culture-h"')[1].split('id="sl-photo-h"')[0]
         self.assertIn("Trichophyton interdigitale<span class=\"sl-sub\">也給滿分：Trichophyton mentagrophytes", culture)
         # Context notes are labelled 附註, never shown as the answer's wording.
-        pf = re.search(r'<th scope="row">Pemphigus foliaceus.*?</tr>', slide, re.S).group(0)
-        self.assertIn("附註：鑑別診斷題（寫出兩個）（101-15）", pf)
+        # Questions whose full-credit answer is not the lesion's diagnosis count nowhere:
+        # 101-15 (differential list) and 114-28 (etiology).
+        self.assertNotIn(">101-15<", html)
+        self.assertNotIn(">114-28<", html)
+        self.assertRegex(html, r'data-state="(none|photo)"><th scope="row">Pemphigus foliaceus<')
+        # 115-33 asks for the syndrome; the lesion's list item is not credited.
+        self.assertIn('<th scope="row">Reed syndrome', html.split('id="sl-photo-h"')[1])
+        leio = re.search(r'<th scope="row">Pilar leiomyoma<.*?</tr>', html, re.S).group(0)
+        self.assertNotIn("115-33", leio)
+        self.assertIn("皮膚鏡（103-19、106-31）", html)
         self.assertNotIn("答案寫法：differential", html)
         self.assertNotIn("答案寫法：dermoscopy", html)
 
