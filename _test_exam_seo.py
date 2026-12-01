@@ -7,6 +7,7 @@ Runs against the committed generator output and against in-memory rebuilds
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import io
 import json
 import re
@@ -273,6 +274,48 @@ class BuildTests(unittest.TestCase):
             with patch.object(gen, "SLIDES_PATH", bad), self.assertRaises(SystemExit) as caught:
                 gen.load_slides()
         self.assertIn("101-2: photo question inside the year's slide block", str(caught.exception))
+
+    def test_slide_cards_open_from_their_diagnosis_row(self):
+        cards = self.data["slide_cards"]
+        self.assertGreaterEqual(len(cards), 10)
+        page = self.files["slides.html"]
+        served = json.loads(self.files["slide-cards.json"])
+        buttons = re.findall(r'class="sl-card-btn" data-card="([^"]+)"', page)
+        self.assertEqual(sorted(buttons), sorted(served))
+        self.assertEqual(len(buttons), len(cards))
+        # Buttons sit only in the slide-diagnosis table, whose data-cards URL carries the file's hash.
+        slide_table = page.split('id="sl-slide-h"', 1)[1].split("</table>", 1)[0]
+        self.assertEqual(len(re.findall(r"sl-card-btn", slide_table)), len(cards))
+        digest = hashlib.sha256(self.files["slide-cards.json"].encode("utf-8")).hexdigest()[:10]
+        self.assertIn(f'data-cards="/exam/slide-cards.json?v={digest}"', slide_table)
+        leprosy = served["leprosy"]
+        self.assertIn("<h4>低倍</h4>", leprosy)
+        self.assertIn("McKee 5e p.", leprosy)
+        self.assertIn('href="/exam/year-110#q-110-37"', leprosy)
+        self.assertIn("pathologyoutlines.com/topic/skinnontumorleprosy.html", leprosy)
+        self.assertIn("<em>Mycobacterium leprae</em>", leprosy)
+        for html_ in served.values():
+            self.assertNotRegex(re.sub(r"</?(em|b|h4|ul|li|div|p|span|a)\b[^>]*>", "", html_), r"[<>]")
+
+    def test_slide_card_validation_rejects_unsourced_or_unknown_cards(self):
+        data = json.loads(gen.SLIDE_CARDS_PATH.read_text(encoding="utf-8"))
+        good = data["cards"][0]
+        bad_cards = [
+            (dict(good, name="Not a slide diagnosis"), "not a slide diagnosis"),
+            (dict(good, low=[{"t": "沒有頁碼的敘述", "refs": []}]), "has no McKee page"),
+            (dict(good, high=[{"t": "<script>x</script>", "refs": [["M", "1"]]}]), "markup other than"),
+            (dict(good, links=[{"site": "DermNet", "url": "https://example.com/x"}]), "link must be"),
+            (dict(good, mcq=[{"id": "999-01", "topic": "x"}]), "unknown MCQ"),
+        ]
+        slides = gen.load_slides()
+        qids = {q["id"] for q in self.data["questions"]}
+        for card, message in bad_cards:
+            with tempfile.TemporaryDirectory() as tmp:
+                bad = Path(tmp) / "slide_cards.json"
+                bad.write_text(json.dumps({"cards": [card]}, ensure_ascii=False), encoding="utf-8")
+                with patch.object(gen, "SLIDE_CARDS_PATH", bad), self.assertRaises(SystemExit) as caught:
+                    gen.load_slide_cards(slides, qids)
+            self.assertIn(message, str(caught.exception))
 
 
 class CommittedOutputTests(unittest.TestCase):

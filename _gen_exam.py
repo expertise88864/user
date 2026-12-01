@@ -135,12 +135,14 @@ def load() -> dict:
     errors = validate_mock(mock, chapters)
     if errors:
         raise SystemExit("mock.json is invalid:\n  " + "\n  ".join(errors))
+    slides = load_slides()
     return {"questions": questions, "tags": tags, "explanations": explanations,
             "chapters": chapters, "notes": notes, "links": links, "aliases": aliases,
             "zh_titles": zh_titles,
             "timemachine": timemachine, "mock": mock["questions"],
             "concepts": concept_data["concepts"], "concept_rule": concept_data["_meta"]["rule"],
-            "slides": load_slides(),
+            "slides": slides,
+            "slide_cards": load_slide_cards(slides, qids),
             "qmap": {q["id"]: q for q in questions}}
 
 
@@ -1413,6 +1415,93 @@ def load_slides() -> dict | None:
     return data
 
 
+SLIDE_CARDS_PATH = DATA / "slide_cards.json"
+# Study-card fields in display order; the first five are required.
+CARD_FIELDS = (("low", "低倍"), ("high", "高倍"), ("stains", "特殊染色／IHC"),
+               ("ddx", "長得像、怎麼分"), ("assoc", "課本關聯"), ("forms", "考過的型別"))
+CARD_LINKS = {"PathologyOutlines": "https://www.pathologyoutlines.com/topic/",
+              "DermNet": "https://dermnetnz.org/topics/"}
+CARD_NONE = "課本未提及"
+
+
+def card_slug(name: str) -> str:
+    return slide_key(name).replace(" ", "-")
+
+
+def card_text(text: str) -> str:
+    """Escape a bullet, then restore the only markup cards may use: <em> and <b>."""
+    return re.sub(r"&lt;(/?)(em|b)&gt;", r"<\1\2>", esc(text))
+
+
+def load_slide_cards(slides: dict | None, qids: set[str]) -> dict[str, dict]:
+    """data/exam/slide_cards.json: one study card per slide diagnosis, keyed by its name."""
+    if slides is None or not SLIDE_CARDS_PATH.exists():
+        return {}
+    cards = json.loads(SLIDE_CARDS_PATH.read_text(encoding="utf-8"))["cards"]
+    names = {dx["name"] for q in slides["questions"] if q["type"] == "slide" for dx in q["dx"]}
+    out: dict[str, dict] = {}
+    errors = []
+    for c in cards:
+        name = c.get("name", "")
+        if name not in names:
+            errors.append(f"{name!r}: not a slide diagnosis in slides.json")
+        if name in out:
+            errors.append(f"{name!r}: duplicate card")
+        if not isinstance(c.get("zh"), str) or not c["zh"].strip():
+            errors.append(f"{name!r}: missing zh name")
+        for i, (field, _) in enumerate(CARD_FIELDS):
+            bullets = c.get(field, [] if i >= 5 else None)
+            if not isinstance(bullets, list) or (i < 5 and not bullets):
+                errors.append(f"{name!r}: {field} must be a non-empty list")
+                continue
+            for b in bullets:
+                text, refs = b.get("t"), b.get("refs")
+                if not isinstance(text, str) or not text.strip() or not isinstance(refs, list):
+                    errors.append(f"{name!r}: {field} bullet needs text and refs")
+                    continue
+                # "<1 cm" and ">6 個月" are fine (escaped on output); any other tag is not.
+                if re.search(r"<\s*/?\s*[A-Za-z!?]", re.sub(r"</?(em|b)>", "", text)):
+                    errors.append(f"{name!r}: {field} uses markup other than <em>/<b>: {text[:40]}")
+                if not refs and text != CARD_NONE:
+                    errors.append(f"{name!r}: {field} bullet has no McKee page: {text[:40]}")
+                if any(not (isinstance(r, list) and len(r) == 2 and r[0] == "M"
+                            and isinstance(r[1], str) and r[1].isdigit()) for r in refs):
+                    errors.append(f"{name!r}: {field} refs must be [\"M\", \"<page>\"]")
+        for m in c.get("mcq", []):
+            if m.get("id") not in qids or not str(m.get("topic", "")).strip():
+                errors.append(f"{name!r}: unknown MCQ {m.get('id')} or empty topic")
+        for link in c.get("links", []):
+            prefix = CARD_LINKS.get(link.get("site"))
+            if not prefix or not str(link.get("url", "")).startswith(prefix):
+                errors.append(f"{name!r}: link must be a PathologyOutlines or DermNet topic page: {link}")
+        out[name] = c
+    slugs = Counter(card_slug(n) for n in out)
+    errors += [f"{s!r}: two cards share one anchor" for s, k in slugs.items() if k > 1]
+    if errors:
+        raise SystemExit("slide_cards.json is invalid:\n  " + "\n  ".join(errors))
+    return out
+
+
+def slide_card_html(c: dict) -> str:
+    def refs(rs: list) -> str:
+        return f' <span class="sl-ref">McKee 5e p.{", ".join(p for _, p in rs)}</span>' if rs else ""
+    rows = []
+    for field, label in CARD_FIELDS:
+        if c.get(field):
+            lis = "".join(f"<li>{card_text(b['t'])}{refs(b['refs'])}</li>" for b in c[field])
+            rows.append(f'<div class="sl-card-f"><h4>{label}</h4><ul>{lis}</ul></div>')
+    if c.get("mcq"):
+        lis = "".join(f'<li><a href="/exam/year-{m["id"].split("-")[0]}#q-{m["id"]}">{m["id"]}</a> '
+                      f'{esc(m["topic"])}</li>' for m in sorted(c["mcq"], key=lambda m: m["id"]))
+        rows.append(f'<div class="sl-card-f"><h4>選擇題也考過</h4><ul>{lis}</ul></div>')
+    pages = sorted({int(p) for field, _ in CARD_FIELDS for b in c.get(field, []) for _, p in b["refs"]})
+    links = " · ".join(_ext(esc(link["url"]), esc(link["site"])) for link in c.get("links", []))
+    return (f'<div class="sl-card"><p class="sl-card-h">{esc(c["name"])} <span>{esc(c["zh"])}</span></p>'
+            f'{"".join(rows)}<p class="sl-card-foot">'
+            + (f"<span>看圖：{links}</span>" if links else "")
+            + f'<span class="sl-card-src">依 McKee 5e 整理：p.{", ".join(map(str, pages))}</span></p></div>')
+
+
 def hit_label(q: dict) -> str:
     return f"{q['y']}-{q['n']}"
 
@@ -1446,7 +1535,8 @@ def per_hit(hits: list[tuple[dict, dict]], field: str) -> list[tuple[str, list[s
     return list(seen.items())
 
 
-def slide_dx_rows(groups: dict[str, list], items: dict[int, dict], same: dict[int, set]) -> str:
+def slide_dx_rows(groups: dict[str, list], items: dict[int, dict], same: dict[int, set],
+                  cards: dict[str, dict] | None = None) -> str:
     def order(kv):
         hits = kv[1]
         return (-len({q["y"] for q, _ in hits}), -len(hits), kv[0].lower())
@@ -1466,21 +1556,27 @@ def slide_dx_rows(groups: dict[str, list], items: dict[int, dict], same: dict[in
                 extra += f'<span class="sl-sub">{label}：{esc(shown)}</span>'
                 texts += [v for v, _ in values]
         search = " ".join([name, *texts, *(items[i]["name"] for i in ids)]).lower()
+        if cards and name in cards:
+            # Hidden until exam.js can load the card; the card text sits in slide-cards.json.
+            extra += (f'<button type="button" class="sl-card-btn" data-card="{card_slug(name)}" '
+                      'aria-expanded="false" hidden>重點卡</button>')
         rows.append(
             f'<tr data-s="{esc(search)}"><th scope="row">{esc(name)}{extra}</th>'
             f'<td class="ex-num">{years}</td><td>{slide_hits_html(hits)}</td><td>{listed}</td></tr>')
     return "".join(rows)
 
 
-def slide_dx_table(caption_id: str, groups: dict[str, list], items: dict[int, dict], same: dict[int, set]) -> str:
+def slide_dx_table(caption_id: str, groups: dict[str, list], items: dict[int, dict], same: dict[int, set],
+                   cards: dict[str, dict] | None = None, cards_url: str = "") -> str:
+    attr = f' data-cards="{esc(cards_url)}"' if cards and cards_url else ""
     return (
-        f'<div class="ex-table-wrap"><table class="ex-table sl-table sl-dx" aria-labelledby="{caption_id}">'
+        f'<div class="ex-table-wrap"><table class="ex-table sl-table sl-dx" aria-labelledby="{caption_id}"{attr}>'
         '<thead><tr><th scope="col">診斷</th><th scope="col">考過年數</th><th scope="col">年–題</th>'
         '<th scope="col">626 項清單</th></tr></thead>'
-        f'<tbody>{slide_dx_rows(groups, items, same)}</tbody></table></div>')
+        f'<tbody>{slide_dx_rows(groups, items, same, cards)}</tbody></table></div>')
 
 
-def slides_page(shell, slides: dict, card) -> str:
+def slides_page(shell, slides: dict, card, cards: dict[str, dict] | None = None, cards_url: str = "") -> str:
     items = {it["id"]: it for it in slides["list"]}
     qs = slides["questions"]
     by_type: dict[str, dict[str, list]] = {t: defaultdict(list) for t in SLIDE_TYPES}
@@ -1557,7 +1653,11 @@ def slides_page(shell, slides: dict, card) -> str:
         '<li>113 年的實物測驗題本檔案與 114 年相同，113 年題型依答案內容推定。'
         f'另有 {no_dx} 題的滿分答案不是病灶的診斷（例如鑑別診斷清單、病因或致病菌、外用藥強度排序），'
         '或只有選項代號，沒有列入；這些題目也不算在任何清單項目。</li>'
-        '<li>只列診斷名稱與年份，不放題目原文與評分標準。</li></ul>'
+        '<li>只列診斷名稱與年份，不放題目原文與評分標準。</li>'
+        + (f'<li>玻片題診斷表的每一列可點「重點卡」，展開低倍、高倍、特殊染色／IHC、長得像的疾病與怎麼分。'
+           f"內容依 McKee's Pathology of the Skin 5th Edition 整理，每一點標頁碼（目前 {len(cards)} 張）；"
+           '看圖請點卡片下方的 PathologyOutlines 或 DermNet 連結。</li>' if cards else '')
+        + '</ul>'
         f'<p class="ex-meta">來源：臺灣皮膚科醫學會 101–115 年度專科醫師甄審筆試實物測驗試題與標準答案、'
         f'{_ext("https://www.derma.org.tw/specialist/index.php?id=8", "甄審筆試出題參考範圍")}。'
         '116 年起參考書改用 McKee 第 6 版，清單章節以學會公告的清單為準。</p>'
@@ -1572,7 +1672,7 @@ def slides_page(shell, slides: dict, card) -> str:
         f'<span class="ex-count">{len(by_type["slide"])} 個</span></h2>'
         '<p class="ex-meta">依考過的年數排序，年數相同時依題數。'
         f'「清單外」表示 626 項清單沒有對應項目（{off_list} 個）。</p>'
-        f'{slide_dx_table("sl-slide-h", by_type["slide"], items, slides["same"])}</section>'
+        f'{slide_dx_table("sl-slide-h", by_type["slide"], items, slides["same"], cards, cards_url)}</section>'
 
         '<section aria-labelledby="sl-list-h"><h2 class="ex-h2" id="sl-list-h">626 項清單逐章對照</h2>'
         f'<p class="ex-meta">玻片題考過 {tested_items} 項，從沒考過 {626 - tested_items} 項；'
@@ -2048,7 +2148,13 @@ def build(content_date: str | None = None) -> dict[str, str]:
     files["review.html"] = review_page(shell, hub_card)
     files["info.html"] = info_page(shell, hub_card)
     if data["slides"]:
-        files["slides.html"] = slides_page(shell, data["slides"], hub_card)
+        cards_url = ""
+        if data["slide_cards"]:
+            cards_json = json.dumps({card_slug(n): slide_card_html(c) for n, c in sorted(data["slide_cards"].items())},
+                                    ensure_ascii=False, separators=(",", ":")) + "\n"
+            cards_url = f"/exam/slide-cards.json?v={hashlib.sha256(cards_json.encode('utf-8')).hexdigest()[:10]}"
+            files["slide-cards.json"] = cards_json
+        files["slides.html"] = slides_page(shell, data["slides"], hub_card, data["slide_cards"], cards_url)
     if data["concepts"]:
         by_part: dict[int, list] = defaultdict(list)
         for c in data["concepts"]:
@@ -2317,7 +2423,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .sl-dx th[scope="row"]{width:34%}
 .sl-dx td:nth-child(3){min-width:11em}
 .sl-h2 .ex-count{margin-left:8px;font-weight:400}
-@media (max-width:639px){.sl-dx thead,.sl-list thead{display:none}.sl-dx,.sl-list{border:0}.sl-dx tr,.sl-list tr{display:block;border:1px solid var(--border);border-width:1px 0 0;padding:8px 0}.sl-dx th,.sl-dx td,.sl-list th,.sl-list td{display:block;border:0;padding:2px 6px;width:auto;min-width:0}.sl-dx td:nth-child(2)::before{content:"考過年數 "}.sl-dx td:nth-child(2){text-align:left;font-size:12.5px;color:var(--ink-2)}.sl-list td:nth-child(2)::before{content:"玻片題 ";font-size:12px;color:var(--muted)}.sl-list td:nth-child(3)::before{content:"照片題 ";font-size:12px;color:var(--muted)}.sl-dx th[scope="row"],.sl-list th[scope="row"]{width:auto;background:none}}
+@media (max-width:639px){.sl-dx thead,.sl-list thead{display:none}.sl-dx,.sl-list{border:0}.sl-dx tr,.sl-list tr{display:block;border:1px solid var(--border);border-width:1px 0 0;padding:8px 0}.sl-dx th,.sl-dx td,.sl-list th,.sl-list td{display:block;border:0;padding:2px 6px;width:auto;min-width:0}.sl-dx td:nth-child(2)::before{content:"考過年數 "}.sl-dx td:nth-child(2){text-align:left;font-size:12.5px;color:var(--ink-2)}.sl-list td:nth-child(2)::before{content:"玻片題 ";font-size:12px;color:var(--muted)}.sl-list td:nth-child(3)::before{content:"照片題 ";font-size:12px;color:var(--muted)}.sl-dx th[scope="row"],.sl-list th[scope="row"]{width:auto;background:none}.sl-dx .sl-card-row>td{padding:10px 8px}.sl-card-row .sl-card-f{grid-template-columns:1fr}}
 :root[data-theme="dark"] .sl-dx tr,:root[data-theme="dark"] .sl-list tr{border-color:#3a352c}
 .sl-sub{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
 .sl-hit{display:inline-block;white-space:nowrap;font-size:12px;line-height:1.5;padding:0 7px;margin:1px 4px 1px 0;border-radius:9999px;background:#e3ebe6;color:#24403a;font-variant-numeric:tabular-nums}
@@ -2325,9 +2431,29 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .sl-off{font-size:12.5px;color:var(--muted)}
 .sl-list td:not(:first-child){min-width:7em}
 .sl-filter{display:inline-flex;margin:4px 0 8px}
+.sl-card-btn{display:block;margin:6px 0 0;font:inherit;font-size:12.5px;font-weight:600;line-height:1.4;padding:3px 12px;border:1px solid #0c5159;border-radius:9999px;background:#fff;color:#0c5159;cursor:pointer}
+.sl-card-btn[aria-expanded="true"]{background:#0c5159;color:#fff}
+.sl-card-btn[hidden]{display:none}
+.sl-card-row>td{background:rgba(77,99,88,.05);padding:12px 14px}
+.sl-card-h{margin:0 0 4px;font-weight:700;font-size:15px}
+.sl-card-h span{font-weight:600;color:var(--ink-2);margin-left:4px}
+.sl-card-f{display:grid;grid-template-columns:7.5em 1fr;gap:2px 12px;border-top:1px solid var(--line);padding:6px 0}
+.sl-card-f h4{margin:0;font-size:13px;color:#0c5159}
+.sl-card-f ul{margin:0;padding-left:1.1em}
+.sl-card-f li{margin:0 0 2px}
+.sl-ref{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.sl-card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-top:1px solid var(--line);margin:0;padding-top:6px;font-size:12.5px}
+.sl-card-src{color:var(--muted)}
+.sl-card-err{margin:0;color:#9a3412;font-size:13px}
 :root[data-theme="dark"] .sl-summary p{border-color:#3a352c}
 :root[data-theme="dark"] .sl-summary b{color:#a4b5a8}
 :root[data-theme="dark"] .sl-hit{background:#3a352c;color:#e8e1d6}
+:root[data-theme="dark"] .sl-card-btn{background:transparent;border-color:#a4b5a8;color:#a4b5a8}
+:root[data-theme="dark"] .sl-card-btn[aria-expanded="true"]{background:#a4b5a8;color:#1d1b17}
+:root[data-theme="dark"] .sl-card-row>td{background:rgba(164,181,168,.06)}
+:root[data-theme="dark"] .sl-card-f,:root[data-theme="dark"] .sl-card-foot{border-color:#3a352c}
+:root[data-theme="dark"] .sl-card-f h4{color:#a4b5a8}
+:root[data-theme="dark"] .sl-card-err{color:#fdba74}
 .ex-hub-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;padding:4px 18px 14px;background:rgba(77,99,88,.05)}
 .ex-hub-card .ex-h2{margin-top:12px}
 .ex-hub-card .ex-meta:last-child{margin-top:auto;padding-top:6px}

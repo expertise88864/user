@@ -1513,6 +1513,12 @@
           ok = want === 'slide' ? tested : !tested;
         }
         tr.hidden = !ok;
+        // A study card (or its load error) follows its diagnosis row in and out of the filter.
+        var btn = tr.querySelector('.sl-card-btn');
+        for (var extra = tr.nextElementSibling; extra && !extra.hasAttribute('data-s'); extra = extra.nextElementSibling) {
+          extra.hidden = !ok || (extra.classList.contains('sl-card-row') &&
+                                 !(btn && btn.getAttribute('aria-expanded') === 'true'));
+        }
         if (!ok) return;
         if (inList) shown.list += 1;
         else if (tr.closest('[aria-labelledby="sl-photo-h"]')) shown.photo += 1;
@@ -1540,6 +1546,73 @@
     input.addEventListener('input', apply);
     if (state) state.addEventListener('change', apply);
     apply();
+  }
+
+  // 重點卡 on /exam/slides: the card text is fetched once from slide-cards.json
+  // and shown in a row under the diagnosis.
+  function initSlideCards(table) {
+    var url = table.getAttribute('data-cards');
+    var loading = null;
+    function cards() {
+      if (!loading) {
+        loading = fetch(url).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        });
+        loading.catch(function () { loading = null; });  // let a later click retry
+      }
+      return loading;
+    }
+    table.querySelectorAll('.sl-card-btn').forEach(function (btn) {
+      var slug = btn.getAttribute('data-card');
+      var tr = btn.closest('tr');
+      var cols = tr.children.length;
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        var row = document.getElementById('card-' + slug);
+        if (btn.getAttribute('aria-expanded') === 'true') {
+          btn.setAttribute('aria-expanded', 'false');
+          if (row) row.hidden = true;
+          return;
+        }
+        if (row) {
+          row.hidden = false;
+          btn.setAttribute('aria-expanded', 'true');
+          return;
+        }
+        btn.disabled = true;
+        row = document.createElement('tr');
+        row.className = 'sl-card-row';
+        row.id = 'card-' + slug;
+        var td = document.createElement('td');
+        td.colSpan = cols;
+        row.appendChild(td);
+        cards().then(function (data) {
+          if (!data[slug]) throw new Error('missing card');
+          td.innerHTML = data[slug];
+          row.hidden = tr.hidden;  // the filter may have hidden the diagnosis while the card loaded
+          tr.parentNode.insertBefore(row, tr.nextSibling);
+          btn.setAttribute('aria-controls', row.id);
+          btn.setAttribute('aria-expanded', 'true');
+        }).catch(function () {
+          var old = tr.parentNode.querySelector('.sl-card-err-row[data-for="' + slug + '"]');
+          if (!old) {
+            var err = document.createElement('tr');
+            err.className = 'sl-card-err-row';
+            err.setAttribute('data-for', slug);
+            err.innerHTML = '<td colspan="' + cols + '"><p class="sl-card-err" role="alert">重點卡載入失敗，請確認網路後再點一次。</p></td>';
+            err.hidden = tr.hidden;
+            tr.parentNode.insertBefore(err, tr.nextSibling);
+          }
+        }).then(function () {
+          btn.disabled = false;
+          if (btn.getAttribute('aria-expanded') === 'true') {
+            var stale = tr.parentNode.querySelector('.sl-card-err-row[data-for="' + slug + '"]');
+            if (stale) stale.parentNode.removeChild(stale);
+          }
+        });
+      });
+    });
   }
 
   function initProgress() {
@@ -2427,6 +2500,8 @@
     if (document.querySelector('.ex-progress')) initProgress();
     var slideTools = document.querySelector('[data-sl-tools]');
     if (slideTools) initSlides(slideTools);
+    var cardTable = document.querySelector('.sl-dx[data-cards]');
+    if (cardTable) initSlideCards(cardTable);
     document.querySelectorAll('.ex-anki').forEach(function (btn) {
       btn.addEventListener('click', function () {
         examData().then(function (data) {
