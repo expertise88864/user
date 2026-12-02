@@ -1501,7 +1501,8 @@
     var hy = document.getElementById('sl-hy');
     tools.hidden = false;
     if (filter) filter.hidden = false;
-    function apply() {
+    // reveal: the diagnosis search or the 3-year filter changed (not the 626-list select).
+    function apply(reveal) {
       var terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
       var want = state ? state.value : '';
       var hyOn = !!(hy && hy.checked);
@@ -1533,7 +1534,7 @@
       var narrowed = terms.length > 0 || !!want || hyOn;
       // A new search or the 3-year filter opens folded chapters that hold matches;
       // a chapter folded afterwards stays folded.
-      if (terms.length > 0 || hyOn) revealSlideMatches();
+      if (reveal === true && (terms.length > 0 || hyOn)) revealSlideMatches();
       chapters.forEach(function (d) {
         var any = !!d.querySelector('tr[data-s]:not([hidden])');
         d.hidden = narrowed && !any;
@@ -1552,10 +1553,10 @@
       if (empty) empty.hidden = !(narrowed && total === 0);
       updateSlideGroups();
     }
-    input.addEventListener('input', apply);
-    if (state) state.addEventListener('change', apply);
-    if (hy) hy.addEventListener('change', apply);
-    apply();
+    input.addEventListener('input', function () { apply(true); });
+    if (state) state.addEventListener('change', function () { apply(false); });
+    if (hy) hy.addEventListener('change', function () { apply(true); });
+    apply(false);
   }
 
   // Diagnosis tables on /exam/slides come grouped by 626-list chapter; a chapter
