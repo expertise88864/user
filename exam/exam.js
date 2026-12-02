@@ -1498,11 +1498,13 @@
     var filter = document.querySelector('.sl-filter');
     var rows = Array.prototype.slice.call(document.querySelectorAll('.sl-table tr[data-s]'));
     var chapters = Array.prototype.slice.call(document.querySelectorAll('.sl-ch'));
+    var hy = document.getElementById('sl-hy');
     tools.hidden = false;
     if (filter) filter.hidden = false;
     function apply() {
       var terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
       var want = state ? state.value : '';
+      var hyOn = !!(hy && hy.checked);
       var shown = { dx: 0, list: 0, culture: 0, photo: 0 };
       rows.forEach(function (tr) {
         var text = tr.getAttribute('data-s');
@@ -1512,10 +1514,13 @@
           var tested = tr.getAttribute('data-state') === 'slide';
           ok = want === 'slide' ? tested : !tested;
         }
+        // 只看考過 3 年以上: applies to the two diagnosis tables (rows carry data-n = years asked).
+        if (ok && hyOn && tr.hasAttribute('data-n') && +tr.getAttribute('data-n') < 3) ok = false;
         tr.hidden = !ok;
         // A study card (or its load error) follows its diagnosis row in and out of the filter.
         var btn = tr.querySelector('.sl-card-btn');
-        for (var extra = tr.nextElementSibling; extra && !extra.hasAttribute('data-s'); extra = extra.nextElementSibling) {
+        for (var extra = tr.nextElementSibling; extra && !extra.hasAttribute('data-s') && !extra.classList.contains('sl-grp');
+             extra = extra.nextElementSibling) {
           extra.hidden = !ok || (extra.classList.contains('sl-card-row') &&
                                  !(btn && btn.getAttribute('aria-expanded') === 'true'));
         }
@@ -1525,7 +1530,8 @@
         else if (tr.closest('.sl-culture')) shown.culture += 1;
         else shown.dx += 1;
       });
-      var narrowed = terms.length > 0 || !!want;
+      var narrowed = terms.length > 0 || !!want || hyOn;
+      slidesNarrowed = narrowed;
       chapters.forEach(function (d) {
         var any = !!d.querySelector('tr[data-s]:not([hidden])');
         d.hidden = narrowed && !any;
@@ -1542,10 +1548,123 @@
         ? '符合：玻片題診斷 ' + shown.dx + ' 個、清單項目 ' + shown.list + ' 項、真菌玻片 ' + shown.culture + ' 題、照片題診斷 ' + shown.photo + ' 個'
         : '';
       if (empty) empty.hidden = !(narrowed && total === 0);
+      updateSlideGroups();
     }
     input.addEventListener('input', apply);
     if (state) state.addEventListener('change', apply);
+    if (hy) hy.addEventListener('change', apply);
     apply();
+  }
+
+  // Diagnosis tables on /exam/slides come grouped by 626-list chapter; a chapter
+  // heading row shows only in that order and only while one of its rows is shown.
+  // A folded chapter hides its rows (and their card rows) while the list is unfiltered.
+  var slidesNarrowed = false;
+  function updateSlideGroups() {
+    Array.prototype.forEach.call(document.querySelectorAll('.sl-dx'), function (table) {
+      var byList = table.getAttribute('data-sort') === 'list';
+      var folded = {};
+      Array.prototype.forEach.call(table.querySelectorAll('tr.sl-grp'), function (g) {
+        var key = g.getAttribute('data-g');
+        var btn = g.querySelector('.sl-grp-btn');
+        folded[key] = byList && !slidesNarrowed && !!btn && btn.getAttribute('aria-expanded') === 'false';
+        g.hidden = !byList || !table.querySelector('tr[data-s][data-g="' + key + '"]:not([hidden])');
+      });
+      var current = false;
+      Array.prototype.forEach.call(table.tBodies[0].rows, function (tr) {
+        if (tr.classList.contains('sl-grp')) return;
+        if (tr.hasAttribute('data-s')) current = !!folded[tr.getAttribute('data-g')];
+        tr.classList.toggle('sl-folded', current);
+      });
+    });
+  }
+
+  // Chapter heading rows become fold buttons; 考試紀錄 buttons open a row's exam record.
+  function initSlideRows() {
+    Array.prototype.forEach.call(document.querySelectorAll('.sl-dx'), function (table) {
+      table.classList.add('sl-js');
+      Array.prototype.forEach.call(table.querySelectorAll('tr.sl-grp > th'), function (th) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sl-grp-btn';
+        btn.setAttribute('aria-expanded', 'true');
+        while (th.firstChild) btn.appendChild(th.firstChild);
+        th.appendChild(btn);
+        btn.addEventListener('click', function () {
+          btn.setAttribute('aria-expanded', btn.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+          updateSlideGroups();
+        });
+      });
+      Array.prototype.forEach.call(table.querySelectorAll('.sl-rec-btn'), function (btn) {
+        var tr = btn.closest('tr');
+        btn.hidden = false;
+        btn.addEventListener('click', function () {
+          var open = btn.getAttribute('aria-expanded') !== 'true';
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          tr.classList.toggle('sl-open', open);
+        });
+      });
+    });
+    updateSlideGroups();
+  }
+
+  // Tabs over the four sections (slide, photo, culture, 626 list); the hash keeps the choice.
+  function initSlideTabs(bar) {
+    var tabs = Array.prototype.slice.call(bar.querySelectorAll('[data-tab]'));
+    function panel(id) { return document.querySelector('section[aria-labelledby="' + id + '"]'); }
+    function show(id, push) {
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-tab') === id;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var sec = panel(t.getAttribute('data-tab'));
+        if (sec) sec.hidden = !on;
+      });
+      if (push && history.replaceState) history.replaceState(null, '', '#' + id);
+    }
+    tabs.forEach(function (t) {
+      var sec = panel(t.getAttribute('data-tab'));
+      if (sec) { sec.setAttribute('role', 'tabpanel'); t.setAttribute('aria-controls', sec.id || ''); }
+      t.addEventListener('click', function () { show(t.getAttribute('data-tab'), true); });
+    });
+    var start = (location.hash || '').slice(1);
+    show(tabs.some(function (t) { return t.getAttribute('data-tab') === start; }) ? start : 'sl-slide-h', false);
+    bar.hidden = false;
+  }
+
+  // The sort switch above each diagnosis table: 626-list chapters or years asked.
+  // A row moves together with the study card (or load error) rows under it.
+  function initSlideSort(select) {
+    var table = document.getElementById(select.getAttribute('data-sl-sort') + '-t');
+    if (!table) return;
+    var body = table.tBodies[0];
+    select.closest('.sl-sort').hidden = false;
+    select.addEventListener('change', function () {
+      var mode = select.value === 'years' ? 'years' : 'list';
+      var key = mode === 'years' ? 'data-y' : 'data-l';
+      var groups = {};
+      Array.prototype.forEach.call(body.querySelectorAll('tr.sl-grp'), function (g) {
+        groups[g.getAttribute('data-g')] = g;
+      });
+      var units = Array.prototype.map.call(body.querySelectorAll('tr[data-s]'), function (tr) {
+        var unit = [tr];
+        for (var x = tr.nextElementSibling; x && !x.hasAttribute('data-s') && !x.classList.contains('sl-grp');
+             x = x.nextElementSibling) unit.push(x);
+        return unit;
+      });
+      units.sort(function (a, b) { return +a[0].getAttribute(key) - +b[0].getAttribute(key); });
+      var frag = document.createDocumentFragment();
+      var last = null;
+      units.forEach(function (unit) {
+        var g = unit[0].getAttribute('data-g');
+        if (mode === 'list' && g !== last && groups[g]) { frag.appendChild(groups[g]); last = g; }
+        unit.forEach(function (tr) { frag.appendChild(tr); });
+      });
+      if (mode === 'years') Object.keys(groups).forEach(function (g) { frag.appendChild(groups[g]); });
+      body.appendChild(frag);
+      table.setAttribute('data-sort', mode);
+      updateSlideGroups();
+    });
   }
 
   // 重點卡 on /exam/slides: the card text is fetched once from slide-cards.json
@@ -1572,9 +1691,11 @@
         var row = document.getElementById('card-' + slug);
         if (btn.getAttribute('aria-expanded') === 'true') {
           btn.setAttribute('aria-expanded', 'false');
+          tr.classList.remove('sl-open');
           if (row) row.hidden = true;
           return;
         }
+        tr.classList.add('sl-open');
         if (row) {
           row.hidden = false;
           btn.setAttribute('aria-expanded', 'true');
@@ -2502,6 +2623,10 @@
     if (slideTools) initSlides(slideTools);
     var cardTable = document.querySelector('.sl-dx[data-cards]');
     if (cardTable) initSlideCards(cardTable);
+    Array.prototype.forEach.call(document.querySelectorAll('select[data-sl-sort]'), initSlideSort);
+    if (document.querySelector('.sl-dx')) initSlideRows();
+    var slideTabs = document.querySelector('.sl-tabs');
+    if (slideTabs) initSlideTabs(slideTabs);
     document.querySelectorAll('.ex-anki').forEach(function (btn) {
       btn.addEventListener('click', function () {
         examData().then(function (data) {

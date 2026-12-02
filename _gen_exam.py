@@ -1420,7 +1420,10 @@ SLIDE_CARDS_PATH = DATA / "slide_cards.json"
 CARD_FIELDS = (("low", "低倍"), ("high", "高倍"), ("stains", "特殊染色／IHC"),
                ("ddx", "長得像、怎麼分"), ("assoc", "課本關聯"), ("forms", "考過的型別"))
 CARD_LINKS = {"PathologyOutlines": "https://www.pathologyoutlines.com/topic/",
-              "DermNet": "https://dermnetnz.org/topics/"}
+              "DermNet": "https://dermnetnz.org/topics/",
+              # Dermatopathology for Residents (book 51): free account, readers must sign in.
+              "PathPresenter": "https://publications.pathpresenter.net/#/book-diagnosis/51/"}
+CARD_LINK_NOTE = {"PathPresenter": "（需登入）"}
 CARD_NONE = "課本未提及"
 
 
@@ -1498,7 +1501,8 @@ def slide_card_html(c: dict) -> str:
                       f'{esc(m["topic"])}</li>' for m in sorted(c["mcq"], key=lambda m: m["id"]))
         rows.append(f'<div class="sl-card-f"><h4>選擇題也考過</h4><ul>{lis}</ul></div>')
     pages = sorted({int(p) for field, _ in CARD_FIELDS for b in c.get(field, []) for _, p in b["refs"]})
-    links = " · ".join(_ext(esc(link["url"]), esc(link["site"])) for link in c.get("links", []))
+    links = " · ".join(_ext(esc(link["url"]), esc(link["site"])) + CARD_LINK_NOTE.get(link["site"], "")
+                       for link in c.get("links", []))
     return (f'<div class="sl-card"><p class="sl-card-h">{esc(c["name"])} <span>{esc(c["zh"])}</span></p>'
             f'{"".join(rows)}<p class="sl-card-foot">'
             + (f"<span>看圖：{links}</span>" if links else "")
@@ -1540,32 +1544,59 @@ def per_hit(hits: list[tuple[dict, dict]], field: str) -> list[tuple[str, list[s
 
 def slide_dx_rows(groups: dict[str, list], items: dict[int, dict], same: dict[int, set],
                   cards: dict[str, dict] | None = None) -> str:
-    def order(kv):
+    def by_years(kv):
         hits = kv[1]
         return (-len({q["y"] for q, _ in hits}), -len(hits), kv[0].lower())
+
+    def list_ids(hits):
+        return sorted({j for _, dx in hits for i in dx["ids"] for j in same[i]},
+                      key=lambda i: (items[i]["ch"], i))
+
+    def by_list(kv):
+        # 626-list order: the diagnosis's first list item; off-list diagnoses last.
+        ids = list_ids(kv[1])
+        return (0, items[ids[0]]["ch"], ids[0], kv[0].lower()) if ids else (1, 0, 0, kv[0].lower())
+    years_rank = {name: n for n, (name, _) in enumerate(sorted(groups.items(), key=by_years))}
     rows = []
-    for name, hits in sorted(groups.items(), key=order):
+    group = None
+    ordered = sorted(groups.items(), key=by_list)
+    sizes = Counter(str(items[list_ids(h)[0]]["ch"]) if list_ids(h) else "off" for _, h in ordered)
+    for rank, (name, hits) in enumerate(ordered):
         years = len({q["y"] for q, _ in hits})
-        ids = sorted({j for _, dx in hits for i in dx["ids"] for j in same[i]},
-                     key=lambda i: (items[i]["ch"], i))
+        ids = list_ids(hits)
+        g = str(items[ids[0]]["ch"]) if ids else "off"
+        if g != group:
+            group = g
+            label = f'Ch.{g} {esc(items[ids[0]]["chapter"])}' if ids else "清單外（626 項清單沒有對應項目）"
+            rows.append(f'<tr class="sl-grp" data-g="{g}"><th scope="colgroup" colspan="2">'
+                        f'<span class="sl-grp-t">{label}</span>'
+                        f'<span class="ex-count">{sizes[g]} 個</span></th></tr>')
         listed = "".join(f'<span class="sl-item">Ch.{items[i]["ch"]} {esc(items[i]["name"])}</span>'
                          for i in ids) or '<span class="sl-off">清單外</span>'
-        extra = ""
+        more = (f'<span class="sl-more"><span class="sl-k">考過</span>{slide_hits_html(hits)}'
+                f'<span class="sl-k">626 項</span>{listed}')
         texts = []
         for field, label in (("variant", "答案寫法"), ("also", "也給滿分"), ("note", "附註")):
             values = per_hit(hits, field)
             if values:
                 shown = "；".join(f"{v}（{'、'.join(where)}）" for v, where in values)
-                extra += f'<span class="sl-sub">{label}：{esc(shown)}</span>'
+                more += f'<span class="sl-sub">{label}：{esc(shown)}</span>'
                 texts += [v for v, _ in values]
-        search = " ".join([name, *texts, *(items[i]["name"] for i in ids)]).lower()
-        if cards and name in cards:
-            # Hidden until exam.js can load the card; the card text sits in slide-cards.json.
-            extra += (f'<button type="button" class="sl-card-btn" data-card="{card_slug(name)}" '
-                      'aria-expanded="false" hidden>重點卡</button>')
+        more += "</span>"
+        card = (cards or {}).get(name)
+        zh = f'<span class="sl-zh">{esc(card["zh"])}</span>' if card else ""
+        search = " ".join([name, *([card["zh"]] if card else []), *texts, *(items[i]["name"] for i in ids)]).lower()
+        # Buttons stay hidden until exam.js runs; without it the record shows in full.
+        if card:
+            # The card text sits in slide-cards.json and is fetched on the first click.
+            btn = (f'<button type="button" class="sl-card-btn" data-card="{card_slug(name)}" '
+                   'aria-expanded="false" hidden>重點卡</button>')
+        else:
+            btn = '<button type="button" class="sl-rec-btn" aria-expanded="false" hidden>考試紀錄</button>'
         rows.append(
-            f'<tr data-s="{esc(search)}"><th scope="row">{esc(name)}{extra}</th>'
-            f'<td class="ex-num">{years}</td><td>{slide_hits_html(hits)}</td><td>{listed}</td></tr>')
+            f'<tr data-s="{esc(search)}" data-g="{g}" data-l="{rank}" data-y="{years_rank[name]}" data-n="{years}">'
+            f'<th scope="row">{esc(name)}{zh}{btn}{more}</th>'
+            f'<td class="ex-num">{years}</td></tr>')
     return "".join(rows)
 
 
@@ -1573,9 +1604,12 @@ def slide_dx_table(caption_id: str, groups: dict[str, list], items: dict[int, di
                    cards: dict[str, dict] | None = None, cards_url: str = "") -> str:
     attr = f' data-cards="{esc(cards_url)}"' if cards and cards_url else ""
     return (
-        f'<div class="ex-table-wrap"><table class="ex-table sl-table sl-dx" aria-labelledby="{caption_id}"{attr}>'
-        '<thead><tr><th scope="col">診斷</th><th scope="col">考過年數</th><th scope="col">年–題</th>'
-        '<th scope="col">626 項清單</th></tr></thead>'
+        f'<label class="ex-check sl-sort" hidden>排序 <select class="ex-select" data-sl-sort="{caption_id}" '
+        'aria-label="診斷表排序方式"><option value="list">依 626 項清單章節</option>'
+        '<option value="years">依考過年數</option></select></label>'
+        f'<div class="ex-table-wrap"><table class="ex-table sl-table sl-dx" id="{caption_id}-t" data-sort="list" aria-labelledby="{caption_id}"{attr}>'
+        '<thead><tr><th scope="col">診斷（點「重點卡」或「考試紀錄」看考過的年–題與 626 項清單）</th>'
+        '<th scope="col">考過年數</th></tr></thead>'
         f'<tbody>{slide_dx_rows(groups, items, same, cards)}</tbody></table></div>')
 
 
@@ -1646,7 +1680,7 @@ def slides_page(shell, slides: dict, card, cards: dict[str, dict] | None = None,
         f'<p><b>{len(by_type["slide"])}</b><span>玻片題考過的診斷</span></p>'
         f'<p><b>{tested_items}</b><span>626 項中玻片題考過的項目</span></p>'
         f'<p><b>{626 - tested_items}</b><span>玻片題從沒考過的項目</span></p></div>'
-        '<h2 class="ex-h2 ex-h2-sm">怎麼整理的</h2><ul class="ex-list sl-notes">'
+        '<details class="sl-about"><summary>怎麼整理的（資料來源與計算方式）</summary><ul class="ex-list sl-notes">'
         '<li>只算標準答案給滿分的診斷。鑑別診斷清單、部分給分的答案、第二小題問的相關疾病或檢查都不算。'
         '標準答案同時接受另一個名稱時，列在「也給滿分」。</li>'
         f'<li>題型依各年試題本的題目文字判斷：每年前段是顯微鏡玻片題（{block_text}），'
@@ -1662,22 +1696,31 @@ def slides_page(shell, slides: dict, card, cards: dict[str, dict] | None = None,
            f"內容依 McKee's Pathology of the Skin 5th Edition 整理，每一點標頁碼；"
            f'課本沒寫的欄位標「{CARD_NONE}」。目前 {len(cards)} 張'
            + (f'，McKee 沒有專節的 {no_card} 個診斷沒有重點卡' if no_card else '')
-           + '；看圖請點卡片下方的 PathologyOutlines 或 DermNet 連結。</li>' if cards else '')
-        + '</ul>'
+           + '；看圖請點卡片下方的 PathologyOutlines、DermNet 或 PathPresenter（Dermatopathology for Residents，'
+           '需免費註冊登入）連結。</li>' if cards else '')
+        + '</ul></details>'
         f'<p class="ex-meta">來源：臺灣皮膚科醫學會 101–115 年度專科醫師甄審筆試實物測驗試題與標準答案、'
         f'{_ext("https://www.derma.org.tw/specialist/index.php?id=8", "甄審筆試出題參考範圍")}。'
         '116 年起參考書改用 McKee 第 6 版，清單章節以學會公告的清單為準。</p>'
 
+        '<div class="sl-tabs" role="tablist" aria-label="實物測驗分類" hidden>'
+        f'<button type="button" role="tab" data-tab="sl-slide-h">玻片題<span>{len(by_type["slide"])}</span></button>'
+        f'<button type="button" role="tab" data-tab="sl-photo-h">照片題<span>{len(by_type["photo"])}</span></button>'
+        f'<button type="button" role="tab" data-tab="sl-culture-h">真菌培養<span>{n_culture}</span></button>'
+        '<button type="button" role="tab" data-tab="sl-list-h">626 清單<span>626</span></button></div>'
         '<div class="sl-tools" data-sl-tools hidden>'
         '<label class="ex-search-label" for="sl-q">搜尋診斷或清單項目（英文）</label>'
         '<input id="sl-q" class="ex-search-input" type="search" autocomplete="off" autocapitalize="off" '
         'spellcheck="false" enterkeyhint="search" placeholder="例如 leprosy、amyloid、Rosai">'
+        '<label class="ex-check sl-hy"><input type="checkbox" id="sl-hy" aria-label="只看考過 3 年以上的診斷"> '
+        '只看考過 3 年以上的診斷</label>'
         '<p class="sl-status" role="status" aria-live="polite"></p></div>'
 
         f'<section aria-labelledby="sl-slide-h"><h2 class="ex-h2 sl-h2" id="sl-slide-h">玻片題考過的診斷'
         f'<span class="ex-count">{len(by_type["slide"])} 個</span></h2>'
-        '<p class="ex-meta">依考過的年數排序，年數相同時依題數。'
-        f'「清單外」表示 626 項清單沒有對應項目（{off_list} 個）。</p>'
+        '<p class="ex-meta">依 626 項清單的章節分組、照清單順序排列（同一疾病在多章出現時放在最前面的一章），'
+        '點章名可收合；也可改為依考過的年數排序，年數相同時依題數。'
+        f'「清單外」表示 626 項清單沒有對應項目（{off_list} 個），排在最後。</p>'
         f'{slide_dx_table("sl-slide-h", by_type["slide"], items, slides["same"], cards, cards_url)}</section>'
 
         '<section aria-labelledby="sl-list-h"><h2 class="ex-h2" id="sl-list-h">626 項清單逐章對照</h2>'
@@ -1697,13 +1740,13 @@ def slides_page(shell, slides: dict, card, cards: dict[str, dict] | None = None,
 
         f'<section aria-labelledby="sl-photo-h"><h2 class="ex-h2 sl-h2" id="sl-photo-h">照片題考過的診斷'
         f'<span class="ex-count">{len(by_type["photo"])} 個</span></h2>'
-        '<p class="ex-meta">臨床照片、皮膚鏡與題本附圖的題目，排序方式同上。</p>'
+        '<p class="ex-meta">臨床照片、皮膚鏡與題本附圖的題目，分組與排序方式同上。</p>'
         f'{slide_dx_table("sl-photo-h", by_type["photo"], items, slides["same"])}</section>'
         '<p class="ex-pending sl-empty" hidden>沒有符合的診斷或清單項目，請換個關鍵字。</p>'
     )
     title = "皮膚科專科醫師考試實物測驗考過哪些"
     desc = (f"皮膚科專科醫師甄審實物測驗 101–115 年 {len(qs)} 題標準答案整理：玻片題考過的 "
-            f"{len(by_type['slide'])} 個診斷依年數排序，並逐章對照 626 項顯微鏡玻片出題範圍，"
+            f"{len(by_type['slide'])} 個診斷依 626 項清單章節分組，並逐章對照 626 項顯微鏡玻片出題範圍，"
             "另列真菌培養玻片與臨床照片題。")
     return page(shell, path="/exam/slides", title=f"{title}｜101–115 年玻片與 626 項清單 | 陳翊嘉醫師 · ChenDermatologist",
                 description=desc, og_title=title, crumbs=[("實物測驗", "/exam/slides")],
@@ -2426,10 +2469,10 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .sl-status{font-size:13px;color:var(--ink-2);margin:4px 0 0}
 .sl-status:empty{display:none}
 .sl-table th[scope="row"]{font-weight:600}
-.sl-dx th[scope="row"]{width:34%}
-.sl-dx td:nth-child(3){min-width:11em}
+.sl-dx th[scope="row"]{width:auto}
+.sl-dx td.ex-num{width:5.5em}
 .sl-h2 .ex-count{margin-left:8px;font-weight:400}
-@media (max-width:639px){.sl-dx thead,.sl-list thead{display:none}.sl-dx,.sl-list{border:0}.sl-dx tr,.sl-list tr{display:block;border:1px solid var(--border);border-width:1px 0 0;padding:8px 0}.sl-dx th,.sl-dx td,.sl-list th,.sl-list td{display:block;border:0;padding:2px 6px;width:auto;min-width:0}.sl-dx td:nth-child(2)::before{content:"考過年數 "}.sl-dx td:nth-child(2){text-align:left;font-size:12.5px;color:var(--ink-2)}.sl-list td:nth-child(2)::before{content:"玻片題 ";font-size:12px;color:var(--muted)}.sl-list td:nth-child(3)::before{content:"照片題 ";font-size:12px;color:var(--muted)}.sl-dx th[scope="row"],.sl-list th[scope="row"]{width:auto;background:none}.sl-dx .sl-card-row>td{padding:10px 8px}.sl-card-row .sl-card-f{grid-template-columns:1fr}}
+@media (max-width:639px){.sl-dx thead,.sl-list thead{display:none}.sl-dx,.sl-list{border:0}.sl-dx tr,.sl-list tr{display:block;border:1px solid var(--border);border-width:1px 0 0;padding:8px 0}.sl-dx th,.sl-dx td,.sl-list th,.sl-list td{display:block;border:0;padding:2px 6px;width:auto;min-width:0}.sl-dx td:nth-child(2)::before{content:"考過 "}.sl-dx td:nth-child(2)::after{content:" 年"}.sl-dx td.ex-num{width:auto;text-align:left;font-size:12.5px;color:var(--ink-2)}.sl-list td:nth-child(2)::before{content:"玻片題 ";font-size:12px;color:var(--muted)}.sl-list td:nth-child(3)::before{content:"照片題 ";font-size:12px;color:var(--muted)}.sl-dx th[scope="row"],.sl-list th[scope="row"]{width:auto;background:none}.sl-dx .sl-card-row>td{padding:10px 8px}.sl-card-row .sl-card-f{grid-template-columns:1fr}}
 :root[data-theme="dark"] .sl-dx tr,:root[data-theme="dark"] .sl-list tr{border-color:#3a352c}
 .sl-sub{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
 .sl-hit{display:inline-block;white-space:nowrap;font-size:12px;line-height:1.5;padding:0 7px;margin:1px 4px 1px 0;border-radius:9999px;background:#e3ebe6;color:#24403a;font-variant-numeric:tabular-nums}
@@ -2437,6 +2480,35 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .sl-off{font-size:12.5px;color:var(--muted)}
 .sl-list td:not(:first-child){min-width:7em}
 .sl-filter{display:inline-flex;margin:4px 0 8px}
+.sl-sort{display:inline-flex;margin:0 0 8px}
+.sl-about{margin:8px 0 14px;border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.sl-about>summary{cursor:pointer;font-weight:600;color:#0c5159}
+.sl-about .sl-notes{margin:8px 0 2px}
+.sl-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.sl-tabs[hidden]{display:none}
+.sl-tabs button{font:inherit;font-size:14px;font-weight:600;padding:6px 14px;border:1px solid #0c5159;border-radius:9999px;background:#fff;color:#0c5159;cursor:pointer}
+.sl-tabs button span{margin-left:6px;font-weight:500;opacity:.75}
+.sl-tabs button[aria-selected="true"]{background:#0c5159;color:#fff}
+.sl-hy{display:inline-flex;gap:6px;align-items:center;margin:6px 0 0;font-size:14px}
+.sl-zh{margin-left:6px;font-weight:500;color:var(--ink-2);font-size:13.5px}
+.sl-dx .sl-card-btn,.sl-dx .sl-rec-btn{float:right;margin:0 0 0 8px}
+.sl-rec-btn{font:inherit;font-size:12.5px;font-weight:600;line-height:1.4;padding:3px 12px;border:1px solid var(--line);border-radius:9999px;background:transparent;color:var(--ink-2);cursor:pointer}
+.sl-rec-btn[hidden]{display:none}
+.sl-rec-btn[aria-expanded="true"]{background:var(--line)}
+.sl-more{display:block;clear:both;margin-top:4px;font-weight:400;font-size:13px}
+.sl-k{display:inline-block;font-size:12px;color:var(--muted);margin:2px 6px 0 0}
+.sl-k~.sl-k{margin-left:6px}
+.sl-js .sl-more{display:none}
+.sl-js tr.sl-open .sl-more{display:block}
+.sl-grp-t{font-weight:700}
+.sl-grp-btn{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:6px;width:100%}
+.sl-grp-btn::before{content:"▾";font-size:12px}
+.sl-grp-btn[aria-expanded="false"]::before{content:"▸"}
+.sl-grp-btn:focus-visible{outline:2px solid #0c5159;outline-offset:2px}
+.sl-dx tr.sl-folded{display:none}
+.sl-sort[hidden]{display:none}
+.sl-grp>th{background:rgba(12,81,89,.07);color:#0c5159;font-size:13.5px;font-weight:700;padding:7px 10px;text-align:left}
+.sl-grp .ex-count{margin-left:8px;font-weight:600}
 .sl-card-btn{display:block;margin:6px 0 0;font:inherit;font-size:12.5px;font-weight:600;line-height:1.4;padding:3px 12px;border:1px solid #0c5159;border-radius:9999px;background:#fff;color:#0c5159;cursor:pointer}
 .sl-card-btn[aria-expanded="true"]{background:#0c5159;color:#fff}
 .sl-card-btn[hidden]{display:none}
@@ -2460,6 +2532,13 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 :root[data-theme="dark"] .sl-card-f,:root[data-theme="dark"] .sl-card-foot{border-color:#3a352c}
 :root[data-theme="dark"] .sl-card-f h4{color:#a4b5a8}
 :root[data-theme="dark"] .sl-card-err{color:#fdba74}
+:root[data-theme="dark"] .sl-grp>th{background:rgba(164,181,168,.1);color:#a4b5a8}
+:root[data-theme="dark"] .sl-tabs button{background:transparent;border-color:#a4b5a8;color:#a4b5a8}
+:root[data-theme="dark"] .sl-tabs button[aria-selected="true"]{background:#a4b5a8;color:#1d1b17}
+:root[data-theme="dark"] .sl-about{border-color:#3a352c}
+:root[data-theme="dark"] .sl-about>summary{color:#a4b5a8}
+:root[data-theme="dark"] .sl-rec-btn{border-color:#3a352c;color:#c9c0b3}
+:root[data-theme="dark"] .sl-rec-btn[aria-expanded="true"]{background:#3a352c}
 .ex-hub-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;padding:4px 18px 14px;background:rgba(77,99,88,.05)}
 .ex-hub-card .ex-h2{margin-top:12px}
 .ex-hub-card .ex-meta:last-child{margin-top:auto;padding-top:6px}

@@ -254,7 +254,7 @@ class BuildTests(unittest.TestCase):
         self.assertRegex(html, r'data-state="(none|photo)"><th scope="row">Pemphigus foliaceus<')
         # 115-33 asks for the syndrome; the lesion's list item is not credited.
         self.assertIn('<th scope="row">Reed syndrome', html.split('id="sl-photo-h"')[1])
-        self.assertRegex(html, r'<tr data-s="reed syndrome [^"]*hlrcc[^"]*"><th scope="row">Reed syndrome')
+        self.assertRegex(html, r'<tr data-s="reed syndrome [^"]*hlrcc[^"]*"[^>]*><th scope="row">Reed syndrome')
         # Scoring rules stay unpublished: no partial-credit wording anywhere.
         tables = html.split('id="sl-slide-h"')[1]
         self.assertNotIn("部分分數", tables)
@@ -275,6 +275,37 @@ class BuildTests(unittest.TestCase):
                 gen.load_slides()
         self.assertIn("101-2: photo question inside the year's slide block", str(caught.exception))
 
+    def test_slide_diagnoses_are_grouped_by_626_chapter(self):
+        page = self.files["slides.html"]
+        items = {it["id"]: it for it in self.data["slides"]["list"]}
+        for caption in ("sl-slide-h", "sl-photo-h"):
+            table = page.split(f'id="{caption}-t"', 1)[1].split("</table>", 1)[0]
+            self.assertIn(f'data-sl-sort="{caption}"', page)
+            # Document order: a chapter heading, then that chapter's rows; off-list last.
+            seq = re.findall(r'<tr (?:class="sl-grp" data-g="([^"]+)"|data-s="[^"]*" data-g="([^"]+)" '
+                             r'data-l="(\d+)" data-y="(\d+)")', table)
+            heads = [h for h, *_ in seq if h]
+            self.assertEqual(len(heads), len(set(heads)))
+            chapters = [int(h) for h in heads if h != "off"]
+            self.assertEqual(chapters, sorted(chapters))
+            if "off" in heads:
+                self.assertEqual(heads[-1], "off")
+            current, ranks, years = None, [], []
+            for head, g, rank, year in seq:
+                if head:
+                    current = head
+                    continue
+                self.assertEqual(g, current)
+                ranks.append(int(rank))
+                years.append(int(year))
+            self.assertEqual(ranks, list(range(len(ranks))))
+            self.assertEqual(sorted(years), list(range(len(years))))
+        # Leprosy sits under the infections chapter of the 626 list.
+        slide = page.split('id="sl-slide-h-t"', 1)[1].split("</table>", 1)[0]
+        lep = re.search(r'data-s="leprosy[^"]*" data-g="(\d+)"', slide)
+        self.assertEqual(items[next(i for i in items if items[i]["name"].lower().startswith("leprosy"))]["ch"],
+                         int(lep.group(1)))
+
     def test_slide_cards_open_from_their_diagnosis_row(self):
         cards = self.data["slide_cards"]
         self.assertGreaterEqual(len(cards), 10)
@@ -293,6 +324,9 @@ class BuildTests(unittest.TestCase):
         self.assertIn("McKee 5e p.", leprosy)
         self.assertIn('href="/exam/year-110#q-110-37"', leprosy)
         self.assertIn("pathologyoutlines.com/topic/skinnontumorleprosy.html", leprosy)
+        # PathPresenter (Dermatopathology for Residents) needs a free sign-in; the card says so.
+        self.assertRegex(leprosy, r'href="https://publications\.pathpresenter\.net/#/book-diagnosis/51/[^"]+"[^>]*>'
+                                  r'PathPresenter</a>（需登入）')
         self.assertIn("<em>Mycobacterium leprae</em>", leprosy)
         # The intro counts the cards and the slide diagnoses that have none.
         slide_names = {dx["name"] for q in self.data["slides"]["questions"] if q["type"] == "slide"

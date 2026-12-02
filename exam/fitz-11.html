@@ -247,10 +247,10 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .sl-status{font-size:13px;color:var(--ink-2);margin:4px 0 0}
 .sl-status:empty{display:none}
 .sl-table th[scope="row"]{font-weight:600}
-.sl-dx th[scope="row"]{width:34%}
-.sl-dx td:nth-child(3){min-width:11em}
+.sl-dx th[scope="row"]{width:auto}
+.sl-dx td.ex-num{width:5.5em}
 .sl-h2 .ex-count{margin-left:8px;font-weight:400}
-@media (max-width:639px){.sl-dx thead,.sl-list thead{display:none}.sl-dx,.sl-list{border:0}.sl-dx tr,.sl-list tr{display:block;border:1px solid var(--border);border-width:1px 0 0;padding:8px 0}.sl-dx th,.sl-dx td,.sl-list th,.sl-list td{display:block;border:0;padding:2px 6px;width:auto;min-width:0}.sl-dx td:nth-child(2)::before{content:"考過年數 "}.sl-dx td:nth-child(2){text-align:left;font-size:12.5px;color:var(--ink-2)}.sl-list td:nth-child(2)::before{content:"玻片題 ";font-size:12px;color:var(--muted)}.sl-list td:nth-child(3)::before{content:"照片題 ";font-size:12px;color:var(--muted)}.sl-dx th[scope="row"],.sl-list th[scope="row"]{width:auto;background:none}.sl-dx .sl-card-row>td{padding:10px 8px}.sl-card-row .sl-card-f{grid-template-columns:1fr}}
+@media (max-width:639px){.sl-dx thead,.sl-list thead{display:none}.sl-dx,.sl-list{border:0}.sl-dx tr,.sl-list tr{display:block;border:1px solid var(--border);border-width:1px 0 0;padding:8px 0}.sl-dx th,.sl-dx td,.sl-list th,.sl-list td{display:block;border:0;padding:2px 6px;width:auto;min-width:0}.sl-dx td:nth-child(2)::before{content:"考過 "}.sl-dx td:nth-child(2)::after{content:" 年"}.sl-dx td.ex-num{width:auto;text-align:left;font-size:12.5px;color:var(--ink-2)}.sl-list td:nth-child(2)::before{content:"玻片題 ";font-size:12px;color:var(--muted)}.sl-list td:nth-child(3)::before{content:"照片題 ";font-size:12px;color:var(--muted)}.sl-dx th[scope="row"],.sl-list th[scope="row"]{width:auto;background:none}.sl-dx .sl-card-row>td{padding:10px 8px}.sl-card-row .sl-card-f{grid-template-columns:1fr}}
 :root[data-theme="dark"] .sl-dx tr,:root[data-theme="dark"] .sl-list tr{border-color:#3a352c}
 .sl-sub{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
 .sl-hit{display:inline-block;white-space:nowrap;font-size:12px;line-height:1.5;padding:0 7px;margin:1px 4px 1px 0;border-radius:9999px;background:#e3ebe6;color:#24403a;font-variant-numeric:tabular-nums}
@@ -258,6 +258,35 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .sl-off{font-size:12.5px;color:var(--muted)}
 .sl-list td:not(:first-child){min-width:7em}
 .sl-filter{display:inline-flex;margin:4px 0 8px}
+.sl-sort{display:inline-flex;margin:0 0 8px}
+.sl-about{margin:8px 0 14px;border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.sl-about>summary{cursor:pointer;font-weight:600;color:#0c5159}
+.sl-about .sl-notes{margin:8px 0 2px}
+.sl-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+.sl-tabs[hidden]{display:none}
+.sl-tabs button{font:inherit;font-size:14px;font-weight:600;padding:6px 14px;border:1px solid #0c5159;border-radius:9999px;background:#fff;color:#0c5159;cursor:pointer}
+.sl-tabs button span{margin-left:6px;font-weight:500;opacity:.75}
+.sl-tabs button[aria-selected="true"]{background:#0c5159;color:#fff}
+.sl-hy{display:inline-flex;gap:6px;align-items:center;margin:6px 0 0;font-size:14px}
+.sl-zh{margin-left:6px;font-weight:500;color:var(--ink-2);font-size:13.5px}
+.sl-dx .sl-card-btn,.sl-dx .sl-rec-btn{float:right;margin:0 0 0 8px}
+.sl-rec-btn{font:inherit;font-size:12.5px;font-weight:600;line-height:1.4;padding:3px 12px;border:1px solid var(--line);border-radius:9999px;background:transparent;color:var(--ink-2);cursor:pointer}
+.sl-rec-btn[hidden]{display:none}
+.sl-rec-btn[aria-expanded="true"]{background:var(--line)}
+.sl-more{display:block;clear:both;margin-top:4px;font-weight:400;font-size:13px}
+.sl-k{display:inline-block;font-size:12px;color:var(--muted);margin:2px 6px 0 0}
+.sl-k~.sl-k{margin-left:6px}
+.sl-js .sl-more{display:none}
+.sl-js tr.sl-open .sl-more{display:block}
+.sl-grp-t{font-weight:700}
+.sl-grp-btn{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:6px;width:100%}
+.sl-grp-btn::before{content:"▾";font-size:12px}
+.sl-grp-btn[aria-expanded="false"]::before{content:"▸"}
+.sl-grp-btn:focus-visible{outline:2px solid #0c5159;outline-offset:2px}
+.sl-dx tr.sl-folded{display:none}
+.sl-sort[hidden]{display:none}
+.sl-grp>th{background:rgba(12,81,89,.07);color:#0c5159;font-size:13.5px;font-weight:700;padding:7px 10px;text-align:left}
+.sl-grp .ex-count{margin-left:8px;font-weight:600}
 .sl-card-btn{display:block;margin:6px 0 0;font:inherit;font-size:12.5px;font-weight:600;line-height:1.4;padding:3px 12px;border:1px solid #0c5159;border-radius:9999px;background:#fff;color:#0c5159;cursor:pointer}
 .sl-card-btn[aria-expanded="true"]{background:#0c5159;color:#fff}
 .sl-card-btn[hidden]{display:none}
@@ -281,6 +310,13 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 :root[data-theme="dark"] .sl-card-f,:root[data-theme="dark"] .sl-card-foot{border-color:#3a352c}
 :root[data-theme="dark"] .sl-card-f h4{color:#a4b5a8}
 :root[data-theme="dark"] .sl-card-err{color:#fdba74}
+:root[data-theme="dark"] .sl-grp>th{background:rgba(164,181,168,.1);color:#a4b5a8}
+:root[data-theme="dark"] .sl-tabs button{background:transparent;border-color:#a4b5a8;color:#a4b5a8}
+:root[data-theme="dark"] .sl-tabs button[aria-selected="true"]{background:#a4b5a8;color:#1d1b17}
+:root[data-theme="dark"] .sl-about{border-color:#3a352c}
+:root[data-theme="dark"] .sl-about>summary{color:#a4b5a8}
+:root[data-theme="dark"] .sl-rec-btn{border-color:#3a352c;color:#c9c0b3}
+:root[data-theme="dark"] .sl-rec-btn[aria-expanded="true"]{background:#3a352c}
 .ex-hub-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;padding:4px 18px 14px;background:rgba(77,99,88,.05)}
 .ex-hub-card .ex-h2{margin-top:12px}
 .ex-hub-card .ex-meta:last-child{margin-top:auto;padding-top:6px}
@@ -777,5 +813,5 @@ if (yr) yr.textContent = new Date().getFullYear();
 });</script>
 <!-- dn-spec-rules -->
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/blog/*"},{"not":{"href_matches":"/admin*"}},{"not":{"selector_matches":"[data-no-prerender]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"conservative"}]}</script>
-<script src="/exam/exam.js?v=4f65fef801" defer></script>
+<script src="/exam/exam.js?v=b71b6e1f73" defer></script>
 </body></html>
