@@ -300,6 +300,19 @@ class BuildTests(unittest.TestCase):
                 years.append(int(year))
             self.assertEqual(ranks, list(range(len(ranks))))
             self.assertEqual(sorted(years), list(range(len(years))))
+        # Photo rows show the card's Chinese name too (no card button there) and are searchable by it.
+        photo = page.split('id="sl-photo-h-t"', 1)[1].split("</table>", 1)[0]
+        cards = self.data["slide_cards"]
+        checked = 0
+        for name, card in cards.items():
+            row = re.search(rf'<tr data-s="([^"]*)"[^>]*><th scope="row">{re.escape(gen.esc(name))}'
+                            r'(?=<)(<span class="sl-zh">[^<]*</span>)?', photo)
+            if row:
+                checked += 1
+                self.assertEqual(row.group(2), f'<span class="sl-zh">{gen.esc(card["zh"])}</span>')
+                self.assertIn(gen.esc(card["zh"].lower()), row.group(1))
+        self.assertGreater(checked, 10)
+        self.assertNotIn("sl-card-btn", photo)
         # Leprosy sits under the infections chapter of the 626 list.
         slide = page.split('id="sl-slide-h-t"', 1)[1].split("</table>", 1)[0]
         lep = re.search(r'data-s="leprosy[^"]*" data-g="(\d+)"', slide)

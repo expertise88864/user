@@ -1531,7 +1531,9 @@
         else shown.dx += 1;
       });
       var narrowed = terms.length > 0 || !!want || hyOn;
-      slidesNarrowed = narrowed;
+      // A new search or the 3-year filter opens folded chapters that hold matches;
+      // a chapter folded afterwards stays folded.
+      if (terms.length > 0 || hyOn) revealSlideMatches();
       chapters.forEach(function (d) {
         var any = !!d.querySelector('tr[data-s]:not([hidden])');
         d.hidden = narrowed && !any;
@@ -1558,8 +1560,16 @@
 
   // Diagnosis tables on /exam/slides come grouped by 626-list chapter; a chapter
   // heading row shows only in that order and only while one of its rows is shown.
-  // A folded chapter hides its rows (and their card rows) while the list is unfiltered.
-  var slidesNarrowed = false;
+  // A folded chapter hides its rows and their card or error rows.
+  function revealSlideMatches() {
+    Array.prototype.forEach.call(document.querySelectorAll('.sl-dx tr.sl-grp'), function (g) {
+      var btn = g.querySelector('.sl-grp-btn');
+      var table = g.closest('table');
+      if (btn && table.querySelector('tr[data-s][data-g="' + g.getAttribute('data-g') + '"]:not([hidden])')) {
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
   function updateSlideGroups() {
     Array.prototype.forEach.call(document.querySelectorAll('.sl-dx'), function (table) {
       var byList = table.getAttribute('data-sort') === 'list';
@@ -1567,7 +1577,7 @@
       Array.prototype.forEach.call(table.querySelectorAll('tr.sl-grp'), function (g) {
         var key = g.getAttribute('data-g');
         var btn = g.querySelector('.sl-grp-btn');
-        folded[key] = byList && !slidesNarrowed && !!btn && btn.getAttribute('aria-expanded') === 'false';
+        folded[key] = byList && !!btn && btn.getAttribute('aria-expanded') === 'false';
         g.hidden = !byList || !table.querySelector('tr[data-s][data-g="' + key + '"]:not([hidden])');
       });
       var current = false;
@@ -1622,10 +1632,25 @@
       });
       if (push && history.replaceState) history.replaceState(null, '', '#' + id);
     }
-    tabs.forEach(function (t) {
-      var sec = panel(t.getAttribute('data-tab'));
-      if (sec) { sec.setAttribute('role', 'tabpanel'); t.setAttribute('aria-controls', sec.id || ''); }
-      t.addEventListener('click', function () { show(t.getAttribute('data-tab'), true); });
+    tabs.forEach(function (t, i) {
+      var id = t.getAttribute('data-tab');
+      var sec = panel(id);
+      t.id = 'tab-' + id;
+      if (sec) {
+        if (!sec.id) sec.id = 'panel-' + id;
+        sec.setAttribute('role', 'tabpanel');
+        t.setAttribute('aria-controls', sec.id);
+      }
+      t.addEventListener('click', function () { show(id, true); });
+      t.addEventListener('keydown', function (e) {
+        var to = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1
+          : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+        if (to === null) return;
+        e.preventDefault();
+        var next = tabs[(to + tabs.length) % tabs.length];
+        show(next.getAttribute('data-tab'), true);
+        next.focus();
+      });
     });
     var start = (location.hash || '').slice(1);
     show(tabs.some(function (t) { return t.getAttribute('data-tab') === start; }) ? start : 'sl-slide-h', false);
@@ -1713,6 +1738,7 @@
           td.innerHTML = data[slug];
           row.hidden = tr.hidden;  // the filter may have hidden the diagnosis while the card loaded
           tr.parentNode.insertBefore(row, tr.nextSibling);
+          updateSlideGroups();  // the chapter may have been folded while the card loaded
           btn.setAttribute('aria-controls', row.id);
           btn.setAttribute('aria-expanded', 'true');
         }).catch(function () {
@@ -1724,6 +1750,7 @@
             err.innerHTML = '<td colspan="' + cols + '"><p class="sl-card-err" role="alert">重點卡載入失敗，請確認網路後再點一次。</p></td>';
             err.hidden = tr.hidden;
             tr.parentNode.insertBefore(err, tr.nextSibling);
+            updateSlideGroups();
           }
         }).then(function () {
           btn.disabled = false;

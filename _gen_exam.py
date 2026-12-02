@@ -1543,7 +1543,7 @@ def per_hit(hits: list[tuple[dict, dict]], field: str) -> list[tuple[str, list[s
 
 
 def slide_dx_rows(groups: dict[str, list], items: dict[int, dict], same: dict[int, set],
-                  cards: dict[str, dict] | None = None) -> str:
+                  cards: dict[str, dict] | None = None, zh_names: dict[str, str] | None = None) -> str:
     def by_years(kv):
         hits = kv[1]
         return (-len({q["y"] for q, _ in hits}), -len(hits), kv[0].lower())
@@ -1584,8 +1584,10 @@ def slide_dx_rows(groups: dict[str, list], items: dict[int, dict], same: dict[in
                 texts += [v for v, _ in values]
         more += "</span>"
         card = (cards or {}).get(name)
-        zh = f'<span class="sl-zh">{esc(card["zh"])}</span>' if card else ""
-        search = " ".join([name, *([card["zh"]] if card else []), *texts, *(items[i]["name"] for i in ids)]).lower()
+        # The Chinese name comes from the study card, also for photo rows that have no card button.
+        zh_name = (zh_names or {}).get(name, "")
+        zh = f'<span class="sl-zh">{esc(zh_name)}</span>' if zh_name else ""
+        search = " ".join([name, *([zh_name] if zh_name else []), *texts, *(items[i]["name"] for i in ids)]).lower()
         # Buttons stay hidden until exam.js runs; without it the record shows in full.
         if card:
             # The card text sits in slide-cards.json and is fetched on the first click.
@@ -1601,7 +1603,8 @@ def slide_dx_rows(groups: dict[str, list], items: dict[int, dict], same: dict[in
 
 
 def slide_dx_table(caption_id: str, groups: dict[str, list], items: dict[int, dict], same: dict[int, set],
-                   cards: dict[str, dict] | None = None, cards_url: str = "") -> str:
+                   cards: dict[str, dict] | None = None, cards_url: str = "",
+                   zh_names: dict[str, str] | None = None) -> str:
     attr = f' data-cards="{esc(cards_url)}"' if cards and cards_url else ""
     return (
         f'<label class="ex-check sl-sort" hidden>排序 <select class="ex-select" data-sl-sort="{caption_id}" '
@@ -1610,12 +1613,13 @@ def slide_dx_table(caption_id: str, groups: dict[str, list], items: dict[int, di
         f'<div class="ex-table-wrap"><table class="ex-table sl-table sl-dx" id="{caption_id}-t" data-sort="list" aria-labelledby="{caption_id}"{attr}>'
         '<thead><tr><th scope="col">診斷（點「重點卡」或「考試紀錄」看考過的年–題與 626 項清單）</th>'
         '<th scope="col">考過年數</th></tr></thead>'
-        f'<tbody>{slide_dx_rows(groups, items, same, cards)}</tbody></table></div>')
+        f'<tbody>{slide_dx_rows(groups, items, same, cards, zh_names)}</tbody></table></div>')
 
 
 def slides_page(shell, slides: dict, card, cards: dict[str, dict] | None = None, cards_url: str = "") -> str:
     items = {it["id"]: it for it in slides["list"]}
     qs = slides["questions"]
+    zh_names = {n: c["zh"] for n, c in (cards or {}).items()}
     by_type: dict[str, dict[str, list]] = {t: defaultdict(list) for t in SLIDE_TYPES}
     item_hits: dict[int, dict[str, list]] = defaultdict(lambda: defaultdict(list))
     for q in qs:
@@ -1721,7 +1725,7 @@ def slides_page(shell, slides: dict, card, cards: dict[str, dict] | None = None,
         '<p class="ex-meta">依 626 項清單的章節分組、照清單順序排列（同一疾病在多章出現時放在最前面的一章），'
         '點章名可收合；也可改為依考過的年數排序，年數相同時依題數。'
         f'「清單外」表示 626 項清單沒有對應項目（{off_list} 個），排在最後。</p>'
-        f'{slide_dx_table("sl-slide-h", by_type["slide"], items, slides["same"], cards, cards_url)}</section>'
+        f'{slide_dx_table("sl-slide-h", by_type["slide"], items, slides["same"], cards, cards_url, zh_names)}</section>'
 
         '<section aria-labelledby="sl-list-h"><h2 class="ex-h2" id="sl-list-h">626 項清單逐章對照</h2>'
         f'<p class="ex-meta">玻片題考過 {tested_items} 項，從沒考過 {626 - tested_items} 項；'
@@ -1741,7 +1745,7 @@ def slides_page(shell, slides: dict, card, cards: dict[str, dict] | None = None,
         f'<section aria-labelledby="sl-photo-h"><h2 class="ex-h2 sl-h2" id="sl-photo-h">照片題考過的診斷'
         f'<span class="ex-count">{len(by_type["photo"])} 個</span></h2>'
         '<p class="ex-meta">臨床照片、皮膚鏡與題本附圖的題目，分組與排序方式同上。</p>'
-        f'{slide_dx_table("sl-photo-h", by_type["photo"], items, slides["same"])}</section>'
+        f'{slide_dx_table("sl-photo-h", by_type["photo"], items, slides["same"], zh_names=zh_names)}</section>'
         '<p class="ex-pending sl-empty" hidden>沒有符合的診斷或清單項目，請換個關鍵字。</p>'
     )
     title = "皮膚科專科醫師考試實物測驗考過哪些"
