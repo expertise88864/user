@@ -1635,6 +1635,8 @@
       // The search box and 3-year filter act on the tables, not on 自我測驗.
       var tools = document.querySelector('[data-sl-tools]');
       if (tools) tools.classList.toggle('sl-off', id === 'sl-quiz-h');
+      var empty = document.querySelector('.sl-empty');
+      if (empty) empty.classList.toggle('sl-off', id === 'sl-quiz-h');
     }
     tabs.forEach(function (t, i) {
       var id = t.getAttribute('data-tab');
@@ -1730,6 +1732,7 @@
           btn.setAttribute('aria-expanded', 'true');
           return;
         }
+        var hadFocus = document.activeElement === btn;
         btn.disabled = true;
         row = document.createElement('tr');
         row.className = 'sl-card-row';
@@ -1758,6 +1761,8 @@
           }
         }).then(function () {
           btn.disabled = false;
+          // Some browsers drop focus from a disabled button; give it back if nothing else took it.
+          if (hadFocus && (document.activeElement === document.body || !document.activeElement)) btn.focus();
           if (btn.getAttribute('aria-expanded') === 'true') {
             var stale = tr.parentNode.querySelector('.sl-card-err-row[data-for="' + slug + '"]');
             if (stale) stale.parentNode.removeChild(stale);
@@ -1795,9 +1800,13 @@
     return true;
   }
   function initSlideXrefs() {
+    // A card link opened in a new tab lands on #card-<slug>: open that card once the page is ready.
+    var start = /^#card-(.+)$/.exec(location.hash || '');
+    if (start) openSlideCard(decodeURIComponent(start[1]));
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a.sl-xref');
-      if (!a) return;
+      // Ctrl/Cmd/Shift-click and middle click keep the browser's own new-tab behaviour.
+      if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       if (openSlideCard(a.getAttribute('data-card'))) e.preventDefault();
     });
   }
@@ -2791,11 +2800,11 @@
     if (cardTable) initSlideCards(cardTable);
     Array.prototype.forEach.call(document.querySelectorAll('select[data-sl-sort]'), initSlideSort);
     if (document.querySelector('.sl-dx')) initSlideRows();
-    if (cardTable) initSlideXrefs();
     var quiz = document.querySelector('section[data-sl-quiz]');
     if (quiz) initSlideQuiz(quiz);
     var slideTabs = document.querySelector('.sl-tabs');
     if (slideTabs) initSlideTabs(slideTabs);
+    if (cardTable) initSlideXrefs();  // after the tabs, so a #card-… link can switch to 玻片題
     document.querySelectorAll('.ex-anki').forEach(function (btn) {
       btn.addEventListener('click', function () {
         examData().then(function (data) {

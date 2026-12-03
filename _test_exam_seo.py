@@ -383,7 +383,7 @@ class BuildTests(unittest.TestCase):
             text = " ".join(e["low"] + e["high"] + e["stains"])
             plain = gen.html.unescape(re.sub(r"<[^>]+>", "", text)).lower()
             name = e["name"].lower()
-            for term in [name, name.replace("'s", ""), e["zh"].split("（")[0],
+            for term in [name, name.replace("'s", ""), *gen.quiz_zh_parts(e["zh"]),
                          *(t.lower() for t in gen.QUIZ_EXTRA.get(e["name"], []))]:
                 self.assertNotIn(term.lower(), plain, e["name"])
             self.assertTrue(e["low"] and e["high"], e["name"])
@@ -391,6 +391,11 @@ class BuildTests(unittest.TestCase):
             row = re.search(rf'data-g="([^"]+)" data-l="\d+" data-y="\d+" data-n="(\d+)"><th scope="row">'
                             rf'{re.escape(gen.esc(e["name"]))}(?=<)', slide)
             self.assertEqual((row.group(1), int(row.group(2))), (e["g"], e["n"]), e["name"])
+        # Initials ignore a possessive (KS, not KSS); a synonym in the Chinese name is masked too.
+        ks = next(e for e in quiz if e["name"] == "Kaposi's sarcoma")
+        self.assertNotRegex(" ".join(ks["low"] + ks["high"] + ks["stains"]), r"(?<![A-Za-z])KS(?![A-Za-z])")
+        clonal = next(e for e in quiz if e["name"] == "Clonal nevus")
+        self.assertNotIn("inverted type a nevus", " ".join(clonal["high"]).lower())
         leprosy = next(e for e in quiz if e["name"] == "Leprosy")
         self.assertIn(gen.QUIZ_MASK, " ".join(leprosy["high"]))
         self.assertIn("110-37", leprosy["mcq"])
