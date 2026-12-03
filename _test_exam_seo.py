@@ -385,7 +385,9 @@ class BuildTests(unittest.TestCase):
             name = e["name"].lower()
             for term in [name, name.replace("'s", ""), *gen.quiz_zh_parts(e["zh"]),
                          *(t.lower() for t in gen.QUIZ_EXTRA.get(e["name"], []))]:
-                self.assertNotIn(term.lower(), plain, e["name"])
+                # Latin terms count only as whole words ("AL" must not hit "alopecia").
+                self.assertNotRegex(plain, rf"(?<![a-z]){re.escape(term.lower())}(?![a-z])"
+                                    if re.fullmatch(r"[A-Za-z0-9 .\-]+", term) else re.escape(term.lower()), e["name"])
             self.assertTrue(e["low"] and e["high"], e["name"])
             # Same chapter group and years as the diagnosis row in the slide table.
             row = re.search(rf'data-g="([^"]+)" data-l="\d+" data-y="\d+" data-n="(\d+)"><th scope="row">'
@@ -396,6 +398,10 @@ class BuildTests(unittest.TestCase):
         self.assertNotRegex(" ".join(ks["low"] + ks["high"] + ks["stains"]), r"(?<![A-Za-z])KS(?![A-Za-z])")
         clonal = next(e for e in quiz if e["name"] == "Clonal nevus")
         self.assertNotIn("inverted type a nevus", " ".join(clonal["high"]).lower())
+        al = " ".join(next(e for e in quiz if e["name"].startswith("Primary and myeloma"))["high"]
+                      + next(e for e in quiz if e["name"].startswith("Primary and myeloma"))["low"])
+        self.assertNotIn(gen.QUIZ_MASK + "opecia", al)
+        self.assertNotIn("superfici" + gen.QUIZ_MASK, al)
         leprosy = next(e for e in quiz if e["name"] == "Leprosy")
         self.assertIn(gen.QUIZ_MASK, " ".join(leprosy["high"]))
         self.assertIn("110-37", leprosy["mcq"])

@@ -1801,8 +1801,8 @@
   }
   function initSlideXrefs() {
     // A card link opened in a new tab lands on #card-<slug>: open that card once the page is ready.
-    var start = /^#card-(.+)$/.exec(location.hash || '');
-    if (start) openSlideCard(decodeURIComponent(start[1]));
+    var start = /^#card-([a-z0-9-]+)$/.exec(location.hash || '');  // card_slug() output only
+    if (start) openSlideCard(start[1]);
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a.sl-xref');
       // Ctrl/Cmd/Shift-click and middle click keep the browser's own new-tab behaviour.

@@ -1634,8 +1634,10 @@ def quiz_patterns(name: str, zh: str) -> list[re.Pattern]:
     if len(initials) >= 2:
         pats.append(re.compile(rf"(?<![A-Za-z]){initials}s?(?![A-Za-z])"))
     # The Chinese name, and each part of it around full-width brackets (often another name).
+    # A Latin part (AL, PEODDN, inverted type A nevus) only matches as whole words.
     for z in sorted(quiz_zh_parts(zh), key=lambda t: (-len(t), t)):
-        pats.append(re.compile(re.escape(z), re.I))
+        latin = re.fullmatch(r"[A-Za-z0-9 .\-]+", z)
+        pats.append(re.compile(rf"(?<![A-Za-z]){re.escape(z)}(?![A-Za-z])" if latin else re.escape(z), re.I))
     return pats
 
 
