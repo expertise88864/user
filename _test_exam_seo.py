@@ -351,6 +351,50 @@ class BuildTests(unittest.TestCase):
         for html_ in served.values():
             self.assertNotRegex(re.sub(r"</?(em|b|h4|ul|li|div|p|span|a)\b[^>]*>", "", html_), r"[<>]")
 
+    def test_slide_card_ddx_names_link_to_their_own_cards(self):
+        served = json.loads(self.files["slide-cards.json"])
+        linked = 0
+        for slug, html_ in served.items():
+            for target in re.findall(r'class="sl-xref" href="#card-([^"]+)" data-card="\1"', html_):
+                self.assertIn(target, served)
+                self.assertNotEqual(target, slug)
+                linked += 1
+        self.assertGreater(linked, 80)
+        # Exact names and the listed other names link; subtypes and umbrella terms do not.
+        darier = served["darier-disease"]
+        self.assertIn('data-card="transient-acantholytic-dermatosis-grover-disease">Grover disease</a>', darier)
+        ga = served["granuloma-annulare"]
+        self.assertIn('data-card="necrobiosis-lipoidica">Necrobiosis lipoidica</a>', ga)
+        self.assertNotIn('sl-xref" href="#card-granuloma-annulare"',
+                         served["palisaded-neutrophilic-and-granulomatous-dermatitis"].split("sl-backref")[0])
+        # A card lists the other cards that name it as a differential.
+        self.assertRegex(ga, r'<p class="sl-backref">也把本病列為鑑別的重點卡：.*data-card="actinic-granuloma"')
+
+    def test_slide_quiz_hides_the_diagnosis_and_matches_the_table(self):
+        page = self.files["slides.html"]
+        quiz = json.loads(self.files["slide-quiz.json"])
+        cards = self.data["slide_cards"]
+        self.assertEqual(sorted(e["name"] for e in quiz), sorted(cards))
+        digest = hashlib.sha256(self.files["slide-quiz.json"].encode("utf-8")).hexdigest()[:10]
+        self.assertIn(f'data-sl-quiz="/exam/slide-quiz.json?v={digest}" hidden>', page)
+        self.assertIn('data-tab="sl-quiz-h">自我測驗', page)
+        slide = page.split('id="sl-slide-h-t"', 1)[1].split("</table>", 1)[0]
+        for e in quiz:
+            text = " ".join(e["low"] + e["high"] + e["stains"])
+            plain = gen.html.unescape(re.sub(r"<[^>]+>", "", text)).lower()
+            name = e["name"].lower()
+            for term in [name, name.replace("'s", ""), e["zh"].split("（")[0],
+                         *(t.lower() for t in gen.QUIZ_EXTRA.get(e["name"], []))]:
+                self.assertNotIn(term.lower(), plain, e["name"])
+            self.assertTrue(e["low"] and e["high"], e["name"])
+            # Same chapter group and years as the diagnosis row in the slide table.
+            row = re.search(rf'data-g="([^"]+)" data-l="\d+" data-y="\d+" data-n="(\d+)"><th scope="row">'
+                            rf'{re.escape(gen.esc(e["name"]))}(?=<)', slide)
+            self.assertEqual((row.group(1), int(row.group(2))), (e["g"], e["n"]), e["name"])
+        leprosy = next(e for e in quiz if e["name"] == "Leprosy")
+        self.assertIn(gen.QUIZ_MASK, " ".join(leprosy["high"]))
+        self.assertIn("110-37", leprosy["mcq"])
+
     def test_slide_card_validation_rejects_unsourced_or_unknown_cards(self):
         data = json.loads(gen.SLIDE_CARDS_PATH.read_text(encoding="utf-8"))
         good = data["cards"][0]

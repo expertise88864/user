@@ -1488,14 +1488,74 @@ def load_slide_cards(slides: dict | None, qids: set[str]) -> dict[str, dict]:
     return out
 
 
-def slide_card_html(c: dict) -> str:
+# A bold name in 長得像、怎麼分 links to that diagnosis's own card when the names match
+# exactly (after slide_key) or through this list of other names for the same entity.
+# Subtypes and umbrella terms never link (e.g. "Granuloma annulare（interstitial）").
+CARD_ALIASES = {
+    "grover disease": "Transient acantholytic dermatosis (Grover's disease)",
+    "bullous sle": "Bullous systemic lupus erythematosus",
+    "eba": "Epidermolysis bullosa acquisita",
+    "chondrodermatitis nodularis helicis": "Chondrodermatitis nodularis chronica helicis",
+    "sweet syndrome": "Acute febrile neutrophilic dermatosis",
+    "dfsp": "Dermatofibrosarcoma protuberans",
+    "lupus erythematosus panniculitis": "Lupus erythematosus profundus",
+    "hobnail targetoid hemosiderotic hemangioma": "Hobnail hemangioma",
+    "myofibroma": "Myofibroma and myofibromatosis",
+}
+CARD_BOLD = re.compile(r"<b>(.*?)</b>")
+
+
+def card_targets(cards: dict[str, dict]) -> dict[str, str]:
+    targets = {slide_key(n): n for n in cards}
+    for alias, name in CARD_ALIASES.items():
+        if name not in cards:
+            raise SystemExit(f"CARD_ALIASES: {alias!r} points to {name!r}, which has no card")
+        targets[alias] = name
+    return targets
+
+
+def bold_target(inner: str, targets: dict[str, str]) -> str | None:
+    return targets.get(slide_key(html.unescape(re.sub(r"<[^>]+>", "", inner))))
+
+
+def card_backrefs(cards: dict[str, dict], targets: dict[str, str]) -> dict[str, list[str]]:
+    """For each card, the other cards whose 長得像、怎麼分 field names it."""
+    back: dict[str, set[str]] = defaultdict(set)
+    for name, c in cards.items():
+        for b in c.get("ddx", []):
+            for inner in CARD_BOLD.findall(b["t"]):
+                target = bold_target(inner, targets)
+                if target and target != name:
+                    back[target].add(name)
+    return {n: sorted(s, key=str.lower) for n, s in back.items()}
+
+
+def card_link(name: str, label: str) -> str:
+    slug = card_slug(name)
+    return f'<a class="sl-xref" href="#card-{slug}" data-card="{slug}">{label}</a>'
+
+
+def slide_card_html(c: dict, targets: dict[str, str] | None = None,
+                    backrefs: dict[str, list[str]] | None = None) -> str:
     def refs(rs: list) -> str:
         return f' <span class="sl-ref">McKee 5e p.{", ".join(p for _, p in rs)}</span>' if rs else ""
+
+    def link_ddx(text: str) -> str:
+        def sub(m: re.Match) -> str:
+            target = bold_target(m.group(1), targets or {})
+            return (f"<b>{card_link(target, m.group(1))}</b>" if target and target != c["name"]
+                    else m.group(0))
+        return CARD_BOLD.sub(sub, text)
     rows = []
     for field, label in CARD_FIELDS:
         if c.get(field):
-            lis = "".join(f"<li>{card_text(b['t'])}{refs(b['refs'])}</li>" for b in c[field])
-            rows.append(f'<div class="sl-card-f"><h4>{label}</h4><ul>{lis}</ul></div>')
+            lis = "".join(f"<li>{link_ddx(card_text(b['t'])) if field == 'ddx' else card_text(b['t'])}"
+                          f"{refs(b['refs'])}</li>" for b in c[field])
+            extra = ""
+            if field == "ddx" and (backrefs or {}).get(c["name"]):
+                extra = ('<p class="sl-backref">也把本病列為鑑別的重點卡：'
+                         + "、".join(card_link(n, esc(n)) for n in backrefs[c["name"]]) + "</p>")
+            rows.append(f'<div class="sl-card-f"><h4>{label}</h4><ul>{lis}</ul>{extra}</div>')
     if c.get("mcq"):
         lis = "".join(f'<li><a href="/exam/year-{m["id"].split("-")[0]}#q-{m["id"]}">{m["id"]}</a> '
                       f'{esc(m["topic"])}</li>' for m in sorted(c["mcq"], key=lambda m: m["id"]))
@@ -1507,6 +1567,97 @@ def slide_card_html(c: dict) -> str:
             f'{"".join(rows)}<p class="sl-card-foot">'
             + (f"<span>看圖：{links}</span>" if links else "")
             + f'<span class="sl-card-src">依 McKee 5e 整理：p.{", ".join(map(str, pages))}</span></p></div>')
+
+
+# 自我測驗 on /exam/slides shows a card's 低倍/高倍 (and, as a hint, 特殊染色／IHC) with the
+# diagnosis hidden: its name, the parts of a combined name, its Chinese name, other names
+# for it and its initials are replaced by QUIZ_MASK.
+QUIZ_MASK = "＿＿"
+QUIZ_FIELDS = ("low", "high", "stains")
+QUIZ_SKIP_WORDS = {"and", "of", "the"}
+# Words in a card's own text that give its diagnosis away: the organism, a shortened or
+# adjective form of the name, or one half of a combined name.
+QUIZ_EXTRA = {
+    "Actinomycosis": ["Actinomyces"],
+    "Candidiasis": ["Candida"],
+    "Cryptococcosis": ["cryptococcal", "Cryptococcus"],
+    "Cytomegalovirus infection": ["cytomegalovirus", "CMV"],
+    "Desmoplastic trichilemmoma": ["trichilemmoma"],
+    "Eccrine porocarcinoma": ["porocarcinoma"],
+    "Epithelioid angiosarcoma": ["angiosarcoma"],
+    "Exogenous ochronosis": ["ochronosis", "ochronotic"],
+    "Glomeruloid hemangioma": ["glomeruloid"],
+    "Glomus tumor": ["glomus"],
+    "Gout": ["gouty"],
+    "Hand, foot and mouth disease": ["coxsackievirus", "coxsackie"],
+    "Leprosy": ["lepromatous", "leprae", "lepra"],
+    "Mastocytosis": ["mastocytoma"],
+    "Molluscum contagiosum": ["molluscum"],
+    "Mpox": ["monkeypox"],
+    "Mycetoma": ["eumycetoma", "actinomycetoma", "eumycetic", "actinomycetic", "mycetomatis"],
+    "Mycosis fungoides": ["mycosis"],
+    "Myofibroma and myofibromatosis": ["myofibroma", "myofibromatosis"],
+    "Nodular fasciitis": ["fasciitis"],
+    "Pemphigus vegetans": ["pemphigus"],
+    "Penicilliosis": ["Penicillium", "Talaromyces"],
+    "Phaeohyphomycosis": ["Exophiala"],
+    "Protothecosis": ["Prototheca"],
+    "Radiation dermatitis": ["radiation"],
+    "Rheumatoid nodule": ["rheumatoid"],
+    "Scabies": ["Sarcoptes"],
+    "Stasis dermatitis and acroangiodermatitis": ["stasis", "acroangiodermatitis"],
+    "Syphilis": ["T. pallidum", "Treponema", "syphilitic", "chancre"],
+    "Transient acantholytic dermatosis (Grover's disease)": ["Grover"],
+    "Varicella and herpes zoster": ["varicella", "herpes zoster", "zoster", "VZV"],
+    "Zygomycosis": ["mucormycosis", "zygomycete", "Mucor", "Rhizopus", "Absidia", "Lichtheimia"],
+}
+
+
+def quiz_patterns(name: str, zh: str) -> list[re.Pattern]:
+    terms = {name, *(p for p in re.split(r"[/()]", name) if len(p.strip()) >= 4)}
+    terms |= {alias for alias, target in CARD_ALIASES.items() if target == name}
+    terms |= set(QUIZ_EXTRA.get(name, []))
+    pats = []
+    # Longest first, so "herpes zoster" is masked whole before "zoster" (and the output is stable).
+    for term in sorted(terms, key=lambda t: (-len(t), t)):
+        words = [w for w in re.split(r"[^A-Za-z0-9]+", term.replace("'s", "")) if w]
+        if words:
+            body = r"(?:'s)?[\s\-.]*".join(map(re.escape, words))
+            pats.append(re.compile(rf"(?<![A-Za-z]){body}(?:'s|e?s)?(?![A-Za-z])", re.I))
+    words = [w for w in re.split(r"[^A-Za-z]+", name) if w and w.lower() not in QUIZ_SKIP_WORDS]
+    initials = "".join(w[0] for w in words).upper()
+    if len(initials) >= 2:
+        pats.append(re.compile(rf"(?<![A-Za-z]){initials}s?(?![A-Za-z])"))
+    for z in sorted({zh, zh.split("（")[0]}, key=lambda t: (-len(t), t)):
+        if z.strip():
+            pats.append(re.compile(re.escape(z.strip())))
+    return pats
+
+
+def quiz_mask(text: str, pats: list[re.Pattern]) -> str:
+    """Mask the diagnosis in a card bullet, outside its <b>/<em> tags."""
+    parts = re.split(r"(</?(?:b|em)>)", text)
+    for i in range(0, len(parts), 2):
+        for p in pats:
+            parts[i] = p.sub(QUIZ_MASK, parts[i])
+    return "".join(parts)
+
+
+def slide_quiz(cards: dict[str, dict], meta: dict[str, tuple[str, int]]) -> list[dict]:
+    """One entry per card: masked fields, its 626-list chapter group, years asked and MCQ ids."""
+    unknown = set(QUIZ_EXTRA) - set(cards)
+    if unknown:
+        raise SystemExit(f"QUIZ_EXTRA names cards that do not exist: {sorted(unknown)}")
+    out = []
+    for name, c in sorted(cards.items(), key=lambda kv: kv[0].lower()):
+        pats = quiz_patterns(name, c["zh"])
+        g, years = meta[name]
+        entry = {"s": card_slug(name), "name": name, "zh": c["zh"], "g": g, "n": years,
+                 "mcq": sorted(m["id"] for m in c.get("mcq", []))}
+        for field in QUIZ_FIELDS:
+            entry[field] = [card_text(quiz_mask(b["t"], pats)) for b in c[field] if b["t"] != CARD_NONE]
+        out.append(entry)
+    return out
 
 
 def hit_label(q: dict) -> str:
@@ -1540,6 +1691,22 @@ def per_hit(hits: list[tuple[dict, dict]], field: str) -> list[tuple[str, list[s
         if dx.get(field):
             seen.setdefault(dx[field], []).append(hit_label(q))
     return list(seen.items())
+
+
+def slide_dx_meta(slides: dict) -> dict[str, tuple[str, int]]:
+    """Each slide diagnosis's 626-list chapter group (as in the table's data-g) and years asked."""
+    items = {it["id"]: it for it in slides["list"]}
+    hits: dict[str, list] = defaultdict(list)
+    for q in slides["questions"]:
+        if q["type"] == "slide":
+            for dx in q["dx"]:
+                hits[dx["name"]].append((q, dx))
+    out = {}
+    for name, hs in hits.items():
+        ids = sorted({j for _, dx in hs for i in dx["ids"] for j in slides["same"][i]},
+                     key=lambda i: (items[i]["ch"], i))
+        out[name] = (str(items[ids[0]]["ch"]) if ids else "off", len({q["y"] for q, _ in hs}))
+    return out
 
 
 def slide_dx_rows(groups: dict[str, list], items: dict[int, dict], same: dict[int, set],
@@ -1616,7 +1783,44 @@ def slide_dx_table(caption_id: str, groups: dict[str, list], items: dict[int, di
         f'<tbody>{slide_dx_rows(groups, items, same, cards, zh_names)}</tbody></table></div>')
 
 
-def slides_page(shell, slides: dict, card, cards: dict[str, dict] | None = None, cards_url: str = "") -> str:
+def slide_quiz_section(slides: dict, cards: dict[str, dict], quiz_url: str) -> str:
+    """自我測驗 tab: exam.js fetches slide-quiz.json and fills it; hidden without JS."""
+    meta = slide_dx_meta(slides)
+    per_group = Counter(meta[n][0] for n in cards)
+    labels = {str(it["ch"]): it["chapter"] for it in slides["list"]}
+    order = sorted(per_group, key=lambda g: (g == "off", int(g) if g != "off" else 0))
+    options = "".join(
+        f'<option value="{g}">'
+        + (f"Ch.{g} {esc(labels[g])}" if g != "off" else "清單外") + f"（{per_group[g]} 張）</option>"
+        for g in order)
+    n_hy = sum(1 for n in cards if meta[n][1] >= 3)
+    return (
+        f'<section aria-labelledby="sl-quiz-h" class="sl-quiz" data-sl-quiz="{esc(quiz_url)}" hidden>'
+        '<h2 class="ex-h2" id="sl-quiz-h">自我測驗：看特徵猜診斷</h2>'
+        f'<p class="ex-meta">從 {len(cards)} 張重點卡隨機抽題：先看低倍與高倍特徵（診斷名稱、別名、縮寫與中文名已遮成「{QUIZ_MASK}」），'
+        '在心裡想好診斷再按「揭曉答案」；想不出來可先看特殊染色／IHC 提示。作答不會記錄。'
+        '特徵文字取自重點卡，依 McKee 5e 整理，頁碼見完整重點卡。</p>'
+        '<div class="sl-quiz-opts">'
+        '<label class="ex-check">範圍 <select class="ex-select" id="sl-quiz-g" aria-label="自我測驗出題範圍">'
+        f'<option value="">全部（{len(cards)} 張）</option>{options}</select></label>'
+        '<label class="ex-check"><input type="checkbox" id="sl-quiz-hy" aria-label="只抽考過 3 年以上的診斷"> '
+        f'只抽考過 3 年以上的診斷（{n_hy} 張）</label>'
+        '<button type="button" class="sl-quiz-start">開始抽題</button></div>'
+        '<p class="sl-quiz-status" role="status" aria-live="polite"></p>'
+        '<div class="sl-quiz-q" hidden>'
+        '<div class="sl-card-f"><h3>低倍</h3><ul data-f="low"></ul></div>'
+        '<div class="sl-card-f"><h3>高倍</h3><ul data-f="high"></ul></div>'
+        '<div class="sl-card-f sl-quiz-hint" hidden><h3>特殊染色／IHC</h3><ul data-f="stains"></ul></div>'
+        '<div class="sl-quiz-ans" tabindex="-1" hidden><p class="sl-card-h"><span class="sl-quiz-name"></span> '
+        '<span class="sl-quiz-zh"></span></p><p class="sl-quiz-meta"></p></div>'
+        '<div class="ex-toolbar sl-quiz-bar">'
+        '<button type="button" class="sl-quiz-hintbtn">看染色提示</button>'
+        '<button type="button" class="sl-quiz-reveal">揭曉答案</button>'
+        '<button type="button" class="sl-quiz-next">下一題</button></div></div></section>')
+
+
+def slides_page(shell, slides: dict, card, cards: dict[str, dict] | None = None, cards_url: str = "",
+                quiz_url: str = "") -> str:
     items = {it["id"]: it for it in slides["list"]}
     qs = slides["questions"]
     zh_names = {n: c["zh"] for n, c in (cards or {}).items()}
@@ -1709,6 +1913,8 @@ def slides_page(shell, slides: dict, card, cards: dict[str, dict] | None = None,
 
         '<div class="sl-tabs" role="tablist" aria-label="實物測驗分類" hidden>'
         f'<button type="button" role="tab" data-tab="sl-slide-h">玻片題<span>{len(by_type["slide"])}</span></button>'
+        + (f'<button type="button" role="tab" data-tab="sl-quiz-h">自我測驗<span>{len(cards)}</span></button>'
+           if cards and quiz_url else "") +
         f'<button type="button" role="tab" data-tab="sl-photo-h">照片題<span>{len(by_type["photo"])}</span></button>'
         f'<button type="button" role="tab" data-tab="sl-culture-h">真菌培養<span>{n_culture}</span></button>'
         '<button type="button" role="tab" data-tab="sl-list-h">626 清單<span>626</span></button></div>'
@@ -1726,6 +1932,7 @@ def slides_page(shell, slides: dict, card, cards: dict[str, dict] | None = None,
         '點章名可收合；也可改為依考過的年數排序，年數相同時依題數。'
         f'「清單外」表示 626 項清單沒有對應項目（{off_list} 個），排在最後。</p>'
         f'{slide_dx_table("sl-slide-h", by_type["slide"], items, slides["same"], cards, cards_url, zh_names)}</section>'
+        + (slide_quiz_section(slides, cards, quiz_url) if cards and quiz_url else "") +
 
         '<section aria-labelledby="sl-list-h"><h2 class="ex-h2" id="sl-list-h">626 項清單逐章對照</h2>'
         f'<p class="ex-meta">玻片題考過 {tested_items} 項，從沒考過 {626 - tested_items} 項；'
@@ -2201,13 +2408,21 @@ def build(content_date: str | None = None) -> dict[str, str]:
     files["review.html"] = review_page(shell, hub_card)
     files["info.html"] = info_page(shell, hub_card)
     if data["slides"]:
-        cards_url = ""
-        if data["slide_cards"]:
-            cards_json = json.dumps({card_slug(n): slide_card_html(c) for n, c in sorted(data["slide_cards"].items())},
+        cards_url = quiz_url = ""
+        cards = data["slide_cards"]
+        if cards:
+            targets = card_targets(cards)
+            backrefs = card_backrefs(cards, targets)
+            cards_json = json.dumps({card_slug(n): slide_card_html(c, targets, backrefs)
+                                     for n, c in sorted(cards.items())},
                                     ensure_ascii=False, separators=(",", ":")) + "\n"
             cards_url = f"/exam/slide-cards.json?v={hashlib.sha256(cards_json.encode('utf-8')).hexdigest()[:10]}"
             files["slide-cards.json"] = cards_json
-        files["slides.html"] = slides_page(shell, data["slides"], hub_card, data["slide_cards"], cards_url)
+            quiz_json = json.dumps(slide_quiz(cards, slide_dx_meta(data["slides"])),
+                                   ensure_ascii=False, separators=(",", ":")) + "\n"
+            quiz_url = f"/exam/slide-quiz.json?v={hashlib.sha256(quiz_json.encode('utf-8')).hexdigest()[:10]}"
+            files["slide-quiz.json"] = quiz_json
+        files["slides.html"] = slides_page(shell, data["slides"], hub_card, cards, cards_url, quiz_url)
     if data["concepts"]:
         by_part: dict[int, list] = defaultdict(list)
         for c in data["concepts"]:
@@ -2476,7 +2691,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .sl-dx th[scope="row"]{width:auto}
 .sl-dx td.ex-num{width:5.5em}
 .sl-h2 .ex-count{margin-left:8px;font-weight:400}
-@media (max-width:639px){.sl-dx thead,.sl-list thead{display:none}.sl-dx,.sl-list{border:0}.sl-dx tr,.sl-list tr{display:block;border:1px solid var(--border);border-width:1px 0 0;padding:8px 0}.sl-dx th,.sl-dx td,.sl-list th,.sl-list td{display:block;border:0;padding:2px 6px;width:auto;min-width:0}.sl-dx td:nth-child(2)::before{content:"考過 "}.sl-dx td:nth-child(2)::after{content:" 年"}.sl-dx td.ex-num{width:auto;text-align:left;font-size:12.5px;color:var(--ink-2)}.sl-list td:nth-child(2)::before{content:"玻片題 ";font-size:12px;color:var(--muted)}.sl-list td:nth-child(3)::before{content:"照片題 ";font-size:12px;color:var(--muted)}.sl-dx th[scope="row"],.sl-list th[scope="row"]{width:auto;background:none}.sl-dx .sl-card-row>td{padding:10px 8px}.sl-card-row .sl-card-f{grid-template-columns:1fr}}
+@media (max-width:639px){.sl-dx thead,.sl-list thead{display:none}.sl-dx,.sl-list{border:0}.sl-dx tr,.sl-list tr{display:block;border:1px solid var(--border);border-width:1px 0 0;padding:8px 0}.sl-dx th,.sl-dx td,.sl-list th,.sl-list td{display:block;border:0;padding:2px 6px;width:auto;min-width:0}.sl-dx td:nth-child(2)::before{content:"考過 "}.sl-dx td:nth-child(2)::after{content:" 年"}.sl-dx td.ex-num{width:auto;text-align:left;font-size:12.5px;color:var(--ink-2)}.sl-list td:nth-child(2)::before{content:"玻片題 ";font-size:12px;color:var(--muted)}.sl-list td:nth-child(3)::before{content:"照片題 ";font-size:12px;color:var(--muted)}.sl-dx th[scope="row"],.sl-list th[scope="row"]{width:auto;background:none}.sl-dx .sl-card-row>td{padding:10px 8px}.sl-card-row .sl-card-f,.sl-quiz .sl-card-f{grid-template-columns:1fr}.sl-backref{grid-column:auto}}
 :root[data-theme="dark"] .sl-dx tr,:root[data-theme="dark"] .sl-list tr{border-color:#3a352c}
 .sl-sub{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
 .sl-hit{display:inline-block;white-space:nowrap;font-size:12px;line-height:1.5;padding:0 7px;margin:1px 4px 1px 0;border-radius:9999px;background:#e3ebe6;color:#24403a;font-variant-numeric:tabular-nums}
@@ -2520,13 +2735,34 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .sl-card-h{margin:0 0 4px;font-weight:700;font-size:15px}
 .sl-card-h span{font-weight:600;color:var(--ink-2);margin-left:4px}
 .sl-card-f{display:grid;grid-template-columns:7.5em 1fr;gap:2px 12px;border-top:1px solid var(--line);padding:6px 0}
-.sl-card-f h4{margin:0;font-size:13px;color:#0c5159}
+.sl-card-f h4,.sl-card-f h3{margin:0;font-size:13px;color:#0c5159}
 .sl-card-f ul{margin:0;padding-left:1.1em}
 .sl-card-f li{margin:0 0 2px}
 .sl-ref{font-size:11.5px;color:var(--muted);white-space:nowrap}
 .sl-card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;border-top:1px solid var(--line);margin:0;padding-top:6px;font-size:12.5px}
 .sl-card-src{color:var(--muted)}
 .sl-card-err{margin:0;color:#9a3412;font-size:13px}
+.sl-xref{color:inherit;text-decoration:underline;text-decoration-color:#0c5159;text-underline-offset:2px}
+.sl-backref{grid-column:2;margin:4px 0 0;font-size:12.5px;color:var(--ink-2)}
+.sl-card-row{scroll-margin-top:80px}
+.sl-dx tr[data-s]{scroll-margin-top:80px}
+.sl-tools.sl-off{display:none}
+.sl-quiz-opts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:8px 0}
+.sl-quiz-start,.sl-quiz-bar button{font:inherit;font-size:14px;font-weight:600;padding:6px 16px;border:1px solid #0c5159;border-radius:9999px;background:#fff;color:#0c5159;cursor:pointer}
+.sl-quiz-start,.sl-quiz-reveal{background:#0c5159;color:#fff}
+.sl-quiz-bar button[hidden]{display:none}
+.sl-quiz-status{margin:6px 0;font-size:13.5px;color:var(--ink-2)}
+.sl-quiz-q{border:1px solid var(--line);border-radius:12px;padding:8px 14px 12px;background:rgba(77,99,88,.05)}
+.sl-quiz-ans{border-top:2px solid #0c5159;margin-top:6px;padding-top:8px}
+.sl-quiz-ans:focus{outline:none}
+.sl-quiz-name{font-size:17px}
+.sl-quiz-meta{margin:2px 0 0;font-size:13px}
+.sl-quiz-bar{margin-top:10px}
+:root[data-theme="dark"] .sl-xref{text-decoration-color:#a4b5a8}
+:root[data-theme="dark"] .sl-quiz-q{border-color:#3a352c;background:rgba(164,181,168,.06)}
+:root[data-theme="dark"] .sl-quiz-ans{border-color:#a4b5a8}
+:root[data-theme="dark"] .sl-quiz-start,:root[data-theme="dark"] .sl-quiz-bar button{background:transparent;border-color:#a4b5a8;color:#a4b5a8}
+:root[data-theme="dark"] .sl-quiz-start,:root[data-theme="dark"] .sl-quiz-reveal{background:#a4b5a8;color:#1d1b17}
 :root[data-theme="dark"] .sl-summary p{border-color:#3a352c}
 :root[data-theme="dark"] .sl-summary b{color:#a4b5a8}
 :root[data-theme="dark"] .sl-hit{background:#3a352c;color:#e8e1d6}
@@ -2534,7 +2770,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 :root[data-theme="dark"] .sl-card-btn[aria-expanded="true"]{background:#a4b5a8;color:#1d1b17}
 :root[data-theme="dark"] .sl-card-row>td{background:rgba(164,181,168,.06)}
 :root[data-theme="dark"] .sl-card-f,:root[data-theme="dark"] .sl-card-foot{border-color:#3a352c}
-:root[data-theme="dark"] .sl-card-f h4{color:#a4b5a8}
+:root[data-theme="dark"] .sl-card-f h4,:root[data-theme="dark"] .sl-card-f h3{color:#a4b5a8}
 :root[data-theme="dark"] .sl-card-err{color:#fdba74}
 :root[data-theme="dark"] .sl-grp>th{background:rgba(164,181,168,.1);color:#a4b5a8}
 :root[data-theme="dark"] .sl-tabs button{background:transparent;border-color:#a4b5a8;color:#a4b5a8}

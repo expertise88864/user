@@ -1632,6 +1632,9 @@
         if (sec) sec.hidden = !on;
       });
       if (push && history.replaceState) history.replaceState(null, '', '#' + id);
+      // The search box and 3-year filter act on the tables, not on 自我測驗.
+      var tools = document.querySelector('[data-sl-tools]');
+      if (tools) tools.classList.toggle('sl-off', id === 'sl-quiz-h');
     }
     tabs.forEach(function (t, i) {
       var id = t.getAttribute('data-tab');
@@ -1761,6 +1764,141 @@
           }
         });
       });
+    });
+  }
+
+  // Open a diagnosis's study card from anywhere on /exam/slides (a 長得像 link inside
+  // another card, or 自我測驗's answer): switch to the 玻片題 tab, clear filters that hide
+  // the row, unfold its chapter, open the card and move focus to its button.
+  function openSlideCard(slug) {
+    var btn = document.querySelector('.sl-dx .sl-card-btn[data-card="' + slug + '"]');
+    if (!btn) return false;
+    var tab = document.querySelector('.sl-tabs [data-tab="sl-slide-h"]');
+    if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
+    var tr = btn.closest('tr');
+    if (tr.hidden) {
+      var q = document.getElementById('sl-q');
+      var hy = document.getElementById('sl-hy');
+      if (q && q.value) { q.value = ''; q.dispatchEvent(new Event('input')); }
+      if (hy && hy.checked) { hy.checked = false; hy.dispatchEvent(new Event('change')); }
+    }
+    var table = tr.closest('table');
+    var fold = table.querySelector('tr.sl-grp[data-g="' + tr.getAttribute('data-g') + '"] .sl-grp-btn');
+    if (fold && fold.getAttribute('aria-expanded') === 'false') {
+      fold.setAttribute('aria-expanded', 'true');
+      updateSlideGroups();
+    }
+    // Focus first: the button is disabled while the card loads and a disabled button cannot take focus.
+    btn.focus({ preventScroll: true });
+    if (btn.getAttribute('aria-expanded') !== 'true') btn.click();
+    tr.scrollIntoView({ block: 'start' });
+    return true;
+  }
+  function initSlideXrefs() {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a.sl-xref');
+      if (!a) return;
+      if (openSlideCard(a.getAttribute('data-card'))) e.preventDefault();
+    });
+  }
+
+  // 自我測驗 on /exam/slides: draw cards in random order from slide-quiz.json, show the
+  // masked 低倍/高倍 bullets, then the stain hint and the answer on request. Nothing is stored.
+  function initSlideQuiz(sec) {
+    var url = sec.getAttribute('data-sl-quiz');
+    var groupSel = document.getElementById('sl-quiz-g');
+    var hy = document.getElementById('sl-quiz-hy');
+    var status = sec.querySelector('.sl-quiz-status');
+    var box = sec.querySelector('.sl-quiz-q');
+    var hint = sec.querySelector('.sl-quiz-hint');
+    var ans = sec.querySelector('.sl-quiz-ans');
+    var hintBtn = sec.querySelector('.sl-quiz-hintbtn');
+    var revealBtn = sec.querySelector('.sl-quiz-reveal');
+    var startBtn = sec.querySelector('.sl-quiz-start');
+    var data = null;
+    var loading = null;
+    var pool = [];
+    var at = 0;
+    function load() {
+      if (data) return Promise.resolve(data);
+      if (!loading) {
+        loading = fetch(url).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        }).then(function (d) { data = d; return d; });
+        loading.catch(function () { loading = null; });
+      }
+      return loading;
+    }
+    function fill(field, items) {
+      var ul = box.querySelector('ul[data-f="' + field + '"]');
+      ul.innerHTML = items.length ? items.map(function (t) { return '<li>' + t + '</li>'; }).join('')
+        : '<li>課本未提及</li>';
+    }
+    function show() {
+      var c = pool[at];
+      fill('low', c.low);
+      fill('high', c.high);
+      fill('stains', c.stains);
+      hint.hidden = true;
+      hintBtn.hidden = !c.stains.length;
+      ans.hidden = true;
+      revealBtn.hidden = false;
+      box.hidden = false;
+      status.textContent = '第 ' + (at + 1) + ' 題／共 ' + pool.length + ' 題';
+    }
+    function draw() {
+      startBtn.disabled = true;
+      load().then(function (d) {
+        var g = groupSel.value;
+        pool = d.filter(function (c) { return (!g || c.g === g) && (!hy.checked || c.n >= 3); });
+        for (var i = pool.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+        }
+        at = 0;
+        startBtn.textContent = '重新抽題';
+        if (!pool.length) { box.hidden = true; status.textContent = '這個範圍沒有重點卡，請換個範圍。'; return; }
+        show();
+      }).catch(function () {
+        status.textContent = '自我測驗題目載入失敗，請確認網路後再按一次。';
+      }).then(function () { startBtn.disabled = false; });
+    }
+    startBtn.addEventListener('click', draw);
+    groupSel.addEventListener('change', function () { if (data) draw(); });
+    hy.addEventListener('change', function () { if (data) draw(); });
+    hintBtn.addEventListener('click', function () { hint.hidden = false; hintBtn.hidden = true; });
+    revealBtn.addEventListener('click', function () {
+      var c = pool[at];
+      ans.querySelector('.sl-quiz-name').textContent = c.name;
+      ans.querySelector('.sl-quiz-zh').textContent = c.zh;
+      var meta = ans.querySelector('.sl-quiz-meta');
+      meta.textContent = '玻片題考過 ' + c.n + ' 年 · ';
+      var open = document.createElement('a');
+      open.href = '#card-' + c.s;
+      open.className = 'sl-xref';
+      open.setAttribute('data-card', c.s);
+      open.textContent = '看完整重點卡';
+      meta.appendChild(open);
+      if (c.mcq.length) {
+        meta.appendChild(document.createTextNode(' · 選擇題也考過：'));
+        c.mcq.forEach(function (id, k) {
+          if (k) meta.appendChild(document.createTextNode('、'));
+          var a = document.createElement('a');
+          a.href = '/exam/year-' + id.split('-')[0] + '#q-' + id;
+          a.textContent = id;
+          meta.appendChild(a);
+        });
+      }
+      hint.hidden = false;
+      hintBtn.hidden = true;
+      ans.hidden = false;
+      revealBtn.hidden = true;
+      ans.focus();
+    });
+    sec.querySelector('.sl-quiz-next').addEventListener('click', function () {
+      if (at + 1 < pool.length) { at += 1; show(); }
+      else draw();  // the round is done: reshuffle and start again
     });
   }
 
@@ -2653,6 +2791,9 @@
     if (cardTable) initSlideCards(cardTable);
     Array.prototype.forEach.call(document.querySelectorAll('select[data-sl-sort]'), initSlideSort);
     if (document.querySelector('.sl-dx')) initSlideRows();
+    if (cardTable) initSlideXrefs();
+    var quiz = document.querySelector('section[data-sl-quiz]');
+    if (quiz) initSlideQuiz(quiz);
     var slideTabs = document.querySelector('.sl-tabs');
     if (slideTabs) initSlideTabs(slideTabs);
     document.querySelectorAll('.ex-anki').forEach(function (btn) {
