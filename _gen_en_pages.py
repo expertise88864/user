@@ -19,6 +19,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from _html_scan import attributes, blank_script_style, iter_tags, mask_inert_regions, tag_name
 from _json_html import script_json
+from _hans_routes import has_hans_mirror, hans_route_for
 
 # CODE_REVIEW — Windows cp950 console crashes on print() with CJK
 # unless stdout is reconfigured to UTF-8. Guard with hasattr because
@@ -828,15 +829,46 @@ def hreflang_cluster(zh_canonical_path: str, en_canonical_path: str | None) -> s
     # already noindex). So we no longer advertise `hreflang="en"` as an
     # independent alternate — en_canonical_path is intentionally ignored.
     # Emitting only the ZH self-references keeps x-default pointed at zh.
-    return '\n'.join([
+    #
+    # DECISIONS D-24: the generated zh-Hans mirror (/zh-hans/, _gen_hans_pages)
+    # IS an independent alternate, so pages that have one also list it. The
+    # zh-Hans copy inherits this exact cluster, which keeps the annotations
+    # reciprocal. LANG_PREF_SCRIPT follows the cluster because it reads it.
+    links = [
         f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{zh_canonical_path}" />',
         f'<link rel="alternate" hreflang="zh-Hant" href="{DOMAIN}{zh_canonical_path}" />',
         f'<link rel="alternate" hreflang="zh-Hant-TW" href="{DOMAIN}{zh_canonical_path}" />',
-    ])
+    ]
+    if has_hans_mirror(zh_canonical_path):
+        links.append(f'<link rel="alternate" hreflang="zh-Hans" href="{DOMAIN}{hans_route_for(zh_canonical_path)}" />')
+        links.append(LANG_PREF_SCRIPT)
+    return '\n'.join(links)
+
+
+# DECISIONS D-24 — remembered explicit language choice. Runs in <head> before
+# the body paints. Only a choice the reader made (language menu or suggestion
+# bar in blog-shared.js writes `dn_lang_choice`) moves them between zh-Hant and
+# zh-Hans, only when they arrive from outside the site (a same-site referrer
+# means they followed a link on purpose), and only to the alternate this page
+# declares. Crawlers carry no stored choice, so they are never redirected; no
+# user-agent or Accept-Language sniffing is involved. English is never an
+# automatic target (D-17 keeps /en a courtesy translation).
+LANG_PREF_SCRIPT = (
+    "<script id=\"dn-lang-pref\">(function(){try{var c=localStorage.getItem('dn_lang_choice'),"
+    "d=document.documentElement.lang,h=d==='zh-Hans'?'hans':/^zh/i.test(d)?'zh':'';"
+    "if((c!=='zh'&&c!=='hans')||!h||c===h)return;var r=document.referrer;"
+    "if(r&&new URL(r).host===location.host)return;"
+    "var a=document.querySelector('link[rel=\"alternate\"][hreflang=\"'+(c==='hans'?'zh-Hans':'zh-Hant')+'\"]');"
+    "if(!a)return;var u=new URL(a.href);"
+    "if(u.host!==location.host&&u.host!=='chendermatologist.com')return;"
+    "if(u.pathname!==location.pathname)location.replace(u.pathname+location.search+location.hash)"
+    "}catch(e){}})();</script>"
+)
 
 
 def replace_hreflang_cluster(src: str, cluster: str | None) -> str:
-    pattern = r'(<link\s+rel="alternate"\s+hreflang="[^"]*"\s+href="[^"]*"\s*/?>\s*)+'
+    pattern = (r'(<link\s+rel="alternate"\s+hreflang="[^"]*"\s+href="[^"]*"\s*/?>\s*)+'
+               r'(?:<script id="dn-lang-pref">[^<]*</script>\s*)?')
     if re.search(pattern, src, re.I):
         return re.sub(pattern, (cluster + '\n') if cluster else '', src, count=1, flags=re.I)
     if cluster:
