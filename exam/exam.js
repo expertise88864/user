@@ -41,6 +41,10 @@
   var EN = /^en\b/i.test(document.documentElement.getAttribute('lang') || '');
   function L(zh, en) { return EN ? en : zh; }
   var EXAM_BASE = EN ? '/en/exam/' : '/exam/';
+  // English chapter pages lack the note sections, so their reading places live
+  // apart: a Chinese place never points at an anchor the English page lacks
+  // (which would forget it), and the hub's 「繼續閱讀」 reopens the language it came from.
+  if (EN) POS_KEY = 'dnExamPosEn';
   var LIST_SEP = L('、', ', ');
   var MOCK_LABEL = L('模擬題，非官方考題', 'Practice question, not an official exam question');
   var body = document.body;
@@ -1935,16 +1939,20 @@
       }
       return loading;
     }
-    function fill(field, items) {
+    function fill(field, items, pending) {
       var ul = box.querySelector('ul[data-f="' + field + '"]');
+      // English page, card translation pending: Chinese bullets (marked by the note).
+      if (pending) ul.setAttribute('lang', 'zh-Hant'); else ul.removeAttribute('lang');
       ul.innerHTML = items.length ? items.map(function (t) { return '<li>' + t + '</li>'; }).join('')
         : '<li>' + L('課本未提及', 'Not mentioned in the textbook') + '</li>';
     }
     function show() {
       var c = pool[at];
-      fill('low', c.low);
-      fill('high', c.high);
-      fill('stains', c.stains);
+      fill('low', c.low, c.pending);
+      fill('high', c.high, c.pending);
+      fill('stains', c.stains, c.pending);
+      var pend = box.querySelector('.ex-en-pending');
+      if (pend) pend.hidden = !c.pending;
       hint.hidden = true;
       hintBtn.hidden = !c.stains.length;
       ans.hidden = true;
@@ -2093,7 +2101,7 @@
       box.appendChild(el('p', 'ex-continue-sub', sub));
       var go = el('p', 'ex-continue-go');
       var cta = el('a', 'ex-cta', L('繼續 →', 'Continue →'));
-      cta.href = '/exam/fitz-' + top.n;  // no #: the page itself reopens at the saved place
+      cta.href = EXAM_BASE + 'fitz-' + top.n;  // no #: the page itself reopens at the saved place
       go.appendChild(cta);
       box.appendChild(go);
       var more = list.slice(1, 4);
@@ -2102,7 +2110,7 @@
         more.forEach(function (item, i) {
           if (i) line.appendChild(el('span', 'ex-continue-sep', '·'));
           var a = el('a', null, 'Ch.' + item.n + ' ' + shortTitle(rows[item.n].title));
-          a.href = '/exam/fitz-' + item.n;
+          a.href = EXAM_BASE + 'fitz-' + item.n;
           line.appendChild(a);
         });
         box.appendChild(line);

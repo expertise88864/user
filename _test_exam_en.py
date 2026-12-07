@@ -52,8 +52,78 @@ class OverlayTest(unittest.TestCase):
         ok = {"_src": _exam_en.src_hash(dated), "stem": "From April 2001"}
         self.assertEqual(_exam_en.entry_problems("k", dated, ok), [])
 
+    def test_validation_flags_markup_added_to_plain_text(self):
+        zh = {"t": "真皮乳頭水腫"}
+        en = {"_src": _exam_en.src_hash(zh), "t": "<b>Papillary dermal edema</b>"}
+        self.assertTrue(any("markup differs" in p for p in _exam_en.entry_problems("k", zh, en)))
+
+    def test_merge_refuses_text_changed_since_extraction(self):
+        recs = {"101-01": self.RECORD}
+        old = _exam_en.leaves(self.RECORD)
+        translated = {"_src": _exam_en.src_hash(old), "stem": "Which is correct?", "options.A": "Psoriasis"}
+        edited = json.loads(json.dumps(self.RECORD, ensure_ascii=False))
+        edited["stem"] = "下列何者錯誤？"
+        ov = {}
+        n, bad = _exam_en.merge_into({"101-01": edited}, ov, {"101-01": translated})
+        self.assertEqual((n, ov), (0, {}))
+        self.assertTrue(any("changed since extraction" in b for b in bad), bad)
+        n, bad = _exam_en.merge_into(recs, ov, {"101-01": {k: v for k, v in translated.items() if k != "_src"}})
+        self.assertEqual((n, ov), (0, {}))
+        self.assertTrue(any("no _src" in b for b in bad), bad)
+        n, bad = _exam_en.merge_into(recs, ov, {"101-01": translated})
+        self.assertEqual((n, bad), (1, []))
+        self.assertEqual(_exam_en.apply(self.RECORD, ov["101-01"])[1], "en")
+
     def test_committed_overlays_are_valid(self):
         self.assertEqual(_exam_en.problems(), [])
+
+
+class PendingRenderTest(unittest.TestCase):
+    """A record without a current translation renders in Chinese with the pending note."""
+
+    def setUp(self):
+        import _gen_exam
+        self.g = _gen_exam
+        self.lang = list(_gen_exam.LANG)
+        _gen_exam.LANG[0] = "en"
+        _gen_exam.EN_PENDING.clear()
+        self.cards = _exam_en.units()["slide_cards"]
+
+    def tearDown(self):
+        self.g.LANG[:] = self.lang
+        self.g.EN_PENDING.clear()
+
+    def test_slide_card_quiz_and_pattern_tables(self):
+        g = self.g
+        name = sorted(self.cards)[0]
+        self.assertNotIn("ex-en-pending", g.slide_card_html(self.cards[name]))
+        g.EN_PENDING["slide_cards"].add(name)
+        html = g.slide_card_html(self.cards[name])
+        self.assertIn("ex-en-pending", html)
+        self.assertIn('<ul lang="zh-Hant">', html)
+        quiz = {e["name"]: e for e in g.slide_quiz(self.cards, {n: ("g", 0) for n in self.cards})}
+        self.assertTrue(quiz[name].get("pending"))
+        self.assertFalse(any(e.get("pending") for n, e in quiz.items() if n != name))
+        pats = g.load_slide_patterns(self.cards)
+        pid, tid = pats["patterns"][0]["id"], pats["tables"][0]["id"]
+        g.EN_PENDING["slide_patterns"].update({"pattern:" + pid, "table:" + tid})
+        for html, anchor in ((g.slide_patterns_section(pats["patterns"], self.cards), f'id="pat-{pid}"'),
+                             (g.slide_compare_section(pats["tables"]), f'id="cmp-{tid}"')):
+            block = html.split(anchor, 1)[1].split('class="sl-pat-h3"', 1)[0]
+            self.assertIn("ex-en-pending", block)
+            self.assertIn('lang="zh-Hant"', block)
+            self.assertEqual(html.count("ex-en-pending"), 1)
+
+    def test_time_machine_entry(self):
+        g = self.g
+        units = _exam_en.units()
+        qid = sorted(units["timemachine"])[0]
+        q = next(r for r in units["questions"].values() if r["id"] == qid)
+        data = {"questions": [q], "tags": {qid: {"fitz": []}}, "explanations": {},
+                "timemachine": {qid: units["timemachine"][qid]}}
+        self.assertNotIn("pending", g.client_data(data)["questions"][0])
+        g.EN_PENDING["timemachine"].add(qid)
+        self.assertTrue(g.client_data(data)["questions"][0]["pending"])
 
 
 class PagesTest(unittest.TestCase):

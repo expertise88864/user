@@ -739,7 +739,7 @@ def question_html(q: dict, data: dict, *, current_chapter: int | None = None, sh
     tm = data["timemachine"].get(qid)
     tm_html = timemachine_html(tm)
     if tm and qid in EN_PENDING["timemachine"]:
-        tm_html = f'<div lang="zh-Hant">{tm_html}</div>'
+        tm_html = f'{EN_PENDING_NOTE}<div lang="zh-Hant">{tm_html}</div>'
     expl_html += tm_html
     stem_lang = ' lang="zh-Hant"' if q_pending else ""
     return (
@@ -1962,6 +1962,11 @@ def slide_card_html(c: dict, targets: dict[str, str] | None = None,
                     else m.group(0))
         return CARD_BOLD.sub(sub, text)
     rows = []
+    # English page, card translation pending: its Chinese bullets, marked.
+    pending = is_en() and c["name"] in EN_PENDING["slide_cards"]
+    if pending:
+        rows.append(EN_PENDING_NOTE)
+    zh_lang = ' lang="zh-Hant"' if pending else ""
     for field, label in CARD_FIELDS:
         if c.get(field):
             lis = "".join(f"<li>{link_ddx(card_text(b['t'])) if field == 'ddx' else card_text(b['t'])}"
@@ -1970,7 +1975,7 @@ def slide_card_html(c: dict, targets: dict[str, str] | None = None,
             if field == "ddx" and (backrefs or {}).get(c["name"]):
                 extra = ('<p class="sl-backref">' + T("也把本病列為鑑別的重點卡：", "Cards that list this as a look-alike: ")
                          + T("、", ", ").join(card_link(n, esc(n)) for n in backrefs[c["name"]]) + "</p>")
-            rows.append(f'<div class="sl-card-f"><h4>{T(label, CARD_FIELDS_EN[field])}</h4><ul>{lis}</ul>{extra}</div>')
+            rows.append(f'<div class="sl-card-f"><h4>{T(label, CARD_FIELDS_EN[field])}</h4><ul{zh_lang}>{lis}</ul>{extra}</div>')
     if c.get("mcq"):
         lis = "".join(f'<li><a href="{ep("/exam/year-" + m["id"].split("-")[0])}#q-{m["id"]}">{m["id"]}</a> '
                       f'{esc(m["topic"])}</li>' for m in sorted(c["mcq"], key=lambda m: m["id"]))
@@ -2080,6 +2085,8 @@ def slide_quiz(cards: dict[str, dict], meta: dict[str, tuple[str, int]]) -> list
         g, years = meta[name]
         entry = {"s": card_slug(name), "name": name, "zh": T(c["zh"], ""), "g": g, "n": years,
                  "mcq": sorted(m["id"] for m in c.get("mcq", []))}
+        if is_en() and name in EN_PENDING["slide_cards"]:
+            entry["pending"] = True
         for field in QUIZ_FIELDS:
             entry[field] = [card_text(quiz_mask(b["t"], pats)) for b in c[field] if not is_card_none(b["t"])]
         out.append(entry)
@@ -2254,6 +2261,7 @@ def slide_quiz_section(slides: dict, cards: dict[str, dict], quiz_url: str) -> s
             '<button type="button" class="sl-quiz-start">Start</button></div>'
             '<p class="sl-quiz-status" role="status" aria-live="polite"></p>'
             '<div class="sl-quiz-q" hidden>'
+            f'{EN_PENDING_NOTE.replace("<p ", "<p hidden ", 1)}'
             '<div class="sl-card-f"><h3>Low power</h3><ul data-f="low"></ul></div>'
             '<div class="sl-card-f"><h3>High power</h3><ul data-f="high"></ul></div>'
             '<div class="sl-card-f sl-quiz-hint" hidden><h3>Special stains / IHC</h3><ul data-f="stains"></ul></div>'
@@ -2404,11 +2412,14 @@ def slide_patterns_section(patterns: list[dict], cards: dict[str, dict]) -> str:
             + ("" if is_en() else f'<span class="sl-zh">{esc(cards[m["name"]]["zh"])}</span>')
             + f'</th><td>{stmt_html(m["why"])}</td><td>{stmt_html(m["tell"])}</td></tr>'
             for m in p["members"])
+        pending = is_en() and "pattern:" + p["id"] in EN_PENDING["slide_patterns"]
+        zh_lang = ' lang="zh-Hant"' if pending else ""
         blocks.append(
-            f'<h3 class="sl-pat-h3" id="pat-{p["id"]}">{esc(p["name"])}'
+            f'<h3 class="sl-pat-h3" id="pat-{p["id"]}"{zh_lang}>{esc(p["name"])}'
             f'<span class="ex-count">{T(str(len(p["members"])) + " 個", str(len(p["members"])))}</span></h3>'
-            f'<p class="sl-pat-def">{stmt_html(p["def"])}</p>'
-            '<div class="ex-table-wrap"><table class="ex-table sl-pat">'
+            + (EN_PENDING_NOTE if pending else "")
+            + f'<p class="sl-pat-def"{zh_lang}>{stmt_html(p["def"])}</p>'
+            f'<div class="ex-table-wrap"{zh_lang}><table class="ex-table sl-pat">'
             f'<thead><tr><th scope="col">{T("診斷", "Diagnosis")}</th><th scope="col">{T("為什麼算這個型態", "Why it fits this pattern")}</th>'
             f'<th scope="col">{T("和同型態其他病怎麼分", "How to tell it from the others in this pattern")}</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>')
@@ -2440,9 +2451,12 @@ def slide_compare_section(tables: list[dict]) -> str:
         rows = "".join(f'<tr><th scope="row">{esc(T(r["label"], CMP_ROWS_EN.get(r["label"], r["label"])))}</th>'
                        + "".join(f"<td>{stmt_html(cell)}</td>" for cell in r["cells"]) + "</tr>"
                        for r in t["rows"])
+        pending = is_en() and "table:" + t["id"] in EN_PENDING["slide_patterns"]
+        zh_lang = ' lang="zh-Hant"' if pending else ""
         blocks.append(
-            f'<h3 class="sl-pat-h3" id="cmp-{t["id"]}">{esc(t["title"])}</h3>'
-            f'<div class="ex-table-wrap sl-cmp-wrap"><table class="ex-table sl-cmp" data-cols="{len(t["cols"])}">'
+            f'<h3 class="sl-pat-h3" id="cmp-{t["id"]}"{zh_lang}>{esc(t["title"])}</h3>'
+            + (EN_PENDING_NOTE if pending else "")
+            + f'<div class="ex-table-wrap sl-cmp-wrap"{zh_lang}><table class="ex-table sl-cmp" data-cols="{len(t["cols"])}">'
             f'<thead><tr><th scope="col"><span class="ex-sr">{T("比較項目", "Feature")}</span></th>{head}</tr></thead>'
             f'<tbody>{rows}</tbody></table></div>')
     if is_en():
@@ -3262,7 +3276,8 @@ def client_data(data) -> dict:
         tm = data["timemachine"].get(q["id"])
         if tm:
             row["tm"] = tm
-        if is_en() and (q["id"] in EN_PENDING["questions"] or q["id"] in EN_PENDING["explanations"]):
+        if is_en() and (q["id"] in EN_PENDING["questions"] or q["id"] in EN_PENDING["explanations"]
+                        or (tm and q["id"] in EN_PENDING["timemachine"])):
             row["pending"] = True
         out.append(row)
     return {"questions": out}

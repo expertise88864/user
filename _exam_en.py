@@ -15,8 +15,10 @@ translation yet renders in Chinese on the English page, marked as pending
 (user decision 2026-12-07); `python _exam_en.py report` lists those records.
 
 Subcommands (all stdlib):
-    extract <unit> [--ids a,b] [--out FILE]  write {key: {path: zh}} still needing English
-    merge <unit> FILE...                      merge translated {key: {path: en}} into the overlay
+    extract <unit> [--ids a,b] [--out FILE]  write {key: {"_src": hash, path: zh}} still needing English
+    merge <unit> FILE...                      merge translated {key: {"_src": hash, path: en}} into the overlay;
+                                              `_src` must come back unchanged from extract and still match
+                                              the zh text (an edit since extraction is refused, not stamped)
     report                                    count translated / stale / missing per unit
     check                                     validate overlays (no CJK, paths, numbers, Latin terms)
 """
@@ -165,7 +167,7 @@ def entry_problems(key: str, zh: dict[str, str], en: dict) -> list[str]:
         lost = sorted({w for w in LATIN.findall(zt) if w.lower() not in elow})
         if lost:
             out.append(f"{key} {p}: Latin terms lost {lost[:6]}")
-        if TAG.findall(z) and sorted(t for t in TAG.findall(z)) != sorted(t for t in TAG.findall(e)):
+        if sorted(TAG.findall(z)) != sorted(TAG.findall(e)):
             out.append(f"{key} {p}: markup differs")
     extra = sorted(set(en) - set(zh) - {"_src"})
     if extra:
@@ -184,7 +186,7 @@ def cmd_extract(args) -> int:
             continue
         if not args.all and apply(recs[k], ov.get(k))[1] == "en":
             continue
-        out[k] = zh
+        out[k] = {"_src": src_hash(zh), **zh}
     text = json.dumps(out, ensure_ascii=False, indent=1)
     if args.out:
         Path(args.out).write_text(text + "\n", encoding="utf-8", newline="\n")
@@ -194,6 +196,33 @@ def cmd_extract(args) -> int:
     return 0
 
 
+def merge_into(recs: dict, ov: dict, got: dict, name: str = "") -> tuple[int, list[str]]:
+    """Merge translated records into overlay `ov` in place: (merged count, problems).
+
+    Each record carries the `_src` extract gave it. A record whose zh text changed
+    since extraction is refused: stamping the new hash would publish a translation of
+    the old text as current."""
+    n = 0
+    bad = []
+    for k, paths in got.items():
+        if k not in recs:
+            bad.append(f"{name}: unknown record {k}")
+            continue
+        zh = leaves(recs[k])
+        src = src_hash(zh)
+        if paths.get("_src") != src:
+            bad.append(f"{name}: {k} " + ("has no _src (use extract output)" if "_src" not in paths
+                                          else "zh text changed since extraction: re-extract and re-translate"))
+            continue
+        missing = [p for p in zh if p not in paths]
+        if missing:
+            bad.append(f"{name}: {k} missing {missing[:4]}")
+            continue
+        ov[k] = {"_src": src, **{p: paths[p] for p in zh}}
+        n += 1
+    return n, bad
+
+
 def cmd_merge(args) -> int:
     recs = units()[args.unit]
     ov = load_overlay(args.unit)
@@ -201,21 +230,9 @@ def cmd_merge(args) -> int:
     bad = []
     for f in args.files:
         got = json.loads(Path(f).read_text(encoding="utf-8"))
-        for k, paths in got.items():
-            if k not in recs:
-                bad.append(f"{f}: unknown record {k}")
-                continue
-            zh = leaves(recs[k])
-            entry = {"_src": src_hash(zh)}
-            for p in zh:
-                if p in paths:
-                    entry[p] = paths[p]
-            missing = [p for p in zh if p not in paths]
-            if missing:
-                bad.append(f"{f}: {k} missing {missing[:4]}")
-                continue
-            ov[k] = entry
-            n += 1
+        m, b = merge_into(recs, ov, got, f)
+        n += m
+        bad += b
     order = list(recs)
     ov = {k: ov[k] for k in order if k in ov}
     EN.mkdir(parents=True, exist_ok=True)
