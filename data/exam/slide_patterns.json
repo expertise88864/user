@@ -1,0 +1,7476 @@
+{
+ "_meta": {
+  "source": "McKee's Pathology of the Skin 5e",
+  "rule": "Typical members only (owner decision 2026-12-07); NXG kept under palisading granuloma as an exception.",
+  "from": "[card name, field, bullet index]: copied (or strictly trimmed) from that card bullet"
+ },
+ "patterns": [
+  {
+   "id": "palisading-granuloma",
+   "name": "柵欄狀肉芽腫（palisading granuloma）／necrobiotic granuloma",
+   "def": {
+    "t": "中央為變性（necrobiotic）膠原，周圍 lymphocytes、histiocytes、fibroblasts 常呈放射狀（often radially）排列；McKee Table 9.1 並列比較 palisading granulomata 及其變異",
+    "refs": [
+     [
+      "M",
+      "317"
+     ],
+     [
+      "M",
+      "320"
+     ]
+    ]
+   },
+   "members": [
+    {
+     "name": "Granuloma annulare",
+     "why": {
+      "t": "GA 最典型的病灶就是 palisading granuloma：中央 necrobiotic 膠原，周圍常呈放射狀的 lymphocytes、histiocytes、fibroblasts",
+      "refs": [
+       [
+        "M",
+        "317"
+       ]
+      ]
+     },
+     "tell": {
+      "t": "位於淺層真皮（superficial dermis）、necrobiosis 局限或界線不清、無 fibrosis；NL 與 RN 位於深層真皮與皮下（Table 9.1）",
+      "refs": [
+       [
+        "M",
+        "320"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Necrobiosis lipoidica",
+     "why": {
+      "t": "嗜酸性（eosinophilic）、腫脹或玻璃樣變（hyalinized）的膠原（collagen），周圍淋巴球（lymphocytes）與組織球（histiocytes）柵欄狀（palisading）排列，程度不一",
+      "refs": [
+       [
+        "M",
+        "323"
+       ]
+      ],
+      "from": [
+       "Necrobiosis lipoidica",
+       "high",
+       0
+      ]
+     },
+     "tell": {
+      "t": "大片常融合的 necrobiosis，通常以下層真皮為中心（RN 典型在皮下／軟組織，p.327）；necrobiotic 灶幾乎都有 lipid droplets；<b>plasma cells 幾乎都有</b>（GA 少）；cholesterol clefts 罕見（NXG 大量）",
+      "refs": [
+       [
+        "M",
+        "323"
+       ],
+       [
+        "M",
+        "327"
+       ],
+       [
+        "M",
+        "319"
+       ],
+       [
+        "M",
+        "325"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Rheumatoid nodule",
+     "why": {
+      "t": "發育良好的組織球柵欄（palisade）加偶見巨細胞，<b>特徵性地（characteristically）</b>包圍 necrobiotic 灶與 fibrinoid 物質；無 asteroid inclusions",
+      "refs": [
+       [
+        "M",
+        "327"
+       ]
+      ]
+     },
+     "tell": {
+      "t": "典型位於皮下脂肪或軟組織（GA、NL 較淺）；多結節、大片 necrobiosis，中心常有 fibrin（deep GA 則傾向 mucin 較多、fibrin 較少）；外圍為發育良好的組織球柵欄",
+      "refs": [
+       [
+        "M",
+        "327"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Necrobiotic xanthogranuloma",
+     "why": {
+      "t": "列入原因：McKee 將 NXG 與 NL 及其他 necrobiotic dermatoses 並列鑑別（文中未描述組織球柵欄）；整層網狀真皮大片 necrobiosis 與 xanthogranulomatous 浸潤交替，延伸至皮下脂肪",
+      "refs": [
+       [
+        "M",
+        "333"
+       ],
+       [
+        "M",
+        "334"
+       ]
+      ]
+     },
+     "tell": {
+      "t": "大片 necrobiosis 合併大量 cholesterol clefts、怪異多核巨細胞（bizarre multinucleated giant cells）與 Touton 巨細胞，可與 NL 及其他 necrobiotic dermatoses 區分",
+      "refs": [
+       [
+        "M",
+        "334"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "acantholysis",
+   "name": "棘層鬆解（acantholysis）",
+   "def": {
+    "t": "角質細胞在 desmosome 連接處分離（separation at desmosomal junctions），細胞變圓、彼此分開形成表皮內水疱；McKee 不把 spongiosis 或病毒 ballooning 繼發的分離列入此類",
+    "refs": [
+     [
+      "M",
+      "171"
+     ],
+     [
+      "M",
+      "172"
+     ]
+    ]
+   },
+   "members": [
+    {
+     "name": "Darier's disease",
+     "why": {
+      "t": "表皮<b>典型（typically）</b>呈 suprabasal acantholysis 形成裂隙，覆單層上皮的真皮乳頭突入腔內（villus formation）",
+      "refs": [
+       [
+        "M",
+        "193"
+       ]
+      ]
+     },
+     "tell": {
+      "t": "與 Hailey-Hailey、pemphigus 比：suprabasal cleft 明顯、附屬器受侵犯、corps ronds 與 grains 多（Table 5.2）；單一切片可與 Grover 無法區分，需臨床資料",
+      "refs": [
+       [
+        "M",
+        "189"
+       ],
+       [
+        "M",
+        "176"
+       ],
+       [
+        "M",
+        "194"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Hailey-Hailey disease",
+     "why": {
+      "t": "早期為 suprabasal lacunae；成熟病灶廣泛 acantholysis 形成 suprabasal vesicle／bulla",
+      "refs": [
+       [
+        "M",
+        "189"
+       ]
+      ],
+      "from": [
+       "Hailey-Hailey disease",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "全層 acantholysis 呈「dilapidated brick wall」、鄰近上皮崩解；附屬器通常不受侵犯，dyskeratosis 少",
+      "refs": [
+       [
+        "M",
+        "189"
+       ],
+       [
+        "M",
+        "194"
+       ],
+       [
+        "M",
+        "176"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Transient acantholytic dermatosis (Grover's disease)",
+     "why": {
+      "t": "模仿 Darier（最常見）、Hailey-Hailey 或 pemphigus（vulgaris／foliaceus）型態；同一病人多次切片可不同型，偶同一切片多型並存",
+      "refs": [
+       [
+        "M",
+        "196"
+       ],
+       [
+        "M",
+        "197"
+       ]
+      ],
+      "from": [
+       "Transient acantholytic dermatosis (Grover's disease)",
+       "low",
+       1
+      ]
+     },
+     "tell": {
+      "t": "病灶小：通常只有 1–2 個跨越少數 rete ridges 的小灶（small foci），不像其他 acantholytic dermatoses 常佔滿整個切片",
+      "refs": [
+       [
+        "M",
+        "197"
+       ]
+      ],
+      "from": [
+       "Transient acantholytic dermatosis (Grover's disease)",
+       "low",
+       0
+      ]
+     }
+    },
+    {
+     "name": "Warty dyskeratoma",
+     "why": {
+      "t": "鄰近與深部上皮（epithelium）明顯 acantholysis，suprabasal villi 明顯",
+      "refs": [
+       [
+        "M",
+        "197"
+       ],
+       [
+        "M",
+        "198"
+       ]
+      ],
+      "from": [
+       "Warty dyskeratoma",
+       "high",
+       1
+      ]
+     },
+     "tell": {
+      "t": "單一、深入的 crateriform 病灶伴 villus formation，常與毛囊相連；Darier、Hailey-Hailey、Grover 無此構造",
+      "refs": [
+       [
+        "M",
+        "197"
+       ],
+       [
+        "M",
+        "198"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Pemphigus vegetans",
+     "why": {
+      "t": "Suprabasal acantholysis 存在但常細微，被上皮增生（epithelial hyperplasia）遮蔽；既有病灶的 suprabasal cleft 常為局灶、易漏看",
+      "refs": [
+       [
+        "M",
+        "177"
+       ],
+       [
+        "M",
+        "178"
+       ]
+      ],
+      "from": [
+       "Pemphigus vegetans",
+       "high",
+       1
+      ]
+     },
+     "tell": {
+      "t": "上皮旺盛增生（有時 PEH），特徵為含大量 eosinophils 的密集浸潤，表皮內 microabscesses 常見；DIF 表皮細胞間 IgG、C3（Darier、Hailey-Hailey IMF 陰性，Table 5.2）",
+      "refs": [
+       [
+        "M",
+        "177"
+       ],
+       [
+        "M",
+        "176"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "subepidermal-blister",
+   "name": "表皮下水疱（subepidermal blister）",
+   "def": {
+    "t": "水疱形成於表皮或黏膜基底膜區（basement membrane region），可在下層表皮、lamina lucida 或 lamina densa 下；遺傳型通常 cell-poor，後天型常 cell-rich",
+    "refs": [
+     [
+      "M",
+      "118"
+     ]
+    ]
+   },
+   "members": [
+    {
+     "name": "Epidermolysis bullosa",
+     "why": {
+      "t": "遺傳性 subepidermal blister 通常為非發炎性（noninflammatory）「cell-poor」水疱（blister）",
+      "refs": [
+       [
+        "M",
+        "118"
+       ]
+      ],
+      "from": [
+       "Epidermolysis bullosa",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "遺傳性（EBA 為後天，通常成人發病、兒童極罕見；修訂標準為嬰兒期後發病、無 EBA 家族史）；以 EM 裂隙層次分型：EBS 表皮內、JEB lamina lucida、DEB lamina densa 下；與 cell-free EBA、PCT 等靠臨床病理對照與 IF 區分",
+      "refs": [
+       [
+        "M",
+        "156"
+       ],
+       [
+        "M",
+        "157"
+       ],
+       [
+        "M",
+        "159"
+       ],
+       [
+        "M",
+        "119"
+       ],
+       [
+        "M",
+        "160"
+       ],
+       [
+        "M",
+        "599"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Epidermolysis bullosa acquisita",
+     "why": {
+      "t": "Classical（mechanobullous）：bland「cell-free」subepidermal vesicle，只含少量紅血球（red blood cells）與 fibrin，通常無明顯發炎（inflammation）",
+      "refs": [
+       [
+        "M",
+        "157"
+       ],
+       [
+        "M",
+        "158"
+       ]
+      ],
+      "from": [
+       "Epidermolysis bullosa acquisita",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "DIF 基底膜區 linear IgG（常伴 C3），split skin 抗體在 floor；BSLE 抗體通常亦在 floor，可靠 IgG 亞型（EBA 多為 IgG1／IgG4）輔助區分",
+      "refs": [
+       [
+        "M",
+        "158"
+       ],
+       [
+        "M",
+        "159"
+       ],
+       [
+        "M",
+        "162"
+       ],
+       [
+        "M",
+        "163"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Bullous systemic lupus erythematosus",
+     "why": {
+      "t": "表皮下水泡（subepidermal vesicle），常與 dermatitis herpetiformis 無法區分；水泡頂部（blister roof）通常完整",
+      "refs": [
+       [
+        "M",
+        "161"
+       ]
+      ],
+      "from": [
+       "Bullous systemic lupus erythematosus",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "H&E 常似 DH；DIF 基底膜區多種 Ig（IgG 100%、IgA 67%、IgM 50%），linear 或 granular",
+      "refs": [
+       [
+        "M",
+        "161"
+       ],
+       [
+        "M",
+        "162"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Dermatitis herpetiformis",
+     "why": {
+      "t": "乳頭頂端（papillary tips） fibrin 與 polymorphs → 水腫（edema） → 小 subepidermal microvesicles → 多房性表皮下水疱（multilocular subepidermal blister）；24–48 小時轉單房（unilocular）（圖說）",
+      "refs": [
+       [
+        "M",
+        "165"
+       ],
+       [
+        "M",
+        "166"
+       ]
+      ],
+      "from": [
+       "Dermatitis herpetiformis",
+       "low",
+       1
+      ]
+     },
+     "tell": {
+      "t": "DIF：所有病人病灶旁皮膚（perilesional skin）真皮乳頭（dermal papillae） <b>granular IgA</b>，常伴 fibrin、C3；亦有 granular-linear、fibrillar 型",
+      "refs": [
+       [
+        "M",
+        "164"
+       ],
+       [
+        "M",
+        "165"
+       ]
+      ],
+      "from": [
+       "Dermatitis herpetiformis",
+       "stains",
+       0
+      ]
+     }
+    },
+    {
+     "name": "Porphyria cutanea tarda",
+     "why": {
+      "t": "鑑別段：porphyria 與 EBA、bullous amyloidosis 等皆產生 cell-poor 或 cell-free 表皮下水疱；本文則稱<b>可有（may）</b>表皮下水疱，特徵為僅輕微單核細胞浸潤",
+      "refs": [
+       [
+        "M",
+        "599"
+       ],
+       [
+        "M",
+        "597"
+       ]
+      ]
+     },
+     "tell": {
+      "t": "乳頭真皮血管壁 PAS +、diastase-resistant 玻璃樣增厚，DIF 呈 donut 狀；水疱底常（非必然）見 festooning",
+      "refs": [
+       [
+        "M",
+        "597"
+       ],
+       [
+        "M",
+        "595"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "epidermolytic-hyperkeratosis",
+   "name": "表皮鬆解性角化過度（epidermolytic hyperkeratosis）",
+   "def": {
+    "t": "見於多種疾病的組織型態（keratinopathic ichthyosis、epidermolytic PPK、表皮痣、epidermolytic acanthoma 等）：suprabasal 角質細胞空泡化、典型含嗜酸性胞質內包涵體、細胞界線不清，顆粒層含粗大不規則 keratohyaline granules",
+    "refs": [
+     [
+      "M",
+      "63"
+     ],
+     [
+      "M",
+      "64"
+     ]
+    ]
+   },
+   "members": [
+    {
+     "name": "Epidermolytic ichthyosis",
+     "why": {
+      "t": "Suprabasal 角質細胞（keratinocytes）空泡化（vacuolization），典型含明顯嗜酸性胞質內包涵體（eosinophilic intracytoplasmic inclusions）（異常聚集的 keratin filaments），細胞界線不清（indistinct cell borders）",
+      "refs": [
+       [
+        "M",
+        "64"
+       ],
+       [
+        "M",
+        "65"
+       ]
+      ],
+      "from": [
+       "Epidermolytic ichthyosis",
+       "high",
+       0
+      ]
+     },
+     "tell": {
+      "t": "組織與其他 EHK 疾病相同，通常需臨床資訊（p.67）；EI 為體染色體顯性遺傳（常為新突變）：出生時可有明顯紅皮症與廣泛水疱，日後尤以屈側出現疣狀角化過度",
+      "refs": [
+       [
+        "M",
+        "67"
+       ],
+       [
+        "M",
+        "63"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Linear epidermolytic epidermal nevus",
+     "why": {
+      "t": "切片容易辨認 epidermolytic hyperkeratosis 型態（Fig. 3.34B），藉此與其他 epidermal nevi 區分",
+      "refs": [
+       [
+        "M",
+        "66"
+       ],
+       [
+        "M",
+        "67"
+       ]
+      ],
+      "from": [
+       "Linear epidermolytic epidermal nevus",
+       "high",
+       0
+      ]
+     },
+     "tell": {
+      "t": "組織與 EI、epidermolytic acanthoma 等相同，通常需臨床資訊（p.67）；本病為沿一條或多條 Blaschko 線分布、角化過度明顯的表皮痣（epidermal nevus）",
+      "refs": [
+       [
+        "M",
+        "67"
+       ],
+       [
+        "M",
+        "66"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Epidermolytic acanthoma",
+     "why": {
+      "t": "上層棘細胞層（upper spinous layer）與顆粒層（granular layer）呈 epidermolytic hyperkeratosis：角質細胞（keratinocytes）明顯空泡化（vacuolization）、嗜酸性 keratin 包涵體（eosinophilic keratin inclusions）、不規則 keratohyaline granules",
+      "refs": [
+       [
+        "M",
+        "67"
+       ]
+      ],
+      "from": [
+       "Epidermolytic acanthoma",
+       "high",
+       0
+      ]
+     },
+     "tell": {
+      "t": "組織與其他 EHK 疾病相同，通常需臨床資訊（p.67）；後天、通常單一（usually solitary）約 1 cm 疣狀丘疹或斑塊，界線清楚、杯狀（cup-shaped）",
+      "refs": [
+       [
+        "M",
+        "67"
+       ],
+       [
+        "M",
+        "66"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Keratosis palmoplantaris diffusa Vorner-Unna-Thost",
+     "why": {
+      "t": "Spinous 與 granular layers 呈 epidermolytic hyperkeratosis：胞質空泡化（cytoplasmic vacuolization）、胞內嗜酸性顆粒（intracellular eosinophilic granules）、粗大 keratohyalin granules",
+      "refs": [
+       [
+        "M",
+        "88"
+       ],
+       [
+        "M",
+        "89"
+       ]
+      ],
+      "from": [
+       "Keratosis palmoplantaris diffusa Vorner-Unna-Thost",
+       "high",
+       0
+      ]
+     },
+     "tell": {
+      "t": "組織與其他 EHK 疾病相同，通常需臨床資訊（p.67）；病灶在掌蹠（及部分指趾腹側）：對稱、界線清楚的黃色蠟樣斑塊，達手足側緣但不超過",
+      "refs": [
+       [
+        "M",
+        "67"
+       ],
+       [
+        "M",
+        "87"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "interface-lichenoid",
+   "name": "苔癬樣／界面皮膚炎（lichenoid／interface dermatitis）",
+   "def": {
+    "t": "Lichenoid：上真皮帶狀淋巴組織球浸潤，貼近並常遮蔽真表皮交界；interface：基底細胞空泡化（hydropic degeneration），常伴單一角質細胞 apoptosis；兩者常並存，LE 等則主要為 interface change 而無 lichenoid 浸潤",
+    "refs": [
+     [
+      "M",
+      "241"
+     ]
+    ]
+   },
+   "members": [
+    {
+     "name": "Lichen planus",
+     "why": {
+      "t": "基底層（basal layer） liquefactive degeneration 為特徵，常有表皮下裂隙（Max Joseph spaces）",
+      "refs": [
+       [
+        "M",
+        "247"
+       ]
+      ],
+      "from": [
+       "Lichen planus",
+       "high",
+       0
+      ]
+     },
+     "tell": {
+      "t": "典型楔形 hypergranulosis、常呈 sawtooth 的不規則 acanthosis、帶狀浸潤遮蔽交界；LE 無楔形 hypergranulosis 與 sawtooth，LN 無 sawtooth",
+      "refs": [
+       [
+        "M",
+        "247"
+       ],
+       [
+        "M",
+        "796"
+       ],
+       [
+        "M",
+        "253"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Lichen nitidus",
+     "why": {
+      "t": "基底細胞（basal cells） hydropic degeneration，可有 cytoid bodies",
+      "refs": [
+       [
+        "M",
+        "252"
+       ]
+      ],
+      "from": [
+       "Lichen nitidus",
+       "high",
+       1
+      ]
+     },
+     "tell": {
+      "t": "病灶小，典型僅佔 4–5 個真皮乳頭，兩側 epidermal ridges 爪狀環抱；表皮萎縮伴 parakeratosis，epithelioid cells 與 giant cells 具特徵（LP 通常無）",
+      "refs": [
+       [
+        "M",
+        "252"
+       ],
+       [
+        "M",
+        "253"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Lichen planopilaris",
+     "why": {
+      "t": "<b>典型（typical）</b>所見為 lichenoid tissue reaction 伴毛囊上皮內 apoptotic bodies；浸潤主要局限於毛囊 infundibulum 與 isthmus，毛囊間表皮少受累",
+      "refs": [
+       [
+        "M",
+        "1097"
+       ]
+      ]
+     },
+     "tell": {
+      "t": "浸潤主要圍繞毛囊、伴毛囊周圍 lamellar fibrosis；毛囊間表皮罕有 interface change，亦無真皮 mucin 堆積（DLE 則兩者皆有）",
+      "refs": [
+       [
+        "M",
+        "1097"
+       ],
+       [
+        "M",
+        "1098"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Lupus erythematosus",
+     "why": {
+      "t": "DLE 交界處（interface）：基底層（basal layer） liquefactive degeneration 常伴色素失禁（pigment incontinence）；BMZ 增厚（PAS 可突顯），亦可累及毛囊上皮（follicular epithelium）與真皮血管（dermal vessels）",
+      "refs": [
+       [
+        "M",
+        "788"
+       ]
+      ],
+      "from": [
+       "Lupus erythematosus",
+       "high",
+       0
+      ]
+     },
+     "tell": {
+      "t": "DLE：浸潤典型在血管與附屬器周圍而非帶狀，常見 BMZ 增厚與毛囊角栓，急性病灶常有真皮 mucin 增加；無 LP 的楔形 hypergranulosis 與 sawtooth",
+      "refs": [
+       [
+        "M",
+        "788"
+       ],
+       [
+        "M",
+        "789"
+       ],
+       [
+        "M",
+        "796"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Lichen sclerosus",
+     "why": {
+      "t": "成熟病灶：表皮變薄平坦（thin, flattened epidermis）伴 interface change，上層真皮（upper dermis）寬帶 hyalinization，其下為淋巴組織球浸潤（lymphohistiocytic infiltrate）",
+      "refs": [
+       [
+        "M",
+        "489"
+       ],
+       [
+        "M",
+        "490"
+       ]
+      ],
+      "from": [
+       "Lichen sclerosus",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "上層真皮寬帶 hyalinization，浸潤位於其下；早期即有乳頭真皮彈性纖維消失、BMZ 增厚、淋巴球侵入基底層（LP 皆無）",
+      "refs": [
+       [
+        "M",
+        "489"
+       ],
+       [
+        "M",
+        "490"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "viral-cytopathic",
+   "name": "病毒細胞病變（viral cytopathic change）",
+   "def": {
+    "t": "角質細胞的病毒性變化：HSV／VZV 為 ballooning、reticular degeneration 與多核角質細胞，核內可有包涵體；poxvirus 包涵體在細胞質（orthopox 為 may be seen），molluscum 則無 ballooning 或水疱",
+    "refs": [
+     [
+      "M",
+      "840"
+     ],
+     [
+      "M",
+      "844"
+     ],
+     [
+      "M",
+      "850"
+     ],
+     [
+      "M",
+      "854"
+     ]
+    ]
+   },
+   "members": [
+    {
+     "name": "Varicella and herpes zoster",
+     "why": {
+      "t": "表皮內水疱（intraepidermal vesicle）伴 intracellular edema 與含包涵體的多核上皮細胞（multinucleated epithelial cells with inclusions），為特徵",
+      "refs": [
+       [
+        "M",
+        "844"
+       ]
+      ],
+      "from": [
+       "Varicella and herpes zoster",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "<b>多核上皮細胞</b>伴包涵體（借 HSV 段：核內可有 basophilic 或 ground-glass 包涵體）；組織通常與 HSV 無法區分，出血常較 HSV 多",
+      "refs": [
+       [
+        "M",
+        "844"
+       ],
+       [
+        "M",
+        "840"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Molluscum contagiosum",
+     "why": {
+      "t": "角質細胞內（intracellular）巨大細胞質包涵體（cytoplasmic inclusions）（molluscum bodies），把核擠到細胞膜（cell membrane）邊；起初嗜酸性（eosinophilic），逐漸變成明顯嗜鹼性（basophilic）",
+      "refs": [
+       [
+        "M",
+        "854"
+       ]
+      ],
+      "from": [
+       "Molluscum contagiosum",
+       "high",
+       0
+      ]
+     },
+     "tell": {
+      "t": "與其他 poxvirus 不同：沒有 intracellular edema、reticular degeneration 或水疱（vesicles）",
+      "refs": [
+       [
+        "M",
+        "854"
+       ]
+      ],
+      "from": [
+       "Molluscum contagiosum",
+       "low",
+       1
+      ]
+     }
+    },
+    {
+     "name": "Mpox",
+     "why": {
+      "t": "（orthopox 共通）角質細胞（keratinocytes）嚴重 intracellular edema→ballooning 與 reticular degeneration，形成 multilocular vesicles，嗜中性球浸潤（neutrophilic infiltrate）",
+      "refs": [
+       [
+        "M",
+        "850"
+       ]
+      ],
+      "from": [
+       "Mpox",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "嗜酸性細胞質包涵體可（may）見，<b>小、靠近核、有透明暈</b>（似 variola 的 Guarnieri bodies）；molluscum 則為巨大包涵體把核擠向細胞膜，且無 ballooning／reticular degeneration",
+      "refs": [
+       [
+        "M",
+        "850"
+       ],
+       [
+        "M",
+        "854"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "stratum-corneum-findings",
+   "name": "角質層或角質層下的嗜中性球或病原（stratum corneum findings）",
+   "def": {
+    "t": "看角質層及其正下方：嗜中性球或膿疱（impetigo 在顆粒層正下方（subgranular）裂開、CCA 常見於 parakeratotic scale 內），或角質層內的病原（tinea 的 hyphae、疥瘡的 burrow）",
+    "refs": [
+     [
+      "M",
+      "861"
+     ],
+     [
+      "M",
+      "1169"
+     ],
+     [
+      "M",
+      "928"
+     ],
+     [
+      "M",
+      "966"
+     ]
+    ]
+   },
+   "members": [
+    {
+     "name": "Impetigo",
+     "why": {
+      "t": "早期病灶在 stratum granulosum 正下方裂開，水疱內充滿 neutrophils 與 Gram 陽性球菌（Gram-positive cocci）",
+      "refs": [
+       [
+        "M",
+        "861"
+       ]
+      ]
+     },
+     "tell": {
+      "t": "水疱在<b>顆粒層正下方</b>裂開，含大量 neutrophils 與 Gram 陽性球菌；缺乏 acanthosis（雖非決定性）亦指向 impetigo",
+      "refs": [
+       [
+        "M",
+        "861"
+       ],
+       [
+        "M",
+        "862"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Tinea infection",
+     "why": {
+      "t": "Tinea corporis 擴展邊緣（advancing edge）：parakeratosis 與 acanthosis，parakeratotic crust 中有些嗜中性球（neutrophils）；下方發炎（inflammation）通常輕微，侵犯毛囊（follicles）時較重",
+      "refs": [
+       [
+        "M",
+        "928"
+       ]
+      ],
+      "from": [
+       "Tinea infection",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "擴展邊緣 parakeratosis 與 acanthosis，parakeratotic crust 中有些 neutrophils；角質中 hyphae 以 PAS 易顯示（tinea nigra 菌體則在 H&E 即呈棕或黃色）",
+      "refs": [
+       [
+        "M",
+        "928"
+       ],
+       [
+        "M",
+        "934"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Tinea nigra",
+     "why": {
+      "t": "表皮角質層淺層（superficial stratum corneum）有大量短、分節的 hyphae 與 spores",
+      "refs": [
+       [
+        "M",
+        "934"
+       ]
+      ],
+      "from": [
+       "Tinea nigra",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "菌體（fungal elements）在 H&E 呈棕色或黃色，容易辨認",
+      "refs": [
+       [
+        "M",
+        "934"
+       ]
+      ],
+      "from": [
+       "Tinea nigra",
+       "high",
+       0
+      ]
+     }
+    },
+    {
+     "name": "Scabies",
+     "why": {
+      "t": "角質層（stratum corneum）內 <b>burrow</b>，以淺角度穿行，可達較深表皮；mite 位於表皮與角質層交界",
+      "refs": [
+       [
+        "M",
+        "966"
+       ],
+       [
+        "M",
+        "967"
+       ]
+      ],
+      "from": [
+       "Scabies",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "Burrow 內可（may）見 mites、eggs、scybala；蟲體稀少時（crusted 型以外）可藉 <b>pigtail sign</b> 與 <b>golden nuggets</b>",
+      "refs": [
+       [
+        "M",
+        "967"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Verruciform xanthoma",
+     "why": {
+      "t": "角質層（stratum corneum）常有 neutrophils 與碎屑（debris）",
+      "refs": [
+       [
+        "M",
+        "568"
+       ]
+      ],
+      "from": [
+       "Verruciform xanthoma",
+       "low",
+       2
+      ]
+     },
+     "tell": {
+      "t": "上皮突之間的乳頭真皮含大量泡沫狀 <b>xanthoma cells</b>；表皮規則 acanthosis，上皮突深度一致、下緣平整",
+      "refs": [
+       [
+        "M",
+        "568"
+       ],
+       [
+        "M",
+        "569"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Clear cell acanthoma",
+     "why": {
+      "t": "病灶內嗜中性球（neutrophils）具特徵，常見於上方 parakeratotic scale 與痂（crusts）中（圖說：neutrophils in transit）",
+      "refs": [
+       [
+        "M",
+        "1169"
+       ],
+       [
+        "M",
+        "1170"
+       ]
+      ],
+      "from": [
+       "Clear cell acanthoma",
+       "high",
+       1
+      ]
+     },
+     "tell": {
+      "t": "角質細胞（keratinocytes）因大量 glycogen 而細胞質透明（clear cytoplasm）；基底層細胞（basal cells）保留正常染色（圖說）",
+      "refs": [
+       [
+        "M",
+        "1169"
+       ],
+       [
+        "M",
+        "1170"
+       ]
+      ],
+      "from": [
+       "Clear cell acanthoma",
+       "high",
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "suppurative-granuloma",
+   "name": "化膿性肉芽腫（suppurative granuloma）／mixed（mycotic）granuloma",
+   "def": {
+    "t": "真皮膿瘍或 neutrophil microabscesses 合併肉芽腫發炎；McKee 在 chromoblastomycosis 段稱為 mixed（mycotic）granuloma，並列 pheohyphomycosis、blastomycosis、sporotrichosis 等亦有",
+    "refs": [
+     [
+      "M",
+      "951"
+     ]
+    ]
+   },
+   "members": [
+    {
+     "name": "Chromoblastomycosis",
+     "why": {
+      "t": "真皮膿瘍（abscess）伴壞死（necrosis），外圍肉芽腫（granuloma）與混合發炎（neutrophils、eosinophils、lymphocytes、plasma cells）＝ mixed（mycotic）granuloma",
+      "refs": [
+       [
+        "M",
+        "951"
+       ]
+      ],
+      "from": [
+       "Chromoblastomycosis",
+       "low",
+       1
+      ]
+     },
+     "tell": {
+      "t": "<b>棕色 sclerotic（Medlar）bodies</b>（兩個平面有隔；切片上有時可見隔），位於 giant cells 內及細胞外，為 pathognomonic；pheohyphomycosis 無此構造",
+      "refs": [
+       [
+        "M",
+        "951"
+       ],
+       [
+        "M",
+        "952"
+       ],
+       [
+        "M",
+        "955"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Phaeohyphomycosis",
+     "why": {
+      "t": "中央壞死周圍為 epithelioid macrophages、巨細胞（giant cells）、neutrophils：化膿性合併肉芽腫發炎（suppurative and granulomatous inflammation）",
+      "refs": [
+       [
+        "M",
+        "955"
+       ]
+      ],
+      "from": [
+       "Phaeohyphomycosis",
+       "high",
+       0
+      ]
+     },
+     "tell": {
+      "t": "色素性 hyphae 與 yeast-like 型態，<b>無 pigmented sclerotic bodies</b>（與 chromoblastomycosis 區分）；典型為真皮深部的界線清楚結節",
+      "refs": [
+       [
+        "M",
+        "954"
+       ],
+       [
+        "M",
+        "955"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Mycetoma",
+     "why": {
+      "t": "<b>顆粒（granules）</b>位於化膿區（suppuration）中，外圍依序為 palisaded histiocytes、多核巨細胞與水腫性肉芽組織",
+      "refs": [
+       [
+        "M",
+        "953"
+       ]
+      ]
+     },
+     "tell": {
+      "t": "膿瘍中有<b>顆粒（granules）</b>，其構造與顏色可（may）有助辨認病原（Table 18.3）；特殊染色可區分 actinomycetic 與 eumycetic",
+      "refs": [
+       [
+        "M",
+        "953"
+       ],
+       [
+        "M",
+        "954"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "xanthomatous-histiocytes",
+   "name": "泡沫狀組織球與 Touton 巨細胞（xanthomatous histiocytes）",
+   "def": {
+    "t": "看組織球胞質是否含脂質而呈泡沫狀（xanthomatized／foamy），及有無 Touton 巨細胞：環狀核圍繞嗜酸性中心、外圍泡沫狀胞質（JXG 段的描述）",
+    "refs": [
+     [
+      "M",
+      "1501"
+     ]
+    ]
+   },
+   "members": [
+    {
+     "name": "Necrobiotic xanthogranuloma",
+     "why": {
+      "t": "Epithelioid 與 foamy histiocytes，伴大量 giant cells，其中許多為 <b>Touton type</b>，亦有 foreign body type",
+      "refs": [
+       [
+        "M",
+        "333"
+       ]
+      ],
+      "from": [
+       "Necrobiotic xanthogranuloma",
+       "high",
+       0
+      ]
+     },
+     "tell": {
+      "t": "大片 <b>necrobiosis</b> 與 xanthogranulomatous 浸潤交替，伴 cholesterol clefts 與壞死灶旁怪異、有角的多核巨細胞",
+      "refs": [
+       [
+        "M",
+        "333"
+       ],
+       [
+        "M",
+        "334"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Juvenile xanthogranuloma",
+     "why": {
+      "t": "<b>Touton giant cells</b>：見於 85% 病灶但非診斷必要；環狀核（ring of nuclei）圍繞嗜酸性中心，外圍為泡沫狀胞質（foamy cytoplasm）",
+      "refs": [
+       [
+        "M",
+        "1501"
+       ],
+       [
+        "M",
+        "1502"
+       ]
+      ],
+      "from": [
+       "Juvenile xanthogranuloma",
+       "high",
+       1
+      ]
+     },
+     "tell": {
+      "t": "典型為表皮正常、界線清楚的緻密真皮結節，組織球約佔 95%（注意：早期病灶常無 xanthomatized 細胞）",
+      "refs": [
+       [
+        "M",
+        "1501"
+       ],
+       [
+        "M",
+        "1503"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Verruciform xanthoma",
+     "why": {
+      "t": "乳突真皮（dermal papillae）（結締組織乳突）內大量泡沫狀（foamy） xanthoma cells，偶延伸至 rete ridge 以下或上皮內（intraepithelial）",
+      "refs": [
+       [
+        "M",
+        "411"
+       ],
+       [
+        "M",
+        "412"
+       ],
+       [
+        "M",
+        "569"
+       ]
+      ],
+      "from": [
+       "Verruciform xanthoma",
+       "high",
+       0
+      ]
+     },
+     "tell": {
+      "t": "泡沫細胞位於疣狀上皮的上皮突之間（乳頭真皮），上皮規則 acanthosis、下緣平整；<b>無 Touton 或異物巨細胞</b>",
+      "refs": [
+       [
+        "M",
+        "568"
+       ],
+       [
+        "M",
+        "569"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "dermal-histiocytic-infiltrate",
+   "name": "真皮組織球浸潤（dermal histiocytic infiltrate）",
+   "def": {
+    "t": "真皮內緻密、以組織球為主的浸潤：LCH 成熟丘疹斑塊通常 bandlike、RDD 典型為結節、JXG 典型為界線清楚的結節；靠細胞形態與 IHC 分型",
+    "refs": [
+     [
+      "M",
+      "1493"
+     ],
+     [
+      "M",
+      "1505"
+     ],
+     [
+      "M",
+      "1501"
+     ]
+    ]
+   },
+   "members": [
+    {
+     "name": "Langerhans cell histiocytosis",
+     "why": {
+      "t": "成熟的皮膚丘疹、斑塊：真皮通常為緻密 <b>bandlike</b> 浸潤（infiltrate），可遮蔽真皮表皮交界（dermal-epidermal junction）",
+      "refs": [
+       [
+        "M",
+        "1493"
+       ]
+      ],
+      "from": [
+       "Langerhans cell histiocytosis",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "<b>腎形摺疊核</b>、epidermotropism（細胞較 RDD 小）；<b>CD1a 與 langerin +</b>（RDD、JXG 皆 −）",
+      "refs": [
+       [
+        "M",
+        "1506"
+       ],
+       [
+        "M",
+        "1501"
+       ],
+       [
+        "M",
+        "1502"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Rosai-Dorfman disease",
+     "why": {
+      "t": "真皮（有時達皮下）緻密細胞浸潤（dense cellular infiltrate），多呈結節（nodule）或多結節狀（multinodular），偶見 lobular pattern；表皮可棘厚（acanthosis），罕見 collarette",
+      "refs": [
+       [
+        "M",
+        "1505"
+       ]
+      ],
+      "from": [
+       "Rosai-Dorfman disease",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "成片大型淡染組織球伴 <b>emperipolesis</b>（皮膚可能較淋巴結不明顯）；S100 +，CD1a、langerin −",
+      "refs": [
+       [
+        "M",
+        "1505"
+       ],
+       [
+        "M",
+        "1506"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Juvenile xanthogranuloma",
+     "why": {
+      "t": "典型為界線清楚的真皮結節、細胞緻密，單核與多核組織球約佔 95%",
+      "refs": [
+       [
+        "M",
+        "1501"
+       ]
+      ]
+     },
+     "tell": {
+      "t": "<b>Touton 巨細胞</b>見於 85% 病灶；factor XIIIa 常 +，S100 − 或僅局部 +（最多 25% 病例可陽性）；CD1a、langerin −",
+      "refs": [
+       [
+        "M",
+        "1501"
+       ],
+       [
+        "M",
+        "1506"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "dermal-deposits",
+   "name": "真皮沉積物（dermal deposits）",
+   "def": {
+    "t": "真皮（可達皮下）出現非細胞性沉積：amyloid（Congo red 偏光 apple-green，但非特異）、formalin 固定後呈無定形物的 urate、黃褐色 ochronotic 纖維、PXE 的鈣化彈性纖維",
+    "refs": [
+     [
+      "M",
+      "572"
+     ],
+     [
+      "M",
+      "603"
+     ],
+     [
+      "M",
+      "605"
+     ],
+     [
+      "M",
+      "1035"
+     ]
+    ]
+   },
+   "members": [
+    {
+     "name": "Primary and myeloma-associated systemic amyloidoses",
+     "why": {
+      "t": "真皮與皮下有大量嗜酸性（eosinophilic）、無定形（amorphous）、帶裂隙（fissured）的物質；表皮常被撐薄變平（stretched and flattened epidermis），但表皮內無 amyloid（不同於 macular／lichen 型）",
+      "refs": [
+       [
+        "M",
+        "575"
+       ]
+      ],
+      "from": [
+       "Primary and myeloma-associated systemic amyloidoses",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "常（frequently）侵犯血管壁、立毛肌、附屬器與脂肪（amyloid rings），通常僅少量發炎細胞；PLCA 血管壁無沉積；與 nodular amyloidosis 組織無法區分",
+      "refs": [
+       [
+        "M",
+        "575"
+       ],
+       [
+        "M",
+        "579"
+       ],
+       [
+        "M",
+        "581"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Nodular amyloidosis",
+     "why": {
+      "t": "大量無定形（amorphous）嗜酸性（eosinophilic） amyloid 沉積（deposits）於乳頭與網狀真皮（papillary and reticular dermis），可達皮下脂肪（subcutaneous fat）；有時呈上真皮（upper dermis）寬帶狀（broad band）",
+      "refs": [
+       [
+        "M",
+        "581"
+       ],
+       [
+        "M",
+        "582"
+       ]
+      ],
+      "from": [
+       "Nodular amyloidosis",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "血管周圍與沉積邊緣特徵性（characteristically）見 <b>plasma cells</b>；但組織上與 systemic amyloidosis 無法區分，所有病人都須排除系統性疾病",
+      "refs": [
+       [
+        "M",
+        "582"
+       ],
+       [
+        "M",
+        "581"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Primary localized cutaneous amyloidosis",
+     "why": {
+      "t": "Macular 與 lichen 型 amyloid 皆沉積（deposits）在乳頭真皮（papillary dermis）高處，常緊貼表皮",
+      "refs": [
+       [
+        "M",
+        "578"
+       ]
+      ],
+      "from": [
+       "Primary localized cutaneous amyloidosis",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "沉積在乳頭真皮高處（nodular 達網狀真皮）、血管壁無沉積（vs systemic）；macular 型典型伴 pigmentary incontinence；與 ACD 課本未給組織學區分點",
+      "refs": [
+       [
+        "M",
+        "578"
+       ],
+       [
+        "M",
+        "579"
+       ],
+       [
+        "M",
+        "581"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Amyloidosis cutis dyschromica",
+     "why": {
+      "t": "McKee 對 ACD 的組織學只寫一句：amyloid 位於 papillary dermis",
+      "refs": [
+       [
+        "M",
+        "581"
+       ]
+      ],
+      "from": [
+       "Amyloidosis cutis dyschromica",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "課本未給組織學鑑別點，靠臨床：通常童年發病，軀幹與四肢網狀色素沉著合併色素脫失（reticulate hyper- and hypopigmentation）",
+      "refs": [
+       [
+        "M",
+        "581"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Gout",
+     "why": {
+      "t": "真皮或皮下（subcutis）散在界線清楚的沉積物（deposits），周圍伴纖維化（fibrosis）；formalin 固定溶去尿酸結晶（urate crystals），只留無定形嗜酸性物質（amorphous eosinophilic material）",
+      "refs": [
+       [
+        "M",
+        "603"
+       ]
+      ],
+      "from": [
+       "Gout",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "沉積周圍明顯肉芽腫反應、通常可見許多多核巨細胞；alcohol 固定切片為成束針狀棕色結晶，偏光 negative birefringence",
+      "refs": [
+       [
+        "M",
+        "603"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Exogenous ochronosis",
+     "why": {
+      "t": "淺層真皮（superficial dermis）黃褐色（yellow-brown）、界線清楚（well-defined）、形狀不規則（irregular shape）且常斷裂（fragmented）的 ochronotic fibers（ochronosis 共通描述）",
+      "refs": [
+       [
+        "M",
+        "605"
+       ]
+      ],
+      "from": [
+       "Exogenous ochronosis",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "H&E 即呈黃褐色（yellow-brown）纖維；色素具 autofluorescence、methylene blue 染黑，van Gieson、Perls、Masson-Fontana 皆不染",
+      "refs": [
+       [
+        "M",
+        "605"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Pseudoxanthoma elasticum",
+     "why": {
+      "t": "異常彈性纖維（abnormal elastic fibers）在 H&E 即可辨認：偏嗜鹼性（basophilic）、不規則，呈散在顆粒狀物（granular material）夾於正常膠原（collagen）之間",
+      "refs": [
+       [
+        "M",
+        "1035"
+       ]
+      ],
+      "from": [
+       "Pseudoxanthoma elasticum",
+       "low",
+       1
+      ]
+     },
+     "tell": {
+      "t": "限 mid-dermis（乳頭與深層網狀真皮不受影響）；纖維增粗、斷裂、可似 bishop's crook（elastic stain 最清楚），von Kossa +",
+      "refs": [
+       [
+        "M",
+        "1035"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "dermal-mucin",
+   "name": "真皮黏液增加（dermal mucin）",
+   "def": {
+    "t": "真皮內酸性 glycosaminoglycans（mucin，主要 hyaluronic acid）增加，H&E 呈嗜鹼性細絲與顆粒，使膠原纖維呈磨損狀（frayed）；colloidal iron、Alcian blue pH 2.5 +（pH 0.4 −）；LE、GA 可有繼發性 mucinosis",
+    "refs": [
+     [
+      "M",
+      "612"
+     ],
+     [
+      "M",
+      "613"
+     ]
+    ]
+   },
+   "members": [
+    {
+     "name": "Lichen myxedematosus/scleromyxedema",
+     "why": {
+      "t": "早期：網狀真皮（reticular dermis）雜亂膠原（disorganized collagen）間見 stellate fibroblasts 與局灶（focal） mucin 沉積（deposition）；課本稱 papillary dermis 不受侵犯",
+      "refs": [
+       [
+        "M",
+        "618"
+       ]
+      ],
+      "from": [
+       "Lichen myxedematosus/scleromyxedema",
+       "low",
+       1
+      ]
+     },
+     "tell": {
+      "t": "Fibroblasts 增多（早期為 stellate fibroblasts 位於雜亂膠原間）；scleromyxedema 型伴纖維化與真皮增厚，mucin 可較少甚至缺如；但 granulomatous variant（一系列近 30%）有間質組織球，似 GA",
+      "refs": [
+       [
+        "M",
+        "618"
+       ],
+       [
+        "M",
+        "619"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Granuloma annulare",
+     "why": {
+      "t": "較常見的 interstitial（diffuse）型：膠原纖維間特徵性（characteristically）有 mucin，Alcian blue pH 2.5 +；palisading 灶中央亦可有大量 mucin（圖說）",
+      "refs": [
+       [
+        "M",
+        "317"
+       ],
+       [
+        "M",
+        "318"
+       ]
+      ]
+     },
+     "tell": {
+      "t": "組織球（histiocytes）常浸潤於受損膠原纖維周圍與之間，或呈柵欄圍繞 necrobiotic 灶；heparin sulfate 是 GA mucin 的重要成分，其他 mucin 沉積疾病則否",
+      "refs": [
+       [
+        "M",
+        "317"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Lupus erythematosus",
+     "why": {
+      "t": "DLE 急性病灶真皮 glycosaminoglycans 增加為常見（common）特徵，tumid 型極明顯；SLE 膠原束間常（often）見 mucin，多半輕微",
+      "refs": [
+       [
+        "M",
+        "789"
+       ],
+       [
+        "M",
+        "794"
+       ]
+      ]
+     },
+     "tell": {
+      "t": "DLE 交界處（interface）：基底層（basal layer） liquefactive degeneration 常伴色素失禁（pigment incontinence）；BMZ 增厚（PAS 可突顯），亦可累及毛囊上皮（follicular epithelium）與真皮血管（dermal vessels）",
+      "refs": [
+       [
+        "M",
+        "788"
+       ]
+      ],
+      "from": [
+       "Lupus erythematosus",
+       "high",
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "panniculitis",
+   "name": "脂膜炎（panniculitis）",
+   "def": {
+    "t": "發炎以皮下脂肪為主；Table 10.1 依 septal／lobular 為主、有無血管炎排列，但 McKee 指出此分法部分人為、多數疾病兩者皆侵犯；需深部切開切片",
+    "refs": [
+     [
+      "M",
+      "351"
+     ],
+     [
+      "M",
+      "353"
+     ]
+    ]
+   },
+   "members": [
+    {
+     "name": "Lupus erythematosus profundus",
+     "why": {
+      "t": "真皮深層至增寬的脂肪 septa 有緻密淋巴球結節（plasma cells 較少），浸潤常（often）延伸至脂肪小葉周邊",
+      "refs": [
+       [
+        "M",
+        "385"
+       ],
+       [
+        "M",
+        "386"
+       ]
+      ]
+     },
+     "tell": {
+      "t": "膠原與 septa fibrinoid 變性，進展期脂肪 glassy eosinophilic necrosis、玻璃樣化（圖說：特徵）；CD123+ pDC 成群較支持 LEP（vs SPTCL）",
+      "refs": [
+       [
+        "M",
+        "386"
+       ],
+       [
+        "M",
+        "387"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Pancreatic panniculitis",
+     "why": {
+      "t": "以 lobular 為主的脂膜炎（panniculitis），大片酵素性脂肪壞死（enzymatic fat necrosis）；極早期可僅呈 septal panniculitis",
+      "refs": [
+       [
+        "M",
+        "366"
+       ]
+      ],
+      "from": [
+       "Pancreatic panniculitis",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "<b>Ghost cells</b>（無核、含顆粒碎屑、常有嗜酸性邊），常見鈣化所致點狀嗜鹼性；出血幾乎必見，一般無血管炎",
+      "refs": [
+       [
+        "M",
+        "366"
+       ],
+       [
+        "M",
+        "367"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Subcutaneous fat necrosis of the newborn",
+     "why": {
+      "t": "皮下脂肪（subcutaneous fat）多發脂肪壞死（fat necrosis）灶，伴慢性發炎浸潤（chronic inflammatory infiltrate）",
+      "refs": [
+       [
+        "M",
+        "368"
+       ]
+      ],
+      "from": [
+       "Subcutaneous fat necrosis of the newborn",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "<b>脂肪細胞（adipocytes）腫脹（swollen），內含放射狀排列的嗜酸性結晶狀裂隙（radially arranged eosinophilic crystalline spaces）</b>（溶解的脂質（dissolved lipid），主要為 triglycerides）",
+      "refs": [
+       [
+        "M",
+        "368"
+       ]
+      ],
+      "from": [
+       "Subcutaneous fat necrosis of the newborn",
+       "high",
+       0
+      ]
+     }
+    },
+    {
+     "name": "Nodular vasculitis",
+     "why": {
+      "t": "Septal 與 lobular 混合型 panniculitis；已成形病灶 septa 增寬（widened）並慢性發炎（chronic inflammation）",
+      "refs": [
+       [
+        "M",
+        "373"
+       ]
+      ],
+      "from": [
+       "Nodular vasculitis",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "急性血管炎典型（typically）存在，侵犯 septal 與 lobular 靜脈／小靜脈；脂肪壞死必有、肉芽腫常見；但一研究 9.9% 連續切片仍無血管炎",
+      "refs": [
+       [
+        "M",
+        "373"
+       ],
+       [
+        "M",
+        "374"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Subcutaneous panniculitis-like T-cell lymphoma",
+     "why": {
+      "t": "浸潤（infiltrate）主要在<b>脂肪小葉</b>（lobular），septa 少受累；可延伸到深層網狀真皮（reticular dermis），淺層真皮（superficial dermis）與表皮通常不受侵",
+      "refs": [
+       [
+        "M",
+        "1448"
+       ]
+      ],
+      "from": [
+       "Subcutaneous panniculitis-like T-cell lymphoma",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "腫瘤細胞 CD3+、CD4−、CD8+ 細胞毒性 T（罕見例外）；<b>rimming</b> 典型但可局部、不專一；plasma cells 與 lymphoid follicles 稀少（與 LEP 重疊者例外）",
+      "refs": [
+       [
+        "M",
+        "1448"
+       ],
+       [
+        "M",
+        "1449"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "clear-or-pale-cells",
+   "name": "透明／淡染細胞（clear or pale cells）",
+   "def": {
+    "t": "低倍以胞質透明或淡染的細胞為主：先看位置——表皮內（CCA，glycogen、PAS +）、真皮痣細胞結節（balloon cells，泡沫狀胞質）或上皮小葉中央（lymphadenoma，富 glycogen 細胞）",
+    "refs": [
+     [
+      "M",
+      "1169"
+     ],
+     [
+      "M",
+      "1259"
+     ],
+     [
+      "M",
+      "1583"
+     ]
+    ]
+   },
+   "members": [
+    {
+     "name": "Clear cell acanthoma",
+     "why": {
+      "t": "角質細胞（keratinocytes）因大量 glycogen 而細胞質透明（clear cytoplasm）；基底層細胞（basal cells）保留正常染色（圖說）",
+      "refs": [
+       [
+        "M",
+        "1169"
+       ],
+       [
+        "M",
+        "1170"
+       ]
+      ],
+      "from": [
+       "Clear cell acanthoma",
+       "high",
+       0
+      ]
+     },
+     "tell": {
+      "t": "病變在表皮：明顯 acanthosis、側緣界線清楚為特徵，附屬器表皮內部分典型不受影響；病灶內 neutrophils 具特徵",
+      "refs": [
+       [
+        "M",
+        "1169"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Balloon cell nevus",
+     "why": {
+      "t": "Balloon cells 圓／卵圓、大小不一，細胞質豐富（abundant cytoplasm）泡沫狀（foamy）淡染或透明（clear）；核居中，偏深染（hyperchromatic）或 vesicular，核仁明顯（prominent nucleoli）",
+      "refs": [
+       [
+        "M",
+        "1259"
+       ]
+      ],
+      "from": [
+       "Balloon cell nevus",
+       "high",
+       0
+      ]
+     },
+     "tell": {
+      "t": "真皮痣細胞結節，定義需 balloon cells >50%；周邊有時見較典型痣細胞，有助診斷（圖說）",
+      "refs": [
+       [
+        "M",
+        "1259"
+       ],
+       [
+        "M",
+        "1260"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Cutaneous lymphadenoma",
+     "why": {
+      "t": "小葉周邊為一至數層 basaloid cells（可呈 palisading），中央為大型富 glycogen 的淡染／透明細胞（pale/clear cells），核囊泡狀（vesicular nuclei）、常有大核仁（large nucleoli）；核分裂少（few mitoses）",
+      "refs": [
+       [
+        "M",
+        "1583"
+       ],
+       [
+        "M",
+        "1584"
+       ]
+      ],
+      "from": [
+       "Cutaneous lymphadenoma",
+       "high",
+       0
+      ]
+     },
+     "tell": {
+      "t": "<b>上皮內混有大量小淋巴球（small lymphocytes）</b>為必要成分，鄰近 stroma 可見 germinal center",
+      "refs": [
+       [
+        "M",
+        "1583"
+       ]
+      ],
+      "from": [
+       "Cutaneous lymphadenoma",
+       "high",
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "basaloid-islands",
+   "name": "基底樣細胞島（basaloid islands／nests）",
+   "def": {
+    "t": "真皮內由似表皮基底層的小細胞（核圓／卵圓深染、胞質少）組成的島或小葉，外有纖維性間質（以 BCC 的描述為例）",
+    "refs": [
+     [
+      "M",
+      "1175"
+     ],
+     [
+      "M",
+      "1176"
+     ]
+    ]
+   },
+   "members": [
+    {
+     "name": "Basal cell carcinoma",
+     "why": {
+      "t": "基底樣細胞島（islands of basaloid cells）常可見由表皮長出，被纖維性間質（fibrous stroma）包圍（腫瘤與間質雙重組成）",
+      "refs": [
+       [
+        "M",
+        "1175"
+       ],
+       [
+        "M",
+        "1176"
+       ]
+      ],
+      "from": [
+       "Basal cell carcinoma",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "Retraction artifact（小葉與間質分離）為特徵，nodulocystic 型周邊典型 palisade；sebaceoma 無 palisading 與 cleft，lymphadenoma 上皮內混大量淋巴球",
+      "refs": [
+       [
+        "M",
+        "1176"
+       ],
+       [
+        "M",
+        "1177"
+       ],
+       [
+        "M",
+        "1598"
+       ],
+       [
+        "M",
+        "1583"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Cutaneous lymphadenoma",
+     "why": {
+      "t": "小葉周邊為一至數層 basaloid cells（可呈 palisading），中央為大型富 glycogen 的淡染／透明細胞（pale/clear cells）",
+      "refs": [
+       [
+        "M",
+        "1583"
+       ],
+       [
+        "M",
+        "1584"
+       ]
+      ],
+      "from": [
+       "Cutaneous lymphadenoma",
+       "high",
+       0
+      ]
+     },
+     "tell": {
+      "t": "<b>上皮內混有大量小淋巴球（small lymphocytes）</b>為必要成分，鄰近 stroma 可見 germinal center",
+      "refs": [
+       [
+        "M",
+        "1583"
+       ]
+      ],
+      "from": [
+       "Cutaneous lymphadenoma",
+       "high",
+       1
+      ]
+     }
+    },
+    {
+     "name": "Sebaceoma",
+     "why": {
+      "t": "基底樣細胞（basaloid cells）與成熟（mature） sebocytes 混雜、缺乏有序小葉結構（lack of organized lobular architecture）；sebocytes 通常散在多處小囊袋，而非如 sebaceous adenoma 集中於中央",
+      "refs": [
+       [
+        "M",
+        "1598"
+       ]
+      ],
+      "from": [
+       "Sebaceoma",
+       "high",
+       0
+      ]
+     },
+     "tell": {
+      "t": "成熟 sebocytes 通常散在多處小囊袋，常見 duct 與含皮脂碎屑的囊腔；無周邊 palisading，也無腫瘤與基質間 cleft（vs BCC）",
+      "refs": [
+       [
+        "M",
+        "1598"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "ducts-in-sclerotic-stroma",
+   "name": "硬化基質中的小管／細索（ducts and cords in sclerotic stroma）",
+   "def": {
+    "t": "真皮內細窄上皮索、小管或小囊散布於緻密纖維化／硬化基質；鑑別看浸潤深度、perineural 浸潤、管腔分化（diastase-PAS、EMA、CEA）與角質囊腫",
+    "refs": [
+     [
+      "M",
+      "1649"
+     ],
+     [
+      "M",
+      "1670"
+     ],
+     [
+      "M",
+      "1576"
+     ]
+    ]
+   },
+   "members": [
+    {
+     "name": "Syringoma",
+     "why": {
+      "t": "病灶位於<b>上層真皮（upper dermis）</b>：相互連接的上皮索（epithelial cords）與小管（tubules）散佈於緻密、硬化的纖維基質（dense, sclerotic fibrous stroma）",
+      "refs": [
+       [
+        "M",
+        "1646"
+       ],
+       [
+        "M",
+        "1649"
+       ]
+      ],
+      "from": [
+       "Syringoma",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "上層真皮雙層小管（有管腔分化），有時呈 tadpole；DTE 無管腔分化、典型有大量 keratocysts；MAC 深部浸潤，keratocysts、輕度異型、核分裂強烈反對 syringoma",
+      "refs": [
+       [
+        "M",
+        "1646"
+       ],
+       [
+        "M",
+        "1576"
+       ],
+       [
+        "M",
+        "1670"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Microcystic adnexal carcinoma",
+     "why": {
+      "t": "多量小至中型 keratocysts 通常位於淺層（典型為 epidermoid 角化（keratinization）），向下轉為小囊（small cysts）與帶管腔的實心細索（solid strands with lumina）；深部為高度浸潤（highly infiltrative）的細窄上皮索（narrow epithelial cords）與小 ductules",
+      "refs": [
+       [
+        "M",
+        "1667"
+       ],
+       [
+        "M",
+        "1668"
+       ]
+      ],
+      "from": [
+       "Microcystic adnexal carcinoma",
+       "low",
+       1
+      ]
+     },
+     "tell": {
+      "t": "通常深部浸潤（常達皮下脂肪、骨骼肌），perineural invasion 常見；有 ductal 分化，intracytoplasmic lumina 典型存在（EMA、CEA 勾勒）",
+      "refs": [
+       [
+        "M",
+        "1667"
+       ],
+       [
+        "M",
+        "1668"
+       ],
+       [
+        "M",
+        "1670"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Desmoplastic trichoepithelioma",
+     "why": {
+      "t": "三聯：狹窄上皮索（narrow epithelial cords）、角質囊腫（keratinous cysts）、desmoplastic 基質（stroma），位於上、中層真皮",
+      "refs": [
+       [
+        "M",
+        "1574"
+       ]
+      ],
+      "from": [
+       "Desmoplastic trichoepithelioma",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "上中層真皮細窄 basaloid 上皮索、無管腔分化（vs syringoma、MAC）；典型有大量 keratocysts（vs syringoma）；MAC 則深部浸潤、perineural 浸潤，DTE 核分裂與 perineural 浸潤罕見",
+      "refs": [
+       [
+        "M",
+        "1574"
+       ],
+       [
+        "M",
+        "1575"
+       ],
+       [
+        "M",
+        "1576"
+       ],
+       [
+        "M",
+        "1646"
+       ],
+       [
+        "M",
+        "1670"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Desmoplastic trichilemmoma",
+     "why": {
+      "t": "中央為狹窄不規則上皮索（epithelial cords），散布於緻密（dense）、常呈淡嗜酸性（pale eosinophilic）、少細胞基質（hypocellular stroma）中，呈假浸潤（pseudoinfiltrative）",
+      "refs": [
+       [
+        "M",
+        "1554"
+       ]
+      ],
+      "from": [
+       "Desmoplastic trichilemmoma",
+       "low",
+       1
+      ]
+     },
+     "tell": {
+      "t": "源自表皮（圖說）；雙相（biphasic）：周邊為典型 trichilemmoma 小葉（lobules），中央明顯硬化（sclerosis）",
+      "refs": [
+       [
+        "M",
+        "1554"
+       ],
+       [
+        "M",
+        "1555"
+       ]
+      ],
+      "from": [
+       "Desmoplastic trichilemmoma",
+       "low",
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "dermal-spindle-cell-proliferation",
+   "name": "真皮／皮下紡錘細胞增生（dermal/subcutaneous spindle cell proliferation）",
+   "def": {
+    "t": "真皮或皮下以紡錘細胞（spindle cells）為主的病灶；看排列（storiform、fascicles、Antoni A／B）並配合 IHC，如 DFSP CD34 <b>通常</b>瀰漫 +、perineurioma EMA 瀰漫 +／S100 −、schwannoma <b>多數腫瘤細胞</b> S100 +",
+    "refs": [
+     [
+      "M",
+      "1743"
+     ],
+     [
+      "M",
+      "1803"
+     ],
+     [
+      "M",
+      "1785"
+     ],
+     [
+      "M",
+      "1787"
+     ]
+    ]
+   },
+   "members": [
+    {
+     "name": "Dermatofibrosarcoma protuberans",
+     "why": {
+      "t": "一致的梭形細胞（spindle cells）、細長核（elongated nuclei）、少或無多形性（pleomorphism），排成 <b>storiform（rush mat）</b>漩渦（whorls），有時圍繞小血管（small vessels）（圖說：整體觀之為 pathognomonic）",
+      "refs": [
+       [
+        "M",
+        "1743"
+       ],
+       [
+        "M",
+        "1744"
+       ]
+      ],
+      "from": [
+       "Dermatofibrosarcoma protuberans",
+       "high",
+       0
+      ]
+     },
+     "tell": {
+      "t": "Storiform 紡錘細胞<b>一律（invariably）不規則浸潤皮下脂肪</b>，典型呈 lace-like 或平行表皮的細胞束；CD34 通常瀰漫 +，S100、actin、desmin −（KHE 亦 CD34 +，但為 ERG、CD31 + 的內皮）；perineurioma 則界線清楚、EMA 瀰漫 +",
+      "refs": [
+       [
+        "M",
+        "1743"
+       ],
+       [
+        "M",
+        "1802"
+       ],
+       [
+        "M",
+        "1803"
+       ],
+       [
+        "M",
+        "1848"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Nodular fasciitis",
+     "why": {
+      "t": "Plump spindle 細胞位於鬆散 myxoid 與膠原（collagen） stroma，典型呈 feathery、microcystic 外觀",
+      "refs": [
+       [
+        "M",
+        "1717"
+       ]
+      ],
+      "from": [
+       "Nodular fasciitis",
+       "low",
+       1
+      ]
+     },
+     "tell": {
+      "t": "鬆散 myxoid 基質<b>典型呈 feathery、microcystic</b>，薄壁血管通常放射狀穿行、通常有出血灶；mitosis 活躍但絕無異常（SMA 瀰漫強 +、desmin 通常 − 只表示 myofibroblastic 分化；FHI 的 myofibroblasts 亦 SMA +、desmin 通常 −）",
+      "refs": [
+       [
+        "M",
+        "1717"
+       ],
+       [
+        "M",
+        "1733"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Schwannoma",
+     "why": {
+      "t": "Antoni A：緊密梭形細胞（tightly packed spindle cells）、尖細波浪狀核（tapered wavy nuclei），核柵欄排列（nuclear palisading）形成 <b>Verocay bodies</b>（圖說：兩排平行核夾 Schwann cell 突起）（processes）",
+      "refs": [
+       [
+        "M",
+        "1785"
+       ],
+       [
+        "M",
+        "1786"
+       ]
+      ],
+      "from": [
+       "Schwannoma",
+       "high",
+       0
+      ]
+     },
+     "tell": {
+      "t": "一律有包膜（invariably encapsulated），Antoni A（細胞密）／Antoni B（疏鬆 myxoid）雙相；<b>多數腫瘤細胞 S100 +</b>（perineurioma、cellular neurothekeoma 皆 S100 −）",
+      "refs": [
+       [
+        "M",
+        "1785"
+       ],
+       [
+        "M",
+        "1786"
+       ],
+       [
+        "M",
+        "1787"
+       ],
+       [
+        "M",
+        "1803"
+       ],
+       [
+        "M",
+        "1770"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Perineurioma",
+     "why": {
+      "t": "Cutaneous 型：溫和短梭形細胞（bland short spindle cells）呈 fascicles，局部 whorling 與 storiform 排列（圖說：常呈典型 storiform）",
+      "refs": [
+       [
+        "M",
+        "1802"
+       ]
+      ],
+      "from": [
+       "Perineurioma",
+       "low",
+       1
+      ]
+     },
+     "tell": {
+      "t": "所有 perineurioma 腫瘤細胞<b>瀰漫 EMA +</b>、S100 −；界線清楚；McKee：DFSP 以 CD34 瀰漫 + 與浸潤性生長區分，其他神經腫瘤通常無 storiform 且 S100 +",
+      "refs": [
+       [
+        "M",
+        "1802"
+       ],
+       [
+        "M",
+        "1803"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Inclusion body fibromatosis",
+     "why": {
+      "t": "不規則增生的 myofibroblasts 團塊埋於緻密膠原基質（dense collagenous stroma），由真皮向深部延伸；圖說：溫和紡錘細胞（bland spindled cells）",
+      "refs": [
+       [
+        "M",
+        "1730"
+       ]
+      ]
+     },
+     "tell": {
+      "t": "<b>診斷必要特徵</b>：部分 myofibroblasts 內鮮豔嗜酸性胞質內 inclusions，Masson trichrome 呈紅色；McKee 稱有 inclusions 加臨床史即無需鑑別",
+      "refs": [
+       [
+        "M",
+        "1730"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Myofibroma and myofibromatosis",
+     "why": {
+      "t": "常見特徵性雙相（biphasic）：嗜酸性 myofibroblast 束（eosinophilic bundles of myofibroblasts）＋較原始小圓／spindle 細胞（primitive small round or spindle cells），後者常圍繞分枝血管（branching vessels）呈 hemangiopericytomatous pattern",
+      "refs": [
+       [
+        "M",
+        "1872"
+       ]
+      ],
+      "from": [
+       "Myofibroma and myofibromatosis",
+       "low",
+       1
+      ]
+     },
+     "tell": {
+      "t": "雙相：嗜酸性 myofibroblast 束＋原始小圓／spindle 細胞圍繞分枝血管（hemangiopericytomatous）；McKee 以此雙相將 myofibroma 與 FHI、平滑肌腫瘤分開；myofibroma 的原始成分常不明顯",
+      "refs": [
+       [
+        "M",
+        "1872"
+       ],
+       [
+        "M",
+        "1873"
+       ],
+       [
+        "M",
+        "1733"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Spindle cell hemangioma",
+     "why": {
+      "t": "真皮或皮下界線不清（ill-defined）病灶：薄壁（thin-walled）、充血（congested）的 cavernous 血管腔（vascular spaces），夾雜比例不一的 spindle 至 epithelioid 細胞",
+      "refs": [
+       [
+        "M",
+        "1843"
+       ]
+      ],
+      "from": [
+       "Spindle cell hemangioma",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "薄壁、充血的 cavernous 血管腔，thrombosis 與 Masson tumor 樣乳突常見，常有 intracytoplasmic lumina；KHE 則為浸潤性小葉伴 slit-like 腔",
+      "refs": [
+       [
+        "M",
+        "1843"
+       ],
+       [
+        "M",
+        "1848"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Kaposiform hemangioendothelioma",
+     "why": {
+      "t": "Lobular、浸潤性（infiltrative）腫瘤：bland 內皮細胞成束（fascicles），夾雜充血微血管與 slit-like 腔；圖說：結節內有 lobular、vascular 與 spindle cell 區",
+      "refs": [
+       [
+        "M",
+        "1848"
+       ]
+      ]
+     },
+     "tell": {
+      "t": "紡錘細胞為內皮：ERG、CD31、CD34、FLI-1 +，腫瘤小葉 podoplanin 大部分 +，GLUT-1 −；夾雜充血微血管與 slit-like 腔（SCH 則為 cavernous 腔）",
+      "refs": [
+       [
+        "M",
+        "1848"
+       ],
+       [
+        "M",
+        "1843"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Fibrous hamartoma of infancy",
+     "why": {
+      "t": "有序的嗜酸性 myofibroblast 束（fascicles），核呈波浪狀（wavy nuclei），為四種成分之一；病灶主要在深層真皮與皮下脂肪",
+      "refs": [
+       [
+        "M",
+        "1733"
+       ]
+      ]
+     },
+     "tell": {
+      "t": "四種成分（雜亂纖維組織、有序 myofibroblast 束、成熟脂肪、原始 myxoid 灶）組成 organoid pattern，McKee 稱此外觀可與其他腫瘤區分；myofibroma 則為雙相",
+      "refs": [
+       [
+        "M",
+        "1733"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Cellular neurothekeoma",
+     "why": {
+      "t": "Lobular 生長，由 epithelioid 與<b>短紡錘細胞（short spindled cells）</b>組成小巢與 fascicles；位於網狀真皮（reticular dermis）、界線不清，無表皮成分",
+      "refs": [
+       [
+        "M",
+        "1769"
+       ],
+       [
+        "M",
+        "1770"
+       ]
+      ]
+     },
+     "tell": {
+      "t": "小巢與 fascicles 由 epithelioid 與短紡錘細胞組成；S100、SOX10 恆 −（與 schwannoma 不同；DFSP、perineurioma 亦 S100 −），<b>NSE、NKI/C3、CD10 +，S100A6 所有報告病例皆 +</b>",
+      "refs": [
+       [
+        "M",
+        "1769"
+       ],
+       [
+        "M",
+        "1770"
+       ],
+       [
+        "M",
+        "1787"
+       ],
+       [
+        "M",
+        "1743"
+       ],
+       [
+        "M",
+        "1803"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "vascular-lobular-capillary",
+   "name": "小葉狀微血管增生（lobular capillary proliferation）",
+   "def": {
+    "t": "微血管聚成小葉（capillary lobules）：以 lobular capillary hemangioma 為代表，小葉內眾多小微血管常由較大中央血管放射而出；McKee 以 lobular architecture 區分內皮 plump 的黏膜病灶與 angiosarcoma",
+    "refs": [
+     [
+      "M",
+      "1833"
+     ],
+     [
+      "M",
+      "1834"
+     ]
+    ]
+   },
+   "members": [
+    {
+     "name": "Pyogenic granuloma",
+     "why": {
+      "t": "通常為外生性（exophytic）、分葉（lobulated）的真皮腫塊（polypoid），由多個微血管小葉（capillary lobules）組成；圖說示明顯 epidermal collarette",
+      "refs": [
+       [
+        "M",
+        "1833"
+       ]
+      ],
+      "from": [
+       "Pyogenic granuloma",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "通常外生性、分葉的息肉狀腫塊；小葉內微血管常由較大中央血管放射而出，基質疏鬆水腫；潰瘍病灶旁表皮常傾向形成 collarette",
+      "refs": [
+       [
+        "M",
+        "1833"
+       ],
+       [
+        "M",
+        "1834"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Tufted angioma",
+     "why": {
+      "t": "真皮與淺層皮下（subcutis）散布圓形、卵圓或長形的緊密微血管小葉（lobules of capillaries），呈典型「cannonball」分布（圖說：網狀真皮（reticular dermis）內界線清楚的血管結節（vascular nodules））",
+      "refs": [
+       [
+        "M",
+        "1835"
+       ]
+      ],
+      "from": [
+       "Tufted angioma",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "特徵：小葉周邊有擴張的新月形（crescent／semilunar）淋巴管，D2-40 +；小葉散布於真皮與淺層皮下呈 cannonball",
+      "refs": [
+       [
+        "M",
+        "1835"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Stasis dermatitis and acroangiodermatitis",
+     "why": {
+      "t": "淺層及／或深層真皮呈特徵性 lobular（小葉狀）新生血管（neovascularization）",
+      "refs": [
+       [
+        "M",
+        "213"
+       ]
+      ],
+      "from": [
+       "Stasis dermatitis and acroangiodermatitis",
+       "low",
+       1
+      ]
+     },
+     "tell": {
+      "t": "Spongiotic dermatitis 的表皮變化，加上真皮明顯 hemosiderin 沉積（deposition）與纖維化（fibrosis）",
+      "refs": [
+       [
+        "M",
+        "213"
+       ]
+      ],
+      "from": [
+       "Stasis dermatitis and acroangiodermatitis",
+       "low",
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "vascular-slit-like-dissecting",
+   "name": "裂隙狀／切割膠原的血管（slit-like or dissecting vessels）",
+   "def": {
+    "t": "不規則、裂隙狀或分枝的血管腔在真皮膠原束間穿行、切割（dissecting）膠原；McKee 以此描述 angiosarcoma，並以「切割膠原的不規則淋巴管樣管腔」區分 KS 與 acroangiodermatitis",
+    "refs": [
+     [
+      "M",
+      "1859"
+     ],
+     [
+      "M",
+      "1837"
+     ],
+     [
+      "M",
+      "1848"
+     ],
+     [
+      "M",
+      "214"
+     ]
+    ]
+   },
+   "members": [
+    {
+     "name": "Angiosarcoma",
+     "why": {
+      "t": "增生血管傾向（tends to）在真皮中蔓延、分割（dissecting）膠原束；由大小不一、互相吻合（anastomosing）的血管腔組成",
+      "refs": [
+       [
+        "M",
+        "1859"
+       ]
+      ]
+     },
+     "tell": {
+      "t": "內皮典型（typically）肥大、多形，可單層或多層，核分裂活躍（異常分裂常見）；MVH、hobnail、KHE 內皮皆溫和（bland）",
+      "refs": [
+       [
+        "M",
+        "1859"
+       ],
+       [
+        "M",
+        "1837"
+       ],
+       [
+        "M",
+        "1848"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Microvenular hemangioma",
+     "why": {
+      "t": "不規則分枝（branching）、薄壁（thin-walled） venules 廣泛分布整個真皮，穿插於略玻璃樣變（hyalinized）的膠原束（collagen bundles）間",
+      "refs": [
+       [
+        "M",
+        "1837"
+       ]
+      ],
+      "from": [
+       "Microvenular hemangioma",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "<b>內皮 CD34 +、podoplanin −</b>（hobnail 則 CD34 通常 −、D2-40 +；KHE 腫瘤小葉 podoplanin 大部分 +）；內皮溫和（bland）（AS 內皮典型多形（pleomorphic）、核分裂活躍）；每個管道外圍一層 SMA + pericytes（hobnail 部分管道亦有）",
+      "refs": [
+       [
+        "M",
+        "1837"
+       ],
+       [
+        "M",
+        "1838"
+       ],
+       [
+        "M",
+        "1848"
+       ],
+       [
+        "M",
+        "1859"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Hobnail hemangioma",
+     "why": {
+      "t": "淺層為不規則、薄壁、擴張的血管腔；往深層真皮血管變不明顯，看似（appear to）在膠原束間穿行，內襯較扁平內皮",
+      "refs": [
+       [
+        "M",
+        "1837"
+       ]
+      ]
+     },
+     "tell": {
+      "t": "<b>楔形（wedge-shaped）</b>、底部朝表皮；淺層血管腔襯溫和（bland）、突入管腔的 hobnail 內皮，伴局部乳突狀突起；CD34 通常 − 或極局部 +",
+      "refs": [
+       [
+        "M",
+        "1837"
+       ],
+       [
+        "M",
+        "1838"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "Kaposiform hemangioendothelioma",
+     "why": {
+      "t": "Lobular、浸潤性（infiltrative）腫瘤：bland endothelial cells 成束排列（arranged in fascicles），夾雜充血微血管（congested capillaries）與 slit-like vascular spaces",
+      "refs": [
+       [
+        "M",
+        "1848"
+       ]
+      ],
+      "from": [
+       "Kaposiform hemangioendothelioma",
+       "low",
+       0
+      ]
+     },
+     "tell": {
+      "t": "分葉狀浸潤、內皮溫和；不同區域似 Kaposi sarcoma 或 capillary hemangioma，小葉周邊微血管可有血栓；HHV-8 未曾檢出",
+      "refs": [
+       [
+        "M",
+        "1848"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "palisading",
+   "title": "柵欄狀肉芽腫四病比較",
+   "cols": [
+    "Granuloma annulare",
+    "Necrobiosis lipoidica",
+    "Rheumatoid nodule",
+    "Necrobiotic xanthogranuloma"
+   ],
+   "rows": [
+    {
+     "label": "低倍分布／位置",
+     "cells": [
+      {
+       "t": "病灶位於<b>淺層真皮（superficial dermis）</b>，necrobiosis 局限或界線不清",
+       "refs": [
+        [
+         "M",
+         "320"
+        ]
+       ],
+       "from": [
+        "Granuloma annulare",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "大片融合的 necrobiosis，以下層真皮（lower dermis）為中心，可延伸至皮下脂肪（subcutaneous fat）（主要在 septa）",
+       "refs": [
+        [
+         "M",
+         "323"
+        ]
+       ],
+       "from": [
+        "Necrobiosis lipoidica",
+        "low",
+        1
+       ]
+      },
+      {
+       "t": "典型位於皮下脂肪（subcutaneous fat）或軟組織（soft tissue），可延伸至深層網狀真皮（deep reticular dermis）（GA、NL 較淺）",
+       "refs": [
+        [
+         "M",
+         "327"
+        ],
+        [
+         "M",
+         "320"
+        ]
+       ],
+       "from": [
+        "Rheumatoid nodule",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "整層網狀真皮大片 necrobiosis 與 xanthogranulomatous 浸潤交替，延伸至皮下脂肪；皮下以 septal 為主，可似 panniculitis",
+       "refs": [
+        [
+         "M",
+         "333"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "表皮",
+     "cells": [
+      {
+       "t": "正常（normal）（Table 9.1）",
+       "refs": [
+        [
+         "M",
+         "320"
+        ]
+       ]
+      },
+      {
+       "t": "表皮多無明顯變化（可萎縮（atrophy）或棘皮（acanthosis）、角化過度（hyperkeratosis））",
+       "refs": [
+        [
+         "M",
+         "323"
+        ]
+       ],
+       "from": [
+        "Necrobiosis lipoidica",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "正常（normal）（Table 9.1）",
+       "refs": [
+        [
+         "M",
+         "320"
+        ]
+       ]
+      },
+      {
+       "t": "有時可見 necrobiotic 膠原經表皮排出（transepidermal elimination）",
+       "refs": [
+        [
+         "M",
+         "334"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "浸潤細胞／特徵細胞",
+     "cells": [
+      {
+       "t": "Eosinophils 常見（一研究 66%）；<b>plasma cells 少</b>（可與 NL 區別）；neutrophils 罕見，若伴 vasculitis 宜想到系統性疾病（systemic disease）",
+       "refs": [
+        [
+         "M",
+         "317"
+        ],
+        [
+         "M",
+         "319"
+        ]
+       ],
+       "from": [
+        "Granuloma annulare",
+        "high",
+        2
+       ]
+      },
+      {
+       "t": "<b>Plasma cells 幾乎都有</b>；常見淋巴球聚集（lymphoid aggregates）（可有 germinal center），epithelioid histiocytes 與 giant cells",
+       "refs": [
+        [
+         "M",
+         "323"
+        ]
+       ],
+       "from": [
+        "Necrobiosis lipoidica",
+        "high",
+        1
+       ]
+      },
+      {
+       "t": "常有 lymphocytes、plasma cells、eosinophils；早期結節（early nodules）偶見 leukocytoclastic vasculitis",
+       "refs": [
+        [
+         "M",
+         "327"
+        ]
+       ],
+       "from": [
+        "Rheumatoid nodule",
+        "high",
+        1
+       ]
+      },
+      {
+       "t": "Epithelioid 與 foamy histiocytes、許多 Touton 巨細胞；壞死灶旁有大而怪異、有角的多核巨細胞",
+       "refs": [
+        [
+         "M",
+         "333"
+        ],
+        [
+         "M",
+         "334"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特徵物質或結構",
+     "cells": [
+      {
+       "t": "變性膠原較常偏嗜酸性（部分因 fibrin），有時因 acid mucopolysaccharides 偏嗜鹼性；necrobiotic 灶中央可有 mucin，偶有 karyorrhectic debris，有時含 lipid droplets",
+       "refs": [
+        [
+         "M",
+         "317"
+        ],
+        [
+         "M",
+         "318"
+        ]
+       ]
+      },
+      {
+       "t": "Necrobiotic foci 有時含 mucin，幾乎都有脂滴（lipid droplets）；cholesterol clefts 罕見，極少數明顯",
+       "refs": [
+        [
+         "M",
+         "323"
+        ]
+       ]
+      },
+      {
+       "t": "結節中心常有 fibrin 沉積；亦可有 Ig、lipid、glycosaminoglycans、nucleoproteins；Table 9.1：mucin common",
+       "refs": [
+        [
+         "M",
+         "327"
+        ],
+        [
+         "M",
+         "320"
+        ]
+       ]
+      },
+      {
+       "t": "壞死膠原（necrotic collagen）呈無定形嗜酸性碎屑（amorphous eosinophilic debris）；壞死灶（foci of necrosis）與黃色肉芽腫區內可見 <b>cholesterol clefts</b> 與脂肪空泡（lipid vacuoles）",
+       "refs": [
+        [
+         "M",
+         "333"
+        ],
+        [
+         "M",
+         "334"
+        ]
+       ],
+       "from": [
+        "Necrobiotic xanthogranuloma",
+        "low",
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特殊染色／IHC／DIF",
+     "cells": [
+      {
+       "t": "Alcian blue（pH 2.5）：膠原間／壞死灶（necrotic foci）中央 mucin +；heparin sulfate 是 GA mucin 的重要成分",
+       "refs": [
+        [
+         "M",
+         "317"
+        ],
+        [
+         "M",
+         "318"
+        ]
+       ],
+       "from": [
+        "Granuloma annulare",
+        "stains",
+        0
+       ]
+      },
+      {
+       "t": "Oil red O／Sudan IV（冷凍切片）示壞死灶脂滴；adipophilin 通常限於受損膠原的細胞外；EVG 示彈性纖維消失",
+       "refs": [
+        [
+         "M",
+         "323"
+        ],
+        [
+         "M",
+         "324"
+        ],
+        [
+         "M",
+         "325"
+        ]
+       ]
+      },
+      {
+       "t": "IF：鄰近血管壁（adjacent vessel walls） IgG、IgM；結節內有 rheumatoid factor 與補體（complement），C4d 見於柵欄巨噬細胞（palisading macrophages）與 fibrinoid necrosis 區",
+       "refs": [
+        [
+         "M",
+         "326"
+        ]
+       ],
+       "from": [
+        "Rheumatoid nodule",
+        "stains",
+        1
+       ]
+      },
+      {
+       "t": "冷凍切片 oil red O 可（may）見局部脂滴；adipophilin 瀰漫著色（壞死區與細胞區）；DIF 血管壁 IgM、C3、fibrinogen",
+       "refs": [
+        [
+         "M",
+         "333"
+        ],
+        [
+         "M",
+         "334"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "最好用的鑑別點",
+     "cells": [
+      {
+       "t": "淺層真皮、necrobiosis 局限或界線不清、mucin 常見、無 fibrosis（Table 9.1）",
+       "refs": [
+        [
+         "M",
+         "320"
+        ]
+       ]
+      },
+      {
+       "t": "大片常融合的 necrobiosis，通常以下層真皮為中心（RN 典型在皮下／軟組織，p.327）；necrobiotic 灶幾乎都有 lipid droplets；<b>plasma cells 幾乎都有</b>（GA 少）；cholesterol clefts 罕見（NXG 大量）",
+       "refs": [
+        [
+         "M",
+         "323"
+        ],
+        [
+         "M",
+         "327"
+        ],
+        [
+         "M",
+         "319"
+        ],
+        [
+         "M",
+         "325"
+        ]
+       ]
+      },
+      {
+       "t": "典型位於皮下脂肪或軟組織（GA、NL 較淺）；多結節、大片 necrobiosis，中心常有 fibrin（deep GA 則傾向 mucin 較多、fibrin 較少）；外圍為發育良好的組織球柵欄",
+       "refs": [
+        [
+         "M",
+         "327"
+        ]
+       ]
+      },
+      {
+       "t": "大片 necrobiosis 合併大量 cholesterol clefts、怪異多核巨細胞與 Touton 巨細胞",
+       "refs": [
+        [
+         "M",
+         "334"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acantholytic",
+   "title": "棘層鬆解四病比較",
+   "cols": [
+    "Darier's disease",
+    "Hailey-Hailey disease",
+    "Transient acantholytic dermatosis (Grover's disease)",
+    "Warty dyskeratoma"
+   ],
+   "rows": [
+    {
+     "label": "低倍分布／位置",
+     "cells": [
+      {
+       "t": "Suprabasal acantholysis 形成裂隙（cleft），覆單層上皮（single-layered epithelium）的真皮乳頭（dermal papillae）突入腔內（villus formation）",
+       "refs": [
+        [
+         "M",
+         "193"
+        ]
+       ],
+       "from": [
+        "Darier's disease",
+        "low",
+        1
+       ]
+      },
+      {
+       "t": "早期為 suprabasal lacunae；成熟病灶廣泛 acantholysis 形成 suprabasal vesicle／bulla",
+       "refs": [
+        [
+         "M",
+         "189"
+        ]
+       ],
+       "from": [
+        "Hailey-Hailey disease",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "模仿 Darier（最常見）、Hailey-Hailey 或 pemphigus（vulgaris／foliaceus）型態；同一病人多次切片可不同型，偶同一切片多型並存",
+       "refs": [
+        [
+         "M",
+         "196"
+        ],
+        [
+         "M",
+         "197"
+        ]
+       ],
+       "from": [
+        "Transient acantholytic dermatosis (Grover's disease)",
+        "low",
+        1
+       ]
+      },
+      {
+       "t": "明顯擴張的杯狀（cup-shaped）或囊狀（cystic）病灶，內含角質碎屑（keratinous debris），常與毛囊（follicle）相連，較少見皮脂腺（sebaceous gland）",
+       "refs": [
+        [
+         "M",
+         "197"
+        ]
+       ],
+       "from": [
+        "Warty dyskeratoma",
+        "low",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "表皮",
+     "cells": [
+      {
+       "t": "角化過度（hyperkeratosis）與常見 parakeratosis，有時呈清楚分層（tier）；表皮可棘皮（acanthosis）或萎縮（atrophy）",
+       "refs": [
+        [
+         "M",
+         "193"
+        ]
+       ],
+       "from": [
+        "Darier's disease",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "可有明顯角化過度（hyperkeratosis）、parakeratosis 與棘皮（acanthosis），villi 突入水疱腔（vesicle cavity）",
+       "refs": [
+        [
+         "M",
+         "189"
+        ]
+       ],
+       "from": [
+        "Hailey-Hailey disease",
+        "low",
+        1
+       ]
+      },
+      {
+       "t": "常合併 spongiosis，spongiosis＋acantholysis 可為有用線索；Ch.6：部分切片只見 spongiosis（常為 eosinophilic spongiosis）",
+       "refs": [
+        [
+         "M",
+         "196"
+        ],
+        [
+         "M",
+         "197"
+        ],
+        [
+         "M",
+         "223"
+        ]
+       ],
+       "from": [
+        "Transient acantholytic dermatosis (Grover's disease)",
+        "low",
+        2
+       ]
+      },
+      {
+       "t": "深入的 crateriform 病灶伴 villus formation 為特徵",
+       "refs": [
+        [
+         "M",
+         "198"
+        ]
+       ],
+       "from": [
+        "Warty dyskeratoma",
+        "low",
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "label": "浸潤細胞／特徵細胞",
+     "cells": [
+      {
+       "t": "真皮為 mononuclears（Table 5.2）；淺層血管周圍慢性發炎並不常見",
+       "refs": [
+        [
+         "M",
+         "176"
+        ],
+        [
+         "M",
+         "193"
+        ]
+       ]
+      },
+      {
+       "t": "真皮為 mononuclear cells（單核細胞）浸潤（infiltrate）",
+       "refs": [
+        [
+         "M",
+         "176"
+        ]
+       ],
+       "from": [
+        "Hailey-Hailey disease",
+        "high",
+        2
+       ]
+      },
+      {
+       "t": "真皮單核細胞浸潤（dermal mononuclear cell infiltrate）程度不一，部分有相當數量 eosinophils 及／或 neutrophils",
+       "refs": [
+        [
+         "M",
+         "196"
+        ]
+       ],
+       "from": [
+        "Transient acantholytic dermatosis (Grover's disease)",
+        "high",
+        2
+       ]
+      },
+      {
+       "t": "下方真皮常有淋巴球（lymphocytes）與組織球（histiocytes）浸潤（infiltrate），有時見 plasma cells",
+       "refs": [
+        [
+         "M",
+         "197"
+        ]
+       ],
+       "from": [
+        "Warty dyskeratoma",
+        "low",
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特徵物質或結構",
+     "cells": [
+      {
+       "t": "Corps ronds（通常在顆粒層最明顯）與 grains（角質層）；裂隙頂部 grains、鄰近上皮 corps ronds，數量不一",
+       "refs": [
+        [
+         "M",
+         "193"
+        ]
+       ]
+      },
+      {
+       "t": "Dyskeratosis 少或無；偶見類似 Darier 的 corps ronds／grains",
+       "refs": [
+        [
+         "M",
+         "189"
+        ],
+        [
+         "M",
+         "190"
+        ]
+       ],
+       "from": [
+        "Hailey-Hailey disease",
+        "high",
+        1
+       ]
+      },
+      {
+       "t": "Darier 型（最常見）伴 corps ronds 與 grains；pemphigus 型通常無 dyskeratosis",
+       "refs": [
+        [
+         "M",
+         "196"
+        ]
+       ]
+      },
+      {
+       "t": "表淺角質碎屑（keratinous debris）中有明顯的 corps ronds 與 grains of Darier（圖說：corps ronds 明顯）",
+       "refs": [
+        [
+         "M",
+         "197"
+        ],
+        [
+         "M",
+         "198"
+        ]
+       ],
+       "from": [
+        "Warty dyskeratoma",
+        "high",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特殊染色／IHC／DIF",
+     "cells": [
+      {
+       "t": "Table 5.2：Darier disease 免疫螢光（IMF）陰性，pemphigus vulgaris 為陽性",
+       "refs": [
+        [
+         "M",
+         "176"
+        ]
+       ],
+       "from": [
+        "Darier's disease",
+        "stains",
+        0
+       ]
+      },
+      {
+       "t": "Immunofluorescence（immunoglobulin、complement）一律 −，可與 immunobullous 疾病區分",
+       "refs": [
+        [
+         "M",
+         "189"
+        ],
+        [
+         "M",
+         "176"
+        ]
+       ],
+       "from": [
+        "Hailey-Hailey disease",
+        "stains",
+        0
+       ]
+      },
+      {
+       "t": "IF：pemphigus 樣 Grover 可靠 IF 陰性（negative）、病灶微小與臨床史與 pemphigus 區分（p.175）；但亦有 LE 樣、BP 樣、pemphigus 樣 DIF／IIF 報告",
+       "refs": [
+        [
+         "M",
+         "175"
+        ],
+        [
+         "M",
+         "196"
+        ]
+       ],
+       "from": [
+        "Transient acantholytic dermatosis (Grover's disease)",
+        "stains",
+        0
+       ]
+      },
+      {
+       "t": "對 hair cortex 與 inner root sheath 抗體染色陽性，支持毛囊來源（follicular origin）",
+       "refs": [
+        [
+         "M",
+         "197"
+        ]
+       ],
+       "from": [
+        "Warty dyskeratoma",
+        "stains",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "最好用的鑑別點",
+     "cells": [
+      {
+       "t": "Suprabasal cleft 伴 villi、附屬器受侵犯、corps ronds 與 grains 多（vs Hailey-Hailey，Table 5.2）；單一切片可與 Grover 無法區分，需臨床資料",
+       "refs": [
+        [
+         "M",
+         "189"
+        ],
+        [
+         "M",
+         "176"
+        ],
+        [
+         "M",
+         "194"
+        ]
+       ]
+      },
+      {
+       "t": "全層 acantholysis 呈 dilapidated brick wall、鄰近上皮崩解；附屬器通常不受侵犯，dyskeratosis 少",
+       "refs": [
+        [
+         "M",
+         "189"
+        ],
+        [
+         "M",
+         "194"
+        ],
+        [
+         "M",
+         "176"
+        ]
+       ]
+      },
+      {
+       "t": "病灶小（常僅 1–2 灶、跨少數 rete ridges），常合併 spongiosis 或兼具多種 acantholytic 型態",
+       "refs": [
+        [
+         "M",
+         "197"
+        ],
+        [
+         "M",
+         "194"
+        ]
+       ]
+      },
+      {
+       "t": "單一、深入的 crateriform 病灶伴 villi；其他 acantholytic dermatoses 無此構造",
+       "refs": [
+        [
+         "M",
+         "198"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subepidermal",
+   "title": "表皮下水疱四病比較",
+   "cols": [
+    "Epidermolysis bullosa acquisita",
+    "Bullous systemic lupus erythematosus",
+    "Dermatitis herpetiformis",
+    "Porphyria cutanea tarda"
+   ],
+   "rows": [
+    {
+     "label": "低倍分布／位置",
+     "cells": [
+      {
+       "t": "Classical（mechanobullous）：bland、cell-free 表皮下水疱，通常無明顯發炎；發炎型為表皮下水疱伴混合浸潤，可似 BP 或 DH",
+       "refs": [
+        [
+         "M",
+         "157"
+        ]
+       ]
+      },
+      {
+       "t": "表皮下水泡（subepidermal vesicle），常與 dermatitis herpetiformis 無法區分；水泡頂部（blister roof）通常完整",
+       "refs": [
+        [
+         "M",
+         "161"
+        ]
+       ],
+       "from": [
+        "Bullous systemic lupus erythematosus",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "乳頭頂端（papillary tips） fibrin 與 polymorphs → 水腫（edema） → 小 subepidermal microvesicles → 多房性表皮下水疱（multilocular subepidermal blister）；24–48 小時轉單房（unilocular）（圖說）",
+       "refs": [
+        [
+         "M",
+         "165"
+        ],
+        [
+         "M",
+         "166"
+        ]
+       ],
+       "from": [
+        "Dermatitis herpetiformis",
+        "low",
+        1
+       ]
+      },
+      {
+       "t": "<b>可有（may）</b>表皮下水疱，特徵為僅輕微單核細胞浸潤（圖說：bland、cell-free）",
+       "refs": [
+        [
+         "M",
+         "597"
+        ],
+        [
+         "M",
+         "598"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "表皮",
+     "cells": [
+      {
+       "t": "Basement membrane 襯於水疱頂（roof）；EM 基底角質細胞外觀正常",
+       "refs": [
+        [
+         "M",
+         "157"
+        ],
+        [
+         "M",
+         "158"
+        ]
+       ]
+      },
+      {
+       "t": "水泡頂部（blister roof）通常完整",
+       "refs": [
+        [
+         "M",
+         "161"
+        ]
+       ],
+       "from": [
+        "Bullous systemic lupus erythematosus",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "偶見 acantholysis，易誤為 pemphigus",
+       "refs": [
+        [
+         "M",
+         "165"
+        ],
+        [
+         "M",
+         "166"
+        ]
+       ],
+       "from": [
+        "Dermatitis herpetiformis",
+        "high",
+        2
+       ]
+      },
+      {
+       "t": "<b>Caterpillar bodies</b>：水疱頂部表皮內（intraepidermal at the blister roof）呈線狀排列（linear arrangement）的 PAS + 小球（globules）（type IV collagen、laminin 成分），見於最多 43% 的 PCT 標本",
+       "refs": [
+        [
+         "M",
+         "597"
+        ],
+        [
+         "M",
+         "598"
+        ]
+       ],
+       "from": [
+        "Porphyria cutanea tarda",
+        "high",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "浸潤細胞／特徵細胞",
+     "cells": [
+      {
+       "t": "Classical 型通常無明顯浸潤，有時少量 neutrophils、histiocytes、eosinophils；發炎型通常以 neutrophils 為主，偶以 eosinophils 為主",
+       "refs": [
+        [
+         "M",
+         "157"
+        ]
+       ]
+      },
+      {
+       "t": "上層真皮（upper dermis）血管周圍（perivascular）混合發炎（mixed inflammation）（neutrophils、少數 eosinophils、lymphocytes、histiocytes）；有時合併 leukocytoclastic vasculitis",
+       "refs": [
+        [
+         "M",
+         "161"
+        ],
+        [
+         "M",
+         "162"
+        ]
+       ],
+       "from": [
+        "Bullous systemic lupus erythematosus",
+        "low",
+        2
+       ]
+      },
+      {
+       "t": "真皮混合浸潤（mixed dermal infiltrate）（淋巴球（lymphocytes）、組織球（histiocytes）、大量 neutrophils），leukocytoclasis（nuclear dust）具特徵，但無 vasculitis",
+       "refs": [
+        [
+         "M",
+         "165"
+        ]
+       ],
+       "from": [
+        "Dermatitis herpetiformis",
+        "low",
+        2
+       ]
+      },
+      {
+       "t": "特徵為僅輕微單核細胞浸潤（slight mononuclear inflammatory infiltrate）",
+       "refs": [
+        [
+         "M",
+         "597"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特徵物質或結構",
+     "cells": [
+      {
+       "t": "鄰近真皮常有明顯疤痕（scarring），milia 常見",
+       "refs": [
+        [
+         "M",
+         "157"
+        ]
+       ],
+       "from": [
+        "Epidermolysis bullosa acquisita",
+        "low",
+        1
+       ]
+      },
+      {
+       "t": "水泡腔（blister cavity）內 fibrin 伴大量 neutrophils 與 karyorrhectic debris；偶見 lymphocytes、histiocytes、eosinophils",
+       "refs": [
+        [
+         "M",
+         "161"
+        ]
+       ],
+       "from": [
+        "Bullous systemic lupus erythematosus",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "水疱腔（blister cavity）含水腫液（edema fluid）、網狀 fibrin 與大量 polymorphs；與 BP 不同，水疱底部（blister floor）真皮乳頭輪廓（dermal papillary contours）通常消失",
+       "refs": [
+        [
+         "M",
+         "165"
+        ]
+       ],
+       "from": [
+        "Dermatitis herpetiformis",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "乳頭真皮（papillary dermis）血管周圍（perivascular） PAS +、diastase-resistant 玻璃樣物質（hyaline material）使血管壁（vessel walls）增厚；病重時沉積較深且廣、血管壁呈分層狀（layered）",
+       "refs": [
+        [
+         "M",
+         "597"
+        ],
+        [
+         "M",
+         "598"
+        ]
+       ],
+       "from": [
+        "Porphyria cutanea tarda",
+        "low",
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特殊染色／IHC／DIF",
+     "cells": [
+      {
+       "t": "DIF：BMZ linear IgG、C3（比例很高），只有 IgG 無 C3 較 BP 常見；split skin 位於 floor；type IV collagen 在水疱頂（Table 4.6）",
+       "refs": [
+        [
+         "M",
+         "158"
+        ],
+        [
+         "M",
+         "159"
+        ],
+        [
+         "M",
+         "145"
+        ]
+       ]
+      },
+      {
+       "t": "DIF：病灶與（lesional）病灶旁皮膚（perilesional skin） BMZ 有 Ig 與補體（complement）；IgG 100%、IgA 67%、IgM 50%；granular 40%、linear 60%，有時沉積於上層真皮（upper dermis）小靜脈壁（venule walls）",
+       "refs": [
+        [
+         "M",
+         "162"
+        ]
+       ],
+       "from": [
+        "Bullous systemic lupus erythematosus",
+        "stains",
+        0
+       ]
+      },
+      {
+       "t": "DIF：所有病人病灶旁皮膚（perilesional skin）真皮乳頭（dermal papillae） <b>granular IgA</b>，常伴 fibrin、C3；亦有 granular-linear、fibrillar 型",
+       "refs": [
+        [
+         "M",
+         "164"
+        ],
+        [
+         "M",
+         "165"
+        ]
+       ],
+       "from": [
+        "Dermatitis herpetiformis",
+        "stains",
+        0
+       ]
+      },
+      {
+       "t": "PAS（diastase-resistant）示血管壁增厚、基底膜通常增厚及 caterpillar bodies；DIF 乳頭真皮血管周圍 donut 狀沉積（尤其 IgG）；IIF 抗 BMZ 抗體一律陰性",
+       "refs": [
+        [
+         "M",
+         "597"
+        ],
+        [
+         "M",
+         "595"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "最好用的鑑別點",
+     "cells": [
+      {
+       "t": "Classical 型 cell-free，鄰近真皮常有疤痕、milia 常見；DIF linear IgG；抗體多為 IgG1／IgG4（BSLE 多為 IgG2／IgG3）",
+       "refs": [
+        [
+         "M",
+         "157"
+        ],
+        [
+         "M",
+         "158"
+        ],
+        [
+         "M",
+         "163"
+        ]
+       ]
+      },
+      {
+       "t": "H&E 常與 DH 無法區分；DIF BMZ 多種 Ig（IgG 100%），linear 60%／granular 40%；臨床無機械性水疱與疤痕（vs EBA）",
+       "refs": [
+        [
+         "M",
+         "161"
+        ],
+        [
+         "M",
+         "162"
+        ]
+       ]
+      },
+      {
+       "t": "DIF：真皮乳頭 <b>granular IgA</b>（所有病人），其他 Ig 通常無（BSLE 則 IgG 100%）；H&E 標誌為真皮乳頭 neutrophil microabscess（早期病灶或遠離水疱處最易見），但 BSLE、inflammatory EBA 亦可見",
+       "refs": [
+        [
+         "M",
+         "164"
+        ],
+        [
+         "M",
+         "165"
+        ],
+        [
+         "M",
+         "166"
+        ],
+        [
+         "M",
+         "161"
+        ],
+        [
+         "M",
+         "162"
+        ]
+       ]
+      },
+      {
+       "t": "Cell-poor 水疱伴 festooning（常見、非必然）與乳頭真皮血管 PAS + 玻璃樣增厚；與 EBA 等靠臨床、IF 與 Congo red 區分",
+       "refs": [
+        [
+         "M",
+         "597"
+        ],
+        [
+         "M",
+         "599"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lichenoid",
+   "title": "苔癬樣／界面皮膚炎四病比較",
+   "cols": [
+    "Lichen planus",
+    "Lichen nitidus",
+    "Lichen sclerosus",
+    "Lupus erythematosus"
+   ],
+   "rows": [
+    {
+     "label": "低倍分布／位置",
+     "cells": [
+      {
+       "t": "上真皮（upper dermis） bandlike lymphohistiocytic 浸潤（infiltrate），遮蔽真表皮交界（dermoepidermal junction）；pigmentary incontinence 常見",
+       "refs": [
+        [
+         "M",
+         "247"
+        ]
+       ],
+       "from": [
+        "Lichen planus",
+        "low",
+        1
+       ]
+      },
+      {
+       "t": "典型丘疹（papules）界線清楚，僅佔 4–5 個真皮乳頭（dermal papillae）（圖說：一兩個），中央常凹陷（central depression）",
+       "refs": [
+        [
+         "M",
+         "252"
+        ]
+       ],
+       "from": [
+        "Lichen nitidus",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "成熟病灶：表皮變薄平坦（thin, flattened epidermis）伴 interface change，上層真皮（upper dermis）寬帶 hyalinization，其下為淋巴組織球浸潤（lymphohistiocytic infiltrate）",
+       "refs": [
+        [
+         "M",
+         "489"
+        ],
+        [
+         "M",
+         "490"
+        ]
+       ],
+       "from": [
+        "Lichen sclerosus",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "DLE：血管與附屬器周圍（perivascular and periadnexal）淋巴球（lymphocytes）（及數量不一組織球（histiocytes））浸潤（infiltrate）為特徵；乳頭真皮（papillary dermis）通常稀疏，網狀真皮（reticular dermis）典型可見局灶密集聚集，有時延至皮下脂肪（subcutaneous fat）",
+       "refs": [
+        [
+         "M",
+         "788"
+        ],
+        [
+         "M",
+         "789"
+        ]
+       ],
+       "from": [
+        "Lupus erythematosus",
+        "low",
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "label": "表皮",
+     "cells": [
+      {
+       "t": "通常掃描倍率即可辨認：hyperkeratosis、楔形 hypergranulosis（對應臨床 Wickham striae，與汗管／毛囊（hair follicles）的表皮內段相關）、不規則 acanthosis 常呈 sawtooth",
+       "refs": [
+        [
+         "M",
+         "247"
+        ]
+       ],
+       "from": [
+        "Lichen planus",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "表皮萎縮（epidermal atrophy）、常覆 parakeratosis，下方細胞浸潤（cellular infiltrate）；兩側 epidermal ridges 呈爪狀（clawlike）環抱",
+       "refs": [
+        [
+         "M",
+         "252"
+        ]
+       ],
+       "from": [
+        "Lichen nitidus",
+        "low",
+        1
+       ]
+      },
+      {
+       "t": "成熟病灶表皮變薄、平坦（effaced）伴 interface change；明顯 hyperkeratosis 常見，有毛處常伴毛囊角栓",
+       "refs": [
+        [
+         "M",
+         "489"
+        ]
+       ]
+      },
+      {
+       "t": "DLE 活動期：hyperkeratosis、毛囊擴張（dilated follicles）伴角栓（follicular keratotic plugs），偶見局部 parakeratosis；表皮通常萎縮（atrophy）變平（flattening），有時 acanthosis",
+       "refs": [
+        [
+         "M",
+         "788"
+        ]
+       ],
+       "from": [
+        "Lupus erythematosus",
+        "low",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "浸潤細胞／特徵細胞",
+     "cells": [
+      {
+       "t": "可見少數 eosinophils；皮膚病灶 <b>plasma cells 特徵性缺乏</b>（hypertrophic 型除外）",
+       "refs": [
+        [
+         "M",
+         "247"
+        ]
+       ],
+       "from": [
+        "Lichen planus",
+        "high",
+        2
+       ]
+      },
+      {
+       "t": "浸潤（infiltrate）為淋巴球（lymphocytes）、組織球（histiocytes）與數量不一的 epithelioid cells；巨細胞（giant cells）有時可見，偶見真正肉芽腫（true granulomas）（圖說：界線不清（ill-defined）非乾酪肉芽腫（noncaseating granulomas）不少見），絕無乾酪壞死（caseous necrosis）",
+       "refs": [
+        [
+         "M",
+         "252"
+        ]
+       ],
+       "from": [
+        "Lichen nitidus",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "淋巴組織球浸潤位於玻璃樣變帶之下，Zoonoid 發炎可明顯；早期病灶為帶狀浸潤（圖說）",
+       "refs": [
+        [
+         "M",
+         "489"
+        ]
+       ]
+      },
+      {
+       "t": "DLE 皮膚病灶通常不見 neutrophils 與 plasma cells（黏膜（mucosal）病灶則 plasma cells 常很多）；表皮 Langerhans cells 通常減少",
+       "refs": [
+        [
+         "M",
+         "788"
+        ],
+        [
+         "M",
+         "793"
+        ]
+       ],
+       "from": [
+        "Lupus erythematosus",
+        "high",
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特徵物質或結構",
+     "cells": [
+      {
+       "t": "Cytoid（colloid／Civatte）bodies：圓或卵形均質嗜酸性小體（homogeneous eosinophilic bodies），位於基底層（basal layer）與乳頭真皮（papillary dermis）；大量或成簇時提示 LP",
+       "refs": [
+        [
+         "M",
+         "247"
+        ]
+       ],
+       "from": [
+        "Lichen planus",
+        "high",
+        1
+       ]
+      },
+      {
+       "t": "Cytoid bodies 可見（may be a feature）；giant cells 有時可見，偶有真正肉芽腫，但絕無乾酪壞死（caseation）",
+       "refs": [
+        [
+         "M",
+         "252"
+        ]
+       ]
+      },
+      {
+       "t": "上層真皮寬帶 hyalinization（早期為乳頭真皮窄帶，圖說）；telangiectasia 常見，可有紫斑（purpura）",
+       "refs": [
+        [
+         "M",
+         "489"
+        ]
+       ]
+      },
+      {
+       "t": "DLE：BMZ 增厚（PAS 可突顯），亦可累及毛囊上皮；急性病灶常見真皮 mucin（glycosaminoglycans）增加，tumid 型極明顯",
+       "refs": [
+        [
+         "M",
+         "788"
+        ],
+        [
+         "M",
+         "789"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特殊染色／IHC／DIF",
+     "cells": [
+      {
+       "t": "DIF：通常見真表皮交界（dermoepidermal junction）線狀纖維狀 fibrin band；cytoid bodies 非特異性著染（nonspecific staining），以 IgM 為主（亦可 IgG、IgA、C3）",
+       "refs": [
+        [
+         "M",
+         "250"
+        ]
+       ],
+       "from": [
+        "Lichen planus",
+        "stains",
+        1
+       ]
+      },
+      {
+       "t": "DIF：BMZ 可測得 fibrin，但無 immunoglobulin 沉積",
+       "refs": [
+        [
+         "M",
+         "253"
+        ]
+       ],
+       "from": [
+        "Lichen nitidus",
+        "stains",
+        0
+       ]
+      },
+      {
+       "t": "彈性纖維：早期 LS 有乳頭真皮彈性纖維消失（loss of papillary dermal elastic fibers）（LP 無此變化；課本未指明染色法）",
+       "refs": [
+        [
+         "M",
+         "490"
+        ]
+       ],
+       "from": [
+        "Lichen sclerosus",
+        "stains",
+        0
+       ]
+      },
+      {
+       "t": "Lupus band test（DIF）：DEJ 免疫球蛋白（immunoglobulin）與補體（complement），IgM 最常見、IgG 似最特異；病灶陽性率 SLE 約 50–94%、DLE 60–80%、SCLE 60%；<3 個月病灶常陰性",
+       "refs": [
+        [
+         "M",
+         "787"
+        ],
+        [
+         "M",
+         "788"
+        ]
+       ],
+       "from": [
+        "Lupus erythematosus",
+        "stains",
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "label": "最好用的鑑別點",
+     "cells": [
+      {
+       "t": "典型楔形 hypergranulosis、常呈 sawtooth 的 acanthosis、上真皮帶狀浸潤遮蔽交界；LE、LN 皆無 sawtooth",
+       "refs": [
+        [
+         "M",
+         "247"
+        ],
+        [
+         "M",
+         "796"
+        ],
+        [
+         "M",
+         "253"
+        ]
+       ]
+      },
+      {
+       "t": "小病灶典型僅佔 4–5 個真皮乳頭、兩側爪狀 epidermal ridges；parakeratosis、表皮萎縮與 epithelioid／giant cells（vs LP）",
+       "refs": [
+        [
+         "M",
+         "252"
+        ],
+        [
+         "M",
+         "253"
+        ]
+       ]
+      },
+      {
+       "t": "上層真皮寬帶 hyalinization；早期即有乳頭真皮彈性纖維消失、BMZ 增厚、局部表皮萎縮（LP 皆無）",
+       "refs": [
+        [
+         "M",
+         "489"
+        ],
+        [
+         "M",
+         "490"
+        ]
+       ]
+      },
+      {
+       "t": "DLE：浸潤典型在血管與附屬器周圍而非帶狀；無 LP 的楔形 hypergranulosis 與 sawtooth；急性病灶常有真皮 mucin；BMZ 增厚、毛囊角栓亦見於 LS",
+       "refs": [
+        [
+         "M",
+         "788"
+        ],
+        [
+         "M",
+         "789"
+        ],
+        [
+         "M",
+         "796"
+        ],
+        [
+         "M",
+         "489"
+        ],
+        [
+         "M",
+         "490"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "viral",
+   "title": "病毒性表皮病變比較",
+   "cols": [
+    "Varicella and herpes zoster",
+    "Mpox",
+    "Molluscum contagiosum"
+   ],
+   "rows": [
+    {
+     "label": "低倍分布／位置",
+     "cells": [
+      {
+       "t": "表皮內水疱（intraepidermal vesicle）伴 intracellular edema 與含包涵體的多核上皮細胞（multinucleated epithelial cells with inclusions），為特徵",
+       "refs": [
+        [
+         "M",
+         "844"
+        ]
+       ],
+       "from": [
+        "Varicella and herpes zoster",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "（orthopox 共通）角質細胞（keratinocytes）嚴重 intracellular edema→ballooning 與 reticular degeneration，形成 multilocular vesicles，嗜中性球浸潤（neutrophilic infiltrate）",
+       "refs": [
+        [
+         "M",
+         "850"
+        ]
+       ],
+       "from": [
+        "Mpox",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "表皮分葉狀（lobulated） endophytic hyperplasia，形成界線清楚、略呈火山口狀（crateriform）的真皮內（intradermal） pseudotumor，中央 umbilication",
+       "refs": [
+        [
+         "M",
+         "854"
+        ]
+       ],
+       "from": [
+        "Molluscum contagiosum",
+        "low",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "表皮",
+     "cells": [
+      {
+       "t": "借 HSV 段：ballooning、reticular degeneration 加 acantholysis 形成不規則表皮內水疱，擴大可及全層；VZV 表皮內出血常較 HSV 多",
+       "refs": [
+        [
+         "M",
+         "840"
+        ],
+        [
+         "M",
+         "844"
+        ]
+       ]
+      },
+      {
+       "t": "Variola、vaccinia 與 monkeypox 常有廣泛表皮壞死（extensive epidermal necrosis）；（orthopox 共通）角化過度（hyperkeratosis）與 acanthosis 程度不一",
+       "refs": [
+        [
+         "M",
+         "850"
+        ]
+       ],
+       "from": [
+        "Mpox",
+        "low",
+        1
+       ]
+      },
+      {
+       "t": "與其他 poxvirus 不同：沒有 intracellular edema、reticular degeneration 或水疱（vesicles）",
+       "refs": [
+        [
+         "M",
+         "854"
+        ]
+       ],
+       "from": [
+        "Molluscum contagiosum",
+        "low",
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "label": "浸潤細胞／特徵細胞",
+     "cells": [
+      {
+       "t": "真皮浸潤（dermal infiltrate）與 fibrinopurulent exudate 常見但非診斷性",
+       "refs": [
+        [
+         "M",
+         "844"
+        ]
+       ],
+       "from": [
+        "Varicella and herpes zoster",
+        "low",
+        2
+       ]
+      },
+      {
+       "t": "水疱內有 polymorphs 浸潤；真皮通常有淋巴球慢性浸潤，CD30+ 細胞可很明顯",
+       "refs": [
+        [
+         "M",
+         "850"
+        ]
+       ]
+      },
+      {
+       "t": "真皮通常無浸潤（infiltrate）；病灶破裂、包涵體（inclusions）進入真皮時可有強烈淋巴組織球浸潤（lymphohistiocytic infiltrate）",
+       "refs": [
+        [
+         "M",
+         "855"
+        ]
+       ],
+       "from": [
+        "Molluscum contagiosum",
+        "low",
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特徵物質或結構",
+     "cells": [
+      {
+       "t": "多核上皮細胞含包涵體；借 HSV 段：核內可有 basophilic 和／或淡染 ground-glass 包涵體",
+       "refs": [
+        [
+         "M",
+         "844"
+        ],
+        [
+         "M",
+         "840"
+        ]
+       ]
+      },
+      {
+       "t": "角質細胞（keratinocytes）內可見嗜酸性細胞質包涵體（eosinophilic cytoplasmic inclusions）：variola 的 Guarnieri bodies 小、有透明暈（clear halo）、靠近核，monkeypox 可見相似小體",
+       "refs": [
+        [
+         "M",
+         "850"
+        ]
+       ],
+       "from": [
+        "Mpox",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "角質細胞內（intracellular）巨大細胞質包涵體（cytoplasmic inclusions）（molluscum bodies），把核擠到細胞膜（cell membrane）邊；起初嗜酸性（eosinophilic），逐漸變成明顯嗜鹼性（basophilic）",
+       "refs": [
+        [
+         "M",
+         "854"
+        ]
+       ],
+       "from": [
+        "Molluscum contagiosum",
+        "high",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特殊染色／IHC／DIF",
+     "cells": [
+      {
+       "t": "IHC 陽性（圖說）、PCR、in situ hybridization、水疱液免疫螢光（immunofluorescence）、EM 或組織培養可確診",
+       "refs": [
+        [
+         "M",
+         "845"
+        ]
+       ],
+       "from": [
+        "Varicella and herpes zoster",
+        "stains",
+        1
+       ]
+      },
+      {
+       "t": "課本未列特殊染色；（orthopox 共通）確診可用 EM、組織培養分離病毒、PCR 或 in situ hybridization",
+       "refs": [
+        [
+         "M",
+         "850"
+        ]
+       ],
+       "from": [
+        "Mpox",
+        "stains",
+        0
+       ]
+      },
+      {
+       "t": "Lendrum phloxine tartrazine 可凸顯包涵體",
+       "refs": [
+        [
+         "M",
+         "854"
+        ],
+        [
+         "M",
+         "855"
+        ]
+       ],
+       "from": [
+        "Molluscum contagiosum",
+        "stains",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "最好用的鑑別點",
+     "cells": [
+      {
+       "t": "多核上皮細胞伴包涵體；與 HSV 通常無法區分，出血常較多，早期 zoster 可只侵犯毛囊皮脂腺單位",
+       "refs": [
+        [
+         "M",
+         "844"
+        ],
+        [
+         "M",
+         "845"
+        ]
+       ]
+      },
+      {
+       "t": "嗜酸性細胞質包涵體（may），<b>小、近核、有透明暈</b>；CD30+ 細胞多時勿誤為 lymphoproliferative disorder",
+       "refs": [
+        [
+         "M",
+         "850"
+        ]
+       ]
+      },
+      {
+       "t": "巨大細胞質包涵體把核擠向細胞膜；無 intracellular edema、reticular degeneration 或水疱",
+       "refs": [
+        [
+         "M",
+         "854"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fungi-grains",
+   "title": "化膿性肉芽腫與菌體比較",
+   "cols": [
+    "Chromoblastomycosis",
+    "Phaeohyphomycosis",
+    "Mycetoma",
+    "Actinomycosis"
+   ],
+   "rows": [
+    {
+     "label": "低倍分布／位置",
+     "cells": [
+      {
+       "t": "真皮膿瘍（abscess）伴壞死（necrosis），外圍肉芽腫（granuloma）與混合發炎（neutrophils、eosinophils、lymphocytes、plasma cells）＝ mixed（mycotic）granuloma",
+       "refs": [
+        [
+         "M",
+         "951"
+        ]
+       ],
+       "from": [
+        "Chromoblastomycosis",
+        "low",
+        1
+       ]
+      },
+      {
+       "t": "真皮深部至皮下界線清楚（well circumscribed）的結節（膿瘍（abscess）），中央壞死（necrosis）；表皮通常不受侵犯",
+       "refs": [
+        [
+         "M",
+         "955"
+        ]
+       ],
+       "from": [
+        "Phaeohyphomycosis",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "皮膚與皮下慢性化膿（chronic suppuration），多發 sinus tracts 與纖維化（fibrosis）；顆粒（granules）位於 neutrophil abscess 中",
+       "refs": [
+        [
+         "M",
+         "952"
+        ],
+        [
+         "M",
+         "953"
+        ]
+       ],
+       "from": [
+        "Mycetoma",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "慢性膿瘍（chronic abscesses）與 sinus tracts，內含膿，周圍纖維化（fibrosis）與混合發炎浸潤（mixed inflammatory infiltrate）",
+       "refs": [
+        [
+         "M",
+         "910"
+        ]
+       ],
+       "from": [
+        "Actinomycosis",
+        "low",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "表皮",
+     "cells": [
+      {
+       "t": "表皮明顯 acanthosis，常成 pseudoepitheliomatous hyperplasia；表皮內（intraepidermal）與真皮皆有 neutrophil microabscesses",
+       "refs": [
+        [
+         "M",
+         "951"
+        ],
+        [
+         "M",
+         "952"
+        ]
+       ],
+       "from": [
+        "Chromoblastomycosis",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "皮下結節型：表皮不受侵犯",
+       "refs": [
+        [
+         "M",
+         "955"
+        ]
+       ]
+      },
+      {
+       "t": "顆粒（colony）也可出現在表面痂皮（surface crust）中",
+       "refs": [
+        [
+         "M",
+         "953"
+        ]
+       ],
+       "from": [
+        "Mycetoma",
+        "low",
+        2
+       ]
+      },
+      {
+       "t": "課本未提及",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "label": "浸潤細胞／特徵細胞",
+     "cells": [
+      {
+       "t": "膿瘍外圍肉芽腫（含 giant cells）伴 neutrophils、eosinophils、lymphocytes、plasma cells；sclerotic bodies 可在 giant cells 內",
+       "refs": [
+        [
+         "M",
+         "951"
+        ]
+       ]
+      },
+      {
+       "t": "中央壞死周圍為 epithelioid macrophages、巨細胞（giant cells）、neutrophils：化膿性合併肉芽腫發炎（suppurative and granulomatous inflammation）",
+       "refs": [
+        [
+         "M",
+         "955"
+        ]
+       ],
+       "from": [
+        "Phaeohyphomycosis",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "顆粒外圍依序為 palisaded histiocytes、multinucleate giant cells，最外層為水腫性肉芽組織（edematous granulation tissue）",
+       "refs": [
+        [
+         "M",
+         "953"
+        ]
+       ],
+       "from": [
+        "Mycetoma",
+        "low",
+        1
+       ]
+      },
+      {
+       "t": "膿（pus）周圍有混合發炎浸潤與纖維化，granulation tissue 分隔成小腔（locules）",
+       "refs": [
+        [
+         "M",
+         "910"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特徵物質或結構",
+     "cells": [
+      {
+       "t": "<b>Sclerotic（Medlar）bodies</b>：圓或多角形（polygonal）、有色素（pigmented）的厚壁真菌細胞（thick-walled fungal cells），5–12 µm，兩個平面皆有隔（septate in two planes）（介於酵母（yeast）與菌絲（hyphae）之間）",
+       "refs": [
+        [
+         "M",
+         "951"
+        ]
+       ],
+       "from": [
+        "Chromoblastomycosis",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "<em>Exophiala jeanselmei</em>：黃褐至栗褐色（yellow-brown to chestnut-brown）、不規則膨大（irregularly swollen）的 septate hyphae（分枝或不分枝（branched or unbranched）），伴 yeast-like 型態，可成鏈（forming chains）；無 sclerotic bodies",
+       "refs": [
+        [
+         "M",
+         "954"
+        ],
+        [
+         "M",
+         "955"
+        ]
+       ],
+       "from": [
+        "Phaeohyphomycosis",
+        "high",
+        1
+       ]
+      },
+      {
+       "t": "真菌性顆粒（fungal granules）為緊密有序的菌絲團（hyphal mass），可附著 neutrophils 或結晶狀基質（crystalline matrix）",
+       "refs": [
+        [
+         "M",
+         "953"
+        ]
+       ],
+       "from": [
+        "Mycetoma",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "Sulfur granule：交織的細菌（bacteria）構成，放射狀絲狀菌絲（filamentous hyphae），末端常有不透明棒狀物（clubs）",
+       "refs": [
+        [
+         "M",
+         "910"
+        ]
+       ],
+       "from": [
+        "Actinomycosis",
+        "high",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特殊染色／IHC／DIF",
+     "cells": [
+      {
+       "t": "色素（pigment）為 melanin；sclerotic bodies 本身呈棕色（brown）（圖說）",
+       "refs": [
+        [
+         "M",
+         "951"
+        ],
+        [
+         "M",
+         "952"
+        ]
+       ],
+       "from": [
+        "Chromoblastomycosis",
+        "stains",
+        0
+       ]
+      },
+      {
+       "t": "菌體難找時 PAS 或 methenamine silver 很有幫助；H&E 色素不明顯時 Masson-Fontana 顯示菌壁 melanin",
+       "refs": [
+        [
+         "M",
+         "955"
+        ],
+        [
+         "M",
+         "956"
+        ]
+       ]
+      },
+      {
+       "t": "Eumycetoma 顆粒 <b>PAS +、methenamine silver +、Gram −</b>；特殊染色可區分 actinomycetic 與 eumycetic",
+       "refs": [
+        [
+         "M",
+         "953"
+        ],
+        [
+         "M",
+         "954"
+        ]
+       ],
+       "from": [
+        "Mycetoma",
+        "stains",
+        0
+       ]
+      },
+      {
+       "t": "Gram 染色：granule 周邊見末端呈棒狀（club-shaped ends）的 Gram-positive 細菌（bacteria）（圖說）",
+       "refs": [
+        [
+         "M",
+         "910"
+        ]
+       ],
+       "from": [
+        "Actinomycosis",
+        "stains",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "最好用的鑑別點",
+     "cells": [
+      {
+       "t": "<b>棕色 sclerotic（Medlar）bodies</b> 為 pathognomonic；表皮常呈 PEH 伴 neutrophil microabscesses",
+       "refs": [
+        [
+         "M",
+         "951"
+        ],
+        [
+         "M",
+         "952"
+        ]
+       ]
+      },
+      {
+       "t": "<b>無 sclerotic bodies</b>；色素性 hyphae 與 yeast-like 型態，真皮深部結節性膿瘍，外圍緻密纖維化",
+       "refs": [
+        [
+         "M",
+         "954"
+        ],
+        [
+         "M",
+         "955"
+        ]
+       ]
+      },
+      {
+       "t": "膿瘍中有<b>顆粒（granules）</b>（緊密菌絲團），外圍 palisaded histiocytes；eumycetoma 顆粒 PAS、silver +、Gram −，可與 actinomycetic 區分；顆粒顏色可（may）有助辨認病原（Table 18.3）",
+       "refs": [
+        [
+         "M",
+         "953"
+        ],
+        [
+         "M",
+         "954"
+        ]
+       ]
+      },
+      {
+       "t": "Sulfur granule：Gram + 絲狀細菌，末端常有 clubs（<em>A. israelii</em> 非抗酸，<em>Nocardia</em> 弱抗酸可區分）；eumycetoma 顆粒 PAS／silver +、Gram −；<em>Actinomyces</em> 亦是 mycetoma 細菌性病因，罕見的原發皮膚型可（may）呈 mycetoma",
+       "refs": [
+        [
+         "M",
+         "910"
+        ],
+        [
+         "M",
+         "907"
+        ],
+        [
+         "M",
+         "953"
+        ],
+        [
+         "M",
+         "952"
+        ],
+        [
+         "M",
+         "909"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "histiocytoses",
+   "title": "組織球增生三病比較",
+   "cols": [
+    "Langerhans cell histiocytosis",
+    "Juvenile xanthogranuloma",
+    "Rosai-Dorfman disease"
+   ],
+   "rows": [
+    {
+     "label": "低倍分布／位置",
+     "cells": [
+      {
+       "t": "成熟的皮膚丘疹、斑塊：真皮通常為緻密 <b>bandlike</b> 浸潤（infiltrate），可遮蔽真皮表皮交界（dermal-epidermal junction）",
+       "refs": [
+        [
+         "M",
+         "1493"
+        ]
+       ],
+       "from": [
+        "Langerhans cell histiocytosis",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "典型為界線清楚的真皮結節（dermal nodule），細胞緻密",
+       "refs": [
+        [
+         "M",
+         "1501"
+        ]
+       ],
+       "from": [
+        "Juvenile xanthogranuloma",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "真皮（有時達皮下）緻密細胞浸潤（dense cellular infiltrate），多呈結節（nodule）或多結節狀（multinodular），偶見 lobular pattern",
+       "refs": [
+        [
+         "M",
+         "1505"
+        ]
+       ],
+       "from": [
+        "Rosai-Dorfman disease",
+        "low",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "表皮",
+     "cells": [
+      {
+       "t": "常見 <b>epidermotropism</b> 形成表皮內（intraepidermal） Langerhans cell microabscesses，並有紅血球外滲（red blood cell extravasation）；部分呈 periadnexal（尤其毛囊）分布",
+       "refs": [
+        [
+         "M",
+         "1493"
+        ]
+       ],
+       "from": [
+        "Langerhans cell histiocytosis",
+        "low",
+        1
+       ]
+      },
+      {
+       "t": "表皮正常，病灶上方可變薄",
+       "refs": [
+        [
+         "M",
+         "1501"
+        ]
+       ],
+       "from": [
+        "Juvenile xanthogranuloma",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "表皮可棘厚（acanthosis），罕見 collarette",
+       "refs": [
+        [
+         "M",
+         "1505"
+        ]
+       ],
+       "from": [
+        "Rosai-Dorfman disease",
+        "low",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "浸潤細胞／特徵細胞",
+     "cells": [
+      {
+       "t": "細胞一致、卵圓形（oval），中等量淡嗜酸性細胞質（pale eosinophilic cytoplasm）；大而摺疊（folded）或腎形（reniform）的 vesicular 核（nuclei）、核膜薄（thin nuclear membrane）、核仁不明顯（inconspicuous nucleoli），常有縱向核溝（longitudinal nuclear grooves）（<b>coffee bean</b>）；mitoses 多寡不一",
+       "refs": [
+        [
+         "M",
+         "1492"
+        ]
+       ],
+       "from": [
+        "Langerhans cell histiocytosis",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "單核與多核組織球（mononuclear and multinucleated histiocytes）約佔 95%；通常混有不等量發炎細胞（inflammatory cells），尤其小淋巴球（lymphocytes），亦可有嗜酸性球（eosinophils）、嗜中性球（neutrophils）甚至 plasma cells",
+       "refs": [
+        [
+         "M",
+         "1501"
+        ]
+       ],
+       "from": [
+        "Juvenile xanthogranuloma",
+        "low",
+        1
+       ]
+      },
+      {
+       "t": "成片（sheets）大型 histiocytes：豐富淡染嗜酸性細胞質（abundant pale eosinophilic cytoplasm）、邊緣羽毛狀（feathery borders），核大呈囊泡狀（large vesicular nuclei）、單一明顯核仁（single prominent nucleolus）",
+       "refs": [
+        [
+         "M",
+         "1505"
+        ]
+       ],
+       "from": [
+        "Rosai-Dorfman disease",
+        "high",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特徵物質或結構",
+     "cells": [
+      {
+       "t": "EM：<b>Birbeck granules</b> 呈網球拍（tennis racket）或桿狀（rod-shaped）（長 200–400 nm、寬 33 nm），柄部拉鍊狀（zipper-like）；診斷上已由 IHC 取代",
+       "refs": [
+        [
+         "M",
+         "1494"
+        ]
+       ],
+       "from": [
+        "Langerhans cell histiocytosis",
+        "stains",
+        2
+       ]
+      },
+      {
+       "t": "<b>Touton giant cells</b>：見於 85% 病灶但非診斷必要；環狀核（ring of nuclei）圍繞嗜酸性中心，外圍為泡沫狀胞質（foamy cytoplasm）",
+       "refs": [
+        [
+         "M",
+         "1501"
+        ],
+        [
+         "M",
+         "1502"
+        ]
+       ],
+       "from": [
+        "Juvenile xanthogranuloma",
+        "high",
+        1
+       ]
+      },
+      {
+       "t": "<b>Emperipolesis</b>：組織球胞質內含 lymphocytes、RBC 或 granulocytes；皮膚病灶可能較淋巴結不明顯",
+       "refs": [
+        [
+         "M",
+         "1505"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特殊染色／IHC／DIF",
+     "cells": [
+      {
+       "t": "<b>Langerin（CD207）</b>最敏感且特異；通常 CD1a、CD4、S100 +，亦表現 CD68",
+       "refs": [
+        [
+         "M",
+         "1494"
+        ]
+       ]
+      },
+      {
+       "t": "CD14、CD68、CD163 +；fascin 恆 +、factor XIIIa 常 +；S100 最多 25% 病例可陽性；CD1a、langerin −",
+       "refs": [
+        [
+         "M",
+         "1501"
+        ]
+       ]
+      },
+      {
+       "t": "S100 +；CD68、CD14、CD163 +；factor XIIIa、CD1a、langerin −",
+       "refs": [
+        [
+         "M",
+         "1506"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "最好用的鑑別點",
+     "cells": [
+      {
+       "t": "腎形摺疊核（常有縱向核溝）、epidermotropism，細胞較 RDD 小；<b>CD1a 與 langerin +</b>（JXG、RDD 皆 −）",
+       "refs": [
+        [
+         "M",
+         "1492"
+        ],
+        [
+         "M",
+         "1506"
+        ],
+        [
+         "M",
+         "1501"
+        ]
+       ]
+      },
+      {
+       "t": "Touton 巨細胞（85%）、組織球形態多樣；factor XIIIa 常 +，S100 − 或僅局部 +",
+       "refs": [
+        [
+         "M",
+         "1501"
+        ],
+        [
+         "M",
+         "1506"
+        ]
+       ]
+      },
+      {
+       "t": "組織球較大、<b>通常</b>較淡，具 emperipolesis 且 S100 +（vs JXG）；CD1a、langerin −（vs LCH）",
+       "refs": [
+        [
+         "M",
+         "1502"
+        ],
+        [
+         "M",
+         "1506"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "amyloid",
+   "title": "類澱粉沉積四型比較",
+   "cols": [
+    "Primary and myeloma-associated systemic amyloidoses",
+    "Nodular amyloidosis",
+    "Primary localized cutaneous amyloidosis",
+    "Amyloidosis cutis dyschromica"
+   ],
+   "rows": [
+    {
+     "label": "低倍分布／位置",
+     "cells": [
+      {
+       "t": "真皮與皮下有大量嗜酸性（eosinophilic）、無定形（amorphous）、帶裂隙（fissured）的物質",
+       "refs": [
+        [
+         "M",
+         "575"
+        ]
+       ],
+       "from": [
+        "Primary and myeloma-associated systemic amyloidoses",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "大量無定形（amorphous）嗜酸性（eosinophilic） amyloid 沉積（deposits）於乳頭與網狀真皮（papillary and reticular dermis），可達皮下脂肪（subcutaneous fat）；有時呈上真皮（upper dermis）寬帶狀（broad band）",
+       "refs": [
+        [
+         "M",
+         "581"
+        ],
+        [
+         "M",
+         "582"
+        ]
+       ],
+       "from": [
+        "Nodular amyloidosis",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "Macular 與 lichen 型 amyloid 皆沉積（deposits）在乳頭真皮（papillary dermis）高處，常緊貼表皮",
+       "refs": [
+        [
+         "M",
+         "578"
+        ]
+       ],
+       "from": [
+        "Primary localized cutaneous amyloidosis",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "McKee 對 ACD 的組織學只寫一句：amyloid 位於 papillary dermis",
+       "refs": [
+        [
+         "M",
+         "581"
+        ]
+       ],
+       "from": [
+        "Amyloidosis cutis dyschromica",
+        "low",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "表皮",
+     "cells": [
+      {
+       "t": "表皮常被撐薄變平（stretched and flattened epidermis），但表皮內無 amyloid（不同於 macular／lichen 型）",
+       "refs": [
+        [
+         "M",
+         "575"
+        ]
+       ],
+       "from": [
+        "Primary and myeloma-associated systemic amyloidoses",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "課本未提及",
+       "refs": []
+      },
+      {
+       "t": "Macular 型通常僅輕微 hyperkeratosis、acanthosis，約 33% 有表皮內 cytoid bodies；lichen 型常有較明顯 acanthosis、hypergranulosis、hyperkeratosis",
+       "refs": [
+        [
+         "M",
+         "579"
+        ]
+       ]
+      },
+      {
+       "t": "課本未提及",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "label": "浸潤細胞／特徵細胞",
+     "cells": [
+      {
+       "t": "通常僅少量繼發發炎細胞浸潤（little secondary inflammatory cell infiltration）",
+       "refs": [
+        [
+         "M",
+         "575"
+        ]
+       ]
+      },
+      {
+       "t": "<b>漿細胞（plasma cells）</b>為特徵：位於血管周圍（perivascular）及 amyloid 沉積（deposits）邊緣，可很明顯",
+       "refs": [
+        [
+         "M",
+         "582"
+        ],
+        [
+         "M",
+         "583"
+        ]
+       ],
+       "from": [
+        "Nodular amyloidosis",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "Macular 型典型伴 pigmentary incontinence、淺層真皮常有輕微血管周圍慢性發炎；lichen 型典型有淺層血管周圍慢性發炎",
+       "refs": [
+        [
+         "M",
+         "579"
+        ]
+       ]
+      },
+      {
+       "t": "課本未提及",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "label": "特徵物質或結構",
+     "cells": [
+      {
+       "t": "常侵犯血管壁（vessel walls）、arrector pili、附屬器（adnexa）及皮下脂肪（subcutaneous fat）（<b>amyloid rings</b>）",
+       "refs": [
+        [
+         "M",
+         "575"
+        ]
+       ],
+       "from": [
+        "Primary and myeloma-associated systemic amyloidoses",
+        "low",
+        2
+       ]
+      },
+      {
+       "t": "有時侵犯血管壁（vessel walls）與神經鞘（nerve sheaths）：血管壁增厚（thickened），皮下脂肪（subcutaneous fat）血管亦可明顯受累",
+       "refs": [
+        [
+         "M",
+         "582"
+        ]
+       ],
+       "from": [
+        "Nodular amyloidosis",
+        "low",
+        1
+       ]
+      },
+      {
+       "t": "Macular 型：沉積物（deposits）常呈 faceted（多面）嗜酸性小團塊（small eosinophilic clumps）（圖說）",
+       "refs": [
+        [
+         "M",
+         "578"
+        ],
+        [
+         "M",
+         "579"
+        ]
+       ],
+       "from": [
+        "Primary localized cutaneous amyloidosis",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "課本未提及",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "label": "特殊染色／IHC／DIF",
+     "cells": [
+      {
+       "t": "纖維成分（fibrillar component）為 immunoglobulin <b>light chain</b>（多為 lambda）；對 potassium permanganate 有抗性，secondary（AA）型處理後則失去 Congo red 親和性",
+       "refs": [
+        [
+         "M",
+         "572"
+        ],
+        [
+         "M",
+         "573"
+        ]
+       ],
+       "from": [
+        "Primary and myeloma-associated systemic amyloidoses",
+        "stains",
+        2
+       ]
+      },
+      {
+       "t": "沉積物（deposits）為 light chain 來源的 AL protein；PCR 顯示浸潤漿細胞（infiltrating plasma cells）多為 monoclonal",
+       "refs": [
+        [
+         "M",
+         "581"
+        ]
+       ],
+       "from": [
+        "Nodular amyloidosis",
+        "stains",
+        2
+       ]
+      },
+      {
+       "t": "Amyloid 為 keratinocyte 來源（amyloid-K）：單株抗體（monoclonal antibody） IHC 證實沉積（deposits）含表皮 keratin，amyloid-K 含 50、67 kD keratin filaments；亦含 apolipoprotein E",
+       "refs": [
+        [
+         "M",
+         "579"
+        ]
+       ],
+       "from": [
+        "Primary localized cutaneous amyloidosis",
+        "stains",
+        3
+       ]
+      },
+      {
+       "t": "通則（未專指 ACD）：皮膚限定型 amyloid 為 amyloid-K（keratinocyte 來源）；keratin IHC 證據來自 macular 與 lichen 型",
+       "refs": [
+        [
+         "M",
+         "573"
+        ],
+        [
+         "M",
+         "579"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "最好用的鑑別點",
+     "cells": [
+      {
+       "t": "血管壁、附屬器、脂肪常受侵（amyloid rings），PLCA 則無血管沉積；與 nodular 型組織無法區分，需臨床",
+       "refs": [
+        [
+         "M",
+         "575"
+        ],
+        [
+         "M",
+         "579"
+        ],
+        [
+         "M",
+         "581"
+        ]
+       ]
+      },
+      {
+       "t": "沉積周圍特徵性 plasma cells；組織與 systemic 無法區分，所有病人都須排除系統性疾病",
+       "refs": [
+        [
+         "M",
+         "582"
+        ],
+        [
+         "M",
+         "581"
+        ]
+       ]
+      },
+      {
+       "t": "沉積在乳頭真皮高處、常緊貼表皮（nodular 達網狀真皮），血管壁無沉積（vs systemic）；macular 型典型伴 pigmentary incontinence；與 ACD 課本未給組織學區分點",
+       "refs": [
+        [
+         "M",
+         "578"
+        ],
+        [
+         "M",
+         "579"
+        ],
+        [
+         "M",
+         "581"
+        ]
+       ]
+      },
+      {
+       "t": "組織學課本只寫 amyloid 位於 papillary dermis；靠臨床：通常童年發病，網狀色素沉著合併色素脫失",
+       "refs": [
+        [
+         "M",
+         "581"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "panniculitis",
+   "title": "脂膜炎四病比較",
+   "cols": [
+    "Lupus erythematosus profundus",
+    "Subcutaneous panniculitis-like T-cell lymphoma",
+    "Nodular vasculitis",
+    "Pancreatic panniculitis"
+   ],
+   "rows": [
+    {
+     "label": "低倍分布／位置",
+     "cells": [
+      {
+       "t": "真皮深層至增寬的脂肪 septa 有緻密淋巴球結節，浸潤常（often）延伸至脂肪小葉周邊",
+       "refs": [
+        [
+         "M",
+         "385"
+        ],
+        [
+         "M",
+         "386"
+        ]
+       ]
+      },
+      {
+       "t": "浸潤（infiltrate）主要在<b>脂肪小葉</b>（lobular），septa 少受累；可延伸到深層網狀真皮（reticular dermis），淺層真皮（superficial dermis）與表皮通常不受侵",
+       "refs": [
+        [
+         "M",
+         "1448"
+        ]
+       ],
+       "from": [
+        "Subcutaneous panniculitis-like T-cell lymphoma",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "Septal 與 lobular 混合型 panniculitis；已成形病灶 septa 增寬（widened）並慢性發炎（chronic inflammation）",
+       "refs": [
+        [
+         "M",
+         "373"
+        ]
+       ],
+       "from": [
+        "Nodular vasculitis",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "以 lobular 為主的脂膜炎（panniculitis），大片酵素性脂肪壞死（enzymatic fat necrosis）；極早期可僅呈 septal panniculitis",
+       "refs": [
+        [
+         "M",
+         "366"
+        ]
+       ],
+       "from": [
+        "Pancreatic panniculitis",
+        "low",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "表皮",
+     "cells": [
+      {
+       "t": "表皮與真皮淺層（superficial dermis）可呈 DLE 變化、poikiloderma 或正常",
+       "refs": [
+        [
+         "M",
+         "385"
+        ]
+       ],
+       "from": [
+        "Lupus erythematosus profundus",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "淺層真皮（superficial dermis）與表皮通常不受侵",
+       "refs": [
+        [
+         "M",
+         "1448"
+        ]
+       ],
+       "from": [
+        "Subcutaneous panniculitis-like T-cell lymphoma",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "課本未提及",
+       "refs": []
+      },
+      {
+       "t": "課本未提及",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "label": "浸潤細胞／特徵細胞",
+     "cells": [
+      {
+       "t": "淋巴球（lymphocytes）為主伴 plasma cells，常見 nuclear dust；可有含 germinal center 的 lymphoid follicles",
+       "refs": [
+        [
+         "M",
+         "385"
+        ]
+       ],
+       "from": [
+        "Lupus erythematosus profundus",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "小至中型淋巴球（lymphocytes）、散在大細胞（large cells），核深染（hyperchromatic nuclei）、胞質少（scant cytoplasm）",
+       "refs": [
+        [
+         "M",
+         "1448"
+        ]
+       ],
+       "from": [
+        "Subcutaneous panniculitis-like T-cell lymphoma",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "典型可見嗜中性球（neutrophils）、淋巴球（lymphocytes）、組織球（histiocytes）（含 xanthomatized）；肉芽腫（granulomas）常見，foreign body 與 Langhans 型巨細胞（giant cells）常見",
+       "refs": [
+        [
+         "M",
+         "374"
+        ]
+       ],
+       "from": [
+        "Nodular vasculitis",
+        "high",
+        3
+       ]
+      },
+      {
+       "t": "壞死灶周圍通常有 neutrophils；周邊脂肪大量 foamy macrophages（lipophages）及少數多核巨細胞",
+       "refs": [
+        [
+         "M",
+         "366"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特徵物質或結構",
+     "cells": [
+      {
+       "t": "較進展病灶脂肪呈 glassy eosinophilic necrosis，整片玻璃樣化（hyalinization）為特徵",
+       "refs": [
+        [
+         "M",
+         "386"
+        ],
+        [
+         "M",
+         "387"
+        ]
+       ],
+       "from": [
+        "Lupus erythematosus profundus",
+        "low",
+        2
+       ]
+      },
+      {
+       "t": "<b>Rimming</b>：腫瘤細胞（tumor cells）環繞個別脂肪細胞（adipocytes），典型但可局部且不專一",
+       "refs": [
+        [
+         "M",
+         "1448"
+        ],
+        [
+         "M",
+         "1449"
+        ]
+       ],
+       "from": [
+        "Subcutaneous panniculitis-like T-cell lymphoma",
+        "high",
+        1
+       ]
+      },
+      {
+       "t": "急性血管炎（acute vasculitis）通常存在：侵犯 septal 與 lobular 靜脈／小靜脈（veins and venules）（最常為小葉內小型靜脈），可有管壁壞死（vessel wall necrosis）與血栓（thrombosis），septal 動脈（arteries）亦可受累",
+       "refs": [
+        [
+         "M",
+         "373"
+        ]
+       ],
+       "from": [
+        "Nodular vasculitis",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "<b>Ghost cells</b>：無核脂肪細胞（anucleate adipocytes），含無定形顆粒碎屑（amorphous granular debris），邊緣常有嗜酸性環（eosinophilic rim）；周圍可見 Splendore-Hoeppli 樣嗜酸性條紋（eosinophilic streaks）",
+       "refs": [
+        [
+         "M",
+         "366"
+        ]
+       ],
+       "from": [
+        "Pancreatic panniculitis",
+        "high",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特殊染色／IHC／DIF",
+     "cells": [
+      {
+       "t": "CD123+ plasmacytoid dendritic cells 成群支持 lupus panniculitis",
+       "refs": [
+        [
+         "M",
+         "387"
+        ]
+       ],
+       "from": [
+        "Lupus erythematosus profundus",
+        "stains",
+        1
+       ]
+      },
+      {
+       "t": "CD3+、<b>CD4−、CD8+</b>（罕見例外），cytotoxic granzyme B、TIA-1、perforin +；<b>βF1 通常 +</b>（α/β）",
+       "refs": [
+        [
+         "M",
+         "1448"
+        ],
+        [
+         "M",
+         "1450"
+        ]
+       ],
+       "from": [
+        "Subcutaneous panniculitis-like T-cell lymphoma",
+        "stains",
+        0
+       ]
+      },
+      {
+       "t": "課本未列特殊染色；病灶培養（culture）恆為陰性，PCR 檢出 <em>Mycobacterium tuberculosis</em> DNA 強力支持結核病因",
+       "refs": [
+        [
+         "M",
+         "372"
+        ],
+        [
+         "M",
+         "373"
+        ]
+       ],
+       "from": [
+        "Nodular vasculitis",
+        "stains",
+        0
+       ]
+      },
+      {
+       "t": "書中未列本病專屬染色；鑑別時以微生物特殊染色（microbial special stains）排除深部黴菌感染（deep fungal infection）",
+       "refs": [
+        [
+         "M",
+         "367"
+        ]
+       ],
+       "from": [
+        "Pancreatic panniculitis",
+        "stains",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "最好用的鑑別點",
+     "cells": [
+      {
+       "t": "脂肪玻璃樣化（圖說：特徵）、CD123+ pDC 成群、PCR 多為 polyclonal；SPTCL 段：大量 plasma cells、反應性 germinal centers、表皮受侵支持 lupus；兩者可並存",
+       "refs": [
+        [
+         "M",
+         "386"
+        ],
+        [
+         "M",
+         "387"
+        ],
+        [
+         "M",
+         "1450"
+        ]
+       ]
+      },
+      {
+       "t": "CD8+ 細胞毒性 T（罕見例外）、TCR 多為 clonal；rimming 典型但不專一；plasma cells 與 lymphoid follicles 稀少（除非與 LEP 重疊）",
+       "refs": [
+        [
+         "M",
+         "1448"
+        ],
+        [
+         "M",
+         "1450"
+        ]
+       ]
+      },
+      {
+       "t": "Septal＋lobular 混合，急性血管炎典型存在、肉芽腫常見；因肉芽腫明顯必須排除感染",
+       "refs": [
+        [
+         "M",
+         "373"
+        ],
+        [
+         "M",
+         "374"
+        ]
+       ]
+      },
+      {
+       "t": "Ghost cells、常見鈣化點狀嗜鹼性、出血幾乎必見，一般無血管炎",
+       "refs": [
+        [
+         "M",
+         "366"
+        ],
+        [
+         "M",
+         "367"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sclerosing-ducts",
+   "title": "硬化基質中小管三病比較",
+   "cols": [
+    "Syringoma",
+    "Microcystic adnexal carcinoma",
+    "Desmoplastic trichoepithelioma"
+   ],
+   "rows": [
+    {
+     "label": "低倍分布／位置",
+     "cells": [
+      {
+       "t": "病灶位於<b>上層真皮（upper dermis）</b>：相互連接的上皮索（epithelial cords）與小管（tubules）散佈於緻密、硬化的纖維基質（dense, sclerotic fibrous stroma）",
+       "refs": [
+        [
+         "M",
+         "1646"
+        ],
+        [
+         "M",
+         "1649"
+        ]
+       ],
+       "from": [
+        "Syringoma",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "多量小至中型 keratocysts 通常位於淺層（典型為 epidermoid 角化（keratinization）），向下轉為小囊（small cysts）與帶管腔的實心細索（solid strands with lumina）；深部為高度浸潤（highly infiltrative）的細窄上皮索（narrow epithelial cords）與小 ductules",
+       "refs": [
+        [
+         "M",
+         "1667"
+        ],
+        [
+         "M",
+         "1668"
+        ]
+       ],
+       "from": [
+        "Microcystic adnexal carcinoma",
+        "low",
+        1
+       ]
+      },
+      {
+       "t": "三聯：狹窄上皮索（narrow epithelial cords）、角質囊腫（keratinous cysts）、desmoplastic 基質（stroma），位於上、中層真皮",
+       "refs": [
+        [
+         "M",
+         "1574"
+        ]
+       ],
+       "from": [
+        "Desmoplastic trichoepithelioma",
+        "low",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "表皮",
+     "cells": [
+      {
+       "t": "課本未提及",
+       "refs": []
+      },
+      {
+       "t": "少見源自表皮或與毛囊（hair follicles）相連",
+       "refs": [
+        [
+         "M",
+         "1667"
+        ]
+       ],
+       "from": [
+        "Microcystic adnexal carcinoma",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "表皮正常、萎縮（atrophic）或輕度棘皮（mild acanthosis）",
+       "refs": [
+        [
+         "M",
+         "1574"
+        ]
+       ],
+       "from": [
+        "Desmoplastic trichoepithelioma",
+        "low",
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "label": "浸潤細胞／特徵細胞",
+     "cells": [
+      {
+       "t": "小管（tubules）內襯<b>兩層</b>扁平立方細胞（flattened cuboidal cells），可有 cuticle，管腔（lumina）常含嗜酸性顆粒狀碎屑（eosinophilic granular debris）",
+       "refs": [
+        [
+         "M",
+         "1646"
+        ]
+       ],
+       "from": [
+        "Syringoma",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "細胞異型（cytologic atypia）罕見、mitosis 少；可有提示外毛根鞘分化（outer root sheath differentiation）的 glycogen-rich clear cells與 pilar keratinization",
+       "refs": [
+        [
+         "M",
+         "1668"
+        ],
+        [
+         "M",
+         "1669"
+        ]
+       ],
+       "from": [
+        "Microcystic adnexal carcinoma",
+        "high",
+        1
+       ]
+      },
+      {
+       "t": "上皮索（epithelial cords）為 1–3 層小立方 basaloid 細胞（small cuboidal basaloid cells），可與表皮相連；<b>無週邊柵狀排列（no peripheral palisading）</b>",
+       "refs": [
+        [
+         "M",
+         "1574"
+        ],
+        [
+         "M",
+         "1575"
+        ]
+       ],
+       "from": [
+        "Desmoplastic trichoepithelioma",
+        "high",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特徵物質或結構",
+     "cells": [
+      {
+       "t": "小管（tubules）有時連著上皮索（epithelial cords），呈特徵性 <b>tadpole（蝌蚪狀）</b>",
+       "refs": [
+        [
+         "M",
+         "1646"
+        ],
+        [
+         "M",
+         "1649"
+        ]
+       ],
+       "from": [
+        "Syringoma",
+        "low",
+        1
+       ]
+      },
+      {
+       "t": "Intracytoplasmic lumina 通常存在，為主要診斷特徵；部分可見 syringoma 樣 tadpole 形態",
+       "refs": [
+        [
+         "M",
+         "1668"
+        ]
+       ],
+       "from": [
+        "Microcystic adnexal carcinoma",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "釋出的角質引起異物巨細胞反應（foreign body giant cell reaction）很常見；鈣化（calcification）常見（圖說），偶有骨化（ossification）",
+       "refs": [
+        [
+         "M",
+         "1574"
+        ],
+        [
+         "M",
+         "1575"
+        ]
+       ],
+       "from": [
+        "Desmoplastic trichoepithelioma",
+        "low",
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特殊染色／IHC／DIF",
+     "cells": [
+      {
+       "t": "（見 desmoplastic trichoepithelioma 鑑別段）小管（tubules）或胞內管腔（intracytoplasmic lumina）可用 diastase-PAS、EMA、CEA 證實，用以排除毛囊分化腫瘤（tumors with follicular differentiation）",
+       "refs": [
+        [
+         "M",
+         "1576"
+        ]
+       ],
+       "from": [
+        "Syringoma",
+        "stains",
+        1
+       ]
+      },
+      {
+       "t": "AE1/AE3、EMA +；EMA 與 CEA 可勾勒 ducts 與 intracytoplasmic lumina，染色變化大，兩者都應做；diastase-PAS 亦可能有用",
+       "refs": [
+        [
+         "M",
+         "1668"
+        ],
+        [
+         "M",
+         "1670"
+        ]
+       ],
+       "from": [
+        "Microcystic adnexal carcinoma",
+        "stains",
+        0
+       ]
+      },
+      {
+       "t": "腫瘤細胞（tumor cells） PAS −；CK20 + Merkel cells 見於多數 DTE，僅少數 BCC 有",
+       "refs": [
+        [
+         "M",
+         "1575"
+        ]
+       ],
+       "from": [
+        "Desmoplastic trichoepithelioma",
+        "stains",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "最好用的鑑別點",
+     "cells": [
+      {
+       "t": "局限上層真皮、雙層小管；核分裂不是其特徵；keratocysts、輕度核異型與核分裂強烈反對 syringoma",
+       "refs": [
+        [
+         "M",
+         "1646"
+        ],
+        [
+         "M",
+         "1670"
+        ]
+       ]
+      },
+      {
+       "t": "深部浸潤、perineural 浸潤與 ductal 分化（vs DTE）；intracytoplasmic lumina 典型（typically）存在，為主要診斷特徵",
+       "refs": [
+        [
+         "M",
+         "1670"
+        ],
+        [
+         "M",
+         "1668"
+        ]
+       ]
+      },
+      {
+       "t": "無管腔分化（vs syringoma、MAC）；典型有大量 keratocysts（vs syringoma）；MAC 深部浸潤、perineural 浸潤、核分裂較多、CK19 較常 +",
+       "refs": [
+        [
+         "M",
+         "1576"
+        ],
+        [
+         "M",
+         "1646"
+        ],
+        [
+         "M",
+         "1670"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spindle",
+   "title": "真皮紡錘細胞腫瘤比較",
+   "cols": [
+    "Dermatofibrosarcoma protuberans",
+    "Perineurioma",
+    "Schwannoma",
+    "Nodular fasciitis"
+   ],
+   "rows": [
+    {
+     "label": "低倍分布／位置",
+     "cells": [
+      {
+       "t": "真皮內瀰漫腫瘤（diffuse tumor），幾乎都不規則浸潤皮下脂肪（subcutaneous fat），呈 <b>lace-like（蕾絲狀）</b>或平行表皮的細胞束（fascicles）",
+       "refs": [
+        [
+         "M",
+         "1743"
+        ]
+       ],
+       "from": [
+        "Dermatofibrosarcoma protuberans",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "Cutaneous 型：界線清楚（well circumscribed）、常呈 dumbbell 狀；圖說：可酷似 DFSP，但通常界線較清楚",
+       "refs": [
+        [
+         "M",
+         "1802"
+        ]
+       ],
+       "from": [
+        "Perineurioma",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "通常圓形、一律有包膜（capsule），多位於皮下（subcutaneous）或更深組織；原發於真皮內（intradermal）少見",
+       "refs": [
+        [
+         "M",
+         "1785"
+        ]
+       ],
+       "from": [
+        "Schwannoma",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "界線尚清楚但無包膜（nonencapsulated）的皮下腫塊（subcutaneous mass）（部分邊界不規則，圖說）",
+       "refs": [
+        [
+         "M",
+         "1716"
+        ],
+        [
+         "M",
+         "1717"
+        ]
+       ],
+       "from": [
+        "Nodular fasciitis",
+        "low",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "表皮",
+     "cells": [
+      {
+       "t": "表皮多正常（不同於 fibrous histiocytoma）；附屬器常被保留（adnexal sparing）",
+       "refs": [
+        [
+         "M",
+         "1743"
+        ],
+        [
+         "M",
+         "1744"
+        ]
+       ],
+       "from": [
+        "Dermatofibrosarcoma protuberans",
+        "low",
+        1
+       ]
+      },
+      {
+       "t": "課本未提及",
+       "refs": []
+      },
+      {
+       "t": "課本未提及",
+       "refs": []
+      },
+      {
+       "t": "課本未提及",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "label": "浸潤細胞／特徵細胞",
+     "cells": [
+      {
+       "t": "一致的梭形細胞（spindle cells）、細長核（elongated nuclei）、少或無多形性（pleomorphism），排成 <b>storiform（rush mat）</b>漩渦（whorls），有時圍繞小血管（small vessels）（圖說：整體觀之為 pathognomonic）",
+       "refs": [
+        [
+         "M",
+         "1743"
+        ],
+        [
+         "M",
+         "1744"
+        ]
+       ],
+       "from": [
+        "Dermatofibrosarcoma protuberans",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "Cutaneous 型：溫和短梭形細胞（bland short spindle cells）呈 fascicles，局部 whorling 與 storiform 排列（圖說：常呈典型 storiform）",
+       "refs": [
+        [
+         "M",
+         "1802"
+        ]
+       ],
+       "from": [
+        "Perineurioma",
+        "low",
+        1
+       ]
+      },
+      {
+       "t": "Antoni A：緊密梭形細胞（tightly packed spindle cells）、尖細波浪狀核（tapered wavy nuclei），核柵欄排列（nuclear palisading）形成 <b>Verocay bodies</b>（圖說：兩排平行核夾 Schwann cell 突起）（processes）",
+       "refs": [
+        [
+         "M",
+         "1785"
+        ],
+        [
+         "M",
+         "1786"
+        ]
+       ],
+       "from": [
+        "Schwannoma",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "Plump spindle 細胞 mitosis 活躍但絕無異常；通常有出血灶與稀疏淋巴球為主的發炎，偶見 foamy histiocytes 與 osteoclast-type 巨細胞",
+       "refs": [
+        [
+         "M",
+         "1717"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特徵物質或結構",
+     "cells": [
+      {
+       "t": "核分裂（mitoses）少，通常 ≤5/10 HPF；壞死（necrosis）罕見且輕微；可有 myxoid 變化與周邊慢性發炎（peripheral chronic inflammation）",
+       "refs": [
+        [
+         "M",
+         "1743"
+        ]
+       ],
+       "from": [
+        "Dermatofibrosarcoma protuberans",
+        "high",
+        1
+       ]
+      },
+      {
+       "t": "Cutaneous 型：細胞可局部呈 epithelioid；膠原（collagen）有不同程度 hyalinization，部分有散在單核發炎細胞（mononuclear inflammatory cells）",
+       "refs": [
+        [
+         "M",
+         "1802"
+        ]
+       ],
+       "from": [
+        "Perineurioma",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "Antoni B：疏鬆 myxoid 基質（stroma）中散在梭形或星狀細胞（spindle or stellate cells），含慢性發炎細胞（chronic inflammatory cells）與小血管（small vessels）（壁常玻璃樣變）（hyalinized walls）；微囊變性（microcystic degeneration）、hemosiderin 不少見",
+       "refs": [
+        [
+         "M",
+         "1786"
+        ]
+       ],
+       "from": [
+        "Schwannoma",
+        "low",
+        2
+       ]
+      },
+      {
+       "t": "Plump spindle 細胞位於鬆散 myxoid 與膠原（collagen） stroma，典型呈 feathery、microcystic 外觀",
+       "refs": [
+        [
+         "M",
+         "1717"
+        ]
+       ],
+       "from": [
+        "Nodular fasciitis",
+        "low",
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特殊染色／IHC／DIF",
+     "cells": [
+      {
+       "t": "<b>CD34 通常瀰漫 +</b>；factor XIIIa、S100、desmin、actin −，CD117 除少數例外皆 −",
+       "refs": [
+        [
+         "M",
+         "1743"
+        ]
+       ],
+       "from": [
+        "Dermatofibrosarcoma protuberans",
+        "stains",
+        0
+       ]
+      },
+      {
+       "t": "所有 perineurioma 腫瘤細胞（tumor cells）皆瀰漫（diffuse） <b>EMA +</b>，其他神經標記（neural markers）（含 S100）−，符合 perineurial 分化（differentiation）",
+       "refs": [
+        [
+         "M",
+         "1803"
+        ]
+       ],
+       "from": [
+        "Perineurioma",
+        "stains",
+        0
+       ]
+      },
+      {
+       "t": "多數腫瘤細胞 <b>S100 +</b>；SOX10、podoplanin、calretinin 多數 +；CD34 較局部",
+       "refs": [
+        [
+         "M",
+         "1787"
+        ]
+       ],
+       "from": [
+        "Schwannoma",
+        "stains",
+        0
+       ]
+      },
+      {
+       "t": "SMA 瀰漫強 +，calponin 通常 +；desmin 與 h-caldesmon 通常 −（myofibroblastic 分化（differentiation））",
+       "refs": [
+        [
+         "M",
+         "1717"
+        ]
+       ],
+       "from": [
+        "Nodular fasciitis",
+        "stains",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "最好用的鑑別點",
+     "cells": [
+      {
+       "t": "Storiform 紡錘細胞、皮下脂肪 lace-like 浸潤，CD34 通常瀰漫 +、S100 與 actin −；與 perineurioma 比：浸潤性生長、CD34 瀰漫",
+       "refs": [
+        [
+         "M",
+         "1743"
+        ],
+        [
+         "M",
+         "1803"
+        ]
+       ]
+      },
+      {
+       "t": "界線清楚、EMA 瀰漫 +、S100 −；McKee：DFSP 以 CD34 瀰漫 + 與浸潤性生長區分，其他神經腫瘤通常無 storiform 且 S100 +",
+       "refs": [
+        [
+         "M",
+         "1802"
+        ],
+        [
+         "M",
+         "1803"
+        ]
+       ]
+      },
+      {
+       "t": "包膜、Antoni A／B、Verocay bodies，S100 多數細胞 +；DFSP 也可局部出現 Verocay-like bodies，但 S100 −",
+       "refs": [
+        [
+         "M",
+         "1785"
+        ],
+        [
+         "M",
+         "1786"
+        ],
+        [
+         "M",
+         "1787"
+        ],
+        [
+         "M",
+         "1743"
+        ]
+       ]
+      },
+      {
+       "t": "Feathery、microcystic myxoid 基質（典型）加通常放射狀的薄壁血管；SMA 瀰漫強 +、desmin 通常 −（DFSP actin −）",
+       "refs": [
+        [
+         "M",
+         "1717"
+        ],
+        [
+         "M",
+         "1743"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kaposi-lookalikes",
+   "title": "Kaposi 肉瘤與相似血管病變",
+   "cols": [
+    "Kaposi's sarcoma",
+    "Angiosarcoma",
+    "Spindle cell hemangioma",
+    "Hobnail hemangioma"
+   ],
+   "rows": [
+    {
+     "label": "低倍分布／位置",
+     "cells": [
+      {
+       "t": "Patch：真皮血管輕度增加、主要平行表皮，可穿行膠原間；plaque：血管增生更廣、管徑不一；nodular：較界線清楚的真皮紡錘細胞團塊",
+       "refs": [
+        [
+         "M",
+         "1850"
+        ],
+        [
+         "M",
+         "1851"
+        ]
+       ]
+      },
+      {
+       "t": "真皮內界線不清（ill-defined）的浸潤性（infiltrative）腫塊，由大小不一（variably sized）、互相吻合（anastomosing）的血管腔（vascular channels）組成",
+       "refs": [
+        [
+         "M",
+         "1859"
+        ],
+        [
+         "M",
+         "1860"
+        ]
+       ],
+       "from": [
+        "Angiosarcoma",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "真皮或皮下界線不清（ill-defined）病灶：薄壁（thin-walled）、充血（congested）的 cavernous 血管腔（vascular spaces），夾雜比例不一的 spindle 至 epithelioid 細胞",
+       "refs": [
+        [
+         "M",
+         "1843"
+        ]
+       ],
+       "from": [
+        "Spindle cell hemangioma",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "<b>楔形（wedge-shaped）</b>血管增生（vascular proliferation），底部朝向表皮",
+       "refs": [
+        [
+         "M",
+         "1837"
+        ],
+        [
+         "M",
+         "1838"
+        ]
+       ],
+       "from": [
+        "Hobnail hemangioma",
+        "low",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "浸潤細胞／特徵細胞",
+     "cells": [
+      {
+       "t": "Patch：血管周圍特徵性淋巴球與 plasma cells；plaque：血管周圍出現嗜酸性紡錘細胞，核尖細、略深染，內皮可腫大但仍單層",
+       "refs": [
+        [
+         "M",
+         "1850"
+        ],
+        [
+         "M",
+         "1851"
+        ]
+       ]
+      },
+      {
+       "t": "內皮細胞（endothelial cells）肥大（enlarged）、多形（pleomorphic）、深染（hyperchromatic），單層或多層（single or multiple layers），核分裂活躍（brisk mitotic activity）（異常分裂（atypical mitoses）常見），可形成管腔內（intraluminal） papillae 或實心巢（solid nests）",
+       "refs": [
+        [
+         "M",
+         "1859"
+        ],
+        [
+         "M",
+         "1860"
+        ]
+       ],
+       "from": [
+        "Angiosarcoma",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "Spindle 至 epithelioid 細胞溫和（bland）、核（nuclei）呈 vesicular；圖說：spindle cells 核為較規則的卵圓或長形",
+       "refs": [
+        [
+         "M",
+         "1843"
+        ],
+        [
+         "M",
+         "1844"
+        ]
+       ],
+       "from": [
+        "Spindle cell hemangioma",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "內皮細胞核（endothelial nuclei）溫和、突入管腔（protruding into the lumen）、細胞質少（scant cytoplasm）（hobnail cells）",
+       "refs": [
+        [
+         "M",
+         "1837"
+        ],
+        [
+         "M",
+         "1838"
+        ]
+       ],
+       "from": [
+        "Hobnail hemangioma",
+        "high",
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特徵物質或結構",
+     "cells": [
+      {
+       "t": "<b>Hyaline globules</b>：嗜酸性無定形小球（eosinophilic amorphous globules），位於紡錘細胞間或胞內（nodular 型最明顯），可能為退化紅血球（degenerated red blood cells）",
+       "refs": [
+        [
+         "M",
+         "1853"
+        ]
+       ],
+       "from": [
+        "Kaposi's sarcoma",
+        "high",
+        1
+       ]
+      },
+      {
+       "t": "部分區域可呈實心（solid）、未分化紡錘細胞型（undifferentiated spindle cell），不易認出血管來源",
+       "refs": [
+        [
+         "M",
+         "1859"
+        ],
+        [
+         "M",
+         "1861"
+        ]
+       ],
+       "from": [
+        "Angiosarcoma",
+        "low",
+        2
+       ]
+      },
+      {
+       "t": "<b>Intracytoplasmic lumina（胞質內空泡）常見</b>，為有用的診斷線索（圖說稱重要特徵）",
+       "refs": [
+        [
+         "M",
+         "1843"
+        ],
+        [
+         "M",
+         "1844"
+        ]
+       ],
+       "from": [
+        "Spindle cell hemangioma",
+        "high",
+        1
+       ]
+      },
+      {
+       "t": "局部乳突狀突起（papillary projections）為特徵",
+       "refs": [
+        [
+         "M",
+         "1837"
+        ],
+        [
+         "M",
+         "1838"
+        ]
+       ],
+       "from": [
+        "Hobnail hemangioma",
+        "high",
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特殊染色／IHC／DIF",
+     "cells": [
+      {
+       "t": "<b>HHV-8（LANA-1）IHC</b> 為診斷利器，其他血管腫瘤通常 −；nodular 期紡錘細胞 CD34 恆 +、CD31 +；血管腔 D2-40 +",
+       "refs": [
+        [
+         "M",
+         "1851"
+        ],
+        [
+         "M",
+         "1853"
+        ]
+       ]
+      },
+      {
+       "t": "宜用內皮標記 panel（vWF、CD31、CD34、FLI1、ERG），ERG 最敏感且特異；CD34 不定、頭頸部常 −；HHV-8 通常 −（AIDS 病人例外）",
+       "refs": [
+        [
+         "M",
+         "1861"
+        ],
+        [
+         "M",
+         "1862"
+        ]
+       ]
+      },
+      {
+       "t": "血管標記主要標示血管內皮（vascular endothelium）與間質（stroma）中較 epithelioid 的細胞，其間夾雜 actin + pericytes",
+       "refs": [
+        [
+         "M",
+         "1843"
+        ]
+       ],
+       "from": [
+        "Spindle cell hemangioma",
+        "stains",
+        0
+       ]
+      },
+      {
+       "t": "CD31、ERG 瀰漫 +；CD34 通常 − 或極局部 +；D2-40、VEGFR-3 +；HHV-8 一致 −",
+       "refs": [
+        [
+         "M",
+         "1838"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "最好用的鑑別點",
+     "cells": [
+      {
+       "t": "Nodular：紡錘細胞間無內皮襯裡的 slit-like 腔呈篩狀（sieve-like）、hyaline globules；HHV-8 LANA-1 +（極少數需 PCR 確認）",
+       "refs": [
+        [
+         "M",
+         "1851"
+        ],
+        [
+         "M",
+         "1852"
+        ],
+        [
+         "M",
+         "1853"
+        ]
+       ]
+      },
+      {
+       "t": "內皮異型較明顯、多層化（multilayering）與核分裂；McKee 以此區分 AS 與 KS（AS 亦可見 promontory sign）",
+       "refs": [
+        [
+         "M",
+         "1853"
+        ],
+        [
+         "M",
+         "1859"
+        ],
+        [
+         "M",
+         "1861"
+        ]
+       ]
+      },
+      {
+       "t": "Cavernous 血管腔與 vacuolated epithelioid 細胞；nodular KS 通常無此二者、紡錘細胞常有 hyaline globules，且 KS 紡錘細胞恆 CD34 +",
+       "refs": [
+        [
+         "M",
+         "1843"
+        ],
+        [
+         "M",
+         "1844"
+        ]
+       ]
+      },
+      {
+       "t": "楔形結構、淺層管腔襯<b>溫和（bland）</b> hobnail 內皮、HHV-8 一致 −；patch-stage KS 無楔形、無 hobnail 內皮，plasma cells 明顯且內皮恆 HHV-8 +；AS 若有 hobnail 內皮則具異型（atypical）",
+       "refs": [
+        [
+         "M",
+         "1837"
+        ],
+        [
+         "M",
+         "1838"
+        ],
+        [
+         "M",
+         "1859"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lobular-capillary",
+   "title": "小葉狀微血管增生三病比較",
+   "cols": [
+    "Pyogenic granuloma",
+    "Tufted angioma",
+    "Kaposiform hemangioendothelioma"
+   ],
+   "rows": [
+    {
+     "label": "低倍分布／位置",
+     "cells": [
+      {
+       "t": "通常為外生性（exophytic）、分葉（lobulated）的真皮腫塊（polypoid），由多個微血管小葉（capillary lobules）組成；圖說示明顯 epidermal collarette",
+       "refs": [
+        [
+         "M",
+         "1833"
+        ]
+       ],
+       "from": [
+        "Pyogenic granuloma",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "真皮與淺層皮下（subcutis）散布圓形、卵圓或長形的緊密微血管小葉（lobules of capillaries），呈典型「cannonball」分布（圖說：網狀真皮（reticular dermis）內界線清楚的血管結節（vascular nodules））",
+       "refs": [
+        [
+         "M",
+         "1835"
+        ]
+       ],
+       "from": [
+        "Tufted angioma",
+        "low",
+        0
+       ]
+      },
+      {
+       "t": "Lobular、浸潤性（infiltrative）腫瘤：bland 內皮細胞成束，夾雜充血微血管與 slit-like 腔；部分區域似 capillary hemangioma，部分似 KS",
+       "refs": [
+        [
+         "M",
+         "1848"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "表皮",
+     "cells": [
+      {
+       "t": "淺層發炎僅見於潰瘍病灶，此時旁邊表皮常棘皮並傾向形成界線清楚的 collarette（圖說示明顯 collarette）",
+       "refs": [
+        [
+         "M",
+         "1833"
+        ],
+        [
+         "M",
+         "1834"
+        ]
+       ]
+      },
+      {
+       "t": "課本未提及",
+       "refs": []
+      },
+      {
+       "t": "課本未提及",
+       "refs": []
+      }
+     ]
+    },
+    {
+     "label": "浸潤細胞／特徵細胞",
+     "cells": [
+      {
+       "t": "內皮由溫和到 plump，可局部 epithelioid；mitoses 常見且可很多；淺層大量急慢性發炎常見，但僅見於潰瘍病灶",
+       "refs": [
+        [
+         "M",
+         "1833"
+        ],
+        [
+         "M",
+         "1834"
+        ]
+       ]
+      },
+      {
+       "t": "小葉（lobules）由管腔形成不良（poorly formed lumina）的微血管組成，內皮（endothelium）溫和、外圍 pericytes，似早期 strawberry nevus",
+       "refs": [
+        [
+         "M",
+         "1835"
+        ]
+       ],
+       "from": [
+        "Tufted angioma",
+        "high",
+        0
+       ]
+      },
+      {
+       "t": "Bland 內皮細胞成束，偶見淡染 epithelioid 內皮（可含 hemosiderin、hyaline globules、胞質空泡）；發炎細胞通常稀少，mitoses 罕見",
+       "refs": [
+        [
+         "M",
+         "1848"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特徵物質或結構",
+     "cells": [
+      {
+       "t": "小葉內眾多小微血管（capillaries），常由較大的中央血管（central vessel）放射而出，基質（stroma）為疏鬆水腫（loose edematous）的膠原（collagen）",
+       "refs": [
+        [
+         "M",
+         "1833"
+        ]
+       ],
+       "from": [
+        "Pyogenic granuloma",
+        "low",
+        1
+       ]
+      },
+      {
+       "t": "特徵：小葉周邊（periphery of lobules）有擴張的新月形（crescent／semilunar）淋巴管",
+       "refs": [
+        [
+         "M",
+         "1835"
+        ]
+       ],
+       "from": [
+        "Tufted angioma",
+        "high",
+        1
+       ]
+      },
+      {
+       "t": "小葉周邊微血管可局部血栓；常見類 lymphangioma 區域",
+       "refs": [
+        [
+         "M",
+         "1848"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "特殊染色／IHC／DIF",
+     "cells": [
+      {
+       "t": "口腔章節：與 infantile hemangioma 不同，<b>GLUT-1 −</b>",
+       "refs": [
+        [
+         "M",
+         "420"
+        ]
+       ],
+       "from": [
+        "Pyogenic granuloma",
+        "stains",
+        0
+       ]
+      },
+      {
+       "t": "微血管內皮（capillary endothelium） ERG、CD31 +；新月形血管（crescentic vessels）與周圍真皮淋巴管（lymphatic vessels） D2-40 +；WT1 +",
+       "refs": [
+        [
+         "M",
+         "1835"
+        ]
+       ],
+       "from": [
+        "Tufted angioma",
+        "stains",
+        0
+       ]
+      },
+      {
+       "t": "內皮 ERG、CD31、CD34、FLI-1 +，GLUT-1 −；腫瘤小葉 podoplanin 大部分 +；HHV-8 未曾檢出",
+       "refs": [
+        [
+         "M",
+         "1848"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "最好用的鑑別點",
+     "cells": [
+      {
+       "t": "通常外生性分葉，微血管常由較大中央血管放射；潰瘍發炎時似 granulation tissue，但病灶底部深層真皮仍見微血管小葉",
+       "refs": [
+        [
+         "M",
+         "1833"
+        ],
+        [
+         "M",
+         "1834"
+        ]
+       ]
+      },
+      {
+       "t": "散布的 cannonball 小葉，小葉周邊新月形淋巴管（D2-40 +）；strawberry nevus 較瀰漫融合且無此淋巴管",
+       "refs": [
+        [
+         "M",
+         "1835"
+        ]
+       ]
+      },
+      {
+       "t": "浸潤性小葉含內皮細胞束與 slit-like 腔、部分似 KS；McKee 認為 tufted angioma 可能是較局限的 KHE 變異（兩者皆 PROX-1 +）",
+       "refs": [
+        [
+         "M",
+         "1847"
+        ],
+        [
+         "M",
+         "1848"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

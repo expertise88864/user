@@ -1530,9 +1530,11 @@ def card_backrefs(cards: dict[str, dict], targets: dict[str, str]) -> dict[str, 
     return {n: sorted(s, key=str.lower) for n, s in back.items()}
 
 
-def card_link(name: str, label: str) -> str:
+def card_link(name: str, label: str, anchor: str = "card") -> str:
+    """A link that opens a study card. Inside a card (fetched JSON) it points at the card row
+    exam.js creates; on the static page ("dx") at the diagnosis row, so the anchor exists."""
     slug = card_slug(name)
-    return f'<a class="sl-xref" href="#card-{slug}" data-card="{slug}">{label}</a>'
+    return f'<a class="sl-xref" href="#{anchor}-{slug}" data-card="{slug}">{label}</a>'
 
 
 def slide_card_html(c: dict, targets: dict[str, str] | None = None,
@@ -1769,8 +1771,9 @@ def slide_dx_rows(groups: dict[str, list], items: dict[int, dict], same: dict[in
                    'aria-expanded="false" hidden>重點卡</button>')
         else:
             btn = '<button type="button" class="sl-rec-btn" aria-expanded="false" hidden>考試紀錄</button>'
+        anchor = f' id="dx-{card_slug(name)}"' if card else ""
         rows.append(
-            f'<tr data-s="{esc(search)}" data-g="{g}" data-l="{rank}" data-y="{years_rank[name]}" data-n="{years}">'
+            f'<tr{anchor} data-s="{esc(search)}" data-g="{g}" data-l="{rank}" data-y="{years_rank[name]}" data-n="{years}">'
             f'<th scope="row">{esc(name)}{zh}{btn}{more}</th>'
             f'<td class="ex-num">{years}</td></tr>')
     return "".join(rows)
@@ -1826,11 +1829,157 @@ def slide_quiz_section(slides: dict, cards: dict[str, dict], quiz_url: str) -> s
         '<button type="button" class="sl-quiz-next">下一題</button></div></div></section>')
 
 
+# 型態索引 and 比較表 on /exam/slides (data/exam/slide_patterns.json): low-power patterns with
+# the card diagnoses McKee describes as typical for each, and look-alike cards side by side.
+# Every statement cites McKee 5e. A statement copied from a card keeps "from": [name, field,
+# index]; it must still match that bullet (or be a strict trim of it), so a later card edit
+# forces the copy to be checked again.
+SLIDE_PATTERNS_PATH = DATA / "slide_patterns.json"
+PAT_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+CMP_ROWS = ("低倍分布／位置", "表皮", "浸潤細胞／特徵細胞", "特徵物質或結構", "特殊染色／IHC／DIF", "最好用的鑑別點")
+
+
+def load_slide_patterns(cards: dict[str, dict]) -> dict:
+    if not cards or not SLIDE_PATTERNS_PATH.exists():
+        return {"patterns": [], "tables": []}
+    data = json.loads(SLIDE_PATTERNS_PATH.read_text(encoding="utf-8"))
+    errors: list[str] = []
+
+    def stmt(s, where: str, may_be_none: bool = False) -> None:
+        text, refs = (s or {}).get("t"), (s or {}).get("refs")
+        if not isinstance(text, str) or not text.strip() or not isinstance(refs, list):
+            errors.append(f"{where}: needs text and refs")
+            return
+        if re.search(r"<\s*/?\s*[A-Za-z!?]", re.sub(r"</?(em|b)>", "", text)):
+            errors.append(f"{where}: markup other than <em>/<b>: {text[:40]}")
+        if text == CARD_NONE:
+            if refs or not may_be_none:
+                errors.append(f"{where}: {CARD_NONE} only in a comparison cell, without refs")
+            return
+        if not refs or any(not (isinstance(r, list) and len(r) == 2 and r[0] == "M"
+                                and isinstance(r[1], str) and r[1].isdigit()) for r in refs):
+            errors.append(f"{where}: refs must be [\"M\", \"<page>\"] and not empty")
+        src = s.get("from")
+        if src is not None:
+            try:
+                name, field, i = src
+                bullet = cards[name][field][i]
+            except (KeyError, IndexError, TypeError, ValueError):
+                errors.append(f"{where}: from {src!r} does not point to a card bullet")
+                return
+            pieces = [p for p in re.split("[；，]", text) if p]
+            if text != bullet["t"] and any(p not in bullet["t"] for p in pieces):
+                errors.append(f"{where}: no longer matches card bullet {src!r}; check it again")
+            if any(p not in bullet["refs"] for p in refs):
+                errors.append(f"{where}: cites a page the card bullet {src!r} does not")
+
+    seen: set[str] = set()
+    for p in data.get("patterns", []):
+        pid = p.get("id", "")
+        if not PAT_ID.fullmatch(pid) or f"pat-{pid}" in seen:
+            errors.append(f"pattern {pid!r}: bad or duplicate id")
+        seen.add(f"pat-{pid}")
+        if not str(p.get("name", "")).strip():
+            errors.append(f"pattern {pid!r}: missing name")
+        stmt(p.get("def"), f"pattern {pid} def")
+        names = [m.get("name") for m in p.get("members", [])]
+        if len(names) < 2 or len(set(names)) != len(names):
+            errors.append(f"pattern {pid}: needs at least two distinct members")
+        for m in p.get("members", []):
+            if m.get("name") not in cards:
+                errors.append(f"pattern {pid}: {m.get('name')!r} has no card")
+            for field in ("why", "tell"):
+                stmt(m.get(field), f"pattern {pid} {m.get('name')} {field}")
+    for t in data.get("tables", []):
+        tid = t.get("id", "")
+        if not PAT_ID.fullmatch(tid) or f"cmp-{tid}" in seen:
+            errors.append(f"table {tid!r}: bad or duplicate id")
+        seen.add(f"cmp-{tid}")
+        cols = t.get("cols", [])
+        if not str(t.get("title", "")).strip() or len(cols) < 2 or len(set(cols)) != len(cols):
+            errors.append(f"table {tid}: needs a title and at least two distinct columns")
+        for c in cols:
+            if c not in cards:
+                errors.append(f"table {tid}: column {c!r} has no card")
+        for r in t.get("rows", []):
+            if r.get("label") not in CMP_ROWS:
+                errors.append(f"table {tid}: unknown row {r.get('label')!r}")
+            if len(r.get("cells", [])) != len(cols):
+                errors.append(f"table {tid} {r.get('label')}: {len(cols)} cells expected")
+            for c, cell in zip(cols, r.get("cells", [])):
+                stmt(cell, f"table {tid} {r.get('label')} {c}", may_be_none=True)
+        if [r.get("label") for r in t.get("rows", [])] != [x for x in CMP_ROWS if x in
+                                                           {r.get("label") for r in t.get("rows", [])}]:
+            errors.append(f"table {tid}: rows out of order or repeated")
+    if errors:
+        raise SystemExit("slide_patterns.json is invalid:\n  " + "\n  ".join(errors))
+    return {"patterns": data.get("patterns", []), "tables": data.get("tables", [])}
+
+
+def stmt_html(s: dict) -> str:
+    if s["t"] == CARD_NONE:
+        return f'<span class="sl-none">{CARD_NONE}</span>'
+    pages = ", ".join(dict.fromkeys(p for _, p in s["refs"]))
+    return f'{card_text(s["t"])} <span class="sl-ref">McKee 5e p.{pages}</span>'
+
+
+def slide_patterns_section(patterns: list[dict], cards: dict[str, dict]) -> str:
+    """型態索引 tab: static, so it also reads without JS."""
+    nav = "".join(f'<li><a href="#pat-{p["id"]}">{esc(p["name"])}</a> <span class="ex-count">{len(p["members"])}</span></li>'
+                  for p in patterns)
+    blocks = []
+    for p in patterns:
+        rows = "".join(
+            f'<tr><th scope="row">{card_link(m["name"], esc(m["name"]), "dx")}'
+            f'<span class="sl-zh">{esc(cards[m["name"]]["zh"])}</span></th>'
+            f'<td>{stmt_html(m["why"])}</td><td>{stmt_html(m["tell"])}</td></tr>'
+            for m in p["members"])
+        blocks.append(
+            f'<h3 class="sl-pat-h3" id="pat-{p["id"]}">{esc(p["name"])}'
+            f'<span class="ex-count">{len(p["members"])} 個</span></h3>'
+            f'<p class="sl-pat-def">{stmt_html(p["def"])}</p>'
+            '<div class="ex-table-wrap"><table class="ex-table sl-pat">'
+            '<thead><tr><th scope="col">診斷</th><th scope="col">為什麼算這個型態</th>'
+            f'<th scope="col">和同型態其他病怎麼分</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    n = len({m["name"] for p in patterns for m in p["members"]})
+    return (
+        '<section aria-labelledby="sl-pat-h" class="sl-pat-sec">'
+        '<h2 class="ex-h2" id="sl-pat-h">型態索引：低倍先看到什麼</h2>'
+        f'<p class="ex-meta">{len(patterns)} 個低倍型態、{n} 個有重點卡的診斷。每個型態只列 McKee 在該病段落寫成常見或典型表現的診斷；'
+        '只在少數病例、特定亞型或「有時」才出現的不列。點診斷名稱會打開它的重點卡。'
+        '內容依 McKee 5e 整理，每句標頁碼。</p>'
+        f'<ul class="sl-pat-nav">{nav}</ul>{"".join(blocks)}</section>')
+
+
+def slide_compare_section(tables: list[dict]) -> str:
+    """比較表 tab: look-alike cards side by side, one row per feature."""
+    nav = "".join(f'<li><a href="#cmp-{t["id"]}">{esc(t["title"])}</a></li>' for t in tables)
+    blocks = []
+    for t in tables:
+        head = "".join(f'<th scope="col">{card_link(c, esc(c), "dx")}</th>' for c in t["cols"])
+        rows = "".join(f'<tr><th scope="row">{esc(r["label"])}</th>'
+                       + "".join(f"<td>{stmt_html(cell)}</td>" for cell in r["cells"]) + "</tr>"
+                       for r in t["rows"])
+        blocks.append(
+            f'<h3 class="sl-pat-h3" id="cmp-{t["id"]}">{esc(t["title"])}</h3>'
+            f'<div class="ex-table-wrap sl-cmp-wrap"><table class="ex-table sl-cmp" data-cols="{len(t["cols"])}">'
+            f'<thead><tr><th scope="col"><span class="ex-sr">比較項目</span></th>{head}</tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>')
+    return (
+        '<section aria-labelledby="sl-cmp-h" class="sl-pat-sec">'
+        '<h2 class="ex-h2" id="sl-cmp-h">比較表：長得像的病並排看</h2>'
+        f'<p class="ex-meta">{len(tables)} 組常被拿來鑑別的診斷，依同一組項目並排比較；McKee 沒寫的格子標「{CARD_NONE}」。'
+        '點欄位上的診斷名稱會打開它的重點卡。手機上表格可左右滑動。內容依 McKee 5e 整理，每格標頁碼。</p>'
+        f'<ul class="sl-pat-nav">{nav}</ul>{"".join(blocks)}</section>')
+
+
 def slides_page(shell, slides: dict, card, cards: dict[str, dict] | None = None, cards_url: str = "",
-                quiz_url: str = "") -> str:
+                quiz_url: str = "", patterns: dict | None = None) -> str:
     items = {it["id"]: it for it in slides["list"]}
     qs = slides["questions"]
     zh_names = {n: c["zh"] for n, c in (cards or {}).items()}
+    pats = (patterns or {}).get("patterns", [])
+    tabs = (patterns or {}).get("tables", [])
     by_type: dict[str, dict[str, list]] = {t: defaultdict(list) for t in SLIDE_TYPES}
     item_hits: dict[int, dict[str, list]] = defaultdict(lambda: defaultdict(list))
     for q in qs:
@@ -1920,8 +2069,12 @@ def slides_page(shell, slides: dict, card, cards: dict[str, dict] | None = None,
 
         '<div class="sl-tabs" role="tablist" aria-label="實物測驗分類" hidden>'
         f'<button type="button" role="tab" data-tab="sl-slide-h">玻片題<span>{len(by_type["slide"])}</span></button>'
-        + (f'<button type="button" role="tab" data-tab="sl-quiz-h">自我測驗<span>{len(cards)}</span></button>'
-           if cards and quiz_url else "") +
+        + (f'<button type="button" role="tab" data-tab="sl-quiz-h" data-notools>自我測驗<span>{len(cards)}</span></button>'
+           if cards and quiz_url else "")
+        + (f'<button type="button" role="tab" data-tab="sl-pat-h" data-notools>型態索引<span>{len(pats)}</span></button>'
+           if pats else "")
+        + (f'<button type="button" role="tab" data-tab="sl-cmp-h" data-notools>比較表<span>{len(tabs)}</span></button>'
+           if tabs else "") +
         f'<button type="button" role="tab" data-tab="sl-photo-h">照片題<span>{len(by_type["photo"])}</span></button>'
         f'<button type="button" role="tab" data-tab="sl-culture-h">真菌培養<span>{n_culture}</span></button>'
         '<button type="button" role="tab" data-tab="sl-list-h">626 清單<span>626</span></button></div>'
@@ -1939,7 +2092,9 @@ def slides_page(shell, slides: dict, card, cards: dict[str, dict] | None = None,
         '點章名可收合；也可改為依考過的年數排序，年數相同時依題數。'
         f'「清單外」表示 626 項清單沒有對應項目（{off_list} 個），排在最後。</p>'
         f'{slide_dx_table("sl-slide-h", by_type["slide"], items, slides["same"], cards, cards_url, zh_names)}</section>'
-        + (slide_quiz_section(slides, cards, quiz_url) if cards and quiz_url else "") +
+        + (slide_quiz_section(slides, cards, quiz_url) if cards and quiz_url else "")
+        + (slide_patterns_section(pats, cards) if pats else "")
+        + (slide_compare_section(tabs) if tabs else "") +
 
         '<section aria-labelledby="sl-list-h"><h2 class="ex-h2" id="sl-list-h">626 項清單逐章對照</h2>'
         f'<p class="ex-meta">玻片題考過 {tested_items} 項，從沒考過 {626 - tested_items} 項；'
@@ -2429,7 +2584,8 @@ def build(content_date: str | None = None) -> dict[str, str]:
                                    ensure_ascii=False, separators=(",", ":")) + "\n"
             quiz_url = f"/exam/slide-quiz.json?v={hashlib.sha256(quiz_json.encode('utf-8')).hexdigest()[:10]}"
             files["slide-quiz.json"] = quiz_json
-        files["slides.html"] = slides_page(shell, data["slides"], hub_card, cards, cards_url, quiz_url)
+        files["slides.html"] = slides_page(shell, data["slides"], hub_card, cards, cards_url, quiz_url,
+                                           load_slide_patterns(cards))
     if data["concepts"]:
         by_part: dict[int, list] = defaultdict(list)
         for c in data["concepts"]:
@@ -2767,6 +2923,25 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .sl-quiz-name{font-size:17px}
 .sl-quiz-meta{margin:2px 0 0;font-size:13px}
 .sl-quiz-bar{margin-top:10px}
+.sl-pat-nav{display:flex;flex-wrap:wrap;gap:6px 8px;list-style:none;margin:10px 0 4px;padding:0}
+.sl-pat-nav li{margin:0;border:1px solid var(--line);border-radius:9999px;padding:2px 10px;font-size:13.5px}
+.sl-pat-nav a{color:#0c5159;font-weight:600;text-decoration:none}
+.sl-pat-nav .ex-count{margin-left:2px}
+.sl-pat-sec h3.sl-pat-h3{font-family:'Noto Serif TC',Georgia,serif;font-size:17.5px;margin:30px 0 6px;scroll-margin-top:80px}
+.sl-pat-h3 .ex-count{margin-left:8px}
+.sl-pat-def{margin:0 0 8px;padding:6px 12px;border-radius:8px;background:rgba(77,99,88,.07);font-size:14px}
+.sl-pat,.sl-cmp{font-size:13.5px}
+.sl-pat th,.sl-pat td,.sl-cmp th,.sl-cmp td{vertical-align:top;text-align:left}
+.sl-pat th[scope="row"]{width:13em}
+.sl-pat th[scope="row"] .sl-zh{display:block;font-weight:400}
+.sl-cmp{min-width:44em}
+.sl-cmp th[scope="row"]{width:7.5em;min-width:7.5em;position:sticky;left:0;z-index:1}
+.sl-cmp thead th:first-child{position:sticky;left:0;z-index:2}
+.sl-none{color:var(--muted)}
+@media (max-width:639px){.sl-pat thead{display:none}.sl-pat,.sl-pat tbody,.sl-pat tr,.sl-pat th,.sl-pat td{display:block;width:auto}.sl-pat{border:0}.sl-pat tr{border-top:1px solid var(--line);padding:8px 0}.sl-pat th[scope="row"],.sl-pat td{border:0;padding:2px 4px;width:auto;background:none}.sl-pat td:nth-child(2)::before{content:"為什麼算：";font-weight:700;color:#0c5159}.sl-pat td:nth-child(3)::before{content:"怎麼分：";font-weight:700;color:#0c5159}.sl-cmp th[scope="row"]{width:4.6em;min-width:4.6em;padding:6px 5px;font-size:12.5px}.sl-cmp{min-width:40em}}
+:root[data-theme="dark"] .sl-pat-nav a,:root[data-theme="dark"] .sl-pat td::before{color:#a4b5a8}
+:root[data-theme="dark"] .sl-pat-nav li{border-color:#3a352c}
+:root[data-theme="dark"] .sl-pat-def{background:rgba(164,181,168,.08)}
 :root[data-theme="dark"] .sl-xref{text-decoration-color:#a4b5a8}
 :root[data-theme="dark"] .sl-quiz-q{border-color:#3a352c;background:rgba(164,181,168,.06)}
 :root[data-theme="dark"] .sl-quiz-ans{border-color:#a4b5a8}

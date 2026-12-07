@@ -282,7 +282,7 @@ class BuildTests(unittest.TestCase):
             table = page.split(f'id="{caption}-t"', 1)[1].split("</table>", 1)[0]
             self.assertIn(f'data-sl-sort="{caption}"', page)
             # Document order: a chapter heading, then that chapter's rows; off-list last.
-            seq = re.findall(r'<tr (?:class="sl-grp" data-g="([^"]+)"|data-s="[^"]*" data-g="([^"]+)" '
+            seq = re.findall(r'<tr (?:class="sl-grp" data-g="([^"]+)"|(?:id="dx-[a-z0-9-]+" )?data-s="[^"]*" data-g="([^"]+)" '
                              r'data-l="(\d+)" data-y="(\d+)")', table)
             heads = [h for h, *_ in seq if h]
             self.assertEqual(len(heads), len(set(heads)))
@@ -377,7 +377,7 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(sorted(e["name"] for e in quiz), sorted(cards))
         digest = hashlib.sha256(self.files["slide-quiz.json"].encode("utf-8")).hexdigest()[:10]
         self.assertIn(f'data-sl-quiz="/exam/slide-quiz.json?v={digest}" hidden>', page)
-        self.assertIn('data-tab="sl-quiz-h">自我測驗', page)
+        self.assertIn('data-tab="sl-quiz-h" data-notools>自我測驗', page)
         slide = page.split('id="sl-slide-h-t"', 1)[1].split("</table>", 1)[0]
         for e in quiz:
             text = " ".join(e["low"] + e["high"] + e["stains"])
@@ -427,6 +427,74 @@ class BuildTests(unittest.TestCase):
                 with patch.object(gen, "SLIDE_CARDS_PATH", bad), self.assertRaises(SystemExit) as caught:
                     gen.load_slide_cards(slides, qids)
             self.assertIn(message, str(caught.exception))
+
+    def test_slide_patterns_and_tables_link_every_name_to_its_card(self):
+        page = self.files["slides.html"]
+        served = json.loads(self.files["slide-cards.json"])
+        data = json.loads(gen.SLIDE_PATTERNS_PATH.read_text(encoding="utf-8"))
+        cards = self.data["slide_cards"]
+        self.assertTrue(data["patterns"] and data["tables"])
+        self.assertIn('data-tab="sl-pat-h" data-notools>型態索引', page)
+        self.assertIn('data-tab="sl-cmp-h" data-notools>比較表', page)
+        pat = page.split('<section aria-labelledby="sl-pat-h"', 1)[1].split("</section>", 1)[0]
+        cmp_ = page.split('<section aria-labelledby="sl-cmp-h"', 1)[1].split("</section>", 1)[0]
+        for p in data["patterns"]:
+            block = pat.split(f'id="pat-{p["id"]}"', 1)[1].split("</table>", 1)[0]
+            linked = re.findall(r'class="sl-xref" href="#dx-([^"]+)" data-card="\1"', block)
+            self.assertEqual(linked, [gen.card_slug(m["name"]) for m in p["members"]], p["id"])
+            self.assertIn(f'<a href="#pat-{p["id"]}">', pat)
+        for t in data["tables"]:
+            block = cmp_.split(f'id="cmp-{t["id"]}"', 1)[1].split("</table>", 1)[0]
+            linked = re.findall(r'class="sl-xref" href="#dx-([^"]+)" data-card="\1"', block)
+            self.assertEqual(linked, [gen.card_slug(c) for c in t["cols"]], t["id"])
+            self.assertEqual(block.count("<td>"), len(t["cols"]) * len(t["rows"]), t["id"])
+        for slug in re.findall(r'data-card="([^"]+)"', pat + cmp_):
+            self.assertIn(slug, served)
+            # The static link's anchor is the diagnosis row in the slide table.
+            self.assertIn(f'<tr id="dx-{slug}" data-s=', page)
+        # A statement copied from a card still reads as that card bullet (or a strict trim of it).
+        copied = [s for p in data["patterns"] for s in [p["def"], *(m[f] for m in p["members"] for f in ("why", "tell"))]
+                  if "from" in s]
+        copied += [c for t in data["tables"] for r in t["rows"] for c in r["cells"] if "from" in c]
+        self.assertGreater(len(copied), 20)
+        for s in copied:
+            name, field, i = s["from"]
+            self.assertTrue(set(map(tuple, s["refs"])) <= set(map(tuple, cards[name][field][i]["refs"])), s["from"])
+        # Only <em>/<b> survive from the data; every statement shows its McKee page.
+        self.assertNotRegex(pat + cmp_, r"&lt;/?(?:em|b)&gt;")
+        self.assertEqual(pat.count('<span class="sl-ref">McKee 5e p.'),
+                         len(data["patterns"]) + 2 * sum(len(p["members"]) for p in data["patterns"]))
+
+    def test_slide_pattern_validation_rejects_unsourced_or_stale_statements(self):
+        data = json.loads(gen.SLIDE_PATTERNS_PATH.read_text(encoding="utf-8"))
+        cards = self.data["slide_cards"]
+        good_p, good_t = data["patterns"][0], data["tables"][0]
+        member = good_p["members"][0]
+        name = next(iter(cards))
+        stale = {"t": "改過的句子", "refs": cards[name]["low"][0]["refs"], "from": [name, "low", 0]}
+        bad = [
+            ({"patterns": [dict(good_p, members=[dict(member, name="No such card"), *good_p["members"][1:]])]}, "has no card"),
+            ({"patterns": [dict(good_p, members=[dict(member, why=stale), *good_p["members"][1:]])]}, "no longer matches"),
+            ({"patterns": [dict(good_p, members=[dict(member, why={"t": "沒有頁碼", "refs": []}), *good_p["members"][1:]])]},
+             "not empty"),
+            ({"patterns": [dict(good_p, members=[dict(member, why={"t": gen.CARD_NONE, "refs": []}), *good_p["members"][1:]])]},
+             "only in a comparison cell"),
+            ({"patterns": [dict(good_p, id="Bad Id")]}, "bad or duplicate id"),
+            ({"patterns": [good_p, good_p]}, "bad or duplicate id"),
+            ({"patterns": [dict(good_p, members=good_p["members"][:1])]}, "at least two"),
+            ({"tables": [dict(good_t, rows=[dict(good_t["rows"][0], label="別的列")])]}, "unknown row"),
+            ({"tables": [dict(good_t, rows=[dict(good_t["rows"][0], cells=good_t["rows"][0]["cells"][:-1])])]},
+             "cells expected"),
+            ({"tables": [dict(good_t, rows=good_t["rows"][::-1])]}, "out of order"),
+            ({"tables": [dict(good_t, cols=[*good_t["cols"][:-1], "No such card"])]}, "has no card"),
+        ]
+        for doc, message in bad:
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "slide_patterns.json"
+                path.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+                with patch.object(gen, "SLIDE_PATTERNS_PATH", path), self.assertRaises(SystemExit) as caught:
+                    gen.load_slide_patterns(cards)
+            self.assertIn(message, str(caught.exception), message)
 
 
 class CommittedOutputTests(unittest.TestCase):

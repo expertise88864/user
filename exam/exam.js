@@ -1619,7 +1619,7 @@
     updateSlideGroups();
   }
 
-  // Tabs over the four sections (slide, photo, culture, 626 list); the hash keeps the choice.
+  // Tabs over the sections of /exam/slides; the hash keeps the choice.
   function initSlideTabs(bar) {
     var tabs = Array.prototype.slice.call(bar.querySelectorAll('[data-tab]'));
     function panel(id) { return document.querySelector('section[aria-labelledby="' + id + '"]'); }
@@ -1632,11 +1632,13 @@
         if (sec) sec.hidden = !on;
       });
       if (push && history.replaceState) history.replaceState(null, '', '#' + id);
-      // The search box and 3-year filter act on the tables, not on 自我測驗.
+      // The search box and 3-year filter act on the diagnosis tables only, not on the
+      // tabs marked data-notools (自我測驗, 型態索引, 比較表).
+      var off = tabs.some(function (t) { return t.getAttribute('data-tab') === id && t.hasAttribute('data-notools'); });
       var tools = document.querySelector('[data-sl-tools]');
-      if (tools) tools.classList.toggle('sl-off', id === 'sl-quiz-h');
+      if (tools) tools.classList.toggle('sl-off', off);
       var empty = document.querySelector('.sl-empty');
-      if (empty) empty.classList.toggle('sl-off', id === 'sl-quiz-h');
+      if (empty) empty.classList.toggle('sl-off', off);
     }
     tabs.forEach(function (t, i) {
       var id = t.getAttribute('data-tab');
@@ -1658,9 +1660,24 @@
         next.focus();
       });
     });
+    // A link to a heading inside a tab (#pat-…, #cmp-…) opens that tab and scrolls to it.
+    function inner(hash) {
+      var el = /^(pat|cmp)-[a-z0-9-]+$/.test(hash) ? document.getElementById(hash) : null;
+      var home = el && el.closest('section[role="tabpanel"]');
+      var tab = home && tabs.filter(function (t) { return panel(t.getAttribute('data-tab')) === home; })[0];
+      return tab ? { el: el, id: tab.getAttribute('data-tab') } : null;
+    }
     var start = (location.hash || '').slice(1);
-    show(tabs.some(function (t) { return t.getAttribute('data-tab') === start; }) ? start : 'sl-slide-h', false);
+    var at = inner(start);
+    show(at ? at.id : tabs.some(function (t) { return t.getAttribute('data-tab') === start; }) ? start : 'sl-slide-h', false);
     bar.hidden = false;
+    if (at) at.el.scrollIntoView({ block: 'start' });
+    window.addEventListener('hashchange', function () {
+      var to = inner((location.hash || '').slice(1));
+      if (!to) return;
+      show(to.id, false);
+      to.el.scrollIntoView({ block: 'start' });
+    });
   }
 
   // The sort switch above each diagnosis table: 626-list chapters or years asked.
@@ -1800,8 +1817,9 @@
     return true;
   }
   function initSlideXrefs() {
-    // A card link opened in a new tab lands on #card-<slug>: open that card once the page is ready.
-    var start = /^#card-([a-z0-9-]+)$/.exec(location.hash || '');  // card_slug() output only
+    // A card link opened in a new tab lands on #card-<slug> (or #dx-<slug>, the diagnosis row):
+    // open that card once the page is ready.
+    var start = /^#(?:card|dx)-([a-z0-9-]+)$/.exec(location.hash || '');  // card_slug() output only
     if (start) openSlideCard(start[1]);
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a.sl-xref');
