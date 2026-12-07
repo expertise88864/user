@@ -52,3 +52,24 @@ test('the approved table is dated and keeps oral A-acid wording', () => {
   const convert = makeConverter(OpenCC, table.terms);
   assert.equal(convert('口服A酸'), '口服A酸');
 });
+
+test('a second pass leaves converted text unchanged (no 维维A酸, no 显着)', () => {
+  const convert = makeConverter(OpenCC, table.terms);
+  for (const tw of ['外用A酸與口服A酸', 'A酸', '特異度顯著高於 HE', '沒有顯著差異', '異位性皮膚炎', '乾癬的類固醇治療']) {
+    const once = convert(tw);
+    assert.equal(convert(once), once, tw);
+    assert.equal(convert(convert(once)), once, tw);
+  }
+  assert.equal(convert('外用A酸'), '外用维A酸');
+  assert.equal(convert('外用维A酸'), '外用维A酸');
+  assert.equal(convert('显著'), '显著');
+});
+
+test('the stability guards do not change how zh-Hant text converts', () => {
+  const convert = makeConverter(OpenCC, table.terms);
+  const plain = OpenCC.ConverterFactory(OpenCC.Locale.from.tw, OpenCC.Locale.to.cn);
+  // Words whose conversion depends on phrase entries, plus the guarded ones.
+  for (const tw of ['顯著', '著作', '著急', '回覆', '反覆發作', '頭髮', '乾燥', '皮膚乾燥', '後來', '藉著', '沉重', '一好一壞']) {
+    assert.equal(convert(tw), plain(tw), tw);
+  }
+});

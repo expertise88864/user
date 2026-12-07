@@ -1,6 +1,7 @@
 // Bundle the browser zh-Hans converter (DECISIONS D-24):
 //   _hans_runtime.mjs + opencc-js (lockfile-pinned) + data/zh-hans/terms.json
 //   -> assets/hans/hans.bundle.js and assets/hans/hans.LICENSE.txt
+//   _hans_watch.mjs -> assets/hans/hans-watch.js (mirror-page recorder)
 //
 //   node _build_hans.mjs           # write
 //   node _build_hans.mjs --check   # fail if the committed bundle is stale
@@ -13,11 +14,20 @@ import {sameGitTextArtifact} from './_editor_artifact_text.mjs';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const output = path.join(root, 'assets/hans/hans.bundle.js');
 const licenseFile = path.join(root, 'assets/hans/hans.LICENSE.txt');
+const watchFile = path.join(root, 'assets/hans/hans-watch.js');
 const result = await build({
   absWorkingDir: root, entryPoints: ['_hans_runtime.mjs'], outfile: output,
   bundle: true, format: 'iife', target: 'es2020', minify: true,
   legalComments: 'eof', charset: 'utf8', write: false, metafile: true,
 });
+const watchResult = await build({
+  absWorkingDir: root, entryPoints: ['_hans_watch.mjs'], outfile: watchFile,
+  bundle: true, format: 'iife', target: 'es2020', minify: true,
+  legalComments: 'none', charset: 'utf8', write: false, metafile: true,
+});
+if (Object.keys(watchResult.metafile.inputs).some((file) => file.startsWith('node_modules/'))) {
+  throw Error('hans-watch.js must not bundle dependencies');
+}
 const packageNames = [...new Set(Object.keys(result.metafile.inputs).filter((file) => file.startsWith('node_modules/')).map((file) => {
   const parts = file.slice('node_modules/'.length).split('/');
   return parts[0].startsWith('@') ? parts.slice(0, 2).join('/') : parts[0];
@@ -36,6 +46,7 @@ for (const name of packageNames) {
 }
 const outputs = new Map([
   [output, result.outputFiles[0].contents],
+  [watchFile, watchResult.outputFiles[0].contents],
   [licenseFile, Buffer.from(notices.join('\n\n---\n\n').trimEnd() + '\n')],
 ]);
 if (process.argv.slice(2).includes('--check')) {

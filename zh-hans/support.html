@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/support" />
 <link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/support" />
 <link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/support" />
-<script id="dn-lang-pref">(function(){try{var c=localStorage.getItem('dn_lang_choice'),d=document.documentElement.lang,h=d==='zh-Hans'?'hans':/^zh/i.test(d)?'zh':'';if((c!=='zh'&&c!=='hans')||!h||c===h)return;var r=document.referrer;if(r&&new URL(r).host===location.host)return;var a=document.querySelector('link[rel="alternate"][hreflang="'+(c==='hans'?'zh-Hans':'zh-Hant')+'"]');if(!a)return;var u=new URL(a.href);if(u.host!==location.host&&u.host!=='chendermatologist.com')return;if(u.pathname!==location.pathname)location.replace(u.pathname+location.search+location.hash)}catch(e){}})();</script>
+<script id="dn-lang-pref">(function(){try{var c=localStorage.getItem('dn_lang_choice'),d=document.documentElement.lang,h=d==='zh-Hans'?'hans':/^zh/i.test(d)?'zh':'';if((c!=='zh'&&c!=='hans')||!h||c===h)return;var r=document.referrer;if(r&&new URL(r).host===location.host)return;var a=document.querySelector('link[rel="alternate"][hreflang="'+(c==='hans'?'zh-Hans':'zh-Hant')+'"]');if(!a)return;var u=new URL(a.href);if(u.host!==location.host&&u.host!=='chendermatologist.com')return;if(u.pathname!==location.pathname)location.replace(u.pathname+location.search+location.hash)}catch(e){}})();</script><script defer src="/assets/hans/hans-watch.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chendermatologist.com/zh-hans/support">
 <meta property="og:title" content="支持本站 · ChenDermatologist">
@@ -131,10 +131,13 @@ hr.s-sep{border:0;border-top:1px solid var(--border);margin:36px 0 12px}
 </div>
 
 </main>
+<script src="/blog/blog-shared.min.js?v=202612071200" defer></script>
 <script>document.addEventListener('DOMContentLoaded', function () {
   if (window.DN) {
     try { DN.applyTextOnly(DN.detectLang()); } catch (e) {}
     try { DN.bindLangToggle && DN.bindLangToggle(function (lang) { DN.applyTextOnly(lang); }); } catch (e) {}
+    // Language suggestion and zh-Hans links (DECISIONS D-24); this page has no DN.initBlog.
+    try { DN.ensureLangBundle().then(function () { DN.langInit(); }).catch(function () {}); } catch (e) {}
   }
   // GA4 conversion tracking on tip-link clicks
   document.querySelectorAll('a[href*="ko-fi.com"], a[href*="jkopay.com"]').forEach(function (a) {
