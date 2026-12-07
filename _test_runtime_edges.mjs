@@ -477,7 +477,7 @@ function searchModalHarness({idleReady = true, analytics = true, articles = []} 
     addEventListener:(name,fn)=>{if(!listeners.has(name))listeners.set(name,[]);listeners.get(name).push(fn);}};
   let idle;
   const win = analytics ? {gtag:(...args)=>events.push(args)} : {};
-  const ctx = {DN:{ARTICLES:articles},document:doc,window:win,
+  const ctx = {DN:{ARTICLES:articles,isHans:()=>false},document:doc,window:win,
     fetch:()=>Promise.resolve({ok:false}),idle:fn=>{idle=fn;},console};
   const initStart = source.indexOf('  DN.initCmdK = function () {');
   const initEnd = source.indexOf('\n  // -----------------------------------------------------------------------',initStart);
