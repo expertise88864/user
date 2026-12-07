@@ -6,13 +6,13 @@
 //   node _hans_convert.mjs --sample TEXT      # print one conversion
 //
 // Uses the lockfile-pinned opencc-js package and data/zh-hans/terms.json via
-// the same core the browser bundle uses (assets/hans/hans-core.mjs), so the
+// the same core the browser bundle uses (_hans_core.mjs), so the
 // static mirror and the client-side exam view convert identically.
 import {readFile, writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
-import {makeConverter, makeScriptConverter} from './assets/hans/hans-core.mjs';
+import {makeConverter, makeScriptConverter} from './_hans_core.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);

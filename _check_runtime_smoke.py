@@ -22,6 +22,7 @@ DYNAMIC_BUNDLES = [
     "blog-article-visuals",
     "blog-article-footer",
     "blog-search",
+    "blog-lang",
 ]
 
 
@@ -240,6 +241,7 @@ def run_smoke(base_url: str) -> list[str]:
         (f"/blog/blog-article-visuals.min.js?v={version}", "article-visuals", ["DN.injectArticleHero", "DN.enhanceArticleImages"]),
         (f"/blog/blog-article-footer.min.js?v={version}", "article-footer", ["DN.addRelatedArticles", "DN.addAuthorBio"]),
         (f"/blog/blog-search.min.js?v={version}", "search", ["DN.searchRender"]),
+        (f"/blog/blog-lang.min.js?v={version}", "lang", ["DN.langInit", "DN.startHansClient"]),
     ]
     for path, label, needles in js_checks:
         body, content_type = fetch(base_url, path)
