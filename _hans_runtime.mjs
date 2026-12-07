@@ -13,8 +13,8 @@
 import {ConverterFactory} from 'opencc-js/core';
 import fromTw from 'opencc-js/from/tw';
 import toCn from 'opencc-js/to/cn';
-import table from '../../data/zh-hans/terms.json';
-import {makeConverter} from './hans-core.mjs';
+import table from './data/zh-hans/terms.json';
+import {makeConverter} from './_hans_core.mjs';
 
 const OpenCC = {ConverterFactory, Locale: {from: {tw: fromTw}, to: {cn: toCn}}};
 const convert = makeConverter(OpenCC, table.terms);

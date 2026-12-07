@@ -1,5 +1,5 @@
 // Bundle the browser zh-Hans converter (DECISIONS D-24):
-//   assets/hans/hans-runtime.mjs + opencc-js (lockfile-pinned) + data/zh-hans/terms.json
+//   _hans_runtime.mjs + opencc-js (lockfile-pinned) + data/zh-hans/terms.json
 //   -> assets/hans/hans.bundle.js and assets/hans/hans.LICENSE.txt
 //
 //   node _build_hans.mjs           # write
@@ -14,7 +14,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const output = path.join(root, 'assets/hans/hans.bundle.js');
 const licenseFile = path.join(root, 'assets/hans/hans.LICENSE.txt');
 const result = await build({
-  absWorkingDir: root, entryPoints: ['assets/hans/hans-runtime.mjs'], outfile: output,
+  absWorkingDir: root, entryPoints: ['_hans_runtime.mjs'], outfile: output,
   bundle: true, format: 'iife', target: 'es2020', minify: true,
   legalComments: 'eof', charset: 'utf8', write: false, metafile: true,
 });

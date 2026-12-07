@@ -19,8 +19,7 @@
 
   DN.LANGS = [
     { code: 'zh', label: '中文',    htmlLang: 'zh-TW' },
-    { code: 'en', label: 'English', htmlLang: 'en'    },
-    { code: 'hans', label: '简体中文', htmlLang: 'zh-Hans' }
+    { code: 'en', label: 'English', htmlLang: 'en'    }
   ];
   DN.LANG_KEY = { 'zh': 'zh', 'en': 'en', 'hans': 'hans' };
 
@@ -56,193 +55,26 @@
   };
 
   // ── zh-Hans (DECISIONS D-24) ──────────────────────────────────────────
-  // /zh-hans/** is a build-time Simplified mirror of the zh-Hant pages. The
-  // page language code stays 'zh' there (data-zh carries the converted text),
-  // so every existing zh/en branch keeps working; DN.isHans() tells the two
-  // scripts apart. Pages without a mirror (the exam section) can show a
-  // client-side Simplified view instead (assets/hans/hans.bundle.js).
-  DN.HANS_PREFIX = '/zh-hans';
+  // /zh-hans/** is a build-time Simplified mirror of the zh-Hant pages; the
+  // page language code stays 'zh' there, so every zh/en branch keeps working
+  // and DN.isHans() tells the two scripts apart. Everything else (the 简体
+  // menu option, the client-side Simplified view, mirror link rewriting and
+  // the first-visit suggestion) lives in blog/blog-lang.js, loaded on demand
+  // to keep this runtime under its 75KB budget.
   DN.isHansMirror = function () {
-    if (typeof location === 'undefined' || typeof location.pathname !== 'string') return false;
-    return location.pathname === DN.HANS_PREFIX || location.pathname.indexOf(DN.HANS_PREFIX + '/') === 0;
+    return typeof location !== 'undefined' && /^\/zh-hans(?:\/|$)/.test(location.pathname || '');
   };
   DN.hansClientActive = false;
   DN.isHans = function () { return DN.isHansMirror() || DN.hansClientActive; };
-  // An explicit choice the reader made with the language menu or the
-  // suggestion bar. Only this value drives the automatic zh-Hant <-> zh-Hans
-  // switch (the inline #dn-lang-pref script in <head> reads it). Visiting an
-  // /en page never writes it.
-  DN.LANG_CHOICE_KEY = 'dn_lang_choice';
-  DN.getLangChoice = function () {
-    try { var v = localStorage.getItem(DN.LANG_CHOICE_KEY); return DN.LANG_KEY[v] ? v : null; } catch (e) { return null; }
-  };
-  DN.setLangChoice = function (code) {
-    if (!DN.LANG_KEY[code]) return;
-    try { localStorage.setItem(DN.LANG_CHOICE_KEY, code); } catch (e) { /* ignore */ }
-  };
-  // The page's declared alternate for an hreflang value, as a same-site path.
-  DN.alternatePath = function (hreflang) {
-    if (typeof document === 'undefined' || typeof document.querySelector !== 'function') return null;
-    var link = document.querySelector('link[rel="alternate"][hreflang="' + hreflang + '"]');
-    if (!link) return null;
-    try {
-      var url = new URL(link.href, location.href);
-      if (url.host !== location.host && url.host !== 'chendermatologist.com') return null;
-      var path = url.pathname;
-      if (DN.isLocalStaticHost && DN.isLocalStaticHost() && path !== '/' && !/\.html$/.test(path)) {
-        path = /^\/(?:zh-hans|en)$/.test(path) ? path + '/index.html' : path + '.html';
-      }
-      return path;
-    } catch (e) { return null; }
-  };
-  // zh-Hant routes that have a zh-Hans mirror (_hans_routes.py): the public
-  // root pages, /blog and /blog/<slug>.
-  DN.hansPathFor = function (path) {
-    var clean = String(path || '').replace(/\.html$/, '').replace(/\/index$/, '') || '/';
-    if (!/^\/(?:(?:about|glossary|privacy|support|tools)|blog(?:\/[a-z0-9-]+)?)?$/.test(clean)) return null;
-    var html = /\.html$/.test(path) ? '.html' : '';
-    if (clean === '/') return DN.HANS_PREFIX + (html ? '/index.html' : '');
-    if (clean === '/blog' && html) return DN.HANS_PREFIX + '/blog/index.html';
-    return DN.HANS_PREFIX + clean + html;
-  };
-  var hansLoad = null;
-  DN.loadHans = function () {
-    if (window.DNHans) return Promise.resolve(window.DNHans);
-    if (hansLoad) return hansLoad;
-    hansLoad = new Promise(function (resolve, reject) {
+  // Loaded once per page; a failed load is retried by the next caller.
+  DN.ensureLangBundle = function () {
+    return DN._langLoad || (DN._langLoad = new Promise(function (ok, fail) {
       var s = document.createElement('script');
-      s.src = '/assets/hans/hans.bundle.js';
-      s.async = true;
-      s.onload = function () { window.DNHans ? resolve(window.DNHans) : reject(new Error('DNHans missing')); };
-      s.onerror = function () { hansLoad = null; reject(new Error('DNHans failed to load')); };
+      s.src = '/blog/blog-lang.min.js?v=202612071200';
+      s.onload = ok;
+      s.onerror = function () { DN._langLoad = null; fail(); };
       document.head.appendChild(s);
-    });
-    return hansLoad;
-  };
-  // Client-side Simplified view for pages without a mirror.
-  DN.startHansClient = function () {
-    if (DN.isHansMirror() || DN.hansClientActive) return;
-    DN.hansClientActive = true;
-    document.documentElement.lang = 'zh-Hans';
-    DN.loadHans().then(function (H) { H.start(document.documentElement); DN.initHansMirror(); }).catch(function () {
-      DN.hansClientActive = false;
-      document.documentElement.lang = 'zh-Hant-TW';
-    });
-  };
-  // On mirror pages: keep runtime-rendered links on the mirror and convert
-  // strings that page scripts render from zh-Hant sources.
-  var hansLinksBound = false;
-  DN.initHansMirror = function () {
-    if (!DN.isHans() || hansLinksBound || !document.body) return;
-    hansLinksBound = true;
-    function fix(a) {
-      var href = a.getAttribute('href');
-      if (!href || href.charAt(0) !== '/' || href.charAt(1) === '/') return;
-      var cut = href.search(/[?#]/), path = cut < 0 ? href : href.slice(0, cut), tail = cut < 0 ? '' : href.slice(cut);
-      if (path.indexOf(DN.HANS_PREFIX) === 0 || a.id === 'dn-hans-notice-hant') return;
-      var mapped = DN.hansPathFor(path);
-      if (mapped) a.setAttribute('href', mapped + tail);
-    }
-    function scan(root) {
-      if (!root || root.nodeType !== 1) return;
-      if (root.tagName === 'A') fix(root);
-      root.querySelectorAll('a[href^="/"]').forEach(fix);
-    }
-    scan(document.body);
-    new MutationObserver(function (records) {
-      records.forEach(function (r) {
-        if (r.type === 'attributes') fix(r.target); else r.addedNodes.forEach(scan);
-      });
-    }).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ['href']});
-    if (!DN.isHansMirror()) return;  // the client view already converts everything
-    var idle = window.requestIdleCallback || function (cb) { return setTimeout(cb, 200); };
-    idle(function () { DN.loadHans().then(function (H) { H.start(document.body); }).catch(function () {}); });
-  };
-
-  // First-visit language suggestion (DECISIONS D-24). Never redirects: it
-  // only offers a switch, and only after the reader interacts with the page,
-  // so crawlers rendering the page do not see it. Answering it (switch or
-  // stay) records an explicit choice; closing it only hides it.
-  DN.preferredLangFromBrowser = function () {
-    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
-    for (var i = 0; i < list.length; i++) {
-      var tag = String(list[i] || '').toLowerCase();
-      if (/^zh-(?:hans|cn|sg|my)\b/.test(tag)) return 'hans';
-      if (/^zh(?:$|-)/.test(tag)) return 'zh';
-      if (/^en(?:$|-)/.test(tag)) return 'en';
-    }
-    return null;
-  };
-  DN.initLangSuggest = function () {
-    if (navigator.webdriver) return;
-    try {
-      if (DN.getLangChoice() || localStorage.getItem('dn_lang_suggest_closed')) return;
-    } catch (e) { return; }
-    var current = DN.detectLang() === 'en' ? 'en' : (DN.isHans() ? 'hans' : 'zh');
-    var want = DN.preferredLangFromBrowser();
-    if (!want || want === current) return;
-    var target = null, client = false;
-    if (want === 'hans') {
-      target = DN.alternatePath('zh-Hans');
-      client = !target && current === 'zh' && /^\/exam(?:\/|$)/.test(location.pathname);
-      if (!target && !client) return;
-    } else if (want === 'zh') {
-      target = DN.alternatePath('zh-Hant');
-      if (!target || current === 'en') return;
-    } else {
-      // English is offered only where an /en mirror exists (same page set as
-      // zh-Hans) and never from the zh-Hans mirror's own notice context.
-      if (current !== 'zh' || !DN.alternatePath('zh-Hans')) return;
-      var p = location.pathname;
-      target = p === '/' ? '/en' : '/en' + p;
-    }
-    var copy = {
-      hans: ['检测到您的浏览器使用简体中文。', '切换到简体中文', '继续使用繁體中文'],
-      zh: ['偵測到您的瀏覽器使用繁體中文。', '切換到繁體中文', '继续使用简体中文'],
-      en: ['Your browser prefers English. A courtesy English translation of this page is available.', 'Read in English', '繼續閱讀中文']
-    }[want];
-    var shown = false;
-    function show() {
-      if (shown) return;
-      shown = true;
-      ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (t) { window.removeEventListener(t, show, true); });
-      var bar = document.createElement('div');
-      bar.id = 'dn-lang-suggest';
-      bar.setAttribute('role', 'region');
-      bar.setAttribute('aria-label', want === 'en' ? 'Language suggestion' : (want === 'hans' ? '语言建议' : '語言建議'));
-      bar.setAttribute('lang', want === 'en' ? 'en' : (want === 'hans' ? 'zh-Hans' : 'zh-Hant'));
-      bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:80;max-width:640px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px;border-radius:14px;background:var(--bg,#faf7f2);color:var(--ink,#1f2a24);border:1px solid var(--border,#dcd5c8);box-shadow:0 8px 28px rgba(0,0,0,.14);font-size:14px;line-height:1.5';
-      var text = document.createElement('span');
-      text.style.cssText = 'flex:1 1 220px';
-      text.textContent = copy[0];
-      function button(label, primary) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = label;
-        b.style.cssText = 'min-height:40px;padding:8px 14px;border-radius:9999px;font-weight:600;cursor:pointer;border:1px solid ' + (primary ? '#0e7c86;background:#0e7c86;color:#fff' : 'var(--border,#dcd5c8);background:transparent;color:inherit');
-        return b;
-      }
-      var go = button(copy[1], true), stay = button(copy[2], false), close = button('×', false);
-      var tagFor = {hans: 'zh-Hans', zh: 'zh-Hant', en: 'en'};
-      go.setAttribute('lang', tagFor[want]);
-      stay.setAttribute('lang', want === 'en' ? 'zh-Hant' : tagFor[current]);
-      close.setAttribute('aria-label', want === 'en' ? 'Close' : '關閉');
-      close.style.minWidth = '40px';
-      go.addEventListener('click', function () {
-        DN.setLangChoice(want);
-        DN.setLang(want);
-        bar.remove();
-        if (client) DN.startHansClient(); else location.href = target + location.search + location.hash;
-      });
-      stay.addEventListener('click', function () { DN.setLangChoice(current); bar.remove(); });
-      close.addEventListener('click', function () {
-        try { localStorage.setItem('dn_lang_suggest_closed', '1'); } catch (e) {}
-        bar.remove();
-      });
-      bar.appendChild(text); bar.appendChild(go); bar.appendChild(stay); bar.appendChild(close);
-      document.body.appendChild(bar);
-    }
-    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (t) { window.addEventListener(t, show, {capture: true, passive: true}); });
+    }));
   };
 
   DN.translate = function (el, lang) {
@@ -255,8 +87,8 @@
     root = root || document;
     const meta = DN.LANGS.find(function (l) { return l.code === lang; }) || DN.LANGS[0];
     // Repeated enhancement passes must not invalidate an already-correct page language.
-    const htmlLang = (lang === 'zh' && DN.isHans && DN.isHans()) ? 'zh-Hans' : meta.htmlLang;
-    if (root === document && document.documentElement.lang !== htmlLang) document.documentElement.lang = htmlLang;
+    // zh-Hans pages (mirror or client view) keep their zh-Hans page language.
+    if (root === document && !DN.isHans() && document.documentElement.lang !== meta.htmlLang) document.documentElement.lang = meta.htmlLang;
     const otherLang = lang === 'en' ? 'zh' : 'en';
     function plain(s) { return String(s || '').replace(/<[^>]+>/g, ''); }
     // Detached enhancements can be translated before insertion. Include an
@@ -339,23 +171,9 @@
     function targetUrlFor(lang) {
       const path = location.pathname;
       const isCurrentlyEn = path.startsWith('/en/') || path === '/en';
-      const isMirror = DN.isHansMirror();
-      if (lang === 'hans') {
-        // Pages with a zh-Hans mirror declare it as an hreflang alternate
-        // (the /en copies carry the same cluster). Others get the client view.
-        if (isMirror || DN.hansClientActive) return null;
-        const alt = DN.alternatePath('zh-Hans');
-        return alt ? alt + location.search + location.hash : 'client';
-      }
-      if (lang === 'zh' && isMirror) {
-        const alt = DN.alternatePath('zh-Hant');
-        return alt ? alt + location.search + location.hash : null;
-      }
-      if (lang === 'zh' && DN.hansClientActive) return 'reload';
       if (lang === 'en' && !isCurrentlyEn) {
         // Add /en prefix. Handle root '/' specially (→ '/en').
-        const zhPath = isMirror ? (path.slice(DN.HANS_PREFIX.length) || '/') : path;
-        const newPath = zhPath === '/' || zhPath === '/index.html' ? '/en' : '/en' + zhPath;
+        const newPath = path === '/' ? '/en' : '/en' + path;
         return newPath + location.search + location.hash;
       }
       if (lang === 'zh' && isCurrentlyEn) {
@@ -379,13 +197,8 @@
     function switchTo(lang) {
       if (!DN.LANG_KEY[lang]) return;
       DN.setLang(lang);
-      DN.setLangChoice(lang);
       const target = targetUrlFor(lang);
-      if (target === 'client') {
-        DN.startHansClient();
-      } else if (target === 'reload') {
-        location.reload();
-      } else if (target) {
+      if (target) {
         location.href = target;
       } else if (typeof onChange === 'function') {
         // Same language — call onChange but skip navigation
@@ -395,22 +208,7 @@
 
     // Dropdown form: <select id="langToggle">
     if (toggle.tagName === 'SELECT') {
-      // zh-Hans option (D-24): added here so every header, including the
-      // generated exam shell, offers it without per-page markup changes.
-      if (typeof toggle.querySelector === 'function' && !toggle.querySelector('option[value="hans"]')) {
-        const zhOpt = toggle.querySelector('option[value="zh"]');
-        if (zhOpt && zhOpt.textContent === '中文') zhOpt.textContent = '繁體';
-        // Keep each label in its own script, also inside the Simplified view.
-        if (zhOpt) zhOpt.setAttribute('lang', 'zh-Hant');
-        const hansOpt = document.createElement('option');
-        hansOpt.value = 'hans';
-        hansOpt.textContent = '简体';
-        if (zhOpt && zhOpt.nextSibling) toggle.insertBefore(hansOpt, zhOpt.nextSibling); else toggle.appendChild(hansOpt);
-      }
-      // A reader who chose 简体 sees pages without a mirror converted in place.
-      if (DN.getLangChoice() === 'hans' && !DN.isHansMirror() && DN.detectLang() === 'zh' &&
-          !DN.alternatePath('zh-Hans')) DN.startHansClient();
-      toggle.value = DN.isHans() ? 'hans' : DN.detectLang();
+      toggle.value = DN.detectLang();
       toggle.addEventListener('change', function () {
         switchTo(toggle.value);
       });
@@ -625,7 +423,7 @@
         idx.push({
           title: (isEn ? a.title_en : a.title) || a.title || a.slug,
           meta: ((isEn ? a.tag_en : a.tag) || a.tag || '') + ' · ' + (a.date || ''),
-          url: (isEn ? '/en/blog/' : DN.isHansMirror && DN.isHansMirror() ? DN.HANS_PREFIX + '/blog/' : '/blog/') + slug,
+          url: (isEn ? '/en/blog/' : (DN.isHansMirror && DN.isHansMirror() ? '/zh-hans' : '') + '/blog/') + slug,
           search: normalizeSearch((a.title || '') + ' ' + (a.title_en || '') + ' ' + (a.tag || '') + ' ' + (a.tag_en || '') + ' ' + slug)
         });
       });
@@ -1565,7 +1363,7 @@
   };
 
   DN.articleUrlForRuntime = function (slug) {
-    return (DN.detectLang() === 'en' ? '/en/blog/' : DN.isHansMirror() ? DN.HANS_PREFIX + '/blog/' : '/blog/') + slug + (DN.isLocalStaticHost() ? '.html' : '');
+    return (DN.detectLang() === 'en' ? '/en/blog/' : (DN.isHansMirror() ? '/zh-hans' : '') + '/blog/') + slug + (DN.isLocalStaticHost() ? '.html' : '');
   };
 
   // I11 — Tell the SW to precache the N most recent published articles when
@@ -1914,8 +1712,7 @@
     DN.injectMobileMenu();
     DN.bindLangToggle(apply);
     apply(curLang);
-    DN.initHansMirror();
-    DN.initLangSuggest();
+    DN.ensureLangBundle().then(function () { DN.langInit(); }).catch(function () {});
     DN.addReadingProgress();
 
     // CODE_REVIEW — initCmdK builds the entire search index, injects
