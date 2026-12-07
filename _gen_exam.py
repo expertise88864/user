@@ -78,6 +78,15 @@ def book_names(book: str) -> tuple[str, str]:
 EN_PENDING: dict[str, set[str]] = defaultdict(set)
 EN_PENDING_NOTE = ('<p class="ex-en-pending">English translation pending; '
                    'the Chinese original is shown.</p>')
+# A pending record's Chinese text runs get lang="zh-Hant" one by one, so English
+# labels, placeholders and terms around them keep the page language.
+ZH_RUN = re.compile(r"(?:(?<=>)|^)([^<>]*[㐀-鿿豈-﫿][^<>]*)(?=<|$)")
+
+
+def zh_spans(html: str) -> str:
+    return ZH_RUN.sub(lambda m: f'<span lang="zh-Hant">{m.group(1)}</span>', html)
+
+
 EN_FREE_NOTE = {"官方公告此題送分": "Voided by the society: every answer scores"}
 
 
@@ -731,7 +740,7 @@ def question_html(q: dict, data: dict, *, current_chapter: int | None = None, sh
         expl_html = (f'<p class="ex-summary">{rich(expl["summary"])}</p><ul class="ex-items">{items}</ul>'
                      f'{flags}{dispute_html(expl.get("dispute"))}')
         if e_pending:
-            expl_html = f'{EN_PENDING_NOTE}<div lang="zh-Hant">{expl_html}</div>'
+            expl_html = EN_PENDING_NOTE + zh_spans(expl_html)
     else:
         homes = [f'<a href="{ep(f"/exam/fitz-{c}")}">Ch.{c}</a>' for c in tag["fitz"]]
         where = T(f'（相關章節：{"、".join(homes)}）', f' (related chapters: {", ".join(homes)})') if homes else ""
@@ -739,9 +748,10 @@ def question_html(q: dict, data: dict, *, current_chapter: int | None = None, sh
     tm = data["timemachine"].get(qid)
     tm_html = timemachine_html(tm)
     if tm and qid in EN_PENDING["timemachine"]:
-        tm_html = f'{EN_PENDING_NOTE}<div lang="zh-Hant">{tm_html}</div>'
+        tm_html = EN_PENDING_NOTE + zh_spans(tm_html)
     expl_html += tm_html
-    stem_lang = ' lang="zh-Hant"' if q_pending else ""
+    quote = (f'<div class="ex-quote" data-ymyl="quoted-exam"><p class="ex-stem">{esc_lines(q["stem"])}</p>{statements}'
+             f'<fieldset class="ex-opts"><legend class="ex-sr">{T("選項", "Options")}</legend>{opts}</fieldset></div>')
     return (
         f'<article class="ex-q" id="q-{qid}" data-qid="{qid}" data-answer="{"".join(sorted(answer))}"'
         f'{" data-free" if q.get("free") else ""}>'
@@ -749,9 +759,7 @@ def question_html(q: dict, data: dict, *, current_chapter: int | None = None, sh
         f'<span class="ex-chips">{"".join(chips)}</span></header>'
         # Verbatim official exam text: the YMYL claim audit skips this block
         # (the society's wording is quoted, not the site's own claim).
-        + (EN_PENDING_NOTE if q_pending else "") +
-        f'<div class="ex-quote" data-ymyl="quoted-exam"{stem_lang}><p class="ex-stem">{esc_lines(q["stem"])}</p>{statements}'
-        f'<fieldset class="ex-opts"><legend class="ex-sr">{T("選項", "Options")}</legend>{opts}</fieldset></div>'
+        + (EN_PENDING_NOTE + zh_spans(quote) if q_pending else quote) +
         f'<div class="ex-actions"><button type="button" class="ex-submit">{T("送出答案", "Submit")}</button>'
         f'<button type="button" class="ex-reset">{T("重新作答", "Try again")}</button>'
         '<span class="ex-result" aria-live="polite"></span></div>'
@@ -1966,7 +1974,6 @@ def slide_card_html(c: dict, targets: dict[str, str] | None = None,
     pending = is_en() and c["name"] in EN_PENDING["slide_cards"]
     if pending:
         rows.append(EN_PENDING_NOTE)
-    zh_lang = ' lang="zh-Hant"' if pending else ""
     for field, label in CARD_FIELDS:
         if c.get(field):
             lis = "".join(f"<li>{link_ddx(card_text(b['t'])) if field == 'ddx' else card_text(b['t'])}"
@@ -1975,7 +1982,7 @@ def slide_card_html(c: dict, targets: dict[str, str] | None = None,
             if field == "ddx" and (backrefs or {}).get(c["name"]):
                 extra = ('<p class="sl-backref">' + T("也把本病列為鑑別的重點卡：", "Cards that list this as a look-alike: ")
                          + T("、", ", ").join(card_link(n, esc(n)) for n in backrefs[c["name"]]) + "</p>")
-            rows.append(f'<div class="sl-card-f"><h4>{T(label, CARD_FIELDS_EN[field])}</h4><ul{zh_lang}>{lis}</ul>{extra}</div>')
+            rows.append(f'<div class="sl-card-f"><h4>{T(label, CARD_FIELDS_EN[field])}</h4><ul>{zh_spans(lis) if pending else lis}</ul>{extra}</div>')
     if c.get("mcq"):
         lis = "".join(f'<li><a href="{ep("/exam/year-" + m["id"].split("-")[0])}#q-{m["id"]}">{m["id"]}</a> '
                       f'{esc(m["topic"])}</li>' for m in sorted(c["mcq"], key=lambda m: m["id"]))
@@ -2403,26 +2410,27 @@ def stmt_html(s: dict) -> str:
 
 def slide_patterns_section(patterns: list[dict], cards: dict[str, dict]) -> str:
     """型態索引 tab: static, so it also reads without JS."""
-    def nav_lang(key: str) -> str:
-        return ' lang="zh-Hant"' if is_en() and key in EN_PENDING["slide_patterns"] else ""
-    nav = "".join(f'<li><a href="#pat-{p["id"]}"{nav_lang("pattern:" + p["id"])}>{esc(p["name"])}</a> <span class="ex-count">{len(p["members"])}</span></li>'
-                  for p in patterns)
+    def pend(key: str, html: str) -> str:
+        return zh_spans(html) if is_en() and key in EN_PENDING["slide_patterns"] else html
+    nav = "".join(pend("pattern:" + p["id"], f'<li><a href="#pat-{p["id"]}">{esc(p["name"])}</a>')
+                  + f' <span class="ex-count">{len(p["members"])}</span></li>' for p in patterns)
     blocks = []
     for p in patterns:
         # English page, pattern translation pending: its Chinese text, marked; the
         # English headers and diagnosis names keep the page language.
         pending = is_en() and "pattern:" + p["id"] in EN_PENDING["slide_patterns"]
-        zh_lang = ' lang="zh-Hant"' if pending else ""
         rows = "".join(
             f'<tr><th scope="row">{card_link(m["name"], esc(m["name"]), "dx")}'
             + ("" if is_en() else f'<span class="sl-zh">{esc(cards[m["name"]]["zh"])}</span>')
-            + f'</th><td{zh_lang}>{stmt_html(m["why"])}</td><td{zh_lang}>{stmt_html(m["tell"])}</td></tr>'
+            + f'</th><td>{stmt_html(m["why"])}</td><td>{stmt_html(m["tell"])}</td></tr>'
             for m in p["members"])
+        head = (f'<h3 class="sl-pat-h3" id="pat-{p["id"]}">{esc(p["name"])}'
+                f'<span class="ex-count">{T(str(len(p["members"])) + " 個", str(len(p["members"])))}</span></h3>')
+        def_html = f'<p class="sl-pat-def">{stmt_html(p["def"])}</p>'
+        if pending:
+            head, def_html, rows = zh_spans(head) + EN_PENDING_NOTE, zh_spans(def_html), zh_spans(rows)
         blocks.append(
-            f'<h3 class="sl-pat-h3" id="pat-{p["id"]}"{zh_lang}>{esc(p["name"])}'
-            f'<span class="ex-count">{T(str(len(p["members"])) + " 個", str(len(p["members"])))}</span></h3>'
-            + (EN_PENDING_NOTE if pending else "")
-            + f'<p class="sl-pat-def"{zh_lang}>{stmt_html(p["def"])}</p>'
+            head + def_html +
             '<div class="ex-table-wrap"><table class="ex-table sl-pat">'
             f'<thead><tr><th scope="col">{T("診斷", "Diagnosis")}</th><th scope="col">{T("為什麼算這個型態", "Why it fits this pattern")}</th>'
             f'<th scope="col">{T("和同型態其他病怎麼分", "How to tell it from the others in this pattern")}</th></tr></thead>'
@@ -2448,20 +2456,21 @@ def slide_patterns_section(patterns: list[dict], cards: dict[str, dict]) -> str:
 
 def slide_compare_section(tables: list[dict]) -> str:
     """比較表 tab: look-alike cards side by side, one row per feature."""
-    nav = "".join(f'<li><a href="#cmp-{t["id"]}"'
-                  + (' lang="zh-Hant"' if is_en() and "table:" + t["id"] in EN_PENDING["slide_patterns"] else "")
-                  + f'>{esc(t["title"])}</a></li>' for t in tables)
+    def pending(t: dict) -> bool:
+        return is_en() and "table:" + t["id"] in EN_PENDING["slide_patterns"]
+    nav = "".join((zh_spans if pending(t) else str)(f'<li><a href="#cmp-{t["id"]}">{esc(t["title"])}</a></li>')
+                  for t in tables)
     blocks = []
     for t in tables:
-        pending = is_en() and "table:" + t["id"] in EN_PENDING["slide_patterns"]
-        zh_lang = ' lang="zh-Hant"' if pending else ""
         head = "".join(f'<th scope="col">{card_link(c, esc(c), "dx")}</th>' for c in t["cols"])
         rows = "".join(f'<tr><th scope="row">{esc(T(r["label"], CMP_ROWS_EN.get(r["label"], r["label"])))}</th>'
-                       + "".join(f"<td{zh_lang}>{stmt_html(cell)}</td>" for cell in r["cells"]) + "</tr>"
+                       + "".join(f"<td>{stmt_html(cell)}</td>" for cell in r["cells"]) + "</tr>"
                        for r in t["rows"])
+        title = f'<h3 class="sl-pat-h3" id="cmp-{t["id"]}">{esc(t["title"])}</h3>'
+        if pending(t):
+            title, rows = zh_spans(title) + EN_PENDING_NOTE, zh_spans(rows)
         blocks.append(
-            f'<h3 class="sl-pat-h3" id="cmp-{t["id"]}"{zh_lang}>{esc(t["title"])}</h3>'
-            + (EN_PENDING_NOTE if pending else "")
+            title
             + f'<div class="ex-table-wrap sl-cmp-wrap"><table class="ex-table sl-cmp" data-cols="{len(t["cols"])}">'
             f'<thead><tr><th scope="col"><span class="ex-sr">{T("比較項目", "Feature")}</span></th>{head}</tr></thead>'
             f'<tbody>{rows}</tbody></table></div>')

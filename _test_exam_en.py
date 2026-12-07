@@ -100,7 +100,8 @@ class PendingRenderTest(unittest.TestCase):
         g.EN_PENDING["slide_cards"].add(name)
         html = g.slide_card_html(self.cards[name])
         self.assertIn("ex-en-pending", html)
-        self.assertIn('<ul lang="zh-Hant">', html)
+        self.assertIn('<span lang="zh-Hant">', html)
+        self.assertNotIn('<ul lang', html)
         quiz = {e["name"]: e for e in g.slide_quiz(self.cards, {n: ("g", 0) for n in self.cards})}
         self.assertTrue(quiz[name].get("pending"))
         self.assertFalse(any(e.get("pending") for n, e in quiz.items() if n != name))
@@ -112,10 +113,18 @@ class PendingRenderTest(unittest.TestCase):
             block = html.split(anchor, 1)[1].split('class="sl-pat-h3"', 1)[0]
             self.assertIn("ex-en-pending", block)
             self.assertEqual(html.count("ex-en-pending"), 1)
-            # Only the Chinese text is marked zh-Hant: not the table, its English headers or names.
-            self.assertNotRegex(block, r'<(?:div|table|thead|th)[^>]*lang="zh-Hant"')
-            self.assertRegex(block, r'<td lang="zh-Hant">')
-            self.assertNotRegex(block, r'<td>')
+            # Only the Chinese text runs are marked zh-Hant: not cells, headers, names or placeholders.
+            self.assertEqual(set(re.findall(r'<(\w+)[^>]*lang="zh-Hant"', block)), {"span"})
+            for run in re.findall(r'<span lang="zh-Hant">([^<]*)</span>', block):
+                self.assertTrue(CJK.search(run), run)
+            self.assertFalse(re.search(r">[^<]*[㐀-鿿][^<]*<", re.sub(r'<span lang="zh-Hant">[^<]*</span>', "", block)))
+
+    def test_zh_spans_leaves_english_text_alone(self):
+        html = ('<li><span class="ex-stmt-id">A</span>purpura and nail change</li>'
+                '<li><span class="ex-stmt-id">B</span>尿崩症（<i>diabetes insipidus</i>）</li>'
+                '<td><span class="sl-none">Not mentioned in the textbook</span></td>')
+        # Punctuation alone is not a Chinese run.
+        self.assertEqual(self.g.zh_spans(html), html.replace("尿崩症（", '<span lang="zh-Hant">尿崩症（</span>'))
 
     def test_time_machine_entry(self):
         g = self.g

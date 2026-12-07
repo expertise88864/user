@@ -41,6 +41,22 @@
   var EN = /^en\b/i.test(document.documentElement.getAttribute('lang') || '');
   function L(zh, en) { return EN ? en : zh; }
   var EXAM_BASE = EN ? '/en/exam/' : '/exam/';
+  // English page, a record still pending translation: each run of Chinese text inside
+  // `root` gets lang="zh-Hant", so English labels and terms keep the page language.
+  function markZh(root) {
+    if (!root) return root;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var runs = [];
+    var node;
+    while ((node = walker.nextNode())) if (/[㐀-鿿豈-﫿]/.test(node.nodeValue)) runs.push(node);
+    runs.forEach(function (text) {
+      var span = document.createElement('span');
+      span.setAttribute('lang', 'zh-Hant');
+      text.parentNode.replaceChild(span, text);
+      span.appendChild(text);
+    });
+    return root;
+  }
   // English chapter pages lack the note sections, so their reading places live
   // apart: a Chinese place never points at an anchor the English page lacks
   // (which would forget it), and the hub's 「繼續閱讀」 reopens the language it came from.
@@ -685,23 +701,23 @@
     });
     head.appendChild(chips);
     card.appendChild(head);
-    // English page, translation still pending: the Chinese original, marked where it
-    // is shown; only that text gets lang="zh-Hant", the English controls keep the page's.
-    // A mock record is one unit: its explanation follows its question.
+    // English page, translation still pending: the Chinese original, noted where it is
+    // shown (markZh tags its Chinese text). A mock record is one unit: its explanation
+    // follows its question.
     var zhQ = EN && !!q.pending;
     var zhE = EN && (!!q.expl_pending || (zhQ && !!q.mock));
     var zhT = EN && !!q.tm_pending;
-    function zh(node) { if (node) node.setAttribute('lang', 'zh-Hant'); return node; }
+    var zh = markZh;
     function pendingNote() { return el('p', 'ex-en-pending', 'English translation pending; the Chinese original is shown.'); }
     if (zhQ) card.appendChild(pendingNote());
     card.appendChild(zhQ ? zh(richText('p', 'ex-stem', q.stem)) : richText('p', 'ex-stem', q.stem));
     if (q.statements) {
       var ul = el('ul', 'ex-stmts');
-      if (zhQ) zh(ul);
       q.statements.forEach(function (s) {
         var li = el('li');
         li.appendChild(el('span', 'ex-stmt-id', s.id));
         appendRich(li, s.text);
+        if (zhQ) zh(li);
         ul.appendChild(li);
       });
       card.appendChild(ul);
@@ -753,7 +769,7 @@
     var exHost = reveal;
     if (q.expl && zhE) {
       if (!zhQ) reveal.appendChild(pendingNote());
-      exHost = zh(el('div', 'ex-expl-zh'));
+      exHost = el('div', 'ex-expl-zh');
       reveal.appendChild(exHost);
     }
     if (q.expl) {
@@ -774,6 +790,7 @@
         exHost.appendChild(note);
       });
       if (q.expl.dispute) exHost.appendChild(disputeBlock(q.expl.dispute));
+      if (exHost !== reveal) zh(exHost);
     } else {
       reveal.appendChild(el('p', 'ex-pending', L('詳解尚未整理。', 'No explanation yet.')));
     }
@@ -1954,10 +1971,9 @@
     }
     function fill(field, items, pending) {
       var ul = box.querySelector('ul[data-f="' + field + '"]');
-      // English page, card translation pending: Chinese bullets (marked by the note).
-      if (pending) ul.setAttribute('lang', 'zh-Hant'); else ul.removeAttribute('lang');
       ul.innerHTML = items.length ? items.map(function (t) { return '<li>' + t + '</li>'; }).join('')
         : '<li>' + L('課本未提及', 'Not mentioned in the textbook') + '</li>';
+      if (pending) markZh(ul);
     }
     function show() {
       var c = pool[at];
