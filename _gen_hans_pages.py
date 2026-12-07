@@ -296,6 +296,25 @@ def rewrite_jsonld_urls(src: str, zh_route: str) -> str:
     return re.sub(r'(<script\b[^>]*application/ld\+json[^>]*>)([\s\S]*?)(</script\s*>)', block, src, flags=re.I)
 
 
+# Records the page as generated before any page script runs, so the browser
+# converts only what page scripts render later (_hans_watch.mjs). Must be the
+# first external script: deferred scripts run in document order.
+WATCH_SCRIPT = '<script defer src="/assets/hans/hans-watch.js"></script>'
+LANG_PREF_RE = re.compile(r'<script id="dn-lang-pref">[^<]*</script>')
+EXTERNAL_SCRIPT_RE = re.compile(r'<script\b[^>]*\bsrc=')
+
+
+def add_watch_script(s: str) -> str:
+    m = LANG_PREF_RE.search(s)
+    if not m:
+        raise SystemExit('zh-Hans mirror page has no #dn-lang-pref script to anchor hans-watch.js')
+    s = s[:m.end()] + WATCH_SCRIPT + s[m.end():]
+    first = EXTERNAL_SCRIPT_RE.search(s)
+    if not first or not s.startswith(WATCH_SCRIPT, first.start()):
+        raise SystemExit('hans-watch.js must be the first external script of a zh-Hans mirror page')
+    return s
+
+
 def finish_page(src: str, zh_route: str) -> str:
     hans_route = hans_route_for(zh_route)
     hans_url = DOMAIN + hans_route
@@ -318,6 +337,7 @@ def finish_page(src: str, zh_route: str) -> str:
                   '<option value="zh" lang="zh-Hant">繁體</option><option value="hans" selected>简体</option>', 1)
     if '</head>' in s:
         s = s.replace('</head>', HANS_FONT_STYLE + '</head>', 1)
+    s = add_watch_script(s)
     notice = NOTICE.replace('{zh}', html_lib.escape(zh_route, quote=True))
     if '<main id="main-content">' in s:
         s = s.replace('<main id="main-content">', '<main id="main-content">' + notice, 1)

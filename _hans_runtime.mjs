@@ -7,20 +7,19 @@
 //     zh-Hant.
 //   * /zh-hans/** pages are converted at build time, but strings that page
 //     scripts render later (search results, calculators, menus) come from
-//     zh-Hant JavaScript; the observer converts those as they appear.
+//     zh-Hant JavaScript; watch() converts those, and only those.
 // Only the dictionaries the script-level conversion needs (Taiwan variants
 // -> OpenCC standard -> mainland simplified), not the full t2cn preset.
 import {ConverterFactory} from 'opencc-js/core';
 import fromTw from 'opencc-js/from/tw';
 import toCn from 'opencc-js/to/cn';
 import table from './data/zh-hans/terms.json';
-import {makeConverter} from './_hans_core.mjs';
+import {makeConverter, WATCH_ATTRS as ATTRS} from './_hans_core.mjs';
 
 const OpenCC = {ConverterFactory, Locale: {from: {tw: fromTw}, to: {cn: toCn}}};
 const convert = makeConverter(OpenCC, table.terms);
 const CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'TEXTAREA', 'CODE', 'PRE', 'KBD', 'SAMP']);
-const ATTRS = ['alt', 'title', 'aria-label', 'placeholder'];
 
 function skipped(el) {
   for (let node = el; node && node.nodeType === 1; node = node.parentElement) {
@@ -35,22 +34,35 @@ function skipped(el) {
   return false;
 }
 
-function convertText(node) {
+// Nodes whose text and attributes are already Simplified: the static nodes of
+// a zh-Hans mirror page (recorded by assets/hans/hans-watch.js before any page
+// script ran) and every node converted here. Converting Simplified text again
+// is not always a no-op (_hans_core.mjs), so these are converted again only
+// when a page script changes their text or a watched attribute.
+const done = (window.DNHansWatch && window.DNHansWatch.done) || new WeakSet();
+
+function convertText(node, changed) {
+  if (!changed && done.has(node)) return;
+  done.add(node);
   const value = node.nodeValue;
   if (!value || !CJK.test(value) || skipped(node.parentElement)) return;
   const next = convert(value);
   if (next !== value) node.nodeValue = next;
 }
 
-function convertAttrs(el) {
-  if (skipped(el)) return;
-  for (const name of ATTRS) {
-    const value = el.getAttribute(name);
-    if (value && CJK.test(value)) {
-      const next = convert(value);
-      if (next !== value) el.setAttribute(name, next);
-    }
+function convertAttr(el, name) {
+  const value = el.getAttribute(name);
+  if (value && CJK.test(value)) {
+    const next = convert(value);
+    if (next !== value) el.setAttribute(name, next);
   }
+}
+
+function convertAttrs(el) {
+  if (done.has(el)) return;
+  done.add(el);
+  if (skipped(el)) return;
+  for (const name of ATTRS) convertAttr(el, name);
   if (el.tagName === 'INPUT' && /^(?:button|submit|reset)$/i.test(el.type) && CJK.test(el.value)) {
     const next = convert(el.value);
     if (next !== el.value) el.value = next;
@@ -68,20 +80,30 @@ function convertTree(root) {
   }
 }
 
+function handle(records) {
+  for (const record of records) {
+    if (record.type === 'characterData') convertText(record.target, true);
+    else if (record.type === 'attributes') {
+      if (record.target.nodeType === 1 && !skipped(record.target)) convertAttr(record.target, record.attributeName);
+    } else record.addedNodes.forEach(convertTree);
+  }
+}
+
 let observer = null;
 function observe(root) {
   if (observer) return;
   observer = new MutationObserver((records) => {
-    for (const record of records) {
-      if (record.type === 'characterData') convertText(record.target);
-      else if (record.type === 'attributes') convertAttrs(record.target);
-      else record.addedNodes.forEach(convertTree);
-    }
+    handle(records);
+    // Drop the records of this callback's own rewrites: they are converted
+    // already, and handling them would convert them again.
+    observer.takeRecords();
   });
   observer.observe(root, {subtree: true, childList: true, characterData: true,
     attributes: true, attributeFilter: ATTRS});
 }
 
+// zh-Hant page (the exam section): convert everything, then keep converting
+// what page scripts render.
 function start(root) {
   root = root || document.documentElement;
   convertTree(root);
@@ -89,5 +111,19 @@ function start(root) {
   observe(root);
 }
 
-window.DNHans = {convert, convertTree, start};
+// zh-Hans mirror page: its HTML is converted already. Convert only what page
+// scripts changed since hans-watch.js recorded the page, then keep watching.
+function watch() {
+  const pending = window.DNHansWatch;
+  if (pending && pending.mo) {
+    pending.mo.disconnect();
+    const records = pending.q.concat(pending.mo.takeRecords());
+    pending.q.length = 0;
+    pending.mo = null;
+    handle(records);
+  }
+  observe(document.documentElement);
+}
+
+window.DNHans = {convert, convertTree, start, watch};
 document.dispatchEvent(new CustomEvent('dn:hans-ready'));

@@ -22,10 +22,14 @@
     var terms = normalized.split(/[\s,，、;；]+/).filter(Boolean);
     var compact = normalized.replace(/\s+/g, '');
     if (!terms.length) return articles.filter(function (a) { return !a.unpublished; });
+    // zh-Hans pages show the catalog converted (乾癬 -> 银屑病); match the
+    // reader's Simplified query against the converted fields as well.
+    var hans = DN.isHans && DN.isHans() && window.DNHans;
+    function withHans(value) { return hans ? value + ' ' + hans.convert(value) : value; }
     return articles.filter(function (a) { return !a.unpublished; }).map(function (a, i) {
-      var title = DN.normalizeSearchText(a.title + ' ' + (a.title_en || ''));
+      var title = DN.normalizeSearchText(withHans(a.title + ' ' + (a.title_en || '')));
       var desc = (descriptions || {})[a.slug] || {};
-      var text = DN.normalizeSearchText([title, a.tag, a.tag_en, a.slug, desc.desc, desc.desc_en].filter(Boolean).join(' '));
+      var text = DN.normalizeSearchText([title, withHans([a.tag, desc.desc].filter(Boolean).join(' ')), a.tag_en, a.slug, desc.desc_en].filter(Boolean).join(' '));
       var tight = text.replace(/\s+/g, '');
       var match = terms.every(function (term) { return tight.includes(term); });
       return {article:a, index:i, score:match ? (title.replace(/\s+/g, '').includes(compact) ? 3 : terms.every(function (term) { return title.includes(term); }) ? 2 : 1) : 0};
@@ -510,6 +514,12 @@
       clearTimeout(searchTimer);
       if (!q) { applyFilter('__all__'); return; }
       setActive('__search__');
+      if (DN.isHans && DN.isHans() && !window.DNHans && DN.loadHans) {
+        // Search again once the converter is here (see searchArticleCatalog).
+        DN.loadHans().then(function () {
+          if (DN.normalizeSearchText(searchInput.value).slice(0, 120) === q) search(searchInput.value);
+        }).catch(function () {});
+      }
       var matched = DN.searchArticleCatalog(articles, q, DN.ARTICLES_DESC).map(function (a) { return a.slug; });
       var shown = showBySlugs(matched);
       setStatus('找到 ' + shown + ' 篇文章', shown + ' result' + (shown === 1 ? '' : 's'));
