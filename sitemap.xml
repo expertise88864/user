@@ -7,6 +7,7 @@
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans"/>
   </url>
   <url>
     <loc>https://chendermatologist.com/about</loc>
@@ -15,6 +16,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/about"/>
   </url>
   <url>
     <loc>https://chendermatologist.com/blog</loc>
@@ -23,6 +25,7 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog"/>
   </url>
   <url>
     <loc>https://chendermatologist.com/blog/topics</loc>
@@ -31,6 +34,7 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/topics"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/topics"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/topics"/>
   </url>
   <url>
     <loc>https://chendermatologist.com/tools</loc>
@@ -39,6 +43,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/tools"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/tools"/>
   </url>
   <url>
     <loc>https://chendermatologist.com/glossary</loc>
@@ -47,6 +52,7 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/glossary"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/glossary"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/glossary"/>
   </url>
   <url>
     <loc>https://chendermatologist.com/support</loc>
@@ -55,6 +61,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/support"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/support"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/support"/>
   </url>
   <url>
     <loc>https://chendermatologist.com/dashboard</loc>
@@ -71,6 +78,7 @@
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/privacy"/>
   </url>
   <url>
     <loc>https://chendermatologist.com/exam</loc>
@@ -2247,6 +2255,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/herpes-zoster-overview"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/herpes-zoster-overview"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/herpes-zoster-overview"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/herpes-zoster-overview.png</image:loc>
       <image:title>帶狀疱疹（皮蛇）完整介紹：症狀、急診警訊、抗病毒藥、神經痛與疫苗</image:title>
@@ -2260,6 +2269,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/warts-overview"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/warts-overview"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/warts-overview"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/warts-overview.png</image:loc>
       <image:title>病毒疣完整介紹：類型、傳染、冷凍與水楊酸、足底疣與雞眼、何時看醫師</image:title>
@@ -2273,6 +2283,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/hand-eczema-overview"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/hand-eczema-overview"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/hand-eczema-overview"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/hand-eczema-overview.png</image:loc>
       <image:title>手部濕疹與汗皰疹完整介紹：成因、類型、貼膚試驗、護手與治療</image:title>
@@ -2286,6 +2297,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/urticaria-overview"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/urticaria-overview"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/urticaria-overview"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/urticaria-overview.png</image:loc>
       <image:title>蕁麻疹完整介紹：急性與慢性、誘發因素、檢查、抗組織胺與生物製劑、日常照護</image:title>
@@ -2299,6 +2311,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/acne-overview"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/acne-overview"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/acne-overview"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/acne-overview.png</image:loc>
       <image:title>痘痘（痤瘡）完整介紹：成因、分級、擦藥吃藥、A 酸、痘疤與日常照護</image:title>
@@ -2312,6 +2325,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/atopic-dermatitis-child-growth"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/atopic-dermatitis-child-growth"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/atopic-dermatitis-child-growth"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/atopic-dermatitis-child-growth.png</image:loc>
       <image:title>異位性皮膚炎會影響孩子長高嗎？從 2026 年 dupilumab 兒童研究談生長追蹤</image:title>
@@ -2325,6 +2339,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/bullous-pemphigoid"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/bullous-pemphigoid"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/bullous-pemphigoid"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/bullous-pemphigoid.png</image:loc>
       <image:title>類天疱瘡完整介紹：長輩全身癢、起水泡的原因、診斷、治療與照護</image:title>
@@ -2338,6 +2353,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/filler-vascular-occlusion"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/filler-vascular-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/filler-vascular-occlusion"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/filler-vascular-occlusion.png</image:loc>
       <image:title>打玻尿酸後皮膚發白、發紫、越來越痛：血管栓塞的警訊與緊急處理</image:title>
@@ -2351,6 +2367,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/iud-hair-loss"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/iud-hair-loss"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/iud-hair-loss"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/iud-hair-loss.png</image:loc>
       <image:title>裝避孕器會掉頭髮嗎？荷爾蒙環和銅環比一比（2026 JAAD 研究）</image:title>
@@ -2364,6 +2381,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/pemphigoid-elderly-eczema"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/pemphigoid-elderly-eczema"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/pemphigoid-elderly-eczema"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/pemphigoid-elderly-eczema.png</image:loc>
       <image:title>長輩濕疹一直擦不好，會不會是類天疱瘡？不起水泡型的警訊與檢查</image:title>
@@ -2377,6 +2395,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/refractory-atopic-dermatitis-workup"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/refractory-atopic-dermatitis-workup"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/refractory-atopic-dermatitis-workup"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/refractory-atopic-dermatitis-workup.png</image:loc>
       <image:title>異位性皮膚炎一直治不好，會不會根本不是異位性？成人頑固濕疹該做哪些檢查</image:title>
@@ -2390,6 +2409,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/bimekizumab-hidradenitis-suppurativa"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/bimekizumab-hidradenitis-suppurativa"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/bimekizumab-hidradenitis-suppurativa"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/bimekizumab-hidradenitis-suppurativa.png</image:loc>
       <image:title>化膿性汗腺炎打 bimekizumab 有效嗎？IL-17A/F 雙抑制與 BE-HEARD I/II 三期試驗的嚴格評讀</image:title>
@@ -2403,6 +2423,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/nail-psoriasis-topical-intralesional"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/nail-psoriasis-topical-intralesional"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/nail-psoriasis-topical-intralesional"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/nail-psoriasis-topical-intralesional.png</image:loc>
       <image:title>指甲乾癬怎麼治？擦藥、病灶內注射到雷射輔助穿透：2026 JAAD 評論的局部治療整理</image:title>
@@ -2416,6 +2437,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/jaki-switching-alopecia-areata"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/jaki-switching-alopecia-areata"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/jaki-switching-alopecia-areata"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/jaki-switching-alopecia-areata.png</image:loc>
       <image:title>第一種 JAK 抑制劑治圓禿失敗，換第二種有用嗎？2026 JAAD 108 人換藥真實數據</image:title>
@@ -2429,6 +2451,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/spironolactone-dermatology-safety"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/spironolactone-dermatology-safety"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/spironolactone-dermatology-safety"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/spironolactone-dermatology-safety.png</image:loc>
       <image:title>Spironolactone 在皮膚科安全嗎？2026 JAAD 兩篇研究：≥45 歲女性高血鉀風險與合併 minoxidil 開立指南</image:title>
@@ -2442,6 +2465,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/ai-dermatology-roles"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/ai-dermatology-roles"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/ai-dermatology-roles"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/ai-dermatology-roles.png</image:loc>
       <image:title>AI 現在能幫皮膚科醫師看病嗎？2026 三篇 JAAD 研究的綜合解答</image:title>
@@ -2455,6 +2479,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/photodynamic-therapy-overview"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/photodynamic-therapy-overview"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/photodynamic-therapy-overview"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/photodynamic-therapy-overview.png</image:loc>
       <image:title>光動力治療（PDT）皮膚科完整指南 — 從 AK、BCC 到痘痘的 2026 JAAD 雙篇 Review 整合</image:title>
@@ -2468,6 +2493,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/semaglutide-hair-loss"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/semaglutide-hair-loss"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/semaglutide-hair-loss"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/semaglutide-hair-loss.png</image:loc>
       <image:title>打瘦瘦針會掉頭髮嗎？2026 兩篇 TriNetX 大型研究的雙向解答</image:title>
@@ -2481,6 +2507,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/vitiligo-maintenance-clinical"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/vitiligo-maintenance-clinical"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/vitiligo-maintenance-clinical"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/vitiligo-maintenance-clinical.png</image:loc>
       <image:title>白斑停藥後會復發嗎？維持治療與復發風險評估</image:title>
@@ -2494,6 +2521,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/psoriasis-biologic-monitoring"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/psoriasis-biologic-monitoring"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/psoriasis-biologic-monitoring"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/psoriasis-biologic-monitoring.png</image:loc>
       <image:title>打乾癬生物製劑要不要每年抽血？2026 JAAD 證據評級重新看這件事</image:title>
@@ -2507,6 +2535,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/dupilumab-long-term-maintenance"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/dupilumab-long-term-maintenance"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/dupilumab-long-term-maintenance"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/dupilumab-long-term-maintenance.png</image:loc>
       <image:title>杜避炎要打多久？停藥、減量與維持治療的研究整理</image:title>
@@ -2520,6 +2549,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/dermatologic-oral-examination"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/dermatologic-oral-examination"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/dermatologic-oral-examination"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/dermatologic-oral-examination.png</image:loc>
       <image:title>嘴破、白斑、牙齦剝離 — 什麼時候該找皮膚科？口腔黏膜檢查與切片完整指南</image:title>
@@ -2533,6 +2563,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/perioral-dermatitis-guide"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/perioral-dermatitis-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/perioral-dermatitis-guide"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/perioral-dermatitis-guide.png</image:loc>
       <image:title>口周皮膚炎完整介紹：成因、症狀、診斷、治療與日常照護</image:title>
@@ -2546,6 +2577,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/toenail-mechanical-disorders"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/toenail-mechanical-disorders"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/toenail-mechanical-disorders"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/toenail-mechanical-disorders.png</image:loc>
       <image:title>腳趾甲變形 12 種型態完整圖鑑 — 從鞋子、腳型、關節到糖尿病</image:title>
@@ -2559,6 +2591,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/psoriasis-overview"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/psoriasis-overview"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/psoriasis-overview"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/psoriasis-overview.png</image:loc>
       <image:title>乾癬完整介紹：症狀、類型、共病、治療選擇、日常照護與健保給付</image:title>
@@ -2572,6 +2605,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/skin-biopsy-excision"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/skin-biopsy-excision"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/skin-biopsy-excision"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/skin-biopsy-excision.png</image:loc>
       <image:title>皮膚切片與腫瘤切除手術完整衛教 — 為什麼要切？怎麼切？術後怎麼照顧？</image:title>
@@ -2585,6 +2619,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/actinic-keratosis-scc"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/actinic-keratosis-scc"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/actinic-keratosis-scc"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/actinic-keratosis-scc.png</image:loc>
       <image:title>日光性角化症 AK + 鱗狀細胞癌 SCC 完整衛教</image:title>
@@ -2598,6 +2633,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/contact-dermatitis"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/contact-dermatitis"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/contact-dermatitis"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/contact-dermatitis.png</image:loc>
       <image:title>接觸性皮膚炎(過敏 vs 刺激)完整衛教</image:title>
@@ -2611,6 +2647,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/acne-scar-treatment"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/acne-scar-treatment"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/acne-scar-treatment"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/acne-scar-treatment.png</image:loc>
       <image:title>痘疤完整治療指引</image:title>
@@ -2624,6 +2661,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/cutaneous-t-cell-lymphoma"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/cutaneous-t-cell-lymphoma"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/cutaneous-t-cell-lymphoma"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/cutaneous-t-cell-lymphoma.png</image:loc>
       <image:title>皮膚 T 細胞淋巴瘤(CTCL/MF)完整衛教</image:title>
@@ -2637,6 +2675,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/nhi-derm-drugs"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/nhi-derm-drugs"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/nhi-derm-drugs"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/nhi-derm-drugs.png</image:loc>
       <image:title>皮膚科常用藥物健保規範完整整理</image:title>
@@ -2650,6 +2689,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/prurigo-nodularis"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/prurigo-nodularis"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/prurigo-nodularis"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/prurigo-nodularis.png</image:loc>
       <image:title>結節性癢疹是什麼？Prurigo nodularis 中文、症狀與治療</image:title>
@@ -2663,6 +2703,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/topical-acids-patient"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/topical-acids-patient"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/topical-acids-patient"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/topical-acids-patient.png</image:loc>
       <image:title>A酸、A醇、杜鵑花酸怎麼選？五大酸類差別與搭配</image:title>
@@ -2676,6 +2717,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/vitiligo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/vitiligo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/vitiligo"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/vitiligo.png</image:loc>
       <image:title>白斑（Vitiligo）完整衛教</image:title>
@@ -2689,6 +2731,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/dermatology-faq"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/dermatology-faq"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/dermatology-faq"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/dermatology-faq.png</image:loc>
       <image:title>皮膚科 25 個最常見問題</image:title>
@@ -2702,6 +2745,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/epidermoid-cyst"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/epidermoid-cyst"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/epidermoid-cyst"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/epidermoid-cyst.png</image:loc>
       <image:title>粉瘤完整衛教</image:title>
@@ -2715,6 +2759,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/laser-dermatology"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/laser-dermatology"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/laser-dermatology"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/laser-dermatology.png</image:loc>
       <image:title>皮膚科雷射完整對照</image:title>
@@ -2728,6 +2773,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/alopecia-areata"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/alopecia-areata"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/alopecia-areata"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/alopecia-areata.png</image:loc>
       <image:title>圓禿（鬼剃頭）完整衛教</image:title>
@@ -2741,6 +2787,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/biologics-overview"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/biologics-overview"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/biologics-overview"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/biologics-overview.png</image:loc>
       <image:title>皮膚科生物製劑與小分子標靶藥物總覽</image:title>
@@ -2754,6 +2801,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/hidradenitis-suppurativa"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/hidradenitis-suppurativa"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/hidradenitis-suppurativa"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/hidradenitis-suppurativa.png</image:loc>
       <image:title>化膿性汗腺炎（HS）完整衛教</image:title>
@@ -2767,6 +2815,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/mpox-care"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/mpox-care"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/mpox-care"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/mpox-care.png</image:loc>
       <image:title>M 痘（猴痘）皮膚照護</image:title>
@@ -2780,6 +2829,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/skin-whitening-agents"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/skin-whitening-agents"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/skin-whitening-agents"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/skin-whitening-agents.png</image:loc>
       <image:title>美白成分完整解析</image:title>
@@ -2793,6 +2843,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/targeted-therapy-skin"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/targeted-therapy-skin"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/targeted-therapy-skin"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/targeted-therapy-skin.png</image:loc>
       <image:title>標靶藥物（TKI）皮膚副作用</image:title>
@@ -2806,6 +2857,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/topical-steroids-guide"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/topical-steroids-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/topical-steroids-guide"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/topical-steroids-guide.png</image:loc>
       <image:title>外用類固醇完整指南</image:title>
@@ -2819,6 +2871,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/atopic-dermatitis-overview"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/atopic-dermatitis-overview"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/atopic-dermatitis-overview"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/atopic-dermatitis-overview.png</image:loc>
       <image:title>異位性皮膚炎完整介紹：症狀、診斷、治療、日常照護與健保給付</image:title>
@@ -2832,6 +2885,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/hairloss-myths"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/hairloss-myths"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/hairloss-myths"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/hairloss-myths.png</image:loc>
       <image:title>落髮 / 雄性禿 7 大迷思</image:title>
@@ -2845,6 +2899,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/melasma-myths"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/melasma-myths"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/melasma-myths"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/melasma-myths.png</image:loc>
       <image:title>肝斑 7 大迷思</image:title>
@@ -2858,6 +2913,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/rosacea-myths"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/rosacea-myths"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/rosacea-myths"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/rosacea-myths.png</image:loc>
       <image:title>玫瑰痤瘡 6 大迷思</image:title>
@@ -2871,6 +2927,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/sunscreen-myths"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/sunscreen-myths"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/sunscreen-myths"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/sunscreen-myths.png</image:loc>
       <image:title>防曬 8 大迷思</image:title>
@@ -2884,6 +2941,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/tinea-myths"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/tinea-myths"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/tinea-myths"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/tinea-myths.png</image:loc>
       <image:title>香港腳 / 灰指甲 7 大迷思</image:title>
@@ -2897,6 +2955,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/isotretinoin-clinical"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/isotretinoin-clinical"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/isotretinoin-clinical"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/isotretinoin-clinical.png</image:loc>
       <image:title>口服 A 酸 isotretinoin 臨床整理｜藥理、劑量、副作用與 AAD 2024 指引</image:title>
@@ -2910,10 +2969,551 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/topical-acids-clinical"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/topical-acids-clinical"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/topical-acids-clinical"/>
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/topical-acids-clinical.png</image:loc>
       <image:title>外用 retinoids 與 acid actives 臨床整理｜痘痘、粉刺與色素沉澱</image:title>
       <image:caption>外用 retinoids 與 acid actives 臨床學習筆記：整理 RAR 受體、pH、相容性、刺激性、痘痘、粉刺、色素沉澱與敏感肌使用策略，協助理解外用酸類成分的選擇與衛教重點，並降低錯誤混搭造成的刺激。</image:caption>
     </image:image>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans</loc>
+    <lastmod>2026-05-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/about</loc>
+    <lastmod>2026-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/about"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog</loc>
+    <lastmod>2026-05-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/topics</loc>
+    <lastmod>2026-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/topics"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/topics"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/topics"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/tools</loc>
+    <lastmod>2026-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/tools"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/tools"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/glossary</loc>
+    <lastmod>2026-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/glossary"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/glossary"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/glossary"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/support</loc>
+    <lastmod>2026-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/support"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/support"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/privacy</loc>
+    <lastmod>2026-05-31</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/privacy"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/herpes-zoster-overview</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/herpes-zoster-overview"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/herpes-zoster-overview"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/herpes-zoster-overview"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/warts-overview</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/warts-overview"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/warts-overview"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/warts-overview"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/hand-eczema-overview</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/hand-eczema-overview"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/hand-eczema-overview"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/hand-eczema-overview"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/urticaria-overview</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/urticaria-overview"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/urticaria-overview"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/urticaria-overview"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/acne-overview</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/acne-overview"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/acne-overview"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/acne-overview"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/atopic-dermatitis-child-growth</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/atopic-dermatitis-child-growth"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/atopic-dermatitis-child-growth"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/atopic-dermatitis-child-growth"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/bullous-pemphigoid</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/bullous-pemphigoid"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/bullous-pemphigoid"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/bullous-pemphigoid"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/filler-vascular-occlusion</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/filler-vascular-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/filler-vascular-occlusion"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/filler-vascular-occlusion"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/iud-hair-loss</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/iud-hair-loss"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/iud-hair-loss"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/iud-hair-loss"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/pemphigoid-elderly-eczema</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/pemphigoid-elderly-eczema"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/pemphigoid-elderly-eczema"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/pemphigoid-elderly-eczema"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/refractory-atopic-dermatitis-workup</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/refractory-atopic-dermatitis-workup"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/refractory-atopic-dermatitis-workup"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/refractory-atopic-dermatitis-workup"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/bimekizumab-hidradenitis-suppurativa</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/bimekizumab-hidradenitis-suppurativa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/bimekizumab-hidradenitis-suppurativa"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/bimekizumab-hidradenitis-suppurativa"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/nail-psoriasis-topical-intralesional</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/nail-psoriasis-topical-intralesional"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/nail-psoriasis-topical-intralesional"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/nail-psoriasis-topical-intralesional"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/jaki-switching-alopecia-areata</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/jaki-switching-alopecia-areata"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/jaki-switching-alopecia-areata"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/jaki-switching-alopecia-areata"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/spironolactone-dermatology-safety</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/spironolactone-dermatology-safety"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/spironolactone-dermatology-safety"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/spironolactone-dermatology-safety"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/ai-dermatology-roles</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/ai-dermatology-roles"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/ai-dermatology-roles"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/ai-dermatology-roles"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/photodynamic-therapy-overview</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/photodynamic-therapy-overview"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/photodynamic-therapy-overview"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/photodynamic-therapy-overview"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/semaglutide-hair-loss</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/semaglutide-hair-loss"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/semaglutide-hair-loss"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/semaglutide-hair-loss"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/vitiligo-maintenance-clinical</loc>
+    <lastmod>2026-10-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/vitiligo-maintenance-clinical"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/vitiligo-maintenance-clinical"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/vitiligo-maintenance-clinical"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/psoriasis-biologic-monitoring</loc>
+    <lastmod>2026-10-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/psoriasis-biologic-monitoring"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/psoriasis-biologic-monitoring"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/psoriasis-biologic-monitoring"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/dupilumab-long-term-maintenance</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/dupilumab-long-term-maintenance"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/dupilumab-long-term-maintenance"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/dupilumab-long-term-maintenance"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/dermatologic-oral-examination</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/dermatologic-oral-examination"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/dermatologic-oral-examination"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/dermatologic-oral-examination"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/perioral-dermatitis-guide</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/perioral-dermatitis-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/perioral-dermatitis-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/perioral-dermatitis-guide"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/toenail-mechanical-disorders</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/toenail-mechanical-disorders"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/toenail-mechanical-disorders"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/toenail-mechanical-disorders"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/psoriasis-overview</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/psoriasis-overview"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/psoriasis-overview"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/psoriasis-overview"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/skin-biopsy-excision</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/skin-biopsy-excision"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/skin-biopsy-excision"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/skin-biopsy-excision"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/actinic-keratosis-scc</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/actinic-keratosis-scc"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/actinic-keratosis-scc"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/actinic-keratosis-scc"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/contact-dermatitis</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/contact-dermatitis"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/contact-dermatitis"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/contact-dermatitis"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/acne-scar-treatment</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/acne-scar-treatment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/acne-scar-treatment"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/acne-scar-treatment"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/cutaneous-t-cell-lymphoma</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/cutaneous-t-cell-lymphoma"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/cutaneous-t-cell-lymphoma"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/cutaneous-t-cell-lymphoma"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/nhi-derm-drugs</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/nhi-derm-drugs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/nhi-derm-drugs"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/nhi-derm-drugs"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/prurigo-nodularis</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/prurigo-nodularis"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/prurigo-nodularis"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/prurigo-nodularis"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/topical-acids-patient</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/topical-acids-patient"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/topical-acids-patient"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/topical-acids-patient"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/vitiligo</loc>
+    <lastmod>2026-10-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/vitiligo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/vitiligo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/vitiligo"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/dermatology-faq</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/dermatology-faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/dermatology-faq"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/dermatology-faq"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/epidermoid-cyst</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/epidermoid-cyst"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/epidermoid-cyst"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/epidermoid-cyst"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/laser-dermatology</loc>
+    <lastmod>2026-10-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/laser-dermatology"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/laser-dermatology"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/laser-dermatology"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/alopecia-areata</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/alopecia-areata"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/alopecia-areata"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/alopecia-areata"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/biologics-overview</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/biologics-overview"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/biologics-overview"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/biologics-overview"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/hidradenitis-suppurativa</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/hidradenitis-suppurativa"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/hidradenitis-suppurativa"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/hidradenitis-suppurativa"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/mpox-care</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/mpox-care"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/mpox-care"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/mpox-care"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/skin-whitening-agents</loc>
+    <lastmod>2026-10-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/skin-whitening-agents"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/skin-whitening-agents"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/skin-whitening-agents"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/targeted-therapy-skin</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/targeted-therapy-skin"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/targeted-therapy-skin"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/targeted-therapy-skin"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/topical-steroids-guide</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/topical-steroids-guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/topical-steroids-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/topical-steroids-guide"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/atopic-dermatitis-overview</loc>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/atopic-dermatitis-overview"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/atopic-dermatitis-overview"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/atopic-dermatitis-overview"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/hairloss-myths</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/hairloss-myths"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/hairloss-myths"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/hairloss-myths"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/melasma-myths</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/melasma-myths"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/melasma-myths"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/melasma-myths"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/rosacea-myths</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/rosacea-myths"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/rosacea-myths"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/rosacea-myths"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/sunscreen-myths</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/sunscreen-myths"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/sunscreen-myths"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/sunscreen-myths"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/tinea-myths</loc>
+    <lastmod>2026-10-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/tinea-myths"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/tinea-myths"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/tinea-myths"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/isotretinoin-clinical</loc>
+    <lastmod>2026-11-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/isotretinoin-clinical"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/isotretinoin-clinical"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/isotretinoin-clinical"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/zh-hans/blog/topical-acids-clinical</loc>
+    <lastmod>2026-10-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/topical-acids-clinical"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/topical-acids-clinical"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/topical-acids-clinical"/>
   </url>
 </urlset>
