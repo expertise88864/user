@@ -113,7 +113,7 @@ class PendingRenderTest(unittest.TestCase):
         assert_zh_marked(self, html)
         topic = self.cards[name]["mcq"][0]["topic"]
         if CJK.search(topic):
-            self.assertRegex(html, rf'<span lang="zh-Hant">\s*{re.escape(topic)}')
+            self.assertRegex(html, rf'<span lang="zh-Hant">\s*{re.escape(g.esc(topic))}')
         quiz = {e["name"]: e for e in g.slide_quiz(self.cards, {n: ("g", 0) for n in self.cards})}
         self.assertTrue(quiz[name].get("pending"))
         self.assertFalse(any(e.get("pending") for n, e in quiz.items() if n != name))
