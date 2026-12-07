@@ -34,6 +34,8 @@ class RouteTests(unittest.TestCase):
 class FinishPageTests(unittest.TestCase):
     PAGE = (
         '<!DOCTYPE html><html lang="zh-Hant-TW"><head>'
+        '<script id="dn-lang-pref">(function(){})();</script>'
+        '<script defer src="/assets/inline/font-loader.js"></script>'
         '<link rel="canonical" href="https://chendermatologist.com/blog/psoriasis-overview" />'
         '<meta property="og:url" content="https://chendermatologist.com/blog/psoriasis-overview">'
         '<meta property="og:locale" content="zh_TW">'
@@ -70,6 +72,13 @@ class FinishPageTests(unittest.TestCase):
         self.assertIn('<option value="hans" selected>简体</option>', self.out)
         self.assertIn('id="dn-hans-notice-hant" href="/blog/psoriasis-overview" lang="zh-Hant"', self.out)
         self.assertEqual(self.out.count('id="dn-hans-notice"'), 1)
+
+    def test_watch_script_runs_before_every_page_script(self) -> None:
+        first = re.search(r'<script\b[^>]*\bsrc="([^"]+)"', self.out)
+        self.assertEqual(first.group(1), '/assets/hans/hans-watch.js')
+        self.assertEqual(self.out.count('hans-watch.js'), 1)
+        with self.assertRaises(SystemExit):
+            gen.finish_page(self.PAGE.replace('id="dn-lang-pref"', 'id="other"'), '/blog/psoriasis-overview')
 
 
 class ConvertDocumentTests(unittest.TestCase):
@@ -143,6 +152,8 @@ class GeneratedOutputTests(unittest.TestCase):
             self.assertRegex(text, r'<html lang="zh-Hans"', page.name)
             self.assertEqual(len(re.findall(r'<link rel="canonical"', text)), 1, page.name)
             self.assertIn('id="dn-hans-notice"', text, page.name)
+            first = re.search(r'<script\b[^>]*\bsrc="([^"]+)"', text)
+            self.assertEqual(first.group(1), '/assets/hans/hans-watch.js', page.name)
 
 
 if __name__ == '__main__':

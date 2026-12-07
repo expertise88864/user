@@ -117,10 +117,14 @@ hr.s-sep{border:0;border-top:1px solid var(--border);margin:36px 0 12px}
 </div>
 
 </main>
+<script defer src="/assets/inline/en-locale-banner.js?v=202612071200"></script>
+<script src="/blog/blog-shared.min.js?v=202612071200" defer></script>
 <script>document.addEventListener('DOMContentLoaded', function () {
   if (window.DN) {
     try { DN.applyTextOnly(DN.detectLang()); } catch (e) {}
     try { DN.bindLangToggle && DN.bindLangToggle(function (lang) { DN.applyTextOnly(lang); }); } catch (e) {}
+    // Language suggestion and zh-Hans links (DECISIONS D-24); this page has no DN.initBlog.
+    try { DN.ensureLangBundle().then(function () { DN.langInit(); }).catch(function () {}); } catch (e) {}
   }
   // GA4 conversion tracking on tip-link clicks
   document.querySelectorAll('a[href*="ko-fi.com"], a[href*="jkopay.com"]').forEach(function (a) {

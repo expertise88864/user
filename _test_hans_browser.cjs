@@ -7,19 +7,22 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ORIGIN = 'https://hans-choice.test';
+// The project's local static server (DN.isLocalStaticHost): routes there carry
+// .html and directory indexes are index.html files.
+const LOCAL = 'http://localhost:4317';
 const ARTICLE = '/blog/psoriasis-overview';
 const MIRROR = '/zh-hans' + ARTICLE;
 
 function serve(context, root) {
   return context.route('**/*', route => {
     const request = route.request(), url = new URL(request.url());
-    if (url.origin !== ORIGIN || request.method() !== 'GET') return route.abort();
+    if ((url.origin !== ORIGIN && url.origin !== LOCAL) || request.method() !== 'GET') return route.abort();
     let name = decodeURIComponent(url.pathname).slice(1);
     if (!name) name = 'index.html';
-    else if (['zh-hans', 'blog', 'zh-hans/blog', 'exam'].includes(name)) name += '/index.html';
+    else if (['zh-hans', 'blog', 'zh-hans/blog', 'exam', 'en', 'en/blog'].includes(name)) name += '/index.html';
     else if (!path.extname(name)) name += '.html';
     if (name.includes('\\') || name.split('/').some(part => part.startsWith('.')) ||
-        !/^(?:zh-hans\/|blog\/|exam\/|assets\/|data\/|index\.html$)/.test(name) ||
+        !/^(?:zh-hans\/|blog\/|exam\/|en\/|assets\/|data\/|(?:index|support)\.html$)/.test(name) ||
         name === 'assets/inline/analytics-loader.js') return route.abort();
     const file = path.resolve(root, name);
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
@@ -111,6 +114,114 @@ module.exports = async function checkHansChoice(browser) {
     await langReady(page);
     assert.equal(await page.locator('#langToggle').inputValue(), 'hans');
     rows.push('exam client view');
+  });
+
+  // 6. Mirror pages: the generated text is never converted again, and text a
+  //    page script inserts is converted once, without feeding back into the
+  //    observer (A酸 -> 维A酸 must not grow into 维维A酸).
+  const watched = page => page.waitForFunction(() => window.DNHans && window.DNHansWatch && !window.DNHansWatch.mo);
+  // Every generated CJK text of <main> is still on the page verbatim.
+  async function assertStaticTextKept(page) {
+    const missing = await page.evaluate(async () => {
+      const html = await (await fetch(location.href)).text();
+      const served = Array.from(new DOMParser().parseFromString(html, 'text/html').querySelectorAll('main *'))
+        .filter(el => !el.children.length && /[\u3400-\u9fff]/.test(el.textContent)).map(el => el.textContent);
+      const live = document.querySelector('main').textContent;
+      return { total: served.length, missing: served.filter(text => !live.includes(text)) };
+    });
+    assert.ok(missing.total > 50, 'fixture page has generated text');
+    assert.deepEqual(missing.missing, [], 'generated text changed in the browser');
+  }
+  await withContext(browser, {}, null, async page => {
+    await page.goto(ORIGIN + '/zh-hans/blog/photodynamic-therapy-overview', { waitUntil: 'load' });
+    await langReady(page);
+    await watched(page);
+    await assertStaticTextKept(page);
+    const live = await page.evaluate(() => document.querySelector('main').textContent);
+    assert.ok(live.includes('显著') && !live.includes('显着'), '显著 is not converted again');
+  });
+  await withContext(browser, {}, null, async page => {
+    await page.goto(ORIGIN + '/zh-hans/blog/topical-acids-patient', { waitUntil: 'load' });
+    await langReady(page);
+    await watched(page);
+    await assertStaticTextKept(page);
+    assert.ok(!(await page.evaluate(() => document.body.textContent.includes('维维A酸'))));
+    await page.evaluate(() => {
+      const p = document.createElement('p');
+      p.id = 'dn-hans-probe';
+      p.title = '外用A酸';
+      p.textContent = '外用A酸效果顯著';
+      document.querySelector('main').appendChild(p);
+    });
+    const probe = page.locator('#dn-hans-probe');
+    await page.waitForFunction(() => document.getElementById('dn-hans-probe').textContent === '外用维A酸效果显著');
+    await page.waitForTimeout(300);
+    assert.equal(await probe.textContent(), '外用维A酸效果显著');
+    assert.equal(await probe.getAttribute('title'), '外用维A酸');
+    await page.evaluate(() => { document.getElementById('dn-hans-probe').firstChild.nodeValue = '口服A酸與外用A酸'; });
+    await page.waitForFunction(() => document.getElementById('dn-hans-probe').textContent === '口服A酸与外用维A酸');
+    await page.waitForTimeout(300);
+    assert.equal(await probe.textContent(), '口服A酸与外用维A酸');
+    rows.push('mirror text stable, inserted text converted once');
+  });
+
+  // 7. The article hub on the mirror finds an article by its Simplified name.
+  await withContext(browser, {}, null, async page => {
+    await page.goto(ORIGIN + '/zh-hans/blog', { waitUntil: 'load' });
+    await langReady(page);
+    const input = page.locator('#dn-search-input');
+    await input.waitFor({ state: 'visible' });
+    await input.fill('银屑病');
+    await page.locator('a.article-list-item[href*="psoriasis-overview"]').first().waitFor({ state: 'visible' });
+    rows.push('hub search in Simplified');
+  });
+
+  // 8. On an English page the suggestion's "stay" button keeps English and
+  //    says so; 9. switching to 简体 maps the English section id.
+  await withContext(browser, { locale: 'zh-CN' }, null, async page => {
+    await page.goto(ORIGIN + '/en/about', { waitUntil: 'load' });
+    await langReady(page);
+    await page.mouse.wheel(0, 400);
+    const bar = page.locator('#dn-lang-suggest');
+    await bar.waitFor({ state: 'visible' });
+    const stay = bar.locator('button').nth(1);
+    assert.equal(await stay.textContent(), 'Stay in English');
+    assert.equal(await stay.getAttribute('lang'), 'en');
+    await stay.click();
+    assert.equal(await page.evaluate(() => localStorage.getItem('dn_lang_choice')), 'en');
+    rows.push('stay label on English page');
+  });
+  await withContext(browser, {}, null, async page => {
+    await page.goto(ORIGIN + '/en/blog/hairloss-myths#m1-en', { waitUntil: 'load' });
+    await langReady(page);
+    await page.locator('#langToggle').selectOption('hans');
+    await page.waitForURL(u => u.pathname === '/zh-hans/blog/hairloss-myths');
+    assert.equal(new URL(page.url()).hash, '#m1');
+    rows.push('English fragment mapped');
+  });
+
+  // 10. /support has no DN.initBlog but still offers its zh-Hans mirror.
+  await withContext(browser, { locale: 'zh-CN' }, null, async page => {
+    await page.goto(ORIGIN + '/support', { waitUntil: 'load' });
+    await langReady(page);
+    await page.mouse.wheel(0, 400);
+    const bar = page.locator('#dn-lang-suggest');
+    await bar.waitFor({ state: 'visible' });
+    await bar.locator('button').first().click();
+    await page.waitForURL(u => u.pathname === '/zh-hans/support');
+    rows.push('support page suggestion');
+  });
+
+  // 11. Local static server: the blog index switches to its index.html file.
+  await withContext(browser, {}, null, async page => {
+    await page.goto(LOCAL + '/zh-hans/blog/index.html', { waitUntil: 'load' });
+    await langReady(page);
+    await page.locator('#langToggle').selectOption('zh');
+    await page.waitForURL(u => u.pathname === '/blog/index.html');
+    await langReady(page);
+    await page.locator('#langToggle').selectOption('hans');
+    await page.waitForURL(u => u.pathname === '/zh-hans/blog/index.html');
+    rows.push('local blog index paths');
   });
 
   return { cases: rows.length, rows };
