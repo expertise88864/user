@@ -1,6 +1,6 @@
 // zh-Hant (Taiwan) -> zh-Hans conversion core, shared by the build-time
 // mirror generator (_hans_convert.mjs) and the browser bundle
-// (assets/hans/hans-runtime.mjs -> assets/hans/hans.bundle.js).
+// (_hans_runtime.mjs -> assets/hans/hans.bundle.js).
 //
 // DECISIONS D-24: the base conversion is OpenCC script-only (Taiwan variants
 // -> OpenCC standard -> mainland simplified characters). OpenCC's TWPhrases
