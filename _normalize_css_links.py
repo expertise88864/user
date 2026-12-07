@@ -178,7 +178,7 @@ def normalize_file(path: str, fixed_points: FixedPoints | None = None) -> bool:
 
 
 JS_LOADER_RE = re.compile(
-    r"(/blog/blog-(?:shared|support|hub|article-reading|diagrams|calculators|article-visuals|article-footer|search)\.min\.js\?v=)(\d+)"
+    r"(/blog/blog-(?:shared|support|hub|article-reading|diagrams|calculators|article-visuals|article-footer|search|lang)\.min\.js\?v=)(\d+)"
 )
 
 

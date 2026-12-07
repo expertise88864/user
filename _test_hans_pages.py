@@ -86,10 +86,10 @@ class ConvertDocumentTests(unittest.TestCase):
 
 
 class RuntimeRouteTests(unittest.TestCase):
-    """blog-shared.js hansPathFor() must agree with the generated mirror."""
+    """blog-lang.js hansPathFor() must agree with the generated mirror."""
 
     def setUp(self) -> None:
-        js = (ROOT / 'blog' / 'blog-shared.js').read_text(encoding='utf-8')
+        js = (ROOT / 'blog' / 'blog-lang.js').read_text(encoding='utf-8')
         m = re.search(r'DN.hansPathFor = function[\s\S]*?if \(!/(.+?)/\.test\(clean\)\)', js)
         self.assertIsNotNone(m, 'hansPathFor route pattern not found')
         self.pattern = re.compile(m.group(1).replace(r'\/', '/'))
@@ -116,6 +116,22 @@ class CitationScriptOnlyTests(unittest.TestCase):
         self.assertEqual(out, '<p>F1</p><ol data-hans-script class="references"><li>S1<ol><li>S2</li></ol></li></ol><p>F2</p>'
                               '<script type="application/ld+json">{"@graph":[{"@type":"ScholarlyArticle","name":"S1"},'
                               '{"@type":"MedicalCondition","name":"F2"}]}</script>')
+
+
+class SharedEntityTests(unittest.TestCase):
+    def test_person_and_site_entities_keep_their_zh_hant_strings(self) -> None:
+        conv = gen.Collector()
+        src = ('<script type="application/ld+json">{"@graph":['
+               '{"@type":"Physician","@id":"https://chendermatologist.com/about#physician","name":"陳翊嘉 醫師"},'
+               '{"@type":"WebSite","@id":"https://chendermatologist.com/#website","name":"皮膚科衛教筆記"},'
+               '{"@type":"MedicalWebPage","name":"乾癬"}]}</script>')
+        gen.convert_document(src, conv)
+        self.assertEqual(conv.pending, {'full': {'乾癬'}, 'script': set()})
+        conv.table = {'full': {'乾癬': '银屑病'}, 'script': {}}
+        out = gen.convert_document(src, conv)
+        self.assertIn('"name":"陳翊嘉 醫師"', out)
+        self.assertIn('"name":"皮膚科衛教筆記"', out)
+        self.assertIn('"name":"银屑病"', out)
 
 
 class GeneratedOutputTests(unittest.TestCase):
