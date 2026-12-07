@@ -72,7 +72,8 @@ def zh_pages() -> list[Path]:
             continue
         src = path.read_text(encoding="utf-8", errors="replace")
         m = re.search(r'<html\b[^>]*lang="([^"]*)"', src, re.I)
-        if m and m.group(1).lower().startswith("zh"):
+        # The generated zh-Hans mirror (D-24, /zh-hans/) is Simplified on purpose.
+        if m and m.group(1).lower().startswith("zh") and not m.group(1).lower().startswith("zh-hans"):
             out.append(path)
     return out
 

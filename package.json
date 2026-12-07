@@ -46,6 +46,7 @@
     "parse5": "8.0.1",
     "pagefind": "1.5.2",
     "esbuild": "0.28.2",
+    "opencc-js": "1.4.2",
     "prosemirror-commands": "1.7.2",
     "prosemirror-history": "1.5.1",
     "prosemirror-keymap": "1.2.3",

@@ -63,6 +63,7 @@ zh-Hant 為源頭、`/en/` 鏡像為生成物。~53 篇文章 + ~130 支根目�
 4. **生成物不手改**。哪些是生成物、改了源頭要跑什麼:見 PIPELINE.md。
    通則:`en/**`、`sitemap.xml`、feeds、`llms-full.txt`、`ai/*.json`、`.well-known/ai.txt`、
    `robots.txt`、`*.min.js`、pagefind/、`exam/**`（除 `exam/exam.js`；由 `_gen_exam.py` 從 `data/exam/` 產生）
+   `zh-hans/**` 與 `assets/hans/hans.bundle.js`（D-24；由 `_gen_hans_pages.py`／`_build_hans.mjs` 從繁中頁與 `data/zh-hans/terms.json` 產生；術語表改動需醫師核可）
    都是生成物 → 改對應的 `_normalize_*/_gen_*` 源頭再重跑。
 5. **push 前必過品質閘**:`python _run_quality.py check` 必須 exit 0(跑完整套 CHECK_STEPS 驗證器)。
    只動 1-2 檔時可先跑對應單一 `_check_*.py` 快篩,但 push 前仍跑完整 gate。
