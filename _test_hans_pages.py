@@ -1,0 +1,133 @@
+"""Tests for the zh-Hans mirror generator and routes (DECISIONS D-24)."""
+from __future__ import annotations
+
+import re
+import unittest
+
+import _gen_hans_pages as gen
+from _hans_routes import (HANS_DIR, ROOT, has_hans_mirror, hans_file_for, hans_route_for,
+                          mirrored_routes, source_files, unpublished_slugs, zh_route_for_file)
+
+
+class RouteTests(unittest.TestCase):
+    def test_route_mapping(self) -> None:
+        self.assertEqual(hans_route_for('/'), '/zh-hans')
+        self.assertEqual(hans_route_for('/blog/psoriasis-overview'), '/zh-hans/blog/psoriasis-overview')
+        self.assertEqual(hans_file_for('/'), ROOT / HANS_DIR / 'index.html')
+        self.assertEqual(hans_file_for('/blog'), ROOT / HANS_DIR / 'blog' / 'index.html')
+
+    def test_mirror_excludes_private_and_unpublished_pages(self) -> None:
+        routes = mirrored_routes()
+        for private in ('/admin', '/dashboard', '/notes', '/404', '/offline', '/reset-sw'):
+            self.assertNotIn(private, routes)
+        for slug in unpublished_slugs():
+            self.assertNotIn('/blog/' + slug, routes)
+        self.assertFalse(any(route.startswith(('/exam', '/en')) for route in routes))
+        self.assertTrue(has_hans_mirror('/'))
+
+    def test_every_source_has_a_generated_page(self) -> None:
+        for path in source_files():
+            route = zh_route_for_file(path)
+            self.assertTrue(hans_file_for(route).is_file(), route)
+
+
+class FinishPageTests(unittest.TestCase):
+    PAGE = (
+        '<!DOCTYPE html><html lang="zh-Hant-TW"><head>'
+        '<link rel="canonical" href="https://chendermatologist.com/blog/psoriasis-overview" />'
+        '<meta property="og:url" content="https://chendermatologist.com/blog/psoriasis-overview">'
+        '<meta property="og:locale" content="zh_TW">'
+        '<link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/blog/psoriasis-overview" />'
+        '<script type="application/ld+json">{"@id":"https://chendermatologist.com/blog/psoriasis-overview#article",'
+        '"author":{"@id":"https://chendermatologist.com/about#physician"},'
+        '"isPartOf":{"@id":"https://chendermatologist.com/#website"},"inLanguage":"zh-Hant-TW"}</script>'
+        '</head><body><select><option value="zh">中文</option><option value="en">EN</option></select>'
+        '<main id="main-content"><a href="/blog/psoriasis-overview#faq">a</a>'
+        '<a href="/exam/ch1">exam</a><a href="https://example.com/">ext</a></main></body></html>'
+    )
+
+    def setUp(self) -> None:
+        self.out = gen.finish_page(self.PAGE, '/blog/psoriasis-overview')
+
+    def test_language_and_canonical(self) -> None:
+        self.assertIn('<html lang="zh-Hans"', self.out)
+        self.assertIn('<link rel="canonical" href="https://chendermatologist.com/zh-hans/blog/psoriasis-overview" />', self.out)
+        self.assertIn('content="https://chendermatologist.com/zh-hans/blog/psoriasis-overview"', self.out)
+        self.assertIn('content="zh_CN"', self.out)
+        # hreflang declarations keep pointing at the zh-Hant original.
+        self.assertIn('hreflang="zh-Hant" href="https://chendermatologist.com/blog/psoriasis-overview"', self.out)
+
+    def test_jsonld_keeps_global_entities_shared(self) -> None:
+        self.assertIn('"https://chendermatologist.com/zh-hans/blog/psoriasis-overview#article"', self.out)
+        self.assertIn('"https://chendermatologist.com/about#physician"', self.out)
+        self.assertIn('"https://chendermatologist.com/#website"', self.out)
+        self.assertIn('"inLanguage":"zh-Hans"', self.out)
+
+    def test_links_notice_and_toggle(self) -> None:
+        self.assertIn('href="/zh-hans/blog/psoriasis-overview#faq"', self.out)
+        self.assertIn('href="/exam/ch1"', self.out)
+        self.assertIn('href="https://example.com/"', self.out)
+        self.assertIn('<option value="hans" selected>简体</option>', self.out)
+        self.assertIn('id="dn-hans-notice-hant" href="/blog/psoriasis-overview" lang="zh-Hant"', self.out)
+        self.assertEqual(self.out.count('id="dn-hans-notice"'), 1)
+
+
+class ConvertDocumentTests(unittest.TestCase):
+    def test_scripts_urls_and_comments_are_untouched(self) -> None:
+        conv = gen.Collector()
+        src = ('<!-- 乾癬 --><p title="乾癬">乾癬</p><a href="/乾癬">x</a>'
+               '<script>var a="乾癬";</script><script type="application/ld+json">{"name":"乾癬"}</script>')
+        gen.convert_document(src, conv)
+        self.assertEqual(conv.pending, {'full': {'乾癬'}, 'script': set()})
+        conv.table = {'full': {'乾癬': '银屑病'}, 'script': {}}
+        out = gen.convert_document(src, conv)
+        self.assertEqual(out, '<!-- 乾癬 --><p title="银屑病">银屑病</p><a href="/乾癬">x</a>'
+                              '<script>var a="乾癬";</script><script type="application/ld+json">{"name":"银屑病"}</script>')
+
+
+class RuntimeRouteTests(unittest.TestCase):
+    """blog-shared.js hansPathFor() must agree with the generated mirror."""
+
+    def setUp(self) -> None:
+        js = (ROOT / 'blog' / 'blog-shared.js').read_text(encoding='utf-8')
+        m = re.search(r'DN.hansPathFor = function[\s\S]*?if \(!/(.+?)/\.test\(clean\)\)', js)
+        self.assertIsNotNone(m, 'hansPathFor route pattern not found')
+        self.pattern = re.compile(m.group(1).replace(r'\/', '/'))
+
+    def test_every_mirrored_route_is_recognized(self) -> None:
+        for route in mirrored_routes():
+            self.assertTrue(self.pattern.match(route), route)
+
+    def test_unmirrored_sections_are_not_rewritten(self) -> None:
+        for route in ('/exam', '/exam/ch1', '/notes', '/dashboard', '/admin', '/en', '/en/blog/acne-overview', '/404'):
+            self.assertIsNone(self.pattern.match(route), route)
+
+
+class CitationScriptOnlyTests(unittest.TestCase):
+    def test_reference_list_and_citation_jsonld_skip_the_term_table(self) -> None:
+        conv = gen.Collector()
+        src = ('<p>乾癬</p><ol class="references"><li>乾癬共識<ol><li>乾癬</li></ol></li></ol><p>乾癬治療</p>'
+               '<script type="application/ld+json">{"@graph":[{"@type":"ScholarlyArticle","name":"乾癬共識"},'
+               '{"@type":"MedicalCondition","name":"乾癬治療"}]}</script>')
+        gen.convert_document(src, conv)
+        self.assertEqual(conv.pending, {'full': {'乾癬', '乾癬治療'}, 'script': {'乾癬共識', '乾癬'}})
+        conv.table = {'full': {'乾癬': 'F1', '乾癬治療': 'F2'}, 'script': {'乾癬共識': 'S1', '乾癬': 'S2'}}
+        out = gen.convert_document(src, conv)
+        self.assertEqual(out, '<p>F1</p><ol data-hans-script class="references"><li>S1<ol><li>S2</li></ol></li></ol><p>F2</p>'
+                              '<script type="application/ld+json">{"@graph":[{"@type":"ScholarlyArticle","name":"S1"},'
+                              '{"@type":"MedicalCondition","name":"F2"}]}</script>')
+
+
+class GeneratedOutputTests(unittest.TestCase):
+    def test_generated_pages_are_marked_simplified(self) -> None:
+        pages = sorted((ROOT / HANS_DIR).rglob('*.html'))
+        self.assertTrue(pages)
+        for page in pages:
+            text = page.read_text(encoding='utf-8')
+            self.assertRegex(text, r'<html lang="zh-Hans"', page.name)
+            self.assertEqual(len(re.findall(r'<link rel="canonical"', text)), 1, page.name)
+            self.assertIn('id="dn-hans-notice"', text, page.name)
+
+
+if __name__ == '__main__':
+    unittest.main()
