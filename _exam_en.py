@@ -187,7 +187,7 @@ def cmd_extract(args) -> int:
         out[k] = zh
     text = json.dumps(out, ensure_ascii=False, indent=1)
     if args.out:
-        Path(args.out).write_text(text + "\n", encoding="utf-8")
+        Path(args.out).write_text(text + "\n", encoding="utf-8", newline="\n")
         print(f"{len(out)} records -> {args.out}")
     else:
         print(text)
@@ -219,7 +219,7 @@ def cmd_merge(args) -> int:
     order = list(recs)
     ov = {k: ov[k] for k in order if k in ov}
     EN.mkdir(parents=True, exist_ok=True)
-    (EN / f"{args.unit}.json").write_text(json.dumps(ov, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (EN / f"{args.unit}.json").write_text(json.dumps(ov, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"merged {n} records into data/exam/en/{args.unit}.json")
     for b in bad:
         print("  !", b)
