@@ -111,8 +111,11 @@ class PendingRenderTest(unittest.TestCase):
                              (g.slide_compare_section(pats["tables"]), f'id="cmp-{tid}"')):
             block = html.split(anchor, 1)[1].split('class="sl-pat-h3"', 1)[0]
             self.assertIn("ex-en-pending", block)
-            self.assertIn('lang="zh-Hant"', block)
             self.assertEqual(html.count("ex-en-pending"), 1)
+            # Only the Chinese text is marked zh-Hant: not the table, its English headers or names.
+            self.assertNotRegex(block, r'<(?:div|table|thead|th)[^>]*lang="zh-Hant"')
+            self.assertRegex(block, r'<td lang="zh-Hant">')
+            self.assertNotRegex(block, r'<td>')
 
     def test_time_machine_entry(self):
         g = self.g
@@ -121,9 +124,12 @@ class PendingRenderTest(unittest.TestCase):
         q = next(r for r in units["questions"].values() if r["id"] == qid)
         data = {"questions": [q], "tags": {qid: {"fitz": []}}, "explanations": {},
                 "timemachine": {qid: units["timemachine"][qid]}}
-        self.assertNotIn("pending", g.client_data(data)["questions"][0])
+        row = g.client_data(data)["questions"][0]
+        self.assertFalse({"pending", "expl_pending", "tm_pending"} & set(row))
         g.EN_PENDING["timemachine"].add(qid)
-        self.assertTrue(g.client_data(data)["questions"][0]["pending"])
+        row = g.client_data(data)["questions"][0]
+        # Only the time-machine block is Chinese: the question itself is not marked.
+        self.assertEqual({"pending", "expl_pending", "tm_pending"} & set(row), {"tm_pending"})
 
 
 class PagesTest(unittest.TestCase):
