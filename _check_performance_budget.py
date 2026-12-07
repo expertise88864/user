@@ -135,6 +135,7 @@ def main() -> int:
             "blog-article-visuals",
             "blog-article-footer",
             "blog-search",
+            "blog-lang",
         ):
             if f"'/blog/{bundle}.min.js'" in sw_src or f'"/blog/{bundle}.min.js"' in sw_src:
                 errors.append(f"sw.js: {bundle}.min.js should be runtime-cached on demand, not precached during install")

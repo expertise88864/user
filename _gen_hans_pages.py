@@ -8,7 +8,7 @@ DECISIONS D-24 (owner's choice 2026-12-07):
     inherits every head/schema/navigation normalization.
   * Conversion = OpenCC script conversion (Taiwan -> mainland characters, no
     OpenCC vocabulary dictionary) + the physician-approved term table in
-    data/zh-hans/terms.json. See assets/hans/hans-core.mjs.
+    data/zh-hans/terms.json. See _hans_core.mjs.
   * The mirror is independently indexable: self canonical, hreflang
     zh-Hant / zh-Hant-TW / zh-Hans / x-default (x-default stays zh-Hant), and
     sitemap entries (_gen_feeds.py). /en keeps D-17 unchanged.
@@ -129,23 +129,34 @@ def convert_attrs(tag: str, conv: Collector, mode: str = 'full') -> str:
 CITATION_TYPES = {'ScholarlyArticle'}
 
 
-def citation_strings(body: str) -> set[str]:
-    """Every string inside a cited-work object of one JSON-LD block."""
+PERSON_TYPES = {'Person', 'Physician'}
+
+
+def jsonld_string_modes(body: str) -> tuple[set[str], set[str]]:
+    """Strings of one JSON-LD block that skip the full conversion.
+
+    Returns (cited, kept): every string inside a cited-work object converts
+    script-only; every string of a shared site entity (/about#physician,
+    /#website …, the same @id on both language versions) or of a person stays
+    exactly as in zh-Hant, because a person's name is not localized and both
+    versions must describe one entity (_audit_jsonld.py checks the name).
+    """
     try:
         data = json.loads(body)
     except ValueError:
-        return set()
-    found: set[str] = set()
+        return set(), set()
+    cited: set[str] = set()
+    kept: set[str] = set()
 
-    def strings(node: object) -> None:
+    def strings(node: object, found: set[str]) -> None:
         if isinstance(node, str):
             found.add(node)
         elif isinstance(node, list):
             for item in node:
-                strings(item)
+                strings(item, found)
         elif isinstance(node, dict):
             for item in node.values():
-                strings(item)
+                strings(item, found)
 
     def walk(node: object) -> None:
         if isinstance(node, list):
@@ -154,18 +165,23 @@ def citation_strings(body: str) -> set[str]:
         elif isinstance(node, dict):
             types = node.get('@type')
             types = set(types) if isinstance(types, list) else {types}
-            if types & CITATION_TYPES:
-                strings(node)
+            node_id = node.get('@id')
+            shared = isinstance(node_id, str) and node_id.startswith(DOMAIN) and any(
+                node_id.endswith(fragment) for fragment in GLOBAL_ENTITY_FRAGMENTS)
+            if shared or types & PERSON_TYPES:
+                strings(node, kept)
+            elif types & CITATION_TYPES:
+                strings(node, cited)
             else:
                 for item in node.values():
                     walk(item)
 
     walk(data)
-    return found
+    return cited, kept
 
 
 def convert_jsonld(body: str, conv: Collector) -> str:
-    cited = citation_strings(body)
+    cited, kept = jsonld_string_modes(body)
 
     def patch(m: re.Match[str]) -> str:
         value = m.group(1)
@@ -175,6 +191,8 @@ def convert_jsonld(body: str, conv: Collector) -> str:
             decoded = json.loads('"' + value + '"')
         except ValueError:
             decoded = None
+        if decoded in kept:
+            return m.group(0)
         return '"' + conv(value, 'script' if decoded in cited else 'full') + '"'
 
     return JSON_STRING_RE.sub(patch, body)

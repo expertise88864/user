@@ -1,6 +1,7 @@
 // zh-Hans mirror and language choice in a real browser (DECISIONS D-24):
 // the #dn-lang-pref head redirect, the first-visit suggestion bar, the
-// language menu and the client-side Simplified view on the exam section.
+// language menu (blog/blog-lang.js) and the client-side Simplified view on
+// the exam section.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -32,6 +33,8 @@ function serve(context, root) {
   });
 }
 
+const langReady = page => page.waitForFunction(() => window.DN && window.DN.langReady === true);
+
 async function withContext(browser, options, init, fn) {
   const context = await browser.newContext({ serviceWorkers: 'block', reducedMotion: 'reduce', ...options });
   try {
@@ -55,6 +58,7 @@ module.exports = async function checkHansChoice(browser) {
     assert.equal(url.search, '?from=x');
     assert.equal(url.hash, '#overview');
     assert.equal(await page.locator('html').getAttribute('lang'), 'zh-Hans');
+    await langReady(page);
     assert.equal(await page.locator('#langToggle').inputValue(), 'hans');
     // ... and the notice's link back to the original is not redirected again.
     await page.locator('#dn-hans-notice-hant').click();
@@ -76,7 +80,7 @@ module.exports = async function checkHansChoice(browser) {
   await withContext(browser, { locale: 'zh-CN' }, null, async page => {
     await page.goto(ORIGIN + ARTICLE, { waitUntil: 'load' });
     assert.equal(new URL(page.url()).pathname, ARTICLE, 'no choice, no redirect');
-    await page.waitForTimeout(300);
+    await langReady(page);
     assert.equal(await page.locator('#dn-lang-suggest').count(), 0, 'no bar before interaction');
     await page.mouse.wheel(0, 400);
     const bar = page.locator('#dn-lang-suggest');
@@ -90,6 +94,7 @@ module.exports = async function checkHansChoice(browser) {
   // 4. Language menu on the mirror returns to 繁體 and stores that choice.
   await withContext(browser, {}, null, async page => {
     await page.goto(ORIGIN + MIRROR, { waitUntil: 'load' });
+    await langReady(page);
     await page.locator('#langToggle').selectOption('zh');
     await page.waitForURL(u => u.pathname === ARTICLE);
     assert.equal(await page.evaluate(() => localStorage.getItem('dn_lang_choice')), 'zh');
@@ -103,6 +108,7 @@ module.exports = async function checkHansChoice(browser) {
     await page.waitForFunction(() => document.documentElement.lang === 'zh-Hans' && !!window.DNHans);
     const title = await page.title();
     assert.ok(/皮肤科/.test(title) && !/皮膚/.test(title), 'exam title is converted: ' + title);
+    await langReady(page);
     assert.equal(await page.locator('#langToggle').inputValue(), 'hans');
     rows.push('exam client view');
   });
