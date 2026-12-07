@@ -1,0 +1,92 @@
+{
+ "101-04": {
+  "_src": "e4257d50e9c3",
+  "then": "The ROC year 101 (2012) exam treated \"onset before age 2\" as a poor prognostic factor (④) in Langerhans cell histiocytosis (LCH), with official answer B (②④). This is the old risk stratification: the Histiocyte Society LCH-II trial (1996–2001) still defined the high-risk group by \"under 2 years\" or risk organ involvement.",
+  "now": "The Histiocyte Society states that in the multivariate analysis of LCH-II, age under 2 years at diagnosis had no prognostic significance, and the high-risk group need only be defined by risk organ involvement; in LCH-II, all patients under 2 years without risk organ involvement survived. From LCH-III on, stratification is by risk organ involvement alone. The risk organs listed in the 2013 guidelines are the hematopoietic system, spleen and liver; only patients with risk organ involvement are at risk of death, and those with a poor treatment response have an especially poor prognosis.",
+  "changed": "From April 2001, when the LCH-III trial began enrolling patients (risk stratification revised on the basis of the LCH-II results).",
+  "answer_impact.note": "Under the current risk stratification, ④ is no longer a poor prognostic factor, and B is no longer correct. The 2013 guidelines judge prognosis by risk organ involvement and treatment response, and neither ① (granulomatous reaction) nor ③ (diabetes insipidus) is among them; regardless of whether ② holds, none of the five options is a correct combination, so this question would have no correct answer.",
+  "sources.0.title": "Histiocyte Society – LCH-II (1996-2001) (archived by the Wayback Machine on 2025-03-15; the original page now returns 404)"
+ },
+ "104-25": {
+  "_src": "43794bfd825d",
+  "then": "ROC year 104 (2015) exam, option A (treated as correct per the official answer): live vaccines are not recommended within three months after high-dose oral steroids for more than two weeks, the same as the 1993/1994 ACIP versions (\"at least 3 months\").",
+  "now": "Current US Centers for Disease Control and Prevention (CDC) / Advisory Committee on Immunization Practices (ACIP) recommendation: after high-dose systemic steroids for 14 days or more, wait at least 1 month after stopping before giving a live virus vaccine. Some review articles (Liu 2013) still state at least 3 months.",
+  "changed": "Since the 2002 ACIP/AAFP general recommendations, changed from 3 months to 1 month after stopping.",
+  "answer_impact.note": "The three months in A is merely more conservative than the current recommendation; the question asks for the false statement, so the official answer D (triamcinolone has a short half-life) is unaffected."
+ },
+ "104-42": {
+  "_src": "f6dde4f08f72",
+  "then": "ROC year 104 (2015) exam, statement ③ (treated as correct per the official answer): after a needlestick with blood from an HIV patient, \"at least two\" antiretroviral drugs are required as postexposure prophylaxis (PEP). The 2013 US Public Health Service (USPHS) edition no longer determined the number of drugs by exposure severity (previously two drugs could be used for low-risk exposures) and instead used 3 (or more) drugs for all occupational HIV exposures, for 4 weeks.",
+  "now": "USPHS 2025 update: PEP is still taken for 28 days; the preferred regimen is a three-drug regimen of an integrase strand transfer inhibitor plus two nucleoside reverse transcriptase inhibitors, and the guideline notes there are no efficacy data for two-drug regimens in PEP. New: when the source patient has an undetectable viral load, shared clinical decision-making may be used to decide not to start PEP or to stop it early.",
+  "changed": "Since the 2013 USPHS update, always 3 or more drugs; the September 2025 USPHS update revised the preferred regimen and added shared decision-making for sources with an undetectable viral load.",
+  "answer_impact.note": "The current regimen is still three drugs, which is consistent with \"at least two\"; the stem does not mention the source patient's viral load, so PEP is still generally recommended, ③ holds, and answer E is unchanged."
+ },
+ "105-16": {
+  "_src": "4988949107fd",
+  "then": "The ROC year 105 (2016) exam treated ③ \"immunostaining is CD34-, vimentin-, factor XIIIa-positive\" as correct, with official answer A (①③). The textbooks (McKee 5e p.1743, Fitzpatrick 9e p.36) state that DFSP tumor cells are CD34-positive and factor XIIIa-negative, which is inconsistent with the factor XIIIa positivity in ③.",
+  "now": "Abenoza and Lillemoe 1993: most DFSP have few or no factor XIIIa-reactive cells. Goldblum and Tuthill 1997: factor XIIIa staining was seen in 18 of 24 DFSP (75%), but the scores were low (mean 1.3/5, versus 4.1/5 for dermatofibroma), and in most cases the positive cells were thought to be entrapped non-neoplastic dermal dendrocytes; the authors caution that DFSP may have a few factor XIIIa-positive cells. Jozwik 2024 review: DFSP tumor cells are typically strongly CD34-positive and factor XIIIa-negative. None of these papers' abstracts (full text for Jozwik 2024) mentions vimentin.",
+  "changed": "The concept has not changed: Abenoza 1993 had already found that most DFSP have few or no factor XIIIa-reactive cells, and Goldblum 1997 considered the positive cells in DFSP mostly non-neoplastic (both predate this exam); the 2024 review still describes DFSP tumor cells as factor XIIIa-negative.",
+  "answer_impact.note": "With respect to the tumor cells, ③ does not hold. According to the textbooks, ② (may present as an atrophic plaque) and ④ (rarely metastasizes) are still false, leaving only ①, but no option is ① alone (A ①③, B ②④, C ①②③, D ④, E ①②③④ all contain false statements), so this question would have no correct answer. ③ would hold only barely if the entrapped non-neoplastic factor XIIIa-positive cells within the DFSP were also counted."
+ },
+ "106-23": {
+  "_src": "5edcedfc53c5",
+  "then": "ROC year 106 (2017) exam, option B (treated as correct per the official answer) follows the 4-stage pressure ulcer classification, and option C is the false statement that \"gauze is better than hydrocolloid\".",
+  "now": "The National Pressure Ulcer Advisory Panel (NPUAP) revised its terminology in 2016: the term became pressure injury, staging changed from Roman to Arabic numerals, and \"suspected\" was deleted from the name Deep Tissue Pressure Injury. The 2017 Cochrane network meta-analysis found the certainty of evidence to be low or very low, so it cannot determine which dressing or topical agent best promotes pressure ulcer healing, and it is also unclear whether most treatments are better than saline gauze; for hydrocolloid dressings versus saline gauze, the evidence was of very low certainty, and it cannot be determined whether healing rates differ.",
+  "changed": "Since the NPUAP's 2016 staging revision; for dressing evidence, see the 2017 Cochrane review.",
+  "answer_impact.note": "No systematic study shows that gauze is more helpful, so C is wrong under both the old and new concepts and answer C is unchanged; B involves only a change in staging names and numeral style."
+ },
+ "106-24": {
+  "_src": "b99b07b51bf3",
+  "then": "ROC year 106 (2017) exam, following the old Fitzpatrick evidence-based chapter and OCEBM 2009 grading: expert opinion without explicit critical appraisal is the lowest, level 5, so ④ \"expert opinion is Level 1\" is false.",
+  "now": "The 2011 version of the Oxford Centre for Evidence-Based Medicine (OCEBM) simplified 1a/1b/1c into a single level 1; for treatment benefit, level 1 is a systematic review of randomized trials or n-of-1 trials, and level 5 became mechanism-based reasoning, so expert opinion no longer appears as a level in the table.",
+  "changed": "Since the 2011 revision of the OCEBM Levels of Evidence.",
+  "answer_impact.note": "Expert opinion cannot be Level 1 in either the old or the new version, so ④ is still false and answer D is unchanged.",
+  "sources.1.title": "OCEBM Levels of Evidence Working Group. The Oxford 2011 Levels of Evidence (table PDF, obtained via Wayback)"
+ },
+ "106-44": {
+  "_src": "49bdc123caaf",
+  "then": "ROC year 106 (2017) exam, option D (treated as correct per the official answer): after high-dose steroids for more than 2 weeks, live vaccines are unsuitable for at least 3 months, the same as the 1993/1994 ACIP versions.",
+  "now": "Current US Centers for Disease Control and Prevention (CDC) / Advisory Committee on Immunization Practices (ACIP) recommendation: after high-dose systemic steroids for 14 days or more, wait at least 1 month after stopping before giving a live virus vaccine. Some review articles (Liu 2013) still use 3 months.",
+  "changed": "Since the 2002 ACIP/AAFP general recommendations, changed from 3 months to 1 month after stopping.",
+  "answer_impact.note": "The three months in D is merely more conservative than the current recommendation; the question asks for the false statement, so the official answer C (even a low dose can suppress antibody production) is unaffected."
+ },
+ "107-02": {
+  "_src": "f227dfae6ec1",
+  "then": "ROC year 107 (2018) exam, option A \"the UV index has fifteen levels, and 10 and above is the dangerous range\", official answer D (all of the above), i.e. A was treated as correct. This broadly matches the old grading of the Taiwan EPA: the next-day UV index forecasts of 2000–2003 listed UVI 0~2 as minimal level, 3~4 as low level, 5~6 as moderate level, 7~9 as excessive level and 10~15 as dangerous level (five levels in all, with the index running to 15 and 10 and above being the dangerous level).",
+  "now": "The WHO 2002 Global Solar UV Index has five categories: Low (1–2), Moderate (3–5), High (6–7), Very high (8–10) and Extreme (11+), with Extreme being 11 and above with no upper limit. The Central Weather Administration's current grading follows the WHO standard: 0–2 low level, 3–5 moderate level, 6–7 high level, 8–10 excessive level, 11 and above dangerous level; an index of 10 is in the excessive level, not the dangerous level.",
+  "changed": "The EPA's December 2003 forecast still used the old grading, and by October 2007 at the latest its forecast page had changed to the same cutoffs as the WHO (0~2/3~5/6~7/8~10/11+); the exact year of the change was not found in any announcement, and lies between these two dates, both earlier than this exam. The new WHO grading was published in 2002.",
+  "answer_impact.note": "Under the current grading A does not hold; B and C have textbook support and remain correct. This is a single-answer question; D (all of the above) does not hold because A is wrong, and B and C are both correct at the same time, so under current concepts there is no unique correct answer.",
+  "sources.1.title": "Taiwan Environmental Protection Administration, next-day UV index forecast (issued on December 9 (12/9) of ROC year 92; Wayback Machine archive) (in Chinese)",
+  "sources.2.title": "Taiwan EPA air quality monitoring network, UV index forecast (October 2007; Wayback Machine archive) (in Chinese)",
+  "sources.3.title": "Central Weather Administration, UV forecast (the UV index grading follows the relevant WHO standard) (in Chinese)"
+ },
+ "107-19": {
+  "_src": "3cf8728f7970",
+  "then": "The ROC year 107 (2018) exam asked which clinical feature that can help diagnose dengue is FALSE, with official answer B (②④), i.e. ② leukopenia and ④ a rash distributed on the palms and soles were treated as unable to help diagnosis. A possible reason is that leukopenia is a laboratory value rather than a \"clinical feature\"; Fitzpatrick 9e lists leukopenia as a supportive laboratory abnormality of dengue.",
+  "now": "The recommended case classification (Figure 1.4) in the 2009 World Health Organization (WHO) dengue guidelines lists the criteria for probable dengue: living in or travel to an endemic area, fever, plus any two of the following: nausea/vomiting, rash, aches and pains, tourniquet test positive, leukopenia, any warning sign. The 2026 US Centers for Disease Control and Prevention (CDC) case definition (requiring fever or chills and no more likely alternative diagnosis) also lists leukopenia (e.g. total white cell count <5,000/mm³) and rash as clinical criteria; the suspected dengue symptoms in the Taiwan CDC's 2015 letter to physicians likewise include rash and leukopenia. As for palm and sole rash, all three documents list only rash, without specifying location, whereas Fitzpatrick states that the dengue rash often involves the palms and soles; whether ④ cannot help diagnosis cannot be determined from these sources.",
+  "changed": "The recommended classification in the new WHO 2009 guidelines (published April 2009, 4/2009) already lists leukopenia as a criterion for probable dengue, earlier than this exam.",
+  "answer_impact.note": "Under diagnostic criteria such as WHO 2009, ② can help diagnosis, so B (②④) no longer holds; ① and ③ are typical manifestations. If ④ can also help diagnosis, all four items are correct and none of the five options holds; if ④ cannot help diagnosis, the answer would be D (④). ④ cannot be determined from the available sources; only that B does not hold can be determined.",
+  "sources.2.title": "Severe dengue deaths have already appeared this year; physicians are urged to heighten vigilance, strengthen dengue case reporting and provide appropriate clinical management (Taiwan CDC letter to physicians No. 277) (in Chinese)"
+ },
+ "107-49": {
+  "_src": "6d84e3459d7c",
+  "then": "ROC year 107 (2018) exam, statement ③ (treated as correct per the official answer): serum calcidiol (25-hydroxyvitamin D) \"the currently accepted reasonable lower limit is 30 ng/mL\", i.e. the target value formerly endorsed by the Endocrine Society.",
+  "now": "2024 Endocrine Society clinical guideline: no longer endorses the 25(OH)D target of 30 ng/mL (75 nmol/L), and no longer defines vitamin D sufficiency, insufficiency and deficiency by specific 25(OH)D concentrations; it holds that there is no clear evidence defining the optimal target concentration for disease prevention, recommends against routine 25(OH)D testing in the general population, and recommends empiric supplementation for children and adolescents aged 1–18 years, adults aged 75 years and older, pregnant women, and people with high-risk prediabetes.",
+  "changed": "Since the June 2024 Endocrine Society guideline on vitamin D for disease prevention.",
+  "answer_impact.note": "Under the 2024 guideline, ③ \"accepted lower limit of 30 ng/mL\" does not hold, and E is no longer correct; ①②④ still hold according to the explanations, but no option is the combination ①②④, so this question would have no correct answer."
+ },
+ "109-15": {
+  "_src": "79baa479bc33",
+  "then": "The ROC year 109 (2020) exam asked about the recommended treatment drugs for Hansen disease, with official answer C (dapsone, clofazimine, rifampicin). The Fitzpatrick 9e (ch159) on which the question is based describes the old World Health Organization (WHO) multidrug therapy (MDT): clofazimine is used only for multibacillary (MB) disease, and paucibacillary (PB) disease receives dapsone plus rifampicin for 6 months.",
+  "now": "WHO 2018 guidelines: rifampicin, dapsone and clofazimine can be used for all patients with Hansen disease, for 6 months in PB and 12 months in MB (conditional recommendation, low-quality evidence); the guidelines explain that the change to three drugs is because there is evidence that three drugs for 6 months give better clinical outcomes than two drugs for 6 months, and reduce the effect of MB being misclassified as PB. For rifampicin resistance, at least two second-line drugs such as clarithromycin, minocycline or a quinolone are used, plus clofazimine.",
+  "changed": "Since the October 2018 WHO guidelines for the diagnosis, treatment and prevention of Hansen disease (earlier than this exam).",
+  "answer_impact.note": "What changed is whether PB adds clofazimine and the treatment duration; ①②③ are recommended drugs in both the old and new regimens; doxycycline is not among the WHO first- or second-line drugs, so ④ still does not hold, and answer C is unchanged."
+ },
+ "112-11": {
+  "_src": "b326fe5e2013",
+  "then": "ROC year 112 (2023) exam, option D, following Fitzpatrick 9e ch19: UVA causes oxidation-like mutations and T→G changes, called the UVA fingerprint mutation.",
+  "now": "The Brash 2015 meta-analysis indicates that the mutations caused by UVC, UVB, UVA and simulated sunlight are broadly similar, T→G is prominent only in hamster cells, and there is no reliable basis for attributing T→G to UVA. UVA1-induced mutations in living mouse skin are mainly C→T at dipyrimidine sites, arising from cyclobutane pyrimidine dimers (CPD) rather than oxidative damage (Ikehata 2008).",
+  "changed": "Counter-evidence appeared in the 2008 Ikehata study in living mice, and the 2015 Brash meta-analysis settled the matter.",
+  "answer_impact.note": "Under current concepts D does not hold; according to the explanations, A–C are also all false, so this question would have no correct answer."
+ }
+}

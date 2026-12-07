@@ -65,6 +65,42 @@ OTHER_BOOKS = {
     "mckee": ("McKee's Pathology of the Skin", "病理"),
     "kantor": ("Dermatologic Surgery (Kantor)", "皮膚外科"),
 }
+OTHER_BOOKS_EN = {"mckee": "Pathology", "kantor": "Dermatologic surgery"}
+
+
+def book_names(book: str) -> tuple[str, str]:
+    name, short = OTHER_BOOKS[book]
+    return name, T(short, OTHER_BOOKS_EN[book])
+
+
+# English build: records whose translation is missing or out of date with the zh
+# text, per _exam_en unit; they render in Chinese, marked (user decision 2026-12-07).
+EN_PENDING: dict[str, set[str]] = defaultdict(set)
+EN_PENDING_NOTE = ('<p class="ex-en-pending">English translation pending; '
+                   'the Chinese original is shown.</p>')
+EN_FREE_NOTE = {"官方公告此題送分": "Voided by the society: every answer scores"}
+
+
+# ---------------------------------------------------------------- language
+# The English section (/en/exam/**, DECISIONS D-25) is rendered by the same code
+# with LANG[0] == "en": T(zh, en) picks the copy, ep() the URL, and the exam data
+# is overlaid with data/exam/en/*.json (_exam_en.py). The zh-Hant output must stay
+# byte-identical whatever this module does for English.
+LANG = ["zh"]
+EN_ROOT = ROOT / "en" / "exam"
+
+
+def is_en() -> bool:
+    return LANG[0] == "en"
+
+
+def T(zh: str, en: str) -> str:
+    return en if LANG[0] == "en" else zh
+
+
+def ep(path: str) -> str:
+    """Site path of an exam page in the current language ("/exam/x" -> "/en/exam/x")."""
+    return "/en" + path if LANG[0] == "en" and (path == "/exam" or path.startswith("/exam/")) else path
 
 
 def esc(text: str) -> str:
@@ -224,6 +260,7 @@ def validate_timemachine(tm, qids: set[str]) -> list[str]:
 # They are never official exam questions, so every place that shows one says so.
 
 MOCK_LABEL = "模擬題，非官方考題"
+MOCK_LABEL_EN = "practice questions, not official exam questions"
 MOCK_ID = re.compile(r"M-\d{2,3}")
 SINGLE_KEYS = ["A", "B", "C", "D"]
 COMBO_OPTIONS = {"A": "①③", "B": "②④", "C": "①②③", "D": "④", "E": "①②③④"}
@@ -316,8 +353,10 @@ def mock_client_data(data) -> dict:
         row["expl"] = {"summary": q["expl"]["summary"], "items": [
             {"key": it["key"], "label": it["label"], "ok": it["ok"], "text": it["text"],
              "refs": [ref_label(r) for r in it["refs"]]} for it in q["expl"]["items"]]}
+        if is_en() and q["id"] in EN_PENDING["mock"]:
+            row["pending"] = True
         out.append(row)
-    return {"label": MOCK_LABEL, "questions": out}
+    return {"label": T(MOCK_LABEL, MOCK_LABEL_EN[:1].upper() + MOCK_LABEL_EN[1:]), "questions": out}
 
 
 # ---------------------------------------------------------------- page shell
@@ -387,7 +426,7 @@ def crumbs_html(items: list[tuple[str, str]]) -> str:
         else:
             parts.append(f'<a href="{path}">{esc(name)}</a>')
     sep = '<span class="ex-sep" aria-hidden="true">/</span>'
-    return f'<nav class="crumbs" aria-label="麵包屑">{sep.join(parts)}</nav>'
+    return f'<nav class="crumbs" aria-label="{T("麵包屑", "Breadcrumb")}">{sep.join(parts)}</nav>'
 
 
 DATA_VERSION = [""]  # content hash of exam-data.json, set by build() before any page renders
@@ -459,7 +498,7 @@ def ledger_text(ledger: dict[str, dict]) -> str:
 
 def with_updated(body: str, modified: str) -> str:
     """「最後更新」 at the end of the meta line under the H1 (its own line if there is none)."""
-    stamp = f'<span class="ex-updated">最後更新：<time datetime="{modified}">{modified}</time></span>'
+    stamp = f'<span class="ex-updated">{T("最後更新：", "Last updated: ")}<time datetime="{modified}">{modified}</time></span>'
     end = body.index("</h1>") + len("</h1>")
     if body.startswith('<p class="ex-meta">', end):
         close = body.index("</p>", end)
@@ -479,36 +518,52 @@ OG_CARDS: dict[str, dict] = {}  # card name -> text fields, filled by page()
 
 
 def page(shell, *, path, title, description, og_title, crumbs, jsonld_type, body, page_kind, toc="",
-         mock_data=False, card: tuple[str, dict]) -> str:
+         mock_data=False, card: tuple[str, dict], noindex: bool = False) -> str:
+    """One exam page. `path` and the crumb paths are always the zh-Hant paths;
+    the English build maps them with ep() and points canonical/og:url at the zh
+    page (D-17), reusing the zh page's dates and share card."""
     head, mid, tail = shell
-    crumb_items = [("首頁", "/"), ("專科考試", "/exam")] + crumbs
+    crumb_items = [(T("首頁", "Home"), "/"), (T("專科考試", "Board Exam"), "/exam")] + crumbs
     if path == "/exam":
-        crumb_items = [("首頁", "/"), ("專科考試", "/exam")]
+        crumb_items = [(T("首頁", "Home"), "/"), (T("專科考試", "Board Exam"), "/exam")]
+    crumb_items = [(name, ep(p) if p != "/" else T("/", "/en")) for name, p in crumb_items]
     card_name, card_fields = card
-    if OG_CARDS.setdefault(card_name, card_fields) != card_fields:
-        raise SystemExit(f"share card {card_name} is given different text by {path}")
     image = f"{OG_URL}{card_name}.png"
-    published, modified = page_dates(path, body)
+    if is_en():
+        # The zh build ran first: same dates and share card as the zh page.
+        dates = NEW_LEDGER.get(path) or LEDGER.get(path)
+        if not dates:
+            raise SystemExit(f"English page {path} has no zh page")
+        published, modified = dates["published"], dates["modified"]
+    else:
+        if OG_CARDS.setdefault(card_name, card_fields) != card_fields:
+            raise SystemExit(f"share card {card_name} is given different text by {path}")
+        published, modified = page_dates(path, body)
     body = with_updated(body, modified)
     jsonld = [
         {"@context": "https://schema.org", "@type": jsonld_type, "name": og_title,
-         "description": description, "url": DOMAIN + path, "inLanguage": "zh-Hant-TW",
+         # D-17: the English page's canonical, og:url and JSON-LD url all name the zh page.
+         "description": description, "url": DOMAIN + path, "inLanguage": T("zh-Hant-TW", "en"),
          "datePublished": published, "dateModified": modified,
          "image": {"@type": "ImageObject", "url": image, "width": 1200, "height": 630},
-         "author": {"@type": "Person", "name": "陳翊嘉 醫師"},
-         "audience": {"@type": "Audience", "audienceType": "皮膚科住院醫師"}},
+         "author": {"@type": "Person", "name": T("陳翊嘉 醫師", "Dr. Yi-Jia Chen")},
+         "audience": {"@type": "Audience", "audienceType": T("皮膚科住院醫師", "Dermatology residents")}},
         breadcrumb(crumb_items),
     ]
     out = set_head(head, title=title, description=description, path=path, og_title=og_title,
                    jsonld=jsonld, image=image)
+    if is_en():
+        out, mid, tail = en_shell(out, mid, tail, noindex=noindex)
     content = f"{crumbs_html(crumb_items)}{body}"
     if toc:
         inner = f'<div class="ex-layout">{toc}<div class="ex-content">{content}</div></div>'
     else:
         inner = f'<div class="max-w-3xl mx-auto px-5 sm:px-8 pt-12 sm:pt-14 pb-16">{content}</div>'
-    mock_attr = f' data-mock-data="/exam/mock-data.json?v={MOCK_VERSION[0]}"' if mock_data else ""
+    if is_en():
+        inner = EN_NOTICE.format(zh=path) + inner
+    mock_attr = f' data-mock-data="{ep("/exam/mock-data.json")}?v={MOCK_VERSION[0]}"' if mock_data else ""
     main = (f'<main id="main-content" class="ex-main" data-exam-page="{page_kind}" '
-            f'data-exam-data="/exam/exam-data.json?v={DATA_VERSION[0]}"{mock_attr}>{inner}</main>')
+            f'data-exam-data="{ep("/exam/exam-data.json")}?v={DATA_VERSION[0]}"{mock_attr}>{inner}</main>')
     tail = tail.replace("</body>", f'<script src="/exam/exam.js?v={script_version()}" defer></script>\n</body>', 1)
     return out + mid + main + tail
 
@@ -516,12 +571,62 @@ def page(shell, *, path, title, description, og_title, crumbs, jsonld_type, body
 # The source notice box was removed from every exam page (author request 2026-11-18).
 NOTICE = ""
 
-MODE_BAR = (
-    '<div class="ex-toolbar" role="group" aria-label="作答模式">'
-    '<button type="button" class="ex-mode" data-mode="quiz" aria-pressed="false">作答模式</button>'
-    '<button type="button" class="ex-mode" data-mode="browse" aria-pressed="true">瀏覽模式</button>'
-    '<span class="ex-toolbar-hint">作答模式：選完送出才顯示詳解。瀏覽模式：直接顯示答案與詳解。</span>'
-    "</div>"
+def mode_bar() -> str:
+    return (
+        f'<div class="ex-toolbar" role="group" aria-label="{T("作答模式", "Answer mode")}">'
+        f'<button type="button" class="ex-mode" data-mode="quiz" aria-pressed="false">{T("作答模式", "Quiz mode")}</button>'
+        f'<button type="button" class="ex-mode" data-mode="browse" aria-pressed="true">{T("瀏覽模式", "Browse mode")}</button>'
+        '<span class="ex-toolbar-hint">'
+        + T("作答模式：選完送出才顯示詳解。瀏覽模式：直接顯示答案與詳解。",
+            "Quiz mode: the explanation appears after you submit. Browse mode: answers and explanations are shown.")
+        + "</span></div>"
+    )
+
+
+def en_shell(head: str, mid: str, tail: str, *, noindex: bool) -> tuple[str, str, str]:
+    """English page shell from the zh one: lang, locale, robots, the nav/footer's data-en
+    copy and links into the English mirror, and the English text of EXAM_STYLE's labels."""
+    from _gen_en_pages import (EN_LANG_BOOTSTRAP, apply_data_en, rewrite_en_internal_links, set_noindex,
+                               strip_zh_only, translate_aria_labels)
+
+    head = re.sub(r'<html\s+lang="[^"]*"', '<html lang="en"', head, count=1)
+    head = re.sub(r'<meta property="og:locale" content="[^"]*" ?/?>',
+                  '<meta property="og:locale" content="en_US" />', head, count=1)
+    if EXAM_STYLE not in head:
+        raise SystemExit("the page head lost EXAM_STYLE")
+    head = head.replace(EXAM_STYLE, EXAM_STYLE.removesuffix("</style>\n") + EN_CSS + "</style>\n")
+    for zh, en in EN_STYLE_TEXT:
+        if zh not in head:
+            raise SystemExit(f"EXAM_STYLE no longer has {zh}")
+        head = head.replace(zh, en)
+    if noindex:
+        head = set_noindex(head + "</head>").removesuffix("</head>")
+    mid, tail = (rewrite_en_internal_links(translate_aria_labels(apply_data_en(strip_zh_only(part))))
+                 for part in (mid, tail))
+    tail, n = re.subn(r'(<script\s+src="/blog/blog-shared(?:\.min)?\.js[^"]*"[^>]*></script>)',
+                      lambda m: EN_LANG_BOOTSTRAP + "\n" + m.group(1), tail, count=1)
+    if n != 1:
+        raise SystemExit("notes.html no longer loads blog-shared.js in its tail")
+    return head, mid, tail
+
+
+# English pages only: the translation notice and the pending marker.
+EN_CSS = (".ex-en-banner{background:linear-gradient(180deg,#ecfeff,#cffafe);border-bottom:1px solid #67e8f9;"
+          "padding:9px 18px;text-align:center;font-size:12.5px;color:#0c5159;line-height:1.5;font-weight:600}"
+          ".ex-en-banner a{color:#083a40;font-weight:800;text-decoration:underline}"
+          ".ex-en-pending{font-size:12.5px;color:#8a5a00;background:#fff7e6;border-left:3px solid #f0b44c;"
+          "padding:4px 10px;margin:6px 0}\n")
+# CSS ::before/::after labels of the mobile table layouts, English pages.
+EN_STYLE_TEXT = (('content:"考過 "', 'content:"Tested in "'), ('content:" 年"', 'content:" years"'),
+                 ('content:"玻片題 "', 'content:"Slides: "'), ('content:"照片題 "', 'content:"Photos: "'),
+                 ('content:"為什麼算："', 'content:"Why it fits: "'), ('content:"怎麼分："', 'content:"How to tell: "'))
+
+
+# English pages only: the courtesy-translation notice at the top of <main> (D-13, D-25).
+EN_NOTICE = (
+    '<div id="dn-en-banner" class="ex-en-banner">English translation of the Chinese study notes; '
+    'the <a href="{zh}" id="dn-en-banner-zh" lang="zh-Hant">中文版</a> is authoritative. '
+    'Translated for convenience and not yet reviewed by the author.</div>'
 )
 
 
@@ -537,7 +642,13 @@ def chapter_zh(data: dict, n: int) -> str:
 
 
 SITE_SUFFIXES = (" | 陳翊嘉醫師 · ChenDermatologist", " | 陳翊嘉醫師", "")
+SITE_SUFFIXES_EN = (" | Dr. Yi-Jia Chen · ChenDermatologist", " | ChenDermatologist", "")
 TITLE_WIDTH_MAX = 100  # _check_meta.py TITLE_WIDTH_MAX
+
+
+def suffixed(title: str) -> str:
+    """A page <title> with the full site suffix."""
+    return title + T(" | 陳翊嘉醫師 · ChenDermatologist", " | Dr. Yi-Jia Chen · ChenDermatologist")
 
 
 def fit_title(title: str) -> str:
@@ -546,7 +657,7 @@ def fit_title(title: str) -> str:
     from _check_meta_descriptions import cjk_width
 
     bare = title.removeprefix("Fitzpatrick ")
-    for suffix in SITE_SUFFIXES:
+    for suffix in (SITE_SUFFIXES_EN if is_en() else SITE_SUFFIXES):
         for head in (title, bare):
             if cjk_width(esc(head + suffix)) <= TITLE_WIDTH_MAX:
                 return head + suffix
@@ -568,7 +679,7 @@ def ref_html(ref, current_chapter: int | None, chapters: dict) -> str:
         return f'<span class="ex-ref ex-ref-mckee">{esc(label)}</span>'
     if chap == current_chapter or chap not in CHAPTER_PAGES:
         return f'<span class="ex-ref">{esc(label)}</span>'
-    return f'<a class="ex-ref" href="/exam/fitz-{chap}">{esc(label)}</a>'
+    return f'<a class="ex-ref" href="{ep(f"/exam/fitz-{chap}")}">{esc(label)}</a>'
 
 
 def question_html(q: dict, data: dict, *, current_chapter: int | None = None, show_year=True) -> str:
@@ -581,11 +692,15 @@ def question_html(q: dict, data: dict, *, current_chapter: int | None = None, sh
         if chap == current_chapter:
             chips.append(f'<span class="ex-chip ex-chip-on">Ch.{chap}</span>')
         else:
-            chips.append(f'<a class="ex-chip" href="/exam/fitz-{chap}#q-{qid}">Ch.{chap}</a>')
+            chips.append(f'<a class="ex-chip" href="{ep(f"/exam/fitz-{chap}")}#q-{qid}">Ch.{chap}</a>')
     for book in tag.get("other", []):
-        name, short = OTHER_BOOKS[book]
-        chips.append(f'<a class="ex-chip ex-chip-book" href="/exam/{book}#q-{qid}" title="{esc(name)}">{esc(short)}</a>')
-    year_label = f'<a href="/exam/year-{q["year"]}#q-{qid}">{q["year"]} 年第 {q["number"]} 題</a>' if show_year else f'第 {q["number"]} 題'
+        name, short = book_names(book)
+        chips.append(f'<a class="ex-chip ex-chip-book" href="{ep(f"/exam/{book}")}#q-{qid}" title="{esc(name)}">{esc(short)}</a>')
+    number = T(f'{q["year"]} 年第 {q["number"]} 題', f'Year {q["year"]} · Q{q["number"]}')
+    year_label = (f'<a href="{ep(f"/exam/year-{q["year"]}")}#q-{qid}">{number}</a>' if show_year
+                  else T(f'第 {q["number"]} 題', f'Q{q["number"]}'))
+    q_pending = qid in EN_PENDING["questions"]
+    e_pending = qid in EN_PENDING["explanations"]
     statements = ""
     if q.get("statements"):
         statements = '<ul class="ex-stmts">' + "".join(
@@ -599,24 +714,34 @@ def question_html(q: dict, data: dict, *, current_chapter: int | None = None, sh
         f'<span class="ex-opt-text" id="t-{qid}-{k}">{esc_lines(v)}</span></label>'
         for k, v in q["options"].items()
     )
-    note = f'<span class="ex-flag">{esc(q["note"])}</span>' if q.get("note") else ""
-    answer_html = f'<p class="ex-answer">官方答案：<strong>{esc("、".join(q["answer"]))}</strong>{note}</p>'
+    note = (f'<span class="ex-flag">{esc(T(q["note"], EN_FREE_NOTE.get(q["note"], q["note"])))}</span>'
+            if q.get("note") else "")
+    answer_html = (f'<p class="ex-answer">{T("官方答案：", "Official answer: ")}'
+                   f'<strong>{esc(T("、", ", ").join(q["answer"]))}</strong>{note}</p>')
     if expl:
         items = "".join(
             f'<li class="{"ex-ok" if it["ok"] else "ex-no"}"><span class="ex-item-key">{esc(it["key"])}</span>'
             f'<span class="ex-item-label">{esc(it["label"])}</span>'
             f'<span class="ex-item-text">{rich(it["text"])}</span>'
-            f'<span class="ex-item-refs">{"；".join(ref_html(r, current_chapter, chapters) for r in it["refs"])}</span></li>'
+            f'<span class="ex-item-refs">{T("；", "; ").join(ref_html(r, current_chapter, chapters) for r in it["refs"])}</span></li>'
             for it in expl["items"]
         )
-        flags = "".join(f'<p class="ex-flag-note"><span class="ex-flag-tag">附註</span>{rich(f)}</p>' for f in expl.get("flags", []))
+        flags = "".join(f'<p class="ex-flag-note"><span class="ex-flag-tag">{T("附註", "Note")}</span>{rich(f)}</p>'
+                        for f in expl.get("flags", []))
         expl_html = (f'<p class="ex-summary">{rich(expl["summary"])}</p><ul class="ex-items">{items}</ul>'
                      f'{flags}{dispute_html(expl.get("dispute"))}')
+        if e_pending:
+            expl_html = f'{EN_PENDING_NOTE}<div lang="zh-Hant">{expl_html}</div>'
     else:
-        homes = [f'<a href="/exam/fitz-{c}">Ch.{c}</a>' for c in tag["fitz"]]
-        where = f'（相關章節：{"、".join(homes)}）' if homes else ""
-        expl_html = f'<p class="ex-pending">詳解尚未整理{where}。</p>'
-    expl_html += timemachine_html(data["timemachine"].get(qid))
+        homes = [f'<a href="{ep(f"/exam/fitz-{c}")}">Ch.{c}</a>' for c in tag["fitz"]]
+        where = T(f'（相關章節：{"、".join(homes)}）', f' (related chapters: {", ".join(homes)})') if homes else ""
+        expl_html = f'<p class="ex-pending">{T("詳解尚未整理", "No explanation yet")}{where}{T("。", ".")}</p>'
+    tm = data["timemachine"].get(qid)
+    tm_html = timemachine_html(tm)
+    if tm and qid in EN_PENDING["timemachine"]:
+        tm_html = f'<div lang="zh-Hant">{tm_html}</div>'
+    expl_html += tm_html
+    stem_lang = ' lang="zh-Hant"' if q_pending else ""
     return (
         f'<article class="ex-q" id="q-{qid}" data-qid="{qid}" data-answer="{"".join(sorted(answer))}"'
         f'{" data-free" if q.get("free") else ""}>'
@@ -624,10 +749,11 @@ def question_html(q: dict, data: dict, *, current_chapter: int | None = None, sh
         f'<span class="ex-chips">{"".join(chips)}</span></header>'
         # Verbatim official exam text: the YMYL claim audit skips this block
         # (the society's wording is quoted, not the site's own claim).
-        f'<div class="ex-quote" data-ymyl="quoted-exam"><p class="ex-stem">{esc_lines(q["stem"])}</p>{statements}'
-        f'<fieldset class="ex-opts"><legend class="ex-sr">選項</legend>{opts}</fieldset></div>'
-        '<div class="ex-actions"><button type="button" class="ex-submit">送出答案</button>'
-        '<button type="button" class="ex-reset">重新作答</button>'
+        + (EN_PENDING_NOTE if q_pending else "") +
+        f'<div class="ex-quote" data-ymyl="quoted-exam"{stem_lang}><p class="ex-stem">{esc_lines(q["stem"])}</p>{statements}'
+        f'<fieldset class="ex-opts"><legend class="ex-sr">{T("選項", "Options")}</legend>{opts}</fieldset></div>'
+        f'<div class="ex-actions"><button type="button" class="ex-submit">{T("送出答案", "Submit")}</button>'
+        f'<button type="button" class="ex-reset">{T("重新作答", "Try again")}</button>'
         '<span class="ex-result" aria-live="polite"></span></div>'
         f'<div class="ex-reveal">{answer_html}<div class="ex-expl">{expl_html}</div></div>'
         "</article>"
@@ -638,10 +764,20 @@ DISPUTE_KINDS = {
     "old": "舊版觀念", "missing": "課本未提及", "conflict": "說法矛盾",
     "ambiguous": "選項模稜兩可", "typo": "題目誤植", "figure": "缺圖或缺表",
 }
+DISPUTE_KINDS_EN = {
+    "old": "outdated concept", "missing": "not in the textbooks", "conflict": "sources disagree",
+    "ambiguous": "ambiguous options", "typo": "misprint in the question", "figure": "missing figure or table",
+}
 
 
 def labelled(text: str) -> str:
-    """'考試答案：…' -> bold label + text (the label is part of the data)."""
+    """'考試答案：…' -> bold label + text (the label is part of the data).
+    English: 'Exam answer: …' (a label of at most four words before ': ')."""
+    if is_en() and not CJK.search(text):
+        head, sep, body = text.partition(": ")
+        if sep and 0 < len(head.split()) <= 4 and len(head) <= 24:
+            return f"<strong>{esc(head)}</strong>: {rich(body)}"
+        return rich(text)
     head, sep, body = text.partition("：")
     if sep and len(head) <= 6:
         return f"<strong>{esc(head)}</strong>：{rich(body)}"
@@ -649,7 +785,7 @@ def labelled(text: str) -> str:
 
 
 def source_html(src: dict) -> str:
-    year = f"（{src['year']}）" if src.get("year") else ""
+    year = T(f"（{src['year']}）", f" ({src['year']})") if src.get("year") else ""
     pmid = f" PMID {esc(str(src['pmid']))}" if src.get("pmid") else ""
     return (f'<li><a href="{esc(src["url"])}" target="_blank" rel="noopener noreferrer">{rich(src["title"])}</a>'
             f'{esc(year)}{pmid}</li>')
@@ -658,8 +794,10 @@ def source_html(src: dict) -> str:
 def dispute_html(dispute: dict | None) -> str:
     if not dispute:
         return ""
-    kind = DISPUTE_KINDS.get(dispute.get("kind"), "疑義")
-    parts = [f'<p class="ex-dispute-h">⚠ 疑義題 · {esc(kind)}</p>', f'<p>{labelled(dispute["exam"])}</p>']
+    kind = (DISPUTE_KINDS_EN.get(dispute.get("kind"), "disputed") if is_en()
+            else DISPUTE_KINDS.get(dispute.get("kind"), "疑義"))
+    parts = [f'<p class="ex-dispute-h">⚠ {T("疑義題", "Disputed question")} · {esc(kind)}</p>',
+             f'<p>{labelled(dispute["exam"])}</p>']
     if dispute.get("current"):
         parts.append(f'<p>{labelled(dispute["current"])}</p>')
     if dispute.get("sources"):
@@ -674,12 +812,18 @@ def timemachine_html(tm: dict | None) -> str:
         return ""
     impact = tm["answer_impact"]
     level_cls = "ex-tm-diff" if impact["level"] == TM_LEVELS[1] else "ex-tm-same"
-    rows = "".join(f"<dt>{label}</dt><dd>{rich(tm[key])}</dd>"
-                   for label, key in (("考試當年", "then"), ("現行觀念", "now"), ("何時改變", "changed")))
-    rows += (f'<dt>對答案的影響</dt><dd><span class="ex-tm-level {level_cls}">{esc(impact["level"])}</span>'
+    en = is_en() and not CJK.search(tm["then"])
+    labels = ((("In the exam year", "then"), ("Current view", "now"), ("When it changed", "changed")) if en
+              else (("考試當年", "then"), ("現行觀念", "now"), ("何時改變", "changed")))
+    level = impact["level"]
+    if en:
+        level = "No effect on the answer" if level == TM_LEVELS[0] else "Answer differs under the current view"
+    rows = "".join(f"<dt>{label}</dt><dd>{rich(tm[key])}</dd>" for label, key in labels)
+    rows += (f'<dt>{"Effect on the answer" if en else "對答案的影響"}</dt>'
+             f'<dd><span class="ex-tm-level {level_cls}">{esc(level)}</span>'
              f'{rich(impact["note"])}</dd>')
-    return ('<div class="ex-tm"><p class="ex-tm-h">考試當年 vs 現行觀念</p>'
-            f'<dl class="ex-tm-rows">{rows}</dl><p class="ex-tm-src-h">參考文獻</p>'
+    return (f'<div class="ex-tm"><p class="ex-tm-h">{"Exam year vs current view" if en else "考試當年 vs 現行觀念"}</p>'
+            f'<dl class="ex-tm-rows">{rows}</dl><p class="ex-tm-src-h">{"References" if en else "參考文獻"}</p>'
             f'<ul class="ex-sources">{"".join(source_html(s) for s in tm["sources"])}</ul></div>')
 
 
@@ -688,7 +832,8 @@ def links_html(links: dict | None) -> str:
     if not links:
         return ""
     groups = []
-    for key, name in (("dermnet", "DermNet（臨床照片與疾病介紹）"), ("pathologyoutlines", "PathologyOutlines（病理圖片）")):
+    for key, name in (("dermnet", T("DermNet（臨床照片與疾病介紹）", "DermNet (clinical photos and disease overviews)")),
+                      ("pathologyoutlines", T("PathologyOutlines（病理圖片）", "PathologyOutlines (pathology images)"))):
         items = links.get(key) or []
         if items:
             lis = "".join(f'<li><a href="{esc(i["url"])}" target="_blank" rel="noopener noreferrer">{esc(i["label"])}</a></li>'
@@ -696,8 +841,11 @@ def links_html(links: dict | None) -> str:
             groups.append(f'<div class="ex-links-group"><p class="ex-links-name">{esc(name)}</p><ul>{lis}</ul></div>')
     if not groups:
         return ""
-    return ('<section class="ex-links" aria-labelledby="links-h"><h2 id="links-h" class="ex-h2 ex-h2-sm">圖片與延伸閱讀</h2>'
-            '<p class="ex-meta">課本圖片有版權，請到以下網站看臨床與病理照片（外部網站，另開新分頁）。</p>'
+    return ('<section class="ex-links" aria-labelledby="links-h"><h2 id="links-h" class="ex-h2 ex-h2-sm">'
+            + T("圖片與延伸閱讀", "Images and further reading") + '</h2><p class="ex-meta">'
+            + T("課本圖片有版權，請到以下網站看臨床與病理照片（外部網站，另開新分頁）。",
+                "Textbook figures are copyrighted; see clinical and pathology photos on these sites (external, opens in a new tab).")
+            + '</p>'
             f'{"".join(groups)}</section>')
 
 
@@ -791,10 +939,11 @@ def toc_html(note: str | None, qs_count: int, *, mobile: bool = False, concepts:
     if concepts:  # the 本章考點 block sits between the notes and the questions
         items.append(f'<li class="ex-toc-cx"><a href="#concepts-h">本章考點（{concepts}）</a></li>')
     if qs_count:  # chapters never tested have notes only
-        items.append(f'<li class="ex-toc-qs"><a href="#qs-h">考題（{qs_count} 題）</a></li>')
-    cls, state, label = (("ex-toc ex-toc-mobile", "", "本章目錄（展開式）") if mobile
-                         else ("ex-toc ex-toc-side", " open", "本章目錄"))
-    return (f'<details class="{cls}"{state}><summary>本章目錄</summary>'
+        items.append(f'<li class="ex-toc-qs"><a href="#qs-h">'
+                     f'{T(f"考題（{qs_count} 題）", f"Questions ({qs_count})")}</a></li>')
+    cls, state, label = (("ex-toc ex-toc-mobile", "", T("本章目錄（展開式）", "Chapter outline (expandable)")) if mobile
+                         else ("ex-toc ex-toc-side", " open", T("本章目錄", "Chapter outline")))
+    return (f'<details class="{cls}"{state}><summary>{T("本章目錄", "Chapter outline")}</summary>'
             f'<nav aria-label="{label}"><ol>{"".join(items)}</ol></nav></details>')
 
 
@@ -1068,6 +1217,8 @@ READING_STATUS = '<p class="ex-reading" id="ex-reading" hidden></p>'
 
 def chapter_page(shell, data, chapter: dict, qs: list[dict]) -> str:
     n = chapter["chapter"]
+    if is_en():
+        return chapter_page_en(shell, data, chapter, qs)
     years = Counter(q["year"] for q in qs)
     on_page = {q["id"] for q in qs}
     note = data["notes"].get(n)
@@ -1090,7 +1241,7 @@ def chapter_page(shell, data, chapter: dict, qs: list[dict]) -> str:
            else '101–115 年歷屆未出題</p>')
         + f'{NOTICE}{links_html(data["links"].get(n))}'
         f'{toc_html(note, len(qs), mobile=True, concepts=n_concepts)}{notes_html}{concepts_html}'
-        + (f'<section aria-labelledby="qs-h"><h2 id="qs-h" class="ex-h2">考題</h2>{MODE_BAR}'
+        + (f'<section aria-labelledby="qs-h"><h2 id="qs-h" class="ex-h2">考題</h2>{mode_bar()}'
            + "".join(question_html(q, data, current_chapter=n) for q in qs) + "</section>" if qs else "")
     )
     label = f"{zh} {chapter['title']}" if zh else chapter["title"]
@@ -1110,49 +1261,103 @@ def chapter_page(shell, data, chapter: dict, qs: list[dict]) -> str:
                 toc=toc_html(note, len(qs), concepts=n_concepts), card=card)
 
 
-def year_page(shell, data, year: int, qs: list[dict]) -> str:
+def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
+    """English chapter page: the questions in English, the notes still on the zh page
+    (user decision 2026-12-07); noindex while the chapter has untranslated notes."""
+    n = chapter["chapter"]
+    years = Counter(q["year"] for q in qs)
+    note = data["notes"].get(n)
+    explained = sum(1 for q in qs if q["id"] in data["explanations"])
+    zh_path = f"/exam/fitz-{n}"
+    if note:
+        notes_html = ('<section class="ex-notes"><h2 class="ex-h2">Study notes</h2><p class="ex-pending">'
+                      "This chapter's study notes have not been translated yet; read them in the "
+                      f'<a href="{zh_path}#notes-h" lang="zh-Hant">中文版</a> (Chinese).</p></section>')
+    else:
+        notes_html = ('<section class="ex-notes"><h2 class="ex-h2">Study notes</h2>'
+                      '<p class="ex-pending">Notes for this chapter have not been written yet.</p></section>')
+    year_text = " · ".join(f"year {y}: {c}" for y, c in sorted(years.items()))
     body = (
-        f'<p class="ex-kicker">年度考古卷</p><h1 class="ex-h1">{year} 年度皮膚科專科醫師甄審筆試 · 選擇題</h1>'
-        f'<p class="ex-meta">共 {len(qs)} 題 · 已有詳解 {sum(1 for q in qs if q["id"] in data["explanations"])} 題</p>{NOTICE}'
+        f'<p class="ex-kicker">Fitzpatrick 9e · {esc(chapter["part"].title() if chapter["part"] else "")}</p>'
+        f'<h1 class="ex-h1">Ch.{n} {esc(chapter["title"])}</h1>'
+        f'<p class="ex-meta">Textbook pp. {chapter["pageStart"]}–{chapter["pageEnd"]} · '
+        + (f'{len(qs)} questions ({explained} with explanations)</p><p class="ex-meta">{esc(year_text)}</p>' if qs
+           else "not tested in ROC years 101–115</p>")
+        + f'{NOTICE}{links_html(data["links"].get(n))}{notes_html}'
+        + (f'<section aria-labelledby="qs-h"><h2 id="qs-h" class="ex-h2">Questions</h2>{mode_bar()}'
+           + "".join(question_html(q, data, current_chapter=n) for q in qs) + "</section>" if qs else "")
+    )
+    title = f"Fitzpatrick Ch.{n} {chapter['title']}: Board Exam Questions"
+    desc = (f"Dermatology board exam review for Fitzpatrick's Dermatology 9e chapter {n}, {chapter['title']}"
+            + (f": {len(qs)} past questions from ROC years 101–115 (2012–2026)"
+               + (" with explanations." if explained else ".") if qs else "."))
+    card = (f"fitz-{n}", {})
+    return page(shell, path=zh_path, title=fit_title(title), description=desc, og_title=title,
+                crumbs=[(f"Ch.{n}", zh_path)], jsonld_type="WebPage", body=body, page_kind="chapter",
+                card=card, noindex=bool(note))
+
+
+def year_page(shell, data, year: int, qs: list[dict]) -> str:
+    n_expl = sum(1 for q in qs if q["id"] in data["explanations"])
+    body = (
+        f'<p class="ex-kicker">{T("年度考古卷", "Past paper")}</p><h1 class="ex-h1">'
+        + T(f"{year} 年度皮膚科專科醫師甄審筆試 · 選擇題",
+            f"Year {year} ({year + 1911}) Taiwan Dermatology Board Exam · Multiple Choice")
+        + '</h1><p class="ex-meta">'
+        + T(f"共 {len(qs)} 題 · 已有詳解 {n_expl} 題", f"{len(qs)} questions · {n_expl} with explanations")
+        + f'</p>{NOTICE}'
         '<div class="ex-exam-bar" data-exam-bar>'
-        '<button type="button" class="ex-start">開始計時作答</button>'
+        f'<button type="button" class="ex-start">{T("開始計時作答", "Start timed attempt")}</button>'
         '<span class="ex-timer" aria-live="off">00:00</span>'
-        '<button type="button" class="ex-finish">交卷並計分</button>'
+        f'<button type="button" class="ex-finish">{T("交卷並計分", "Finish and score")}</button>'
         '<span class="ex-score" aria-live="polite"></span></div>'
-        f"{MODE_BAR}"
+        f"{mode_bar()}"
         + "".join(question_html(q, data, show_year=False) for q in qs)
     )
-    title = f"{year} 年皮膚科專科醫師甄審筆試選擇題（考古卷）"
-    desc = f"{year} 年度皮膚科專科醫師甄審筆試選擇題 {len(qs)} 題，可計時作答、交卷計分，並對照官方答案與 Fitzpatrick 詳解。"
+    title = T(f"{year} 年皮膚科專科醫師甄審筆試選擇題（考古卷）",
+              f"Year {year} ({year + 1911}) Dermatology Board Exam Past Paper")
+    desc = T(f"{year} 年度皮膚科專科醫師甄審筆試選擇題 {len(qs)} 題，可計時作答、交卷計分，並對照官方答案與 Fitzpatrick 詳解。",
+             f"All {len(qs)} multiple-choice questions of the ROC year {year} ({year + 1911}) Taiwan dermatology "
+             "board exam: timed attempt and scoring, official answers and explanations citing Fitzpatrick 9e.")
     card = (f"year-{year}", {"kicker": "專科考試 · 考古卷", "title": f"{year} 年甄審筆試",
                              "subtitle": "皮膚科專科醫師甄審筆試選擇題",
                              "foot": f"選擇題 {len(qs)} 題 · 計時作答"})
-    return page(shell, path=f"/exam/year-{year}", title=f"{title} | 陳翊嘉醫師 · ChenDermatologist",
-                description=desc, og_title=title, crumbs=[(f"{year} 年", f"/exam/year-{year}")],
+    return page(shell, path=f"/exam/year-{year}", title=suffixed(title),
+                description=desc, og_title=title, crumbs=[(T(f"{year} 年", f"Year {year}"), f"/exam/year-{year}")],
                 jsonld_type="WebPage", body=body, page_kind="year", card=card)
 
 
 def book_expl_note(data, qs: list[dict]) -> str:
     """How many of the page's questions have an explanation (worded from the data)."""
     done = sum(1 for q in qs if q["id"] in data["explanations"])
+    if is_en():
+        have = ("Every question has an explanation" if done == len(qs)
+                else f"{done} of them have explanations; the rest show the official answer only")
+        return (f"{have}. Sources are the textbook pages cited with each question; questions also covered "
+                "by Fitzpatrick show the chapter next to the question number.")
     have = "每題都有詳解" if done == len(qs) else f"其中 {done} 題有詳解，其餘只列出官方答案"
     return f"{have}，依據見每題所附的書目頁碼；Fitzpatrick 也有涵蓋的題目，題號旁會標出章節。"
 
 
 def book_page(shell, data, book: str, qs: list[dict]) -> str:
-    name, short = OTHER_BOOKS[book]
+    name, zh_short = OTHER_BOOKS[book]
+    short = book_names(book)[1]
     body = (
-        f'<p class="ex-kicker">其他參考書</p><h1 class="ex-h1">{esc(short)}題 · {esc(name)}</h1>'
-        f'<p class="ex-meta">主要考 {esc(name)} 內容的考題，共 {len(qs)} 題。'
-        f"{book_expl_note(data, qs)}</p>"
-        f"{NOTICE}{MODE_BAR}" + "".join(question_html(q, data) for q in qs)
+        f'<p class="ex-kicker">{T("其他參考書", "Other reference books")}</p><h1 class="ex-h1">'
+        + T(f"{esc(short)}題 · {esc(name)}", f"{esc(short)} questions · {esc(name)}") + '</h1><p class="ex-meta">'
+        + T(f"主要考 {esc(name)} 內容的考題，共 {len(qs)} 題。",
+            f"Questions mainly on {esc(name)}: {len(qs)} in all. ")
+        + f"{book_expl_note(data, qs)}</p>"
+        f"{NOTICE}{mode_bar()}" + "".join(question_html(q, data) for q in qs)
     )
-    title = f"皮膚科專科考試 {short}題（{name}）"
-    desc = f"皮膚科專科醫師甄審筆試 101–115 年中以 {name} 為主的{short}題，共 {len(qs)} 題，附官方答案。"
-    card = (book, {"kicker": "專科考試 · 其他參考書", "title": f"{short}題", "subtitle": name,
+    title = T(f"皮膚科專科考試 {short}題（{name}）", f"Dermatology Board Exam {short} Questions ({name})")
+    desc = T(f"皮膚科專科醫師甄審筆試 101–115 年中以 {name} 為主的{short}題，共 {len(qs)} 題，附官方答案。",
+             f"The {len(qs)} {short.lower()} questions of the ROC year 101–115 (2012–2026) Taiwan dermatology "
+             f"board exams that mainly test {name}, with official answers.")
+    card = (book, {"kicker": "專科考試 · 其他參考書", "title": f"{zh_short}題", "subtitle": name,
                    "foot": f"考題 {len(qs)} 題"})
-    return page(shell, path=f"/exam/{book}", title=f"{title} | 陳翊嘉醫師 · ChenDermatologist",
-                description=desc, og_title=title, crumbs=[(f"{short}題", f"/exam/{book}")],
+    return page(shell, path=f"/exam/{book}", title=suffixed(title),
+                description=desc, og_title=title, crumbs=[(T(f"{short}題", f"{short} questions"), f"/exam/{book}")],
                 jsonld_type="WebPage", body=body, page_kind="book", card=card)
 
 
@@ -1168,17 +1373,32 @@ def practice_chapters(data, by_chapter) -> str:
         boxes = []
         for n in groups[k]:
             zh = chapter_zh(data, n)
-            name = f"Ch.{n} {data['chapters'][n]['title']}" + (f"（{zh}）" if zh else "")
-            count = f"{len(by_chapter[n])} 題" if n in tested else "0 題，僅模擬題"
+            name = f"Ch.{n} {data['chapters'][n]['title']}" + (f"（{zh}）" if zh and not is_en() else "")
+            count = (T(f"{len(by_chapter[n])} 題", f"{len(by_chapter[n])} Q") if n in tested
+                     else T("0 題，僅模擬題", "0 Q, mock only"))
             boxes.append(
                 f'<label class="ex-check"><input type="checkbox" name="ex-chap" value="{n}" aria-label="{esc(name)}"> '
                 f'<span>{esc(name)} <span class="ex-chap-n">{count}</span></span></label>')
         out.append(
             f'<details class="ex-chap-part"><summary>{esc(part_name(data, k))} '
-            f'<span class="ex-chap-n" data-part-picked="{k}">（{len(boxes)} 章）</span></summary>'
+            f'<span class="ex-chap-n" data-part-picked="{k}">'
+            + T(f"（{len(boxes)} 章）", f"({len(boxes)} chapters)") + '</span></summary>'
             f'<div class="ex-chap-list" data-part="{k}">'
-            f'<button type="button" class="ex-part-all" aria-label="{esc(part_name(data, k))} 全選或全不選">整個 Part 全選／全不選</button>'
+            f'<button type="button" class="ex-part-all" aria-label="{esc(part_name(data, k))} '
+            + T("全選或全不選", "select or clear all") + '">'
+            + T("整個 Part 全選／全不選", "Select or clear the whole Part") + '</button>'
             f'{"".join(boxes)}</div></details>')
+    if is_en():
+        return (
+            '<fieldset class="ex-fieldset ex-chap-set"><legend>Chapters</legend>'
+            '<label class="ex-check"><input type="radio" name="ex-scope" value="all" aria-label="All chapters" checked> All chapters</label>'
+            '<label class="ex-check"><input type="radio" name="ex-scope" value="pick" aria-label="Choose chapters"> Choose chapters</label>'
+            '<div class="ex-chap-pick" hidden>'
+            '<p class="ex-mock-note">Pick any number of chapters; a question can belong to several chapters and is included '
+            'if any of them is picked. Counts are past questions from ROC years 101–115.</p>'
+            '<div class="ex-toolbar"><button type="button" class="ex-chap-none">Clear chapter choice</button>'
+            '<span class="ex-chap-count" aria-live="polite"></span></div>'
+            f'{"".join(out)}</div></fieldset>')
     return (
         '<fieldset class="ex-fieldset ex-chap-set"><legend>章節</legend>'
         '<label class="ex-check"><input type="radio" name="ex-scope" value="all" aria-label="全部章節" checked> 全部章節</label>'
@@ -1191,6 +1411,8 @@ def practice_chapters(data, by_chapter) -> str:
 
 
 def practice_page(shell, data, by_year, by_chapter, n_mock: int, card) -> str:
+    if is_en():
+        return practice_page_en(shell, data, by_year, by_chapter, n_mock, card)
     # 模擬考 replaces the year selection with the mock bank; shown only once the bank has questions.
     mock = (
         '<fieldset class="ex-fieldset ex-mock-set"><legend>模擬考</legend>'
@@ -1246,7 +1468,88 @@ def practice_page(shell, data, by_year, by_chapter, n_mock: int, card) -> str:
                 jsonld_type="WebPage", body=body, page_kind="practice", mock_data=bool(n_mock), card=card)
 
 
+def practice_page_en(shell, data, by_year, by_chapter, n_mock: int, card) -> str:
+    mock = (
+        '<fieldset class="ex-fieldset ex-mock-set"><legend>Mock exam</legend>'
+        f'<label class="ex-check"><input type="checkbox" name="ex-mock" value="1" aria-label="Mock exam (bank of {n_mock} questions)">'
+        f' Mock exam (bank of {n_mock} questions)</label>'
+        f'<p class="ex-mock-note">When ticked, questions come from the mock bank instead ({MOCK_LABEL_EN}; '
+        "the year choice does not apply, chapters and attempt status still do). The mock questions were newly written "
+        "from Fitzpatrick and McKee in the style of past exams; each was answered independently and checked sentence by "
+        "sentence against the source. Their attempts are stored separately and do not count toward past-question "
+        "statistics or the wrong-answer list.</p></fieldset>"
+    ) if n_mock else ""
+    years = "".join(
+        f'<label class="ex-check"><input type="checkbox" name="ex-year" value="{y}" checked aria-label="Year {y}"> {y}</label>'
+        for y in sorted(by_year)
+    )
+    year_links = "".join(f'<li><a href="{ep(f"/exam/year-{y}")}">Year {y}</a></li>' for y in sorted(by_year))
+    radio = lambda name, value, label, checked="": (  # noqa: E731
+        f'<label class="ex-check"><input type="radio" name="{name}" value="{value}" aria-label="{label}"{checked}> {label}</label>')
+    body = (
+        '<p class="ex-kicker">Past papers</p><h1 class="ex-h1">Choose years / random questions</h1>'
+        f"{NOTICE}"
+        '<form class="ex-practice-form" data-practice-form>'
+        f"{mock}"
+        '<fieldset class="ex-fieldset ex-year-set"><legend>Exam years (ROC)</legend>'
+        f'<div class="ex-checks">{years}</div>'
+        '<div class="ex-toolbar"><button type="button" class="ex-years-all">Select all</button>'
+        '<button type="button" class="ex-years-none">Clear all</button></div></fieldset>'
+        f"{practice_chapters(data, by_chapter)}"
+        '<fieldset class="ex-fieldset"><legend>Attempt status</legend>'
+        + radio("ex-status", "all", "Any", " checked") + radio("ex-status", "new", "Not attempted")
+        + radio("ex-status", "wrong", "Answered wrong") + radio("ex-status", "todo", "Not attempted or wrong")
+        + '<p class="ex-mock-note">Based on the attempts saved on this device; "Answered wrong" means the most recent '
+        'attempt was wrong, counted separately from the wrong-answer list.</p></fieldset>'
+        '<fieldset class="ex-fieldset"><legend>Number of questions</legend>'
+        '<select name="ex-count" class="ex-select" aria-label="Number of questions">'
+        '<option value="10">10</option><option value="25">25</option><option value="50" selected>50</option>'
+        '<option value="100">100</option><option value="0">All</option></select></fieldset>'
+        '<fieldset class="ex-fieldset"><legend>Order</legend>'
+        + radio("ex-order", "random", "Random", " checked") + radio("ex-order", "year", "By year and number")
+        + '</fieldset>'
+        '<div class="ex-toolbar"><button type="button" class="ex-build">Build the paper and start the timer</button>'
+        '<span class="ex-build-note" aria-live="polite"></span></div></form>'
+        '<div class="ex-exam-bar" data-exam-bar hidden>'
+        '<span class="ex-timer" aria-live="off">00:00</span>'
+        '<button type="button" class="ex-finish">Finish and score</button>'
+        '<span class="ex-score" aria-live="polite"></span></div>'
+        '<div id="ex-practice-list" class="ex-review-list">'
+        '<p class="ex-pending">Choose the range, number and order, then press "Build the paper".</p></div>'
+        '<noscript><p class="ex-meta">This feature needs JavaScript. Without it, open a single year\'s past paper:</p>'
+        f'<ul class="ex-year-links">{year_links}</ul></noscript>'
+    )
+    title = "Dermatology Board Exam Past Papers: Choose Years or Random Questions"
+    desc = ("Pick years and a question count from the ROC year 101–115 (2012–2026) Taiwan dermatology board exam "
+            "multiple-choice questions, in random or exam order, with a timer and scoring"
+            + (f"; or take a mock exam ({n_mock} practice questions, not official exam questions)." if n_mock else "."))
+    return page(shell, path="/exam/practice", title=suffixed(title),
+                description=desc, og_title=title, crumbs=[("Choose / random", "/exam/practice")],
+                jsonld_type="WebPage", body=body, page_kind="practice", mock_data=bool(n_mock), card=card)
+
+
 def review_page(shell, card) -> str:
+    if is_en():
+        body = (
+            '<p class="ex-kicker">Review tools</p><h1 class="ex-h1">Wrong-answer list and Anki export</h1>'
+            f"{NOTICE}"
+            '<p class="ex-meta">Questions answered wrong in answer mode are saved in this device\'s browser '
+            "(they do not sync between computers or phones). Once answered right, a question can be removed from the list.</p>"
+            '<div class="ex-toolbar"><button type="button" class="ex-anki" data-scope="wrong">Export wrong answers to Anki (CSV)</button>'
+            '<button type="button" class="ex-anki" data-scope="all">Export all questions to Anki (CSV)</button>'
+            '<button type="button" class="ex-clear-wrong">Clear the wrong-answer list</button></div>'
+            '<p class="ex-meta">To import into Anki: File → Import, field separator comma; the first field is the front, '
+            'the second the back; tick "Allow HTML in fields".</p>'
+            f"{mode_bar()}"
+            '<div id="ex-review-list" class="ex-review-list"><p class="ex-pending">No wrong answers yet, '
+            "or JavaScript is disabled in this browser.</p></div>"
+        )
+        title = "Dermatology Board Exam Wrong-Answer List"
+        desc = ("Wrong-answer list for the dermatology board exam study notes: re-practise questions answered wrong "
+                "in answer mode and export them as Anki cards.")
+        return page(shell, path="/exam/review", title=suffixed(title),
+                    description=desc, og_title=title, crumbs=[("Wrong answers", "/exam/review")],
+                    jsonld_type="WebPage", body=body, page_kind="review", card=card)
     body = (
         '<p class="ex-kicker">複習工具</p><h1 class="ex-h1">錯題本與 Anki 匯出</h1>'
         f"{NOTICE}"
@@ -1256,7 +1559,7 @@ def review_page(shell, card) -> str:
         '<button type="button" class="ex-anki" data-scope="all">全部題目匯出 Anki（CSV）</button>'
         '<button type="button" class="ex-clear-wrong">清空錯題本</button></div>'
         '<p class="ex-meta">Anki 匯入方式：檔案 → 匯入，欄位分隔選逗號，第一欄為正面、第二欄為背面，並勾選「允許在欄位中使用 HTML」。</p>'
-        f"{MODE_BAR}"
+        f"{mode_bar()}"
         '<div id="ex-review-list" class="ex-review-list"><p class="ex-pending">目前沒有錯題，或瀏覽器停用了 JavaScript。</p></div>'
     )
     title = "皮膚科專科考試錯題本"
@@ -1278,6 +1581,8 @@ def _ext(url: str, label: str) -> str:
 
 
 def info_page(shell, card) -> str:
+    if is_en():
+        return info_page_en(shell, card)
     src = lambda n, label: _ext(f"{DERMA_SPECIALIST}{n}", label)  # noqa: E731
     years = "".join(f'<a href="/exam/year-{y}">{y}</a>{"、" if y < 115 else ""}' for y in range(101, 116))
     body = (
@@ -1344,6 +1649,86 @@ def info_page(shell, card) -> str:
             "及格標準與論文加分，整理自臺灣皮膚科醫學會公告。")
     return page(shell, path="/exam/info", title=f"{title} | 陳翊嘉醫師 · ChenDermatologist",
                 description=desc, og_title="皮膚科專科醫師甄審考試資訊", crumbs=[("考試資訊", "/exam/info")],
+                jsonld_type="WebPage", body=body, page_kind="info", card=card)
+
+
+def info_page_en(shell, card) -> str:
+    """English /en/exam/info: the same facts as info_page(); the linked announcements stay Chinese."""
+    src = lambda n, label: _ext(f"{DERMA_SPECIALIST}{n}", label)  # noqa: E731
+    zh_link = '<span lang="zh-Hant">{}</span>'.format
+    years = ", ".join(f'<a href="{ep(f"/exam/year-{y}")}">{y}</a>' for y in range(101, 116))
+    body = (
+        '<p class="ex-kicker">Exam information</p>'
+        '<h1 class="ex-h1">Taiwan Dermatology Board Certification Exam: Information</h1>'
+        '<p class="ex-lead">Exam dates for ROC year 116 (2027), eligibility, exam format and pass marks, summarised from the '
+        f'board certification announcements of the {_ext("https://www.derma.org.tw/specialist/download.php?id=9", "Taiwanese Dermatological Association")} '
+        '(in Chinese).</p>'
+
+        '<h2 class="ex-h2" id="dates">Exam dates, ROC year 116 (2027)</h2>'
+        '<table class="ex-table"><thead><tr><th scope="col">Item</th><th scope="col">Date and time</th>'
+        '<th scope="col">Venue</th></tr></thead><tbody>'
+        '<tr><td>Written exam</td><td>Sunday 22 August 2027, morning</td><td>To be announced</td></tr>'
+        '<tr><td>Oral exam</td><td>Sunday 22 August 2027, afternoon</td><td>To be announced</td></tr>'
+        '<tr><td>Registration</td><td>Dates and method to be announced</td><td>—</td></tr>'
+        '</tbody></table>'
+        f'<p class="ex-meta">Source: {src(14, zh_link("116年度皮膚科專科醫師甄審"))}. '
+        'The certification rules require registration, exam dates and venue to be announced three months before the exam.</p>'
+        '<p class="ex-meta">For reference, the previous year (ROC 115, 2026): registration ran from 15 July to 5 August 2026 '
+        'by registered post (postmark date counts); the written exam was on Sunday 23 August, 8 am to 12 noon, and the oral '
+        'exam the same afternoon, 1 to 6 pm, at the National Taiwan University College of Medicine '
+        f'({src(13, zh_link("115年度皮膚科專科醫師甄審"))}).</p>'
+
+        '<h2 class="ex-h2" id="eligibility">Eligibility</h2>'
+        '<ul class="ex-list">'
+        '<li>Completed training at a dermatology residency training hospital in Taiwan, with a certificate: at least '
+        '3 years 6 months for training started on or before 31 July 2019; at least 4 years for training started on or after 1 August 2019.</li>'
+        '<li>Holders of a foreign dermatology specialist certificate recognised by the association (the written exam may be waived).</li>'
+        '<li>Those who previously held dermatology specialist status and lost it.</li>'
+        '<li>Those who passed the written exam within the previous two years but failed the oral exam.</li>'
+        '</ul>'
+        '<p class="ex-meta">Training time counts up to the day of the oral exam; a break of more than five years requires '
+        'retraining. For military service, maternity leave or statutory reasons, candidates may sit the exam up to four '
+        'months early but must make up the time before the certificate is issued. '
+        f'See the {src(1, zh_link("皮膚科專科醫師甄審原則"))} (certification rules, amended 12 October 2026).</p>'
+
+        '<h2 class="ex-h2" id="format">Exam format</h2>'
+        '<ul class="ex-list">'
+        '<li><strong>Written exam</strong>: multiple-choice questions plus a practical test (station rotation); '
+        'questions are written in Chinese and technical terms may be in English.</li>'
+        '<li><strong>Practical test</strong>: microscope slides are drawn from the 626 diseases listed by the association; '
+        'fungus questions appear only in the practical test, as single-answer questions, drawn from the 40 strains of the '
+        'core fungal teaching list for residents.</li>'
+        '<li><strong>Oral exam</strong>: conducted by at least five examiners, covering the same scope as the written exam.</li>'
+        '</ul>'
+        f'<p class="ex-meta">Sources: {src(1, zh_link("皮膚科專科醫師甄審原則"))}, points 3 and 4 (written and oral exams); '
+        f'{src(8, zh_link("甄審筆試出題參考範圍"))} (the 626 slide diseases and 40 core fungi).</p>'
+
+        '<h2 class="ex-h2" id="passing">Pass marks</h2>'
+        '<ul class="ex-list">'
+        '<li>Written exam: at least 60 in the multiple-choice part, and an average of at least 60 across the multiple-choice '
+        'part and the practical test (out of 100).</li>'
+        '<li>Oral exam: the examiners\' average score must be at least 60.</li>'
+        '<li>Passing requires both the written and the oral exam. All candidates may sit the oral exam, but the oral score is '
+        'not kept for those who fail the written exam; for those who fail the oral exam, a written pass is kept for two years.</li>'
+        '<li>Publications add up to 10 points to the average of the multiple-choice part and the practical test: 1 point per '
+        'first-author paper in an SCI/SCIE journal; in Dermatologica Sinica, 3 points for an original article, 2 for a review, '
+        '1 for a short report or correspondence. Sole first authorship only; the acceptance date counts.</li>'
+        '</ul>'
+        f'<p class="ex-meta">Source: {src(1, zh_link("皮膚科專科醫師甄審原則"))}, points 3 and 5.</p>'
+
+        '<h2 class="ex-h2" id="past">Past exam papers</h2>'
+        '<p class="ex-meta">The association publishes past multiple-choice questions, practical tests and answer keys in its '
+        f'{_ext("https://www.derma.org.tw/specialist/download.php?id=9", "past exam announcements")}. '
+        'This site turns the ROC year 101–115 multiple-choice questions into answerable past papers, each question with an '
+        f'explanation: years {years}; or <a href="{ep("/exam/practice")}">choose years or random questions</a>.</p>'
+    )
+    title = "Taiwan Dermatology Board Exam Information: 2027 Dates, Eligibility and Pass Marks"
+    desc = ("Taiwan dermatology board certification exam for ROC year 116 (2027): written and oral exam dates, eligibility, "
+            "format (multiple choice, practical test, oral exam), pass marks and publication points, summarised from the "
+            "Taiwanese Dermatological Association announcements.")
+    return page(shell, path="/exam/info", title=suffixed(title),
+                description=desc, og_title="Taiwan Dermatology Board Exam Information",
+                crumbs=[("Exam information", "/exam/info")],
                 jsonld_type="WebPage", body=body, page_kind="info", card=card)
 
 
@@ -1425,6 +1810,34 @@ CARD_LINKS = {"PathologyOutlines": "https://www.pathologyoutlines.com/topic/",
               "PathPresenter": "https://publications.pathpresenter.net/#/book-diagnosis/51/"}
 CARD_LINK_NOTE = {"PathPresenter": "（需登入）"}
 CARD_NONE = "課本未提及"
+CARD_FIELDS_EN = {"low": "Low power", "high": "High power", "stains": "Special stains / IHC",
+                  "ddx": "Look-alikes and how to tell them apart", "assoc": "Textbook associations",
+                  "forms": "Forms tested"}
+CARD_NONE_EN = "Not mentioned in the textbook"
+# The few Chinese notes in slides.json (answer-key remarks), for the English page.
+SLIDE_NOTE_EN = {
+    "anti-TNF 治療後": "after anti-TNF therapy",
+    "tumor stage 或 large cell transformation": "tumor stage or large cell transformation",
+    "皮膚病灶為 pilar leiomyoma；第二小題：renal cell carcinoma":
+        "skin lesion: pilar leiomyoma; sub-question 2: renal cell carcinoma",
+    "皮膚鏡": "dermoscopy",
+    "皮膚鏡配對題": "dermoscopy matching question",
+    "皮膚鏡（starburst pattern）": "dermoscopy (starburst pattern)",
+    "第二小題：CD8+": "sub-question 2: CD8+",
+    "第二小題：Melkersson-Rosenthal syndrome": "sub-question 2: Melkersson-Rosenthal syndrome",
+    "第二小題：Mycobacterium marinum": "sub-question 2: Mycobacterium marinum",
+    "第二小題：plasmacytosis": "sub-question 2: plasmacytosis",
+    "考 Hurley 分期（stage 3）": "asks the Hurley stage (stage 3)",
+    "考分期（stage IIB）": "asks the stage (stage IIB)",
+}
+
+
+def is_card_none(text: str) -> bool:
+    return text in (CARD_NONE, CARD_NONE_EN)
+
+
+def slide_note(text: str) -> str:
+    return SLIDE_NOTE_EN.get(text, text) if is_en() else text
 
 
 def card_slug(name: str) -> str:
@@ -1555,20 +1968,24 @@ def slide_card_html(c: dict, targets: dict[str, str] | None = None,
                           f"{refs(b['refs'])}</li>" for b in c[field])
             extra = ""
             if field == "ddx" and (backrefs or {}).get(c["name"]):
-                extra = ('<p class="sl-backref">也把本病列為鑑別的重點卡：'
-                         + "、".join(card_link(n, esc(n)) for n in backrefs[c["name"]]) + "</p>")
-            rows.append(f'<div class="sl-card-f"><h4>{label}</h4><ul>{lis}</ul>{extra}</div>')
+                extra = ('<p class="sl-backref">' + T("也把本病列為鑑別的重點卡：", "Cards that list this as a look-alike: ")
+                         + T("、", ", ").join(card_link(n, esc(n)) for n in backrefs[c["name"]]) + "</p>")
+            rows.append(f'<div class="sl-card-f"><h4>{T(label, CARD_FIELDS_EN[field])}</h4><ul>{lis}</ul>{extra}</div>')
     if c.get("mcq"):
-        lis = "".join(f'<li><a href="/exam/year-{m["id"].split("-")[0]}#q-{m["id"]}">{m["id"]}</a> '
+        lis = "".join(f'<li><a href="{ep("/exam/year-" + m["id"].split("-")[0])}#q-{m["id"]}">{m["id"]}</a> '
                       f'{esc(m["topic"])}</li>' for m in sorted(c["mcq"], key=lambda m: m["id"]))
-        rows.append(f'<div class="sl-card-f"><h4>選擇題也考過</h4><ul>{lis}</ul></div>')
+        rows.append(f'<div class="sl-card-f"><h4>{T("選擇題也考過", "Also asked in multiple-choice questions")}</h4>'
+                    f'<ul>{lis}</ul></div>')
     pages = sorted({int(p) for field, _ in CARD_FIELDS for b in c.get(field, []) for _, p in b["refs"]})
-    links = " · ".join(_ext(esc(link["url"]), esc(link["site"])) + CARD_LINK_NOTE.get(link["site"], "")
+    links = " · ".join(_ext(esc(link["url"]), esc(link["site"]))
+                       + (CARD_LINK_NOTE.get(link["site"], "") if not is_en()
+                          else " (sign-in required)" if link["site"] in CARD_LINK_NOTE else "")
                        for link in c.get("links", []))
-    return (f'<div class="sl-card"><p class="sl-card-h">{esc(c["name"])} <span>{esc(c["zh"])}</span></p>'
+    zh = "" if is_en() else f' <span>{esc(c["zh"])}</span>'
+    return (f'<div class="sl-card"><p class="sl-card-h">{esc(c["name"])}{zh}</p>'
             f'{"".join(rows)}<p class="sl-card-foot">'
-            + (f"<span>看圖：{links}</span>" if links else "")
-            + f'<span class="sl-card-src">依 McKee 5e 整理：p.{", ".join(map(str, pages))}</span></p></div>')
+            + (f'<span>{T("看圖：", "Images: ")}{links}</span>' if links else "")
+            + f'<span class="sl-card-src">{T("依 McKee 5e 整理：p.", "From McKee 5e: p.")}{", ".join(map(str, pages))}</span></p></div>')
 
 
 # 自我測驗 on /exam/slides shows a card's 低倍/高倍 (and, as a hint, 特殊染色／IHC) with the
@@ -1661,10 +2078,10 @@ def slide_quiz(cards: dict[str, dict], meta: dict[str, tuple[str, int]]) -> list
     for name, c in sorted(cards.items(), key=lambda kv: kv[0].lower()):
         pats = quiz_patterns(name, c["zh"])
         g, years = meta[name]
-        entry = {"s": card_slug(name), "name": name, "zh": c["zh"], "g": g, "n": years,
+        entry = {"s": card_slug(name), "name": name, "zh": T(c["zh"], ""), "g": g, "n": years,
                  "mcq": sorted(m["id"] for m in c.get("mcq", []))}
         for field in QUIZ_FIELDS:
-            entry[field] = [card_text(quiz_mask(b["t"], pats)) for b in c[field] if b["t"] != CARD_NONE]
+            entry[field] = [card_text(quiz_mask(b["t"], pats)) for b in c[field] if not is_card_none(b["t"])]
         out.append(entry)
     return out
 
@@ -1676,12 +2093,12 @@ def hit_label(q: dict) -> str:
 def hit_tip(dx: dict) -> str:
     parts = []
     if dx.get("variant"):
-        parts.append(f"答案寫法：{dx['variant']}")
+        parts.append(T("答案寫法：", "Answer written as: ") + dx["variant"])
     if dx.get("also"):
-        parts.append(f"也給滿分：{dx['also']}")
+        parts.append(T("也給滿分：", "Also full credit: ") + dx["also"])
     if dx.get("note"):
-        parts.append(f"附註：{dx['note']}")
-    return "；".join(parts)
+        parts.append(T("附註：", "Note: ") + slide_note(dx["note"]))
+    return T("；", "; ").join(parts)
 
 
 def slide_hits_html(hits: list[tuple[dict, dict]]) -> str:
@@ -1743,34 +2160,41 @@ def slide_dx_rows(groups: dict[str, list], items: dict[int, dict], same: dict[in
         g = str(items[ids[0]]["ch"]) if ids else "off"
         if g != group:
             group = g
-            label = f'Ch.{g} {esc(items[ids[0]]["chapter"])}' if ids else "清單外（626 項清單沒有對應項目）"
+            label = (f'Ch.{g} {esc(items[ids[0]]["chapter"])}' if ids
+                     else T("清單外（626 項清單沒有對應項目）", "Off-list (no matching item on the 626 list)"))
             rows.append(f'<tr class="sl-grp" data-g="{g}"><th scope="colgroup" colspan="2">'
                         f'<span class="sl-grp-t">{label}</span>'
-                        f'<span class="ex-count">{sizes[g]} 個</span></th></tr>')
+                        f'<span class="ex-count">{T(f"{sizes[g]} 個", str(sizes[g]))}</span></th></tr>')
         listed = "".join(f'<span class="sl-item">Ch.{items[i]["ch"]} {esc(items[i]["name"])}</span>'
-                         for i in ids) or '<span class="sl-off">清單外</span>'
-        more = (f'<span class="sl-more"><span class="sl-k">考過</span>{slide_hits_html(hits)}'
-                f'<span class="sl-k">626 項</span>{listed}')
+                         for i in ids) or f'<span class="sl-off">{T("清單外", "Off-list")}</span>'
+        more = (f'<span class="sl-more"><span class="sl-k">{T("考過", "Tested")}</span>{slide_hits_html(hits)}'
+                f'<span class="sl-k">{T("626 項", "626 list")}</span>{listed}')
         texts = []
-        for field, label in (("variant", "答案寫法"), ("also", "也給滿分"), ("note", "附註")):
+        for field, label in (("variant", T("答案寫法", "Answer written as")), ("also", T("也給滿分", "Also full credit")),
+                             ("note", T("附註", "Note"))):
             values = per_hit(hits, field)
             if values:
-                shown = "；".join(f"{v}（{'、'.join(where)}）" for v, where in values)
-                more += f'<span class="sl-sub">{label}：{esc(shown)}</span>'
-                texts += [v for v, _ in values]
+                if is_en():
+                    shown = "; ".join(f"{slide_note(v)} ({', '.join(where)})" for v, where in values)
+                    more += f'<span class="sl-sub">{label}: {esc(shown)}</span>'
+                    texts += [slide_note(v) for v, _ in values]
+                else:
+                    shown = "；".join(f"{v}（{'、'.join(where)}）" for v, where in values)
+                    more += f'<span class="sl-sub">{label}：{esc(shown)}</span>'
+                    texts += [v for v, _ in values]
         more += "</span>"
         card = (cards or {}).get(name)
         # The Chinese name comes from the study card, also for photo rows that have no card button.
-        zh_name = (zh_names or {}).get(name, "")
+        zh_name = "" if is_en() else (zh_names or {}).get(name, "")
         zh = f'<span class="sl-zh">{esc(zh_name)}</span>' if zh_name else ""
         search = " ".join([name, *([zh_name] if zh_name else []), *texts, *(items[i]["name"] for i in ids)]).lower()
         # Buttons stay hidden until exam.js runs; without it the record shows in full.
         if card:
             # The card text sits in slide-cards.json and is fetched on the first click.
             btn = (f'<button type="button" class="sl-card-btn" data-card="{card_slug(name)}" '
-                   'aria-expanded="false" hidden>重點卡</button>')
+                   f'aria-expanded="false" hidden>{T("重點卡", "Study card")}</button>')
         else:
-            btn = '<button type="button" class="sl-rec-btn" aria-expanded="false" hidden>考試紀錄</button>'
+            btn = f'<button type="button" class="sl-rec-btn" aria-expanded="false" hidden>{T("考試紀錄", "Exam record")}</button>'
         anchor = f' id="dx-{card_slug(name)}"' if card else ""
         rows.append(
             f'<tr{anchor} data-s="{esc(search)}" data-g="{g}" data-l="{rank}" data-y="{years_rank[name]}" data-n="{years}">'
@@ -1783,6 +2207,15 @@ def slide_dx_table(caption_id: str, groups: dict[str, list], items: dict[int, di
                    cards: dict[str, dict] | None = None, cards_url: str = "",
                    zh_names: dict[str, str] | None = None) -> str:
     attr = f' data-cards="{esc(cards_url)}"' if cards and cards_url else ""
+    if is_en():
+        return (
+            f'<label class="ex-check sl-sort" hidden>Sort <select class="ex-select" data-sl-sort="{caption_id}" '
+            'aria-label="Diagnosis table order"><option value="list">By 626-list chapter</option>'
+            '<option value="years">By number of years tested</option></select></label>'
+            f'<div class="ex-table-wrap"><table class="ex-table sl-table sl-dx" id="{caption_id}-t" data-sort="list" aria-labelledby="{caption_id}"{attr}>'
+            '<thead><tr><th scope="col">Diagnosis (open "Study card" or "Exam record" for the year–question numbers and the 626 list)</th>'
+            '<th scope="col">Years tested</th></tr></thead>'
+            f'<tbody>{slide_dx_rows(groups, items, same, cards, zh_names)}</tbody></table></div>')
     return (
         f'<label class="ex-check sl-sort" hidden>排序 <select class="ex-select" data-sl-sort="{caption_id}" '
         'aria-label="診斷表排序方式"><option value="list">依 626 項清單章節</option>'
@@ -1801,9 +2234,35 @@ def slide_quiz_section(slides: dict, cards: dict[str, dict], quiz_url: str) -> s
     order = sorted(per_group, key=lambda g: (g == "off", int(g) if g != "off" else 0))
     options = "".join(
         f'<option value="{g}">'
-        + (f"Ch.{g} {esc(labels[g])}" if g != "off" else "清單外") + f"（{per_group[g]} 張）</option>"
+        + (f"Ch.{g} {esc(labels[g])}" if g != "off" else T("清單外", "Off-list"))
+        + T(f"（{per_group[g]} 張）", f" ({per_group[g]} cards)") + "</option>"
         for g in order)
     n_hy = sum(1 for n in cards if meta[n][1] >= 3)
+    if is_en():
+        return (
+            f'<section aria-labelledby="sl-quiz-h" class="sl-quiz" data-sl-quiz="{esc(quiz_url)}" hidden>'
+            '<h2 class="ex-h2" id="sl-quiz-h">Self-test: guess the diagnosis from the features</h2>'
+            f'<p class="ex-meta">Random questions from {len(cards)} study cards: first read the low- and high-power features '
+            f'(the diagnosis, other names, abbreviations and the Chinese name are masked as "{QUIZ_MASK}"), '
+            'decide on a diagnosis, then press "Reveal answer"; if stuck, look at the special stain / IHC hint first. '
+            'Answers are not recorded. The features come from the study cards, summarised from McKee 5e; page numbers are on the full card.</p>'
+            '<div class="sl-quiz-opts">'
+            '<label class="ex-check">Range <select class="ex-select" id="sl-quiz-g" aria-label="Self-test range">'
+            f'<option value="">All ({len(cards)} cards)</option>{options}</select></label>'
+            '<label class="ex-check"><input type="checkbox" id="sl-quiz-hy" aria-label="Only diagnoses tested in 3 or more years"> '
+            f'Only diagnoses tested in 3 or more years ({n_hy} cards)</label>'
+            '<button type="button" class="sl-quiz-start">Start</button></div>'
+            '<p class="sl-quiz-status" role="status" aria-live="polite"></p>'
+            '<div class="sl-quiz-q" hidden>'
+            '<div class="sl-card-f"><h3>Low power</h3><ul data-f="low"></ul></div>'
+            '<div class="sl-card-f"><h3>High power</h3><ul data-f="high"></ul></div>'
+            '<div class="sl-card-f sl-quiz-hint" hidden><h3>Special stains / IHC</h3><ul data-f="stains"></ul></div>'
+            '<div class="sl-quiz-ans" tabindex="-1" hidden><p class="sl-card-h"><span class="sl-quiz-name"></span> '
+            '<span class="sl-quiz-zh"></span></p><p class="sl-quiz-meta"></p></div>'
+            '<div class="ex-toolbar sl-quiz-bar">'
+            '<button type="button" class="sl-quiz-hintbtn">Show stain hint</button>'
+            '<button type="button" class="sl-quiz-reveal">Reveal answer</button>'
+            '<button type="button" class="sl-quiz-next">Next</button></div></div></section>')
     return (
         f'<section aria-labelledby="sl-quiz-h" class="sl-quiz" data-sl-quiz="{esc(quiz_url)}" hidden>'
         '<h2 class="ex-h2" id="sl-quiz-h">自我測驗：看特徵猜診斷</h2>'
@@ -1837,6 +2296,9 @@ def slide_quiz_section(slides: dict, cards: dict[str, dict], quiz_url: str) -> s
 SLIDE_PATTERNS_PATH = DATA / "slide_patterns.json"
 PAT_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 CMP_ROWS = ("低倍分布／位置", "表皮", "浸潤細胞／特徵細胞", "特徵物質或結構", "特殊染色／IHC／DIF", "最好用的鑑別點")
+CMP_ROWS_EN = dict(zip(CMP_ROWS, ("Low-power distribution / location", "Epidermis", "Infiltrate / characteristic cells",
+                                  "Characteristic material or structures", "Special stains / IHC / DIF",
+                                  "Most useful distinguishing point")))
 
 
 def bullet_digest(text: str) -> str:
@@ -1925,8 +2387,8 @@ def load_slide_patterns(cards: dict[str, dict]) -> dict:
 
 
 def stmt_html(s: dict) -> str:
-    if s["t"] == CARD_NONE:
-        return f'<span class="sl-none">{CARD_NONE}</span>'
+    if is_card_none(s["t"]):
+        return f'<span class="sl-none">{T(CARD_NONE, CARD_NONE_EN)}</span>'
     pages = ", ".join(dict.fromkeys(p for _, p in s["refs"]))
     return f'{card_text(s["t"])} <span class="sl-ref">McKee 5e p.{pages}</span>'
 
@@ -1939,17 +2401,27 @@ def slide_patterns_section(patterns: list[dict], cards: dict[str, dict]) -> str:
     for p in patterns:
         rows = "".join(
             f'<tr><th scope="row">{card_link(m["name"], esc(m["name"]), "dx")}'
-            f'<span class="sl-zh">{esc(cards[m["name"]]["zh"])}</span></th>'
-            f'<td>{stmt_html(m["why"])}</td><td>{stmt_html(m["tell"])}</td></tr>'
+            + ("" if is_en() else f'<span class="sl-zh">{esc(cards[m["name"]]["zh"])}</span>')
+            + f'</th><td>{stmt_html(m["why"])}</td><td>{stmt_html(m["tell"])}</td></tr>'
             for m in p["members"])
         blocks.append(
             f'<h3 class="sl-pat-h3" id="pat-{p["id"]}">{esc(p["name"])}'
-            f'<span class="ex-count">{len(p["members"])} 個</span></h3>'
+            f'<span class="ex-count">{T(str(len(p["members"])) + " 個", str(len(p["members"])))}</span></h3>'
             f'<p class="sl-pat-def">{stmt_html(p["def"])}</p>'
             '<div class="ex-table-wrap"><table class="ex-table sl-pat">'
-            '<thead><tr><th scope="col">診斷</th><th scope="col">為什麼算這個型態</th>'
-            f'<th scope="col">和同型態其他病怎麼分</th></tr></thead><tbody>{rows}</tbody></table></div>')
+            f'<thead><tr><th scope="col">{T("診斷", "Diagnosis")}</th><th scope="col">{T("為什麼算這個型態", "Why it fits this pattern")}</th>'
+            f'<th scope="col">{T("和同型態其他病怎麼分", "How to tell it from the others in this pattern")}</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>')
     n = len({m["name"] for p in patterns for m in p["members"]})
+    if is_en():
+        return (
+            '<section aria-labelledby="sl-pat-h" class="sl-pat-sec">'
+            '<h2 class="ex-h2" id="sl-pat-h">Pattern index: what you see first at low power</h2>'
+            f'<p class="ex-meta">{len(patterns)} low-power patterns and {n} diagnoses with study cards. A pattern lists only '
+            'the diagnoses whose McKee section describes it as common or typical; those that show it only in a few cases, '
+            'in particular subtypes or "sometimes" are left out. Click a diagnosis to open its study card. '
+            'Summarised from McKee 5e, with a page number on every statement.</p>'
+            f'<ul class="sl-pat-nav">{nav}</ul>{"".join(blocks)}</section>')
     return (
         '<section aria-labelledby="sl-pat-h" class="sl-pat-sec">'
         '<h2 class="ex-h2" id="sl-pat-h">型態索引：低倍先看到什麼</h2>'
@@ -1965,14 +2437,22 @@ def slide_compare_section(tables: list[dict]) -> str:
     blocks = []
     for t in tables:
         head = "".join(f'<th scope="col">{card_link(c, esc(c), "dx")}</th>' for c in t["cols"])
-        rows = "".join(f'<tr><th scope="row">{esc(r["label"])}</th>'
+        rows = "".join(f'<tr><th scope="row">{esc(T(r["label"], CMP_ROWS_EN.get(r["label"], r["label"])))}</th>'
                        + "".join(f"<td>{stmt_html(cell)}</td>" for cell in r["cells"]) + "</tr>"
                        for r in t["rows"])
         blocks.append(
             f'<h3 class="sl-pat-h3" id="cmp-{t["id"]}">{esc(t["title"])}</h3>'
             f'<div class="ex-table-wrap sl-cmp-wrap"><table class="ex-table sl-cmp" data-cols="{len(t["cols"])}">'
-            f'<thead><tr><th scope="col"><span class="ex-sr">比較項目</span></th>{head}</tr></thead>'
+            f'<thead><tr><th scope="col"><span class="ex-sr">{T("比較項目", "Feature")}</span></th>{head}</tr></thead>'
             f'<tbody>{rows}</tbody></table></div>')
+    if is_en():
+        return (
+            '<section aria-labelledby="sl-cmp-h" class="sl-pat-sec">'
+            '<h2 class="ex-h2" id="sl-cmp-h">Comparison tables: look-alikes side by side</h2>'
+            f'<p class="ex-meta">{len(tables)} groups of diagnoses often confused with each other, compared on the same '
+            f'features; cells McKee does not cover say "{CARD_NONE_EN}". Click a diagnosis at the top of a column to open its '
+            'study card. On phones the tables scroll sideways. Summarised from McKee 5e, with a page number in every cell.</p>'
+            f'<ul class="sl-pat-nav">{nav}</ul>{"".join(blocks)}</section>')
     return (
         '<section aria-labelledby="sl-cmp-h" class="sl-pat-sec">'
         '<h2 class="ex-h2" id="sl-cmp-h">比較表：長得像的病並排看</h2>'
@@ -1983,6 +2463,8 @@ def slide_compare_section(tables: list[dict]) -> str:
 
 def slides_page(shell, slides: dict, card, cards: dict[str, dict] | None = None, cards_url: str = "",
                 quiz_url: str = "", patterns: dict | None = None) -> str:
+    if is_en():
+        return slides_page_en(shell, slides, card, cards, cards_url, quiz_url, patterns)
     items = {it["id"]: it for it in slides["list"]}
     qs = slides["questions"]
     zh_names = {n: c["zh"] for n, c in (cards or {}).items()}
@@ -2134,6 +2616,166 @@ def slides_page(shell, slides: dict, card, cards: dict[str, dict] | None = None,
                 jsonld_type="CollectionPage", body=body, page_kind="slides", card=card)
 
 
+def slides_page_en(shell, slides: dict, card, cards: dict[str, dict] | None = None, cards_url: str = "",
+                   quiz_url: str = "", patterns: dict | None = None) -> str:
+    """English /en/exam/slides: the same tables as slides_page(), English copy, no Chinese names."""
+    items = {it["id"]: it for it in slides["list"]}
+    qs = slides["questions"]
+    pats = (patterns or {}).get("patterns", [])
+    tabs = (patterns or {}).get("tables", [])
+    by_type: dict[str, dict[str, list]] = {t: defaultdict(list) for t in SLIDE_TYPES}
+    item_hits: dict[int, dict[str, list]] = defaultdict(lambda: defaultdict(list))
+    for q in qs:
+        for dx in q["dx"]:
+            by_type[q["type"]][dx["name"]].append((q, dx))
+            marked = set()
+            for i in dx["ids"]:
+                marked |= slides["same"][i]
+            for i in marked:
+                item_hits[i][q["type"]].append((q, dx))
+    n_slide = sum(1 for q in qs if q["type"] == "slide")
+    n_culture = sum(1 for q in qs if q["type"] == "culture")
+    n_photo = sum(1 for q in qs if q["type"] == "photo")
+    tested_items = sum(1 for i in items if item_hits[i].get("slide"))
+    photo_only = sum(1 for i in items if item_hits[i].get("photo") and not item_hits[i].get("slide"))
+    off_list = sum(1 for name, hits in by_type["slide"].items() if not any(dx["ids"] for _, dx in hits))
+    no_card = sum(1 for name in by_type["slide"] if name not in (cards or {}))
+    no_dx = sum(1 for q in qs if not q["dx"])
+    blocks = slides["_meta"]["slide_block"]
+
+    chapters: dict[int, list[dict]] = defaultdict(list)
+    for it in slides["list"]:
+        chapters[it["ch"]].append(it)
+    ch_html = []
+    for ch, its in sorted(chapters.items()):
+        rows = []
+        done = 0
+        for it in its:
+            hits = item_hits.get(it["id"], {})
+            s, p = hits.get("slide", []), hits.get("photo", [])
+            done += bool(s)
+            state = "slide" if s else ("photo" if p else "none")
+            sub = f'<span class="sl-sub">{esc(it["sub"])}</span>' if it["sub"] else ""
+            rows.append(
+                f'<tr data-s="{esc((it["name"] + " " + it["sub"]).lower())}" data-state="{state}">'
+                f'<th scope="row">{esc(it["name"])}{sub}</th>'
+                f'<td>{slide_hits_html(s) or "—"}</td><td>{slide_hits_html(p) or "—"}</td></tr>')
+        ch_html.append(
+            f'<details class="ex-part sl-ch" data-ch="{ch}"><summary>Ch.{ch} {esc(its[0]["chapter"])} '
+            f'<span class="ex-count">{len(its)} items · {done} tested as slides</span></summary>'
+            '<div class="ex-table-wrap"><table class="ex-table sl-table sl-list">'
+            '<thead><tr><th scope="col">List item</th><th scope="col">Slide questions</th><th scope="col">Photo questions</th>'
+            f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div></details>')
+
+    def culture_cell(q: dict) -> str:
+        if not q["dx"]:
+            return "(answer is an option letter)"
+        return "; ".join(esc(dx["name"]) + (f'<span class="sl-sub">Also full credit: {esc(dx["also"])}</span>'
+                                             if dx["also"] else "") for dx in q["dx"])
+    culture_rows = "".join(
+        f'<tr data-s="{esc(" ".join(dx["name"] + " " + dx["also"] for dx in q["dx"]).lower())}">'
+        f'<td>{hit_label(q)}</td><td>{culture_cell(q)}</td></tr>'
+        for q in qs if q["type"] == "culture")
+    block_text = ", ".join(f"year {y}: first {n}" for y, n in sorted(blocks.items()))
+    body = (
+        '<p class="ex-kicker">Practical exam</p>'
+        '<h1 class="ex-h1">Practical exam: what has been tested</h1>'
+        f'<p class="ex-lead">The answer keys of all {len(qs)} practical-exam questions from ROC years 101–115 (2012–2026), '
+        'organised as "diagnosis × year" and matched to the 626-item practical exam (microscope slide) reference list '
+        f'published by the association: {n_slide} microscope slide questions, {n_culture} fungal culture slides and '
+        f'{n_photo} clinical photo questions.</p>'
+        '<div class="sl-summary">'
+        f'<p><b>{len(by_type["slide"])}</b><span>diagnoses tested as slides</span></p>'
+        f'<p><b>{tested_items}</b><span>of the 626 items tested as slides</span></p>'
+        f'<p><b>{626 - tested_items}</b><span>items never tested as slides</span></p></div>'
+        '<details class="sl-about"><summary>How this was compiled (sources and counting)</summary><ul class="ex-list sl-notes">'
+        '<li>Only diagnoses given full credit in the answer key count. Differential-diagnosis lists, partial-credit answers '
+        'and related diseases or tests asked in a second sub-question do not. When the key also accepts another name, it is '
+        'listed under "Also full credit".</li>'
+        '<li>Question types follow the wording of each year\'s question booklet: each year opens with microscope slide '
+        f'questions ({block_text}), followed by clinical photo questions (some with pathology photos printed in the booklet). '
+        'Fungal culture slides are listed separately and not matched to the 626 list.</li>'
+        '<li>A year–question label such as <span class="sl-hit">109-3</span> means year 109, question 3; hover over it to '
+        'see how that year\'s key wrote the answer. The brackets after "Answer written as", "Also full credit" and "Note" '
+        'give the year–question numbers where that wording appears.</li>'
+        '<li>When the same disease appears in several chapters of the 626 list (for example verruciform xanthoma), every '
+        'chapter is marked.</li>'
+        '<li>The year 113 practical-exam booklet file is identical to year 114\'s, so year 113 question types are inferred '
+        f'from the answers. Another {no_dx} questions whose full-credit answer is not a diagnosis of the lesion (for example '
+        'a differential list, a cause or organism, or a ranking of topical steroid potency), or only an option letter, are '
+        'left out and count toward no list item.</li>'
+        '<li>Only diagnosis names and years are listed; question text and scoring rubrics are not published.</li>'
+        + (f'<li>In the slide diagnosis table, "Study card" under a diagnosis opens its low power, high power, special stains / '
+           f"IHC, look-alikes and how to tell them apart, summarised from McKee's Pathology of the Skin 5th Edition with a "
+           f'page number on every point; fields the textbook does not cover say "{CARD_NONE_EN}". {len(cards)} cards so far'
+           + (f'; the {no_card} diagnoses without their own McKee section have no card' if no_card else '')
+           + '. For images, follow the PathologyOutlines, DermNet or PathPresenter (Dermatopathology for Residents, free '
+           'account required) links at the foot of each card.</li>' if cards else '')
+        + '</ul></details>'
+        '<p class="ex-meta">Sources: practical-exam questions and answer keys of the Taiwanese Dermatological Association '
+        'board certification exams, ROC years 101–115; the '
+        f'{_ext("https://www.derma.org.tw/specialist/index.php?id=8", "written exam reference scope")} (in Chinese). '
+        'From year 116 the reference book is McKee 6th edition; list chapters follow the list published by the association.</p>'
+
+        '<div class="sl-tabs" role="tablist" aria-label="Practical exam sections" hidden>'
+        f'<button type="button" role="tab" data-tab="sl-slide-h">Slides<span>{len(by_type["slide"])}</span></button>'
+        + (f'<button type="button" role="tab" data-tab="sl-quiz-h" data-notools>Self-test<span>{len(cards)}</span></button>'
+           if cards and quiz_url else "")
+        + (f'<button type="button" role="tab" data-tab="sl-pat-h" data-notools>Pattern index<span>{len(pats)}</span></button>'
+           if pats else "")
+        + (f'<button type="button" role="tab" data-tab="sl-cmp-h" data-notools>Comparisons<span>{len(tabs)}</span></button>'
+           if tabs else "") +
+        f'<button type="button" role="tab" data-tab="sl-photo-h">Photos<span>{len(by_type["photo"])}</span></button>'
+        f'<button type="button" role="tab" data-tab="sl-culture-h">Fungal cultures<span>{n_culture}</span></button>'
+        '<button type="button" role="tab" data-tab="sl-list-h">626 list<span>626</span></button></div>'
+        '<div class="sl-tools" data-sl-tools hidden>'
+        '<label class="ex-search-label" for="sl-q">Search diagnoses or list items</label>'
+        '<input id="sl-q" class="ex-search-input" type="search" autocomplete="off" autocapitalize="off" '
+        'spellcheck="false" enterkeyhint="search" placeholder="e.g. leprosy, amyloid, Rosai">'
+        '<label class="ex-check sl-hy"><input type="checkbox" id="sl-hy" aria-label="Only diagnoses tested in 3 or more years"> '
+        'Only diagnoses tested in 3 or more years</label>'
+        '<p class="sl-status" role="status" aria-live="polite"></p></div>'
+
+        f'<section aria-labelledby="sl-slide-h"><h2 class="ex-h2 sl-h2" id="sl-slide-h">Diagnoses tested as slides'
+        f'<span class="ex-count">{len(by_type["slide"])}</span></h2>'
+        '<p class="ex-meta">Grouped by the chapters of the 626 list and in list order (a disease listed in several chapters '
+        'sits under the first); click a chapter name to collapse it. You can also sort by the number of years tested, then '
+        f'by number of questions. "Off-list" means the 626 list has no matching item ({off_list}); these come last.</p>'
+        f'{slide_dx_table("sl-slide-h", by_type["slide"], items, slides["same"], cards, cards_url)}</section>'
+        + (slide_quiz_section(slides, cards, quiz_url) if cards and quiz_url else "")
+        + (slide_patterns_section(pats, cards) if pats else "")
+        + (slide_compare_section(tabs) if tabs else "") +
+
+        '<section aria-labelledby="sl-list-h"><h2 class="ex-h2" id="sl-list-h">The 626 list, chapter by chapter</h2>'
+        f'<p class="ex-meta">{tested_items} items tested as slides, {626 - tested_items} never; '
+        f'{photo_only} of these appeared only in photo questions. Open a chapter to see the years each item was tested.</p>'
+        '<label class="ex-check sl-filter" hidden>Show <select class="ex-select" id="sl-state" aria-label="Filter by tested or not">'
+        '<option value="">All items</option><option value="slide">Tested as slides</option>'
+        '<option value="none">Never tested as slides</option></select></label>'
+        f'{"".join(ch_html)}</section>'
+
+        '<section aria-labelledby="sl-culture-h"><h2 class="ex-h2 sl-h2" id="sl-culture-h">Fungal culture slides'
+        f'<span class="ex-count">{n_culture}</span></h2>'
+        '<p class="ex-meta">Slides of culture colonies: name the organism or pick the species.</p>'
+        '<div class="ex-table-wrap"><table class="ex-table sl-table sl-culture" aria-labelledby="sl-culture-h">'
+        f'<thead><tr><th scope="col">Year–question</th><th scope="col">Organism</th></tr></thead><tbody>{culture_rows}</tbody>'
+        '</table></div></section>'
+
+        f'<section aria-labelledby="sl-photo-h"><h2 class="ex-h2 sl-h2" id="sl-photo-h">Diagnoses tested as photos'
+        f'<span class="ex-count">{len(by_type["photo"])}</span></h2>'
+        '<p class="ex-meta">Questions with clinical photos, dermoscopy and images printed in the booklet, grouped and sorted as above.</p>'
+        f'{slide_dx_table("sl-photo-h", by_type["photo"], items, slides["same"])}</section>'
+        '<p class="ex-pending sl-empty" hidden>No matching diagnosis or list item; try another word.</p>'
+    )
+    title = "Dermatology Board Exam Practical Test: What Has Been Tested"
+    desc = (f"Answer keys of the {len(qs)} practical-exam questions of the ROC year 101–115 (2012–2026) Taiwan "
+            f"dermatology board exams: the {len(by_type['slide'])} diagnoses tested as slides, grouped by the chapters of "
+            "the 626-item slide list and matched item by item, plus fungal culture slides and clinical photo questions.")
+    return page(shell, path="/exam/slides", title=suffixed(title),
+                description=desc, og_title=title, crumbs=[("Practical exam", "/exam/slides")],
+                jsonld_type="CollectionPage", body=body, page_kind="slides", card=card)
+
+
 SEARCH_VERSION = [""]  # content hash of search-index.json, set by build()
 
 # Hidden until exam.js loads the index, so a page without JS shows no dead box.
@@ -2152,6 +2794,8 @@ SEARCH_BOX = (
 
 
 def hub_page(shell, data, by_chapter, by_year, by_book, card) -> str:
+    if is_en():
+        return hub_page_en(shell, data, by_chapter, by_year, by_book, card)
     chapters = data["chapters"]
     total = len(data["questions"])
     explained = len(data["explanations"])
@@ -2259,6 +2903,111 @@ def hub_page(shell, data, by_chapter, by_year, by_book, card) -> str:
             "考古題與詳解、病理（McKee）與皮膚外科（Kantor）題、出題頻率統計、模擬考與錯題本。")
     return page(shell, path="/exam", title=f"{title} | 陳翊嘉醫師 · ChenDermatologist",
                 description=desc, og_title=HUB_TITLE, crumbs=[],
+                jsonld_type="CollectionPage", body=body, page_kind="hub", card=card)
+
+
+def hub_page_en(shell, data, by_chapter, by_year, by_book, card) -> str:
+    """English /en/exam: the hub without the notes search (the notes are not translated yet)."""
+    chapters = data["chapters"]
+    total = len(data["questions"])
+    ranked = sorted(by_chapter.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+    peak = len(ranked[0][1]) if ranked else 1
+    rows = "".join(
+        f'<tr data-ch="{n}"><td><a href="{ep(f"/exam/fitz-{n}")}">Ch.{n} {esc(chapters[n]["title"])}</a></td>'
+        f'<td class="ex-num">{len(qs)}</td>'
+        f'<td class="ex-bar-cell"><span class="ex-bar" style="width:{round(100 * len(qs) / peak)}%"></span></td></tr>'
+        for n, qs in ranked
+    )
+    parts = defaultdict(list)
+    for n, ch in sorted(chapters.items()):
+        parts[ch["part"]].append(n)
+    part_html = []
+    for part, nums in parts.items():
+        prog_rows = []
+        for idx, n in enumerate(nums):
+            qs = by_chapter.get(n, [])
+            title = esc(chapters[n]["title"])
+            name = (f'<a href="{ep(f"/exam/fitz-{n}")}">Ch.{n} {title}</a>' if qs or n in data["notes"] else f'Ch.{n} {title}')
+            reading_cell = ('<td class="ex-num ex-pg-reading">—</td>' if n in data["notes"]
+                            else '<td class="ex-num ex-pg-reading" title="No notes for this chapter yet">—</td>')
+            prog_rows.append(
+                f'<tr data-ch="{n}" data-order="{idx}" data-qids="{",".join(q["id"] for q in qs)}"'
+                f'{" data-notes=\"1\"" if n in data["notes"] else ""}'
+                f'{" class=\"ex-none\"" if not qs else ""}>'
+                f'<th scope="row">{name}</th>{reading_cell}<td class="ex-num">{len(qs)}</td>'
+                '<td class="ex-num ex-pg-done">—</td><td class="ex-num ex-pg-acc">—</td><td class="ex-pg-date">—</td>'
+                f'<td class="ex-pg-readcell"><input type="checkbox" class="ex-pg-read" data-ch="{n}" '
+                f'aria-label="Ch.{n} textbook chapter read" disabled></td></tr>'
+            )
+        count = sum(len(by_chapter.get(n, [])) for n in nums)
+        part_html.append(
+            f'<details class="ex-part"><summary>{esc((part or "").title())} <span class="ex-count">{count} question tags</span></summary>'
+            '<div class="ex-table-wrap"><table class="ex-progress"><thead><tr><th scope="col">Chapter</th>'
+            '<th scope="col">Reading</th><th scope="col">Questions</th><th scope="col">Done</th><th scope="col">Accuracy</th>'
+            '<th scope="col">Last attempt</th><th scope="col">Textbook read</th></tr></thead>'
+            f'<tbody>{"".join(prog_rows)}</tbody></table></div></details>'
+        )
+    books = "".join(
+        f'<li><a href="{ep(f"/exam/{b}")}">{esc(book_names(b)[1])} questions ({esc(OTHER_BOOKS[b][0])})</a> '
+        f'<span class="ex-count">{len(qs)}</span></li>'
+        for b, qs in sorted(by_book.items())
+    )
+    refs = "".join(f"<li>{esc(book)}</li>" for book in REFERENCE_BOOKS)
+    body = (
+        '<h1 class="ex-h1">Taiwan Dermatology Board Exam Review'
+        '<span class="ex-h1-zh">Past questions from ROC years 101–115 with explanations, by Fitzpatrick chapter</span></h1>'
+        f'<p class="ex-meta">{total} past questions, ROC years 101–115 (2012–2026) · chapter notes in Chinese</p>'
+        f'<a class="ex-info-banner" href="{ep("/exam/info")}"><span class="ex-info-banner-k">2027 exam information</span>'
+        '<span class="ex-info-banner-t">Written and oral exam dates, eligibility, format and pass marks</span>'
+        '<span class="ex-info-banner-go" aria-hidden="true">→</span></a>'
+        '<h2 class="ex-h2 ex-h2-sm">Current reference books for the written exam</h2>'
+        f'<ol class="ex-refs">{refs}</ol>{NOTICE}'
+        '<div class="ex-hub-cards">'
+        '<section class="ex-hub-card" aria-labelledby="hub-practice-h"><h2 class="ex-h2" id="hub-practice-h">Past papers</h2>'
+        '<p class="ex-meta">Build a paper from chosen years, or draw random questions from all years'
+        + (f'; or take a mock exam ({len(data["mock"])} {MOCK_LABEL_EN})' if data["mock"] else "") + '.</p>'
+        f'<p class="ex-meta"><a class="ex-cta" href="{ep("/exam/practice")}">Choose years / random questions</a></p></section>'
+        + (('<section class="ex-hub-card" aria-labelledby="hub-concepts-h"><h2 class="ex-h2" id="hub-concepts-h">Key concepts</h2>'
+            f'<p class="ex-meta">The past questions broken down into {len(data["concepts"])} tested concepts, ranked by how often '
+            'they were asked, with how each was asked, the chapters involved and common traps (in Chinese).</p>'
+            '<p class="ex-meta"><a class="ex-cta" href="/exam/concepts" lang="zh-Hant">考點總覽</a> (Chinese)</p></section>')
+           if data["concepts"] else "") +
+        (('<section class="ex-hub-card" aria-labelledby="hub-slides-h"><h2 class="ex-h2" id="hub-slides-h">Practical exam</h2>'
+          f'<p class="ex-meta">Answer keys of the {len(data["slides"]["questions"])} practical-exam questions from ROC years '
+          '101–115, organised as the diagnoses tested as slides and the years, matched chapter by chapter to the 626-item slide list.</p>'
+          f'<p class="ex-meta"><a class="ex-cta" href="{ep("/exam/slides")}">See the practical exam tables</a></p></section>')
+         if data["slides"] else "") +
+        '</div>'
+        '<section class="ex-continue" aria-labelledby="ex-continue-h" hidden></section>'
+        '<h2 class="ex-h2">Chapters and study progress</h2>'
+        '<p class="ex-meta">Questions done, accuracy (from the most recent attempt at each question) and "Textbook read" are '
+        'stored only in this device\'s browser and do not sync between computers or phones. Accuracy below 60% is shown in red.</p>'
+        '<p class="ex-meta">Chapter statistics count only the questions answered on that chapter\'s page.</p>'
+        '<p class="ex-meta">The "Reading" column tracks reading of each chapter\'s notes (on the Chinese pages): a section counts '
+        'as read after it stays on screen long enough, about 75% read completes a round (the number after ✓), and the next '
+        'round starts from 0%; also stored only on this device.</p>'
+        f'<div class="ex-toolbar ex-progress-bar" data-exam-total="{total}"><span id="ex-progress-summary" class="ex-meta" aria-live="polite"></span>'
+        '<label class="ex-check">Sort <select class="ex-select ex-progress-sort" aria-label="Chapter order" disabled>'
+        '<option value="order">Chapter order</option><option value="todo">Not attempted first</option>'
+        '<option value="low">Lowest accuracy first</option><option value="reading">Least read first</option></select></label></div>'
+        + "".join(part_html)
+        + '<h2 class="ex-h2" id="rank-h">Most tested chapters</h2>'
+        f'<p class="ex-meta">The {len(ranked)} chapters with questions, by number of questions. A question can count toward '
+        'several chapters, so the sum exceeds the number of questions.</p>'
+        '<table class="ex-rank" id="ex-rank" aria-labelledby="rank-h" data-rank-page="25"><thead><tr><th scope="col">Chapter</th>'
+        '<th scope="col">Questions</th><th scope="col"><span class="ex-sr">Share</span></th></tr></thead>'
+        f"<tbody>{rows}</tbody></table>"
+        '<div class="ex-more-wrap" hidden><span class="ex-more-count" aria-live="polite"></span>'
+        '<button type="button" class="ex-more" aria-controls="ex-rank">Show more</button></div>'
+        + '<h2 class="ex-h2">Other reference books and tools</h2>'
+        f'<ul class="ex-chapter-list">{books}<li><a href="{ep("/exam/review")}">Wrong-answer list and Anki export</a></li></ul>'
+    )
+    title = "Taiwan Dermatology Board Exam Review: Past Questions with Explanations"
+    desc = (f"Taiwan dermatology board exam review: {total} past multiple-choice questions from ROC years 101–115 "
+            "(2012–2026) with explanations citing Fitzpatrick 9e, pathology (McKee) and dermatologic surgery (Kantor) "
+            "questions, chapter frequency, a mock exam and a wrong-answer list.")
+    return page(shell, path="/exam", title=suffixed(title),
+                description=desc, og_title="Taiwan Dermatology Board Exam Review", crumbs=[],
                 jsonld_type="CollectionPage", body=body, page_kind="hub", card=card)
 
 
@@ -2513,19 +3262,53 @@ def client_data(data) -> dict:
         tm = data["timemachine"].get(q["id"])
         if tm:
             row["tm"] = tm
+        if is_en() and (q["id"] in EN_PENDING["questions"] or q["id"] in EN_PENDING["explanations"]):
+            row["pending"] = True
         out.append(row)
     return {"questions": out}
 
 
+EN_OVERLAY: list = [None]  # _exam_en.Overlay of the English build
+
+
+def en_put(unit: str, key: str, record):
+    """The English version of a zh record, or the zh record marked pending."""
+    rec, status = EN_OVERLAY[0].get(unit, key, record)
+    if status in ("stale", "missing"):
+        EN_PENDING[unit].add(key)
+    return rec
+
+
+def en_data(data: dict) -> dict:
+    """The exam data with data/exam/en/*.json applied (validation ran on the zh data in load())."""
+    import _exam_en
+
+    EN_OVERLAY[0] = _exam_en.Overlay()
+    EN_PENDING.clear()
+    data = dict(data)
+    data["questions"] = [en_put("questions", q["id"], q) for q in data["questions"]]
+    data["qmap"] = {q["id"]: q for q in data["questions"]}
+    data["explanations"] = {k: en_put("explanations", k, v) for k, v in data["explanations"].items()}
+    data["mock"] = [en_put("mock", q["id"], q) for q in data["mock"]]
+    data["timemachine"] = {k: en_put("timemachine", k, v) for k, v in data["timemachine"].items()}
+    data["slide_cards_zh"] = data["slide_cards"]
+    data["slide_cards"] = {k: en_put("slide_cards", k, v) for k, v in data["slide_cards"].items()}
+    return data
+
+
 def build(content_date: str | None = None) -> dict[str, str]:
-    """Every exam/ output by file name. Also fills NEW_LEDGER (page dates) and
-    OG_CARDS (share card text); main() writes those to data/exam/."""
+    """Every exam/ output by file name (en/exam/ when LANG is "en"). Also fills NEW_LEDGER
+    (page dates) and OG_CARDS (share card text); main() writes those to data/exam/. The
+    English build runs after the zh build and reuses its dates."""
     data = load()
+    if is_en():
+        data = en_data(data)
     shell = split_template()
-    LEDGER.clear()
-    LEDGER.update(load_ledger())
-    NEW_LEDGER.clear()
-    OG_CARDS.clear()
+    if not is_en():
+        LEDGER.clear()
+        LEDGER.update(load_ledger())
+        NEW_LEDGER.clear()
+        OG_CARDS.clear()
     CONTENT_DATE[0] = content_date or date.today().isoformat()
     by_chapter: dict[int, list] = defaultdict(list)
     by_year: dict[int, list] = defaultdict(list)
@@ -2586,14 +3369,24 @@ def build(content_date: str | None = None) -> dict[str, str]:
             cards_json = json.dumps({card_slug(n): slide_card_html(c, targets, backrefs)
                                      for n, c in sorted(cards.items())},
                                     ensure_ascii=False, separators=(",", ":")) + "\n"
-            cards_url = f"/exam/slide-cards.json?v={hashlib.sha256(cards_json.encode('utf-8')).hexdigest()[:10]}"
+            cards_url = f"{ep('/exam/slide-cards.json')}?v={hashlib.sha256(cards_json.encode('utf-8')).hexdigest()[:10]}"
             files["slide-cards.json"] = cards_json
             quiz_json = json.dumps(slide_quiz(cards, slide_dx_meta(data["slides"])),
                                    ensure_ascii=False, separators=(",", ":")) + "\n"
-            quiz_url = f"/exam/slide-quiz.json?v={hashlib.sha256(quiz_json.encode('utf-8')).hexdigest()[:10]}"
+            quiz_url = f"{ep('/exam/slide-quiz.json')}?v={hashlib.sha256(quiz_json.encode('utf-8')).hexdigest()[:10]}"
             files["slide-quiz.json"] = quiz_json
-        files["slides.html"] = slides_page(shell, data["slides"], hub_card, cards, cards_url, quiz_url,
-                                           load_slide_patterns(cards))
+        # Shortened copies of card bullets are checked against the zh cards.
+        patterns = load_slide_patterns(data.get("slide_cards_zh", cards))
+        if is_en():
+            patterns = {"patterns": [en_put("slide_patterns", "pattern:" + p["id"], p) for p in patterns["patterns"]],
+                        "tables": [en_put("slide_patterns", "table:" + t["id"], t) for t in patterns["tables"]]}
+        files["slides.html"] = slides_page(shell, data["slides"], hub_card, cards, cards_url, quiz_url, patterns)
+    if is_en():
+        # Concepts, the notes search and the nav search stay Chinese-only (notes untranslated).
+        files["exam-data.json"] = client
+        if data["mock"]:
+            files["mock-data.json"] = mock
+        return files
     if data["concepts"]:
         by_part: dict[int, list] = defaultdict(list)
         for c in data["concepts"]:
@@ -3142,6 +3935,11 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--content-date has no effect with --check")
     check = args.check
     files = build(args.content_date)
+    LANG[0] = "en"
+    try:
+        en_files = build(args.content_date)
+    finally:
+        LANG[0] = "zh"
     stale = []
     # The date ledger and the share card text are written with the pages. Under
     # --check a page whose content changed without regeneration shows up here
@@ -3154,24 +3952,30 @@ def main(argv: list[str] | None = None) -> int:
                 stale.append(path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path))
         else:
             path.write_text(content, encoding="utf-8", newline="\n")
-    for name, content in files.items():
-        path = OUT / name
-        if check:
-            if not path.exists() or path.read_text(encoding="utf-8") != content:
-                stale.append(name)
-            continue
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content, encoding="utf-8", newline="\n")
+    for root, outputs in ((OUT, files), (EN_ROOT, en_files)):
+        for name, content in outputs.items():
+            path = root / name
+            label = path.relative_to(ROOT).as_posix()
+            if check:
+                if not path.exists() or path.read_text(encoding="utf-8") != content:
+                    stale.append(label)
+                continue
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8", newline="\n")
     if check:
-        if stale:
-            print(f"exam pages out of date: {stale[:5]} (run python _gen_exam.py)")
+        unexpected = [p.relative_to(ROOT).as_posix() for p in EN_ROOT.glob("*")
+                      if p.is_file() and p.name not in en_files] if EN_ROOT.exists() else []
+        if stale or unexpected:
+            print(f"exam pages out of date: {(stale + unexpected)[:5]} (run python _gen_exam.py)")
             return 1
         return 0
-    expected = set(files) | {"exam.js"}
-    for path in OUT.iterdir():
-        if path.is_file() and path.name not in expected:
-            path.unlink()
-    print(f"wrote {len(files)} exam files")
+    for root, expected in ((OUT, set(files) | {"exam.js"}), (EN_ROOT, set(en_files))):
+        for path in root.iterdir():
+            if path.is_file() and path.name not in expected:
+                path.unlink()
+    pending = {unit: len(keys) for unit, keys in EN_PENDING.items() if keys}
+    print(f"wrote {len(files)} exam files and {len(en_files)} English exam files"
+          + (f"; English pending: {pending} (python _exam_en.py report --list)" if pending else ""))
     return 0
 
 

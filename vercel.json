@@ -492,14 +492,14 @@
       "permanent": true
     },
     {
-      "source": "/en/exam",
-      "destination": "/exam",
-      "permanent": true
+      "source": "/en/exam/concepts",
+      "destination": "/exam/concepts",
+      "permanent": false
     },
     {
-      "source": "/en/exam/:path*",
-      "destination": "/exam/:path*",
-      "permanent": true
+      "source": "/en/exam/concepts-:part",
+      "destination": "/exam/concepts-:part",
+      "permanent": false
     },
     {
       "source": "/blog/atopic-dermatitis-comorbidity",

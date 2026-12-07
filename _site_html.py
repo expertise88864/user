@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 SOURCE_ROOTS = ((), ('blog',), ('admin',), ('exam',))
-ENGLISH_ROOTS = (('en',), ('en', 'blog'))
+ENGLISH_ROOTS = (('en',), ('en', 'blog'), ('en', 'exam'))
 
 
 def _linked(path: Path) -> bool:

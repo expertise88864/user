@@ -33,7 +33,8 @@ FIXED = {
 }
 # (name, generator and its tracked sources)
 GROUPS = (
-    ("exam pages", "_gen_exam.py from data/exam/** and exam/exam.js (also _gen_exam.py --check)"),
+    ("exam pages", "_gen_exam.py from data/exam/** (English: data/exam/en/*.json) and exam/exam.js "
+                   "(also _gen_exam.py --check)"),
     ("English article mirrors", "_gen_en_pages.py from the same-name blog/*.html and its translation data"),
     ("feeds and sitemap", "_gen_feeds.py from DN.ARTICLES in blog/blog-shared.js and the article pages"),
     ("llms-full.txt", "_gen_llms_full.py"),
@@ -68,6 +69,9 @@ def group_of(path: str, tree: Tree) -> int | None:
     # _gen_exam.py writes every exam/ page and deletes any other top-level file there
     # except the hand-written exam.js.
     if len(parts) == 2 and parts[0] == "exam" and parts[1] != "exam.js":
+        return 0
+    # ... and every en/exam/ file, deleting any other file there (D-25).
+    if len(parts) == 3 and parts[:2] == ["en", "exam"]:
         return 0
     # _gen_en_pages.py mirrors each blog/*.html to en/blog/ but never deletes orphans.
     if len(parts) == 3 and parts[:2] == ["en", "blog"] and path.endswith(".html") \

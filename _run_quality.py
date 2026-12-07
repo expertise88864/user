@@ -248,6 +248,8 @@ CHECK_STEPS: list[list[str]] = [
     # Exam SEO: page date ledger, sitemap lastmod, Chinese chapter titles, the
     # split 考點 pages and their links, per-page share cards.
     [PY, "-m", "unittest", "_test_exam_seo"],
+    # English exam section (D-25): overlay staleness and validation, en/exam page contract.
+    [PY, "-m", "unittest", "_test_exam_en"],
     # exam.js progress: per-chapter statistics vs. site-wide records, on the
     # real generated pages (parse5 DOM + in-memory localStorage).
     ["node", "--test", "_test_exam_progress.mjs"],
