@@ -9,19 +9,21 @@ from pathlib import Path
 
 SOURCE_ROOTS = ((), ('blog',), ('admin',), ('exam',))
 ENGLISH_ROOTS = (('en',), ('en', 'blog'), ('en', 'exam'))
+# Generated zh-Hans mirror (DECISIONS D-24, _gen_hans_pages.py).
+HANS_ROOTS = (('zh-hans',), ('zh-hans', 'blog'))
 
 
 def _linked(path: Path) -> bool:
     return path.is_symlink() or getattr(path, 'is_junction', lambda: False)()
 
 
-def site_html_files(root: str | Path, *, include_en: bool = True) -> list[Path]:
+def site_html_files(root: str | Path, *, include_en: bool = True, include_hans: bool = True) -> list[Path]:
     """Return deterministic ordinary .html sources; reject linked source roots."""
     root = Path(root).resolve()
     if not root.is_dir():
         raise ValueError('Site source root is not a directory')
     files = []
-    for parts in SOURCE_ROOTS + (ENGLISH_ROOTS if include_en else ()):
+    for parts in SOURCE_ROOTS + (ENGLISH_ROOTS if include_en else ()) + (HANS_ROOTS if include_hans else ()):
         directory = root
         for part in parts:
             directory = directory / part

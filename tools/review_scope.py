@@ -30,6 +30,7 @@ FIXED = {
     "sitemap.xml": 2, "blog/feed.xml": 2, "blog/atom.xml": 2, "llms-full.txt": 3,
     ".well-known/ai.txt": 4, "ai/summary.json": 4, "ai/faq.json": 4, "ai/service.json": 4,
     "robots.txt": 5, "admin/exam-preview.css": 0,
+    "assets/hans/hans.bundle.js": 8, "assets/hans/hans.LICENSE.txt": 8,
 }
 # (name, generator and its tracked sources)
 GROUPS = (
@@ -41,6 +42,10 @@ GROUPS = (
     ("AI policy files", "_normalize_ai_well_known.py, _gen_ai_faq.py, _gen_ai_service.py"),
     ("robots.txt", "_normalize_robots.py"),
     ("minified scripts", "_minify.py from the same-name blog/*.js listed in its JS_BUNDLES"),
+    ("zh-Hans mirror", "_gen_hans_pages.py from the same-name zh-Hant page and data/zh-hans/terms.json "
+                       "(also _gen_hans_pages.py --check)"),
+    ("zh-Hans converter bundle", "_build_hans.mjs from assets/hans/hans-runtime.mjs, assets/hans/hans-core.mjs, "
+                                 "data/zh-hans/terms.json and lockfile-pinned opencc-js (also _build_hans.mjs --check)"),
 )
 
 
@@ -77,6 +82,9 @@ def group_of(path: str, tree: Tree) -> int | None:
     if len(parts) == 3 and parts[:2] == ["en", "blog"] and path.endswith(".html") \
             and f"blog/{parts[2]}" in tree.files:
         return 1
+    # _gen_hans_pages.py writes every zh-hans/ page and deletes any other one there.
+    if parts[0] == "zh-hans" and path.endswith(".html"):
+        return 7
     if len(parts) == 2 and parts[0] == "blog" and path.endswith(".min.js") \
             and path[len("blog/"):-len(".min.js")] in tree.bundles:
         return 6

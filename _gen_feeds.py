@@ -15,6 +15,7 @@ import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from _hans_routes import has_hans_mirror, hans_route_for
 
 
 def _parse_date_safe(date_str: str, slug: str = "") -> datetime:
@@ -253,7 +254,15 @@ def alternates_for(zh_url: str, en_url: str | None) -> dict[str, str]:
     alts = {'zh-Hant-TW': zh_url, 'x-default': zh_url}
     if en_url:
         alts['en'] = en_url
+    # DECISIONS D-24 — the generated zh-Hans mirror is an indexable alternate.
+    hans = hans_route_for_sitemap(zh_url)
+    if hans:
+        alts['zh-Hans'] = hans
     return alts
+
+
+def hans_route_for_sitemap(zh_url: str) -> str | None:
+    return hans_route_for(zh_url) if has_hans_mirror(zh_url) else None
 
 
 def build_sitemap() -> str:
@@ -318,6 +327,25 @@ def build_sitemap() -> str:
             image_title=a['title'],
             image_caption=zh_meta.get('description') or '',
         )
+
+    # zh-Hans mirror URLs (DECISIONS D-24): same lastmod as the zh-Hant page
+    # they are generated from, one step lower priority, same alternate set.
+    for p in STATIC_PAGES:
+        zh = p['url']
+        hans = hans_route_for_sitemap(zh)
+        if not hans or not file_for_route(zh).exists() or not is_indexable(file_for_route(zh)):
+            continue
+        emit_url(out, hans, current_lastmods.get(f'{DOMAIN}{zh}', today), p['changefreq'],
+                 f'{max(float(p["priority"]) - 0.1, 0.1):.1f}', alternates_for(zh, en_route_for(zh)))
+
+    for a in ARTICLES:
+        zh = f'/blog/{a["slug"]}'
+        hans = hans_route_for_sitemap(zh)
+        if not hans:
+            continue
+        lastmod_src = _article_date_modified(a['slug']) or a['date']
+        lastmod = _parse_date_safe(lastmod_src, a.get('slug', '')).strftime('%Y-%m-%d')
+        emit_url(out, hans, lastmod, 'monthly', '0.7', alternates_for(zh, en_route_for(zh)))
 
     for p in STATIC_PAGES:
         zh = p['url']

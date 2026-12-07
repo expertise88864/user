@@ -211,6 +211,9 @@ REGEN_STEPS: list[list[str]] = [
     # (article/EN-mirror counts, corpus entry count, corpus KB) from on-disk
     # truth. Runs after _gen_llms_full.py so the size/entries are current.
     [PY, "_normalize_llms_counts.py"],
+    # zh-Hans mirror (DECISIONS D-24) from the finished zh-Hant pages, so it
+    # inherits every normalization above; before search, Pagefind, minify, CSP.
+    [PY, "_gen_hans_pages.py"],
     # Board-exam section, final pass: exam/** copies the notes.html shell, so
     # it must run after every step above that edits notes.html (e.g. the
     # ASSET_VERSION ?v= rewrite) or a version bump needs two builds to settle.
@@ -231,6 +234,7 @@ BUILD_GENERATED_STEPS: list[list[str]] = [
     # instead of the previous build's. Kept after pagefind to preserve the
     # existing pagefind→minify relative order.
     ["node", "_build_editor.mjs"],
+    ["node", "_build_hans.mjs"],
     [PY, "_minify.py"],
     [PY, "_gen_asset_release.py", "--write"],
     # CODE_REVIEW TD-04 — must run AFTER _minify: minification rewrites inline
@@ -271,6 +275,10 @@ CHECK_STEPS: list[list[str]] = [
     ["node", "--test", "_test_site_settings.cjs", "_test_site_settings_client.cjs", "_test_popular_picks.cjs"],
     [PY, "_test_native_navigation.py"],
     ["node", "_build_editor.mjs", "--check"],
+    ["node", "_build_hans.mjs", "--check"],
+    [PY, "_gen_hans_pages.py", "--check"],
+    ["node", "--test", "_test_hans_core.mjs"],
+    [PY, "-m", "unittest", "_test_hans_pages"],
     ["node", "--test", "_test_word_editor_source.mjs"],
     ["node", "--test", "_test_editor_artifacts.mjs"],
     ["node", "--test", "_test_article_publication.cjs"],
