@@ -32,9 +32,11 @@ DOMAIN = 'https://chendermatologist.com'
 
 SKIP = {'404.html', 'offline.html', 'admin.html', 'dashboard.html', 'notes.html', 'reset-sw.html'}
 # The board-exam section has its own English pages (en/exam/, written by
-# _gen_exam.py, DECISIONS D-25) except the concept pages, which stay Chinese.
+# _gen_exam.py, DECISIONS D-25). Links from other English pages keep the Chinese
+# concept pages and chapter pages: the chapter notes those links point to are not
+# translated yet (the English chapter page has the questions only).
 NO_EN_MIRROR_DIRS: set[str] = set()
-EN_EXAM_ZH_ONLY = re.compile(r'exam/concepts(?:-p\d+)?')
+EN_EXAM_ZH_ONLY = re.compile(r'exam/(?:concepts(?:-p\d+)?|fitz-\d+)')
 
 EN_OG_OVERRIDES = {
     'privacy.html': {
