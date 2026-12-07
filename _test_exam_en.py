@@ -78,6 +78,15 @@ class OverlayTest(unittest.TestCase):
         self.assertEqual(_exam_en.problems(), [])
 
 
+def assert_zh_marked(test, html):
+    """Only spans carry lang="zh-Hant", each holds Chinese, and no Chinese text is left outside one."""
+    test.assertEqual(set(re.findall(r'<(\w+)[^>]*lang="zh-Hant"', html)), {"span"})
+    for run in re.findall(r'<span lang="zh-Hant">([^<]*)</span>', html):
+        test.assertTrue(CJK.search(run), run)
+    rest = re.sub(r'<span lang="zh-Hant">[^<]*</span>', "", html)
+    test.assertFalse(re.search(r">[^<]*[㐀-鿿][^<]*<", rest), rest[:300])
+
+
 class PendingRenderTest(unittest.TestCase):
     """A record without a current translation renders in Chinese with the pending note."""
 
@@ -95,13 +104,16 @@ class PendingRenderTest(unittest.TestCase):
 
     def test_slide_card_quiz_and_pattern_tables(self):
         g = self.g
-        name = sorted(self.cards)[0]
+        # A card with MCQ topics, which are Chinese too.
+        name = next(n for n in sorted(self.cards) if self.cards[n].get("mcq"))
         self.assertNotIn("ex-en-pending", g.slide_card_html(self.cards[name]))
         g.EN_PENDING["slide_cards"].add(name)
         html = g.slide_card_html(self.cards[name])
         self.assertIn("ex-en-pending", html)
-        self.assertIn('<span lang="zh-Hant">', html)
-        self.assertNotIn('<ul lang', html)
+        assert_zh_marked(self, html)
+        topic = self.cards[name]["mcq"][0]["topic"]
+        if CJK.search(topic):
+            self.assertRegex(html, rf'<span lang="zh-Hant">\s*{re.escape(topic)}')
         quiz = {e["name"]: e for e in g.slide_quiz(self.cards, {n: ("g", 0) for n in self.cards})}
         self.assertTrue(quiz[name].get("pending"))
         self.assertFalse(any(e.get("pending") for n, e in quiz.items() if n != name))
@@ -113,11 +125,7 @@ class PendingRenderTest(unittest.TestCase):
             block = html.split(anchor, 1)[1].split('class="sl-pat-h3"', 1)[0]
             self.assertIn("ex-en-pending", block)
             self.assertEqual(html.count("ex-en-pending"), 1)
-            # Only the Chinese text runs are marked zh-Hant: not cells, headers, names or placeholders.
-            self.assertEqual(set(re.findall(r'<(\w+)[^>]*lang="zh-Hant"', block)), {"span"})
-            for run in re.findall(r'<span lang="zh-Hant">([^<]*)</span>', block):
-                self.assertTrue(CJK.search(run), run)
-            self.assertFalse(re.search(r">[^<]*[㐀-鿿][^<]*<", re.sub(r'<span lang="zh-Hant">[^<]*</span>', "", block)))
+            assert_zh_marked(self, block)
 
     def test_zh_spans_leaves_english_text_alone(self):
         html = ('<li><span class="ex-stmt-id">A</span>purpura and nail change</li>'

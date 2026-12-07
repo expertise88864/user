@@ -707,17 +707,15 @@
     var zhQ = EN && !!q.pending;
     var zhE = EN && (!!q.expl_pending || (zhQ && !!q.mock));
     var zhT = EN && !!q.tm_pending;
-    var zh = markZh;
     function pendingNote() { return el('p', 'ex-en-pending', 'English translation pending; the Chinese original is shown.'); }
     if (zhQ) card.appendChild(pendingNote());
-    card.appendChild(zhQ ? zh(richText('p', 'ex-stem', q.stem)) : richText('p', 'ex-stem', q.stem));
+    card.appendChild(richText('p', 'ex-stem', q.stem));
     if (q.statements) {
       var ul = el('ul', 'ex-stmts');
       q.statements.forEach(function (s) {
         var li = el('li');
         li.appendChild(el('span', 'ex-stmt-id', s.id));
         appendRich(li, s.text);
-        if (zhQ) zh(li);
         ul.appendChild(li);
       });
       card.appendChild(ul);
@@ -734,7 +732,6 @@
       input.value = k;
       var keyEl = el('span', 'ex-opt-key', k);
       var textEl = richText('span', 'ex-opt-text', q.options[k]);
-      if (zhQ) zh(textEl);
       keyEl.id = 'o-' + q.id + '-' + k;
       textEl.id = 't-' + q.id + '-' + k;
       input.setAttribute('aria-labelledby', keyEl.id + ' ' + textEl.id);
@@ -766,14 +763,9 @@
     ans.appendChild(el('strong', null, q.answer.join(LIST_SEP)));
     if (q.note) ans.appendChild(el('span', 'ex-flag', q.note));
     reveal.appendChild(ans);
-    var exHost = reveal;
-    if (q.expl && zhE) {
-      if (!zhQ) reveal.appendChild(pendingNote());
-      exHost = el('div', 'ex-expl-zh');
-      reveal.appendChild(exHost);
-    }
+    if (q.expl && zhE && !zhQ) reveal.appendChild(pendingNote());
     if (q.expl) {
-      exHost.appendChild(richText('p', 'ex-summary', q.expl.summary));
+      reveal.appendChild(richText('p', 'ex-summary', q.expl.summary));
       var items = el('ul', 'ex-items');
       q.expl.items.forEach(function (it) {
         var li = el('li', it.ok ? 'ex-ok' : 'ex-no');
@@ -783,23 +775,25 @@
         li.appendChild(el('span', 'ex-item-refs', it.refs.join(L('；', '; '))));
         items.appendChild(li);
       });
-      exHost.appendChild(items);
+      reveal.appendChild(items);
       (q.expl.flags || []).forEach(function (flag) {
         var note = richText('p', 'ex-flag-note', flag);
         note.insertBefore(el('span', 'ex-flag-tag', L('附註', 'Note')), note.firstChild);
-        exHost.appendChild(note);
+        reveal.appendChild(note);
       });
-      if (q.expl.dispute) exHost.appendChild(disputeBlock(q.expl.dispute));
-      if (exHost !== reveal) zh(exHost);
+      if (q.expl.dispute) reveal.appendChild(disputeBlock(q.expl.dispute));
     } else {
       reveal.appendChild(el('p', 'ex-pending', L('詳解尚未整理。', 'No explanation yet.')));
     }
     // Last in the reveal, so quiz mode hides it with the answer (as on the static pages).
     if (q.tm) {
       if (zhT) reveal.appendChild(pendingNote());
-      reveal.appendChild(zhT ? zh(timeMachineBlock(q.tm)) : timeMachineBlock(q.tm));
+      reveal.appendChild(timeMachineBlock(q.tm));
     }
     card.appendChild(reveal);
+    // Every Chinese text run in a pending card (stem, options, answer note, explanation,
+    // time machine) gets lang="zh-Hant"; the English text keeps the page language.
+    if (zhQ || zhE || zhT) markZh(card);
     wireQuestion(card);
     return card;
   }

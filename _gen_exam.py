@@ -740,32 +740,36 @@ def question_html(q: dict, data: dict, *, current_chapter: int | None = None, sh
         expl_html = (f'<p class="ex-summary">{rich(expl["summary"])}</p><ul class="ex-items">{items}</ul>'
                      f'{flags}{dispute_html(expl.get("dispute"))}')
         if e_pending:
-            expl_html = EN_PENDING_NOTE + zh_spans(expl_html)
+            expl_html = EN_PENDING_NOTE + expl_html
     else:
         homes = [f'<a href="{ep(f"/exam/fitz-{c}")}">Ch.{c}</a>' for c in tag["fitz"]]
         where = T(f'（相關章節：{"、".join(homes)}）', f' (related chapters: {", ".join(homes)})') if homes else ""
         expl_html = f'<p class="ex-pending">{T("詳解尚未整理", "No explanation yet")}{where}{T("。", ".")}</p>'
     tm = data["timemachine"].get(qid)
     tm_html = timemachine_html(tm)
-    if tm and qid in EN_PENDING["timemachine"]:
-        tm_html = EN_PENDING_NOTE + zh_spans(tm_html)
+    t_pending = bool(tm) and qid in EN_PENDING["timemachine"]
+    if t_pending:
+        tm_html = EN_PENDING_NOTE + tm_html
     expl_html += tm_html
     quote = (f'<div class="ex-quote" data-ymyl="quoted-exam"><p class="ex-stem">{esc_lines(q["stem"])}</p>{statements}'
              f'<fieldset class="ex-opts"><legend class="ex-sr">{T("選項", "Options")}</legend>{opts}</fieldset></div>')
-    return (
+    html = (
         f'<article class="ex-q" id="q-{qid}" data-qid="{qid}" data-answer="{"".join(sorted(answer))}"'
         f'{" data-free" if q.get("free") else ""}>'
         f'<header class="ex-q-head"><span class="ex-q-no">{year_label}</span>'
         f'<span class="ex-chips">{"".join(chips)}</span></header>'
         # Verbatim official exam text: the YMYL claim audit skips this block
         # (the society's wording is quoted, not the site's own claim).
-        + (EN_PENDING_NOTE + zh_spans(quote) if q_pending else quote) +
+        + (EN_PENDING_NOTE + quote if q_pending else quote) +
         f'<div class="ex-actions"><button type="button" class="ex-submit">{T("送出答案", "Submit")}</button>'
         f'<button type="button" class="ex-reset">{T("重新作答", "Try again")}</button>'
         '<span class="ex-result" aria-live="polite"></span></div>'
         f'<div class="ex-reveal">{answer_html}<div class="ex-expl">{expl_html}</div></div>'
         "</article>"
     )
+    # English page, part of the record pending: every Chinese text run in the card
+    # (whichever field it is in) gets lang="zh-Hant"; the English text keeps the page's.
+    return zh_spans(html) if q_pending or e_pending or t_pending else html
 
 
 DISPUTE_KINDS = {
@@ -1982,7 +1986,7 @@ def slide_card_html(c: dict, targets: dict[str, str] | None = None,
             if field == "ddx" and (backrefs or {}).get(c["name"]):
                 extra = ('<p class="sl-backref">' + T("也把本病列為鑑別的重點卡：", "Cards that list this as a look-alike: ")
                          + T("、", ", ").join(card_link(n, esc(n)) for n in backrefs[c["name"]]) + "</p>")
-            rows.append(f'<div class="sl-card-f"><h4>{T(label, CARD_FIELDS_EN[field])}</h4><ul>{zh_spans(lis) if pending else lis}</ul>{extra}</div>')
+            rows.append(f'<div class="sl-card-f"><h4>{T(label, CARD_FIELDS_EN[field])}</h4><ul>{lis}</ul>{extra}</div>')
     if c.get("mcq"):
         lis = "".join(f'<li><a href="{ep("/exam/year-" + m["id"].split("-")[0])}#q-{m["id"]}">{m["id"]}</a> '
                       f'{esc(m["topic"])}</li>' for m in sorted(c["mcq"], key=lambda m: m["id"]))
@@ -1994,10 +1998,12 @@ def slide_card_html(c: dict, targets: dict[str, str] | None = None,
                           else " (sign-in required)" if link["site"] in CARD_LINK_NOTE else "")
                        for link in c.get("links", []))
     zh = "" if is_en() else f' <span>{esc(c["zh"])}</span>'
-    return (f'<div class="sl-card"><p class="sl-card-h">{esc(c["name"])}{zh}</p>'
+    html = (f'<div class="sl-card"><p class="sl-card-h">{esc(c["name"])}{zh}</p>'
             f'{"".join(rows)}<p class="sl-card-foot">'
             + (f'<span>{T("看圖：", "Images: ")}{links}</span>' if links else "")
             + f'<span class="sl-card-src">{T("依 McKee 5e 整理：p.", "From McKee 5e: p.")}{", ".join(map(str, pages))}</span></p></div>')
+    # Pending card: every Chinese text run (bullets, MCQ topics) gets lang="zh-Hant".
+    return zh_spans(html) if pending else html
 
 
 # 自我測驗 on /exam/slides shows a card's 低倍/高倍 (and, as a hint, 特殊染色／IHC) with the
