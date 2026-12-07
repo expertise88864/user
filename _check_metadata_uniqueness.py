@@ -78,6 +78,11 @@ def main() -> int:
                 errors.append(f'duplicate canonical "{value}" used by {len(paths)} pages: {paths[:6]}')
             elif field == "og:url":
                 errors.append(f'duplicate og:url "{value}" used by {len(paths)} pages: {paths[:6]}')
+            elif len(paths) == 2 and "zh-hans/" + min(paths, key=len) == max(paths, key=len):
+                # zh-Hans mirror (DECISIONS D-24): a text with no Traditional-only
+                # characters (e.g. 支持本站) converts to itself, so a page and its
+                # own hreflang alternate may share it. Any other pair still fails.
+                continue
             else:
                 # CODE_REVIEW TD-42 — was `elif len(paths) > 2`, i.e. EXACTLY two
                 # indexable pages sharing a title/description passed silently.
