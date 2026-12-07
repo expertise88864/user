@@ -473,9 +473,11 @@ class BuildTests(unittest.TestCase):
         name = next(iter(cards))
         stale = {"t": "改過的句子", "refs": cards[name]["low"][0]["refs"], "from": [name, "low", 0]}
         # A shortened copy whose card bullet was edited after the check (here: the digest of an
-        # older wording) fails even though every copied word is still in the bullet.
-        bullet = cards[name]["low"][0]
-        piece = next(x for x in re.split("[；，]", bullet["t"]) if x)
+        # older wording) fails even though every copied word is still in the bullet. A fixed
+        # two-clause bullet keeps this independent of the real cards' order and wording.
+        bullet = {"t": "第一句，第二句", "refs": [["M", "1"]]}
+        cards = dict(cards, **{name: dict(cards[name], low=[bullet, *cards[name]["low"][1:]])})
+        piece = "第一句"
         trimmed = {"t": piece, "refs": bullet["refs"], "from": [name, "low", 0]}
         edited = dict(trimmed, src=gen.bullet_digest("不" + bullet["t"]))
         bad = [
@@ -497,14 +499,13 @@ class BuildTests(unittest.TestCase):
             ({"tables": [dict(good_t, cols=[*good_t["cols"][:-1], "No such card"])]}, "has no card"),
         ]
         # The same shortened copy with the digest of the current bullet is accepted.
-        if piece != bullet["t"]:
-            ok = {"patterns": [dict(good_p, members=[dict(member, why=dict(trimmed, src=gen.bullet_digest(bullet["t"]))),
-                                                    *good_p["members"][1:]])]}
-            with tempfile.TemporaryDirectory() as tmp:
-                path = Path(tmp) / "slide_patterns.json"
-                path.write_text(json.dumps(ok, ensure_ascii=False), encoding="utf-8")
-                with patch.object(gen, "SLIDE_PATTERNS_PATH", path):
-                    gen.load_slide_patterns(cards)
+        ok = {"patterns": [dict(good_p, members=[dict(member, why=dict(trimmed, src=gen.bullet_digest(bullet["t"]))),
+                                                *good_p["members"][1:]])]}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "slide_patterns.json"
+            path.write_text(json.dumps(ok, ensure_ascii=False), encoding="utf-8")
+            with patch.object(gen, "SLIDE_PATTERNS_PATH", path):
+                gen.load_slide_patterns(cards)
         for doc, message in bad:
             with tempfile.TemporaryDirectory() as tmp:
                 path = Path(tmp) / "slide_patterns.json"
