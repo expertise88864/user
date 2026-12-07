@@ -22,7 +22,7 @@ function serve(context, root) {
     else if (['zh-hans', 'blog', 'zh-hans/blog', 'exam', 'en', 'en/blog'].includes(name)) name += '/index.html';
     else if (!path.extname(name)) name += '.html';
     if (name.includes('\\') || name.split('/').some(part => part.startsWith('.')) ||
-        !/^(?:zh-hans\/|blog\/|exam\/|en\/|assets\/|data\/|(?:index|support)\.html$)/.test(name) ||
+        !/^(?:zh-hans\/|blog\/|exam\/|en\/|assets\/|data\/|(?:index|support|about|glossary)\.html$)/.test(name) ||
         name === 'assets/inline/analytics-loader.js') return route.abort();
     const file = path.resolve(root, name);
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
@@ -113,6 +113,9 @@ module.exports = async function checkHansChoice(browser) {
     assert.ok(/皮肤科/.test(title) && !/皮膚/.test(title), 'exam title is converted: ' + title);
     await langReady(page);
     assert.equal(await page.locator('#langToggle').inputValue(), 'hans');
+    // The exam search finds a chapter by the Simplified name the view shows.
+    await page.locator('#ex-search-input').fill('银屑病');
+    await page.waitForFunction(() => /银屑病/.test(document.getElementById('ex-search-results').textContent));
     rows.push('exam client view');
   });
 
@@ -162,7 +165,45 @@ module.exports = async function checkHansChoice(browser) {
     await page.waitForFunction(() => document.getElementById('dn-hans-probe').textContent === '口服A酸与外用维A酸');
     await page.waitForTimeout(300);
     assert.equal(await probe.textContent(), '口服A酸与外用维A酸');
+    // Insert and change a text node in one task: one batch, one conversion
+    // (一好一壞 -> 一好一坏; converting 一好一坏 again would give 一好一坯).
+    await page.evaluate(() => {
+      const text = document.createTextNode('');
+      const p = document.createElement('p');
+      p.id = 'dn-hans-batch';
+      p.appendChild(text);
+      document.querySelector('main').appendChild(p);
+      text.nodeValue = '一好一壞';
+    });
+    await page.waitForFunction(() => document.getElementById('dn-hans-batch').textContent !== '一好一壞');
+    await page.waitForTimeout(300);
+    assert.equal(await page.locator('#dn-hans-batch').textContent(), '一好一坏');
     rows.push('mirror text stable, inserted text converted once');
+  });
+  await withContext(browser, {}, null, async page => {
+    // An unpublished article has no mirror: its link stays on the zh-Hant page.
+    await page.goto(ORIGIN + '/zh-hans/blog/pemphigoid-elderly-eczema', { waitUntil: 'load' });
+    await langReady(page);
+    const hrefs = await page.locator('a[href*="severe-scabies-treatment"]').evaluateAll(as => as.map(a => a.getAttribute('href')));
+    assert.ok(hrefs.length > 0, 'fixture page links the unpublished article');
+    for (const href of hrefs) assert.ok(!href.startsWith('/zh-hans/'), 'no mirror for an unpublished article: ' + href);
+    // Cmd-K: Enter on a quick-jump stays on the mirror, like a click would.
+    await page.evaluate(() => window.DN.openSearch());
+    await page.locator('#dn-cmdk-input').fill('glossary');
+    await page.locator('#dn-cmdk-results .row').first().waitFor();
+    await page.locator('#dn-cmdk-input').press('Enter');
+    await page.waitForURL(u => u.pathname === '/zh-hans/glossary');
+    rows.push('unpublished link kept, Cmd-K Enter stays on mirror');
+  });
+  // A failed converter download releases the early mutation recorder.
+  await withContext(browser, {}, null, async page => {
+    await page.context().route('**/assets/hans/hans.bundle.js', route => route.abort());
+    await page.goto(ORIGIN + '/zh-hans/blog/psoriasis-overview', { waitUntil: 'load' });
+    await langReady(page);
+    await page.waitForFunction(() => window.DNHansWatch && window.DNHansWatch.mo === null, null, { timeout: 15000 });
+    assert.equal(await page.evaluate(() => window.DNHansWatch.q.length), 0);
+    assert.equal(await page.evaluate(() => !!window.DNHans), false);
+    rows.push('recorder released on load failure');
   });
 
   // 7. The article hub on the mirror finds an article by its Simplified name.
@@ -190,6 +231,27 @@ module.exports = async function checkHansChoice(browser) {
     await stay.click();
     assert.equal(await page.evaluate(() => localStorage.getItem('dn_lang_choice')), 'en');
     rows.push('stay label on English page');
+  });
+  await withContext(browser, { locale: 'zh-TW' }, null, async page => {
+    await page.goto(ORIGIN + '/en/about', { waitUntil: 'load' });
+    await langReady(page);
+    await page.mouse.wheel(0, 400);
+    const bar = page.locator('#dn-lang-suggest');
+    await bar.waitFor({ state: 'visible' });
+    await bar.locator('button').first().click();
+    await page.waitForURL(u => u.pathname === '/about');
+    rows.push('zh-TW reader offered 繁體 on English page');
+  });
+  await withContext(browser, { locale: 'en-US' }, null, async page => {
+    await page.goto(ORIGIN + '/zh-hans/about', { waitUntil: 'load' });
+    await langReady(page);
+    await page.mouse.wheel(0, 400);
+    const bar = page.locator('#dn-lang-suggest');
+    await bar.waitFor({ state: 'visible' });
+    assert.equal(await bar.locator('button').nth(1).textContent(), '继续使用简体中文');
+    await bar.locator('button').first().click();
+    await page.waitForURL(u => u.pathname === '/en/about');
+    rows.push('English reader offered English on zh-Hans page');
   });
   await withContext(browser, {}, null, async page => {
     await page.goto(ORIGIN + '/en/blog/hairloss-myths#m1-en', { waitUntil: 'load' });
