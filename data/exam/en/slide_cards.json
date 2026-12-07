@@ -97,9 +97,9 @@
   "assoc.1.t": "Presumed related to UVB hypersensitivity and DNA repair defect; association with morphea has been reported"
  },
  "Angiosarcoma": {
-  "_src": "a84b2df1a0ee",
+  "_src": "85faeef0dac6",
   "low.0.t": "Ill-defined infiltrative mass in the dermis, composed of variably sized, anastomosing vascular channels",
-  "low.1.t": "Vascular proliferation spreads through the dermis, dissecting collagen bundles",
+  "low.1.t": "Vascular proliferation tends to spread through the dermis, dissecting collagen bundles",
   "low.2.t": "Some areas may be solid, undifferentiated spindle cell type, with the vascular origin hard to recognize",
   "high.0.t": "Endothelial cells enlarged, pleomorphic, hyperchromatic, in single or multiple layers, brisk mitotic activity (atypical mitoses common); may form intraluminal papillae or solid nests",
   "high.1.t": "Focal epithelioid change is not uncommon; chronic inflammatory cells often scattered within the tumor",
@@ -180,14 +180,14 @@
   "assoc.2.t": "Like BCC, involves abnormality of the sonic hedgehog pathway"
  },
  "Bowen's disease": {
-  "_src": "37d5b2d52012",
+  "_src": "0990950ffa67",
   "low.0.t": "Marked acanthosis, overlying hyperkeratosis, usually parakeratosis; full-thickness dysplasia, complete architectural disarray, loss of maturation and polarity",
   "low.1.t": "Atypia extends into the intraepidermal adnexae",
   "low.2.t": "Superficial dermis infiltrated by lymphocytes, histiocytes, plasma cells, sometimes lichenoid with hydropic degeneration of basal cells",
   "low.3.t": "Histologic subtypes: psoriasiform, atrophic, verrucous hyperkeratotic, papillated, irregular, often occurring mixed",
   "high.0.t": "Large cells, irregular nuclei often hyperchromatic, prominent nucleoli, abundant cytoplasm; mitoses at all levels (including atypical forms)",
   "high.1.t": "Occasional single keratinocytes; koilocytosis common in genital lesions",
-  "high.2.t": "Clear cell type: glycogen causes cellular vacuolization (may be strongly PAS +); occasional acantholytic or epidermolytic change",
+  "high.2.t": "Clear cell type: glycogen may cause cellular vacuolization (may be strongly PAS +); acantholytic variants and foci of epidermolytic hyperkeratosis: the text says they occur very occasionally, while the figure legend says acantholysis is not uncommon",
   "high.3.t": "May form intraepidermal nests (Borst-Jadassohn) with pale cytoplasm, possibly confused with Paget disease",
   "stains.0.t": "Pankeratin +, EMA variably +; CAM 5.2, CEA, S100, HMB-45 −",
   "stains.1.t": "Pagetoid type (Fig. 24.120): epithelial mucin stain, S100, CEA, CAM 5.2 all −, pankeratin +",
@@ -436,13 +436,13 @@
   "assoc.2.t": "Adults may have heterophil-negative mononucleosis-like illness (ampicillin readily causes rash); in one study, allogeneic bone marrow transplant recipients at the peak of CMV antigenemia showed GVHD-like changes in normal-appearing skin"
  },
  "Darier's disease": {
-  "_src": "26f5e8ec9f96",
+  "_src": "b655169f2f64",
   "low.0.t": "Hyperkeratosis and common parakeratosis, sometimes in distinct tiers; epidermis may show acanthosis or atrophy",
-  "low.1.t": "Suprabasal acantholysis forms a cleft, with dermal papillae covered by single-layered epithelium projecting into the cavity (villus formation)",
+  "low.1.t": "Typically shows suprabasal acantholysis forming a cleft, with dermal papillae covered by single-layered epithelium projecting into the cavity (villus formation)",
   "low.2.t": "May involve adnexa (Table 5.2); occasionally marked pseudoepitheliomatous hyperplasia; vesicular variant rare",
   "high.0.t": "<b>Corps ronds</b>: mostly in the granular layer, an eccentric, possibly pyknotic nucleus with a surrounding clear halo, enclosed in a basophilic or eosinophilic \"shell\"",
   "high.1.t": "<b>Grains</b>: in the stratum corneum, flattened oval cells, elongated cigar-shaped nuclei, containing abundant keratohyalin granules",
-  "high.2.t": "The top of the cleft contains grains, adjacent epithelium has corps ronds; superficial perivascular chronic inflammation is uncommon",
+  "high.2.t": "The top of the cleft contains variable numbers of grains, adjacent epithelium has variable numbers of corps ronds; superficial perivascular chronic inflammation is uncommon",
   "stains.0.t": "Table 5.2: immunofluorescence (IMF) is negative in Darier disease, positive in pemphigus vulgaris",
   "ddx.0.t": "<b>Hailey-Hailey disease</b>: full-thickness acantholysis, disintegration of adjacent epithelium, adnexa usually not involved (listed as none in Table 5.2), little dyskeratosis; the HHD section calls it dilapidated brick wall",
   "ddx.1.t": "<b>Pemphigus vulgaris</b>: intraepidermal blister, no corps ronds/grains, eosinophils may be present in the dermis, IMF positive",
@@ -905,9 +905,9 @@
   "assoc.2.t": "Cause unknown; has been thought related to contact reaction to antiperspirants or overuse of topical products; responses to retinoids, calcipotriene, ammonium lactate have been reported"
  },
  "Granuloma annulare": {
-  "_src": "43a69a2114e8",
+  "_src": "1c1d011d3308",
   "low.0.t": "Normal epidermis; lesion in the <b>superficial dermis</b>, necrobiosis focal or ill-defined, no fibrosis",
-  "low.1.t": "Typical palisading granuloma: central necrobiotic collagen, surrounded by radially arranged lymphocytes, histiocytes, fibroblasts",
+  "low.1.t": "Typical palisading granuloma: central necrobiotic collagen, surrounded by often radially arranged lymphocytes, histiocytes, fibroblasts",
   "low.2.t": "Perivascular chronic inflammatory infiltrate common within and around the lesion",
   "high.0.t": "Degenerated collagen is eosinophilic mostly due to fibrin, or basophilic due to acid mucopolysaccharides; mucin may be present centrally, occasionally karyorrhectic debris or lipid droplets",
   "high.1.t": "Relatively few giant cells; peripheral giant cells may engulf elastic fibers; no solar elastosis; some have well-formed sarcoidal granulomas",
@@ -975,9 +975,9 @@
   "mcq.3.topic": "Viral infections in atopic dermatitis"
  },
  "Hobnail hemangioma": {
-  "_src": "26d4ae524c43",
+  "_src": "5243a4fd0195",
   "low.0.t": "<b>Wedge-shaped</b> vascular proliferation with the base toward the epidermis",
-  "low.1.t": "Superficially irregular, thin-walled, dilated vascular spaces; deeper in the dermis the vessels become less prominent, running between collagen bundles, lined by flattened endothelium",
+  "low.1.t": "Superficially irregular, thin-walled, dilated vascular spaces; deeper in the dermis the vessels become less prominent and appear to run between collagen bundles, lined by flattened endothelium",
   "low.2.t": "Extravasation of red blood cells and hemosiderin deposition can be marked, depending on the stage of the lesion",
   "high.0.t": "Endothelial nuclei bland, protruding into the lumen, scant cytoplasm (hobnail cells)",
   "high.1.t": "Focal papillary projections are characteristic",
@@ -1811,12 +1811,12 @@
   "assoc.2.t": "Mainly on the extremities of adults, papules and nodules often linearly arranged, which may coalesce into cords (rope sign); some have autoantibodies (especially anti-DNA); reports should prompt clinical evaluation for systemic disease"
  },
  "Pancreatic panniculitis": {
-  "_src": "0a49498d3239",
+  "_src": "2dcb4759aa53",
   "low.0.t": "Predominantly lobular panniculitis with extensive enzymatic fat necrosis; very early lesions may show only septal panniculitis",
   "low.1.t": "Hemorrhage is almost always seen; generally no vasculitis",
   "high.0.t": "<b>Ghost cells</b>: anucleate adipocytes containing amorphous granular debris, often with an eosinophilic rim; Splendore-Hoeppli-like eosinophilic streaks may be seen around them",
   "high.1.t": "Calcification forming stippled basophilia is common",
-  "high.2.t": "Neutrophils around foci of necrosis; numerous foamy macrophages (lipophages) and a few multinucleated giant cells in the peripheral fat",
+  "high.2.t": "Foci of necrosis are usually surrounded by neutrophils; the peripheral fat is infiltrated by numerous macrophages, many of them foamy (lipophages), with occasional multinucleated giant cells",
   "stains.0.t": "The book lists no stain specific to this disease; in the differential, microbial special stains are used to exclude deep fungal infection",
   "ddx.0.t": "<b>Deep fungal infection (e.g., aspergillosis)</b>: can mimic pancreatic fat necrosis; distinguished by microbial special stains and clinical correlation",
   "ddx.1.t": "<b>Panniculitis after interferon-beta injection</b>: histology can resemble pancreatic panniculitis; microbial stains and clinicopathologic correlation are needed",
@@ -2131,11 +2131,11 @@
   "assoc.2.t": "Up to 30% have another disease (vasculitis, SLE, IBD, myeloproliferative disorders, etc.); one large study found myelodysplastic syndrome in 11%; 5-year survival about 74%"
  },
  "Rheumatoid nodule": {
-  "_src": "3b9d2338f422",
+  "_src": "2a29e7eadf34",
   "low.0.t": "Typically in subcutaneous fat or soft tissue, may extend into the deep reticular dermis (GA and NL are more superficial)",
   "low.1.t": "Multinodular, very extensive necrobiosis (Table 9.1: massive, sharply demarcated); fibrin deposition often in the center",
   "low.2.t": "Outer layer is vascular granulation tissue; old lesions often show marked fibrosis, and liquefactive degeneration can form cystic cavities",
-  "high.0.t": "Well-developed histiocytic palisade with occasional giant cells surrounding foci of necrosis and fibrinoid material; no asteroid inclusions",
+  "high.0.t": "Well-developed histiocytic palisade with occasional giant cells, characteristically surrounding foci of necrosis and fibrinoid material; asteroid inclusions are not a feature",
   "high.1.t": "Often lymphocytes, plasma cells and eosinophils; early nodules occasionally show leukocytoclastic vasculitis",
   "high.2.t": "Legend: palisading histiocytes occasionally show mitoses; do not mistake for epithelioid sarcoma",
   "stains.0.t": "Nodules may contain Ig, lipid, glycosaminoglycans, nucleoproteins",
@@ -2151,11 +2151,11 @@
   "mcq.0.topic": "Statements about rheumatoid nodule and collagen vascular disease"
  },
  "Rosai-Dorfman disease": {
-  "_src": "44ecc4c4231d",
+  "_src": "8d12b5d9b6a5",
   "low.0.t": "Dense cellular infiltrate in the dermis (sometimes reaching the subcutis), mostly as a nodule or multinodular, occasionally a lobular pattern; epidermis may show acanthosis, collarette rare",
   "low.1.t": "Lymphoid follicles may be seen; sometimes increased vascularity or storiform stromal fibrosis",
   "high.0.t": "Sheets of large histiocytes: abundant pale eosinophilic cytoplasm, feathery borders, large vesicular nuclei, single prominent nucleolus",
-  "high.1.t": "<b>Emperipolesis</b>: cytoplasm of histiocytes contains lymphocytes, RBCs or granulocytes; less conspicuous in skin lesions than in lymph node",
+  "high.1.t": "<b>Emperipolesis</b>: the cytoplasm of histiocytes characteristically appears to contain lymphocytes, RBCs and/or granulocytes; in skin lesions emperipolesis may be less conspicuous than in lymph node",
   "high.2.t": "No cytologic atypia, xanthomatized cells rare; background mixed with lymphocytes, plasma cells, neutrophils, eosinophils",
   "stains.0.t": "Histiocytes S100 +, CD68, CD14, CD163 +",
   "stains.1.t": "Factor XIIIa, CD1a, langerin all −",
