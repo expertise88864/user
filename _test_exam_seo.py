@@ -472,9 +472,17 @@ class BuildTests(unittest.TestCase):
         member = good_p["members"][0]
         name = next(iter(cards))
         stale = {"t": "改過的句子", "refs": cards[name]["low"][0]["refs"], "from": [name, "low", 0]}
+        # A shortened copy whose card bullet was edited after the check (here: the digest of an
+        # older wording) fails even though every copied word is still in the bullet.
+        bullet = cards[name]["low"][0]
+        piece = next(x for x in re.split("[；，]", bullet["t"]) if x)
+        trimmed = {"t": piece, "refs": bullet["refs"], "from": [name, "low", 0]}
+        edited = dict(trimmed, src=gen.bullet_digest("不" + bullet["t"]))
         bad = [
             ({"patterns": [dict(good_p, members=[dict(member, name="No such card"), *good_p["members"][1:]])]}, "has no card"),
             ({"patterns": [dict(good_p, members=[dict(member, why=stale), *good_p["members"][1:]])]}, "no longer matches"),
+            ({"patterns": [dict(good_p, members=[dict(member, why=trimmed), *good_p["members"][1:]])]}, "no longer matches"),
+            ({"patterns": [dict(good_p, members=[dict(member, why=edited), *good_p["members"][1:]])]}, "no longer matches"),
             ({"patterns": [dict(good_p, members=[dict(member, why={"t": "沒有頁碼", "refs": []}), *good_p["members"][1:]])]},
              "not empty"),
             ({"patterns": [dict(good_p, members=[dict(member, why={"t": gen.CARD_NONE, "refs": []}), *good_p["members"][1:]])]},
@@ -488,6 +496,15 @@ class BuildTests(unittest.TestCase):
             ({"tables": [dict(good_t, rows=good_t["rows"][::-1])]}, "out of order"),
             ({"tables": [dict(good_t, cols=[*good_t["cols"][:-1], "No such card"])]}, "has no card"),
         ]
+        # The same shortened copy with the digest of the current bullet is accepted.
+        if piece != bullet["t"]:
+            ok = {"patterns": [dict(good_p, members=[dict(member, why=dict(trimmed, src=gen.bullet_digest(bullet["t"]))),
+                                                    *good_p["members"][1:]])]}
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "slide_patterns.json"
+                path.write_text(json.dumps(ok, ensure_ascii=False), encoding="utf-8")
+                with patch.object(gen, "SLIDE_PATTERNS_PATH", path):
+                    gen.load_slide_patterns(cards)
         for doc, message in bad:
             with tempfile.TemporaryDirectory() as tmp:
                 path = Path(tmp) / "slide_patterns.json"

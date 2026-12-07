@@ -1832,11 +1832,15 @@ def slide_quiz_section(slides: dict, cards: dict[str, dict], quiz_url: str) -> s
 # 型態索引 and 比較表 on /exam/slides (data/exam/slide_patterns.json): low-power patterns with
 # the card diagnoses McKee describes as typical for each, and look-alike cards side by side.
 # Every statement cites McKee 5e. A statement copied from a card keeps "from": [name, field,
-# index]; it must still match that bullet (or be a strict trim of it), so a later card edit
-# forces the copy to be checked again.
+# index]; it must equal that bullet, or be a shortened copy whose "src" is the digest of the
+# bullet it was checked against, so a later card edit forces the copy to be checked again.
 SLIDE_PATTERNS_PATH = DATA / "slide_patterns.json"
 PAT_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 CMP_ROWS = ("低倍分布／位置", "表皮", "浸潤細胞／特徵細胞", "特徵物質或結構", "特殊染色／IHC／DIF", "最好用的鑑別點")
+
+
+def bullet_digest(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
 
 
 def load_slide_patterns(cards: dict[str, dict]) -> dict:
@@ -1867,8 +1871,12 @@ def load_slide_patterns(cards: dict[str, dict]) -> dict:
             except (KeyError, IndexError, TypeError, ValueError):
                 errors.append(f"{where}: from {src!r} does not point to a card bullet")
                 return
+            # A shortened copy carries the digest of the bullet it was checked against: any later
+            # edit of that bullet (even one that keeps the copied words, such as an added "不")
+            # fails here until the copy is checked again.
             pieces = [p for p in re.split("[；，]", text) if p]
-            if text != bullet["t"] and any(p not in bullet["t"] for p in pieces):
+            if text != bullet["t"] and (any(p not in bullet["t"] for p in pieces)
+                                        or s.get("src") != bullet_digest(bullet["t"])):
                 errors.append(f"{where}: no longer matches card bullet {src!r}; check it again")
             if any(p not in bullet["refs"] for p in refs):
                 errors.append(f"{where}: cites a page the card bullet {src!r} does not")

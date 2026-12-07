@@ -1111,7 +1111,8 @@
        "Verruciform xanthoma",
        "low",
        2
-      ]
+      ],
+      "src": "446ac7644278"
      },
      "tell": {
       "t": "上皮突之間的乳頭真皮含大量泡沫狀 <b>xanthoma cells</b>；表皮規則 acanthosis，上皮突深度一致、下緣平整",
@@ -2202,7 +2203,8 @@
        "Cutaneous lymphadenoma",
        "high",
        0
-      ]
+      ],
+      "src": "8a541ee4104b"
      },
      "tell": {
       "t": "<b>上皮內混有大量小淋巴球（small lymphocytes）</b>為必要成分，鄰近 stroma 可見 germinal center",
@@ -3048,7 +3050,8 @@
         "Granuloma annulare",
         "low",
         0
-       ]
+       ],
+       "src": "36b26c63fce2"
       },
       {
        "t": "大片融合的 necrobiosis，以下層真皮（lower dermis）為中心，可延伸至皮下脂肪（subcutaneous fat）（主要在 septa）",
@@ -3569,7 +3572,8 @@
         "Transient acantholytic dermatosis (Grover's disease)",
         "high",
         2
-       ]
+       ],
+       "src": "29c077be0706"
       },
       {
        "t": "下方真皮常有淋巴球（lymphocytes）與組織球（histiocytes）浸潤（infiltrate），有時見 plasma cells",
@@ -3875,7 +3879,8 @@
         "Bullous systemic lupus erythematosus",
         "low",
         0
-       ]
+       ],
+       "src": "590b1fe5e0f8"
       },
       {
        "t": "偶見 acantholysis，易誤為 pemphigus",
@@ -3893,7 +3898,8 @@
         "Dermatitis herpetiformis",
         "high",
         2
-       ]
+       ],
+       "src": "337bad3f98fa"
       },
       {
        "t": "<b>Caterpillar bodies</b>：水疱頂部表皮內（intraepidermal at the blister roof）呈線狀排列（linear arrangement）的 PAS + 小球（globules）（type IV collagen、laminin 成分），見於最多 43% 的 PCT 標本",
@@ -3985,7 +3991,8 @@
         "Epidermolysis bullosa acquisita",
         "low",
         1
-       ]
+       ],
+       "src": "7e600bb7ee55"
       },
       {
        "t": "水泡腔（blister cavity）內 fibrin 伴大量 neutrophils 與 karyorrhectic debris；偶見 lymphocytes、histiocytes、eosinophils",
@@ -4646,7 +4653,8 @@
         "Mpox",
         "low",
         1
-       ]
+       ],
+       "src": "c3d42b143a02"
       },
       {
        "t": "與其他 poxvirus 不同：沒有 intracellular edema、reticular degeneration 或水疱（vesicles）",
@@ -5259,7 +5267,8 @@
         "Juvenile xanthogranuloma",
         "low",
         0
-       ]
+       ],
+       "src": "b8885efed4b9"
       },
       {
        "t": "真皮（有時達皮下）緻密細胞浸潤（dense cellular infiltrate），多呈結節（nodule）或多結節狀（multinodular），偶見 lobular pattern",
@@ -5273,7 +5282,8 @@
         "Rosai-Dorfman disease",
         "low",
         0
-       ]
+       ],
+       "src": "3d2612454d8b"
       }
      ]
     },
@@ -5306,7 +5316,8 @@
         "Juvenile xanthogranuloma",
         "low",
         0
-       ]
+       ],
+       "src": "b8885efed4b9"
       },
       {
        "t": "表皮可棘厚（acanthosis），罕見 collarette",
@@ -5320,7 +5331,8 @@
         "Rosai-Dorfman disease",
         "low",
         0
-       ]
+       ],
+       "src": "3d2612454d8b"
       }
      ]
     },
@@ -5524,7 +5536,8 @@
         "Primary and myeloma-associated systemic amyloidoses",
         "low",
         0
-       ]
+       ],
+       "src": "ca8527475879"
       },
       {
        "t": "大量無定形（amorphous）嗜酸性（eosinophilic） amyloid 沉積（deposits）於乳頭與網狀真皮（papillary and reticular dermis），可達皮下脂肪（subcutaneous fat）；有時呈上真皮（upper dermis）寬帶狀（broad band）",
@@ -5589,7 +5602,8 @@
         "Primary and myeloma-associated systemic amyloidoses",
         "low",
         0
-       ]
+       ],
+       "src": "ca8527475879"
       },
       {
        "t": "課本未提及",
@@ -5670,7 +5684,8 @@
         "Primary and myeloma-associated systemic amyloidoses",
         "low",
         2
-       ]
+       ],
+       "src": "8a77dc7145b8"
       },
       {
        "t": "有時侵犯血管壁（vessel walls）與神經鞘（nerve sheaths）：血管壁增厚（thickened），皮下脂肪（subcutaneous fat）血管亦可明顯受累",
@@ -5936,7 +5951,8 @@
         "Subcutaneous panniculitis-like T-cell lymphoma",
         "low",
         0
-       ]
+       ],
+       "src": "6aa0c3e20810"
       },
       {
        "t": "課本未提及",
@@ -6288,7 +6304,8 @@
         "Microcystic adnexal carcinoma",
         "low",
         0
-       ]
+       ],
+       "src": "1fc123503482"
       },
       {
        "t": "表皮正常、萎縮（atrophic）或輕度棘皮（mild acanthosis）",
@@ -6302,7 +6319,8 @@
         "Desmoplastic trichoepithelioma",
         "low",
         1
-       ]
+       ],
+       "src": "57a9351b95f7"
       }
      ]
     },

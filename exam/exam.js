@@ -1667,16 +1667,23 @@
       var tab = home && tabs.filter(function (t) { return panel(t.getAttribute('data-tab')) === home; })[0];
       return tab ? { el: el, id: tab.getAttribute('data-tab') } : null;
     }
+    function isTab(hash) { return tabs.some(function (t) { return t.getAttribute('data-tab') === hash; }); }
     var start = (location.hash || '').slice(1);
     var at = inner(start);
-    show(at ? at.id : tabs.some(function (t) { return t.getAttribute('data-tab') === start; }) ? start : 'sl-slide-h', false);
+    show(at ? at.id : isTab(start) ? start : 'sl-slide-h', false);
     bar.hidden = false;
     if (at) at.el.scrollIntoView({ block: 'start' });
+    // Back/Forward (or a typed hash) may land on a heading or on a tab id: show its tab
+    // without rewriting history. Other hashes (#card-…, #dx-…) are left to their own code.
     window.addEventListener('hashchange', function () {
-      var to = inner((location.hash || '').slice(1));
-      if (!to) return;
-      show(to.id, false);
-      to.el.scrollIntoView({ block: 'start' });
+      var hash = (location.hash || '').slice(1);
+      var to = inner(hash);
+      if (to) {
+        show(to.id, false);
+        to.el.scrollIntoView({ block: 'start' });
+      } else if (isTab(hash)) {
+        show(hash, false);
+      }
     });
   }
 
