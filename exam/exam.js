@@ -2187,9 +2187,26 @@
     return term.abbr || shortAscii ? -1 : 4;
   }
 
+  // Simplified view (DECISIONS D-24): the reader sees converted names (乾癬 is
+  // shown as 银屑病), so each term also gets the key of its converted form. Added
+  // on the first search in that view, also when the view started after the
+  // index loaded; the result keeps the original text, which the view converts.
+  function addHansKeys(index) {
+    var hans = window.DN && DN.isHans && DN.isHans() && window.DNHans;
+    if (!hans || index.hans) return;
+    index.hans = true;
+    index.entries.forEach(function (entry) {
+      entry.terms.slice().forEach(function (term) {
+        var key = normTerm(hans.convert(term.text));
+        if (key !== term.key) entry.terms.push({ text: term.text, key: key, abbr: term.abbr, primary: term.primary });
+      });
+    });
+  }
+
   function searchIndex(index, query) {
     var q = normTerm(query);
     if (!q) return null;
+    addHansKeys(index);
     var cjk = HAS_CJK.test(q);
     // Short Latin queries (HES, BP) look like abbreviations: no mid-word hits.
     var shortAscii = !cjk && q.length <= 3;
@@ -2206,6 +2223,10 @@
       });
       if (!matched.length) return;
       matched.sort(function (a, b) { return a.score - b.score; });
+      // A term and its converted key can both match: keep the better one.
+      matched = matched.filter(function (m, i) {
+        return !matched.slice(0, i).some(function (o) { return o.text === m.text; });
+      });
       hits.push({ entry: entry, score: best, matched: matched });
     });
     hits.sort(function (a, b) {

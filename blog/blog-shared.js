@@ -421,9 +421,10 @@
         var slug = safeSlug(a.slug);
         if (!slug) return;
         idx.push({
+          slug: slug,
           title: (isEn ? a.title_en : a.title) || a.title || a.slug,
           meta: ((isEn ? a.tag_en : a.tag) || a.tag || '') + ' · ' + (a.date || ''),
-          url: (isEn ? '/en/blog/' : (DN.isHansMirror && DN.isHansMirror() ? '/zh-hans' : '') + '/blog/') + slug,
+          url: (isEn ? '/en' : '') + '/blog/' + slug,
           search: normalizeSearch((a.title || '') + ' ' + (a.title_en || '') + ' ' + (a.tag || '') + ' ' + (a.tag_en || '') + ' ' + slug)
         });
       });
@@ -443,6 +444,8 @@
         it.search = normalizeSearch(it.search + ' ' + it.title);
         idx.push(it);
       });
+      // zh-Hans (mirror or Simplified view): one URL for click and Enter.
+      if (DN.isHans() && DN.hansPathFor) idx.forEach(function (it) { it.url = DN.hansPathFor(it.url) || it.url; });
       return idx;
     }
     var INDEX = null;
@@ -465,8 +468,7 @@
           var bySlug = {};
           data.forEach(function (e) { bySlug[e.slug] = e; });
           INDEX.forEach(function (it) {
-            var slug = it.url.replace(/^\/(?:en\/)?blog\//, '').replace(/\/$/, '');
-            var e = bySlug[slug];
+            var e = it.slug && bySlug[it.slug];
             if (e) {
               var extra = ' ' + (e.h || []).join(' ') + ' ' + (e.snippet || '');
               it.search = normalizeSearch(it.search + extra);

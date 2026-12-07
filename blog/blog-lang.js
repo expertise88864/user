@@ -39,10 +39,12 @@
     } catch (e) { return null; }
   };
   // zh-Hant routes that have a zh-Hans mirror (_hans_routes.py): the public
-  // root pages, /blog and /blog/<slug>.
+  // root pages, /blog and /blog/<slug> except unpublished articles.
   DN.hansPathFor = function (path) {
     var clean = String(path || '').replace(/\.html$/, '').replace(/\/index$/, '') || '/';
     if (!/^\/(?:(?:about|glossary|privacy|support|tools)|blog(?:\/[a-z0-9-]+)?)?$/.test(clean)) return null;
+    var slug = clean.indexOf('/blog/') === 0 ? clean.slice(6) : '';
+    if (slug && (DN.ARTICLES || []).some(function (a) { return a.slug === slug && a.unpublished; })) return null;
     var html = /\.html$/.test(path) ? '.html' : '';
     if (clean === '/') return DN.HANS_PREFIX + (html ? '/index.html' : '');
     if (clean === '/blog' && html) return DN.HANS_PREFIX + '/blog/index.html';
@@ -56,8 +58,24 @@
       var s = document.createElement('script');
       s.src = '/assets/hans/hans.bundle.js';
       s.async = true;
-      s.onload = function () { window.DNHans ? resolve(window.DNHans) : reject(new Error('DNHans missing')); };
-      s.onerror = function () { hansLoad = null; reject(new Error('DNHans failed to load')); };
+      s.onload = function () {
+        if (!window.DNHans) { s.onerror(); return; }
+        // Mirror pages: convert what page scripts rendered (hans-watch.js) and
+        // keep watching, whichever caller loaded the converter first.
+        if (DN.isHansMirror()) window.DNHans.watch();
+        resolve(window.DNHans);
+      };
+      s.onerror = function () {
+        hansLoad = null;
+        s.remove();
+        // Without the converter the early recorder would keep every mutation
+        // record (and the nodes they reference) for the life of the page.
+        // Release it; a later successful load (another caller) still watches
+        // from then on.
+        var w = window.DNHansWatch;
+        if (w && w.mo) { w.mo.disconnect(); w.mo = null; w.q.length = 0; }
+        reject(new Error('DNHans failed to load'));
+      };
       document.head.appendChild(s);
     });
     return hansLoad;
@@ -101,9 +119,9 @@
     }).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ['href']});
     if (!DN.isHansMirror()) return;  // the client view already converts everything
     var idle = window.requestIdleCallback || function (cb) { return setTimeout(cb, 200); };
-    // The mirror's own HTML is converted already; convert only what page
-    // scripts render (hans-watch.js recorded the page before they ran).
-    idle(function () { DN.loadHans().then(function (H) { H.watch(); }).catch(function () {}); });
+    // The mirror's own HTML is converted already; loading the converter
+    // converts only what page scripts render (DN.loadHans -> watch()).
+    idle(function () { DN.loadHans().catch(function () {}); });
   };
 
   // First-visit language suggestion (DECISIONS D-24). Never redirects: it
@@ -128,21 +146,18 @@
     var current = DN.detectLang() === 'en' ? 'en' : (DN.isHans() ? 'hans' : 'zh');
     var want = DN.preferredLangFromBrowser();
     if (!want || want === current) return;
+    // Offered whenever the page in the preferred language exists.
     var target = null, client = false;
     if (want === 'hans') {
       target = DN.alternatePath('zh-Hans');
       client = !target && current === 'zh' && /^\/exam(?:\/|$)/.test(location.pathname);
-      if (!target && !client) return;
     } else if (want === 'zh') {
       target = DN.alternatePath('zh-Hant');
-      if (!target || current === 'en') return;
-    } else {
-      // English is offered only where an /en mirror exists (same page set as
-      // zh-Hans) and never from the zh-Hans mirror's own notice context.
-      if (current !== 'zh' || !DN.alternatePath('zh-Hans')) return;
-      var p = location.pathname;
-      target = p === '/' ? '/en' : '/en' + p;
+    } else if (DN.isHansMirror() || DN.alternatePath('zh-Hans')) {
+      // The /en mirror covers the same pages as the zh-Hans mirror.
+      target = enPath();
     }
+    if (!target && !client) return;
     var copy = {
       hans: ['检测到您的浏览器使用简体中文。', '切换到简体中文'],
       zh: ['偵測到您的瀏覽器使用繁體中文。', '切換到繁體中文'],
@@ -222,6 +237,11 @@
     } catch (e) { /* keep the fragment */ }
     return hash;
   }
+  // The /en page for the current zh-Hant or zh-Hans page.
+  function enPath() {
+    var p = DN.isHansMirror() ? location.pathname.slice(DN.HANS_PREFIX.length) || '/' : location.pathname;
+    return p === '/' || p === '/index.html' ? '/en' : '/en' + p;
+  }
   function go(path, lang) { if (path) location.href = path + location.search + hashFor(lang); }
   DN.enhanceLangSelect = function () {
     var toggle = select();
@@ -252,8 +272,7 @@
       } else if (lang === 'zh' && DN.hansClientActive) {
         location.reload();
       } else if (lang === 'en' && mirror) {
-        var zhPath = location.pathname.slice(DN.HANS_PREFIX.length) || '/';
-        go(zhPath === '/' || zhPath === '/index.html' ? '/en' : '/en' + zhPath, 'en');
+        go(enPath(), 'en');
       } else {
         handled = false;
       }

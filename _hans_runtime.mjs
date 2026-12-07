@@ -41,7 +41,18 @@ function skipped(el) {
 // when a page script changes their text or a watched attribute.
 const done = (window.DNHansWatch && window.DNHansWatch.done) || new WeakSet();
 
+// One batch of mutation records describes the final DOM state, and a node can
+// appear in several records of a batch (inserted, then its text changed in the
+// same task). Within a batch each text node and each attribute is converted
+// once, from its final value.
+let batchText = null;
+let batchAttrs = null;
+
 function convertText(node, changed) {
+  if (batchText) {
+    if (batchText.has(node)) return;
+    batchText.add(node);
+  }
   if (!changed && done.has(node)) return;
   done.add(node);
   const value = node.nodeValue;
@@ -51,6 +62,12 @@ function convertText(node, changed) {
 }
 
 function convertAttr(el, name) {
+  if (batchAttrs) {
+    let names = batchAttrs.get(el);
+    if (!names) batchAttrs.set(el, names = new Set());
+    if (names.has(name)) return;
+    names.add(name);
+  }
   const value = el.getAttribute(name);
   if (value && CJK.test(value)) {
     const next = convert(value);
@@ -81,11 +98,18 @@ function convertTree(root) {
 }
 
 function handle(records) {
-  for (const record of records) {
-    if (record.type === 'characterData') convertText(record.target, true);
-    else if (record.type === 'attributes') {
-      if (record.target.nodeType === 1 && !skipped(record.target)) convertAttr(record.target, record.attributeName);
-    } else record.addedNodes.forEach(convertTree);
+  batchText = new Set();
+  batchAttrs = new Map();
+  try {
+    for (const record of records) {
+      if (record.type === 'characterData') convertText(record.target, true);
+      else if (record.type === 'attributes') {
+        if (record.target.nodeType === 1 && !skipped(record.target)) convertAttr(record.target, record.attributeName);
+      } else record.addedNodes.forEach(convertTree);
+    }
+  } finally {
+    batchText = null;
+    batchAttrs = null;
   }
 }
 
