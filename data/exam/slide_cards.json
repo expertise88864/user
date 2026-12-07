@@ -955,7 +955,7 @@
      ]
     },
     {
-     "t": "血管增生（vascular proliferation）在真皮中蔓延，分割（dissecting）膠原束（collagen bundles）",
+     "t": "血管增生（vascular proliferation）傾向（tends to）在真皮中蔓延，分割（dissecting）膠原束（collagen bundles）",
      "refs": [
       [
        "M",
@@ -1818,7 +1818,7 @@
      ]
     },
     {
-     "t": "Clear cell 型：glycogen 致細胞空泡化（cellular vacuolization）（可強 PAS +）；偶見 acantholytic 或 epidermolytic 變化",
+     "t": "Clear cell 型：glycogen 可致細胞空泡化（cellular vacuolization）（可強 PAS +）；Acantholytic 變異與 epidermolytic hyperkeratosis 病灶：本文稱極少見（very occasionally），圖說則稱 acantholysis 並不少見（not uncommon）",
      "refs": [
       [
        "M",
@@ -1827,6 +1827,10 @@
       [
        "M",
        "1195"
+      ],
+      [
+       "M",
+       "1196"
       ]
      ]
     },
@@ -4206,7 +4210,7 @@
      ]
     },
     {
-     "t": "Suprabasal acantholysis 形成裂隙（cleft），覆單層上皮（single-layered epithelium）的真皮乳頭（dermal papillae）突入腔內（villus formation）",
+     "t": "典型（typically）呈 suprabasal acantholysis 形成裂隙（cleft），覆單層上皮（single-layered epithelium）的真皮乳頭（dermal papillae）突入腔內（villus formation）",
      "refs": [
       [
        "M",
@@ -4248,7 +4252,7 @@
      ]
     },
     {
-     "t": "裂隙頂部含 grains，鄰近上皮有 corps ronds；淺層真皮血管周圍慢性發炎（superficial perivascular chronic inflammation）不常見",
+     "t": "裂隙頂部含數量不一（variable numbers）的 grains，鄰近上皮有數量不一的 corps ronds；淺層真皮血管周圍慢性發炎（superficial perivascular chronic inflammation）不常見",
      "refs": [
       [
        "M",
@@ -8732,7 +8736,7 @@
      ]
     },
     {
-     "t": "典型 palisading granuloma：中央變性（necrobiotic）膠原（collagen），周圍放射狀排列 lymphocytes、histiocytes、fibroblasts",
+     "t": "典型 palisading granuloma：中央變性（necrobiotic）膠原（collagen），周圍常呈放射狀排列（often radially arranged）的 lymphocytes、histiocytes、fibroblasts",
      "refs": [
       [
        "M",
@@ -9355,7 +9359,7 @@
      ]
     },
     {
-     "t": "淺層為不規則、薄壁、擴張的血管腔（vascular spaces）；往深層真皮血管變不明顯、於膠原束（collagen bundles）間穿行，內襯較扁平（flattened）內皮（endothelium）",
+     "t": "淺層為不規則、薄壁、擴張的血管腔（vascular spaces）；往深層真皮血管變不明顯、看似（appear to）於膠原束（collagen bundles）間穿行，內襯較扁平（flattened）內皮（endothelium）",
      "refs": [
       [
        "M",
@@ -17196,11 +17200,15 @@
      ]
     },
     {
-     "t": "壞死灶（foci of necrosis）周圍 neutrophils；周邊脂肪大量 foamy macrophages（lipophages）及少數多核巨細胞（multinucleated giant cells）",
+     "t": "壞死灶（foci of necrosis）周圍通常（usually）有 neutrophils；周邊脂肪浸潤大量 macrophages，其中許多呈 foamy（lipophages），另偶見多核巨細胞（multinucleated giant cells）",
      "refs": [
       [
        "M",
        "366"
+      ],
+      [
+       "M",
+       "367"
       ]
      ]
     }
@@ -20335,7 +20343,7 @@
    ],
    "high": [
     {
-     "t": "發育良好的組織球（histiocytic）柵欄（palisade）加偶見巨細胞（giant cells），包圍壞死灶（foci of necrosis）與 fibrinoid 物質；無 asteroid inclusions",
+     "t": "發育良好的組織球（histiocytic）柵欄（palisade）加偶見巨細胞（giant cells），特徵性地（characteristically）包圍壞死灶（foci of necrosis）與 fibrinoid 物質；asteroid inclusions 非其特徵（not a feature）",
      "refs": [
       [
        "M",
@@ -20518,7 +20526,7 @@
      ]
     },
     {
-     "t": "<b>Emperipolesis</b>：組織球（histiocytes）細胞質（cytoplasm）內含 lymphocytes、RBC 或 granulocytes；皮膚病灶較淋巴結（lymph node）不明顯",
+     "t": "<b>Emperipolesis</b>：組織球（histiocytes）細胞質（cytoplasm）特徵性地（characteristically）看似含有（appears to contain）lymphocytes、RBC 和／或 granulocytes；皮膚病灶中 emperipolesis 可能（may）較淋巴結（lymph node）不明顯",
      "refs": [
       [
        "M",
