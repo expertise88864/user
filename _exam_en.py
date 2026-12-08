@@ -192,6 +192,22 @@ TAG = re.compile(r"</?[A-Za-z][^<>]*>|\[/?i\]")
 # digits in the zh text must survive. ROC years stay ROC years.
 
 
+CN_SCALE = {"萬": 10 ** 4, "億": 10 ** 8}
+
+
+def scaled_forms(num: str, zh: str) -> set[str]:
+    """English spellings of a zh number written with 萬/億: "7 億" may become
+    "700 million" or "700,000,000"; "920 萬" may become "9.2 million"."""
+    out: set[str] = set()
+    for unit, mult in CN_SCALE.items():
+        if re.search(rf"(?<![\d.]){re.escape(num)}\s*{unit}", zh):
+            value = float(num) * mult
+            for div in (1, 10 ** 3, 10 ** 6, 10 ** 9):
+                v = round(value / div, 6)
+                out.add(str(int(v)) if v == int(v) else f"{v:g}")
+    return out
+
+
 def entry_problems(key: str, zh: dict[str, str], en: dict, *, html_text: bool = False) -> list[str]:
     """Problems of one translated record; html_text: its values are HTML (notes), not plain text."""
     out = []
@@ -207,7 +223,9 @@ def entry_problems(key: str, zh: dict[str, str], en: dict, *, html_text: bool = 
         zt, et = TAG.sub(" ", z), TAG.sub(" ", e)
         # "2001 年 4 月" becomes "April 2001": a month name keeps its number.
         months = {str(MONTHS.index(m) + 1) for m in re.findall("|".join(MONTHS), et)}
-        miss = sorted(set(NUM.findall(zt)) - set(NUM.findall(et)) - months)
+        en_nums = set(NUM.findall(et)) | set(NUM.findall(et.replace(",", "")))
+        miss = sorted(n for n in set(NUM.findall(zt)) - en_nums - months
+                      if not scaled_forms(n, zt) & en_nums)
         if miss:
             out.append(f"{key} {p}: numbers lost {miss}")
         elow = et.lower()
