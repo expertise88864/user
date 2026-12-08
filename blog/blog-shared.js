@@ -208,26 +208,13 @@
       }
     }
 
-    // Dropdown form: <select id="langToggle">
-    if (toggle.tagName === 'SELECT') {
-      toggle.value = DN.detectLang();
-      toggle.addEventListener('change', function () {
-        switchTo(toggle.value);
-      });
-      return;
-    }
-    // Legacy 2-button form
-    const buttons = toggle.querySelectorAll('button[data-lang]');
-    function syncActive(curLang) {
-      buttons.forEach(function (b) { b.classList.toggle('active', b.dataset.lang === curLang); });
-    }
-    buttons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        switchTo(btn.dataset.lang);
-        syncActive(btn.dataset.lang);
-      });
+    // Every page has the dropdown form, <select id="langToggle">; the
+    // legacy two-button form is no longer generated anywhere.
+    if (toggle.tagName !== 'SELECT') return;
+    toggle.value = DN.detectLang();
+    toggle.addEventListener('change', function () {
+      switchTo(toggle.value);
     });
-    syncActive(DN.detectLang());
   };
 
   // ─────────────────────────────────────────────────────────────────────
@@ -668,8 +655,16 @@
         } catch (e) {}
         // zh-Hans (mirror or Simplified view): the same destination as the
         // rendered link, which the mirror link observer rewrites; resolved
-        // here because the index may be built before blog-lang.js loads.
-        if (DN.isHans() && DN.hansHref) m.url = DN.hansHref(m.url);
+        // here because the index may be built before blog-lang.js loads. A
+        // mirror whose language bundle is still on its way (a retry after a
+        // failed load) navigates once the bundle can map the destination.
+        if (DN.isHans()) {
+          if (!DN.hansHref) {
+            DN.ensureLangBundle().then(go, function () {});
+            return;
+          }
+          m.url = DN.hansHref(m.url);
+        }
         location.href = safeSiteUrl(m.url);
       }
     }

@@ -36,6 +36,11 @@ function serve(context, root) {
   });
 }
 
+// A stored language choice for the first document. Init scripts run on every
+// new document, so later navigations and reloads keep what the page stored.
+const seedChoice = choice => `try { if (localStorage.getItem('dn_lang_choice') === null) ` +
+  `localStorage.setItem('dn_lang_choice', ${JSON.stringify(choice)}); } catch (e) {}`;
+
 const langReady = page => page.waitForFunction(() => window.DN && window.DN.langReady === true);
 
 async function withContext(browser, options, init, fn) {
@@ -54,7 +59,7 @@ module.exports = async function checkHansChoice(browser) {
   const rows = [];
 
   // 1. A stored 简体 choice moves an external entry to the mirror ...
-  await withContext(browser, {}, () => { localStorage.setItem('dn_lang_choice', 'hans'); }, async page => {
+  await withContext(browser, {}, seedChoice('hans'), async page => {
     await page.goto(ORIGIN + ARTICLE + '?from=x#overview', { waitUntil: 'load' });
     await page.waitForURL(u => u.pathname === MIRROR);
     const url = new URL(page.url());
@@ -74,7 +79,7 @@ module.exports = async function checkHansChoice(browser) {
   });
 
   // 2. A stored 繁體 choice moves an external mirror entry back.
-  await withContext(browser, {}, () => { localStorage.setItem('dn_lang_choice', 'zh'); }, async page => {
+  await withContext(browser, {}, seedChoice('zh'), async page => {
     await page.goto(ORIGIN + MIRROR, { waitUntil: 'load' });
     await page.waitForURL(u => u.pathname === ARTICLE);
     rows.push('stored zh choice');
@@ -107,7 +112,7 @@ module.exports = async function checkHansChoice(browser) {
   });
 
   // 5. The exam section has no mirror: a 简体 choice converts it in place.
-  await withContext(browser, {}, () => { localStorage.setItem('dn_lang_choice', 'hans'); }, async page => {
+  await withContext(browser, {}, seedChoice('hans'), async page => {
     await page.goto(ORIGIN + '/exam', { waitUntil: 'load' });
     assert.equal(new URL(page.url()).pathname, '/exam');
     await page.waitForFunction(() => document.documentElement.lang === 'zh-Hans' && !!window.DNHans);
@@ -126,7 +131,7 @@ module.exports = async function checkHansChoice(browser) {
     rows.push('exam client view');
   });
   // The notice's link on an exam chapter section reopens it in zh-Hant there.
-  await withContext(browser, {}, () => { localStorage.setItem('dn_lang_choice', 'hans'); }, async page => {
+  await withContext(browser, {}, seedChoice('hans'), async page => {
     await page.goto(ORIGIN + '/exam/fitz-15#bm-structure', { waitUntil: 'load' });
     await page.waitForFunction(() => document.documentElement.lang === 'zh-Hans' && window.DN && window.DN.langReady === true);
     await page.locator('#dn-hans-notice-hant').waitFor();
@@ -139,9 +144,27 @@ module.exports = async function checkHansChoice(browser) {
     assert.equal(await page.evaluate(() => localStorage.getItem('dn_lang_choice')), 'zh');
     rows.push('exam notice link keeps the section');
   });
+  // A modified click on that link opens the original in a new tab and leaves
+  // this tab's Simplified view alone.
+  await withContext(browser, {}, seedChoice('hans'), async page => {
+    await page.goto(ORIGIN + '/exam/fitz-15#bm-structure', { waitUntil: 'load' });
+    await page.waitForFunction(() => document.documentElement.lang === 'zh-Hans' && window.DN && window.DN.langReady === true);
+    const [popup] = await Promise.all([
+      page.context().waitForEvent('page'),
+      page.locator('#dn-hans-notice-hant').click({ modifiers: [process.platform === 'darwin' ? 'Meta' : 'Control'] }),
+    ]);
+    await popup.waitForLoadState('load');
+    const url = new URL(popup.url());
+    assert.equal(url.pathname + url.hash, '/exam/fitz-15#bm-structure');
+    await page.waitForTimeout(300);
+    assert.equal(new URL(page.url()).pathname, '/exam/fitz-15');
+    assert.equal(await page.locator('html').getAttribute('lang'), 'zh-Hans');
+    assert.equal(await page.locator('#dn-hans-notice').count(), 1);
+    rows.push('modified click on the exam notice opens a new tab');
+  });
   // The concept index matches the converted names, also for a query in the URL
   // that ran before the converter arrived.
-  await withContext(browser, {}, () => { localStorage.setItem('dn_lang_choice', 'hans'); }, async page => {
+  await withContext(browser, {}, seedChoice('hans'), async page => {
     await page.goto(ORIGIN + '/exam/concepts?kw=' + encodeURIComponent('银屑病'), { waitUntil: 'load' });
     await page.waitForFunction(() => document.querySelectorAll('#cx-results li').length > 0, null, { timeout: 15000 });
     rows.push('exam concept search in Simplified');
@@ -288,6 +311,30 @@ module.exports = async function checkHansChoice(browser) {
     await page.locator('#langToggle').selectOption('en');
     await page.waitForURL(u => u.pathname === '/en/about');
     rows.push('early EN choice on the mirror');
+  });
+  // The deferred bundle failed and its retry is still on its way: Cmd-K's
+  // Enter waits for it and then stays on the mirror.
+  await withContext(browser, {}, null, async page => {
+    let release, requests = 0;
+    const held = new Promise(resolve => { release = resolve; });
+    await page.route('**/blog/blog-lang.min.js*', async route => {
+      if (++requests === 1) return route.abort();
+      await held;
+      await route.fallback();
+    });
+    await page.goto(ORIGIN + '/zh-hans/about', { waitUntil: 'commit' });
+    await page.waitForFunction(() => window.DN && typeof window.DN.openSearch === 'function');
+    assert.equal(await page.evaluate(() => typeof window.DN.hansHref), 'undefined');
+    await page.evaluate(() => window.DN.openSearch());
+    await page.locator('#dn-cmdk-input').fill('glossary');
+    await page.locator('#dn-cmdk-results .row').first().waitFor();
+    await page.locator('#dn-cmdk-input').press('Enter');
+    await page.waitForTimeout(300);
+    assert.equal(new URL(page.url()).pathname, '/zh-hans/about');
+    release();
+    await page.waitForURL(u => u.pathname === '/zh-hans/glossary');
+    assert.equal(requests, 2);
+    rows.push('Cmd-K waits for the language bundle retry');
   });
   // The mobile bar is left out on About, also on its mirror.
   await withContext(browser, { viewport: { width: 390, height: 844 } }, null, async page => {

@@ -116,10 +116,12 @@
         back.style.cssText = 'margin-left:6px;color:#0e7490;text-decoration:underline';
         // The same page in zh-Hant: reload it (a link to the current URL
         // would only move to its fragment and keep the converted text).
+        // A modified click (new tab or window) keeps its native navigation.
         back.addEventListener('click', function (event) {
-          event.preventDefault();
           DN.setLangChoice('zh');
           DN.setLang('zh');
+          if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
           location.reload();
         });
         notice.appendChild(back);
