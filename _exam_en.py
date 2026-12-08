@@ -199,7 +199,7 @@ CN_SCALE = {"萬": 10 ** 4, "億": 10 ** 8}
 MAGNITUDES = ((1, ""), (10 ** 3, "thousand"), (10 ** 6, "million"), (10 ** 9, "billion"))
 
 
-SCALED = re.compile(rf"(?<![\d.])(\d+(?:\.\d+)?)\s*([萬億])")
+SCALED = re.compile(r"(?<![\d.,])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*([萬億])")
 
 
 def scaled_counts(en: str, value: float) -> int:
@@ -218,9 +218,12 @@ def scaled_counts(en: str, value: float) -> int:
 def scaled_lost(zh: str, en: str) -> tuple[list[str], str]:
     """(zh numbers written with 萬/億 whose quantity the English does not state as
     often as the zh does, zh text with those quantities removed). Each quantity is
-    checked on its own: "7 萬至 7 億" needs both 70 thousand and 700 million."""
-    values = Counter(float(m.group(1)) * CN_SCALE[m.group(2)] for m in SCALED.finditer(zh))
-    nums = {float(m.group(1)) * CN_SCALE[m.group(2)]: m.group(1) for m in SCALED.finditer(zh)}
+    checked on its own: "7 萬至 7 億" needs both 70 thousand and 700 million;
+    a grouped coefficient counts whole ("1,200 萬" is 12 million)."""
+    found = [(m.group(1), float(m.group(1).replace(",", "")) * CN_SCALE[m.group(2)])
+             for m in SCALED.finditer(zh)]
+    values = Counter(v for _, v in found)
+    nums = {v: num for num, v in found}
     lost = [nums[v] for v, need in values.items() if scaled_counts(en, v) < need]
     return lost, SCALED.sub(" ", zh)
 

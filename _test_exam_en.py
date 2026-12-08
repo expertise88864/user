@@ -225,6 +225,8 @@ class NotesTest(unittest.TestCase):
         self.assertEqual(problems("7 萬至 7 億", "70 thousand to 700 million"), [])
         self.assertEqual(problems("總數為 7 億。", "The total was 700,000,000."), [])
         self.assertTrue(problems("總數為 7 億。", "The total was 700,000,000.5"))
+        self.assertEqual(problems("1,200 萬人參與 1 項研究", "12 million people took part in 1 study"), [])
+        self.assertTrue(problems("1,200 萬人參與 1 項研究", "2 million people took part in 1 study"))
 
     def test_question_hits_are_english(self):
         self.assertEqual(self.g.expand_hits("{{hit:101-01}}", 1, {"101-01"}),
