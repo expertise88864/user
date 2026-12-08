@@ -202,6 +202,13 @@ class NotesTest(unittest.TestCase):
         en["0"] = "age &lt;40 years"
         self.assertEqual(_exam_en.entry_problems("s", zh, en, html_text=True), [])
 
+    def test_numbers_with_chinese_magnitudes(self):
+        zh = {"0": "約 7 億人，2004 年 920 萬人次"}
+        ok = {"_src": _exam_en.src_hash(zh), "0": "about 700 million people, 9.2 million visits in 2004"}
+        self.assertEqual(_exam_en.entry_problems("s", zh, ok), [])
+        bad = dict(ok, **{"0": "about 70 million people, 9.2 million visits in 2004"})
+        self.assertIn("numbers lost ['7']", _exam_en.entry_problems("s", zh, bad)[0])
+
     def test_question_hits_are_english(self):
         self.assertEqual(self.g.expand_hits("{{hit:101-01}}", 1, {"101-01"}),
                          '<span class="ex-hit">Tested in 1 question: <a href="#q-101-01">101-01</a></span>')
