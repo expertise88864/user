@@ -166,7 +166,8 @@ module.exports = async function checkHansChoice(browser) {
       page.context().waitForEvent('page'),
       page.locator('#dn-hans-notice-hant').click({ modifiers: [process.platform === 'darwin' ? 'Meta' : 'Control'] }),
     ]);
-    await popup.waitForLoadState('load');
+    // The new page starts as about:blank; wait for its navigation.
+    await popup.waitForURL(u => u.pathname === '/exam/fitz-15');
     const url = new URL(popup.url());
     assert.equal(url.pathname + url.hash, '/exam/fitz-15#bmz-targets');
     await page.waitForTimeout(300);
