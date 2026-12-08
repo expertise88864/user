@@ -146,14 +146,16 @@
     var current = DN.detectLang() === 'en' ? 'en' : (DN.isHans() ? 'hans' : 'zh');
     var want = DN.preferredLangFromBrowser();
     if (!want || want === current) return;
-    // Offered whenever the page in the preferred language exists.
-    var target = null, client = false;
+    // Offered whenever the page in the preferred language exists. The exam
+    // section has no zh-Hans mirror: its Simplified view is the zh-Hant page
+    // converted in place, and /en/exam mirrors it except the concept pages.
+    var target = null, client = false, exam = isExam();
     if (want === 'hans') {
       target = DN.alternatePath('zh-Hans');
-      client = !target && current === 'zh' && /^\/exam(?:\/|$)/.test(location.pathname);
+      if (!target && exam) { if (current === 'zh') client = true; else target = zhPath(); }
     } else if (want === 'zh') {
-      target = DN.alternatePath('zh-Hant');
-    } else if (DN.isHansMirror() || DN.alternatePath('zh-Hans')) {
+      target = DN.alternatePath('zh-Hant') || (exam && current === 'en' ? zhPath() : null);
+    } else if (DN.isHansMirror() || DN.alternatePath('zh-Hans') || (exam && !/^\/exam\/concepts/.test(location.pathname))) {
       // The /en mirror covers the same pages as the zh-Hans mirror.
       target = enPath();
     }
@@ -242,6 +244,12 @@
     var p = DN.isHansMirror() ? location.pathname.slice(DN.HANS_PREFIX.length) || '/' : location.pathname;
     return p === '/' || p === '/index.html' ? '/en' : '/en' + p;
   }
+  // The zh-Hant page for an /en page; the reader's choice of 简体 then opens
+  // it in the Simplified view when it has no mirror (DN.langInit).
+  function zhPath() {
+    return DN.alternatePath('zh-Hant') || location.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+  }
+  function isExam() { return /^(?:\/en)?\/exam(?:\/|$)/.test(location.pathname); }
   function go(path, lang) { if (path) location.href = path + location.search + hashFor(lang); }
   DN.enhanceLangSelect = function () {
     var toggle = select();
@@ -265,7 +273,9 @@
       if (lang === 'hans') {
         if (!mirror && !DN.hansClientActive) {
           var alt = DN.alternatePath('zh-Hans');
-          if (alt) go(alt, 'hans'); else DN.startHansClient();
+          if (alt) go(alt, 'hans');
+          else if (DN.detectLang() === 'en') go(zhPath(), 'hans');
+          else DN.startHansClient();
         }
       } else if (lang === 'zh' && mirror) {
         go(DN.alternatePath('zh-Hant'), 'zh');

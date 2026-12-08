@@ -19,7 +19,7 @@ function serve(context, root) {
     if ((url.origin !== ORIGIN && url.origin !== LOCAL) || request.method() !== 'GET') return route.abort();
     let name = decodeURIComponent(url.pathname).slice(1);
     if (!name) name = 'index.html';
-    else if (['zh-hans', 'blog', 'zh-hans/blog', 'exam', 'en', 'en/blog'].includes(name)) name += '/index.html';
+    else if (['zh-hans', 'blog', 'zh-hans/blog', 'exam', 'en', 'en/blog', 'en/exam'].includes(name)) name += '/index.html';
     else if (!path.extname(name)) name += '.html';
     if (name.includes('\\') || name.split('/').some(part => part.startsWith('.')) ||
         !/^(?:zh-hans\/|blog\/|exam\/|en\/|assets\/|data\/|(?:index|support|about|glossary)\.html$)/.test(name) ||
@@ -284,6 +284,39 @@ module.exports = async function checkHansChoice(browser) {
     await page.locator('#langToggle').selectOption('hans');
     await page.waitForURL(u => u.pathname === '/zh-hans/blog/index.html');
     rows.push('local blog index paths');
+  });
+
+  // 12. The exam section has an English mirror but no zh-Hans one: 简体 on
+  //     /en/exam opens the zh-Hant exam page in the Simplified view, and the
+  //     first-visit suggestion offers each existing page.
+  await withContext(browser, {}, null, async page => {
+    await page.goto(ORIGIN + '/en/exam', { waitUntil: 'load' });
+    await langReady(page);
+    await page.locator('#langToggle').selectOption('hans');
+    await page.waitForURL(u => u.pathname === '/exam');
+    await page.waitForFunction(() => document.documentElement.lang === 'zh-Hans' && !!window.DNHans);
+    rows.push('exam 简体 from English');
+  });
+  await withContext(browser, { locale: 'zh-CN' }, null, async page => {
+    await page.goto(ORIGIN + '/en/exam', { waitUntil: 'load' });
+    await langReady(page);
+    await page.mouse.wheel(0, 400);
+    const bar = page.locator('#dn-lang-suggest');
+    await bar.waitFor({ state: 'visible' });
+    await bar.locator('button').first().click();
+    await page.waitForURL(u => u.pathname === '/exam');
+    await page.waitForFunction(() => document.documentElement.lang === 'zh-Hans' && !!window.DNHans);
+    rows.push('exam suggestion 简体 from English');
+  });
+  await withContext(browser, { locale: 'en-US' }, null, async page => {
+    await page.goto(ORIGIN + '/exam', { waitUntil: 'load' });
+    await langReady(page);
+    await page.mouse.wheel(0, 400);
+    const bar = page.locator('#dn-lang-suggest');
+    await bar.waitFor({ state: 'visible' });
+    await bar.locator('button').first().click();
+    await page.waitForURL(u => u.pathname === '/en/exam');
+    rows.push('exam suggestion English');
   });
 
   return { cases: rows.length, rows };
