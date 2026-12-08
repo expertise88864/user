@@ -199,7 +199,7 @@ CN_SCALE = {"萬": 10 ** 4, "億": 10 ** 8}
 MAGNITUDES = ((1, ""), (10 ** 3, "thousand"), (10 ** 6, "million"), (10 ** 9, "billion"))
 
 
-SCALED = re.compile(r"(?<![\d.,])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*([萬億])")
+SCALED = re.compile(r"(?<![\d.])(?<!\d,)(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*([萬億])")
 
 
 def scaled_counts(en: str, value: float) -> int:
