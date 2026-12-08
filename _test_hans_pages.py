@@ -143,6 +143,14 @@ class SharedEntityTests(unittest.TestCase):
         self.assertIn('"name":"银屑病"', out)
 
 
+class ClientNoticeTests(unittest.TestCase):
+    def test_client_view_notice_matches_generated_notice(self):
+        # The exam section's Simplified view inserts the same notice (D-24).
+        text = re.search(r'">([^<]+)<a id="dn-hans-notice-hant"', gen.NOTICE).group(1)
+        source = (ROOT / 'blog' / 'blog-lang.js').read_text(encoding='utf-8')
+        self.assertIn("var HANS_NOTICE = '" + text + "';", source)
+
+
 class GeneratedOutputTests(unittest.TestCase):
     def test_generated_pages_are_marked_simplified(self) -> None:
         pages = sorted((ROOT / HANS_DIR).rglob('*.html'))

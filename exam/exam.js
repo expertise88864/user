@@ -2354,6 +2354,8 @@
       });
     }
     input.addEventListener('focus', function () { loadIndex().catch(function () {}); });
+    // The Simplified view's converter arrived (blog-lang.js): search again.
+    window.addEventListener('dn-hans-ready', function () { if (normTerm(input.value)) run(); });
     input.addEventListener('input', function () {
       clearTimeout(timer);
       timer = setTimeout(run, 150);
@@ -2641,8 +2643,13 @@
       status.textContent = '搜尋中…';
       load().then(function (rows) {
         if (mine !== generation) return;  // the filter changed (or was cleared) meanwhile
+        // Simplified view (D-24): names are shown converted (乾癬 as 银屑病),
+        // so they are also matched converted.
+        var hans = window.DN && DN.isHans && DN.isHans() && window.DNHans;
         matches = rows.filter(function (c) {
-          return (!ch || c.chs.indexOf(ch) >= 0) && (!q || c.name.indexOf(q) >= 0);
+          if (hans && q && c.hname == null) c.hname = norm(hans.convert(c.zh + ' ' + c.en));
+          return (!ch || c.chs.indexOf(ch) >= 0) &&
+            (!q || c.name.indexOf(q) >= 0 || (hans && c.hname.indexOf(q) >= 0));
         });
         if (sort.value === 'ch') matches.sort(function (a, b) { return a.ch - b.ch || a.i - b.i; });
         list.textContent = '';
@@ -2688,6 +2695,8 @@
     tools.hidden = false;
     redirectOldLink();
     window.addEventListener('hashchange', redirectOldLink);
+    // The Simplified view's converter arrived (blog-lang.js): search again.
+    window.addEventListener('dn-hans-ready', function () { if (input.value.trim()) apply(); });
     if (input.value || chapter.value) apply();
   }
 

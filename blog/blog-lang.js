@@ -10,6 +10,9 @@
   if (!DN) return;
 
   DN.HANS_PREFIX = '/zh-hans';
+  // The top notice of every Simplified page (D-24); same text as
+  // _gen_hans_pages.py NOTICE (_test_hans_pages.py keeps them equal).
+  var HANS_NOTICE = '本页由繁体中文版自动转换，内容依台湾医疗环境与健保规定撰写；药品核准、给付与商品名以当地规定为准。';
 
   // An explicit choice the reader made with the language menu or the
   // suggestion bar. Only this value drives the automatic zh-Hant <-> zh-Hans
@@ -50,6 +53,11 @@
     if (clean === '/blog' && html) return DN.HANS_PREFIX + '/blog/index.html';
     return DN.HANS_PREFIX + clean + html;
   };
+  // A same-site href ("/path?query#hash") on the mirror, or the href itself.
+  DN.hansHref = function (href) {
+    var cut = href.search(/[?#]/), mapped = DN.hansPathFor(cut < 0 ? href : href.slice(0, cut));
+    return mapped ? mapped + (cut < 0 ? '' : href.slice(cut)) : href;
+  };
   var hansLoad = null;
   DN.loadHans = function () {
     if (window.DNHans) return Promise.resolve(window.DNHans);
@@ -72,8 +80,7 @@
         // record (and the nodes they reference) for the life of the page.
         // Release it; a later successful load (another caller) still watches
         // from then on.
-        var w = window.DNHansWatch;
-        if (w && w.mo) { w.mo.disconnect(); w.mo = null; w.q.length = 0; }
+        if (window.DNHansWatch) window.DNHansWatch.stop();
         reject(new Error('DNHans failed to load'));
       };
       document.head.appendChild(s);
@@ -86,7 +93,32 @@
     DN.hansClientActive = true;
     document.documentElement.lang = 'zh-Hans';
     syncSelect();
-    DN.loadHans().then(function (H) { H.start(document.documentElement); DN.initHansMirror(); }).catch(function () {
+    DN.loadHans().then(function (H) {
+      H.start(document.documentElement);
+      // Every Simplified page names its source (D-24); the mirrors carry the
+      // same notice in their HTML (_gen_hans_pages.py NOTICE).
+      if (!document.getElementById('dn-hans-notice')) {
+        var notice = document.createElement('div');
+        notice.id = 'dn-hans-notice';
+        notice.setAttribute('role', 'note');
+        notice.setAttribute('translate', 'no');
+        notice.style.cssText = 'background:linear-gradient(180deg,#fffbeb,#fef3c7);border-bottom:1px solid #fcd34d;padding:9px 18px;text-align:center;font-size:12.5px;color:#713f12;line-height:1.6;font-weight:600';
+        notice.textContent = HANS_NOTICE;
+        var back = document.createElement('a');
+        back.id = 'dn-hans-notice-hant';
+        back.href = location.pathname + location.search;
+        back.lang = 'zh-Hant';
+        back.textContent = '閱讀繁體中文原文';
+        back.style.cssText = 'margin-left:6px;color:#0e7490;text-decoration:underline';
+        back.addEventListener('click', function () { DN.setLangChoice('zh'); DN.setLang('zh'); });
+        notice.appendChild(back);
+        var main = document.getElementById('main-content') || document.body;
+        main.insertBefore(notice, main.firstChild);
+      }
+      DN.initHansMirror();
+      // Page scripts that searched before the converter arrived search again.
+      window.dispatchEvent(new Event('dn-hans-ready'));
+    }).catch(function () {
       DN.hansClientActive = false;
       document.documentElement.lang = 'zh-Hant-TW';
       syncSelect();
@@ -101,10 +133,9 @@
     function fix(a) {
       var href = a.getAttribute('href');
       if (!href || href.charAt(0) !== '/' || href.charAt(1) === '/') return;
-      var cut = href.search(/[?#]/), path = cut < 0 ? href : href.slice(0, cut), tail = cut < 0 ? '' : href.slice(cut);
-      if (path.indexOf(DN.HANS_PREFIX) === 0 || a.id === 'dn-hans-notice-hant') return;
-      var mapped = DN.hansPathFor(path);
-      if (mapped) a.setAttribute('href', mapped + tail);
+      if (href.indexOf(DN.HANS_PREFIX) === 0 || a.id === 'dn-hans-notice-hant') return;
+      var mapped = DN.hansHref(href);
+      if (mapped !== href) a.setAttribute('href', mapped);
     }
     function scan(root) {
       if (!root || root.nodeType !== 1) return;

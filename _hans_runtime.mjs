@@ -49,11 +49,13 @@ let batchText = null;
 let batchAttrs = null;
 
 function convertText(node, changed) {
+  // An already converted node that is only moved keeps its text, and must not
+  // claim the batch: a later edit of it in the same batch is converted once.
+  if (!changed && done.has(node)) return;
   if (batchText) {
     if (batchText.has(node)) return;
     batchText.add(node);
   }
-  if (!changed && done.has(node)) return;
   done.add(node);
   const value = node.nodeValue;
   if (!value || !CJK.test(value) || skipped(node.parentElement)) return;

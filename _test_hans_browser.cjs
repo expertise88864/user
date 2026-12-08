@@ -116,7 +116,19 @@ module.exports = async function checkHansChoice(browser) {
     // The exam search finds a chapter by the Simplified name the view shows.
     await page.locator('#ex-search-input').fill('银屑病');
     await page.waitForFunction(() => /银屑病/.test(document.getElementById('ex-search-results').textContent));
+    // Every Simplified page names its source (D-24), the client view too.
+    const notice = page.locator('#dn-hans-notice');
+    assert.equal(await notice.count(), 1);
+    assert.ok((await notice.textContent()).startsWith('本页由繁体中文版自动转换'));
+    assert.equal(await page.locator('#dn-hans-notice-hant').textContent(), '閱讀繁體中文原文');
     rows.push('exam client view');
+  });
+  // The concept index matches the converted names, also for a query in the URL
+  // that ran before the converter arrived.
+  await withContext(browser, {}, () => { localStorage.setItem('dn_lang_choice', 'hans'); }, async page => {
+    await page.goto(ORIGIN + '/exam/concepts?kw=' + encodeURIComponent('银屑病'), { waitUntil: 'load' });
+    await page.waitForFunction(() => document.querySelectorAll('#cx-results li').length > 0, null, { timeout: 15000 });
+    rows.push('exam concept search in Simplified');
   });
 
   // 6. Mirror pages: the generated text is never converted again, and text a
@@ -178,6 +190,19 @@ module.exports = async function checkHansChoice(browser) {
     await page.waitForFunction(() => document.getElementById('dn-hans-batch').textContent !== '一好一壞');
     await page.waitForTimeout(300);
     assert.equal(await page.locator('#dn-hans-batch').textContent(), '一好一坏');
+    // Move that converted node and change its text in one task: the edit is
+    // still converted once.
+    await page.evaluate(() => {
+      const text = document.getElementById('dn-hans-batch').firstChild;
+      const p = document.createElement('p');
+      p.id = 'dn-hans-moved';
+      document.querySelector('main').appendChild(p);
+      p.appendChild(text);
+      text.nodeValue = '一好一壞';
+    });
+    await page.waitForFunction(() => document.getElementById('dn-hans-moved').textContent !== '一好一壞');
+    await page.waitForTimeout(300);
+    assert.equal(await page.locator('#dn-hans-moved').textContent(), '一好一坏');
     rows.push('mirror text stable, inserted text converted once');
   });
   await withContext(browser, {}, null, async page => {
@@ -204,6 +229,40 @@ module.exports = async function checkHansChoice(browser) {
     assert.equal(await page.evaluate(() => window.DNHansWatch.q.length), 0);
     assert.equal(await page.evaluate(() => !!window.DNHans), false);
     rows.push('recorder released on load failure');
+  });
+  // ... also when the language bundle itself (blog-lang.min.js) fails.
+  await withContext(browser, {}, null, async page => {
+    await page.route('**/blog/blog-lang.min.js*', route => route.abort());
+    await page.goto(ORIGIN + '/zh-hans/blog/psoriasis-overview', { waitUntil: 'load' });
+    await page.waitForFunction(() => window.DNHansWatch && window.DNHansWatch.mo === null, null, { timeout: 15000 });
+    assert.equal(await page.evaluate(() => window.DNHansWatch.q.length), 0);
+    rows.push('recorder released when the language bundle fails');
+  });
+  // Cmd-K opened before blog-lang.min.js arrives: Enter still stays on the mirror.
+  await withContext(browser, {}, null, async page => {
+    await page.route('**/blog/blog-lang.min.js*', async route => {
+      await new Promise(resolve => setTimeout(resolve, 2500));
+      await route.fallback();
+    });
+    await page.goto(ORIGIN + '/zh-hans/about', { waitUntil: 'load' });
+    await page.waitForFunction(() => window.DN && typeof window.DN.openSearch === 'function' && !window.DN.hansHref);
+    await page.evaluate(() => window.DN.openSearch());
+    await page.locator('#dn-cmdk-input').fill('glossary');
+    await page.locator('#dn-cmdk-results .row').first().waitFor();
+    await langReady(page);
+    await page.locator('#dn-cmdk-input').press('Enter');
+    await page.waitForURL(u => u.pathname === '/zh-hans/glossary');
+    rows.push('Cmd-K before the language bundle stays on mirror');
+  });
+  // The mobile bar is left out on About, also on its mirror.
+  await withContext(browser, { viewport: { width: 390, height: 844 } }, null, async page => {
+    await page.goto(ORIGIN + '/zh-hans/glossary', { waitUntil: 'load' });
+    await page.locator('#dn-sticky-cta').waitFor({ state: 'attached' });
+    await page.goto(ORIGIN + '/zh-hans/about', { waitUntil: 'load' });
+    await langReady(page);
+    await page.waitForTimeout(500);
+    assert.equal(await page.locator('#dn-sticky-cta').count(), 0);
+    rows.push('no mobile bar on the About mirror');
   });
 
   // 7. The article hub on the mirror finds an article by its Simplified name.

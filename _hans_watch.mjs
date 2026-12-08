@@ -16,4 +16,9 @@ for (let node = walker.nextNode(); node; node = walker.nextNode()) done.add(node
 const q = [];
 const mo = new MutationObserver((records) => { for (const record of records) q.push(record); });
 mo.observe(root, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: WATCH_ATTRS});
-window.DNHansWatch = {done, q, mo};
+// stop(): release the recorder and its queued records (and the nodes they
+// reference) when the scripts that would drain it fail to load.
+const watch = {done, q, mo, stop() {
+  if (watch.mo) { watch.mo.disconnect(); watch.mo = null; q.length = 0; }
+}};
+window.DNHansWatch = watch;

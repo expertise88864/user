@@ -72,7 +72,9 @@
       var s = document.createElement('script');
       s.src = '/blog/blog-lang.min.js?v=202612071200';
       s.onload = ok;
-      s.onerror = function () { DN._langLoad = null; fail(); };
+      // The zh-Hans recorder (hans-watch.js) is drained by this bundle's
+      // converter: release it when the bundle fails.
+      s.onerror = function () { DN._langLoad = null; window.DNHansWatch && DNHansWatch.stop(); fail(); };
       document.head.appendChild(s);
     }));
   };
@@ -444,8 +446,6 @@
         it.search = normalizeSearch(it.search + ' ' + it.title);
         idx.push(it);
       });
-      // zh-Hans (mirror or Simplified view): one URL for click and Enter.
-      if (DN.isHans() && DN.hansPathFor) idx.forEach(function (it) { it.url = DN.hansPathFor(it.url) || it.url; });
       return idx;
     }
     var INDEX = null;
@@ -666,6 +666,10 @@
             result_position: activeIdx,
           });
         } catch (e) {}
+        // zh-Hans (mirror or Simplified view): the same destination as the
+        // rendered link, which the mirror link observer rewrites; resolved
+        // here because the index may be built before blog-lang.js loads.
+        if (DN.isHans() && DN.hansHref) m.url = DN.hansHref(m.url);
         location.href = safeSiteUrl(m.url);
       }
     }
@@ -1462,7 +1466,7 @@
   // -----------------------------------------------------------------------
   DN.addStickyCTA = function () {
     if (document.getElementById('dn-sticky-cta')) return;
-    var pagePath = location.pathname.replace(/^\/en(?=\/|$)/, '').replace(/\/$/, '').replace(/\.html$/, '');
+    var pagePath = location.pathname.replace(/^\/(?:en|zh-hans)(?=\/|$)/, '').replace(/\/$/, '').replace(/\.html$/, '');
     if (pagePath === '/about' || pagePath.startsWith('/admin')) return;
     var isEn = DN.detectLang() === 'en';
     var prefix = isEn ? '/en' : '';
