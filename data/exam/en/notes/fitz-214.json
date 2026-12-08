@@ -1,0 +1,124 @@
+{
+ "overview": {
+  "_src": "f29149062287",
+  "1": "1. Overview",
+  "4": "Liposuction is one of the most commonly performed cosmetic procedures by dermatologic surgeons. <span class=\"ex-ref\">p.3906</span>",
+  "6": "The <strong>Tumescent technique of local anesthesia</strong> is one of the most important innovations in liposuction. <span class=\"ex-ref\">p.3906</span> (original reference: Klein JA, 1987 <span class=\"ex-ref\">p.3910</span>)",
+  "8": "Performed under tumescent local anesthesia, it can remove large volumes of fat safely and effectively; features: unparalleled safety, rapid patient recovery, low postoperative morbidity. <span class=\"ex-ref\">p.3906</span>",
+  "10": "Very safe when performed in an office setting; when performed by dermatologic surgeons, the office is the preferred venue. <span class=\"ex-ref\">p.3906</span>"
+ },
+ "patient-selection": {
+  "_src": "0e8cbc83f691",
+  "1": "2. Patient Selection",
+  "4": "Liposuction is a <strong>body-contouring procedure</strong>; it should not be regarded as a weight-loss method, nor as a substitute for diet and exercise. <span class=\"ex-ref\">p.3906</span>",
+  "6": "Ideal candidate: healthy, near ideal body weight, with disproportionate, localized fat deposits resistant to diet and exercise. <span class=\"ex-ref\">p.3906</span>",
+  "8": "Avoid: patients with unrealistic treatment goals and those who are emotionally or psychologically unstable (e.g. eating disorder or body dysmorphic disorder). <span class=\"ex-ref\">p.3906</span>",
+  "10": "The preoperative consultation includes a screening questionnaire and discussion of risks, goals, expected results and the postoperative course. <span class=\"ex-ref\">p.3906</span>"
+ },
+ "preoperative-evaluation": {
+  "_src": "a45b206b6018",
+  "1": "3. Preoperative Evaluation",
+  "4": "A detailed history screens out patients who may be unsuitable for surgery; those at risk of complications should obtain medical clearance before surgery. <span class=\"ex-ref\">p.3906</span>",
+  "6": "All anticoagulant medications (including vitamins and herbal supplements) should be stopped <strong class=\"ex-n\">2 weeks</strong> before surgery; <strong>medically-necessary anticoagulant therapy is a contraindication to tumescent liposuction</strong>. <span class=\"ex-ref\">p.3906</span>",
+  "8": "Identify drugs metabolized by hepatic <strong>cytochrome P450 3A4</strong>: they may interfere with hepatic metabolism of lidocaine, with potential for toxicity; if the prescribing physician agrees, they should be stopped or tapered off <strong class=\"ex-n\">2 weeks</strong> before surgery. <span class=\"ex-ref\">p.3906</span>",
+  "10": "Patients who cannot interrupt such drugs may switch to a lower maximum lidocaine dose (<strong class=\"ex-n\">&lt;35 mg/kg</strong>). <span class=\"ex-ref\">p.3906</span>",
+  "12": "Age <strong class=\"ex-n\">&gt;60 years</strong>, or when indicated by history or review of systems: an electrocardiogram may be considered. <span class=\"ex-ref\">p.3906</span>",
+  "18": "Item",
+  "20": "Content",
+  "26": "Drug intake review",
+  "28": "Stop all anticoagulant medications and nonprescription supplements that may increase bleeding (at least <strong class=\"ex-n\">2 weeks</strong> before surgery)<br>Stop all drugs that may interfere with lidocaine metabolism (those metabolized by cytochrome P450 3A4) at least <strong class=\"ex-n\">2 weeks</strong> before surgery",
+  "32": "Preoperative laboratory testing",
+  "34": "Complete blood count with differential and platelet count<br>Prothrombin time<br>Partial thromboplastin time<br>Chemistry panel with liver function tests<br>Serologic testing for HIV, hepatitides B and C<br>Serum pregnancy test for females<br>Electrocardiogram if <strong class=\"ex-n\">&gt;60 years</strong> of age, or otherwise indicated"
+ },
+ "risks-precautions": {
+  "_src": "f2ad4325f428",
+  "1": "4. Risks and Precautions",
+  "6": "Category",
+  "8": "Items",
+  "14": "Contraindications to liposuction",
+  "16": "Severe cardiovascular disease<br>Severe coagulation disorders, including hemophilia<br>Pregnancy",
+  "20": "Conditions that put patients at risk for complications",
+  "29": "<strong>Common pitfall</strong>Table 214-2 lists anticoagulant use under \"conditions that put patients at risk for complications\"<span class=\"ex-ref\">p.3907</span>, whereas the text separately states that medically-necessary anticoagulant therapy is a contraindication to tumescent liposuction <span class=\"ex-ref\">p.3906</span>. The three contraindications in the table are severe cardiovascular disease, severe coagulation disorders (including hemophilia), pregnancy. <span class=\"ex-ref\">p.3907</span>"
+ },
+ "positioning-equipment": {
+  "_src": "0494d2739430",
+  "1": "5. Patient Positioning &amp; Equipment",
+  "4": "Correct positioning is key to safe, effective fat removal; positioning varies by site, to avoid important anatomic structures and give the cannula the easiest access to the fat deposits. <span class=\"ex-ref\">p.3906</span>",
+  "6": "Equipment required (Figs. 214-1, 214-2): <span class=\"ex-ref\">p.3906</span>\n"
+ },
+ "anesthesia": {
+  "_src": "6ff5b868508c",
+  "1": "6. Anesthesia",
+  "4": "<strong>Lidocaine</strong> is the anesthetic of choice for tumescent liposuction; the maximum dose reported as safe is <strong class=\"ex-n\">55 mg/kg</strong>. <span class=\"ex-ref\">p.3907</span>",
+  "6": "Vehicle is usually normal saline (0.9% sodium chloride); <strong>sodium bicarbonate</strong> is used to buffer the solution; <strong>epinephrine</strong> enhances hemostasis and slows lidocaine absorption. <span class=\"ex-ref\">p.3907</span>",
+  "8": "<strong class=\"ex-n\">0.1%</strong> lidocaine (highest concentration) gives better analgesia, suited to small or sensitive areas; <strong class=\"ex-n\">0.075%</strong> and <strong class=\"ex-n\">0.05%</strong> provide adequate anesthesia, used for large or multiple areas. <span class=\"ex-ref\">p.3907</span>",
+  "10": "Accurate recording of the preparation and the volume administered of the tumescent solution is key to avoiding lidocaine toxicity. <span class=\"ex-ref\">p.3907</span>",
+  "16": "Component",
+  "69": "Table 214-3 Tumescent Liposuction Solutions, p.3908 (checked against the original page image).",
+  "71": "<strong>Common pitfall</strong>55 mg/kg is the maximum dose reported as safe <span class=\"ex-ref\">p.3907</span>; with concomitant CYP3A4-metabolized drugs that cannot be interrupted, &lt;35 mg/kg may be used instead <span class=\"ex-ref\">p.3906</span>."
+ },
+ "technique": {
+  "_src": "34627eff11dc",
+  "1": "7. Technique",
+  "4": "With the patient <strong>standing</strong>, treatment areas and cannula entry sites are marked with a permanent marker, then sterile preparation is done on the operating table. <span class=\"ex-ref\">p.3907</span>",
+  "6": "Entry sites are anesthetized locally with <strong>1% lidocaine with 1:100,000 epinephrine</strong>, then incised with a <strong>No. 11 blade</strong>. <span class=\"ex-ref\">p.3907</span>",
+  "8": "Tumescent anesthetic solution is infiltrated into the subcutaneous space with a blunt-tipped infiltration cannula or <strong class=\"ex-n\">21-gauge</strong> needle; infusion rate and volume vary with the treatment site and patient tolerance. <span class=\"ex-ref\">p.3907</span>",
+  "10": "Aspiration cannulas vary in diameter, tip style and tip configuration; one innovation is <strong>powered liposuction</strong> using a motorized cannula. <span class=\"ex-ref\">p.3907</span>",
+  "12": "In general, larger cannulas with tapered tips and multiple distal apertures remove fat more easily but also increase tissue trauma; cannula choice depends on the site and the surgeon's preference and experience. <span class=\"ex-ref\">p.3907–3908</span>",
+  "14": "The cannula is inserted with the tip apertures <strong>facing down, away from the dermis</strong>. <span class=\"ex-ref\">p.3908</span>",
+  "16": "The dominant hand performs tunneling with straight, even strokes; the nondominant hand (<strong>“smart hand”</strong>) controls the position of the cannula tip at all times. <span class=\"ex-ref\">p.3908</span>",
+  "18": "Most suctioning should be <strong>parallel to the axis of lymphatic drainage</strong> to reduce tissue trauma; uneven or overly aggressive suctioning can cause contour irregularities. <span class=\"ex-ref\">p.3908</span>",
+  "20": "End points: time spent in the area, volume of fat aspirated, patient discomfort, assessment by palpation; another end point is the change of the aspirate from yellow, adipocyte-rich fat to fat-poor serosanguineous tumescent fluid. <span class=\"ex-ref\">p.3908</span>",
+  "22": "Comparative suctioned aspirate volumes and vital signs are recorded throughout the procedure. <span class=\"ex-ref\">p.3908</span>"
+ },
+ "outcomes": {
+  "_src": "25a7dddd5bcd",
+  "1": "8. Outcomes Assessment",
+  "6": "Study",
+  "8": "Population",
+  "10": "Findings",
+  "20": "No fatalities or serious complications; no adverse events requiring hospitalization",
+  "36": "Major complication rate <strong class=\"ex-n\">0.14%</strong>, minor complication rate <strong class=\"ex-n\">0.57%</strong>; <strong class=\"ex-n\">84%</strong> reported high satisfaction"
+ },
+ "complications": {
+  "_src": "d6cea8b3b85d",
+  "1": "9. Complications",
+  "4": "Medical and surgical complications (e.g. bleeding, hematoma, infection, lidocaine toxicity) can mostly be avoided through thorough perioperative evaluation and adherence to published guidelines of care. <span class=\"ex-ref\">p.3908</span>",
+  "6": "Aesthetic complications (e.g. surface irregularities, persistent edema, suboptimal target area fat reduction) can be minimized by appropriate patient selection, patient education and good technique. <span class=\"ex-ref\">p.3908</span>",
+  "8": "Dermatologic surgeons performing liposuction should be familiar with the prevention and management of all intraoperative and postoperative complications. <span class=\"ex-ref\">p.3908</span>",
+  "11": "McKee supplement (infection)",
+  "14": "Necrotizing fasciitis is an uncommon, rapidly progressive, potentially fatal bacterial infection of the subcutaneous soft tissue that may occur after surgery, examples including esthetic liposuction. <span class=\"ex-ref ex-ref-mckee\">McKee p.864</span>",
+  "16": "<em>Mycobacterium fortuitum</em> complex (<em>M. fortuitum</em>, <em>M. chelonae</em>, <em>M. abscessus</em>): rapid-growing organisms; lesions are uncommon, usually appearing <strong class=\"ex-n\">3–4 weeks</strong> after contamination of a skin wound; wound sources include surgical incisions, injections (e.g. cosmetic fillers), liposuction, liposculpture, etc. <span class=\"ex-ref ex-ref-mckee\">McKee p.891</span>"
+ },
+ "postoperative": {
+  "_src": "e7a8bc357258",
+  "1": "10. Patient Instructions, Monitoring &amp; Followup",
+  "4": "Anticipated sequelae: copious drainage from cannula entry sites, ecchymoses, edema, soreness, postural dizziness, temporary dysesthesia. <span class=\"ex-ref\">p.3908</span>",
+  "6": "Instruct on diet, activity and use of <strong>compression garments</strong>. <span class=\"ex-ref\">p.3908</span>",
+  "8": "Must be accompanied by a family member or friend at discharge; encourage ambulation and avoid immobilization; avoid strenuous exercise and hot baths and showers. <span class=\"ex-ref\">p.3908</span>",
+  "10": "Postoperative healing features: a long period of edema resolution followed by skin contracture, so the final result is delayed. <span class=\"ex-ref\">p.3908–3909</span>",
+  "12": "Preoperative and postoperative photographs and weight measurements are important. <span class=\"ex-ref\">p.3909</span>",
+  "14": "Encourage patients to wait at least <strong class=\"ex-n\">6 months</strong> before judging the final cosmetic result; touchup of the same area should be deferred for at least <strong class=\"ex-n\">1 year</strong>. <span class=\"ex-ref\">p.3909</span>"
+ },
+ "other-uses": {
+  "_src": "6e52e2313a98",
+  "1": "11. Other Uses",
+  "3": "Besides cosmetic use, tumescent local anesthesia is also used for symptomatic breast reduction and lipedema. <span class=\"ex-ref\">p.3909</span>",
+  "5": "Breast reduction in women",
+  "8": "Women with large, heavy breasts often have chronic neck, back and/or shoulder pain and bra-strap discomfort; it can also affect exercise, clothing and emotional/psychological well-being. <span class=\"ex-ref\">p.3909</span>",
+  "10": "Excision is one of the most common methods of breast reduction, usually performed under general anesthesia; common complications: postoperative pain, scarring, necrosis of the nipple–areolar complex, prolonged healing. <span class=\"ex-ref\">p.3909</span>",
+  "14": "Mean reduction of <strong class=\"ex-n\">415 mL</strong> per breast (<strong class=\"ex-n\">41%</strong> of preoperative volume).",
+  "16": "Marked improvement in breast ptosis: preoperative mean <strong class=\"ex-n\">6.5 cm</strong>, mean <strong class=\"ex-n\">3.6 cm</strong> at 6 weeks postoperatively.",
+  "18": "All but 1 (<strong class=\"ex-n\">0.7%</strong>) were mostly (<strong class=\"ex-n\">21.8%</strong>) or very (<strong class=\"ex-n\">77.5%</strong>) satisfied; no one requested or required a secondary touchup.",
+  "20": "Many had improvement or complete resolution of chronic shoulder, neck and back pain; concluded to be effective, safe, minimally invasive.",
+  "25": "Gynecomastia",
+  "28": "Men with breast enlargement due to excess fat (<strong>pseudogynecomastia</strong>) and/or hypertrophy of ductal and stromal tissue (<strong>gynecomastia</strong>) are good candidates for tumescent liposuction. <span class=\"ex-ref\">p.3909</span>",
+  "30": "Study: <strong class=\"ex-n\">38</strong> men (aged <strong class=\"ex-n\">23–64</strong> years); microcannula inserted through a single entry site in each <strong>axillary fossa</strong>. <span class=\"ex-ref\">p.3909</span>",
+  "32": "Besides fat, excess ductal and stromal tissue was also effectively removed; no early postoperative complications (infection, hematoma, seroma), no treatment-induced asymmetry or contour deformity; no one required open excision or skin-reduction procedures. <span class=\"ex-ref\">p.3909</span>",
+  "35": "Lipedema",
+  "38": "Definition: a chronic, painful disorder of subcutaneous adipose tissue and lymphatics. <span class=\"ex-ref\">p.3909</span>",
+  "40": "Clinical: bilateral, symmetric fatty swelling of the waist, hips and legs; Fig. 214-5 shows lower-limb swelling stopping at the ankles. <span class=\"ex-ref\">p.3909</span>",
+  "42": "Unlike the \"normal\" fat of obesity, lipedema fat <strong>cannot be reduced by diet and exercise</strong>; therefore tumescent liposuction is being used in the management of lipedema. <span class=\"ex-ref\">p.3909–3910</span>",
+  "44": "Rapprich et al. (Germany, <strong class=\"ex-n\">25</strong> patients, lower-limb tumescent liposuction): mean leg volume reduction <strong class=\"ex-n\">6.9%</strong>; mean leg pain score <strong class=\"ex-n\">7.2 → 2.1</strong>; marked improvement in quality of life (<strong class=\"ex-n\">8.7 → 3.6</strong>). <span class=\"ex-ref\">p.3910</span>"
+ }
+}
