@@ -8,6 +8,10 @@
   'use strict';
   var DN = window.DN;
   if (!DN) return;
+  // zh-Hans mirror pages load this bundle with a plain deferred script right
+  // after blog-shared.js (_gen_hans_pages.py): DN.ensureLangBundle() must not
+  // add a second copy.
+  DN._langLoad = DN._langLoad || Promise.resolve();
 
   DN.HANS_PREFIX = '/zh-hans';
   // The top notice of every Simplified page (D-24); same text as
@@ -106,11 +110,18 @@
         notice.textContent = HANS_NOTICE;
         var back = document.createElement('a');
         back.id = 'dn-hans-notice-hant';
-        back.href = location.pathname + location.search;
+        back.href = location.pathname + location.search + location.hash;
         back.lang = 'zh-Hant';
         back.textContent = '閱讀繁體中文原文';
         back.style.cssText = 'margin-left:6px;color:#0e7490;text-decoration:underline';
-        back.addEventListener('click', function () { DN.setLangChoice('zh'); DN.setLang('zh'); });
+        // The same page in zh-Hant: reload it (a link to the current URL
+        // would only move to its fragment and keep the converted text).
+        back.addEventListener('click', function (event) {
+          event.preventDefault();
+          DN.setLangChoice('zh');
+          DN.setLang('zh');
+          location.reload();
+        });
         notice.appendChild(back);
         var main = document.getElementById('main-content') || document.body;
         main.insertBefore(notice, main.firstChild);
@@ -149,6 +160,13 @@
       });
     }).observe(document.body, {subtree: true, childList: true, attributes: true, attributeFilter: ['href']});
     if (!DN.isHansMirror()) return;  // the client view already converts everything
+    // The notice's link to the zh-Hant original keeps the reader's place.
+    var back = document.getElementById('dn-hans-notice-hant');
+    if (back) back.addEventListener('click', function () {
+      DN.setLangChoice('zh');
+      DN.setLang('zh');
+      back.setAttribute('href', back.getAttribute('href').replace(/[?#].*/, '') + location.search + location.hash);
+    });
     var idle = window.requestIdleCallback || function (cb) { return setTimeout(cb, 200); };
     // The mirror's own HTML is converted already; loading the converter
     // converts only what page scripts render (DN.loadHans -> watch()).
@@ -286,6 +304,8 @@
     var toggle = select();
     if (!toggle || toggle.dataset.dnHans) return;
     toggle.dataset.dnHans = '1';
+    // Mirror pages ship the menu disabled until this handler is bound.
+    toggle.disabled = false;
     // zh-Hans mirror pages already carry the option (_gen_hans_pages.py).
     if (!toggle.querySelector('option[value="hans"]')) {
       var zhOpt = toggle.querySelector('option[value="zh"]');

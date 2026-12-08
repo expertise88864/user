@@ -315,6 +315,26 @@ def add_watch_script(s: str) -> str:
     return s
 
 
+# The language bundle (blog/blog-lang.js) runs right after the shared runtime,
+# before DN.initBlog: the menu's 简体/繁體/EN handling, Cmd-K link mapping and
+# the converter loader then exist before the reader can use them. The menu
+# stays disabled until blog-lang.js enables it, so a failed bundle leaves it
+# inert instead of handling the mirror path as a zh-Hant one.
+BLOG_SHARED_TAG_RE = re.compile(r'<script src="/blog/blog-shared\.min\.js\?v=(\d+)" defer></script>')
+LANG_SELECT = '<select id="langToggle" '
+
+
+def add_lang_script(s: str) -> str:
+    m = BLOG_SHARED_TAG_RE.search(s)
+    if not m:
+        return s
+    tag = f'<script src="/blog/blog-lang.min.js?v={m.group(1)}" defer></script>'
+    s = s[:m.end()] + tag + s[m.end():]
+    if s.count(LANG_SELECT) == 1:
+        s = s.replace(LANG_SELECT, LANG_SELECT + 'disabled ', 1)
+    return s
+
+
 def finish_page(src: str, zh_route: str) -> str:
     hans_route = hans_route_for(zh_route)
     hans_url = DOMAIN + hans_route
@@ -338,6 +358,7 @@ def finish_page(src: str, zh_route: str) -> str:
     if '</head>' in s:
         s = s.replace('</head>', HANS_FONT_STYLE + '</head>', 1)
     s = add_watch_script(s)
+    s = add_lang_script(s)
     notice = NOTICE.replace('{zh}', html_lib.escape(zh_route, quote=True))
     if '<main id="main-content">' in s:
         s = s.replace('<main id="main-content">', '<main id="main-content">' + notice, 1)

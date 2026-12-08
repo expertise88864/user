@@ -514,9 +514,10 @@
       clearTimeout(searchTimer);
       if (!q) { applyFilter('__all__'); return; }
       setActive('__search__');
-      if (DN.isHans && DN.isHans() && !window.DNHans && DN.loadHans) {
-        // Search again once the converter is here (see searchArticleCatalog).
-        DN.loadHans().then(function () {
+      if (DN.isHans && DN.isHans() && !window.DNHans && DN.ensureLangBundle) {
+        // Search again once the converter is here (see searchArticleCatalog);
+        // the language bundle that loads it may still be on its way.
+        DN.ensureLangBundle().then(function () { return DN.loadHans(); }).then(function () {
           if (DN.normalizeSearchText(searchInput.value).slice(0, 120) === q) search(searchInput.value);
         }).catch(function () {});
       }

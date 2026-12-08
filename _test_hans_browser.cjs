@@ -68,6 +68,8 @@ module.exports = async function checkHansChoice(browser) {
     await page.waitForURL(u => u.pathname === ARTICLE);
     await page.waitForLoadState('load');
     assert.equal(new URL(page.url()).pathname, ARTICLE, 'same-site navigation must not be redirected');
+    assert.equal(new URL(page.url()).hash, '#overview', 'the notice link keeps the reader\'s place');
+    assert.equal(await page.evaluate(() => localStorage.getItem('dn_lang_choice')), 'zh');
     rows.push('stored hans choice');
   });
 
@@ -122,6 +124,20 @@ module.exports = async function checkHansChoice(browser) {
     assert.ok((await notice.textContent()).startsWith('本页由繁体中文版自动转换'));
     assert.equal(await page.locator('#dn-hans-notice-hant').textContent(), '閱讀繁體中文原文');
     rows.push('exam client view');
+  });
+  // The notice's link on an exam chapter section reopens it in zh-Hant there.
+  await withContext(browser, {}, () => { localStorage.setItem('dn_lang_choice', 'hans'); }, async page => {
+    await page.goto(ORIGIN + '/exam/fitz-15#bm-structure', { waitUntil: 'load' });
+    await page.waitForFunction(() => document.documentElement.lang === 'zh-Hans' && window.DN && window.DN.langReady === true);
+    await page.locator('#dn-hans-notice-hant').waitFor();
+    await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.locator('#dn-hans-notice-hant').click()]);
+    await langReady(page);
+    assert.notEqual(await page.locator('html').getAttribute('lang'), 'zh-Hans');
+    const url = new URL(page.url());
+    assert.equal(url.pathname + url.hash, '/exam/fitz-15#bm-structure');
+    assert.equal(await page.locator('#dn-hans-notice').count(), 0);
+    assert.equal(await page.evaluate(() => localStorage.getItem('dn_lang_choice')), 'zh');
+    rows.push('exam notice link keeps the section');
   });
   // The concept index matches the converted names, also for a query in the URL
   // that ran before the converter arrived.
@@ -236,23 +252,42 @@ module.exports = async function checkHansChoice(browser) {
     await page.goto(ORIGIN + '/zh-hans/blog/psoriasis-overview', { waitUntil: 'load' });
     await page.waitForFunction(() => window.DNHansWatch && window.DNHansWatch.mo === null, null, { timeout: 15000 });
     assert.equal(await page.evaluate(() => window.DNHansWatch.q.length), 0);
+    // The menu stays inert rather than treating the mirror as a zh-Hant page.
+    assert.equal(await page.locator('#langToggle').isDisabled(), true);
     rows.push('recorder released when the language bundle fails');
   });
-  // Cmd-K opened before blog-lang.min.js arrives: Enter still stays on the mirror.
+  // Mirror pages run blog-lang.min.js before the page scripts: while it is on
+  // its way the menu is disabled and Cmd-K is not set up, so neither can act
+  // on the mirror as on a zh-Hant page; once it arrives, the menu works and
+  // Cmd-K's Enter stays on the mirror, without waiting for DN.langReady.
   await withContext(browser, {}, null, async page => {
-    await page.route('**/blog/blog-lang.min.js*', async route => {
-      await new Promise(resolve => setTimeout(resolve, 2500));
-      await route.fallback();
-    });
-    await page.goto(ORIGIN + '/zh-hans/about', { waitUntil: 'load' });
-    await page.waitForFunction(() => window.DN && typeof window.DN.openSearch === 'function' && !window.DN.hansHref);
+    let release;
+    const held = new Promise(resolve => { release = resolve; });
+    await page.route('**/blog/blog-lang.min.js*', async route => { await held; await route.fallback(); });
+    await page.goto(ORIGIN + '/zh-hans/about', { waitUntil: 'commit' });
+    await page.waitForFunction(() => window.DN && typeof window.DN.isHans === 'function');
+    await page.waitForTimeout(300);
+    assert.equal(await page.evaluate(() => typeof window.DN.openSearch), 'undefined');
+    assert.equal(await page.evaluate(() => typeof window.DN.hansHref), 'undefined');
+    assert.equal(await page.locator('#langToggle').isDisabled(), true);
+    release();
+    await page.waitForFunction(() => typeof window.DN.openSearch === 'function');
+    assert.equal(await page.locator('#langToggle').isDisabled(), false);
+    assert.equal(await page.evaluate(() => document.querySelectorAll('script[src*="blog-lang.min.js"]').length), 1);
     await page.evaluate(() => window.DN.openSearch());
     await page.locator('#dn-cmdk-input').fill('glossary');
     await page.locator('#dn-cmdk-results .row').first().waitFor();
-    await langReady(page);
     await page.locator('#dn-cmdk-input').press('Enter');
     await page.waitForURL(u => u.pathname === '/zh-hans/glossary');
-    rows.push('Cmd-K before the language bundle stays on mirror');
+    rows.push('mirror language bundle before page scripts; Cmd-K stays on mirror');
+  });
+  // The menu's EN choice right after the page becomes usable opens /en.
+  await withContext(browser, {}, null, async page => {
+    await page.goto(ORIGIN + '/zh-hans/about', { waitUntil: 'domcontentloaded' });
+    await page.locator('#langToggle:not([disabled])').waitFor();
+    await page.locator('#langToggle').selectOption('en');
+    await page.waitForURL(u => u.pathname === '/en/about');
+    rows.push('early EN choice on the mirror');
   });
   // The mobile bar is left out on About, also on its mirror.
   await withContext(browser, { viewport: { width: 390, height: 844 } }, null, async page => {
@@ -265,13 +300,19 @@ module.exports = async function checkHansChoice(browser) {
     rows.push('no mobile bar on the About mirror');
   });
 
-  // 7. The article hub on the mirror finds an article by its Simplified name.
+  // 7. The article hub on the mirror finds an article by its Simplified name,
+  // also when the query is typed before the converter arrives.
   await withContext(browser, {}, null, async page => {
-    await page.goto(ORIGIN + '/zh-hans/blog', { waitUntil: 'load' });
-    await langReady(page);
+    let release;
+    const held = new Promise(resolve => { release = resolve; });
+    await page.route('**/assets/hans/hans.bundle.js*', async route => { await held; await route.fallback(); });
+    await page.goto(ORIGIN + '/zh-hans/blog', { waitUntil: 'domcontentloaded' });
     const input = page.locator('#dn-search-input');
     await input.waitFor({ state: 'visible' });
     await input.fill('银屑病');
+    await page.waitForTimeout(300);
+    assert.equal(await page.evaluate(() => !!window.DNHans), false);
+    release();
     await page.locator('a.article-list-item[href*="psoriasis-overview"]').first().waitFor({ state: 'visible' });
     rows.push('hub search in Simplified');
   });

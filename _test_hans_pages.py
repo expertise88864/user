@@ -43,9 +43,11 @@ class FinishPageTests(unittest.TestCase):
         '<script type="application/ld+json">{"@id":"https://chendermatologist.com/blog/psoriasis-overview#article",'
         '"author":{"@id":"https://chendermatologist.com/about#physician"},'
         '"isPartOf":{"@id":"https://chendermatologist.com/#website"},"inLanguage":"zh-Hant-TW"}</script>'
-        '</head><body><select><option value="zh">中文</option><option value="en">EN</option></select>'
+        '</head><body><select id="langToggle" class="lang-select"><option value="zh">中文</option><option value="en">EN</option></select>'
         '<main id="main-content"><a href="/blog/psoriasis-overview#faq">a</a>'
-        '<a href="/exam/ch1">exam</a><a href="https://example.com/">ext</a></main></body></html>'
+        '<a href="/exam/ch1">exam</a><a href="https://example.com/">ext</a></main>'
+        '<script src="/blog/blog-shared.min.js?v=202601010000" defer></script>'
+        '<script src="/assets/inline/dn-init.js?v=202601010000" defer></script></body></html>'
     )
 
     def setUp(self) -> None:
@@ -72,6 +74,17 @@ class FinishPageTests(unittest.TestCase):
         self.assertIn('<option value="hans" selected>简体</option>', self.out)
         self.assertIn('id="dn-hans-notice-hant" href="/blog/psoriasis-overview" lang="zh-Hant"', self.out)
         self.assertEqual(self.out.count('id="dn-hans-notice"'), 1)
+
+    def test_language_bundle_follows_the_shared_runtime(self) -> None:
+        # blog-lang.js runs before DN.initBlog (dn-init.js), with the same
+        # asset version; the menu waits for it, disabled.
+        self.assertIn('<script src="/blog/blog-shared.min.js?v=202601010000" defer></script>'
+                      '<script src="/blog/blog-lang.min.js?v=202601010000" defer></script>'
+                      '<script src="/assets/inline/dn-init.js', self.out)
+        self.assertIn('<select id="langToggle" disabled class="lang-select">', self.out)
+        bare = gen.finish_page(self.PAGE.replace('/blog/blog-shared.min.js', '/blog/other.js'), '/blog/psoriasis-overview')
+        self.assertNotIn('blog-lang', bare)
+        self.assertNotIn('disabled', bare)
 
     def test_watch_script_runs_before_every_page_script(self) -> None:
         first = re.search(r'<script\b[^>]*\bsrc="([^"]+)"', self.out)
@@ -162,6 +175,10 @@ class GeneratedOutputTests(unittest.TestCase):
             self.assertIn('id="dn-hans-notice"', text, page.name)
             first = re.search(r'<script\b[^>]*\bsrc="([^"]+)"', text)
             self.assertEqual(first.group(1), '/assets/hans/hans-watch.js', page.name)
+            shared = re.search(r'<script src="/blog/blog-shared\.min\.js\?v=(\d+)" defer></script>', text)
+            if shared:
+                lang = f'<script src="/blog/blog-lang.min.js?v={shared.group(1)}" defer></script>'
+                self.assertTrue(text.startswith(lang, shared.end()), page.name)
 
 
 if __name__ == '__main__':
