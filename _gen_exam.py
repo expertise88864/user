@@ -1300,7 +1300,12 @@ def en_notes(n: int, note: str) -> tuple[str, set[str], int]:
             done[0] += 1
         return rec
 
-    return _exam_en.render_notes(note, translate), pending, done[0]
+    return EN_REF_GAP.sub(r"\1 ", _exam_en.render_notes(note, translate)), pending, done[0]
+
+
+# The zh notes run a page reference straight into the next sentence (no spaces in
+# Chinese); in English a word or highlighted fact after it needs a space.
+EN_REF_GAP = re.compile(r'(<span class="ex-ref[^"]*">[^<]*</span>)(?=[A-Za-z0-9(]|<(?:mark|strong|em)\b)')
 
 
 def mark_pending_sections(rendered: str, pending: set[str]) -> str:
