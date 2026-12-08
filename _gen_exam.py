@@ -892,7 +892,9 @@ def expand_hits(fragment: str, chapter: int, on_page: set[str]) -> str:
             year = qid.split("-")[0]
             href = f"#q-{qid}" if qid in on_page else f"/exam/year-{year}#q-{qid}"
             links.append(f'<a href="{href}">{esc(qid)}</a>')
-        return f'<span class="ex-hit">考過 {len(ids)} 題：{"、".join(links)}</span>'
+        plural = "" if len(ids) == 1 else "s"
+        return (f'<span class="ex-hit">{T(f"考過 {len(ids)} 題：", f"Tested in {len(ids)} question{plural}: ")}'
+                f'{T("、", ", ").join(links)}</span>')
     out = re.sub(r"\{\{hit:([0-9,\- ]+)\}\}", repl, fragment)
     if "{{" in out:
         raise SystemExit(f"fitz-{chapter} notes: unexpanded placeholder")
@@ -1218,6 +1220,12 @@ NOTES_TOOLS = (
     '<span class="ex-legend-trap">紅框</span>＝易錯陷阱'
     '<strong class="ex-n">粗體數字</strong>＝門檻值</span></div>'
 )
+NOTES_TOOLS_EN = (
+    '<div class="ex-notes-tools">'
+    '<span class="ex-legend"><mark class="ex-key">Highlighted</mark> = tested (question numbers follow)'
+    '<span class="ex-legend-trap">Red box</span> = common trap'
+    '<strong class="ex-n">Bold numbers</strong> = cut-off values</span></div>'
+)
 
 
 # Filled and unhidden by exam.js (reading coverage of this chapter's notes);
@@ -1273,15 +1281,60 @@ def chapter_page(shell, data, chapter: dict, qs: list[dict]) -> str:
                 toc=toc_html(note, len(qs), concepts=n_concepts), card=card)
 
 
+def en_notes(n: int, note: str) -> tuple[str, set[str], int]:
+    """(notes with every current translation applied, pending section ids, translated
+    section count). A pending section (zh changed since translation, or not translated
+    yet) keeps its Chinese text; chapter_page_en marks it."""
+    import _exam_en
+
+    unit = f"notes/fitz-{n}"
+    pending: set[str] = set()
+    done = [0]
+
+    def translate(sid: str, runs: list[str]) -> list[str]:
+        rec, status = EN_OVERLAY[0].get(unit, sid, runs)
+        if status in ("stale", "missing"):
+            EN_PENDING[unit].add(sid)
+            pending.add(sid)
+        elif status == "en":
+            done[0] += 1
+        return rec
+
+    return _exam_en.render_notes(note, translate), pending, done[0]
+
+
+def mark_pending_sections(rendered: str, pending: set[str]) -> str:
+    """Pending note sections: Chinese runs tagged lang="zh-Hant", a pending note under the heading."""
+    def repl(m: re.Match) -> str:
+        if m.group(1) not in pending:
+            return m.group(0)
+        sec = zh_spans(m.group(0))
+        return re.sub(r"(</h2>)", lambda h: h.group(1) + EN_PENDING_NOTE, sec, count=1)
+    return re.sub(r'<section class="ex-note" id="([a-z0-9-]+)"[^>]*>.*?</section>', repl, rendered, flags=re.S)
+
+
 def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
-    """English chapter page: the questions in English, the notes still on the zh page
-    (user decision 2026-12-07); noindex while the chapter has untranslated notes."""
+    """English chapter page: the questions and the translated study notes in English
+    (notes batches, user decision 2026-12-07). A chapter whose notes are not translated
+    at all points to the zh notes; a section edited in zh since translation shows the
+    Chinese, marked. noindex while any section of the chapter is untranslated."""
     n = chapter["chapter"]
     years = Counter(q["year"] for q in qs)
     note = data["notes"].get(n)
     explained = sum(1 for q in qs if q["id"] in data["explanations"])
     zh_path = f"/exam/fitz-{n}"
+    on_page = {q["id"] for q in qs}
+    pending: set[str] = set()
+    note_en = None
     if note:
+        note_en, pending, done = en_notes(n, note)
+        if not done:
+            note_en = None
+    if note_en:
+        rendered = add_note_weights(wrap_tables(expand_marks(expand_hits(note_en, n, on_page), on_page)))
+        notes_html = (f'<section class="ex-notes" aria-labelledby="notes-h"><h2 id="notes-h" class="ex-h2">Study notes</h2>'
+                      f'{NOTES_TOOLS_EN}{READING_STATUS}{mark_pending_sections(rendered, pending)}</section>')
+    elif note:
         notes_html = ('<section class="ex-notes"><h2 class="ex-h2">Study notes</h2><p class="ex-pending">'
                       "This chapter's study notes have not been translated yet; read them in the "
                       f'<a href="{zh_path}#notes-h" lang="zh-Hant">中文版</a> (Chinese).</p></section>')
@@ -1295,7 +1348,8 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
         f'<p class="ex-meta">Textbook pp. {chapter["pageStart"]}–{chapter["pageEnd"]} · '
         + (f'{len(qs)} questions ({explained} with explanations)</p><p class="ex-meta">{esc(year_text)}</p>' if qs
            else "not tested in ROC years 101–115</p>")
-        + f'{NOTICE}{links_html(data["links"].get(n))}{notes_html}'
+        + f'{NOTICE}{links_html(data["links"].get(n))}'
+        + (toc_html(note_en, len(qs), mobile=True) if note_en else "") + notes_html
         + (f'<section aria-labelledby="qs-h"><h2 id="qs-h" class="ex-h2">Questions</h2>{mode_bar()}'
            + "".join(question_html(q, data, current_chapter=n) for q in qs) + "</section>" if qs else "")
     )
@@ -1306,7 +1360,8 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
     card = (f"fitz-{n}", {})
     return page(shell, path=zh_path, title=fit_title(title), description=desc, og_title=title,
                 crumbs=[(f"Ch.{n}", zh_path)], jsonld_type="WebPage", body=body, page_kind="chapter",
-                card=card, noindex=bool(note))
+                toc=toc_html(note_en, len(qs)) if note_en else "", card=card,
+                noindex=bool(note) and (note_en is None or bool(pending)))
 
 
 def year_page(shell, data, year: int, qs: list[dict]) -> str:
@@ -4014,7 +4069,10 @@ def main(argv: list[str] | None = None) -> int:
         for path in root.iterdir():
             if path.is_file() and path.name not in expected:
                 path.unlink()
-    pending = {unit: len(keys) for unit, keys in EN_PENDING.items() if keys}
+    pending = {unit: len(keys) for unit, keys in EN_PENDING.items() if keys and not unit.startswith("notes/")}
+    note_units = [keys for unit, keys in EN_PENDING.items() if keys and unit.startswith("notes/")]
+    if note_units:
+        pending["notes"] = f"{sum(map(len, note_units))} sections in {len(note_units)} chapters"
     print(f"wrote {len(files)} exam files and {len(en_files)} English exam files"
           + (f"; English pending: {pending} (python _exam_en.py report --list)" if pending else ""))
     return 0

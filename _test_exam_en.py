@@ -149,13 +149,80 @@ class PendingRenderTest(unittest.TestCase):
         self.assertEqual({"pending", "expl_pending", "tm_pending"} & set(row), {"tm_pending"})
 
 
+class NotesTest(unittest.TestCase):
+    """Chapter notes: text runs between block tags are the translation unit."""
+
+    def setUp(self):
+        import _gen_exam
+        self.g = _gen_exam
+        self.lang = list(_gen_exam.LANG)
+        self.overlay = list(_gen_exam.EN_OVERLAY)
+        _gen_exam.LANG[0] = "en"
+        _gen_exam.EN_PENDING.clear()
+
+    def tearDown(self):
+        self.g.LANG[:] = self.lang
+        self.g.EN_OVERLAY[:] = self.overlay
+        self.g.EN_PENDING.clear()
+
+    def test_runs_put_every_chapter_back_together_exactly(self):
+        chapters = _exam_en.note_chapters()
+        self.assertGreater(len(chapters), 200)
+        for n, frag in chapters.items():
+            self.assertEqual(_exam_en.render_notes(frag, lambda sid, runs: runs), frag, n)
+            runs = [r for rs in _exam_en.note_sections(frag).values() for r in rs]
+            # Runs never hold a block tag: translators cannot touch the structure.
+            self.assertFalse(any(_exam_en.NOTE_BLOCK.search(r) for r in runs), n)
+
+    def test_partly_translated_chapter(self):
+        g = self.g
+        n, frag = min(_exam_en.note_chapters().items(), key=lambda kv: len(kv[1]))
+        sections = _exam_en.note_sections(frag)
+        done, todo = list(sections)[:2]
+        zh = _exam_en.leaves(sections[done])
+        ov = _exam_en.Overlay()
+        ov._cache[f"notes/fitz-{n}"] = {done: {"_src": _exam_en.src_hash(zh), **{p: f"English run {p}" for p in zh}}}
+        g.EN_OVERLAY[0] = ov
+        html, pending, count = g.en_notes(n, frag)
+        self.assertEqual((count, done in pending, todo in pending), (1, False, True))
+        self.assertEqual(g.EN_PENDING[f"notes/fitz-{n}"], pending)
+        marked = g.mark_pending_sections(g.add_note_weights(html), pending)
+        sec = dict(re.findall(r'<section class="ex-note" id="([a-z0-9-]+)"[^>]*>(.*?)</section>', marked, re.S))
+        self.assertFalse(CJK.search(sec[done]), sec[done][:200])
+        self.assertNotIn("ex-en-pending", sec[done])
+        self.assertRegex(sec[todo], r"^\s*<h2>.*?</h2>" + re.escape(g.EN_PENDING_NOTE))
+        assert_zh_marked(self, sec[todo])
+        self.assertEqual(marked.count("ex-en-pending"), len(pending))
+
+    def test_notes_values_must_be_html_text(self):
+        zh = {"0": "年齡 &lt;40 歲"}
+        en = {"_src": _exam_en.src_hash(zh), "0": "age <40 years"}
+        self.assertEqual(_exam_en.entry_problems("s", zh, en), [])
+        self.assertTrue(_exam_en.entry_problems("s", zh, en, html_text=True))
+        en["0"] = "age &lt;40 years"
+        self.assertEqual(_exam_en.entry_problems("s", zh, en, html_text=True), [])
+
+    def test_question_hits_are_english(self):
+        self.assertEqual(self.g.expand_hits("{{hit:101-01}}", 1, {"101-01"}),
+                         '<span class="ex-hit">Tested in 1 question: <a href="#q-101-01">101-01</a></span>')
+
+
+def notes_noindex(units, n: int) -> bool:
+    """An English chapter page with notes is noindex until every section is translated."""
+    unit = f"notes/fitz-{n}"
+    ov = _exam_en.load_overlay(unit)
+    status = [_exam_en.apply(r, ov.get(k))[1] for k, r in units[unit].items()]
+    return "en" not in status or any(s in ("stale", "missing") for s in status)
+
+
 class PagesTest(unittest.TestCase):
     def test_every_zh_page_except_concepts_has_an_english_page(self):
         zh = {p.name for p in (ROOT / "exam").glob("*.html") if not p.name.startswith("concepts")}
         self.assertEqual(zh, {p.name for p in EN.glob("*.html")})
 
     def test_english_pages_point_at_the_zh_page(self):
-        notes = {int(p.stem.split("-")[1]) for p in (ROOT / "data" / "exam" / "notes").glob("fitz-*.frag")}
+        units = _exam_en.units()
+        notes = {int(u.split("-")[1]) for u in units if u.startswith("notes/")}
         for page in sorted(EN.glob("*.html")):
             html = page.read_text(encoding="utf-8")
             zh_path = "/exam" if page.stem == "index" else f"/exam/{page.stem}"
@@ -168,7 +235,8 @@ class PagesTest(unittest.TestCase):
                 self.assertFalse(CJK.search(title), title)
                 robots = re.search(r'<meta name="robots" content="([^"]*)"', html).group(1)
                 m = re.fullmatch(r"fitz-(\d+)", page.stem)
-                self.assertEqual("noindex" in robots, bool(m and int(m.group(1)) in notes))
+                self.assertEqual("noindex" in robots,
+                                 bool(m and int(m.group(1)) in notes and notes_noindex(units, int(m.group(1)))))
                 # Exam links stay inside the English section, except the Chinese-only concepts.
                 for href in re.findall(r'href="(/exam[^"#?]*)', html):
                     self.assertTrue(href.startswith("/exam/concepts") or href == zh_path, href)

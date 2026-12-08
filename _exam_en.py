@@ -20,6 +20,8 @@ Subcommands (all stdlib):
                                               `_src` must come back unchanged from extract and still match
                                               the zh text (an edit since extraction is refused, not stamped)
     report                                    count translated / stale / missing per unit
+Units: questions, explanations, mock, slide_cards, slide_patterns, timemachine and
+notes/fitz-<n> (one per chapter; records are note sections, paths are text-run indices).
     check                                     validate overlays (no CJK, paths, numbers, Latin terms)
 """
 from __future__ import annotations
@@ -48,6 +50,49 @@ def _load(name: str):
     return json.loads((DATA / f"{name}.json").read_text(encoding="utf-8"))
 
 
+# ── chapter notes ───────────────────────────────────────────────────────────
+# data/exam/notes/fitz-<n>.frag is trusted HTML: <section class="ex-note" id=...>
+# blocks of headings, lists, tables and asides. Each section is one record of unit
+# "notes/fitz-<n>" (overlay data/exam/en/notes/fitz-<n>.json). The record is the
+# list of the section's text runs: what lies between two block-level tags, inline
+# markup (strong, span, mark, em, br) included. Translators only ever see runs, so
+# the block structure (tables, lists, section ids) always comes from the zh file.
+NOTES = DATA / "notes"
+NOTE_SECTION = re.compile(r'(<section class="ex-note" id="([a-z0-9-]+)">)(.*?)(</section>)', re.S)
+NOTE_BLOCK = re.compile(r"(</?(?:section|h[1-6]|p|ul|ol|li|table|thead|tbody|tfoot|tr|th|td|aside|div|"
+                        r"blockquote|dl|dt|dd|figure|figcaption|caption|details|summary)\b[^<>]*>)")
+
+
+def note_runs(inner: str) -> tuple[list[str], list[str]]:
+    """(runs, block tags) of a section body; join_runs() puts them back together."""
+    parts = NOTE_BLOCK.split(inner)
+    return parts[0::2], parts[1::2]
+
+
+def join_runs(runs: list[str], blocks: list[str]) -> str:
+    out = [runs[0]]
+    for b, r in zip(blocks, runs[1:]):
+        out += [b, r]
+    return "".join(out)
+
+
+def note_chapters() -> dict[int, str]:
+    return {int(p.stem.split("-")[1]): p.read_text(encoding="utf-8") for p in sorted(NOTES.glob("fitz-*.frag"))}
+
+
+def note_sections(frag: str) -> dict[str, list[str]]:
+    """{section id: runs} of one chapter's notes."""
+    return {m.group(2): note_runs(m.group(3))[0] for m in NOTE_SECTION.finditer(frag)}
+
+
+def render_notes(frag: str, translate) -> str:
+    """The notes with each section body rebuilt from translate(section id, runs) -> runs."""
+    def repl(m: re.Match) -> str:
+        runs, blocks = note_runs(m.group(3))
+        return m.group(1) + join_runs(translate(m.group(2), runs), blocks) + m.group(4)
+    return NOTE_SECTION.sub(repl, frag)
+
+
 def units() -> dict[str, dict[str, dict]]:
     """Every translatable unit: {unit: {record key: zh record}}."""
     mock = _load("mock")
@@ -61,6 +106,7 @@ def units() -> dict[str, dict[str, dict]]:
         "slide_patterns": {**{"pattern:" + p["id"]: p for p in pats["patterns"]},
                            **{"table:" + t["id"]: t for t in pats["tables"]}},
         "timemachine": _load("timemachine"),
+        **{f"notes/fitz-{n}": note_sections(frag) for n, frag in note_chapters().items()},
     }
 
 
@@ -146,7 +192,8 @@ TAG = re.compile(r"</?[A-Za-z][^<>]*>|\[/?i\]")
 # digits in the zh text must survive. ROC years stay ROC years.
 
 
-def entry_problems(key: str, zh: dict[str, str], en: dict) -> list[str]:
+def entry_problems(key: str, zh: dict[str, str], en: dict, *, html_text: bool = False) -> list[str]:
+    """Problems of one translated record; html_text: its values are HTML (notes), not plain text."""
     out = []
     if en.get("_src") != src_hash(zh):
         return []  # stale entries are reported, not validated
@@ -169,6 +216,8 @@ def entry_problems(key: str, zh: dict[str, str], en: dict) -> list[str]:
             out.append(f"{key} {p}: Latin terms lost {lost[:6]}")
         if sorted(TAG.findall(z)) != sorted(TAG.findall(e)):
             out.append(f"{key} {p}: markup differs")
+        if html_text and re.search(r"[<>]|&(?![a-zA-Z]+;|#\d+;)", TAG.sub("", e)):
+            out.append(f"{key} {p}: bare < > or & (write &lt; &gt; &amp;)")
     extra = sorted(set(en) - set(zh) - {"_src"})
     if extra:
         out.append(f"{key}: unknown paths {extra[:4]}")
@@ -235,7 +284,7 @@ def cmd_merge(args) -> int:
         bad += b
     order = list(recs)
     ov = {k: ov[k] for k in order if k in ov}
-    EN.mkdir(parents=True, exist_ok=True)
+    (EN / f"{args.unit}.json").parent.mkdir(parents=True, exist_ok=True)
     (EN / f"{args.unit}.json").write_text(json.dumps(ov, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"merged {n} records into data/exam/en/{args.unit}.json")
     for b in bad:
@@ -257,8 +306,21 @@ def status_counts() -> dict[str, dict[str, int]]:
 
 
 def cmd_report(args) -> int:
+    notes = {"en": 0, "stale": 0, "missing": 0}
+    started = []  # chapters with at least one translated section
     for unit, c in status_counts().items():
+        if unit.startswith("notes/"):
+            for k in notes:
+                notes[k] += c[k]
+            if c["en"]:
+                started.append(f"{unit[6:]}" + (f" ({c['stale']} stale, {c['missing']} missing)"
+                                                if c["stale"] or c["missing"] else ""))
+            continue
         print(f"{unit:15s} translated {c['en']:4d}  stale {c['stale']:4d}  missing {c['missing']:4d}")
+    print(f"{'notes':15s} translated {notes['en']:4d}  stale {notes['stale']:4d}  missing {notes['missing']:4d}"
+          f"  (sections; {len(started)} chapters started)")
+    if started:
+        print("  chapters: " + ", ".join(started))
     if args.list:
         for unit, recs in units().items():
             ov = load_overlay(unit)
@@ -278,7 +340,8 @@ def problems() -> list[str]:
             if k not in all_units[unit]:
                 out.append(f"{unit} {k}: record no longer exists")
                 continue
-            out.extend(f"{unit} {p}" for p in entry_problems(k, leaves(all_units[unit][k]), en))
+            out.extend(f"{unit} {p}" for p in entry_problems(k, leaves(all_units[unit][k]), en,
+                                                              html_text=unit.startswith("notes/")))
     return out
 
 

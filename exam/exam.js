@@ -1271,12 +1271,13 @@
     var rec = first ? onPage(first) : freshRecord('');  // what the status line shows
 
     var line = el('span', 'ex-reading-text');
-    var reset = el('button', 'ex-reading-reset', '重設本章閱讀紀錄');
+    var reset = el('button', 'ex-reading-reset', L('重設本章閱讀紀錄', 'Reset reading record for this chapter'));
     reset.type = 'button';
     status.appendChild(line);
     status.appendChild(reset);
     function render() {
-      var text = '本章重點：第 ' + (rec.r + 1) + ' 輪，已讀 ' + rec.pct + '%' + (rec.r >= 1 ? '（已讀完 ' + rec.r + ' 次）' : '');
+      var text = L('本章重點：第 ' + (rec.r + 1) + ' 輪，已讀 ' + rec.pct + '%' + (rec.r >= 1 ? '（已讀完 ' + rec.r + ' 次）' : ''),
+        'Chapter notes: round ' + (rec.r + 1) + ', ' + rec.pct + '% read' + (rec.r >= 1 ? ' (finished ' + rec.r + (rec.r === 1 ? ' time)' : ' times)') : ''));
       if (line.textContent !== text) line.textContent = text;
     }
     render();
@@ -1323,7 +1324,7 @@
       rec = base;
       render();
       if (finished || changedRound) resetTimers();
-      if (finished) showToast('本章重點第 ' + rec.r + ' 輪讀完 ✓');
+      if (finished) showToast(L('本章重點第 ' + rec.r + ' 輪讀完 ✓', 'Chapter notes round ' + rec.r + ' finished ✓'));
     }
 
     var active = [], timer = null, last = 0;
@@ -1387,7 +1388,7 @@
 
     reset.addEventListener('click', function () {
       var ok = false;
-      try { ok = window.confirm('重設本章的閱讀次數與進度？作答紀錄不受影響。'); } catch (e) { ok = false; }
+      try { ok = window.confirm(L('重設本章的閱讀次數與進度？作答紀錄不受影響。', 'Reset the reading rounds and progress for this chapter? Your answers are not affected.')); } catch (e) { ok = false; }
       if (!ok) return;
       // A new generation, so tabs that still hold older reads cannot revive them.
       var fresh = freshRecord(newGeneration());
