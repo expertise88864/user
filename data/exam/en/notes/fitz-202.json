@@ -1,7 +1,7 @@
 {
  "preop-history": {
   "_src": "fa1f1224fd18",
-  "1": "1. Preoperative Assessment",
+  "1": "1. Preoperative Assessment (history)",
   "3": "Preoperative assessment includes a complete medical, surgical, medication, allergy and social history and a physical examination, aiming to identify in advance factors that may increase intraoperative and postoperative complications.<span class=\"ex-ref\">p.3706</span>",
   "6": "Hypertension: may increase the risk of intraoperative and postoperative bleeding; uncontrolled diabetes: may lead to delayed wound healing and increased infection risk.<span class=\"ex-ref\">p.3706</span>",
   "8": "Inherited bleeding disorders may require supplementation of clotting factors.",
@@ -51,7 +51,7 @@
  },
  "ied": {
   "_src": "a73b29535a32",
-  "1": "3. Implantable Electronic Devices",
+  "1": "3. Implantable Electronic Devices (and hemostasis methods)",
   "4": "IEDs: cardiac/gastric pacemakers, ICDs, cochlear implants, deep brain/vagal/phrenic nerve/spinal cord/bone stimulators. <strong>Electromagnetic interference (EMI)</strong> from energy devices such as electrocautery has been reported to cause IED malfunction; always ask before surgery.<span class=\"ex-ref\">p.3707</span>",
   "10": "Method",
   "12": "Principle",
@@ -70,7 +70,7 @@
  },
  "medications": {
   "_src": "4ab7a2968cd5",
-  "1": "4. Medications &amp; Social History",
+  "1": "4. Medications &amp; Social History (incl. anticoagulants)",
   "3": "Anticoagulants",
   "6": "Ask about warfarin, <strong>clopidogrel</strong>, aspirin, <strong>dipyridamole</strong> and novel oral anticoagulants (dabigatran, rivaroxaban, apixaban).<span class=\"ex-ref\">p.3708</span>",
   "8": "Previously stopped routinely before surgery; but recent dermatologic surgery studies suggest that <mark data-q=\"109-36,110-26\">continuation (including NOACs) rarely leads to serious adverse outcomes</mark>.",
