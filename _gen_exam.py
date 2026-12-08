@@ -864,19 +864,35 @@ def links_html(links: dict | None) -> str:
 NOTE_SECTION = re.compile(r'<section class="ex-note" id="([a-z0-9-]+)">(.*?)</section>', re.S)
 
 
-def add_note_weights(rendered: str) -> str:
+def section_weight(inner: str) -> int:
+    text = html.unescape(re.sub(r"<[^>]+>", "", inner))
+    return max(1, len(re.sub(r"\s+", "", text)))
+
+
+def add_note_weights(rendered: str, weights: dict[str, int] | None = None) -> str:
     """Add data-w="<weight>" to every rendered note section's start tag.
 
     The weight is the number of non-whitespace characters of the section's
     visible text (at least 1); exam.js uses it to size the time a section must
     stay on screen and to weigh each section in the chapter's reading coverage.
-    Done on the rendered HTML, so the .frag sources stay untouched.
+    Done on the rendered HTML, so the .frag sources stay untouched. `weights`
+    (section id -> weight) overrides the computed value: English pages pass the
+    zh page's weights, because both languages share one reading record per chapter.
     """
     def repl(m: re.Match) -> str:
-        text = html.unescape(re.sub(r"<[^>]+>", "", m.group(2)))
-        weight = max(1, len(re.sub(r"\s+", "", text)))
+        weight = (weights or {}).get(m.group(1)) or section_weight(m.group(2))
         return f'<section class="ex-note" id="{m.group(1)}" data-w="{weight}">{m.group(2)}</section>'
     return NOTE_SECTION.sub(repl, rendered)
+
+
+def zh_note_weights(note: str, chapter: int, on_page: set[str]) -> dict[str, int]:
+    """Section weights exactly as the zh chapter page computes them."""
+    prev, LANG[0] = LANG[0], "zh"
+    try:
+        rendered = wrap_tables(expand_marks(expand_hits(note, chapter, on_page), on_page))
+    finally:
+        LANG[0] = prev
+    return {m.group(1): section_weight(m.group(2)) for m in NOTE_SECTION.finditer(rendered)}
 
 
 def wrap_tables(fragment: str) -> str:
@@ -890,7 +906,7 @@ def expand_hits(fragment: str, chapter: int, on_page: set[str]) -> str:
         links = []
         for qid in ids:
             year = qid.split("-")[0]
-            href = f"#q-{qid}" if qid in on_page else f"/exam/year-{year}#q-{qid}"
+            href = f"#q-{qid}" if qid in on_page else f"{ep(f'/exam/year-{year}')}#q-{qid}"
             links.append(f'<a href="{href}">{esc(qid)}</a>')
         plural = "" if len(ids) == 1 else "s"
         return (f'<span class="ex-hit">{T(f"考過 {len(ids)} 題：", f"Tested in {len(ids)} question{plural}: ")}'
@@ -1320,9 +1336,10 @@ def mark_pending_sections(rendered: str, pending: set[str]) -> str:
 
 def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
     """English chapter page: the questions and the translated study notes in English
-    (notes batches, user decision 2026-12-07). A chapter whose notes are not translated
-    at all points to the zh notes; a section edited in zh since translation shows the
-    Chinese, marked. noindex while any section of the chapter is untranslated."""
+    (notes batches, user decision 2026-12-07). A section not translated yet, or edited
+    in zh since translation, shows the Chinese, marked; this holds for every section of a
+    chapter not translated at all, so its anchors and outline stay. noindex while any
+    section of the chapter is untranslated."""
     n = chapter["chapter"]
     years = Counter(q["year"] for q in qs)
     note = data["notes"].get(n)
@@ -1332,17 +1349,11 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
     pending: set[str] = set()
     note_en = None
     if note:
-        note_en, pending, done = en_notes(n, note)
-        if not done:
-            note_en = None
-    if note_en:
-        rendered = add_note_weights(wrap_tables(expand_marks(expand_hits(note_en, n, on_page), on_page)))
+        note_en, pending, _done = en_notes(n, note)
+        rendered = add_note_weights(wrap_tables(expand_marks(expand_hits(note_en, n, on_page), on_page)),
+                                    zh_note_weights(note, n, on_page))
         notes_html = (f'<section class="ex-notes" aria-labelledby="notes-h"><h2 id="notes-h" class="ex-h2">Study notes</h2>'
                       f'{NOTES_TOOLS_EN}{READING_STATUS}{mark_pending_sections(rendered, pending)}</section>')
-    elif note:
-        notes_html = ('<section class="ex-notes"><h2 class="ex-h2">Study notes</h2><p class="ex-pending">'
-                      "This chapter's study notes have not been translated yet; read them in the "
-                      f'<a href="{zh_path}#notes-h" lang="zh-Hant">中文版</a> (Chinese).</p></section>')
     else:
         notes_html = ('<section class="ex-notes"><h2 class="ex-h2">Study notes</h2>'
                       '<p class="ex-pending">Notes for this chapter have not been written yet.</p></section>')
@@ -1354,7 +1365,7 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
         + (f'{len(qs)} questions ({explained} with explanations)</p><p class="ex-meta">{esc(year_text)}</p>' if qs
            else "not tested in ROC years 101–115</p>")
         + f'{NOTICE}{links_html(data["links"].get(n))}'
-        + (toc_html(note_en, len(qs), mobile=True) if note_en else "") + notes_html
+        + (zh_spans(toc_html(note_en, len(qs), mobile=True)) if note_en else "") + notes_html
         + (f'<section aria-labelledby="qs-h"><h2 id="qs-h" class="ex-h2">Questions</h2>{mode_bar()}'
            + "".join(question_html(q, data, current_chapter=n) for q in qs) + "</section>" if qs else "")
     )
@@ -1365,8 +1376,8 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
     card = (f"fitz-{n}", {})
     return page(shell, path=zh_path, title=fit_title(title), description=desc, og_title=title,
                 crumbs=[(f"Ch.{n}", zh_path)], jsonld_type="WebPage", body=body, page_kind="chapter",
-                toc=toc_html(note_en, len(qs)) if note_en else "", card=card,
-                noindex=bool(note) and (note_en is None or bool(pending)))
+                toc=zh_spans(toc_html(note_en, len(qs))) if note_en else "", card=card,
+                noindex=bool(pending))
 
 
 def year_page(shell, data, year: int, qs: list[dict]) -> str:

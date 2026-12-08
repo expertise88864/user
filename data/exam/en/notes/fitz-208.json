@@ -89,7 +89,7 @@
   "44": "Penetration depth: UVB (about 300 nm) reaches up to only a few tenths of a mm; infrared up to several mm.<span class=\"ex-ref\">p.3826</span>",
   "46": "However, at wavelengths &gt;about <strong class=\"ex-n\">1100 nm</strong>, the trend of penetration depth increasing with wavelength <strong>reverses</strong>, because of absorption by water in the skin.<span class=\"ex-ref\">p.3826</span>",
   "48": "At-a-glance: <mark data-q=\"110-29,115-30\">in general, within the visible spectrum, <strong>the longer the wavelength, the deeper the penetration</strong></mark>; <mark data-q=\"110-29\"><strong>the larger the spot size, the deeper the penetration and the less the scattering</strong></mark>.<span class=\"ex-ref\">p.3820</span>",
-  "51": "<strong>Common pitfall</strong>Deflection of light by small molecules within tissue after it passes through the stratum corneum is called scattering. Even at perpendicular incidence about 5% reflection occurs at the stratum corneum, so eye protection is still required even with perfect technique. The trend of penetration depth increasing with wavelength reverses above about 1100 nm, because of absorption by water in the skin.<span class=\"ex-ref\">p.3825–3826</span>"
+  "51": "<strong>Common pitfall</strong>Deflection of light by small molecules within tissue after it passes through the stratum corneum is called scattering. Even at perpendicular incidence about 5% reflection occurs at the stratum corneum, so eye protection is still required even with perfect technique. The trend of penetration depth increasing with wavelength reverses from about 1100 nm upward, because of absorption by water in the skin.<span class=\"ex-ref\">p.3825–3826</span>"
  },
  "effects": {
   "_src": "1fcf0a041a73",

@@ -492,7 +492,548 @@ body.ex-quiz .ex-q.ex-hide{display:none}
 <style id="dn-nav-critical">.dn-nav{display:flex;align-items:center;gap:6px;flex-shrink:0;margin-left:auto}.dn-nav-link{display:inline-flex;align-items:center;padding:6px 12px;border-radius:9999px;font-size:12.5px;font-weight:600;color:var(--teal-deep,#4d6358);text-decoration:none;white-space:nowrap}.dn-nav-link:hover{background:var(--mint-soft,#eaf6f3);color:#0e7c86}.dn-nav .dn-nav-divider{width:1px;height:20px;background:var(--border,#dcd5c8);margin:0 4px}.dn-nav-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9999px;color:var(--teal-deep,#4d6358);background:transparent;border:0;cursor:pointer;font-size:15px;line-height:1;padding:0}.dn-nav-icon:hover{background:var(--mint-soft,#eaf6f3)}.dn-nav-icon::after{display:none}.dn-nav .lang-select{margin:0 0 0 6px;padding:6px 22px 6px 10px;min-height:32px;font-size:11.5px}.dn-nav-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:9999px;color:var(--teal-deep,#4d6358);background:transparent;border:0;cursor:pointer;flex-shrink:0;margin-left:auto}@media(max-width:899px){header.dn-nav-expanded{z-index:70}.dn-nav{display:none;position:fixed;top:64px;right:0;left:0;background:var(--bg,#faf7f2);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;flex-direction:column;align-items:stretch;padding:14px 18px;border-bottom:1px solid var(--border,#dcd5c8);gap:2px}.dn-nav.open,.dn-nav.dn-nav-open{display:flex}.dn-nav-link{min-height:44px;padding:11px 14px;font-size:14px;border-radius:10px;justify-content:flex-start}.dn-nav-icon{width:auto;min-height:44px;height:auto;padding:11px 14px;border-radius:10px;justify-content:flex-start;gap:10px;font-size:14px}.dn-nav-icon::after{display:inline;content:attr(aria-label)!important;white-space:nowrap;font-size:14px;font-weight:600}.dn-nav .dn-nav-divider{display:none}.dn-nav .lang-select{min-height:44px;flex-shrink:0}.dn-nav-burger{display:inline-flex}}</style></head><body class="font-sans antialiased text-ink-900"><a href="#main-content" class="skip-to-main" data-zh="跳至主要內容" data-en="Skip to main content">Skip to main content</a><header class="sticky top-0 z-40 backdrop-blur border-b" style="background:rgba(250,247,242,.92); border-color:var(--border)"><div class="max-w-6xl mx-auto px-5 sm:px-8"><div class="h-16 flex items-center justify-between gap-3"><a href="/en" class="flex items-center gap-3 min-w-0 flex-shrink-0"><img src="/icon.svg" alt="ChenDermatologist" class="w-9 h-9 rounded-lg flex-shrink-0" width="36" height="36" fetchpriority="high" loading="eager" decoding="async"><div class="min-w-0 leading-tight"><div class="font-display font-semibold text-[16px] sm:text-[18px] teal-text">ChenDermatologist</div><div class="text-[10.5px] sm:text-[11.5px] text-ink-500 mt-0.5 truncate" data-zh="陳翊嘉醫師 · 皮膚科衛教筆記" data-en="Dr. Chen Yi-Jia · Dermatology Notes">Dr. Chen Yi-Jia · Dermatology Notes</div></div></a><nav class="dn-nav" aria-label="主導覽"><a href="/en/blog" class="dn-nav-link" data-zh="衛教文章" data-en="Articles">Articles</a><a href="/en/exam" class="dn-nav-link" data-zh="皮膚科專科考試" data-en="Board Exam">Board Exam</a><a href="/en/about" class="dn-nav-link" data-zh="關於我" data-en="About">About</a><span class="dn-nav-divider" aria-hidden="true"></span><button type="button" id="dn-nav-search" class="dn-nav-icon" aria-label="搜尋" title="搜尋文章 (Cmd/Ctrl + K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button><button type="button" id="dn-nav-theme" class="dn-nav-icon" aria-label="切換暗色模式" title="切換亮 / 暗">🌙</button><select id="langToggle" class="lang-select" aria-label="Language" title="語言切換"><option value="zh">中文</option><option value="en">EN</option></select></nav><button type="button" id="dn-nav-burger" class="dn-nav-burger" aria-label="開啟選單" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button></div></div></header>
 <style>          @media (max-width:899px){   @keyframes dnNavSlide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}    #dn-nav-search::after{content:'搜尋'} #dn-nav-theme::after{content:'切換暗色'}  #langToggle{align-self:flex-start;margin-top:4px} } body.dn-en #dn-nav-search::after{content:'Search'} body.dn-en #dn-nav-theme::after{content:'Theme'}</style>
 <script src="/assets/inline/nav-burger.js?v=202611252330" defer></script>
-<main id="main-content" class="ex-main" data-exam-page="chapter" data-exam-data="/en/exam/exam-data.json?v=6dfe7baf29"><div id="dn-en-banner" class="ex-en-banner">English translation of the Chinese study notes; the <a href="/exam/fitz-153" id="dn-en-banner-zh" lang="zh-Hant">中文版</a> is authoritative. Translated for convenience and not yet reviewed by the author.</div><div class="max-w-3xl mx-auto px-5 sm:px-8 pt-12 sm:pt-14 pb-16"><nav class="crumbs" aria-label="Breadcrumb"><a href="/en">Home</a><span class="ex-sep" aria-hidden="true">/</span><a href="/en/exam">Board Exam</a><span class="ex-sep" aria-hidden="true">/</span><span>Ch.153</span></nav><p class="ex-kicker">Fitzpatrick 9e · Part 23 Bacterial Diseases</p><h1 class="ex-h1">Ch.153 Necrotizing Fasciitis, Necrotizing Cellulitis, and Myonecrosis</h1><p class="ex-meta">Textbook pp. 2770–2781 · not tested in ROC years 101–115 · <span class="ex-updated">Last updated: <time datetime="2026-10-28">2026-10-28</time></span></p><section class="ex-links" aria-labelledby="links-h"><h2 id="links-h" class="ex-h2 ex-h2-sm">Images and further reading</h2><p class="ex-meta">Textbook figures are copyrighted; see clinical and pathology photos on these sites (external, opens in a new tab).</p><div class="ex-links-group"><p class="ex-links-name">DermNet (clinical photos and disease overviews)</p><ul><li><a href="https://dermnetnz.org/topics/necrotising-fasciitis" target="_blank" rel="noopener noreferrer">Necrotising fasciitis</a></li><li><a href="https://dermnetnz.org/topics/fournier-gangrene" target="_blank" rel="noopener noreferrer">Fournier gangrene</a></li><li><a href="https://dermnetnz.org/topics/vibrio-vulnificus" target="_blank" rel="noopener noreferrer">Vibrio vulnificus</a></li><li><a href="https://dermnetnz.org/topics/cellulitis" target="_blank" rel="noopener noreferrer">Cellulitis</a></li><li><a href="https://dermnetnz.org/topics/erysipelas" target="_blank" rel="noopener noreferrer">Erysipelas</a></li><li><a href="https://dermnetnz.org/topics/pyoderma-gangrenosum" target="_blank" rel="noopener noreferrer">Pyoderma gangrenosum</a></li></ul></div><div class="ex-links-group"><p class="ex-links-name">PathologyOutlines (pathology images)</p><ul><li><a href="https://www.pathologyoutlines.com/topic/softtissuenecrotizingfasciitis.html" target="_blank" rel="noopener noreferrer">Necrotizing fasciitis</a></li><li><a href="https://www.pathologyoutlines.com/topic/penscrotumfournier.html" target="_blank" rel="noopener noreferrer">Fournier gangrene</a></li><li><a href="https://www.pathologyoutlines.com/topic/skinnontumorpyodermagangrenosum.html" target="_blank" rel="noopener noreferrer">Pyoderma gangrenosum</a></li></ul></div></section><section class="ex-notes"><h2 class="ex-h2">Study notes</h2><p class="ex-pending">This chapter's study notes have not been translated yet; read them in the <a href="/exam/fitz-153#notes-h" lang="zh-Hant">中文版</a> (Chinese).</p></section></div></main><style> .mag-foot-top{ max-width:1440px; margin:0 auto; display:grid; grid-template-columns:1.4fr 2fr; gap:clamp(32px,5vw,80px); padding-bottom:48px; border-bottom:0.5px solid rgba(247,243,236,.16); }          .mag-foot-disclaimer{ max-width:1440px; margin:32px auto 0; display:grid; grid-template-columns:120px 1fr; gap:24px; padding:24px 0; border-bottom:0.5px solid rgba(247,243,236,.16); } .mag-disc-tag{ font-family:Inter,ui-monospace,monospace; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:rgba(247,243,236,.5); padding-top:4px; } .mag-foot-disclaimer p{ margin:0; font-size:13px; line-height:1.7; color:rgba(247,243,236,.78); } .mag-foot-bot{ max-width:1440px; margin:24px auto 0; display:flex; justify-content:space-between; align-items:center; gap:16px; font-family:Inter,ui-monospace,monospace; font-size:11px; letter-spacing:.1em; color:rgba(247,243,236,.55); flex-wrap:wrap; } @media (max-width:980px){ .mag-foot-top{ grid-template-columns:1fr; } .mag-foot-disclaimer{ grid-template-columns:1fr; }  } @media (max-width:560px){  }</style>
+<main id="main-content" class="ex-main" data-exam-page="chapter" data-exam-data="/en/exam/exam-data.json?v=6dfe7baf29"><div id="dn-en-banner" class="ex-en-banner">English translation of the Chinese study notes; the <a href="/exam/fitz-153" id="dn-en-banner-zh" lang="zh-Hant">中文版</a> is authoritative. Translated for convenience and not yet reviewed by the author.</div><div class="ex-layout"><details class="ex-toc ex-toc-side" open><summary>Chapter outline</summary><nav aria-label="Chapter outline"><ol><li><a href="#overview" title="1. Overview &amp; Classification（總論與分類）" aria-label="1. Overview &amp; Classification（總論與分類）">1. Overview &amp; Classification</a></li><li><a href="#nf-def-epi" title="2. Necrotizing Fasciitis: Definition &amp; Epidemiology（壞死性筋膜炎：定義與流行病學）" aria-label="2. Necrotizing Fasciitis: Definition &amp; Epidemiology（壞死性筋膜炎：定義與流行病學）">2. Necrotizing Fasciitis: Definition &amp; Epidemiology</a></li><li><a href="#nf-etiology" title="3. Etiology, Microbiology &amp; Pathogenesis（病因、微生物與致病機轉）" aria-label="3. Etiology, Microbiology &amp; Pathogenesis（病因、微生物與致病機轉）">3. Etiology, Microbiology &amp; Pathogenesis</a></li><li><a href="#nf-clinical" title="4. Clinical Features of NF（臨床表現）" aria-label="4. Clinical Features of NF（臨床表現）">4. Clinical Features of NF</a></li><li><a href="#nf-subtypes" title="5. Subtypes of NF（分型）" aria-label="5. Subtypes of NF（分型）">5. Subtypes of NF</a></li><li><a href="#nf-diagnosis" title="6. Diagnosis of NF（診斷）" aria-label="6. Diagnosis of NF（診斷）">6. Diagnosis of NF</a></li><li><a href="#nf-histo" title="7. Histopathology（病理，McKee 補充）" aria-label="7. Histopathology（病理，McKee 補充）">7. Histopathology</a></li><li><a href="#nf-ddx" title="8. Differential Diagnosis of NF（鑑別診斷）" aria-label="8. Differential Diagnosis of NF（鑑別診斷）">8. Differential Diagnosis of NF</a></li><li><a href="#nf-prognosis" title="9. Clinical Course &amp; Prognosis of NF（病程與預後）" aria-label="9. Clinical Course &amp; Prognosis of NF（病程與預後）">9. Clinical Course &amp; Prognosis of NF</a></li><li><a href="#nf-management" title="10. Management of NF（治療）" aria-label="10. Management of NF（治療）">10. Management of NF</a></li><li><a href="#necrotizing-cellulitis" title="11. Gangrenous or Necrotizing Cellulitis（壞疽性／壞死性蜂窩組織炎）" aria-label="11. Gangrenous or Necrotizing Cellulitis（壞疽性／壞死性蜂窩組織炎）">11. Gangrenous or Necrotizing Cellulitis</a></li><li><a href="#myonecrosis" title="12. Myonecrosis Overview（肌壞死總論）" aria-label="12. Myonecrosis Overview（肌壞死總論）">12. Myonecrosis Overview</a></li><li><a href="#pyomyositis" title="13. Pyomyositis（化膿性肌炎）" aria-label="13. Pyomyositis（化膿性肌炎）">13. Pyomyositis</a></li><li><a href="#gas-gangrene" title="14. Clostridial Gas Gangrene（梭菌性氣性壞疽／肌壞死）" aria-label="14. Clostridial Gas Gangrene（梭菌性氣性壞疽／肌壞死）">14. Clostridial Gas Gangrene</a></li><li><a href="#discrepancies" title="15. Fitzpatrick vs McKee（兩書說法差異）" aria-label="15. Fitzpatrick vs McKee（兩書說法差異）">15. Fitzpatrick vs McKee</a></li></ol></nav></details><div class="ex-content"><nav class="crumbs" aria-label="Breadcrumb"><a href="/en">Home</a><span class="ex-sep" aria-hidden="true">/</span><a href="/en/exam">Board Exam</a><span class="ex-sep" aria-hidden="true">/</span><span>Ch.153</span></nav><p class="ex-kicker">Fitzpatrick 9e · Part 23 Bacterial Diseases</p><h1 class="ex-h1">Ch.153 Necrotizing Fasciitis, Necrotizing Cellulitis, and Myonecrosis</h1><p class="ex-meta">Textbook pp. 2770–2781 · not tested in ROC years 101–115 · <span class="ex-updated">Last updated: <time datetime="2026-10-28">2026-10-28</time></span></p><section class="ex-links" aria-labelledby="links-h"><h2 id="links-h" class="ex-h2 ex-h2-sm">Images and further reading</h2><p class="ex-meta">Textbook figures are copyrighted; see clinical and pathology photos on these sites (external, opens in a new tab).</p><div class="ex-links-group"><p class="ex-links-name">DermNet (clinical photos and disease overviews)</p><ul><li><a href="https://dermnetnz.org/topics/necrotising-fasciitis" target="_blank" rel="noopener noreferrer">Necrotising fasciitis</a></li><li><a href="https://dermnetnz.org/topics/fournier-gangrene" target="_blank" rel="noopener noreferrer">Fournier gangrene</a></li><li><a href="https://dermnetnz.org/topics/vibrio-vulnificus" target="_blank" rel="noopener noreferrer">Vibrio vulnificus</a></li><li><a href="https://dermnetnz.org/topics/cellulitis" target="_blank" rel="noopener noreferrer">Cellulitis</a></li><li><a href="https://dermnetnz.org/topics/erysipelas" target="_blank" rel="noopener noreferrer">Erysipelas</a></li><li><a href="https://dermnetnz.org/topics/pyoderma-gangrenosum" target="_blank" rel="noopener noreferrer">Pyoderma gangrenosum</a></li></ul></div><div class="ex-links-group"><p class="ex-links-name">PathologyOutlines (pathology images)</p><ul><li><a href="https://www.pathologyoutlines.com/topic/softtissuenecrotizingfasciitis.html" target="_blank" rel="noopener noreferrer">Necrotizing fasciitis</a></li><li><a href="https://www.pathologyoutlines.com/topic/penscrotumfournier.html" target="_blank" rel="noopener noreferrer">Fournier gangrene</a></li><li><a href="https://www.pathologyoutlines.com/topic/skinnontumorpyodermagangrenosum.html" target="_blank" rel="noopener noreferrer">Pyoderma gangrenosum</a></li></ul></div></section><details class="ex-toc ex-toc-mobile"><summary>Chapter outline</summary><nav aria-label="Chapter outline (expandable)"><ol><li><a href="#overview" title="1. Overview &amp; Classification（總論與分類）" aria-label="1. Overview &amp; Classification（總論與分類）">1. Overview &amp; Classification</a></li><li><a href="#nf-def-epi" title="2. Necrotizing Fasciitis: Definition &amp; Epidemiology（壞死性筋膜炎：定義與流行病學）" aria-label="2. Necrotizing Fasciitis: Definition &amp; Epidemiology（壞死性筋膜炎：定義與流行病學）">2. Necrotizing Fasciitis: Definition &amp; Epidemiology</a></li><li><a href="#nf-etiology" title="3. Etiology, Microbiology &amp; Pathogenesis（病因、微生物與致病機轉）" aria-label="3. Etiology, Microbiology &amp; Pathogenesis（病因、微生物與致病機轉）">3. Etiology, Microbiology &amp; Pathogenesis</a></li><li><a href="#nf-clinical" title="4. Clinical Features of NF（臨床表現）" aria-label="4. Clinical Features of NF（臨床表現）">4. Clinical Features of NF</a></li><li><a href="#nf-subtypes" title="5. Subtypes of NF（分型）" aria-label="5. Subtypes of NF（分型）">5. Subtypes of NF</a></li><li><a href="#nf-diagnosis" title="6. Diagnosis of NF（診斷）" aria-label="6. Diagnosis of NF（診斷）">6. Diagnosis of NF</a></li><li><a href="#nf-histo" title="7. Histopathology（病理，McKee 補充）" aria-label="7. Histopathology（病理，McKee 補充）">7. Histopathology</a></li><li><a href="#nf-ddx" title="8. Differential Diagnosis of NF（鑑別診斷）" aria-label="8. Differential Diagnosis of NF（鑑別診斷）">8. Differential Diagnosis of NF</a></li><li><a href="#nf-prognosis" title="9. Clinical Course &amp; Prognosis of NF（病程與預後）" aria-label="9. Clinical Course &amp; Prognosis of NF（病程與預後）">9. Clinical Course &amp; Prognosis of NF</a></li><li><a href="#nf-management" title="10. Management of NF（治療）" aria-label="10. Management of NF（治療）">10. Management of NF</a></li><li><a href="#necrotizing-cellulitis" title="11. Gangrenous or Necrotizing Cellulitis（壞疽性／壞死性蜂窩組織炎）" aria-label="11. Gangrenous or Necrotizing Cellulitis（壞疽性／壞死性蜂窩組織炎）">11. Gangrenous or Necrotizing Cellulitis</a></li><li><a href="#myonecrosis" title="12. Myonecrosis Overview（肌壞死總論）" aria-label="12. Myonecrosis Overview（肌壞死總論）">12. Myonecrosis Overview</a></li><li><a href="#pyomyositis" title="13. Pyomyositis（化膿性肌炎）" aria-label="13. Pyomyositis（化膿性肌炎）">13. Pyomyositis</a></li><li><a href="#gas-gangrene" title="14. Clostridial Gas Gangrene（梭菌性氣性壞疽／肌壞死）" aria-label="14. Clostridial Gas Gangrene（梭菌性氣性壞疽／肌壞死）">14. Clostridial Gas Gangrene</a></li><li><a href="#discrepancies" title="15. Fitzpatrick vs McKee（兩書說法差異）" aria-label="15. Fitzpatrick vs McKee（兩書說法差異）">15. Fitzpatrick vs McKee</a></li></ol></nav></details><section class="ex-notes" aria-labelledby="notes-h"><h2 id="notes-h" class="ex-h2">Study notes</h2><div class="ex-notes-tools"><span class="ex-legend"><mark class="ex-key">Highlighted</mark> = tested (question numbers follow)<span class="ex-legend-trap">Red box</span> = common trap<strong class="ex-n">Bold numbers</strong> = cut-off values</span></div><p class="ex-reading" id="ex-reading" hidden></p><section class="ex-note" id="overview" data-w="831">
+<h2><span lang="zh-Hant">1. Overview &amp; Classification（總論與分類）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<p><span lang="zh-Hant">本章討論皮膚、軟組織、筋膜與肌肉的 necrotizing、gangrenous 與 purulent bacterial infections，大致依</span><strong><span lang="zh-Hant">感染與壞死的解剖深度</span></strong><span lang="zh-Hant">區分；但三者在表現、病程與治療上有</span><strong><span lang="zh-Hant">明顯重疊</span></strong>。<span class="ex-ref">p.2770</span></p>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Depth of necrosis（壞死深度）</span></th><th scope="col"><span lang="zh-Hant">Entity（疾病）</span></th></tr></thead>
+<tbody>
+<tr><td><span lang="zh-Hant">Skin（皮膚）</span></td><td>Gangrenous cellulitis</td></tr>
+<tr><td><span lang="zh-Hant">Fascia（筋膜）</span></td><td>Necrotizing fasciitis</td></tr>
+<tr><td><span lang="zh-Hant">Muscle（肌肉）</span></td><td><span lang="zh-Hant">Pyomyositis（另含 clostridial gas gangrene，見 Myonecrosis 段，p.2777）</span></td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">At-a-glance，p.2770。</p>
+<ul>
+<li><span lang="zh-Hant">部分現行文獻把這些感染（以及 necrotizing fungal infections）合稱為 </span><strong>necrotizing soft-tissue infections（NSTI）</strong><span lang="zh-Hant">；此名詞</span><strong><span lang="zh-Hant">尚未被廣泛接受</span></strong><span lang="zh-Hant">，本章仍分開描述各疾病，並指出此較廣泛的命名將來</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">成為主流。</span><span class="ex-ref">p.2770</span></li>
+<li><span lang="zh-Hant">較新文獻把 NF 列為數種 NSTI 之一，因其行為、診斷、處置相近，且若未及時介入預後都差。</span><span class="ex-ref">p.2770</span></li>
+</ul>
+<h3><span lang="zh-Hant">Historical perspectives（歷史）</span></h3>
+<ul>
+<li><span lang="zh-Hant">Hippocrates（西元前 5 世紀）已描述初始症狀。</span><span class="ex-ref">p.2770</span></li>
+<li><strong>1871</strong><span lang="zh-Hant">：Joseph Jones（美國南軍外科醫師）命名為「hospital gangrene」。</span></li>
+<li><strong>1918</strong><span lang="zh-Hant">：Pfanner 診斷 necrotizing beta-hemolytic streptococcal infection，提出 </span><strong>necrotizing erysipelas</strong>。</li>
+<li><strong>1924</strong><span lang="zh-Hant">：case series 以「streptococcal gangrene」描述皮膚與皮下組織的壞死性感染。</span></li>
+<li><strong>1951–1952</strong><span lang="zh-Hant">：Wilson 提出 </span><strong>necrotizing fasciitis</strong><span lang="zh-Hant"> 一詞，涵蓋沿筋膜面擴散的 gas-forming 與 non–gas-forming 壞死性軟組織感染。</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="nf-def-epi" data-w="572">
+<h2><span lang="zh-Hant">2. Necrotizing Fasciitis: Definition &amp; Epidemiology（壞死性筋膜炎：定義與流行病學）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<p><strong>Necrotizing fasciitis（NF）</strong>：<strong>rare</strong><span lang="zh-Hant">、快速進展的皮膚與皮下軟組織感染，往下侵犯並沿 </span><strong>fascial plane</strong><span lang="zh-Hant"> 快速擴散；特徵為進行性壞死，若未及時診斷與處置則死亡率高。</span><span class="ex-ref">p.2770</span></p>
+<ul>
+<li><span lang="zh-Hant">目前 NF 的流行病學資料有限。</span><span class="ex-ref">p.2770</span></li>
+<li><span lang="zh-Hant">美國 Nationwide Inpatient Sample（Psoinos 等，2013）：1998–2010 年共 </span><strong class="ex-n">56,527</strong><span lang="zh-Hant"> 次 NSTI 住院，平均每年 </span><strong class="ex-n">3800–5800</strong><span lang="zh-Hant"> 次；incidence 在 </span><strong>2004</strong><span lang="zh-Hant"> 年達高峰，2004–2010 年下降。</span></li>
+<li><span lang="zh-Hant">相反地，Texas 研究（Oud &amp; Watkins，2015）顯示 NF 住院上升：2001–2002 年 </span><strong class="ex-n">59</strong><span lang="zh-Hant"> → 2009–2010 年 </span><strong class="ex-n">76</strong> cases per 1 million patient-years。</li>
+<li><span lang="zh-Hant">兒童資料有限；一個小型研究顯示 2010–2015 年全球兒童 NF prevalence 為 </span><strong class="ex-n">0.8</strong> per 1 million patient-years。</li>
+<li><span lang="zh-Hant">美國 2003–2013 年共 </span><strong class="ex-n">9871</strong><span lang="zh-Hant"> 例 NF 死亡，約 </span><strong class="ex-n">4.8</strong><span lang="zh-Hant"> deaths per 1 million patient-years；black、Hispanic、Native American 死亡較 white 高，Asian American 較低。</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="nf-etiology" data-w="3088">
+<h2><span lang="zh-Hant">3. Etiology, Microbiology &amp; Pathogenesis（病因、微生物與致病機轉）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<h3><span lang="zh-Hant">Portal of entry（入侵途徑）</span></h3>
+<ul>
+<li><span lang="zh-Hant">NF 與其他 NSTI </span><strong><span lang="zh-Hant">大多為 community acquired</span></strong><span lang="zh-Hant">，細菌經皮膚破口進入。</span><span class="ex-ref">p.2770</span></li>
+<li><span lang="zh-Hant">過去手術部位可為入口，但病原</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">經由割傷、擦傷或輕微外傷處進入，例如 bug bites、animal bites、IV drug users 的注射部位。</span><span class="ex-ref">p.2771</span></li>
+<li><span lang="zh-Hant">熱帶地區有許多蛇咬後發生 NF 的病例，以 </span><em>Naja atra</em><span lang="zh-Hant"> snake 發生率特別高。</span></li>
+<li><span lang="zh-Hant">少數病人始終找不到入口；部分病例歸因於先前的 nonpenetrating trauma（如 bruise）。</span></li>
+</ul>
+<h3><span lang="zh-Hant">Pathogenesis（機轉）</span></h3>
+<ul>
+<li><span lang="zh-Hant">細菌進入皮膚後迅速往下侵犯並沿筋膜擴散；細菌釋放的 </span><strong>enzymes</strong><span lang="zh-Hant"> 造成組織分解，協助快速進展。</span><span class="ex-ref">p.2771</span></li>
+<li>NF <strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">侵犯下方肌肉，但</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">只沿肌肉上方的 </span><strong>superficial fascia</strong><span lang="zh-Hant"> 擴散，而無明顯肌肉侵犯。</span></li>
+</ul>
+<h3><span lang="zh-Hant">Risk factors（危險因子）</span></h3>
+<ul>
+<li><span lang="zh-Hant">部分病例發生於原本健康者，但</span><strong><span lang="zh-Hant">多數</span></strong><span lang="zh-Hant">病人有易感共病。</span><span class="ex-ref">p.2771</span></li>
+<li><span lang="zh-Hant">共病：diabetes、cardiovascular disease、IV drug abuse、peripheral vascular disease、venous stasis、vascular insufficiency、obesity、smoking、alcohol abuse、cirrhosis、malignancy、corticosteroid use、chronic kidney disease。</span></li>
+<li><span lang="zh-Hant">其中 </span><strong><span lang="zh-Hant">cardiovascular disease 與 diabetes</span></strong><span lang="zh-Hant"> 被認為風險最高。</span></li>
+<li><span lang="zh-Hant">Postpartum 或 postabortion 病人可在子宮或先前 episiotomy 部位發生 NF。</span></li>
+</ul>
+<h3><span lang="zh-Hant">Microbiology（微生物）</span></h3>
+<ul>
+<li><span lang="zh-Hant">成人 NF </span><strong><span lang="zh-Hant">常為 polymicrobial</span></strong><span lang="zh-Hant">，許多病例可分離出</span><strong><span lang="zh-Hant">最多 5 種</span></strong><span lang="zh-Hant">病原。</span><span class="ex-ref">p.2771</span></li>
+<li><span lang="zh-Hant">Polymicrobial 比例特別高的 4 種情境：(a) bowel-associated（perianal abscesses、penetrating abdominal trauma、bowel surgery）；(b) decubitus ulcers；(c) IV drug users；(d) 由 genital sites 擴散。</span></li>
+<li><span lang="zh-Hant">兒童 monomicrobial infection 的比例高於成人。</span></li>
+<li><span lang="zh-Hant">Community-acquired NSTI 最常見菌種：</span><strong><em>Streptococcus pyogenes</em></strong>。</li>
+<li><span lang="zh-Hant">Hospital-acquired 最常見：</span><strong><em>Staphylococcus aureus</em></strong><span lang="zh-Hant">，其次 </span><em>Escherichia coli</em><span lang="zh-Hant"> 與 </span><em>Pseudomonas</em> spp.。</li>
+<li><span lang="zh-Hant">Diabetes 病人：</span><em>Klebsiella pneumoniae</em><span lang="zh-Hant"> 造成的壞死性感染被描述的頻率增加。</span></li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Group（分類）</span></th><th scope="col"><span lang="zh-Hant">Organisms isolated in NF（分離菌種）</span></th></tr></thead>
+<tbody>
+<tr><td>Gram positive</td><td><em>Bacillus</em> spp.、coagulase-negative <em>Staphylococcus</em>、<em>Enterococcus</em> spp.、group B <em>Streptococcus</em>、group D <em>Streptococcus</em>、non-A, non-B, non-D <em>Streptococcus</em>、<em>Staphylococcus aureus</em>、<em>Streptococcus milleri</em> group、<em>Streptococcus pneumoniae</em>、<em>Streptococcus pyogenes</em>、viridans streptococci</td></tr>
+<tr><td>Gram negative</td><td><em>Acinetobacter</em> spp.、<em>Aeromonas</em> spp.、<em>Eikenella corrodens</em>、<em>Enterobacter cloacae</em>、<em>Escherichia coli</em>、<em>Haemophilus influenzae</em>、<em>Klebsiella</em> spp.、<em>Morganella</em> spp.、<em>Proteus</em> spp.、<em>Pseudomonas</em> spp.、<em>Salmonella</em> group B factors 4 and 5、<em>Serratia marcescens</em>、<em>Stenotrophomonas maltophilia</em>、<em>Vibrio</em> spp.</td></tr>
+<tr><td>Anaerobic bacteria</td><td>Anaerobic gram-negative rods、<em>Bacteroides</em> spp.、<em>Citrobacter freundii</em>、<em>Clostridium</em> spp.、<em>Fusobacterium necrophorum</em>、<em>Lactobacillus</em> spp.、<em>Peptostreptococcus</em> spp.、<em>Prevotella</em> spp.、<em>Propionibacterium acnes</em></td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">Table 153-1，p.2771（Bacterial subspecies isolated in patients presenting with necrotizing fasciitis）。</p>
+<h3><span lang="zh-Hant">McKee 補充</span></h3>
+<ul>
+<li><span lang="zh-Hant">NF 可發生於手術後（e.g. esthetic liposuction、cesarean section、laparoscopic appendicectomy、皮膚病灶切除，甚至 cardiac catheterization）、輕微外傷、看似微不足道的抓傷、慢性傷口，甚至</span><strong><span lang="zh-Hant">看似完整的皮膚</span></strong>。<span class="ex-ref ex-ref-mckee">McKee p.864–865</span></li>
+<li><span lang="zh-Hant">主要發生於 middle-aged，兒童也</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">受影響；diabetes mellitus、chronic alcoholism、cirrhosis、iatrogenic immunosuppression 特別易感。</span><span class="ex-ref ex-ref-mckee">McKee p.865</span></li>
+<li><span lang="zh-Hant">NF 是 </span><strong>childhood varicella</strong><span lang="zh-Hant"> 公認的併發症。</span></li>
+<li><span lang="zh-Hant">許多報告病例發生在</span><strong><span lang="zh-Hant">肌肉注射 NSAIDs</span></strong><span lang="zh-Hant"> 之後，NSAIDs </span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">掩蓋 NF 的症狀；口服 NSAIDs 也有相關報告。罕見病例發生於 spider bite 後；</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">是 fistulating Crohn disease 的罕見併發症。</span></li>
+<li><span lang="zh-Hant">Group A β-hemolytic streptococci（俗稱 &quot;flesh-eating&quot; bacteria）最早被認為是主要病原，但 NF </span><strong>very often</strong><span lang="zh-Hant"> 為 polymicrobial；</span><strong><span lang="zh-Hant">部分系列中 </span><em>S. aureus</em><span lang="zh-Hant"> 是最常培養出的菌種</span></strong>。<em>S. dysgalactiae</em> subsp. <em>equisimilis</em><span lang="zh-Hant"> 與 group A </span><em>Streptococcus</em><span lang="zh-Hant"> 共有約 </span><strong class="ex-n">70%</strong><span lang="zh-Hant"> genome，是新近被認識的 NF 病原。</span><em>Candida albicans</em><span lang="zh-Hant"> 是極罕見的病因。</span></li>
+<li><strong>Meleney postoperative progressive synergistic gangrene</strong><span lang="zh-Hant">（Meleney gangrene）等同手術創傷後的 polymicrobial NF，臨床上</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">無法與 postsurgical cutaneous amebiasis 區分。</span></li>
+<li><span lang="zh-Hant">Invasive group A streptococcal NF 主要與 </span><strong><span lang="zh-Hant">M types 1 與 3</span></strong><span lang="zh-Hant"> 相關（產生 pyrogenic exotoxin A 和/或 B）；CD44-mediated cell signaling </span><strong><span lang="zh-Hant">促進</span></strong><span lang="zh-Hant">（facilitate）組織侵犯；SpeB 使 cathelicidin LL-37 失活；PMN 招募受損被認為與分解 IL-8 的 ScpC 有關；</span><strong>covRS</strong><span lang="zh-Hant"> two-component system 破壞導致 hypervirulent phenotype；Protein S deficiency </span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">是造成壞死的原因（may be responsible for the necrosis）；</span><em>S. aureus</em> <strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">增強 β-hemolytic streptococcal infection。</span><span class="ex-ref ex-ref-mckee">McKee p.865</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="nf-clinical" data-w="1190">
+<h2><span lang="zh-Hant">4. Clinical Features of NF（臨床表現）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<h3><span lang="zh-Hant">Cutaneous features（皮膚表現）</span></h3>
+<ul>
+<li><span lang="zh-Hant">早期皮膚變化</span><strong><span lang="zh-Hant">可能相當細微</span></strong><span lang="zh-Hant">：erythema、pain、周圍 edema，</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">類似典型 cellulitis。</span><span class="ex-ref">p.2771</span></li>
+<li><span lang="zh-Hant">進展後皮膚表現</span><strong><span lang="zh-Hant">可</span></strong><span lang="zh-Hant">變得更明顯：顏色變化更劇烈（deep erythema 或 violaceous）、bullae，最終皮膚與皮下組織 gangrenous 或 necrotic。</span></li>
+<li>Edema <strong><span lang="zh-Hant">可</span></strong><span lang="zh-Hant">變得更明顯，</span><strong><span lang="zh-Hant">偶爾</span></strong><span lang="zh-Hant">伴隨 subcutaneous emphysema 和/或周圍 firm、</span><strong>woody induration</strong>。</li>
+<li><strong><span lang="zh-Hant">Severe focal pain 可能早於任何可見的皮膚變化</span></strong><span lang="zh-Hant">，疼痛</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">隨病程向外擴散；較晚期時早期侵犯處</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">失去疼痛感，出現進行性 </span><strong>anesthesia</strong>。</li>
+<li><span lang="zh-Hant">約 </span><strong class="ex-n">66%</strong><span lang="zh-Hant"> 病例據報從 </span><strong>lower extremities</strong><span lang="zh-Hant"> 開始，接種後向近端擴散。</span></li>
+</ul>
+<h3><span lang="zh-Hant">Noncutaneous features（全身表現）</span></h3>
+<ul>
+<li><span lang="zh-Hant">症狀常從局部開始，進展時</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">出現嚴重全身症狀；病人</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">在皮膚表現後不久出現 malaise、fever、nausea、vomiting。</span><span class="ex-ref">p.2771–2772</span></li>
+<li><span lang="zh-Hant">最後</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">出現 tachycardia、disorientation、lethargy，進入 septic physiology；許多病人需要 ICU 層級照護。</span><span class="ex-ref">p.2772</span></li>
+</ul>
+<h3><span lang="zh-Hant">McKee 補充</span></h3>
+<ul>
+<li><span lang="zh-Hant">表現可為 fulminant、acute 或 subacute；起初為邊界不清的紅斑，伴壓痛、腫脹、溫度上升，因此 evolving NF 被誤認為 cellulitis 或不重要的傷口感染</span><strong><span lang="zh-Hant">並不少見</span></strong><span lang="zh-Hant">，尤其在典型皮膚壞死尚未出現時。</span><span class="ex-ref ex-ref-mckee">McKee p.865</span></li>
+<li>Established NF：severe pain、indurated edema、skin necrosis、cyanosis、bullae（<strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">為 hemorrhagic，尤其 </span><em>Vibrio</em><span lang="zh-Hant"> spp. 引起者）、crepitation、muscle weakness、malodorous exudates；</span><strong><span lang="zh-Hant">anesthesia 可能是晚期徵象</span></strong>。</li>
+<li><span lang="zh-Hant">病人</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">有 severe sepsis 表現（hypotension、tachycardia、tachypnea、oliguria、mental confusion）；streptococcal NF 的這些表現</span><strong><span lang="zh-Hant">通常</span></strong><span lang="zh-Hant">來自 streptococcal toxic shock syndrome。</span></li>
+<li><span lang="zh-Hant">X 光</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">看到軟組織內氣體，但只見於約 </span><strong class="ex-n">25%</strong><span lang="zh-Hant"> 病例。</span></li>
+<li><span lang="zh-Hant">主要在 extremities，但幾乎任何部位都</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">受侵犯（abdominal wall、chest wall、eyelids/periorbital、head and neck）；新生兒</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">有 periumbilical NF；Waterhouse-Friderichsen syndrome 是潛在併發症。</span></li>
+<li><span lang="zh-Hant">Mortality 報告 </span><strong class="ex-n">3.4%–53%</strong><span lang="zh-Hant">；老年人以及入院後頭 </span><strong class="ex-n">48 hours</strong><span lang="zh-Hant"> 內症狀惡化者死亡率</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">較高。</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="nf-subtypes" data-w="2412">
+<h2><span lang="zh-Hant">5. Subtypes of NF（分型）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<h3><span lang="zh-Hant">Microbiologic subtyping（依微生物分型）</span></h3>
+<ul>
+<li><span lang="zh-Hant">依微生物分型在文獻中</span><strong><span lang="zh-Hant">有爭議、沒有共識</span></strong><span lang="zh-Hant">；多數文獻只分 &quot;monomicrobial&quot; 與 &quot;polymicrobial&quot;，本章作者也偏好此分法。</span><span class="ex-ref">p.2772</span></li>
+<li><span lang="zh-Hant">部分作者提出 4 型（Table 153-2），各型頻率依地區不同。</span></li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Cutaneous variant（亞型）</span></th><th scope="col"><span lang="zh-Hant">Defining features（定義特徵）</span></th></tr></thead>
+<tbody>
+<tr><td>Type I NF</td><td><span lang="zh-Hant">1 種以上 anaerobic species；1 種以上 facultative anaerobic streptococci（</span><em>Streptococcus pyogenes</em><span lang="zh-Hant"> 以外的 streptococci）；aerobic Gram-negative rod 中的 </span><em>Enterobacteriaceae</em></td></tr>
+<tr><td>Type II NF</td><td>Often monomicrobial；hemolytic <em>Streptococcus</em>：group A <em>Streptococcus</em>（<em>S. pyogenes</em>），rarely hemolytic <em>Streptococcus</em><span lang="zh-Hant"> group C 或 group G；± coinfection（或 monoculture）with </span><em>Staphylococcus aureus</em></td></tr>
+<tr><td>Type III NF</td><td><em>Vibrio</em><span lang="zh-Hant"> subspecies；由 fish 或 marine insect 造成的 puncture wound</span></td></tr>
+<tr><td>Type IV NF</td><td>Fungal：candidal NF；very rare</td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">Table 153-2，p.2772（Proposed cutaneous variants of necrotizing fasciitis）。</p>
+<ul>
+<li>Type III（<em>Vibrio</em><span lang="zh-Hant">）在接觸熱帶海水較多的 Asian 與 Australian 族群中頻率增加。</span><span class="ex-ref">p.2772</span></li>
+<li><span lang="zh-Hant">海洋活動較少的族群：多數為 Type I 或 II；</span><strong><span lang="zh-Hant">Type I 約 60%</span></strong>，<strong><span lang="zh-Hant">Type II 約 40%</span></strong>。</li>
+<li><span lang="zh-Hant">更常見的簡化分法：所有 polymicrobial = Type I，所有 monomicrobial = Type II。</span></li>
+<li><span lang="zh-Hant">部分舊文獻描述的 </span><strong>synergistic necrotizing cellulitis</strong><span lang="zh-Hant">：Type I NF 且壞死延伸到肌肉；新文獻已不用，改用 NSTI。</span></li>
+<li><strong>Meleney gangrene</strong><span lang="zh-Hant">：多種細菌協同作用造成的 polymicrobial NF，此名詞也已不再使用。</span></li>
+</ul>
+<h3><span lang="zh-Hant">Cervical and craniofacial NF（頸部與顱顏）</span></h3>
+<ul>
+<li><strong>Very rare</strong><span lang="zh-Hant"> 亞型，好發頭頸部。</span><span class="ex-ref">p.2772</span></li>
+<li><strong><span lang="zh-Hant">Trauma 是最常見的感染來源</span></strong><span lang="zh-Hant">；odontogenic、pharyngeal、tonsillar infections 與 nasal malignancy 也曾被描述。</span></li>
+<li><span lang="zh-Hant">少數研究提出 cervical NF 的臨床分期（未被其他部位 NF 採用）：</span></li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Stage（分期）</span></th><th scope="col"><span lang="zh-Hant">Features（表現）</span></th></tr></thead>
+<tbody>
+<tr><td>Stage 1</td><td>Tenderness、erythema、swelling、heat</td></tr>
+<tr><td>Stage 2</td><td><span lang="zh-Hant">Blistering 與 bullae</span></td></tr>
+<tr><td>Stage 3</td><td>Crepitus、anesthesia、skin necrosis</td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">p.2772。</p>
+<h3><span lang="zh-Hant">Fournier gangrene（福尼爾壞疽）</span></h3>
+<ul>
+<li><span lang="zh-Hant">定義：局限於 </span><strong>genitalia、perineum、anus</strong>，<strong><span lang="zh-Hant">偶爾</span></strong><span lang="zh-Hant">包括下腹部皮膚的 NF。</span><span class="ex-ref">p.2772</span></li>
+<li><span lang="zh-Hant">發病年齡</span><strong><span lang="zh-Hant">通常 50–60 歲</span></strong><span lang="zh-Hant">；多數成人病人有顯著共病，尤其 </span><strong>diabetes mellitus</strong><span lang="zh-Hant"> 或 immunocompromised status。</span></li>
+<li><span lang="zh-Hant">兒童</span><strong><span lang="zh-Hant">罕見</span></strong><span lang="zh-Hant">，兒童病例尤其見於 </span><strong class="ex-n"><span lang="zh-Hant">3 歲</span></strong><span lang="zh-Hant">以前，推測</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">與 diaper dermatitis 引入感染有關。</span><span class="ex-ref">p.2773</span></li>
+<li><span lang="zh-Hant">來源</span><strong><span lang="zh-Hant">通常</span></strong><span lang="zh-Hant">為 retroperitoneal 或 perianal infection、未治療的 perirectal abscess、嚴重 UTI，或生殖器外傷；因擴散機轉，</span><strong><span lang="zh-Hant">幾乎都是 polymicrobial</span></strong><span lang="zh-Hant">（mixed aerobic 與 anaerobic）。也有 fungal Fournier gangrene 的報告。</span></li>
+<li><span lang="zh-Hant">起病可慢可快；初始為生殖器與周圍皮膚的 erythema、edema、pain；初期</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">只有生殖器局部腫脹、幾乎沒有皮膚變化。</span></li>
+<li><span lang="zh-Hant">全身症狀可包括 septic shock 與 </span><strong>urinary retention</strong>。</li>
+<li><strong>CT scan</strong><span lang="zh-Hant"> 可相當快速取得，協助在手術前界定侵犯範圍。</span></li>
+<li><span lang="zh-Hant">治療：</span><strong><span lang="zh-Hant">手術為第一線</span></strong><span lang="zh-Hant">；廣泛 rectal involvement 者</span><strong><span lang="zh-Hant">可考慮 diverting colostomy</span></strong><span lang="zh-Hant">，減少糞便污染並幫助清創後癒合。</span></li>
+</ul>
+<h3><span lang="zh-Hant">McKee 補充（Fournier gangrene）</span></h3>
+<ul>
+<li><span lang="zh-Hant">侵犯男性 penis、scrotum、perineum、abdominal wall，女性 vulva（較少）。</span><span class="ex-ref ex-ref-mckee">McKee p.865</span></li>
+<li><span lang="zh-Hant">Internal pudendal artery 淺支小分支的 </span><strong>obliterative endarteritic process</strong> <strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">扮演關鍵角色；因對 corticosteroids 有反應，</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">被視為 localized vasculitis。</span></li>
+<li><span lang="zh-Hant">除 diabetes mellitus、immunosuppression 外，罕見相關因素有 vasectomy、不衛生的儀式性 circumcision；hypertension、alcoholism、advanced age 也是危險因子。</span></li>
+<li><span lang="zh-Hant">Mortality 約 </span><strong class="ex-n">16–20%</strong><span lang="zh-Hant">，各系列範圍 </span><strong class="ex-n">3%–80%</strong><span lang="zh-Hant">；感染範圍是重要預後因子。</span></li>
+<li><span lang="zh-Hant">Ch12（anogenital）：與 NF 及 Meleney gangrene 類似，起於 urethral 或 appendageal polybacterial infection，多為尿道或下消化道常駐菌；</span><strong><span lang="zh-Hant">兒童最常分離出 staphylococci 與 streptococci</span></strong>。<span class="ex-ref ex-ref-mckee">McKee p.513</span></li>
+<li><span lang="zh-Hant">典型為疼痛性紅腫（尤其 scrotum，</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">出現暗紅或黑點），擴散至肛周或下腹，</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">有 urinary retention；有 crepitus 但</span><strong><span lang="zh-Hant">沒有 suppuration</span></strong><span lang="zh-Hant">；成人有全身毒性，兒童</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">沒有。成人 mortality 約 </span><strong class="ex-n">25%</strong><span lang="zh-Hant">，兒童較低。</span><span class="ex-ref ex-ref-mckee">McKee p.514</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="nf-diagnosis" data-w="1581">
+<h2><span lang="zh-Hant">6. Diagnosis of NF（診斷）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<h3><span lang="zh-Hant">Surgical exploration（手術探查）</span></h3>
+<ul>
+<li><strong><span lang="zh-Hant">手術會診與探查是診斷的 gold standard</span></strong>。<span class="ex-ref">p.2773</span></li>
+<li><span lang="zh-Hant">確診取決於手術中發現 fascial involvement；特徵為沿傷口邊緣探查時，</span><strong><span lang="zh-Hant">superficial fascial planes 很容易分離</span></strong>。</li>
+<li><span lang="zh-Hant">Deep debridement 可見 </span><strong>gray、dusky、edematous fascial plane</strong><span lang="zh-Hant">；分離時應可見下方壞死，</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">伴有自分離處流出的 </span><strong>thin, stringy-brown exudate</strong>。</li>
+<li><span lang="zh-Hant">目前 scoring systems 與其他檢查在 </span><strong>rule out</strong><span lang="zh-Hant"> NSTI 上比確診更有用。</span></li>
+<li><span lang="zh-Hant">仔細的皮膚檢查有助決定誰需立即手術評估；臨床不確定時，可在病灶中央做 small exploratory incision 尋找診斷特徵。</span></li>
+</ul>
+<h3><span lang="zh-Hant">Cultures &amp; biopsy（培養與切片）</span></h3>
+<ul>
+<li><span lang="zh-Hant">若等待手術期間未做，應在</span><strong><span lang="zh-Hant">第一次清創</span></strong><span lang="zh-Hant">時取 tissue culture 指引抗生素。</span><span class="ex-ref">p.2773</span></li>
+<li><strong><span lang="zh-Hant">Deep tissue cultures 優於 superficial swabs</span></strong><span lang="zh-Hant">（找出病原的 sensitivity 較高）。</span></li>
+<li><span lang="zh-Hant">手術評估延遲時可做 biopsy（看組織架構與培養）；應送 </span><strong>frozen section</strong><span lang="zh-Hant"> 與緊急病理判讀。</span></li>
+<li><span lang="zh-Hant">一般認為若懷疑程度高到需要切片，若可行，直接進行手術探查對病人較有利。</span></li>
+<li><span lang="zh-Hant">應抽 </span><strong>blood cultures</strong><span lang="zh-Hant">，雖然只有少數病人有 bacteremia。</span><span class="ex-ref">p.2773–2774</span></li>
+<li><span lang="zh-Hant">Superficial wound cultures 的 sensitivity 與 specificity 低；手術延遲時可用受侵犯皮膚與皮下組織的 </span><strong>needle aspirate</strong><span lang="zh-Hant"> 找病原。</span><span class="ex-ref">p.2774</span></li>
+</ul>
+<h3>LRINEC score（Laboratory Risk Indicator for Necrotizing Fasciitis）</h3>
+<p><strong>2004</strong><span lang="zh-Hant"> 年提出，用於早期偵測 NF 以便及早手術；組合 CRP、WBC、hemoglobin、sodium、creatinine、glucose。</span><span class="ex-ref">p.2773</span></p>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Laboratory test（檢驗）</span></th><th scope="col"><span lang="zh-Hant">Value（數值）</span></th><th scope="col"><span lang="zh-Hant">Score（分數）</span></th></tr></thead>
+<tbody>
+<tr><td>C-reactive protein（mg/L）</td><td>&lt;150<br>≥150</td><td>0<br>4</td></tr>
+<tr><td>Leukocyte count（10⁹/L）</td><td>&lt;15<br>15–25<br>&gt;25</td><td>0<br>1<br>2</td></tr>
+<tr><td>Hemoglobin（mmol/L）</td><td>&gt;8.4<br>6.8–8.4<br><span lang="zh-Hant">&lt;6.8（原表漏印）</span></td><td>0<br>1<br>2</td></tr>
+<tr><td>Sodium（mmol/L）</td><td>≥135<br>&lt;135</td><td>0<br>2</td></tr>
+<tr><td>Creatinine（µmol/L）</td><td>≤141<br>&gt;141</td><td>0<br>2</td></tr>
+<tr><td>Glucose（mmol/L）</td><td>≤10<br>&gt;10</td><td>0<br>1</td></tr>
+<tr><td>Total</td><td></td><td><strong class="ex-n">13</strong></td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">Table 153-3，p.2773。Score <strong class="ex-n">≥6</strong><span lang="zh-Hant"> 被認為符合 NF。原表 Hemoglobin 只印 &gt;8.4（0 分）與 6.8–8.4（1 分）兩列，各列最高分加總為 12，與原表 Total 13 不符；「&lt;6.8 mmol/L → 2 分」依本表出處（本章 ref 20：Wong CH et al. Crit Care Med 2004）的原始 LRINEC 補上。</span></p>
+<ul>
+<li><span lang="zh-Hant">初始研究：早期臨床懷疑且 score </span><strong class="ex-n">≥6</strong><span lang="zh-Hant"> 時，PPV </span><strong class="ex-n">92%</strong>、NPV <strong class="ex-n">96%</strong>。<span class="ex-ref">p.2773</span></li>
+<li><span lang="zh-Hant">但未在較大族群充分研究，限制其普遍性，尚未被廣泛接受為第一線診斷工具；一項後續研究顯示 sensitivity 與 specificity 較低，但該研究受限於 retrospective 設計。</span></li>
+</ul>
+<h3><span lang="zh-Hant">Imaging（影像）</span></h3>
+<ul>
+<li><span lang="zh-Hant">MRI 與 CT 可見 fascial planes 增厚與發炎，可支持診斷，但 sensitivity 與 specificity </span><strong><span lang="zh-Hant">尚未確定</span></strong>。<span class="ex-ref">p.2774</span></li>
+<li><span lang="zh-Hant">臨床懷疑高時，影像被認為只會延誤手術診斷；臨床懷疑低時，影像</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">有助避免不必要的手術。</span></li>
+</ul>
+<aside class="ex-trap"><strong><span lang="zh-Hant">易錯</span></strong><span lang="zh-Hant">NF 診斷的 gold standard 是手術會診與探查（p.2773）；臨床懷疑高時，MRI／CT 被認為只會延誤手術診斷（p.2774）。Pyomyositis 則以 MRI 為 gold standard（p.2778）。</span></aside>
+</section>
+
+<section class="ex-note" id="nf-histo" data-w="657">
+<h2><span lang="zh-Hant">7. Histopathology（病理，McKee 補充）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<ul>
+<li><span lang="zh-Hant">診斷需要</span><strong><span lang="zh-Hant">夠大、包含皮下軟組織</span></strong><span lang="zh-Hant">的檢體。</span><span class="ex-ref ex-ref-mckee">McKee p.865</span></li>
+<li><span lang="zh-Hant">嚴重壞死性過程：edema、necrosis、inflammation 侵犯皮膚與皮下組織，包括 </span><strong>fascial planes</strong><span lang="zh-Hant">；圖示為真皮與皮下脂肪強烈急性發炎、幾乎純 neutrophil 浸潤伴壞死。</span><span class="ex-ref ex-ref-mckee">McKee p.865–866</span></li>
+<li><span lang="zh-Hant">含骨骼肌的深切片或清創檢體</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">同時有 myonecrosis。</span><span class="ex-ref ex-ref-mckee">McKee p.865</span></li>
+<li><strong><span lang="zh-Hant">各層都有 vascular thrombosis</span></strong><span lang="zh-Hant">；secondary vasculitic alterations 並不少見；曾描述 sweat glands 的 hyaline necrosis。</span></li>
+<li><span lang="zh-Hant">大量細菌</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">造成低倍下組織 </span><strong>diffuse basophilia</strong>；<strong><span lang="zh-Hant">Gram 或 Brown-Hopps stain</span></strong><span lang="zh-Hant"> 可確認（Fig. 18.111 圖例可見大量 Gram-positive cocci）。</span></li>
+<li><span lang="zh-Hant">組織學表現有足夠特徵、可協助診斷 NF（sufficiently distinctive to facilitate a diagnosis），但微生物檢查（aerobic 與 anaerobic tissue culture）對確認病原</span><strong><span lang="zh-Hant">至關重要</span></strong>。</li>
+<li><strong>Intraoperative frozen section</strong><span lang="zh-Hant"> 對早期診斷與清創時評估手術邊緣存活度特別有用。</span><span class="ex-ref ex-ref-mckee">McKee p.865–866</span></li>
+<li><span lang="zh-Hant">培養陰性或無法取得時，PCR 偵測 streptococcal pyrogenic exotoxin B </span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">有助確認 group A streptococcal infection。</span><span class="ex-ref ex-ref-mckee">McKee p.866</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="nf-ddx" data-w="879">
+<h2><span lang="zh-Hant">8. Differential Diagnosis of NF（鑑別診斷）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Category（類別）</span></th><th scope="col"><span lang="zh-Hant">Differential diagnoses（鑑別診斷）</span></th></tr></thead>
+<tbody>
+<tr><td>Infectious</td><td>Abscess、cellulitis、erysipelas、invasive/deep fungal infection</td></tr>
+<tr><td>Noninfectious</td><td>Necrotizing Sweet syndrome、pyoderma gangrenosum</td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">Table 153-4，p.2774。</p>
+<h3><span lang="zh-Hant">McKee 補充（組織學鑑別）</span></h3>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Condition（疾病）</span></th><th scope="col"><span lang="zh-Hant">Distinguishing points（區分重點）</span></th></tr></thead>
+<tbody>
+<tr><td>Necrotizing（gangrenous）cellulitis</td><td><span lang="zh-Hant">病因機轉與 NF 相似，但壞死性發炎</span><strong><span lang="zh-Hant">未延伸到皮下組織面</span></strong><span lang="zh-Hant">；只有在夠深的檢體中完全沒有皮下侵犯時才能謹慎診斷。NF 必定伴有真皮壞死性發炎；necrotizing cellulitis </span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">是 NF 即將發生的前兆。</span></td></tr>
+<tr><td>Angioinvasive deep fungal infections（aspergillosis、hyalohyphomycosis、mucormycosis）</td><td><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">有廣泛皮膚與皮下壞死，但病原</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">可在 H&amp;E 看到，並以特殊染色確認。</span></td></tr>
+<tr><td>Tissue autolysis with bacterial overgrowth</td><td><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">非常類似 NF，尤其檢體取自相對輕微皮膚感染的病人、且送檢前未適當放入 formalin 固定時。</span></td></tr>
+<tr><td>Pyoderma gangrenosum、Sweet syndrome</td><td><span lang="zh-Hant">沒有真正的組織壞死，培養或染色找不到細菌；急性發炎</span><strong><span lang="zh-Hant">通常</span></strong><span lang="zh-Hant">以真皮為中心而非皮下。Vasculitic alterations </span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">見於 PG 與 NF，Sweet syndrome </span><strong><span lang="zh-Hant">通常</span></strong><span lang="zh-Hant">沒有。</span></td></tr>
+<tr><td>Anthracycline（e.g. doxorubicin）extravasation</td><td><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">造成廣泛皮膚與皮下壞死，病理很像 NF；臨床病史與 Gram stain 陰性不支持 NF。</span></td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite"><span lang="zh-Hant">McKee p.866；PG 鑑別另見 McKee p.686：NF 傾向侵犯較深的筋膜與皮下組織，PG 以真皮為中心（</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">部分波及皮下），且</span><strong><span lang="zh-Hant">需要培養排除感染</span></strong>。</p>
+</section>
+
+<section class="ex-note" id="nf-prognosis" data-w="1463">
+<h2><span lang="zh-Hant">9. Clinical Course &amp; Prognosis of NF（病程與預後）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<ul>
+<li><span lang="zh-Hant">雖然對及早手術的認識增加，</span><strong><span lang="zh-Hant">成人 mortality 仍高達 20%–30%</span></strong><span lang="zh-Hant">；兒童</span><strong><span lang="zh-Hant">通常</span></strong><span lang="zh-Hant">較低，近期約 </span><strong class="ex-n">10%–15%</strong>。<span class="ex-ref">p.2774</span></li>
+<li><span lang="zh-Hant">多數死亡來自 bacteremia、septic shock 和/或 multiorgan failure。</span></li>
+<li><span lang="zh-Hant">確診或疑似 NF 應</span><strong><span lang="zh-Hant">住院治療</span></strong><span lang="zh-Hant">，不應嘗試門診處理。</span></li>
+<li><span lang="zh-Hant">系統層面：</span><strong><span lang="zh-Hant">延遲手術</span></strong><span lang="zh-Hant">與 </span><strong>interhospital transfer</strong><span lang="zh-Hant"> 與死亡率上升相關，應儘量在就診醫院至少完成初次清創。</span><span class="ex-ref">p.2774–2775</span></li>
+<li><span lang="zh-Hant">一般而言，</span><strong><span lang="zh-Hant">解剖部位並未被發現是死亡危險因子</span></strong>。<span class="ex-ref">p.2775</span></li>
+<li><span lang="zh-Hant">存活者 morbidity 仍高；肢體病灶</span><strong><span lang="zh-Hant">常需 amputation</span></strong><span lang="zh-Hant">，diabetes mellitus 病人截肢風險較高；出院後恢復</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">漫長。</span></li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Patient characteristics（病人因素）</span></th><th scope="col"><span lang="zh-Hant">Clinical presentation（臨床表現）</span></th><th scope="col"><span lang="zh-Hant">Disease characteristics（疾病特徵）</span></th></tr></thead>
+<tbody>
+<tr><td>Older age</td><td>Acute renal failure</td><td>Hospital-acquired NF</td></tr>
+<tr><td>Female gender</td><td>Severe sepsis or septic shock</td><td>Sacral involvement</td></tr>
+<tr><td>Low body mass index</td><td><strong>Less</strong> pain at presentation</td><td>Multifocal infection</td></tr>
+<tr><td>Race</td><td><strong>Lower</strong> frequency of fever at presentation</td><td>Air in the involved soft tissue or surrounding infection</td></tr>
+<tr><td>Increased comorbidities or immunosuppression at baseline：coronary artery disease、malignancy、peripheral vascular disease、hemodialysis-dependent CKD、cirrhosis、congestive heart failure、history of gout、obesity、diabetes mellitus</td><td>Laboratory abnormalities at presentation：lower hemoglobin、lower platelet count、higher creatinine、greater LRINEC score、greater SOFA score、increased band PMNs、aPTT <strong class="ex-n">&gt;60 s</strong>、serum albumin <strong class="ex-n">&lt;2.5 mg/dL</strong>、serum protein <strong class="ex-n">&lt;6 g/dL</strong></td><td>Specific microbiology：monobacterial Gram-negative infections、polybacterial infections、pseudomonal infections、<em>Proteus</em> infections、<em>Aeromonas</em> infection</td></tr>
+<tr><td></td><td>Bacteremia</td><td>Traumatic injuries leading to infection</td></tr>
+<tr><td></td><td>Hypotension on admission</td><td>Skin necrosis on presentation</td></tr>
+<tr><td></td><td>Pulse <strong class="ex-n">&gt;130 beats/min</strong></td><td>Hemorrhagic bullae at presentation</td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">Table 153-5，p.2774（Factors associated with a high mortality risk in patients with NF）。</p>
+<aside class="ex-trap"><strong><span lang="zh-Hant">易錯</span></strong><span lang="zh-Hant">Table 153-5 列的高死亡風險因子是「就診時疼痛</span><strong><span lang="zh-Hant">較少</span></strong><span lang="zh-Hant">」與「就診時發燒頻率</span><strong><span lang="zh-Hant">較低</span></strong>」（p.2774）。</aside>
+</section>
+
+<section class="ex-note" id="nf-management" data-w="2639">
+<h2><span lang="zh-Hant">10. Management of NF（治療）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<h3><span lang="zh-Hant">Surgery（手術）</span></h3>
+<ul>
+<li><span lang="zh-Hant">及時給予適當抗生素很重要，但</span><strong><span lang="zh-Hant">快速手術介入仍是治療主軸</span></strong>。<span class="ex-ref">p.2775</span></li>
+<li><span lang="zh-Hant">發病後 </span><strong class="ex-n">&lt;24 hours</strong><span lang="zh-Hant"> 內手術與較好的結果相關；實務上仍有相當比例病人延遲（&gt;24 hours）手術。</span></li>
+<li><span lang="zh-Hant">Radical debridement 壞死組織，嚴重肢體病灶</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">需 amputation。</span></li>
+<li><strong><span lang="zh-Hant">完整清除所有壞死區域</span></strong><span lang="zh-Hant">是成功的關鍵；</span><strong><span lang="zh-Hant">通常</span></strong><span lang="zh-Hant">無法一次完成，而是 </span><strong>staged, daily debridings</strong><span lang="zh-Hant">，直到探查不再發現侵犯範圍。</span></li>
+<li><span lang="zh-Hant">清創後傷口</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">以 vacuum-assisted closure 與 skin grafting 閉合。</span></li>
+<li><strong>Hyperbaric oxygen</strong><span lang="zh-Hant">：目前資料不足以支持，研究仍在進行。</span></li>
+</ul>
+<h3><span lang="zh-Hant">Antibiotics（抗生素，輔助治療）</span></h3>
+<ul>
+<li><span lang="zh-Hant">抗生素</span><strong><span lang="zh-Hant">不是第一線</span></strong><span lang="zh-Hant">治療，但是關鍵的 adjunctive therapy；IDSA 2014 指引適用於本章所有感染。</span><span class="ex-ref">p.2775</span></li>
+<li><span lang="zh-Hant">先用 broad-spectrum，再依 tissue culture 降階。</span></li>
+<li><span lang="zh-Hant">IDSA 經驗性治療：</span><strong><span lang="zh-Hant">vancomycin、linezolid 或 daptomycin</span></strong><span lang="zh-Hant">，合併 </span><strong><span lang="zh-Hant">piperacillin-tazobactam、carbapenem、ceftriaxone + metronidazole，或 fluoroquinolone + metronidazole</span></strong>。</li>
+<li><span lang="zh-Hant">停藥條件：</span><strong><span lang="zh-Hant">最後一次清創完成</span></strong><span lang="zh-Hant">、退燒 </span><strong class="ex-n">48–72 hours</strong><span lang="zh-Hant">、臨床穩定。</span></li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Type of infection（感染類型）</span></th><th scope="col"><span lang="zh-Hant">First-line agent（第一線藥物）</span></th><th scope="col"><span lang="zh-Hant">Adult dosage（成人劑量）</span></th><th scope="col"><span lang="zh-Hant">Pediatric dosage beyond neonatal period（新生兒期後兒童劑量）</span></th><th scope="col"><span lang="zh-Hant">Severe penicillin allergy（嚴重青黴素過敏）</span></th></tr></thead>
+<tbody>
+<tr><td>Mixed infections</td><td>Piperacillin-tazobactam plus vancomycin</td><td>3.37 g q6–8h IV；30 mg/kg/day in 2 divided doses</td><td>60–75 mg/kg/dose of the piperacillin component q6h IV；10–13 mg/kg/dose q8h IV</td><td>Clindamycin or metronidazole with an aminoglycoside or fluoroquinolone</td></tr>
+<tr><td>Mixed infections</td><td>Imipenem-cilastatin</td><td>1 g q6–8h IV</td><td>Not available（n/a）</td><td>n/a</td></tr>
+<tr><td>Mixed infections</td><td>Meropenem</td><td>1 g q8h IV</td><td>20 mg/kg/dose q8h IV</td><td>n/a</td></tr>
+<tr><td>Mixed infections</td><td>Ertapenem</td><td>1 g daily IV</td><td>15 mg/kg/dose q12h IV for children 3 months to 12 years of age</td><td>n/a</td></tr>
+<tr><td>Mixed infections</td><td>Cefotaxime plus metronidazole or clindamycin</td><td>2 g q6h IV；500 mg q6h IV；600–900 mg q8h IV</td><td>50 mg/kg/dose q6h IV；7.5 mg/kg/dose q6h IV；10–13 mg/kg/dose q8h IV</td><td>n/a</td></tr>
+<tr><td><em>Streptococcus</em></td><td>Penicillin plus clindamycin</td><td>2–4 million units q4–6h IV（adult）；600–900 mg q8h IV</td><td>60,000–100,000 units/kg/dose q6h IV；10–13 mg/kg/dose q8h IV</td><td>Vancomycin, linezolid, quinupristin/dalfopristin, daptomycin</td></tr>
+<tr><td><em>Staphylococcus aureus</em></td><td>Nafcillin</td><td>1–2 g q4h IV</td><td>50 mg/kg/dose q6h IV</td><td>Vancomycin, linezolid, quinupristin/dalfopristin, daptomycin</td></tr>
+<tr><td><em>Staphylococcus aureus</em></td><td>Oxacillin</td><td>1–2 g q4h IV</td><td>50 mg/kg/dose q6h IV</td><td></td></tr>
+<tr><td><em>Staphylococcus aureus</em></td><td>Cefazolin</td><td>1 g q8h IV</td><td>33 mg/kg/dose q8h IV</td><td></td></tr>
+<tr><td><em>Staphylococcus aureus</em></td><td>Vancomycin（for resistant strains）</td><td>30 mg/kg/day in 2 divided doses IV</td><td>15 mg/kg/dose q6h IV</td><td></td></tr>
+<tr><td><em>Staphylococcus aureus</em></td><td>Clindamycin</td><td>600–900 mg q8h IV</td><td>10–13 mg/kg/dose q8h IV</td><td>Bacteriostatic；potential cross-resistance and emergence of resistance in erythromycin-resistant strains；inducible resistance in MRSA</td></tr>
+<tr><td><em>Clostridium</em> spp.</td><td>Clindamycin plus penicillin</td><td>600–900 mg q8h IV；2–4 million units q4–6h IV（adult）</td><td>10–13 mg/kg/dose q8h IV；60,000–100,000 units/kg/dose q6h IV</td><td>n/a</td></tr>
+<tr><td><em>Aeromonas hydrophila</em></td><td>Doxycycline plus ciprofloxacin or ceftriaxone</td><td>100 mg q12h IV；500 mg q12h IV；1–2 g q24h IV</td><td>Not recommended for children but may need to use in life-threatening situations</td><td>n/a</td></tr>
+<tr><td><em>Vibrio vulnificus</em></td><td>Doxycycline plus ceftriaxone or cefotaxime</td><td>100 mg q12h IV；1 g 4 times daily IV；2 g thrice daily IV</td><td>Not recommended for children but may need to use in life-threatening situations</td><td>n/a</td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">Table 153-6，p.2776（IDSA 2014 guidelines for antimicrobial management of NSTI）。</p>
+<h3><span lang="zh-Hant">Supportive care（支持性治療）</span></h3>
+<ul>
+<li><span lang="zh-Hant">病灶滲液量大，</span><strong>fluid resuscitation</strong><span lang="zh-Hant"> 與密切監測 vital signs 及電解質至關重要。</span><span class="ex-ref">p.2775</span></li>
+<li><strong>IVIG</strong><span lang="zh-Hant">：早期研究提示</span><strong><span lang="zh-Hant">有些</span></strong><span lang="zh-Hant">益處，但資料有限，</span><strong><span lang="zh-Hant">沒有強力證據支持常規使用</span></strong>。</li>
+</ul>
+</section>
+
+<section class="ex-note" id="necrotizing-cellulitis" data-w="1486">
+<h2><span lang="zh-Hant">11. Gangrenous or Necrotizing Cellulitis（壞疽性／壞死性蜂窩組織炎）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<ul>
+<li><span lang="zh-Hant">定義：局限於</span><strong><span lang="zh-Hant">皮膚與皮下組織</span></strong>、<strong><span lang="zh-Hant">未深及筋膜或肌肉</span></strong><span lang="zh-Hant">的壞死性感染，可有或無 gas formation。</span><span class="ex-ref">p.2775</span></li>
+<li><span lang="zh-Hant">近期文獻也歸入 NSTI；造成 NF 與 pyomyositis 的相同細菌大致都能造成類似的皮膚與皮下快速壞死性感染，因此專論此病的文獻相對稀少。</span></li>
+<li><strong><span lang="zh-Hant">部分</span></strong><span lang="zh-Hant">過去文獻將其分為 clostridial 與 nonclostridial crepitant 或 gangrenous cellulitis。</span></li>
+</ul>
+<h3>Clostridial crepitant cellulitis</h3>
+<ul>
+<li><em>Clostridium</em><span lang="zh-Hant"> spp. 較為人知的是造成嚴重 crepitant myonecrosis（gas gangrene）。</span><span class="ex-ref">p.2775</span></li>
+<li><span lang="zh-Hant">Clostridial crepitant cellulitis：同一群細菌造成的局限、表淺、局部感染，</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">沒有嚴重全身症狀。</span></li>
+<li><span lang="zh-Hant">與傳統 cellulitis 不同：</span><strong><span lang="zh-Hant">廣泛 subcutaneous emphysema</span></strong><span lang="zh-Hant">，上方皮膚變化</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">很輕微；組織壞死限於表淺皮膚與皮下組織。</span></li>
+</ul>
+<h3>Nonclostridial necrotizing cellulitis</h3>
+<ul>
+<li><span lang="zh-Hant">可 gas forming 或 non–gas forming。</span><span class="ex-ref">p.2775</span></li>
+<li><span lang="zh-Hant">Clostridium 以外的產氣菌：</span><em>Peptostreptococcus</em> spp.、<em>Bacteroides</em> spp.、<em>Enterobacteriaceae</em>、<em>Klebsiella</em><span lang="zh-Hant"> spp.；共同特徵為 </span><strong>subcutaneous emphysema</strong><span lang="zh-Hant">，可局限於皮膚或更深入肌肉或筋膜。</span></li>
+<li>Non–gas-forming：<strong>Gram-negative bacilli</strong><span lang="zh-Hant"> 常見，許多經由接觸海洋動物或水生環境感染。</span></li>
+<li><span lang="zh-Hant">海洋相關壞死性皮膚感染</span><strong><span lang="zh-Hant">最常見</span></strong><span lang="zh-Hant">為 </span><strong><em>Vibrio</em><span lang="zh-Hant"> spp. 或 </span><em>Aeromonas</em> spp.</strong>。</li>
+<li><strong><em>Vibrio vulnificus</em></strong><span lang="zh-Hant"> 是這群（沿海水域中的彎曲 Gram-negative bacilli）中</span><strong><span lang="zh-Hant">毒性最強</span></strong><span lang="zh-Hant">者；感染</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">經由先前傷口或外傷處接種。</span><span class="ex-ref">p.2775–2776</span></li>
+<li><em>Vibrio</em><span lang="zh-Hant"> spp. 感染的常見特徵為 </span><strong>bullae</strong>；<strong><span lang="zh-Hant">並非不常見</span></strong><span lang="zh-Hant">發生 fulminant sepsis/shock。</span><span class="ex-ref">p.2776</span></li>
+<li><span lang="zh-Hant">有 </span><strong><span lang="zh-Hant">renal disease、liver dysfunction 或 immunosuppression</span></strong><span lang="zh-Hant"> 者，發生與 </span><em>Vibrio</em><span lang="zh-Hant"> spp. 感染（亦稱 </span><strong>vibriosis</strong><span lang="zh-Hant">）相關之較嚴重感染與 fulminant sepsis 的風險增加。</span></li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Causes of marine-based necrotizing cellulitis（海洋相關壞死性蜂窩組織炎病原）</span></th></tr></thead>
+<tbody>
+<tr><td><em>Aeromonas</em> spp.</td></tr>
+<tr><td><em>Edwardsiella tarda</em></td></tr>
+<tr><td><em>Erysipelothrix rhusiopathiae</em></td></tr>
+<tr><td><em>Plesiomonas shigelloides</em></td></tr>
+<tr><td><em>Streptococcus iniae</em></td></tr>
+<tr><td><em>Vibrio</em> spp.</td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">Table 153-7，p.2776。</p>
+<h3><span lang="zh-Hant">Management（治療）</span></h3>
+<ul>
+<li><strong><span lang="zh-Hant">可</span></strong><span lang="zh-Hant">依循與 NF 相同的處置原則（can be followed）；</span><strong><span lang="zh-Hant">手術清創（範圍較 NF 小）合併 IDSA 指引的抗生素</span></strong><span lang="zh-Hant">仍是治療基石。</span><span class="ex-ref">p.2776–2777</span></li>
+<li><span lang="zh-Hant">與 NF 在表現、微生物、處置上明顯重疊，被認為是 NSTI 嚴重度光譜上的一點。</span><span class="ex-ref">p.2777</span></li>
+</ul>
+<h3><span lang="zh-Hant">McKee 補充（hemorrhagic cellulitis）</span></h3>
+<ul>
+<li><span lang="zh-Hant">Hemorrhagic cellulitis 中，</span><em>V. vulnificus</em><span lang="zh-Hant"> 產生的 metalloprotease 分解血管基底膜，造成 </span><strong>hemorrhagic bullae</strong><span lang="zh-Hant">；組織學有表皮角質細胞壞死、真皮血管 necrotizing vasculitis 與大量細菌。</span><span class="ex-ref ex-ref-mckee">McKee p.864</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="myonecrosis" data-w="135">
+<h2><span lang="zh-Hant">12. Myonecrosis Overview（肌壞死總論）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<ul>
+<li><span lang="zh-Hant">兩種主要疾病：</span><strong>pyomyositis</strong><span lang="zh-Hant"> 與 </span><strong>clostridial gas gangrene</strong>。<span class="ex-ref">p.2777</span></li>
+<li><span lang="zh-Hant">兩者都是起於皮下肌肉內及其周圍的壞死性感染；雖</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">侵犯較表淺的筋膜、皮膚與皮下組織，但感染與壞死的焦點位於</span><strong><span lang="zh-Hant">肌肉本身</span></strong>。</li>
+</ul>
+</section>
+
+<section class="ex-note" id="pyomyositis" data-w="2529">
+<h2><span lang="zh-Hant">13. Pyomyositis（化膿性肌炎）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<h3><span lang="zh-Hant">Definition &amp; history（定義與歷史）</span></h3>
+<ul>
+<li><span lang="zh-Hant">細菌感染造成</span><strong><span lang="zh-Hant">一條或多條肌肉肌腹內</span></strong><span lang="zh-Hant">膿液聚積。</span><span class="ex-ref">p.2777</span></li>
+<li><span lang="zh-Hant">Julius Scriba（德國外科醫師）</span><strong>1885</strong><span lang="zh-Hant"> 年在日本的報告；Virchow 於 19 世紀首次分類為「spontaneous acute myositis」；日本外科醫師 Miyake Hayari 發表 </span><strong class="ex-n">33</strong><span lang="zh-Hant"> 例；20 世紀初在熱帶地區發現更多病例而稱為 </span><strong>tropical pyomyositis</strong><span lang="zh-Hant">，至今仍常用。</span></li>
+</ul>
+<h3><span lang="zh-Hant">Epidemiology（流行病學）</span></h3>
+<ul>
+<li><span lang="zh-Hant">熱帶</span><strong><span lang="zh-Hant">被描述得較常見</span></strong><span lang="zh-Hant">（described more frequently），多數病例報告來自 Asia、Africa、Caribbean、Oceania；即使在熱帶地區，據描述在較溫暖潮濕月份也較常見。</span><span class="ex-ref">p.2777</span></li>
+<li><span lang="zh-Hant">近年溫帶地區</span><strong><span lang="zh-Hant">被描述的頻率增加</span></strong><span lang="zh-Hant">，推測</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">與 community-acquired MRSA 增加有關。</span></li>
+<li><span lang="zh-Hant">一項近期研究估計已開發國家 prevalence 為每 </span><strong class="ex-n">1145</strong><span lang="zh-Hant"> 至每 </span><strong class="ex-n">4000</strong><span lang="zh-Hant"> 次急診住院中 1 例；巴西研究中約佔所有住院的 </span><strong class="ex-n">1%</strong>。</li>
+<li><span lang="zh-Hant">與本章</span><strong><span lang="zh-Hant">多數</span></strong><span lang="zh-Hant">其他疾病不同：</span><strong><span lang="zh-Hant">熱帶地區兒童比成人多</span></strong><span lang="zh-Hant">；溫帶地區則較常見於有多重共病的成人。</span></li>
+</ul>
+<h3><span lang="zh-Hant">Etiology &amp; pathogenesis（病因與機轉）</span></h3>
+<ul>
+<li><span lang="zh-Hant">危險因子：熱帶居住、</span><strong>immunosuppression（e.g. HIV）</strong>、<strong>diabetes mellitus</strong><span lang="zh-Hant">；先前的 bacteremia 或局部皮膚軟組織感染被認為增加風險。</span><span class="ex-ref">p.2777</span></li>
+<li><span lang="zh-Hant">好發 </span><strong><span lang="zh-Hant">lower extremities 與 pelvic girdle</span></strong><span lang="zh-Hant">；較常發生於局部外傷或肌肉過度使用後。</span></li>
+<li><strong>90%</strong><span lang="zh-Hant"> 由 </span><strong><em>S. aureus</em></strong><span lang="zh-Hant"> 引起；推測 </span><strong>Panton-Valentine leukocidin</strong><span lang="zh-Hant">（部分葡萄球菌株分泌的 cytotoxin）參與肌肉內膿瘍形成。</span></li>
+<li><span lang="zh-Hant">非葡萄球菌：</span><em>S. pneumoniae</em><span lang="zh-Hant"> 或 Gram-negative enteric bacteria；較少見為 viral、parasitic、fungal 病原。</span></li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Microbiology of pyomyositis（化膿性肌炎病原）</span></th></tr></thead>
+<tbody>
+<tr><td><em>Escherichia coli</em></td></tr>
+<tr><td><em>Klebsiella pneumoniae</em></td></tr>
+<tr><td><em>Mycobacterium tuberculosis</em></td></tr>
+<tr><td><em>Salmonella</em></td></tr>
+<tr><td><em>Staphylococcus aureus</em></td></tr>
+<tr><td><em>Streptococcus pneumoniae</em></td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">Table 153-8，p.2777。</p>
+<h3><span lang="zh-Hant">Clinical features（臨床表現）</span></h3>
+<ul>
+<li><span lang="zh-Hant">因感染位置深，早期</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">幾乎沒有皮膚變化，診斷</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">延遲。</span><span class="ex-ref">p.2777</span></li>
+<li><span lang="zh-Hant">進展後</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">出現可被觸診重現的局部疼痛；最後</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">出現 firm, woody induration、fluctuance，或上方皮膚紅腫發炎。</span></li>
+<li><span lang="zh-Hant">非皮膚表現：就診症狀（presenting symptoms）</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">模糊、非特異，</span><strong><span lang="zh-Hant">可</span></strong><span lang="zh-Hant">包括 focal limb pain、muscle tenderness、fever；局部疼痛可表現為 limp 或肢體活動受限，尤其是骨盆帶感染；延誤診斷者</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">進展為 sepsis 與播散性感染。</span><span class="ex-ref">p.2778</span></li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Stage（分期）</span></th><th scope="col"><span lang="zh-Hant">Features（表現）</span></th></tr></thead>
+<tbody>
+<tr><td>Stage I</td><td><span lang="zh-Hant">受感染肌肉周圍發炎與疼痛，合併 leukocytosis；</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">有輕微皮下硬結，但皮膚變化</span><strong><span lang="zh-Hant">通常</span></strong><span lang="zh-Hant">沒有</span></td></tr>
+<tr><td>Stage II</td><td><span lang="zh-Hant">Suppuration，肌腹內形成 abscess；嚴重局部疼痛、fever、肌肉上方腫脹；</span><strong><span lang="zh-Hant">通常</span></strong><span lang="zh-Hant">持續 </span><strong class="ex-n">1–3 weeks</strong></td></tr>
+<tr><td>Stage III</td><td><span lang="zh-Hant">進展為全身性疾病：septic physiology、shock、multifocal abscess</span></td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">p.2778（suggested clinical staging system）。</p>
+<h3><span lang="zh-Hant">Diagnosis（診斷）</span></h3>
+<ul>
+<li><strong><span lang="zh-Hant">MRI 是 pyomyositis 診斷的 gold standard</span></strong><span lang="zh-Hant">：可見肌肉發炎與肌肉內膿瘍。</span><span class="ex-ref">p.2778</span></li>
+<li><span lang="zh-Hant">MRI 不可得或不實際時可用 CT 與 ultrasonography；但 CT 軟組織解析度不足，超音波只適合表淺膿瘍；X 光只能提示軟組織腫脹。</span></li>
+<li><span lang="zh-Hant">Interventional radiology-guided drainage 可協助確診並以培養找出病原；治療中持續發燒者可重複影像找殘餘膿液。</span></li>
+<li><span lang="zh-Hant">Blood cultures 很重要，但陽性率低（</span><strong class="ex-n">5%–30%</strong>）。</li>
+<li><span lang="zh-Hant">Pyomyositis 也</span><strong><span lang="zh-Hant">可</span></strong><span lang="zh-Hant">見 leukocytosis、ESR 上升、CRP 上升；這些檢查</span><strong><span lang="zh-Hant">可</span></strong><span lang="zh-Hant">協助</span><strong><span lang="zh-Hant">提示</span></strong><span lang="zh-Hant">（suggest）早期症狀模糊者的診斷。</span></li>
+</ul>
+<h3><span lang="zh-Hant">Differential diagnosis（鑑別診斷）</span></h3>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Category（類別）</span></th><th scope="col"><span lang="zh-Hant">Differential diagnoses（鑑別診斷）</span></th></tr></thead>
+<tbody>
+<tr><td>Infectious</td><td>Bacterial meningitis、cellulitis、osteomyelitis、septic arthritis</td></tr>
+<tr><td>Noninfectious</td><td>Deep vein thrombosis、hematoma、malignancy、transient synovitis</td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">Table 153-9，p.2778。</p>
+<h3><span lang="zh-Hant">Prognosis（預後）</span></h3>
+<ul>
+<li><span lang="zh-Hant">Mortality 據報較本章</span><strong><span lang="zh-Hant">部分</span></strong><span lang="zh-Hant">其他疾病低：</span><strong class="ex-n">0.89%–10%</strong>。<span class="ex-ref">p.2778</span></li>
+<li><span lang="zh-Hant">增加死亡風險的因子：septic physiology、hypotension、tachycardia、較低 Glasgow coma score、較高 SOFA score，以及 BUN、creatinine、bilirubin、SGPT 上升。</span></li>
+</ul>
+<h3><span lang="zh-Hant">Management（治療）</span></h3>
+<ul>
+<li><span lang="zh-Hant">與本章</span><strong><span lang="zh-Hant">許多</span></strong><span lang="zh-Hant">其他被視為手術急症的疾病不同，pyomyositis </span><strong><span lang="zh-Hant">不一定需要手術</span></strong><span lang="zh-Hant">；部分病人可只用抗生素，或抗生素加 percutaneous abscess drainage；是否手術取決於範圍與嚴重度。</span><span class="ex-ref">p.2778</span></li>
+<li><span lang="zh-Hant">需要手術時</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">由骨科進行 operative wash out 與 abscess decompression。</span></li>
+<li><span lang="zh-Hant">經驗性抗生素以 </span><strong>vancomycin</strong><span lang="zh-Hant"> 開始；多重共病、免疫低下或穿刺傷所致者，加上 piperacillin-tazobactam、ampicillin-tazobactam 或 carbapenem。</span></li>
+<li><span lang="zh-Hant">確認病原後可降階為口服藥，目標療程 </span><strong class="ex-n">2–3 weeks</strong><span lang="zh-Hant">；依嚴重度與反應，</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">可由 IV 改口服。</span></li>
+<li><span lang="zh-Hant">MSSA：降階為 </span><strong>cefazolin</strong><span lang="zh-Hant"> 或 antistaphylococcal penicillin（e.g. nafcillin、oxacillin）。</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="gas-gangrene" data-w="2396">
+<h2><span lang="zh-Hant">14. Clostridial Gas Gangrene（梭菌性氣性壞疽／肌壞死）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<h3><span lang="zh-Hant">Background（背景）</span></h3>
+<ul>
+<li><em>Clostridium</em><span lang="zh-Hant">：anaerobic 或 aerotolerant、</span><strong>Gram-positive</strong><span lang="zh-Hant">、產毒素的桿菌，常見於土壤與人畜糞便。</span><span class="ex-ref">p.2779</span></li>
+<li><span lang="zh-Hant">與表淺的 clostridial crepitant cellulitis 不同，gas gangrene 是深層感染，特徵為 </span><em>Clostridium</em><span lang="zh-Hant"> 造成的</span><strong><span lang="zh-Hant">骨骼肌嚴重壞死</span></strong><span lang="zh-Hant">；快速進展，</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">伴嚴重全身症狀，有進展為多重器官休克的風險。</span></li>
+<li><span lang="zh-Hant">二次世界大戰時因污染戰傷處的感染（手術時有 crepitus 或氣體釋出）而惡名昭彰。</span></li>
+</ul>
+<h3><span lang="zh-Hant">Etiology &amp; microbiology（病因與微生物）</span></h3>
+<ul>
+<li><span lang="zh-Hant">現今</span><strong><span lang="zh-Hant">最常</span></strong><span lang="zh-Hant">發生於局部外傷或先前手術部位；也可發生於 postpartum，或 medical/spontaneous abortion 後。</span><span class="ex-ref">p.2779</span></li>
+<li><strong>Spontaneous（nontraumatic）</strong><span lang="zh-Hant"> 病例最常見於有 </span><strong><span lang="zh-Hant">gastric malignancy 或 neutropenic gastritis</span></strong><span lang="zh-Hant"> 者；GI cancers（如 colon cancer）可造成腸穿孔，使 </span><em>Clostridium</em><span lang="zh-Hant"> 經血行散播到原本健康、未受傷的部位。</span></li>
+<li><span lang="zh-Hant">最常見病原：</span><em>C. perfringens</em>、<em>C. novyi</em>、<em>C. histolyticum</em>、<em>C. septicum</em>。</li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Setting（情境）</span></th><th scope="col"><span lang="zh-Hant">Most common organism（最常見病原）</span></th></tr></thead>
+<tbody>
+<tr><td>Trauma-related</td><td><strong><em>C. perfringens</em></strong></td></tr>
+<tr><td>Spontaneous, non–trauma-related</td><td><strong><em>C. septicum</em></strong></td></tr>
+<tr><td><span lang="zh-Hant">Uterus/perineum, postpartum 與 postabortive</span></td><td><em>C. sordellii</em><span lang="zh-Hant">（可見於此類 myonecrosis）</span></td></tr>
+<tr><td>IV drug users</td><td><em>C. sordellii</em><span lang="zh-Hant"> 與 </span><em>C. novyi</em></td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">p.2779。</p>
+<h3><span lang="zh-Hant">Clinical features（臨床表現）</span></h3>
+<ul>
+<li><span lang="zh-Hant">Spontaneous 型</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">先有 acute abdominal pain，接著是感染種植處的肢體疼痛。</span><span class="ex-ref">p.2779</span></li>
+<li><span lang="zh-Hant">種植後 </span><strong class="ex-n">24 hours</strong><span lang="zh-Hant"> 內快速進展：皮膚由 </span><strong>pallor</strong> → <strong>deep bronze</strong> → <strong>purple-red mottling</strong>。</li>
+<li><em>Clostridium</em><span lang="zh-Hant"> doubling time 短（</span><strong><span lang="zh-Hant">最短僅 10 minutes</span></strong><span lang="zh-Hant">，as little as），被認為導致快速進展；接種到 fulminant disease 從數小時到 </span><strong class="ex-n">3 days</strong><span lang="zh-Hant">；進展與肌壞死速度可達每小時數 inches。</span></li>
+<li><span lang="zh-Hant">上方皮膚</span><strong><span lang="zh-Hant">可</span></strong><span lang="zh-Hant">變得 edematous、tense、firm，上有充滿 </span><strong>red-blue fluid</strong><span lang="zh-Hant"> 的 bullae。</span></li>
+<li><strong><span lang="zh-Hant">疼痛常很嚴重</span></strong><span lang="zh-Hant">，是顯著特徵。</span></li>
+<li><span lang="zh-Hant">組織內氣體表現為 </span><strong>crepitus</strong><span lang="zh-Hant">，是 clostridial myonecrosis 的 </span><strong>cardinal feature</strong><span lang="zh-Hant">（clostridial crepitant cellulitis 亦然）。</span></li>
+<li><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">見到帶惡臭的棕色分泌物，稱為「</span><strong>dishwater exudate</strong>」。</li>
+<li><span lang="zh-Hant">Postpartum 與 postabortive 病人因感染深，</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">沒有皮膚表現。</span></li>
+<li><span lang="zh-Hant">全身：</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">有 influenza-like prodrome，之後 tachycardia、fever、diaphoresis、tachypnea、hypotension 與 </span><strong>feeling of impending doom</strong>。</li>
+<li><span lang="zh-Hant">腫脹沿肢體上行，</span><strong>compartment syndrome</strong><span lang="zh-Hant"> 風險高；進行性肌壞死可導致 </span><strong>myoglobinuria</strong><span lang="zh-Hant"> 與腎衰竭；全身症狀</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">進展為 shock 與多重器官衰竭。</span></li>
+</ul>
+<h3><span lang="zh-Hant">Diagnosis（診斷）</span></h3>
+<ul>
+<li>Triad：<strong><span lang="zh-Hant">soft-tissue crepitus、severe pain、與發燒不成比例的 tachycardia</span></strong><span lang="zh-Hant">，被認為可診斷。</span><span class="ex-ref">p.2779</span></li>
+<li><span lang="zh-Hant">實際上</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">是臨床上在皮膚病灶處發現氣體而懷疑，再以手術探查確認（肉眼可見 myonecrosis）。</span></li>
+<li><span lang="zh-Hant">組織或滲出物可見大型 </span><strong><span lang="zh-Hant">Gram-positive 或 Gram-variable &quot;blunt-end&quot; rods</span></strong>。</li>
+<li><span lang="zh-Hant">檢驗</span><strong><span lang="zh-Hant">不是診斷所必需</span></strong><span lang="zh-Hant">；但</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">伴 leukocytosis（leukemoid reaction）、hemoconcentration、end-organ damage；休克時</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">有 DIC。</span></li>
+<li><span lang="zh-Hant">如同 NF，</span><strong><span lang="zh-Hant">不鼓勵影像檢查</span></strong><span lang="zh-Hant">（可能延誤治療）；若做 MRI 或 CT，</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">顯示軟組織氣體。</span></li>
+</ul>
+<h3><span lang="zh-Hant">Prognosis（預後）</span></h3>
+<ul>
+<li><span lang="zh-Hant">Morbidity 與 mortality 高；延遲手術使 morbidity 惡化。</span><span class="ex-ref">p.2779–2780</span></li>
+<li><span lang="zh-Hant">肢體病灶 amputation rate 高；</span><strong><span lang="zh-Hant">早期截肢</span></strong><span lang="zh-Hant">已被證實整體降低 morbidity；未截肢者患肢功能</span><strong><span lang="zh-Hant">很少</span></strong><span lang="zh-Hant">能保留。</span><span class="ex-ref">p.2780</span></li>
+<li><span lang="zh-Hant">Mortality 據報</span><strong><span lang="zh-Hant">最高可達 100%</span></strong><span lang="zh-Hant">，以初診即休克者最高。</span></li>
+</ul>
+<h3><span lang="zh-Hant">Management（治療）</span></h3>
+<ul>
+<li><span lang="zh-Hant">如同 NF，</span><strong><span lang="zh-Hant">手術清創是治療主軸</span></strong>；<strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">需多次清創，</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">需截肢；</span><strong><span lang="zh-Hant">常</span></strong><span lang="zh-Hant">需 ICU 照護補充液體與電解質。</span><span class="ex-ref">p.2780</span></li>
+<li><span lang="zh-Hant">確認前依 IDSA（Table 153-6）用 broad-spectrum 抗生素。</span></li>
+<li><span lang="zh-Hant">確認為 </span><em>Clostridium</em><span lang="zh-Hant"> 後：</span><strong>clindamycin + high-dose penicillin</strong><span lang="zh-Hant">；合併的理由是約 </span><strong class="ex-n">5%</strong> <em>Clostridium</em><span lang="zh-Hant"> 對 clindamycin monotherapy 有抗藥性。</span></li>
+<li><span lang="zh-Hant">Penicillin allergy：clindamycin 單一治療或 metronidazole。</span></li>
+<li><span lang="zh-Hant">Penicillin 與 metronidazole 被認為有相反作用，</span><strong><span lang="zh-Hant">不建議併用</span></strong>。</li>
+<li><strong>Hyperbaric oxygen</strong><span lang="zh-Hant">：證據不足，且此治療常需轉送他處，被認為只會延誤或中斷手術與抗生素；</span><strong><span lang="zh-Hant">IDSA 2014 不鼓勵使用</span></strong><span lang="zh-Hant">；2015 Cochrane review 亦顯示輔助 HBO 無整體益處。</span></li>
+</ul>
+<aside class="ex-trap"><strong><span lang="zh-Hant">易錯</span></strong><span lang="zh-Hant">Clostridial myonecrosis 確診後是 clindamycin 加 high-dose penicillin（約 5% 對 clindamycin 單用有抗藥性），penicillin 與 metronidazole 不建議併用（p.2780）。</span></aside>
+</section>
+
+<section class="ex-note" id="discrepancies" data-w="458">
+<h2><span lang="zh-Hant">15. Fitzpatrick vs McKee（兩書說法差異）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Item（項目）</span></th><th scope="col">Fitzpatrick 9e</th><th scope="col">McKee 5e</th></tr></thead>
+<tbody>
+<tr><td><span lang="zh-Hant">NF 最常見病原</span></td><td><span lang="zh-Hant">Community-acquired NSTI 最常見 </span><em>S. pyogenes</em><span lang="zh-Hant">；hospital-acquired 最常見 </span><em>S. aureus</em> <span class="ex-ref">p.2771</span></td><td><span lang="zh-Hant">Group A β-hemolytic streptococci 最早被認為是主要病原；部分系列中 </span><em>S. aureus</em><span lang="zh-Hant"> 最常被培養出 </span><span class="ex-ref ex-ref-mckee">McKee p.865</span></td></tr>
+<tr><td>NF mortality</td><td><span lang="zh-Hant">成人 </span><strong class="ex-n">20%–30%</strong><span lang="zh-Hant">；兒童約 </span><strong class="ex-n">10%–15%</strong> <span class="ex-ref">p.2774</span></td><td><span lang="zh-Hant">報告範圍 </span><strong class="ex-n">3.4%–53%</strong> <span class="ex-ref ex-ref-mckee">McKee p.865</span></td></tr>
+<tr><td><span lang="zh-Hant">Fournier gangrene 部位</span></td><td><span lang="zh-Hant">Genitalia、perineum、anus，偶爾下腹部皮膚 </span><span class="ex-ref">p.2772</span></td><td><span lang="zh-Hant">男性 penis、scrotum、perineum、abdominal wall，女性（較少）vulva </span><span class="ex-ref ex-ref-mckee">McKee p.865</span></td></tr>
+<tr><td>Fournier gangrene mortality</td><td><span lang="zh-Hant">未列數字</span></td><td><span lang="zh-Hant">Ch18：約 </span><strong class="ex-n">16–20%</strong>（3%–80%）<span class="ex-ref ex-ref-mckee">McKee p.865</span><span lang="zh-Hant">；Ch12：成人約 </span><strong class="ex-n">25%</strong> <span class="ex-ref ex-ref-mckee">McKee p.514</span></td></tr>
+</tbody>
+</table></div>
+</section>
+</section></div></div></main><style> .mag-foot-top{ max-width:1440px; margin:0 auto; display:grid; grid-template-columns:1.4fr 2fr; gap:clamp(32px,5vw,80px); padding-bottom:48px; border-bottom:0.5px solid rgba(247,243,236,.16); }          .mag-foot-disclaimer{ max-width:1440px; margin:32px auto 0; display:grid; grid-template-columns:120px 1fr; gap:24px; padding:24px 0; border-bottom:0.5px solid rgba(247,243,236,.16); } .mag-disc-tag{ font-family:Inter,ui-monospace,monospace; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:rgba(247,243,236,.5); padding-top:4px; } .mag-foot-disclaimer p{ margin:0; font-size:13px; line-height:1.7; color:rgba(247,243,236,.78); } .mag-foot-bot{ max-width:1440px; margin:24px auto 0; display:flex; justify-content:space-between; align-items:center; gap:16px; font-family:Inter,ui-monospace,monospace; font-size:11px; letter-spacing:.1em; color:rgba(247,243,236,.55); flex-wrap:wrap; } @media (max-width:980px){ .mag-foot-top{ grid-template-columns:1fr; } .mag-foot-disclaimer{ grid-template-columns:1fr; }  } @media (max-width:560px){  }</style>
 <footer class="mag-footer"><div class="mag-foot-top"><div class="mag-foot-brand"><div class="mag-foot-brand-title"><span class="mfb-en" data-zh="陳翊嘉 醫師" data-en="Dr. Chen Yi-Jia">Dr. Chen Yi-Jia</span><br><span class="mfb-zh" data-zh="皮膚科衛教筆記" data-en="Dermatology Notes">Dermatology Notes</span></div><p data-zh="從診間到日常、好好照顧你的皮膚。" data-en="From the clinic to your everyday skin.">From the clinic to your everyday skin.</p></div><div class="mag-foot-cols"><div><div class="mag-foot-heading" data-zh="網站" data-en="Site">Site</div><ul><li><a href="/en" data-zh="首頁" data-en="Home">Home</a></li><li><a href="/en/blog" data-zh="衛教文章" data-en="Articles">Articles</a></li><li><a href="/en/blog/topics" data-zh="主題地圖" data-en="Topic map">Topic map</a></li><li><a href="/en/tools" data-zh="量表計算器" data-en="Calculators">Calculators</a></li><li><a href="/en/glossary" data-zh="醫學詞彙" data-en="Glossary">Glossary</a></li></ul></div><div><div class="mag-foot-heading" data-zh="關於" data-en="About">About</div><ul><li><a href="/en/about" data-zh="作者" data-en="Author">Author</a></li><li><a href="/en/privacy" data-zh="隱私權政策" data-en="Privacy">Privacy</a></li><li><a href="mailto:expertise88864@gmail.com" data-zh="聯絡 Email" data-en="Contact">Contact</a></li></ul></div><div><div class="mag-foot-heading" data-zh="訂閱" data-en="Subscribe">Subscribe</div><ul><li><a href="/blog/feed.xml">RSS Feed</a></li><li><a href="/blog/atom.xml">Atom Feed</a></li></ul></div></div></div><div class="mag-foot-disclaimer"><span class="mag-disc-tag">Disclaimer</span><p data-zh="本網站內容僅作為一般醫學教育與資訊參考、不構成個別醫療建議、亦不能取代面對面的問診、檢查與處方。任何用藥、停藥、調整劑量或就醫決定、請以您的主治醫師判斷為準。" data-en="All content is for general educational reference only, does not constitute individual medical advice, and cannot replace an in-person consultation, examination or prescription. Decisions to start, stop or adjust any medication, or to seek care, should follow your treating physician's judgement.">All content is for general educational reference only, does not constitute individual medical advice, and cannot replace an in-person consultation, examination or prescription. Decisions to start, stop or adjust any medication, or to seek care, should follow your treating physician's judgement.</p></div><div class="mag-foot-bot"><span>© <span id="yr">2026</span> Chen, Yi-Jia M.D. · <span data-zh="皮膚科衛教筆記" data-en="Dermatology Notes">Dermatology Notes</span></span><span data-zh="Made with patience, in Taiwan." data-en="Made with patience, in Taiwan.">Made with patience, in Taiwan.</span><!-- build 2026-05-14 02:00 (R20： 拔 Tailwind CDN 改本地 7KB CSS(省 600ms+ LCP)、CSP+HSTS 安全表頭、移除 meta keywords、4 個新計算器(VAS/IGA/ASIS/VASI)、文章圖片變大+lightbox 點擊放大、PHQ-9 移除/DLQI 全篇加入、雙語 MutationObserver 自動翻譯動態內容、GitHub Actions CI(html-validate/link-check/meta/Lighthouse)、4 假 PMID 修正 | SW v48) --></div></footer>
 <script defer src="/assets/inline/en-locale-banner.js"></script>
 <script src="/blog/blog-shared.min.js?v=202611252330" defer></script>

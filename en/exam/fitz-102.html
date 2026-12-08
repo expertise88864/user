@@ -492,7 +492,341 @@ body.ex-quiz .ex-q.ex-hide{display:none}
 <style id="dn-nav-critical">.dn-nav{display:flex;align-items:center;gap:6px;flex-shrink:0;margin-left:auto}.dn-nav-link{display:inline-flex;align-items:center;padding:6px 12px;border-radius:9999px;font-size:12.5px;font-weight:600;color:var(--teal-deep,#4d6358);text-decoration:none;white-space:nowrap}.dn-nav-link:hover{background:var(--mint-soft,#eaf6f3);color:#0e7c86}.dn-nav .dn-nav-divider{width:1px;height:20px;background:var(--border,#dcd5c8);margin:0 4px}.dn-nav-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9999px;color:var(--teal-deep,#4d6358);background:transparent;border:0;cursor:pointer;font-size:15px;line-height:1;padding:0}.dn-nav-icon:hover{background:var(--mint-soft,#eaf6f3)}.dn-nav-icon::after{display:none}.dn-nav .lang-select{margin:0 0 0 6px;padding:6px 22px 6px 10px;min-height:32px;font-size:11.5px}.dn-nav-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:9999px;color:var(--teal-deep,#4d6358);background:transparent;border:0;cursor:pointer;flex-shrink:0;margin-left:auto}@media(max-width:899px){header.dn-nav-expanded{z-index:70}.dn-nav{display:none;position:fixed;top:64px;right:0;left:0;background:var(--bg,#faf7f2);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;flex-direction:column;align-items:stretch;padding:14px 18px;border-bottom:1px solid var(--border,#dcd5c8);gap:2px}.dn-nav.open,.dn-nav.dn-nav-open{display:flex}.dn-nav-link{min-height:44px;padding:11px 14px;font-size:14px;border-radius:10px;justify-content:flex-start}.dn-nav-icon{width:auto;min-height:44px;height:auto;padding:11px 14px;border-radius:10px;justify-content:flex-start;gap:10px;font-size:14px}.dn-nav-icon::after{display:inline;content:attr(aria-label)!important;white-space:nowrap;font-size:14px;font-weight:600}.dn-nav .dn-nav-divider{display:none}.dn-nav .lang-select{min-height:44px;flex-shrink:0}.dn-nav-burger{display:inline-flex}}</style></head><body class="font-sans antialiased text-ink-900"><a href="#main-content" class="skip-to-main" data-zh="跳至主要內容" data-en="Skip to main content">Skip to main content</a><header class="sticky top-0 z-40 backdrop-blur border-b" style="background:rgba(250,247,242,.92); border-color:var(--border)"><div class="max-w-6xl mx-auto px-5 sm:px-8"><div class="h-16 flex items-center justify-between gap-3"><a href="/en" class="flex items-center gap-3 min-w-0 flex-shrink-0"><img src="/icon.svg" alt="ChenDermatologist" class="w-9 h-9 rounded-lg flex-shrink-0" width="36" height="36" fetchpriority="high" loading="eager" decoding="async"><div class="min-w-0 leading-tight"><div class="font-display font-semibold text-[16px] sm:text-[18px] teal-text">ChenDermatologist</div><div class="text-[10.5px] sm:text-[11.5px] text-ink-500 mt-0.5 truncate" data-zh="陳翊嘉醫師 · 皮膚科衛教筆記" data-en="Dr. Chen Yi-Jia · Dermatology Notes">Dr. Chen Yi-Jia · Dermatology Notes</div></div></a><nav class="dn-nav" aria-label="主導覽"><a href="/en/blog" class="dn-nav-link" data-zh="衛教文章" data-en="Articles">Articles</a><a href="/en/exam" class="dn-nav-link" data-zh="皮膚科專科考試" data-en="Board Exam">Board Exam</a><a href="/en/about" class="dn-nav-link" data-zh="關於我" data-en="About">About</a><span class="dn-nav-divider" aria-hidden="true"></span><button type="button" id="dn-nav-search" class="dn-nav-icon" aria-label="搜尋" title="搜尋文章 (Cmd/Ctrl + K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button><button type="button" id="dn-nav-theme" class="dn-nav-icon" aria-label="切換暗色模式" title="切換亮 / 暗">🌙</button><select id="langToggle" class="lang-select" aria-label="Language" title="語言切換"><option value="zh">中文</option><option value="en">EN</option></select></nav><button type="button" id="dn-nav-burger" class="dn-nav-burger" aria-label="開啟選單" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button></div></div></header>
 <style>          @media (max-width:899px){   @keyframes dnNavSlide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}    #dn-nav-search::after{content:'搜尋'} #dn-nav-theme::after{content:'切換暗色'}  #langToggle{align-self:flex-start;margin-top:4px} } body.dn-en #dn-nav-search::after{content:'Search'} body.dn-en #dn-nav-theme::after{content:'Theme'}</style>
 <script src="/assets/inline/nav-burger.js?v=202611252330" defer></script>
-<main id="main-content" class="ex-main" data-exam-page="chapter" data-exam-data="/en/exam/exam-data.json?v=6dfe7baf29"><div id="dn-en-banner" class="ex-en-banner">English translation of the Chinese study notes; the <a href="/exam/fitz-102" id="dn-en-banner-zh" lang="zh-Hant">中文版</a> is authoritative. Translated for convenience and not yet reviewed by the author.</div><div class="max-w-3xl mx-auto px-5 sm:px-8 pt-12 sm:pt-14 pb-16"><nav class="crumbs" aria-label="Breadcrumb"><a href="/en">Home</a><span class="ex-sep" aria-hidden="true">/</span><a href="/en/exam">Board Exam</a><span class="ex-sep" aria-hidden="true">/</span><span>Ch.102</span></nav><p class="ex-kicker">Fitzpatrick 9e · Part 18 Psychosocial Skin Disease</p><h1 class="ex-h1">Ch.102 Physical Abuse</h1><p class="ex-meta">Textbook pp. 1717–1726 · 1 questions (1 with explanations) · <span class="ex-updated">Last updated: <time datetime="2026-10-21">2026-10-21</time></span></p><p class="ex-meta">year 107: 1</p><section class="ex-links" aria-labelledby="links-h"><h2 id="links-h" class="ex-h2 ex-h2-sm">Images and further reading</h2><p class="ex-meta">Textbook figures are copyrighted; see clinical and pathology photos on these sites (external, opens in a new tab).</p><div class="ex-links-group"><p class="ex-links-name">DermNet (clinical photos and disease overviews)</p><ul><li><a href="https://dermnetnz.org/topics/coining" target="_blank" rel="noopener noreferrer">Coining</a></li><li><a href="https://dermnetnz.org/topics/cupping" target="_blank" rel="noopener noreferrer">Cupping</a></li><li><a href="https://dermnetnz.org/topics/phytophotodermatitis" target="_blank" rel="noopener noreferrer">Phytophotodermatitis</a></li><li><a href="https://dermnetnz.org/topics/purpura" target="_blank" rel="noopener noreferrer">Purpura</a></li><li><a href="https://dermnetnz.org/topics/anogenital-warts" target="_blank" rel="noopener noreferrer">Anogenital warts</a></li><li><a href="https://dermnetnz.org/topics/lichen-sclerosus" target="_blank" rel="noopener noreferrer">Lichen sclerosus</a></li><li><a href="https://dermnetnz.org/topics/fixed-drug-eruption" target="_blank" rel="noopener noreferrer">Fixed drug eruption</a></li><li><a href="https://dermnetnz.org/topics/chilblains" target="_blank" rel="noopener noreferrer">Chilblains (Pernio)</a></li><li><a href="https://dermnetnz.org/topics/incontinentia-pigmenti" target="_blank" rel="noopener noreferrer">Incontinentia pigmenti</a></li><li><a href="https://dermnetnz.org/topics/ehlers-danlos-syndrome" target="_blank" rel="noopener noreferrer">Ehlers-Danlos syndrome</a></li></ul></div><div class="ex-links-group"><p class="ex-links-name">PathologyOutlines (pathology images)</p><ul><li><a href="https://www.pathologyoutlines.com/topic/skinnontumorlichensclerosus.html" target="_blank" rel="noopener noreferrer">Lichen sclerosus</a></li><li><a href="https://www.pathologyoutlines.com/topic/skintumornonmelanocyticcondyloma.html" target="_blank" rel="noopener noreferrer">Condyloma</a></li></ul></div></section><section class="ex-notes"><h2 class="ex-h2">Study notes</h2><p class="ex-pending">This chapter's study notes have not been translated yet; read them in the <a href="/exam/fitz-102#notes-h" lang="zh-Hant">中文版</a> (Chinese).</p></section><section aria-labelledby="qs-h"><h2 id="qs-h" class="ex-h2">Questions</h2><div class="ex-toolbar" role="group" aria-label="Answer mode"><button type="button" class="ex-mode" data-mode="quiz" aria-pressed="false">Quiz mode</button><button type="button" class="ex-mode" data-mode="browse" aria-pressed="true">Browse mode</button><span class="ex-toolbar-hint">Quiz mode: the explanation appears after you submit. Browse mode: answers and explanations are shown.</span></div><article class="ex-q" id="q-107-01" data-qid="107-01" data-answer="E"><header class="ex-q-head"><span class="ex-q-no"><a href="/en/exam/year-107#q-107-01">Year 107 · Q1</a></span><span class="ex-chips"><a class="ex-chip" href="/en/exam/fitz-99#q-107-01">Ch.99</a><span class="ex-chip ex-chip-on">Ch.102</span></span></header><div class="ex-quote" data-ymyl="quoted-exam"><p class="ex-stem">Which of the following statements about the care of thermal burns of the skin is correct?</p><ul class="ex-stmts"><li><span class="ex-stmt-id">①</span>In the initial assessment of a scald, besides estimating size and depth, if there are nearly circumferential lesions of the body or a limb, one must monitor carefully for respiratory difficulty or limb ischemia.</li><li><span class="ex-stmt-id">②</span>The Rule of nine is commonly used to assess burn area; the rule of nine for pediatric patients differs slightly from that for adults: the head and neck proportion increases to 18%, while the proportions for the thigh and trunk are reduced.</li><li><span class="ex-stmt-id">③</span>In pediatric burn patients, attention should be paid to possible domestic violence or abuse, and a report should be made when necessary.</li><li><span class="ex-stmt-id">④</span>For severe burns of the external ear, because cartilage may be involved, mafenide acetate should be the first-choice topical agent.</li></ul><fieldset class="ex-opts"><legend class="ex-sr">Options</legend><label class="ex-opt" data-key="A"><input type="radio" name="ans-107-01" value="A" aria-labelledby="o-107-01-A t-107-01-A"><span class="ex-opt-key" id="o-107-01-A">A</span><span class="ex-opt-text" id="t-107-01-A">①③</span></label><label class="ex-opt" data-key="B"><input type="radio" name="ans-107-01" value="B" aria-labelledby="o-107-01-B t-107-01-B"><span class="ex-opt-key" id="o-107-01-B">B</span><span class="ex-opt-text" id="t-107-01-B">②④</span></label><label class="ex-opt" data-key="C"><input type="radio" name="ans-107-01" value="C" aria-labelledby="o-107-01-C t-107-01-C"><span class="ex-opt-key" id="o-107-01-C">C</span><span class="ex-opt-text" id="t-107-01-C">①②③</span></label><label class="ex-opt" data-key="D"><input type="radio" name="ans-107-01" value="D" aria-labelledby="o-107-01-D t-107-01-D"><span class="ex-opt-key" id="o-107-01-D">D</span><span class="ex-opt-text" id="t-107-01-D">④</span></label><label class="ex-opt" data-key="E" data-correct><input type="radio" name="ans-107-01" value="E" aria-labelledby="o-107-01-E t-107-01-E"><span class="ex-opt-key" id="o-107-01-E">E</span><span class="ex-opt-text" id="t-107-01-E">①②③④</span></label></fieldset></div><div class="ex-actions"><button type="button" class="ex-submit">Submit</button><button type="button" class="ex-reset">Try again</button><span class="ex-result" aria-live="polite"></span></div><div class="ex-reveal"><p class="ex-answer">Official answer: <strong>E</strong></p><div class="ex-expl"><p class="ex-summary">①②③④ are all true. Answer: E.</p><ul class="ex-items"><li class="ex-ok"><span class="ex-item-key">①</span><span class="ex-item-label">True</span><span class="ex-item-text">Circumferential burns of the extremities cause compartment syndrome through tissue edema and constriction by eschar, producing nerve compression and vascular compromise; full-thickness burns of the trunk restrict respiration, especially in children, and require chest escharotomy. Initial assessment should exclude circumferential burns that can cause distal tissue ischemia and necrosis.</span><span class="ex-item-refs"><a class="ex-ref" href="/en/exam/fitz-99">Fitzpatrick 9e ch.99 p.1681</a>; <a class="ex-ref" href="/en/exam/fitz-99">Fitzpatrick 9e ch.99 p.1686</a></span></li><li class="ex-ok"><span class="ex-item-key">②</span><span class="ex-item-label">True</span><span class="ex-item-text">Table 99-4: pediatric rule-of-nines head and neck 18% (adult 9%), each lower limb 15% (adult 18%), each upper limb 10%, anterior and posterior trunk 16% each (adult 18% each); that is, head and neck increase while lower limbs and trunk decrease. The main text of the textbook separately gives 14% for the child&#x27;s lower limb and 18% for the trunk, which is inconsistent with the table; Table 99-4 is taken as authoritative.</span><span class="ex-item-refs"><a class="ex-ref" href="/en/exam/fitz-99">Fitzpatrick 9e ch.99 p.1687</a>; <a class="ex-ref" href="/en/exam/fitz-99">Fitzpatrick 9e ch.99 p.1685</a></span></li><li class="ex-ok"><span class="ex-item-key">③</span><span class="ex-item-label">True</span><span class="ex-item-text">The most common cause of burns in children is hot liquid; symmetrical, sharply demarcated, stocking-glove or buttock immersion-type scalds, and contact burns matching the shape of an object all suggest inflicted burns. By law all suspected child abuse must be reported, and even an accidental burn that represents caregiver neglect must be reported.</span><span class="ex-item-refs"><span class="ex-ref">Fitzpatrick 9e ch.102 p.1717</span>; <span class="ex-ref">Fitzpatrick 9e ch.102 p.1720</span></span></li><li class="ex-ok"><span class="ex-item-key">④</span><span class="ex-item-label">True</span><span class="ex-item-text">Sulfamylon (mafenide acetate) penetrates cartilaginous areas (e.g., nose, ear) better than other dressings, so it is used for burns over cartilaginous areas; drawbacks are that it is more painful, may cause hyperchloremic metabolic acidosis, and with prolonged use is prone to fungal infection.</span><span class="ex-item-refs"><a class="ex-ref" href="/en/exam/fitz-99">Fitzpatrick 9e ch.99 p.1686-1687</a></span></li></ul><p class="ex-flag-note"><span class="ex-flag-tag">Note</span>The main text of Fitzpatrick ch99 and Table 99-4 are inconsistent on the child&#x27;s lower limb and trunk proportions; the table supports ②, so it was judged by the table. McKee does not cover burn area assessment.</p></div></div></article></section></div></main><style> .mag-foot-top{ max-width:1440px; margin:0 auto; display:grid; grid-template-columns:1.4fr 2fr; gap:clamp(32px,5vw,80px); padding-bottom:48px; border-bottom:0.5px solid rgba(247,243,236,.16); }          .mag-foot-disclaimer{ max-width:1440px; margin:32px auto 0; display:grid; grid-template-columns:120px 1fr; gap:24px; padding:24px 0; border-bottom:0.5px solid rgba(247,243,236,.16); } .mag-disc-tag{ font-family:Inter,ui-monospace,monospace; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:rgba(247,243,236,.5); padding-top:4px; } .mag-foot-disclaimer p{ margin:0; font-size:13px; line-height:1.7; color:rgba(247,243,236,.78); } .mag-foot-bot{ max-width:1440px; margin:24px auto 0; display:flex; justify-content:space-between; align-items:center; gap:16px; font-family:Inter,ui-monospace,monospace; font-size:11px; letter-spacing:.1em; color:rgba(247,243,236,.55); flex-wrap:wrap; } @media (max-width:980px){ .mag-foot-top{ grid-template-columns:1fr; } .mag-foot-disclaimer{ grid-template-columns:1fr; }  } @media (max-width:560px){  }</style>
+<main id="main-content" class="ex-main" data-exam-page="chapter" data-exam-data="/en/exam/exam-data.json?v=6dfe7baf29"><div id="dn-en-banner" class="ex-en-banner">English translation of the Chinese study notes; the <a href="/exam/fitz-102" id="dn-en-banner-zh" lang="zh-Hant">中文版</a> is authoritative. Translated for convenience and not yet reviewed by the author.</div><div class="ex-layout"><details class="ex-toc ex-toc-side" open><summary>Chapter outline</summary><nav aria-label="Chapter outline"><ol><li><a href="#overview" title="1. Overview（概論）" aria-label="1. Overview（概論）">1. Overview</a></li><li><a href="#epidemiology" title="2. Epidemiology（流行病學）" aria-label="2. Epidemiology（流行病學）">2. Epidemiology</a></li><li><a href="#morphology-location" title="3. Cutaneous Findings: Morphology &amp; Location（皮膚表現：形態與部位）" aria-label="3. Cutaneous Findings: Morphology &amp; Location（皮膚表現：形態與部位）">3. Cutaneous Findings: Morphology &amp; Location</a></li><li><a href="#patterned-injuries" title="4. Distribution &amp; Patterned Injuries（分布與特殊形狀傷害）" aria-label="4. Distribution &amp; Patterned Injuries（分布與特殊形狀傷害）">4. Distribution &amp; Patterned Injuries</a></li><li><a href="#burns" title="5. Inflicted Burns（蓄意燙傷）" aria-label="5. Inflicted Burns（蓄意燙傷）">5. Inflicted Burns</a></li><li><a href="#risk-factors" title="6. Etiology &amp; Risk Factors（病因與危險因子）" aria-label="6. Etiology &amp; Risk Factors（病因與危險因子）">6. Etiology &amp; Risk Factors</a></li><li><a href="#diagnosis" title="7. Diagnosis: History &amp; Examination（診斷：病史與檢查）" aria-label="7. Diagnosis: History &amp; Examination（診斷：病史與檢查）">7. Diagnosis: History &amp; Examination</a></li><li><a href="#workup" title="8. Laboratory &amp; Imaging（檢驗與影像）" aria-label="8. Laboratory &amp; Imaging（檢驗與影像）">8. Laboratory &amp; Imaging</a></li><li><a href="#ddx" title="9. Differential Diagnosis（鑑別診斷）" aria-label="9. Differential Diagnosis（鑑別診斷）">9. Differential Diagnosis</a></li><li><a href="#prognosis" title="10. Clinical Course &amp; Prognosis（病程與預後）" aria-label="10. Clinical Course &amp; Prognosis（病程與預後）">10. Clinical Course &amp; Prognosis</a></li><li><a href="#management" title="11. Management &amp; Reporting（處置與通報）" aria-label="11. Management &amp; Reporting（處置與通報）">11. Management &amp; Reporting</a></li><li class="ex-toc-qs"><a href="#qs-h">Questions (1)</a></li></ol></nav></details><div class="ex-content"><nav class="crumbs" aria-label="Breadcrumb"><a href="/en">Home</a><span class="ex-sep" aria-hidden="true">/</span><a href="/en/exam">Board Exam</a><span class="ex-sep" aria-hidden="true">/</span><span>Ch.102</span></nav><p class="ex-kicker">Fitzpatrick 9e · Part 18 Psychosocial Skin Disease</p><h1 class="ex-h1">Ch.102 Physical Abuse</h1><p class="ex-meta">Textbook pp. 1717–1726 · 1 questions (1 with explanations) · <span class="ex-updated">Last updated: <time datetime="2026-10-21">2026-10-21</time></span></p><p class="ex-meta">year 107: 1</p><section class="ex-links" aria-labelledby="links-h"><h2 id="links-h" class="ex-h2 ex-h2-sm">Images and further reading</h2><p class="ex-meta">Textbook figures are copyrighted; see clinical and pathology photos on these sites (external, opens in a new tab).</p><div class="ex-links-group"><p class="ex-links-name">DermNet (clinical photos and disease overviews)</p><ul><li><a href="https://dermnetnz.org/topics/coining" target="_blank" rel="noopener noreferrer">Coining</a></li><li><a href="https://dermnetnz.org/topics/cupping" target="_blank" rel="noopener noreferrer">Cupping</a></li><li><a href="https://dermnetnz.org/topics/phytophotodermatitis" target="_blank" rel="noopener noreferrer">Phytophotodermatitis</a></li><li><a href="https://dermnetnz.org/topics/purpura" target="_blank" rel="noopener noreferrer">Purpura</a></li><li><a href="https://dermnetnz.org/topics/anogenital-warts" target="_blank" rel="noopener noreferrer">Anogenital warts</a></li><li><a href="https://dermnetnz.org/topics/lichen-sclerosus" target="_blank" rel="noopener noreferrer">Lichen sclerosus</a></li><li><a href="https://dermnetnz.org/topics/fixed-drug-eruption" target="_blank" rel="noopener noreferrer">Fixed drug eruption</a></li><li><a href="https://dermnetnz.org/topics/chilblains" target="_blank" rel="noopener noreferrer">Chilblains (Pernio)</a></li><li><a href="https://dermnetnz.org/topics/incontinentia-pigmenti" target="_blank" rel="noopener noreferrer">Incontinentia pigmenti</a></li><li><a href="https://dermnetnz.org/topics/ehlers-danlos-syndrome" target="_blank" rel="noopener noreferrer">Ehlers-Danlos syndrome</a></li></ul></div><div class="ex-links-group"><p class="ex-links-name">PathologyOutlines (pathology images)</p><ul><li><a href="https://www.pathologyoutlines.com/topic/skinnontumorlichensclerosus.html" target="_blank" rel="noopener noreferrer">Lichen sclerosus</a></li><li><a href="https://www.pathologyoutlines.com/topic/skintumornonmelanocyticcondyloma.html" target="_blank" rel="noopener noreferrer">Condyloma</a></li></ul></div></section><details class="ex-toc ex-toc-mobile"><summary>Chapter outline</summary><nav aria-label="Chapter outline (expandable)"><ol><li><a href="#overview" title="1. Overview（概論）" aria-label="1. Overview（概論）">1. Overview</a></li><li><a href="#epidemiology" title="2. Epidemiology（流行病學）" aria-label="2. Epidemiology（流行病學）">2. Epidemiology</a></li><li><a href="#morphology-location" title="3. Cutaneous Findings: Morphology &amp; Location（皮膚表現：形態與部位）" aria-label="3. Cutaneous Findings: Morphology &amp; Location（皮膚表現：形態與部位）">3. Cutaneous Findings: Morphology &amp; Location</a></li><li><a href="#patterned-injuries" title="4. Distribution &amp; Patterned Injuries（分布與特殊形狀傷害）" aria-label="4. Distribution &amp; Patterned Injuries（分布與特殊形狀傷害）">4. Distribution &amp; Patterned Injuries</a></li><li><a href="#burns" title="5. Inflicted Burns（蓄意燙傷）" aria-label="5. Inflicted Burns（蓄意燙傷）">5. Inflicted Burns</a></li><li><a href="#risk-factors" title="6. Etiology &amp; Risk Factors（病因與危險因子）" aria-label="6. Etiology &amp; Risk Factors（病因與危險因子）">6. Etiology &amp; Risk Factors</a></li><li><a href="#diagnosis" title="7. Diagnosis: History &amp; Examination（診斷：病史與檢查）" aria-label="7. Diagnosis: History &amp; Examination（診斷：病史與檢查）">7. Diagnosis: History &amp; Examination</a></li><li><a href="#workup" title="8. Laboratory &amp; Imaging（檢驗與影像）" aria-label="8. Laboratory &amp; Imaging（檢驗與影像）">8. Laboratory &amp; Imaging</a></li><li><a href="#ddx" title="9. Differential Diagnosis（鑑別診斷）" aria-label="9. Differential Diagnosis（鑑別診斷）">9. Differential Diagnosis</a></li><li><a href="#prognosis" title="10. Clinical Course &amp; Prognosis（病程與預後）" aria-label="10. Clinical Course &amp; Prognosis（病程與預後）">10. Clinical Course &amp; Prognosis</a></li><li><a href="#management" title="11. Management &amp; Reporting（處置與通報）" aria-label="11. Management &amp; Reporting（處置與通報）">11. Management &amp; Reporting</a></li><li class="ex-toc-qs"><a href="#qs-h">Questions (1)</a></li></ol></nav></details><section class="ex-notes" aria-labelledby="notes-h"><h2 id="notes-h" class="ex-h2">Study notes</h2><div class="ex-notes-tools"><span class="ex-legend"><mark class="ex-key">Highlighted</mark> = tested (question numbers follow)<span class="ex-legend-trap">Red box</span> = common trap<strong class="ex-n">Bold numbers</strong> = cut-off values</span></div><p class="ex-reading" id="ex-reading" hidden></p><section class="ex-note" id="overview" data-w="543">
+<h2><span lang="zh-Hant">1. Overview（概論）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<ul>
+<li><span lang="zh-Hant">Abuse 是全球性的醫療問題，在無法提供可靠病史者（pediatric、geriatric、cognitively impaired）或害怕通報後果者特別難診斷。</span><span class="ex-ref">p.1717</span></li>
+<li><span lang="zh-Hant">傷害可來自 primary trauma（abrasions、hematomas、choke marks）或初始創傷的 secondary effects（如 thermal injuries）；表淺皮膚徵象也可能提示內部傷害的存在與範圍。</span></li>
+<li><span lang="zh-Hant">Internal organ hemorrhage 可致命，head 與 abdominal injuries 尤其需注意（但不限於此）。辨識可疑的皮膚表現</span><strong><span lang="zh-Hant">可能</span></strong><span lang="zh-Hant">有助及早介入、改善結果。</span></li>
+</ul>
+<h3><span lang="zh-Hant">At-a-glance（重點速覽）</span></h3>
+<ul>
+<li><span lang="zh-Hant">Child abuse、elder abuse、domestic violence 都常見，影響所有 socioeconomic classes 與 races。</span><span class="ex-ref">p.1717</span></li>
+<li><span lang="zh-Hant">Soft padded areas 的瘀青，以及多處、不同癒合階段的 patterned bruising，可疑為虐待。</span></li>
+<li><mark class="ex-key"><span lang="zh-Hant">Bilateral 且 uniform 的燙傷可疑為虐待</span></mark><span class="ex-qref">107-01</span>。</li>
+<li><mark class="ex-key"><span lang="zh-Hant">法律規定所有疑似 child abuse 都必須通報；elder abuse 則是部分州（in some states）規定</span></mark><span class="ex-qref">107-01</span>。</li>
+</ul>
+</section>
+
+<section class="ex-note" id="epidemiology" data-w="942">
+<h2><span lang="zh-Hant">2. Epidemiology（流行病學）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<p><span lang="zh-Hant">多種虐待可同時發生。</span><span class="ex-ref">p.1717</span></p>
+<h3><span lang="zh-Hant">Child abuse（兒童虐待）</span></h3>
+<ul>
+<li><span lang="zh-Hant">即使後果可能嚴重甚至致命，仍 under-identified、under-reported。</span><span class="ex-ref">p.1717</span></li>
+<li><span lang="zh-Hant">美國 child abuse/neglect 年發生數 </span><strong class="ex-n">700,000 to 1.25 million</strong><span lang="zh-Hant"> children，其中約 </span><strong class="ex-n">18%</strong><span lang="zh-Hant"> 涉及 physical abuse。</span></li>
+<li><span lang="zh-Hant">美國與歐洲已開發國家，童年任何時期 physical abuse 的 prevalence 為 </span><strong class="ex-n">5% to 16%</strong><span lang="zh-Hant">；估計只有 </span><strong class="ex-n">5%</strong><span lang="zh-Hant"> 的事件被通報到 child protective services。</span></li>
+<li><span lang="zh-Hant">美國估計每年 </span><strong class="ex-n">more than 300,000</strong><span lang="zh-Hant"> 名兒童遭受 sexual abuse；lifetime risk 女孩約 </span><strong class="ex-n">25% to 40%</strong><span lang="zh-Hant">、男性約 </span><strong class="ex-n">10%</strong>。</li>
+</ul>
+<h3><span lang="zh-Hant">Elder abuse（老人虐待）</span></h3>
+<ul>
+<li><span lang="zh-Hant">是 one of the fastest-growing forms of abuse（成長最快的虐待形式之一）。</span><span class="ex-ref">p.1717</span></li>
+<li><span lang="zh-Hant">National Center on Elder Abuse 估計美國每年 </span><strong class="ex-n">1 to 2 million</strong><span lang="zh-Hant"> 名 65 歲以上者受害；abuse </span><strong>may</strong><span lang="zh-Hant"> 影響 </span><strong class="ex-n">2% to 10%</strong><span lang="zh-Hant"> 的老年人口。</span></li>
+<li><span lang="zh-Hant">Age &gt;80 years 者受虐可能性高 </span><strong class="ex-n">2 to 3 times</strong>。</li>
+<li><span lang="zh-Hant">真正 prevalence 難以估計：有研究認為每通報 1 例，至少另有 </span><strong class="ex-n">5</strong><span lang="zh-Hant"> 例未被發現。社會各階層都受影響。</span></li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Type of elder abuse（老人虐待類型）</span></th><th scope="col"><span lang="zh-Hant">Proportion（比例）</span></th></tr></thead>
+<tbody>
+<tr><td>Neglect</td><td><strong class="ex-n">55%</strong></td></tr>
+<tr><td>Physical abuse</td><td><strong class="ex-n">15%</strong></td></tr>
+<tr><td>Financial and material abuse</td><td><strong class="ex-n">12%</strong></td></tr>
+<tr><td>Emotional or psychological abuse</td><td><strong class="ex-n">8%</strong></td></tr>
+<tr><td>Sexual abuse</td><td><strong class="ex-n">1%</strong></td></tr>
+<tr><td>Unspecified forms of abuse</td><td><strong class="ex-n">9%</strong></td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">Table 102-1（Types of Elder Abuse），p.1718。</p>
+<h3><span lang="zh-Hant">Domestic abuse（家庭暴力）</span></h3>
+<ul>
+<li><span lang="zh-Hant">保守估計美國每年約 </span><strong class="ex-n">1 million</strong><span lang="zh-Hant"> 人遭受 domestic violence，實際數字 likely 接近 </span><strong class="ex-n">4 million</strong>。<span class="ex-ref">p.1717</span></li>
+<li><span lang="zh-Hant">受害者約 </span><strong class="ex-n">90% to 95%</strong><span lang="zh-Hant"> 為女性；加害者 </span><strong class="ex-n">95%</strong><span lang="zh-Hant"> 為男性。</span></li>
+<li><span lang="zh-Hant">虐待伴侶的男性中 </span><strong class="ex-n">40% to 60%</strong><span lang="zh-Hant"> 也虐待其子女。</span></li>
+<li><span lang="zh-Hant">美國約 </span><strong class="ex-n">1 in 3</strong><span lang="zh-Hant"> 女性一生中至少遭受 1 次 physical assault；每年 </span><strong class="ex-n">1500</strong><span lang="zh-Hant"> 名女性被丈夫或男友殺害。</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="morphology-location" data-w="2567">
+<h2><span lang="zh-Hant">3. Cutaneous Findings: Morphology &amp; Location（皮膚表現：形態與部位）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<ul>
+<li><span lang="zh-Hant">Implausible history 可能是第一個警訊，尤其臨床檢查與傷害範圍和所述機轉不符時；說明應 comprehensible and coherent。</span><span class="ex-ref">p.1717–1718</span></li>
+<li><span lang="zh-Hant">Morphology 與傳統診斷準則（localization、patterned injuries、repeated injuries、clustered injuries）有助辨識可疑病灶；其中 </span><strong><span lang="zh-Hant">morphology 與 localization</span></strong><span lang="zh-Hant"> 是 forensic classification 的關鍵。</span><span class="ex-ref">p.1718</span></li>
+</ul>
+<h3><span lang="zh-Hant">Morphology（形態）</span></h3>
+<ul>
+<li><span lang="zh-Hant">要檢視 size、shape、color、location，並觸診 texture 與疼痛程度；表現隨部位、施力大小、物體硬度與受傷者原本健康狀況而異。</span><span class="ex-ref">p.1718</span></li>
+<li><span lang="zh-Hant">Penetrating wounds 來自銳器；bruises 來自 blunt injury。多處不同顏色的瘀青 </span><strong>may</strong><span lang="zh-Hant"> 表示重複受傷，而非單一事件。</span></li>
+<li><span lang="zh-Hant">以顏色判斷瘀青時間很困難（取決於強度、深度、部位）：證據提示（evidence suggests）帶 </span><strong>yellow hue</strong><span lang="zh-Hant"> 的瘀青 likely older than </span><strong class="ex-n">18 hours</strong><span lang="zh-Hant">；但瘀青從出現到消退的整個過程都可能是 red、blue 或 purple/black。</span></li>
+<li><span lang="zh-Hant">同一人身上同時、同原因造成的瘀青 may not 呈現相同顏色，也 may not 以相同速度變化。</span></li>
+<li><span lang="zh-Hant">Faint bruising 用 </span><strong>Wood lamp</strong><span lang="zh-Hant"> 較容易看出。</span></li>
+<li><span lang="zh-Hant">Child：活動力強的兒童（尤其 toddlers）容易有多處意外瘀青；沒有絕對特徵能區分意外與蓄意瘀青，</span><strong>location</strong> can be the most helpful。</li>
+<li><span lang="zh-Hant">Elderly：較特有的形態是 </span><strong>bed sores</strong><span lang="zh-Hant"> 與 strangely patterned alopecia。</span></li>
+</ul>
+<h3><span lang="zh-Hant">Location（部位）</span></h3>
+<ul>
+<li><span lang="zh-Hant">Head 是兒童 physical abuse 的 common target；domestic abuse 則較常見 centrally located injuries。</span><span class="ex-ref">p.1718</span></li>
+<li><span lang="zh-Hant">加害者 may 選擇隱蔽部位（breast、genitals）以避免被發現。</span></li>
+<li><span lang="zh-Hant">Black eyes 常見於意外，但若 </span><strong>bilateral</strong><span lang="zh-Hant">，或沒有伴隨 nose 或 superior orbital ridge 的外傷，則較可疑。</span></li>
+<li><span lang="zh-Hant">Oral mucous membranes 的意外瘀青或其他傷害 unusual，應視為可疑。</span></li>
+</ul>
+<h3><span lang="zh-Hant">Child abuse：部位線索</span></h3>
+<ul>
+<li><span lang="zh-Hant">幼童向前方探索，意外瘀青較常在 </span><strong>distal arms and legs、knees、elbows、forehead</strong>。<span class="ex-ref">p.1718</span></li>
+<li><span lang="zh-Hant">Soft、padded、posterior、protected areas 意外受傷的可能性低得多：trunk、buttocks、neck folds、palms/soles、thighs、genitalia、ear lobes、neck、cheeks 的瘀青 uncommon，應提高警覺。</span></li>
+<li><span lang="zh-Hant">Oral cavity 外傷（mucosal surfaces、posterior pharynx、teeth、lingual/labial frenula）是需考慮虐待的 concerning findings。</span></li>
+<li><span lang="zh-Hant">Face：typical newborns 有 </span><strong class="ex-n">0.5% to 13.0%</strong><span lang="zh-Hant"> 可見 subconjunctival hemorrhage，但出生 1 至 2 週後仍有 large subconjunctival hemorrhage 則可疑；periorbital petechiae 曾見於有 abuse-related retinal hemorrhages 的兒童。</span><span class="ex-ref">p.1718–1719</span></li>
+</ul>
+<h3><span lang="zh-Hant">Genitalia &amp; sexual abuse（生殖器與性虐待）</span></h3>
+<ul>
+<li><span lang="zh-Hant">AAP 定義 sexual abuse：使兒童從事其無法理解、發展上未準備好、無法給予 informed consent、且違反社會禁忌的性活動；因不限於生殖器的身體虐待，</span><strong>most victims of sexual abuse have no physical findings</strong>。<span class="ex-ref">p.1719</span></li>
+<li><span lang="zh-Hant">Very definitive signs：無合理解釋的 acute genital 或 anal injuries，以及 marked hymeneal opening enlargement 合併 hymeneal disruption——但這些並不常見。</span></li>
+<li><span lang="zh-Hant">AAP Committee on Child Abuse and Neglect 列為 consistent with, but not diagnostic of abuse 的發現：inner thighs 與 genitalia 的 chafing、abrasions 或 bruising；hymen 的 scarring、tears 或 distortion；hymeneal tissue 減少或缺如；fossa navicularis scarring；posterior fourchette 受傷或 scarring；labia minora scarring 或 tears；hymeneal opening enlargement（即使沒有 hymen disruption）。</span></li>
+</ul>
+<h3><span lang="zh-Hant">Genital warts in children（兒童生殖器疣）</span></h3>
+<ul>
+<li><span lang="zh-Hant">確實可經性接觸傳給兒童，應與父母討論 sexual abuse 的可能性；但也有很多證據顯示可經 perinatal（母親感染）、autoinoculation（身體其他部位的疣）或與照顧者的 nonsexual contact 取得。</span><span class="ex-ref">p.1719</span></li>
+<li><span lang="zh-Hant">發病年齡 </span><strong class="ex-n">&lt;3 years</strong><span lang="zh-Hant">：最不可能來自性接觸；發病 </span><strong class="ex-n">after 5 years</strong><span lang="zh-Hant">：遭受性虐待的風險高得多；兩者之間為 gray zone。</span></li>
+<li><strong>HPV typing is not helpful</strong>。</li>
+</ul>
+<aside class="ex-trap"><strong><span lang="zh-Hant">易錯</span></strong><span lang="zh-Hant">兒童 genital warts 課本以發病年齡區分性虐待可能性（&lt;3 歲最不可能來自性接觸、5 歲以後風險高得多、之間為 gray zone），並明寫 HPV typing is not helpful。</span><span class="ex-ref">p.1719</span></aside>
+<h3><span lang="zh-Hant">Domestic abuse：部位線索</span></h3>
+<ul>
+<li><span lang="zh-Hant">不同於嬰兒或衰弱的成人，年輕成人受到攻擊時可能出現提示 defensive posture 的部位傷害：purpura、sprains、dislocations，以及 wrist 或 forearms、palms、soles 的 fractures。</span><span class="ex-ref">p.1719</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="patterned-injuries" data-w="926">
+<h2><span lang="zh-Hant">4. Distribution &amp; Patterned Injuries（分布與特殊形狀傷害）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<ul>
+<li><span lang="zh-Hant">Repeated、clustered 與／或 patterned injuries 較可疑為蓄意虐待。Repeated 包含不同癒合階段的多處傷害，以及相似分布的反覆受傷史。</span><span class="ex-ref">p.1719</span></li>
+<li><span lang="zh-Hant">Clustered：同一身體區域 </span><strong class="ex-n">3 or more</strong><span lang="zh-Hant"> 處傷害是提高警覺的經典準則（rule of 3）。</span></li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Developmental stage（發展階段）</span></th><th scope="col"><span lang="zh-Hant">Bruises（瘀青數目）</span></th></tr></thead>
+<tbody>
+<tr><td>Pre-mobile children</td><td>Should rarely have more than <strong class="ex-n">one</strong> isolated bruise</td></tr>
+<tr><td>Infants who crawl/cruise</td><td>Infrequently have more than <strong class="ex-n">2</strong><span lang="zh-Hant"> bruises，尤其在同一身體區域</span></td></tr>
+<tr><td>Children who walk</td><td>Commonly <strong class="ex-n">5 or more</strong><span lang="zh-Hant"> bruises，可能依部位與活動而 clustered 或不 clustered</span></td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite"><span lang="zh-Hant">p.1719（依年齡定義 concerning clustered injuries 的研究）。</span></p>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Pattern（型態）</span></th><th scope="col"><span lang="zh-Hant">Features（特徵）</span></th></tr></thead>
+<tbody>
+<tr><td>Hand, whip, hard object</td><td><span lang="zh-Hant">Inflicted bruises often 留下手、鞭子或硬物的 patterned imprints</span></td></tr>
+<tr><td>Slap injury</td><td><span lang="zh-Hant">Linear purpura，底部有 small triangle（代表 interdigital 與 finger web spaces）</span></td></tr>
+<tr><td>Grab or pinch marks</td><td><span lang="zh-Hant">位於 soft padded areas、形狀不尋常</span></td></tr>
+<tr><td>Ligature injury</td><td><span lang="zh-Hant">Circumferential purpura 或 hemosiderin pigmentation 提示（suggests）ligature injury，難以用意外解釋</span></td></tr>
+<tr><td>Tramline bruising</td><td><span lang="zh-Hant">2 條平行線狀瘀青，中間保留看似正常的皮膚；通常為 rectangular 或 round object（ovoid 物體可產生變異型）；機轉為 high velocity impact 使物體邊緣血管破裂，中央接觸面血管保留</span></td></tr>
+<tr><td>Bite marks</td><td><strong>Always inflicted</strong><span lang="zh-Hant">，但有時來自兒童或寵物；形狀與大小可區分成人或兒童咬痕</span></td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">p.1719–1720。</p>
+</section>
+
+<section class="ex-note" id="burns" data-w="1159">
+<h2><span lang="zh-Hant">5. Inflicted Burns（蓄意燙傷）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<ul>
+<li><span lang="zh-Hant">Inflicted burns 可由熱物體（iron、cigarette、spatula）壓在皮膚上造成特定形狀的傷害。</span><span class="ex-ref">p.1720</span></li>
+<li><mark class="ex-key"><span lang="zh-Hant">兒童燙傷（意外與蓄意皆然）最常見的致傷物是 </span><strong>hot liquid</strong></mark><span class="ex-qref">107-01</span>。</li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Feature（特徵）</span></th><th scope="col"><span lang="zh-Hant">Accidental（意外）</span></th><th scope="col"><span lang="zh-Hant">Inflicted（蓄意）</span></th></tr></thead>
+<tbody>
+<tr><td>Scald pattern</td><td><span lang="zh-Hant">如不慎踩進熱水缸、拉倒桌上或爐上的熱液：irregular 或 geographic pattern，lack symmetry</span></td><td><mark class="ex-key">Tend to be <strong>symmetric</strong>，<strong>sharply demarcated edges</strong><span lang="zh-Hant">，splash marks（tapered edges）缺如或很少</span></mark><span class="ex-qref">107-01</span></td></tr>
+<tr><td>Contact burn</td><td><span lang="zh-Hant">Tend to 較小、較不嚴重、較少形狀、深度不規則</span></td><td><mark class="ex-key"><span lang="zh-Hant">形狀複製致傷物體；被壓住接觸熱物時深度較 uniform、形狀較清楚、燙傷較嚴重</span></mark><span class="ex-qref">107-01</span></td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">p.1720。</p>
+<ul>
+<li><span lang="zh-Hant">一項研究中，bathtub burns 屬蓄意者</span><strong><span lang="zh-Hant">全部</span></strong><span lang="zh-Hant">都合併其他虐待特徵（bruises、fractures 或 evidence of neglect）。</span><span class="ex-ref">p.1720</span></li>
+<li><mark class="ex-key"><strong>Stocking and glove burns</strong><span lang="zh-Hant">：腳或手被強壓在熱水中；燙傷的 uniformity 表示孩子無法像意外浸入時那樣反射性抽回</span></mark><span class="ex-qref">107-01</span>。</li>
+<li><mark class="ex-key"><span lang="zh-Hant">常見的 inflicted immersion burn 型態侵犯 </span><strong>buttocks、low back、thighs</strong></mark><span class="ex-qref">107-01</span><span lang="zh-Hant">：孩子腰部彎曲被浸入熱水，frequently 是 toilet training accident 的懲罰。
+</span><ul>
+<li><span lang="zh-Hant">可能在腹部出現 </span><strong>“zebra stripes”</strong><span lang="zh-Hant">（向前彎時 flexural skin 受保護而未燙傷）。</span></li>
+<li><span lang="zh-Hant">若孩子被強壓到較熱水涼的浴缸底部，臀部 might 出現 </span><strong>“donut hole”</strong><span lang="zh-Hant"> pattern 的未燙傷區。</span></li>
+</ul>
+</li>
+<li><span lang="zh-Hant">Inflicted splash burns 與意外 much more difficult to differentiate。</span></li>
+<li><span lang="zh-Hant">常被用來蓄意燙傷的物品：irons、curling irons、hot plates、cigarettes。</span></li>
+<li><mark class="ex-key"><span lang="zh-Hant">有些燙傷 may 確實是意外，但代表 inadequate supervision 與 neglect；這同樣有害，也需要通報相關機關</span></mark><span class="ex-qref">107-01</span>。</li>
+</ul>
+<aside class="ex-trap"><strong><span lang="zh-Hant">易錯</span></strong><span lang="zh-Hant">意外與蓄意的兒童燙傷最常見致傷物都是 hot liquid；inflicted splash burns 與意外 much more difficult to differentiate。有些燙傷 may 確實是意外，但代表 inadequate supervision 與 neglect，同樣需要通報。</span><span class="ex-ref">p.1720</span></aside>
+<p><span lang="zh-Hant">燒燙傷處置要點（Table 99-4 Essentials of Burn Management，含面積估算與 pediatric rule-of-nines）見 </span><span class="ex-ref">p.1687（ch99）</span>。</p>
+</section>
+
+<section class="ex-note" id="risk-factors" data-w="1485">
+<h2><span lang="zh-Hant">6. Etiology &amp; Risk Factors（病因與危險因子）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<h3>Child abuse</h3>
+<ul>
+<li><span lang="zh-Hant">受害者與加害者遍及所有 racial、religious、socioeconomic 族群；危險因子分為 patient、provider、environment（society and community）三類。</span><span class="ex-ref">p.1720</span></li>
+<li><span lang="zh-Hant">Typical 受虐兒童：有 emotional、behavioral（包括 ADHD）或 learning disabilities；chronic illnesses（包括 failure to thrive、congenital anomalies）與特殊醫療需求；may 為早產、low birth weight；兄弟姊妹多；unwanted pregnancy 或被視為 unwanted child；single-parent households；poverty level 或以下。</span></li>
+<li><span lang="zh-Hant">女孩比男孩更可能遭受 sexual abuse，風險在 </span><strong>preadolescence</strong><span lang="zh-Hant"> 上升。</span></li>
+<li><span lang="zh-Hant">Perpetrators tend to：有 emotional 或 psychological problems、frequently 自己曾受虐、濫用藥物或酒精、有 spousal abuse 或 marital discord、parental skills 不足、absentee mothers、poor self-esteem。</span><span class="ex-ref">p.1720–1721</span></li>
+<li><span lang="zh-Hant">加害者 </span><strong class="ex-n">80%</strong><span lang="zh-Hant"> 是父母；估計只有 </span><strong class="ex-n">10%</strong><span lang="zh-Hant"> 由陌生人造成。</span><span class="ex-ref">p.1721</span></li>
+<li><span lang="zh-Hant">最常見的環境因素：poverty、social isolation、household 中有 unrelated adult male、single-parent families、significant family stressors。但任何孩子都可能受虐。</span></li>
+</ul>
+<h3>Elder abuse</h3>
+<ul>
+<li><span lang="zh-Hant">危險因子與</span><strong><span lang="zh-Hant">照顧者</span></strong><span lang="zh-Hant">的關係遠大於受虐者；病人的 debility 或 health status </span><strong><span lang="zh-Hant">不能預測</span></strong> abuse。<span class="ex-ref">p.1721</span></li>
+<li><span lang="zh-Hant">Most often 由常密切接觸、often 同住的 caregivers 或 family members 造成。過去以受虐者的 adult children 最常見，但最新資料顯示 </span><strong>spouses</strong><span lang="zh-Hant"> 現在佔多數。</span></li>
+<li><span lang="zh-Hant">男性較女性更可能施虐；施虐者 often 在經濟上依賴受害者，usually 同住；但 financial abuse 較常見於 </span><strong>live alone</strong><span lang="zh-Hant"> 者。</span></li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Risk factors for elder abuse（老人虐待危險因子）</span></th></tr></thead>
+<tbody>
+<tr><td>Older age</td></tr>
+<tr><td>Lack of access to resources</td></tr>
+<tr><td>Low income</td></tr>
+<tr><td>Social isolation</td></tr>
+<tr><td>Minority status</td></tr>
+<tr><td>Low level of education</td></tr>
+<tr><td>Functional impairment</td></tr>
+<tr><td>Substance abuse by elder or caregiver</td></tr>
+<tr><td>Previous history of family violence</td></tr>
+<tr><td>History of psychological problems</td></tr>
+<tr><td>Caregiver stress</td></tr>
+<tr><td>Cognitive impairment</td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">Table 102-2，p.1721。</p>
+<h3>Domestic abuse</h3>
+<ul>
+<li><span lang="zh-Hant">最常見受害者為 </span><strong class="ex-n">19-29 years</strong><span lang="zh-Hant"> 女性。</span><span class="ex-ref">p.1721</span></li>
+<li><span lang="zh-Hant">其他危險因子：low income、mental health issues、受害者或加害者 alcohol 或 substance abuse、pregnancy、伴侶年齡差距大、separated 或 divorced、家族或個人過去受虐與暴力史。</span></li>
+<li><span lang="zh-Hant">教育或職業程度高於伴侶的女性 may be at higher risk；施虐者 typically 為 underachievers（職業地位低於教育程度）。</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="diagnosis" data-w="1249">
+<h2><span lang="zh-Hant">7. Diagnosis: History &amp; Examination（診斷：病史與檢查）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<h3>Child abuse</h3>
+<ul>
+<li><span lang="zh-Hant">仔細詢問病史，找出所述受傷與身體檢查的不一致。</span><span class="ex-ref">p.1721</span></li>
+<li><span lang="zh-Hant">Red flags：unexplained delay in presentation；照顧者病史 inconsistent 或 conflicting；有可疑傷害卻否認外傷；在家急救造成的外傷；嚴重傷害卻歸咎於寵物或幼童。</span></li>
+<li><span lang="zh-Hant">Fall height 與 ground surface 是傷害嚴重度的預測因子；兒童有明顯傷害但病史只是 </span><strong>short fall</strong><span lang="zh-Hant">，應提高懷疑。</span></li>
+<li><span lang="zh-Hant">所有病史資料要像 forensic evidence 一樣詳細記錄保存，父母說法的不一致要清楚寫入病歷；協同有經驗的 abuse team 取得病史並完成檢查。</span></li>
+<li><span lang="zh-Hant">必須做 </span><strong>total body、skin、mucous membrane examination</strong><span lang="zh-Hant">；注意孩子行為與 parent-child interactions。</span></li>
+<li><span lang="zh-Hant">記錄所有瘀青的顏色（may 有助判斷時間、揭露照顧者說法不一致）；照片中放入 </span><strong>ruled measuring scale</strong><span lang="zh-Hant"> 以利日後 forensic identification。</span></li>
+<li><span lang="zh-Hant">Most importantly，孩子的 spoken word 是確立 sexual abuse 的重要證據。</span></li>
+</ul>
+<h3>Elder abuse</h3>
+<ul>
+<li><span lang="zh-Hant">US National Academy of Sciences 定義：(a) 照顧者或處於信任關係者，對脆弱老人造成傷害或嚴重傷害風險的 intentional actions（無論是否有意傷害）；或 (b) 照顧者未能滿足老人基本需求或保護其免受傷害。因此同時包含 acts of commission 與 omission。</span><span class="ex-ref">p.1721</span></li>
+<li><span lang="zh-Hant">可疑線索：unexplained repetitive injuries、照顧者說法與傷害型態不符；照顧者 withdrawn、infantilize 病人或堅持代述病史。</span></li>
+<li><span lang="zh-Hant">問題應直接問病人而非照顧者，盡量安排單獨會談與檢查；repetitive followup visits 可建立 rapport 並連續觀察傷勢；保證 confidentiality 有助取得敏感資訊。</span><span class="ex-ref">p.1722</span></li>
+</ul>
+<h3>Domestic abuse</h3>
+<ul>
+<li><span lang="zh-Hant">定義：由現任或前任親密關係者施加的 coercive behaviors 模式，may 包括 repeated battering、psychological abuse、sexual abuse、social isolation、deprivation、intimidation。</span><span class="ex-ref">p.1722</span></li>
+<li><span lang="zh-Hant">盡可能在伴侶不在場時單獨會談；檢查時有 nurse chaperone 在場，但不讓伴侶在場；repeat visits 可記錄新的或進展中的皮膚發現並建立信任。</span></li>
+<li><span lang="zh-Hant">受害者可能不願透露；implausible explanations 或延遲就醫 may 是線索；depression、excessive use of sedatives、chronic pain disorders、vague stress-related symptoms may 是 subtle signs。</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="workup" data-w="1721">
+<h2><span lang="zh-Hant">8. Laboratory &amp; Imaging（檢驗與影像）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<h3><span lang="zh-Hant">Laboratory testing（檢驗）</span></h3>
+<ul>
+<li><span lang="zh-Hant">檢驗依病人表現而定。有論點主張所有疑似 child abuse 都做 basic bleeding studies：</span><strong>CBC with differential、platelet count、PT、PTT</strong>。<span class="ex-ref">p.1722</span></li>
+<li><span lang="zh-Hant">Coagulation studies 有助辨識外傷後的 coagulopathy，並與原本既有的 coagulopathy 區分；更進一步的凝血檢查應由 hematology 參與決定。</span></li>
+<li><span lang="zh-Hant">Intraabdominal trauma：hepatic damage → ALT、AST 上升；pancreatic injury → serum amylase、lipase 上升。</span></li>
+<li><span lang="zh-Hant">即使沒有提示腹部外傷的皮膚表現，受虐兒童的 transaminases 仍可上升（</span><strong class="ex-n">&gt;80 U/L</strong><span lang="zh-Hant">），與 hepatic injury 相關。</span></li>
+<li><span lang="zh-Hant">觀察性研究：54 名無臨床發現的兒童中 </span><strong class="ex-n">17</strong><span lang="zh-Hant"> 名有腹內傷害，其中 </span><strong class="ex-n">14</strong><span lang="zh-Hant"> 名 transaminases 上升；後續研究 transaminase elevation 偵測 occult injury 的 specificity </span><strong class="ex-n">83%</strong>、sensitivity <strong class="ex-n">84%</strong><span lang="zh-Hant">。不是所有腹部外傷都有皮膚表現，血清檢查也不完全敏感。</span></li>
+<li><span lang="zh-Hant">Abusive head trauma、water intoxication 或 dehydration：serum electrolytes 與 osmolality。</span></li>
+<li><span lang="zh-Hant">Fractures：serum phosphate、calcium、alkaline phosphatase 以排除 bone disease；bone fragility 檢查有爭議、無明確篩檢指引，若只有骨折而無提示虐待的皮膚表現，建議會診 bone metabolism expert。</span></li>
+<li><span lang="zh-Hant">Urinalysis：懷疑 dehydration、abdominal trauma 或泌尿症狀（如 hematuria）時考慮；尿中有 heme 但沒有 RBC → 進一步檢查 </span><strong>rhabdomyolysis</strong>。</li>
+<li><span lang="zh-Hant">Toxicology testing 依臨床懷疑（不當給予藥物或毒品）開立；不明確或重症個案應諮詢 regional poison control centers。</span></li>
+</ul>
+<h3><span lang="zh-Hant">Imaging（影像）</span></h3>
+<ul>
+<li><span lang="zh-Hant">影像依年齡、病史、檢查個別安排；可判斷傷害範圍，也可能找出其他病因（尤其骨折）。</span><span class="ex-ref">p.1722</span></li>
+<li><span lang="zh-Hant">可疑蓄意外傷的骨折：bilateral long bone acute fractures、</span><strong>metaphyseal corner fractures</strong><span lang="zh-Hant">、non-ambulatory child 的 long bone fracture、epiphyseal separations、rib/sternal/spinous process/scapular fractures、不同癒合階段的骨折、</span><strong class="ex-n">&lt;36 months</strong><span lang="zh-Hant"> 兒童的 digital fractures、沒有高能量外傷的 vertebral subluxations/fractures、</span><strong class="ex-n">&lt;18 months</strong><span lang="zh-Hant"> 兒童的 severe skull fractures。</span></li>
+<li><span lang="zh-Hant">Skeletal survey 被廣泛視為偵測受虐兒童骨折的 superior study，但對新診斷的 infant isolated skull fracture，很少能在病史與身體檢查之外提供額外資訊來協助決定是否通報。</span></li>
+<li><span lang="zh-Hant">Head injury：neuroimaging 被提議用於所有疑似 nonaccidental head trauma，以及所有 </span><strong class="ex-n">&lt;6 months</strong><span lang="zh-Hant"> 且有任何疑似傷害的兒童；初步評估建議 </span><strong>unenhanced CT of the head</strong>。<span class="ex-ref">p.1723</span></li>
+<li><span lang="zh-Hant">無神經症狀的受虐兒童中，</span><strong class="ex-n">age &lt;1 year</strong><span lang="zh-Hant"> 是唯一預測需更完整評估的關鍵因子；病史與檢查相較影像敏感度差，且 abusive head trauma 沒有特異的身體發現 → neuroimaging 門檻要低。</span></li>
+<li><span lang="zh-Hant">懷疑 abusive head trauma 時建議轉介 </span><strong>ophthalmology</strong><span lang="zh-Hant">（funduscopy 與 retinal hemorrhage 診斷較主觀）。</span></li>
+<li><span lang="zh-Hant">Visceral trauma（esophageal、cardiac、pulmonary、intraabdominal）表現多變，影像門檻要低，以便及早診斷介入。</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="ddx" data-w="2140">
+<h2><span lang="zh-Hant">9. Differential Diagnosis（鑑別診斷）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<p><span lang="zh-Hant">對皮膚病的廣泛知識有助辨識可能模仿虐待的疾病。</span><span class="ex-ref">p.1723</span></p>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Group（原表分組）</span></th><th scope="col"><span lang="zh-Hant">Conditions mistaken for abusive bruising（被誤認為虐待瘀青）</span></th></tr></thead>
+<tbody>
+<tr><td>—</td><td>True petechiae and purpura；Disorders of coagulation；Ehlers-Danlos syndrome</td></tr>
+<tr><td>Infections</td><td>Rocky Mountain spotted fever；Meningococcal infections；Group A streptococcal infections</td></tr>
+<tr><td>—</td><td>Palpable purpura of vasculitis；Valsalva petechiae；Lichen sclerosus</td></tr>
+<tr><td>Folk remedies</td><td><span lang="zh-Hant">Cao gio（用硬物如硬幣用力刮擦）；Cupping（溫熱金屬杯冷卻造成的吸痕）</span></td></tr>
+<tr><td>Nodular lesions mimicking deep bruises</td><td>Neuroblastoma；Vascular malformations；Dermatomyositis-associated nodules；Erythema nodosum</td></tr>
+<tr><td>Discolorations that look like bruises</td><td>Phytophotodermatitis；Maculae caeruleae from lice infestation；Mongolian spots；Dye from blue jeans</td></tr>
+<tr><td>Inflammatory conditions that mimic bruising</td><td>Urticaria/angioedema/urticarial vasculitis；Pernio</td></tr>
+<tr><td>Conditions that mimic whip marks</td><td>Incontinentia pigmenti；Striae；Phytophotodermatitis</td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite"><span lang="zh-Hant">Table 102-3，p.1723（原表為條列；Infections、Folk remedies、Inflammatory conditions、whip marks 四項下有縮排子項；Nodular lesions 與 Discolorations 兩項之後的疾病在原表與其同層排列，此處依語意歸組；「—」為原表未分組的項目）。</span></p>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Conditions mistaken for nonaccidental burns（被誤認為蓄意燙傷）</span></th></tr></thead>
+<tbody>
+<tr><td>Phytophotodermatitis</td></tr>
+<tr><td><span lang="zh-Hant">Folk remedies（Maquas, or moxibustion）：在患病器官附近或如針灸的治療點施加的燙傷</span></td></tr>
+<tr><td>Impetigo/ecthyma</td></tr>
+<tr><td>Epidermolysis bullosa</td></tr>
+<tr><td>Immunobullous diseases</td></tr>
+<tr><td>Sunburn/xeroderma pigmentosum</td></tr>
+<tr><td>Burns from objects heated by sun</td></tr>
+<tr><td>Electric burn from an enuresis blanket</td></tr>
+<tr><td>Chemical burn from use of undiluted acetic acid；from Icy Hot balm；from calcium chloride</td></tr>
+<tr><td>Diaper dermatitis</td></tr>
+<tr><td>Pernio</td></tr>
+<tr><td>Fixed drug eruption</td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">Table 102-4，p.1723。</p>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Category（類別）</span></th><th scope="col"><span lang="zh-Hant">Conditions mistaken for sexual abuse（被誤認為性虐待）</span></th></tr></thead>
+<tbody>
+<tr><td>—</td><td>Lichen sclerosus；Crohn disease；Localized vulvar pemphigoid；Langerhans cell histiocytosis；Perianal streptococcal dermatitis；Hemangiomas；Urethral prolapse</td></tr>
+<tr><td>Entities that look like condylomata acuminata</td><td>Focal epithelial hyperplasia；Darier disease；Lymphangioma circumscriptum；Pigmented vulvar hamartomas；Pseudoverrucous papules；Epidermal nevus and inflammatory linear verrucous epidermal nevus</td></tr>
+<tr><td>Entities that look like herpes simplex</td><td>Localized varicella/zoster；Allergic contact dermatitis</td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">Table 102-5，p.1724。</p>
+<ul>
+<li><span lang="zh-Hant">Elderly：老年人瘀青非常常見，診斷虐待特別困難——老化本身使皮膚脆弱，且較可能使用易出血的藥物，尤其 blood thinners。</span><span class="ex-ref">p.1723</span></li>
+</ul>
+<aside class="ex-trap"><strong><span lang="zh-Hant">易錯</span></strong><span lang="zh-Hant">Phytophotodermatitis 同時出現在 Table 102-3（Discolorations that look like bruises 之後與 whip marks 之下兩處）與 Table 102-4（nonaccidental burns）；lichen sclerosus 同時列於 Table 102-3 與 Table 102-5；pernio 同時列於 Table 102-3 與 Table 102-4。</span><span class="ex-ref">p.1723–1724</span></aside>
+</section>
+
+<section class="ex-note" id="prognosis" data-w="310">
+<h2><span lang="zh-Hant">10. Clinical Course &amp; Prognosis（病程與預後）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<ul>
+<li><span lang="zh-Hant">及早辨識與診斷可迅速介入；保護病人遠離加害者有助預防再發、改善預後。</span><span class="ex-ref">p.1723</span></li>
+<li><span lang="zh-Hant">第一次受虐未被及時診斷的兒童，第二次事件風險 </span><strong>up to</strong> <strong class="ex-n">50%</strong>。</li>
+<li><span lang="zh-Hant">一項回溯研究：急診被認為是意外外傷的兒童中，</span><strong class="ex-n">13%</strong><span lang="zh-Hant"> 在首次事件後 </span><strong class="ex-n">5 years</strong><span lang="zh-Hant"> 內因第二次 physical abuse injury 就診。</span><span class="ex-ref">p.1723–1724</span></li>
+<li><span lang="zh-Hant">美國 child abuse/neglect 相關死亡估計每年 </span><strong>up to</strong> <strong class="ex-n">2500</strong><span lang="zh-Hant"> 例，predominantly 為 </span><strong class="ex-n">&lt;1 year</strong><span lang="zh-Hant"> 嬰兒。</span><span class="ex-ref">p.1724</span></li>
+<li><span lang="zh-Hant">WHO 提出（proposed）：全球 </span><strong class="ex-n">1.2 million</strong><span lang="zh-Hant"> 名 &lt;15 歲兒童死亡中，</span><strong class="ex-n">13%</strong><span lang="zh-Hant"> 歸因於 child abuse/neglect。</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="management" data-w="926">
+<h2><span lang="zh-Hant">11. Management &amp; Reporting（處置與通報）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<ul>
+<li><mark class="ex-key">True abuse <strong>must be reported</strong><span lang="zh-Hant">，並進行完整評估</span></mark><span class="ex-qref">107-01</span>。<span class="ex-ref">p.1724</span></li>
+<li><span lang="zh-Hant">理想的 abuse team：dermatologist、pediatrician、social worker、medical photographer，需要時加上 orthopedists、hematologists、psychologists、gynecologists 等 pediatric subspecialists。美國自 </span><strong class="ex-n">2010</strong><span lang="zh-Hant"> 年起設立 child abuse 的 pediatric subspecialty board certification。</span></li>
+<li><span lang="zh-Hant">若能在事件發生前就與 abuse team 建立關係，並在診所建立處理疑似虐待的 set protocol，most helpful。</span></li>
+<li><span lang="zh-Hant">Hospitalization 的適應症：不只是醫療穩定與處理急性傷害，也用於部分病人以確保免於加害者的威脅。</span></li>
+<li><mark class="ex-key"><span lang="zh-Hant">包括美國在內的許多國家要求將任何疑似虐待通報給適當的政府機關</span></mark><span class="ex-qref">107-01</span>。</li>
+<li><span lang="zh-Hant">Documentation：記錄病人及其他相關人士（包括醫療人員與家屬）的 spoken word（preferably quoted），以及以事實為根據的詳細身體檢查；</span><strong>photographs</strong><span lang="zh-Hant"> 是記錄傷害的理想方式。</span></li>
+<li><span lang="zh-Hant">Child abuse：地方通報專線可由 Child Welfare Information Gateway 或 Childhelp National Headquarters 取得。</span></li>
+<li><span lang="zh-Hant">Elder abuse：各州法律資訊可由 National Center on Elder Abuse 取得；最近醫療中心的 social service department 能提供指引，Table 102-6 所列機構也有幫助。</span></li>
+<li><span lang="zh-Hant">Domestic abuse：local medical center 的 social service department 是好的資源；National Domestic Violence hotline 為 24 小時服務，協助女性尋找當地 shelter。</span></li>
+</ul>
+<p class="ex-cite">Table 102-6（Helpful Agencies for Information on Abuse and Domestic Violence），p.1724。</p>
+</section>
+</section><section aria-labelledby="qs-h"><h2 id="qs-h" class="ex-h2">Questions</h2><div class="ex-toolbar" role="group" aria-label="Answer mode"><button type="button" class="ex-mode" data-mode="quiz" aria-pressed="false">Quiz mode</button><button type="button" class="ex-mode" data-mode="browse" aria-pressed="true">Browse mode</button><span class="ex-toolbar-hint">Quiz mode: the explanation appears after you submit. Browse mode: answers and explanations are shown.</span></div><article class="ex-q" id="q-107-01" data-qid="107-01" data-answer="E"><header class="ex-q-head"><span class="ex-q-no"><a href="/en/exam/year-107#q-107-01">Year 107 · Q1</a></span><span class="ex-chips"><a class="ex-chip" href="/en/exam/fitz-99#q-107-01">Ch.99</a><span class="ex-chip ex-chip-on">Ch.102</span></span></header><div class="ex-quote" data-ymyl="quoted-exam"><p class="ex-stem">Which of the following statements about the care of thermal burns of the skin is correct?</p><ul class="ex-stmts"><li><span class="ex-stmt-id">①</span>In the initial assessment of a scald, besides estimating size and depth, if there are nearly circumferential lesions of the body or a limb, one must monitor carefully for respiratory difficulty or limb ischemia.</li><li><span class="ex-stmt-id">②</span>The Rule of nine is commonly used to assess burn area; the rule of nine for pediatric patients differs slightly from that for adults: the head and neck proportion increases to 18%, while the proportions for the thigh and trunk are reduced.</li><li><span class="ex-stmt-id">③</span>In pediatric burn patients, attention should be paid to possible domestic violence or abuse, and a report should be made when necessary.</li><li><span class="ex-stmt-id">④</span>For severe burns of the external ear, because cartilage may be involved, mafenide acetate should be the first-choice topical agent.</li></ul><fieldset class="ex-opts"><legend class="ex-sr">Options</legend><label class="ex-opt" data-key="A"><input type="radio" name="ans-107-01" value="A" aria-labelledby="o-107-01-A t-107-01-A"><span class="ex-opt-key" id="o-107-01-A">A</span><span class="ex-opt-text" id="t-107-01-A">①③</span></label><label class="ex-opt" data-key="B"><input type="radio" name="ans-107-01" value="B" aria-labelledby="o-107-01-B t-107-01-B"><span class="ex-opt-key" id="o-107-01-B">B</span><span class="ex-opt-text" id="t-107-01-B">②④</span></label><label class="ex-opt" data-key="C"><input type="radio" name="ans-107-01" value="C" aria-labelledby="o-107-01-C t-107-01-C"><span class="ex-opt-key" id="o-107-01-C">C</span><span class="ex-opt-text" id="t-107-01-C">①②③</span></label><label class="ex-opt" data-key="D"><input type="radio" name="ans-107-01" value="D" aria-labelledby="o-107-01-D t-107-01-D"><span class="ex-opt-key" id="o-107-01-D">D</span><span class="ex-opt-text" id="t-107-01-D">④</span></label><label class="ex-opt" data-key="E" data-correct><input type="radio" name="ans-107-01" value="E" aria-labelledby="o-107-01-E t-107-01-E"><span class="ex-opt-key" id="o-107-01-E">E</span><span class="ex-opt-text" id="t-107-01-E">①②③④</span></label></fieldset></div><div class="ex-actions"><button type="button" class="ex-submit">Submit</button><button type="button" class="ex-reset">Try again</button><span class="ex-result" aria-live="polite"></span></div><div class="ex-reveal"><p class="ex-answer">Official answer: <strong>E</strong></p><div class="ex-expl"><p class="ex-summary">①②③④ are all true. Answer: E.</p><ul class="ex-items"><li class="ex-ok"><span class="ex-item-key">①</span><span class="ex-item-label">True</span><span class="ex-item-text">Circumferential burns of the extremities cause compartment syndrome through tissue edema and constriction by eschar, producing nerve compression and vascular compromise; full-thickness burns of the trunk restrict respiration, especially in children, and require chest escharotomy. Initial assessment should exclude circumferential burns that can cause distal tissue ischemia and necrosis.</span><span class="ex-item-refs"><a class="ex-ref" href="/en/exam/fitz-99">Fitzpatrick 9e ch.99 p.1681</a>; <a class="ex-ref" href="/en/exam/fitz-99">Fitzpatrick 9e ch.99 p.1686</a></span></li><li class="ex-ok"><span class="ex-item-key">②</span><span class="ex-item-label">True</span><span class="ex-item-text">Table 99-4: pediatric rule-of-nines head and neck 18% (adult 9%), each lower limb 15% (adult 18%), each upper limb 10%, anterior and posterior trunk 16% each (adult 18% each); that is, head and neck increase while lower limbs and trunk decrease. The main text of the textbook separately gives 14% for the child&#x27;s lower limb and 18% for the trunk, which is inconsistent with the table; Table 99-4 is taken as authoritative.</span><span class="ex-item-refs"><a class="ex-ref" href="/en/exam/fitz-99">Fitzpatrick 9e ch.99 p.1687</a>; <a class="ex-ref" href="/en/exam/fitz-99">Fitzpatrick 9e ch.99 p.1685</a></span></li><li class="ex-ok"><span class="ex-item-key">③</span><span class="ex-item-label">True</span><span class="ex-item-text">The most common cause of burns in children is hot liquid; symmetrical, sharply demarcated, stocking-glove or buttock immersion-type scalds, and contact burns matching the shape of an object all suggest inflicted burns. By law all suspected child abuse must be reported, and even an accidental burn that represents caregiver neglect must be reported.</span><span class="ex-item-refs"><span class="ex-ref">Fitzpatrick 9e ch.102 p.1717</span>; <span class="ex-ref">Fitzpatrick 9e ch.102 p.1720</span></span></li><li class="ex-ok"><span class="ex-item-key">④</span><span class="ex-item-label">True</span><span class="ex-item-text">Sulfamylon (mafenide acetate) penetrates cartilaginous areas (e.g., nose, ear) better than other dressings, so it is used for burns over cartilaginous areas; drawbacks are that it is more painful, may cause hyperchloremic metabolic acidosis, and with prolonged use is prone to fungal infection.</span><span class="ex-item-refs"><a class="ex-ref" href="/en/exam/fitz-99">Fitzpatrick 9e ch.99 p.1686-1687</a></span></li></ul><p class="ex-flag-note"><span class="ex-flag-tag">Note</span>The main text of Fitzpatrick ch99 and Table 99-4 are inconsistent on the child&#x27;s lower limb and trunk proportions; the table supports ②, so it was judged by the table. McKee does not cover burn area assessment.</p></div></div></article></section></div></div></main><style> .mag-foot-top{ max-width:1440px; margin:0 auto; display:grid; grid-template-columns:1.4fr 2fr; gap:clamp(32px,5vw,80px); padding-bottom:48px; border-bottom:0.5px solid rgba(247,243,236,.16); }          .mag-foot-disclaimer{ max-width:1440px; margin:32px auto 0; display:grid; grid-template-columns:120px 1fr; gap:24px; padding:24px 0; border-bottom:0.5px solid rgba(247,243,236,.16); } .mag-disc-tag{ font-family:Inter,ui-monospace,monospace; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:rgba(247,243,236,.5); padding-top:4px; } .mag-foot-disclaimer p{ margin:0; font-size:13px; line-height:1.7; color:rgba(247,243,236,.78); } .mag-foot-bot{ max-width:1440px; margin:24px auto 0; display:flex; justify-content:space-between; align-items:center; gap:16px; font-family:Inter,ui-monospace,monospace; font-size:11px; letter-spacing:.1em; color:rgba(247,243,236,.55); flex-wrap:wrap; } @media (max-width:980px){ .mag-foot-top{ grid-template-columns:1fr; } .mag-foot-disclaimer{ grid-template-columns:1fr; }  } @media (max-width:560px){  }</style>
 <footer class="mag-footer"><div class="mag-foot-top"><div class="mag-foot-brand"><div class="mag-foot-brand-title"><span class="mfb-en" data-zh="陳翊嘉 醫師" data-en="Dr. Chen Yi-Jia">Dr. Chen Yi-Jia</span><br><span class="mfb-zh" data-zh="皮膚科衛教筆記" data-en="Dermatology Notes">Dermatology Notes</span></div><p data-zh="從診間到日常、好好照顧你的皮膚。" data-en="From the clinic to your everyday skin.">From the clinic to your everyday skin.</p></div><div class="mag-foot-cols"><div><div class="mag-foot-heading" data-zh="網站" data-en="Site">Site</div><ul><li><a href="/en" data-zh="首頁" data-en="Home">Home</a></li><li><a href="/en/blog" data-zh="衛教文章" data-en="Articles">Articles</a></li><li><a href="/en/blog/topics" data-zh="主題地圖" data-en="Topic map">Topic map</a></li><li><a href="/en/tools" data-zh="量表計算器" data-en="Calculators">Calculators</a></li><li><a href="/en/glossary" data-zh="醫學詞彙" data-en="Glossary">Glossary</a></li></ul></div><div><div class="mag-foot-heading" data-zh="關於" data-en="About">About</div><ul><li><a href="/en/about" data-zh="作者" data-en="Author">Author</a></li><li><a href="/en/privacy" data-zh="隱私權政策" data-en="Privacy">Privacy</a></li><li><a href="mailto:expertise88864@gmail.com" data-zh="聯絡 Email" data-en="Contact">Contact</a></li></ul></div><div><div class="mag-foot-heading" data-zh="訂閱" data-en="Subscribe">Subscribe</div><ul><li><a href="/blog/feed.xml">RSS Feed</a></li><li><a href="/blog/atom.xml">Atom Feed</a></li></ul></div></div></div><div class="mag-foot-disclaimer"><span class="mag-disc-tag">Disclaimer</span><p data-zh="本網站內容僅作為一般醫學教育與資訊參考、不構成個別醫療建議、亦不能取代面對面的問診、檢查與處方。任何用藥、停藥、調整劑量或就醫決定、請以您的主治醫師判斷為準。" data-en="All content is for general educational reference only, does not constitute individual medical advice, and cannot replace an in-person consultation, examination or prescription. Decisions to start, stop or adjust any medication, or to seek care, should follow your treating physician's judgement.">All content is for general educational reference only, does not constitute individual medical advice, and cannot replace an in-person consultation, examination or prescription. Decisions to start, stop or adjust any medication, or to seek care, should follow your treating physician's judgement.</p></div><div class="mag-foot-bot"><span>© <span id="yr">2026</span> Chen, Yi-Jia M.D. · <span data-zh="皮膚科衛教筆記" data-en="Dermatology Notes">Dermatology Notes</span></span><span data-zh="Made with patience, in Taiwan." data-en="Made with patience, in Taiwan.">Made with patience, in Taiwan.</span><!-- build 2026-05-14 02:00 (R20： 拔 Tailwind CDN 改本地 7KB CSS(省 600ms+ LCP)、CSP+HSTS 安全表頭、移除 meta keywords、4 個新計算器(VAS/IGA/ASIS/VASI)、文章圖片變大+lightbox 點擊放大、PHQ-9 移除/DLQI 全篇加入、雙語 MutationObserver 自動翻譯動態內容、GitHub Actions CI(html-validate/link-check/meta/Lighthouse)、4 假 PMID 修正 | SW v48) --></div></footer>
 <script defer src="/assets/inline/en-locale-banner.js"></script>
 <script src="/blog/blog-shared.min.js?v=202611252330" defer></script>

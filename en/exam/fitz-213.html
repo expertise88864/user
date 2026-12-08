@@ -492,7 +492,378 @@ body.ex-quiz .ex-q.ex-hide{display:none}
 <style id="dn-nav-critical">.dn-nav{display:flex;align-items:center;gap:6px;flex-shrink:0;margin-left:auto}.dn-nav-link{display:inline-flex;align-items:center;padding:6px 12px;border-radius:9999px;font-size:12.5px;font-weight:600;color:var(--teal-deep,#4d6358);text-decoration:none;white-space:nowrap}.dn-nav-link:hover{background:var(--mint-soft,#eaf6f3);color:#0e7c86}.dn-nav .dn-nav-divider{width:1px;height:20px;background:var(--border,#dcd5c8);margin:0 4px}.dn-nav-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9999px;color:var(--teal-deep,#4d6358);background:transparent;border:0;cursor:pointer;font-size:15px;line-height:1;padding:0}.dn-nav-icon:hover{background:var(--mint-soft,#eaf6f3)}.dn-nav-icon::after{display:none}.dn-nav .lang-select{margin:0 0 0 6px;padding:6px 22px 6px 10px;min-height:32px;font-size:11.5px}.dn-nav-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:9999px;color:var(--teal-deep,#4d6358);background:transparent;border:0;cursor:pointer;flex-shrink:0;margin-left:auto}@media(max-width:899px){header.dn-nav-expanded{z-index:70}.dn-nav{display:none;position:fixed;top:64px;right:0;left:0;background:var(--bg,#faf7f2);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;flex-direction:column;align-items:stretch;padding:14px 18px;border-bottom:1px solid var(--border,#dcd5c8);gap:2px}.dn-nav.open,.dn-nav.dn-nav-open{display:flex}.dn-nav-link{min-height:44px;padding:11px 14px;font-size:14px;border-radius:10px;justify-content:flex-start}.dn-nav-icon{width:auto;min-height:44px;height:auto;padding:11px 14px;border-radius:10px;justify-content:flex-start;gap:10px;font-size:14px}.dn-nav-icon::after{display:inline;content:attr(aria-label)!important;white-space:nowrap;font-size:14px;font-weight:600}.dn-nav .dn-nav-divider{display:none}.dn-nav .lang-select{min-height:44px;flex-shrink:0}.dn-nav-burger{display:inline-flex}}</style></head><body class="font-sans antialiased text-ink-900"><a href="#main-content" class="skip-to-main" data-zh="跳至主要內容" data-en="Skip to main content">Skip to main content</a><header class="sticky top-0 z-40 backdrop-blur border-b" style="background:rgba(250,247,242,.92); border-color:var(--border)"><div class="max-w-6xl mx-auto px-5 sm:px-8"><div class="h-16 flex items-center justify-between gap-3"><a href="/en" class="flex items-center gap-3 min-w-0 flex-shrink-0"><img src="/icon.svg" alt="ChenDermatologist" class="w-9 h-9 rounded-lg flex-shrink-0" width="36" height="36" fetchpriority="high" loading="eager" decoding="async"><div class="min-w-0 leading-tight"><div class="font-display font-semibold text-[16px] sm:text-[18px] teal-text">ChenDermatologist</div><div class="text-[10.5px] sm:text-[11.5px] text-ink-500 mt-0.5 truncate" data-zh="陳翊嘉醫師 · 皮膚科衛教筆記" data-en="Dr. Chen Yi-Jia · Dermatology Notes">Dr. Chen Yi-Jia · Dermatology Notes</div></div></a><nav class="dn-nav" aria-label="主導覽"><a href="/en/blog" class="dn-nav-link" data-zh="衛教文章" data-en="Articles">Articles</a><a href="/en/exam" class="dn-nav-link" data-zh="皮膚科專科考試" data-en="Board Exam">Board Exam</a><a href="/en/about" class="dn-nav-link" data-zh="關於我" data-en="About">About</a><span class="dn-nav-divider" aria-hidden="true"></span><button type="button" id="dn-nav-search" class="dn-nav-icon" aria-label="搜尋" title="搜尋文章 (Cmd/Ctrl + K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button><button type="button" id="dn-nav-theme" class="dn-nav-icon" aria-label="切換暗色模式" title="切換亮 / 暗">🌙</button><select id="langToggle" class="lang-select" aria-label="Language" title="語言切換"><option value="zh">中文</option><option value="en">EN</option></select></nav><button type="button" id="dn-nav-burger" class="dn-nav-burger" aria-label="開啟選單" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button></div></div></header>
 <style>          @media (max-width:899px){   @keyframes dnNavSlide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}    #dn-nav-search::after{content:'搜尋'} #dn-nav-theme::after{content:'切換暗色'}  #langToggle{align-self:flex-start;margin-top:4px} } body.dn-en #dn-nav-search::after{content:'Search'} body.dn-en #dn-nav-theme::after{content:'Theme'}</style>
 <script src="/assets/inline/nav-burger.js?v=202611252330" defer></script>
-<main id="main-content" class="ex-main" data-exam-page="chapter" data-exam-data="/en/exam/exam-data.json?v=6dfe7baf29"><div id="dn-en-banner" class="ex-en-banner">English translation of the Chinese study notes; the <a href="/exam/fitz-213" id="dn-en-banner-zh" lang="zh-Hant">中文版</a> is authoritative. Translated for convenience and not yet reviewed by the author.</div><div class="max-w-3xl mx-auto px-5 sm:px-8 pt-12 sm:pt-14 pb-16"><nav class="crumbs" aria-label="Breadcrumb"><a href="/en">Home</a><span class="ex-sep" aria-hidden="true">/</span><a href="/en/exam">Board Exam</a><span class="ex-sep" aria-hidden="true">/</span><span>Ch.213</span></nav><p class="ex-kicker">Fitzpatrick 9e · Part 31 Cosmetic Dermatology</p><h1 class="ex-h1">Ch.213 Chemical Peels and Dermabrasion</h1><p class="ex-meta">Textbook pp. 3895–3905 · not tested in ROC years 101–115 · <span class="ex-updated">Last updated: <time datetime="2026-10-21">2026-10-21</time></span></p><section class="ex-links" aria-labelledby="links-h"><h2 id="links-h" class="ex-h2 ex-h2-sm">Images and further reading</h2><p class="ex-meta">Textbook figures are copyrighted; see clinical and pathology photos on these sites (external, opens in a new tab).</p><div class="ex-links-group"><p class="ex-links-name">DermNet (clinical photos and disease overviews)</p><ul><li><a href="https://dermnetnz.org/topics/chemical-peels" target="_blank" rel="noopener noreferrer">Chemical peels</a></li><li><a href="https://dermnetnz.org/topics/dermabrasion" target="_blank" rel="noopener noreferrer">Dermabrasion</a></li><li><a href="https://dermnetnz.org/topics/melasma" target="_blank" rel="noopener noreferrer">Melasma</a></li><li><a href="https://dermnetnz.org/topics/postinflammatory-hyperpigmentation" target="_blank" rel="noopener noreferrer">Postinflammatory hyperpigmentation</a></li><li><a href="https://dermnetnz.org/topics/acne-scarring" target="_blank" rel="noopener noreferrer">Acne scarring</a></li><li><a href="https://dermnetnz.org/topics/ageing-skin" target="_blank" rel="noopener noreferrer">Skin ageing</a></li><li><a href="https://dermnetnz.org/topics/actinic-keratosis" target="_blank" rel="noopener noreferrer">Actinic keratosis</a></li><li><a href="https://dermnetnz.org/topics/rhinophyma" target="_blank" rel="noopener noreferrer">Rhinophyma</a></li><li><a href="https://dermnetnz.org/topics/milium" target="_blank" rel="noopener noreferrer">Milium</a></li></ul></div><div class="ex-links-group"><p class="ex-links-name">PathologyOutlines (pathology images)</p><ul><li><a href="https://www.pathologyoutlines.com/topic/skintumornonmelanocyticactinickeratosis.html" target="_blank" rel="noopener noreferrer">Actinic keratosis</a></li><li><a href="https://www.pathologyoutlines.com/topic/skintumormelanocyticmelasma.html" target="_blank" rel="noopener noreferrer">Melasma</a></li><li><a href="https://www.pathologyoutlines.com/topic/skintumormelanocyticsolarlentigo.html" target="_blank" rel="noopener noreferrer">Lentigo</a></li><li><a href="https://www.pathologyoutlines.com/topic/skinnontumoracnerosacea.html" target="_blank" rel="noopener noreferrer">Rosacea</a></li></ul></div></section><section class="ex-notes"><h2 class="ex-h2">Study notes</h2><p class="ex-pending">This chapter's study notes have not been translated yet; read them in the <a href="/exam/fitz-213#notes-h" lang="zh-Hant">中文版</a> (Chinese).</p></section></div></main><style> .mag-foot-top{ max-width:1440px; margin:0 auto; display:grid; grid-template-columns:1.4fr 2fr; gap:clamp(32px,5vw,80px); padding-bottom:48px; border-bottom:0.5px solid rgba(247,243,236,.16); }          .mag-foot-disclaimer{ max-width:1440px; margin:32px auto 0; display:grid; grid-template-columns:120px 1fr; gap:24px; padding:24px 0; border-bottom:0.5px solid rgba(247,243,236,.16); } .mag-disc-tag{ font-family:Inter,ui-monospace,monospace; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:rgba(247,243,236,.5); padding-top:4px; } .mag-foot-disclaimer p{ margin:0; font-size:13px; line-height:1.7; color:rgba(247,243,236,.78); } .mag-foot-bot{ max-width:1440px; margin:24px auto 0; display:flex; justify-content:space-between; align-items:center; gap:16px; font-family:Inter,ui-monospace,monospace; font-size:11px; letter-spacing:.1em; color:rgba(247,243,236,.55); flex-wrap:wrap; } @media (max-width:980px){ .mag-foot-top{ grid-template-columns:1fr; } .mag-foot-disclaimer{ grid-template-columns:1fr; }  } @media (max-width:560px){  }</style>
+<main id="main-content" class="ex-main" data-exam-page="chapter" data-exam-data="/en/exam/exam-data.json?v=6dfe7baf29"><div id="dn-en-banner" class="ex-en-banner">English translation of the Chinese study notes; the <a href="/exam/fitz-213" id="dn-en-banner-zh" lang="zh-Hant">中文版</a> is authoritative. Translated for convenience and not yet reviewed by the author.</div><div class="ex-layout"><details class="ex-toc ex-toc-side" open><summary>Chapter outline</summary><nav aria-label="Chapter outline"><ol><li><a href="#overview" title="1. Overview &amp; Classification（概論與分類）" aria-label="1. Overview &amp; Classification（概論與分類）">1. Overview &amp; Classification</a></li><li><a href="#evaluation" title="2. Preoperative Evaluation &amp; Patient Selection（術前評估與病人選擇）" aria-label="2. Preoperative Evaluation &amp; Patient Selection（術前評估與病人選擇）">2. Preoperative Evaluation &amp; Patient Selection</a></li><li><a href="#preparation" title="3. Perioperative Preparations（術前準備）" aria-label="3. Perioperative Preparations（術前準備）">3. Perioperative Preparations</a></li><li><a href="#technique" title="4. Procedural Technique（操作技術）" aria-label="4. Procedural Technique（操作技術）">4. Procedural Technique</a></li><li><a href="#superficial" title="5. Superficial Chemical Peeling（淺層換膚）" aria-label="5. Superficial Chemical Peeling（淺層換膚）">5. Superficial Chemical Peeling</a></li><li><a href="#medium" title="6. Medium-Depth Chemical Peeling（中層換膚）" aria-label="6. Medium-Depth Chemical Peeling（中層換膚）">6. Medium-Depth Chemical Peeling</a></li><li><a href="#deep" title="7. Deep Chemical Peeling（深層換膚）" aria-label="7. Deep Chemical Peeling（深層換膚）">7. Deep Chemical Peeling</a></li><li><a href="#postop" title="8. Postoperative Care（術後照護）" aria-label="8. Postoperative Care（術後照護）">8. Postoperative Care</a></li><li><a href="#complications" title="9. Complications（併發症）" aria-label="9. Complications（併發症）">9. Complications</a></li><li><a href="#microdermabrasion" title="10. Microdermabrasion（微晶磨皮）" aria-label="10. Microdermabrasion（微晶磨皮）">10. Microdermabrasion</a></li><li><a href="#dermabrasion" title="11. Manual Dermasanding &amp; Motorized Dermabrasion（手動與電動磨皮）" aria-label="11. Manual Dermasanding &amp; Motorized Dermabrasion（手動與電動磨皮）">11. Manual Dermasanding &amp; Motorized Dermabrasion</a></li><li><a href="#pathology" title="12. Related Histopathology（相關病理，McKee 補充）" aria-label="12. Related Histopathology（相關病理，McKee 補充）">12. Related Histopathology</a></li></ol></nav></details><div class="ex-content"><nav class="crumbs" aria-label="Breadcrumb"><a href="/en">Home</a><span class="ex-sep" aria-hidden="true">/</span><a href="/en/exam">Board Exam</a><span class="ex-sep" aria-hidden="true">/</span><span>Ch.213</span></nav><p class="ex-kicker">Fitzpatrick 9e · Part 31 Cosmetic Dermatology</p><h1 class="ex-h1">Ch.213 Chemical Peels and Dermabrasion</h1><p class="ex-meta">Textbook pp. 3895–3905 · not tested in ROC years 101–115 · <span class="ex-updated">Last updated: <time datetime="2026-10-21">2026-10-21</time></span></p><section class="ex-links" aria-labelledby="links-h"><h2 id="links-h" class="ex-h2 ex-h2-sm">Images and further reading</h2><p class="ex-meta">Textbook figures are copyrighted; see clinical and pathology photos on these sites (external, opens in a new tab).</p><div class="ex-links-group"><p class="ex-links-name">DermNet (clinical photos and disease overviews)</p><ul><li><a href="https://dermnetnz.org/topics/chemical-peels" target="_blank" rel="noopener noreferrer">Chemical peels</a></li><li><a href="https://dermnetnz.org/topics/dermabrasion" target="_blank" rel="noopener noreferrer">Dermabrasion</a></li><li><a href="https://dermnetnz.org/topics/melasma" target="_blank" rel="noopener noreferrer">Melasma</a></li><li><a href="https://dermnetnz.org/topics/postinflammatory-hyperpigmentation" target="_blank" rel="noopener noreferrer">Postinflammatory hyperpigmentation</a></li><li><a href="https://dermnetnz.org/topics/acne-scarring" target="_blank" rel="noopener noreferrer">Acne scarring</a></li><li><a href="https://dermnetnz.org/topics/ageing-skin" target="_blank" rel="noopener noreferrer">Skin ageing</a></li><li><a href="https://dermnetnz.org/topics/actinic-keratosis" target="_blank" rel="noopener noreferrer">Actinic keratosis</a></li><li><a href="https://dermnetnz.org/topics/rhinophyma" target="_blank" rel="noopener noreferrer">Rhinophyma</a></li><li><a href="https://dermnetnz.org/topics/milium" target="_blank" rel="noopener noreferrer">Milium</a></li></ul></div><div class="ex-links-group"><p class="ex-links-name">PathologyOutlines (pathology images)</p><ul><li><a href="https://www.pathologyoutlines.com/topic/skintumornonmelanocyticactinickeratosis.html" target="_blank" rel="noopener noreferrer">Actinic keratosis</a></li><li><a href="https://www.pathologyoutlines.com/topic/skintumormelanocyticmelasma.html" target="_blank" rel="noopener noreferrer">Melasma</a></li><li><a href="https://www.pathologyoutlines.com/topic/skintumormelanocyticsolarlentigo.html" target="_blank" rel="noopener noreferrer">Lentigo</a></li><li><a href="https://www.pathologyoutlines.com/topic/skinnontumoracnerosacea.html" target="_blank" rel="noopener noreferrer">Rosacea</a></li></ul></div></section><details class="ex-toc ex-toc-mobile"><summary>Chapter outline</summary><nav aria-label="Chapter outline (expandable)"><ol><li><a href="#overview" title="1. Overview &amp; Classification（概論與分類）" aria-label="1. Overview &amp; Classification（概論與分類）">1. Overview &amp; Classification</a></li><li><a href="#evaluation" title="2. Preoperative Evaluation &amp; Patient Selection（術前評估與病人選擇）" aria-label="2. Preoperative Evaluation &amp; Patient Selection（術前評估與病人選擇）">2. Preoperative Evaluation &amp; Patient Selection</a></li><li><a href="#preparation" title="3. Perioperative Preparations（術前準備）" aria-label="3. Perioperative Preparations（術前準備）">3. Perioperative Preparations</a></li><li><a href="#technique" title="4. Procedural Technique（操作技術）" aria-label="4. Procedural Technique（操作技術）">4. Procedural Technique</a></li><li><a href="#superficial" title="5. Superficial Chemical Peeling（淺層換膚）" aria-label="5. Superficial Chemical Peeling（淺層換膚）">5. Superficial Chemical Peeling</a></li><li><a href="#medium" title="6. Medium-Depth Chemical Peeling（中層換膚）" aria-label="6. Medium-Depth Chemical Peeling（中層換膚）">6. Medium-Depth Chemical Peeling</a></li><li><a href="#deep" title="7. Deep Chemical Peeling（深層換膚）" aria-label="7. Deep Chemical Peeling（深層換膚）">7. Deep Chemical Peeling</a></li><li><a href="#postop" title="8. Postoperative Care（術後照護）" aria-label="8. Postoperative Care（術後照護）">8. Postoperative Care</a></li><li><a href="#complications" title="9. Complications（併發症）" aria-label="9. Complications（併發症）">9. Complications</a></li><li><a href="#microdermabrasion" title="10. Microdermabrasion（微晶磨皮）" aria-label="10. Microdermabrasion（微晶磨皮）">10. Microdermabrasion</a></li><li><a href="#dermabrasion" title="11. Manual Dermasanding &amp; Motorized Dermabrasion（手動與電動磨皮）" aria-label="11. Manual Dermasanding &amp; Motorized Dermabrasion（手動與電動磨皮）">11. Manual Dermasanding &amp; Motorized Dermabrasion</a></li><li><a href="#pathology" title="12. Related Histopathology（相關病理，McKee 補充）" aria-label="12. Related Histopathology（相關病理，McKee 補充）">12. Related Histopathology</a></li></ol></nav></details><section class="ex-notes" aria-labelledby="notes-h"><h2 id="notes-h" class="ex-h2">Study notes</h2><div class="ex-notes-tools"><span class="ex-legend"><mark class="ex-key">Highlighted</mark> = tested (question numbers follow)<span class="ex-legend-trap">Red box</span> = common trap<strong class="ex-n">Bold numbers</strong> = cut-off values</span></div><p class="ex-reading" id="ex-reading" hidden></p><section class="ex-note" id="overview" data-w="1234">
+<h2><span lang="zh-Hant">1. Overview &amp; Classification（概論與分類）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<ul>
+<li><span lang="zh-Hant">Resurfacing procedures（chemical、mechanical、laser）以可控制、可預期的方式造成皮膚傷害，促進質地較佳的新皮膚生長。</span><span class="ex-ref">p.3895</span></li>
+<li><span lang="zh-Hant">Chemexfoliation（chemical peeling）：塗上化學性 exfoliant，傷害並再生 epidermis 和／或 dermis，用來移除表淺皮膚病灶、改善色素異常與 photodamage、處理質地問題。</span><span class="ex-ref">p.3895</span></li>
+<li><span lang="zh-Hant">依 depth of penetration 與 histologic injury 分為 </span><strong>superficial、medium、deep</strong> peeling agents。<span class="ex-ref">p.3895</span></li>
+<li><span lang="zh-Hant">歷史：1871 年 Tilbury Fox 將 phenol 引入皮膚科；約十年後 P. G. Unna 報告 salicylic acid、resorcinol、phenol、trichloroacetic acid（TCA）作為 peeling agents；1980 年代 Samuel Stegman 釐清各種 peeling agent 的傷害深度，之後才分成 superficial、medium、deep。</span><span class="ex-ref">p.3895</span></li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col">Depth</th><th scope="col"><span lang="zh-Hant">Peeling（化學換膚）</span></th><th scope="col"><span lang="zh-Hant">Dermabrasion（磨皮）</span></th><th scope="col">Laser</th></tr></thead>
+<tbody>
+<tr><td>Superficial</td><td>Glycolic；Jessner solution；Salicylic acid</td><td>Microdermabrasion</td><td>–</td></tr>
+<tr><td>Medium depth</td><td>Jessner solution + 35% trichloroacetic acid</td><td>Manual dermasanding</td><td>Erbium laser</td></tr>
+<tr><td>Deep</td><td>Baker phenol peel</td><td>Mechanical dermabrasion</td><td>CO2 laser</td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">Table 213-1 Resurfacing Procedures，p.3896。</p>
+<h3><span lang="zh-Hant">Depth of peels（換膚深度，Fig. 213-3）</span></h3>
+<ul>
+<li><span lang="zh-Hant">Superficial peeling agents：移除 stratum corneum 並傷害 epidermis；整層 epidermis 被破壞稱為 </span><strong>full superficial peel</strong>。<span class="ex-ref">p.3899</span></li>
+<li><span lang="zh-Hant">Medium-depth peels：穿過 papillary dermis 到 </span><strong>upper reticular dermis</strong>。<span class="ex-ref">p.3899</span></li>
+<li><span lang="zh-Hant">Deep peeling agents：傷害更大部分的 reticular dermis，產生新的 collagen 與 ground substances。</span><span class="ex-ref">p.3899</span></li>
+<li><span lang="zh-Hant">Fig. 213-3 標示：stratum basale </span><strong class="ex-n">.06 mm</strong><span lang="zh-Hant">；medium-depth wound 對應 upper reticular dermis（</span><strong class="ex-n">.45–.60 mm</strong><span lang="zh-Hant">）；deep depth wound 對應 mid reticular dermis（</span><strong class="ex-n">.60–.80 mm</strong>）。<span class="ex-ref">p.3899</span></li>
+<li><span lang="zh-Hant">Penetration、destruction 與 inflammation 的程度決定 peeling 的層級。</span><span class="ex-ref">p.3899</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="evaluation" data-w="2209">
+<h2><span lang="zh-Hant">2. Preoperative Evaluation &amp; Patient Selection（術前評估與病人選擇）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<h3><span lang="zh-Hant">Perioperative considerations（術前溝通）</span></h3>
+<ul>
+<li><span lang="zh-Hant">了解病人的治療目標、期待、可接受的 down time；評估 compliance 與是否需要術前／術後輔助治療。</span><span class="ex-ref">p.3895</span></li>
+<li><span lang="zh-Hant">術前避免 depilatory procedures（waxing、shaving）；peel 前後都要避免 UV exposure；術前拍照作為比較基準。</span><span class="ex-ref">p.3895</span></li>
+</ul>
+<h3><span lang="zh-Hant">Indications（適應症分類）</span></h3>
+<ul>
+<li>Pigmentary（e.g. postinflammatory hyperpigmentation、melasma）、photoinduced（e.g. actinic keratoses）、textural abnormalities（e.g. epidermal growths、rhytides、scarring、acne vulgaris）。<span class="ex-ref">p.3895</span></li>
+</ul>
+<h3><span lang="zh-Hant">Skin type（膚色分型）</span></h3>
+<ul>
+<li><span lang="zh-Hant">評估 skin type、photoaging 程度、有無潛在皮膚病；以 Fitzpatrick skin phototype（SPT）分類。</span><span class="ex-ref">p.3895</span></li>
+<li><span lang="zh-Hant">一般而言，較深膚色（</span><strong>SPT IV–VI</strong><span lang="zh-Hant">）peel 後 pigmentary alterations 風險增加。Superficial peels 通常各種膚色都能耐受；deep peels 因術後色素變化與 scarring 風險較高，SPT IV–VI 常避免使用。</span><span class="ex-ref">p.3895</span></li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col">Skin phototype</th><th scope="col">Skin reaction</th><th scope="col">Superficial</th><th scope="col">Medium</th><th scope="col">Deep</th></tr></thead>
+<tbody>
+<tr><td>I</td><td>Always burn, never tan</td><td>+</td><td>+</td><td>−</td></tr>
+<tr><td>II</td><td>Always burn, sometimes tan</td><td>+</td><td>+</td><td>−</td></tr>
+<tr><td>III</td><td>Sometimes burn, always tan</td><td>+</td><td>+</td><td>−</td></tr>
+<tr><td>IV</td><td>Never burn, always tan</td><td>+</td><td>+</td><td>±</td></tr>
+<tr><td>V</td><td>Moderate pigmented skin</td><td>+</td><td>±</td><td>−</td></tr>
+<tr><td>VI</td><td>Darkly pigmented skin</td><td>+</td><td>±</td><td>−</td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">Table 213-2 Fitzpatrick Skin Phototypes and Peel Indications，p.3896（−, no；+, yes；±, either）。</p>
+<h3><span lang="zh-Hant">Glogau photoaging classification（光老化分級）</span></h3>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col">Glogau category</th><th scope="col">Photodamage</th><th scope="col">Peel choice（p.3896）</th></tr></thead>
+<tbody>
+<tr><td>I</td><td>Mild</td><td><span lang="zh-Hant">一般而言（In general）以 more superficial peeling agents 可改善</span></td></tr>
+<tr><td>II</td><td>Moderate</td><td><span lang="zh-Hant">一般而言（In general）以 more superficial peeling agents 可改善</span></td></tr>
+<tr><td>III</td><td>Advanced</td><td>Medium-depth peels</td></tr>
+<tr><td>IV</td><td>Severe</td><td><span lang="zh-Hant">Deep peeling agents，可能合併 mechanical 和／或 laser resurfacing</span></td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite"><span lang="zh-Hant">p.3895–3896（Fig. 213-1、213-2）。Deep chemical peeling 段落另寫 deep peels 適用於 deep rhytides 與 severe photoaging（Glogau categories III and IV），p.3901。</span></p>
+<h3><span lang="zh-Hant">Underlying skin disorders &amp; infection history（潛在皮膚病與感染史）</span></h3>
+<ul>
+<li><span lang="zh-Hant">詢問 atopy、rosacea、isotretinoin therapy、poor wound healing、connective tissue disease、hypertrophic 或 keloid scar formation，這些病人 chemical resurfacing </span><strong>may be contraindicated</strong>。<span class="ex-ref">p.3896</span></li>
+<li><span lang="zh-Hant">詢問反覆 bacterial、fungal、viral 感染史。</span><span class="ex-ref">p.3896</span></li>
+<li><span lang="zh-Hant">Recurrent HSV 病人應術前預防性給 antiviral：常見為 </span><strong>acyclovir 400 mg thrice daily</strong><span lang="zh-Hant"> 或 </span><strong>valacyclovir 500 mg twice daily</strong><span lang="zh-Hant">，從 peel 當天開始，持續到 reepithelialization 完成。</span><span class="ex-ref">p.3896</span></li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Relative contraindications（相對禁忌）</span></th><th scope="col"><span lang="zh-Hant">Absolute contraindications（絕對禁忌）</span></th></tr></thead>
+<tbody>
+<tr><td>Active skin disease</td><td>Open wounds, excoriations</td></tr>
+<tr><td>Recent facial surgery</td><td>Isotretinoin within last <strong class="ex-n">6 months</strong></td></tr>
+<tr><td>History of facial keloids</td><td>Pregnancy</td></tr>
+<tr><td>History of postinflammatory hyperpigmentation</td><td>Unrealistic expectations</td></tr>
+<tr><td>Radiation to head and neck</td><td>Poor patient–physician relationship</td></tr>
+<tr><td>Active skin infection（bacterial、viral）</td><td>–</td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite"><span lang="zh-Hant">Table 213-3 Contraindications to Medium and Deep Peels，p.3898（依原頁圖片：active skin infection 列在 relative 欄）。</span></p>
+<h3><span lang="zh-Hant">Side effects（預期副作用）</span></h3>
+<ul>
+<li><span lang="zh-Hant">術中：stinging、burning 和／或 itching；術後立即期可能出現 erythema、edema、desquamation。</span><span class="ex-ref">p.3896</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="preparation" data-w="1120">
+<h2><span lang="zh-Hant">3. Perioperative Preparations（術前準備）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<ul>
+<li><span lang="zh-Hant">Peeling agents 可穿透到可預期的組織深度，但術前準備可加深。</span><span class="ex-ref">p.3896</span></li>
+<li>Topical <strong><span lang="zh-Hant">retinoic、glycolic 或 lactic acid</span></strong><span lang="zh-Hant">（單用或合併）預處理：增加 wounding agent 吸收，使 penetration 更均勻；術前 </span><strong class="ex-n">2–4 weeks</strong><span lang="zh-Hant"> 開始，peel 前約 </span><strong class="ex-n">2–3 days</strong><span lang="zh-Hant"> 停用；topical retinoid 也可能加速癒合。</span><span class="ex-ref">p.3896</span></li>
+<li><strong>2%–5% hydroquinone</strong><span lang="zh-Hant"> 術前與術後使用可減少 PIH 風險；應考慮用於 </span><strong>SPT III–VI</strong><span lang="zh-Hant"> 及治療 hyperpigmentation 問題的病人。</span><span class="ex-ref">p.3896</span></li>
+<li><span lang="zh-Hant">Hydroquinone 加上 UVA/UVB 防護 sunscreen（</span><strong class="ex-n">SPF 30</strong><span lang="zh-Hant"> 以上）於 peel 前 </span><strong class="ex-n">2–4 weeks</strong><span lang="zh-Hant"> 開始，術後 reepithelialization 後恢復使用；易有 dyschromia 者圍術期嚴格避光。</span><span class="ex-ref">p.3896</span></li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Phase（時期）</span></th><th scope="col"><span lang="zh-Hant">Care（處置）</span></th></tr></thead>
+<tbody>
+<tr><td>Preparation（weeks to days before peel）</td><td><span lang="zh-Hant">Topical retinoid、glycolic 或 lactic acid（begin 2–4 weeks prior, discontinue 2–3 days before）</span><br><span lang="zh-Hant">PIH 有疑慮時考慮 2%–5% hydroquinone 術前及術後（2–4 weeks prior）</span><br><span lang="zh-Hant">Sun avoidance，尤其 dyschromia 高風險者</span><br><span lang="zh-Hant">考慮 acyclovir 400 mg thrice daily 或 valacyclovir 500 mg twice daily，peel 當天起至 reepithelialization</span></td></tr>
+<tr><td>Preprocedural care（immediately prior）</td><td><span lang="zh-Hant">Gentle facial cleanser 洗臉</span><br>Head up 30-degree angle<br><span lang="zh-Hant">Medium to deep peels 考慮 sedative/pain medications 或 local nerve blocks</span><br><span lang="zh-Hant">以 acetone、hexachlorophene、rubbing alcohol 或 chlorhexidine degrease</span><br><span lang="zh-Hant">塗 chemexfoliant 前 rinse and dry</span></td></tr>
+<tr><td>Postprocedural care</td><td>Cleanse skin up to 4 times/day<br><span lang="zh-Hant">Dilute 0.25% acetic acid（1 tbsp vinegar in 1 pint water）作為清潔劑</span><br><span lang="zh-Hant">Pat dry，塗 bland emollient</span><br><span lang="zh-Hant">Daily sunscreen；避免過度日曬</span></td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">Table 213-4 Preoperative and Postoperative Care for Chemical Peels，p.3898。</p>
+</section>
+
+<section class="ex-note" id="technique" data-w="1729">
+<h2><span lang="zh-Hant">4. Procedural Technique（操作技術）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<h3><span lang="zh-Hant">Positioning &amp; anesthesia（姿勢與麻醉）</span></h3>
+<ul>
+<li><span lang="zh-Hant">Informed consent 後卸妝；supine、頭部抬高 </span><strong class="ex-n">30-degree</strong><span lang="zh-Hant">，減少藥液流向眼睛並可看到整個治療區。</span><span class="ex-ref">p.3896</span></li>
+<li><span lang="zh-Hant">一般而言較 superficial 的 peel 不需 sedation 或麻醉；medium 與 deep peels 明顯較不舒服，可能需要 sedative 與 pain medications 和／或 local nerve blocks，常阻斷 </span><strong>supraorbital、infraorbital、temporal、mental nerves</strong>。<span class="ex-ref">p.3896、p.3898</span></li>
+</ul>
+<h3><span lang="zh-Hant">Cleansing &amp; degreasing（清潔去脂）</span></h3>
+<ul>
+<li><span lang="zh-Hant">可用 hexachlorophene、acetone、rubbing alcohol、chlorhexidine 或其組合，以 4×4 inch gauze 均勻擦拭，再 rinse、dry；去除油脂與碎屑，使穿透均勻，減少 spotty 或無效的 peel。</span><span class="ex-ref">p.3898</span></li>
+</ul>
+<h3><span lang="zh-Hant">Absorbing agents for medium-depth peeling（中層換膚的前處理劑）</span></h3>
+<ul>
+<li>1986 Brody &amp; Hailey：<strong>solid CO2 + acetone</strong><span lang="zh-Hant">，再塗 35% TCA，破壞表皮屏障，使 peel 更均勻、更深。</span><span class="ex-ref">p.3898</span></li>
+<li>1989 Monheit：<strong>Jessner solution</strong><span lang="zh-Hant"> 後再塗 35% TCA；Jessner 移除 stratum corneum，使 TCA 穿透更深。</span><span class="ex-ref">p.3898</span></li>
+<li>Coleman：<strong>70% glycolic acid</strong><span lang="zh-Hant"> 後再塗 35% TCA，wounding depth 更深。</span><span class="ex-ref">p.3898</span></li>
+<li><span lang="zh-Hant">使用這類 absorbing agents 安全性較佳、減少色素變化與 scarring 風險，臨床效果可與 deep 50% TCA peel 相當。</span><span class="ex-ref">p.3898</span></li>
+</ul>
+<h3><span lang="zh-Hant">Application（塗抹）</span></h3>
+<ul>
+<li><span lang="zh-Hant">常以 cotton-tipped applicators 或 4×4／2×2 inch gauze 塗抹（commonly）；依序 forehead → temples → cheeks → lips 與 eyelids。</span><span class="ex-ref">p.3898</span></li>
+<li><span lang="zh-Hant">Feathering 到 hairline、brows、jawline 以隱藏交界線；也可在 neck 與 décolleté 塗 superficial peeling agent 幫助融合。</span><span class="ex-ref">p.3898</span></li>
+<li><span lang="zh-Hant">眼睛保護：用 semidry applicator，距 lid margin </span><strong class="ex-n">2–3 mm</strong><span lang="zh-Hant"> 內；以乾 cotton-tipped applicator 吸走淚水，避免藥液經 capillary action 流到 puncta 與眼睛；藥液不慎入眼立即以 normal saline 大量沖洗。</span><span class="ex-ref">p.3898</span></li>
+</ul>
+<h3><span lang="zh-Hant">Frosting（結霜）</span></h3>
+<ul>
+<li><span lang="zh-Hant">Frosting 代表 </span><strong>keratocoagulation</strong><span lang="zh-Hant">（epidermal keratin proteins 變性）；並非每一種 peeling agent 都會出現真正的 frosting，但一般視為 desired end point。</span><span class="ex-ref">p.3898</span></li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col">Level</th><th scope="col"><span lang="zh-Hant">Appearance（外觀）</span></th><th scope="col"><span lang="zh-Hant">Seen in / depth（p.3898；Fig. 213-7 圖說 p.3902）</span></th></tr></thead>
+<tbody>
+<tr><td>Level I</td><td><span lang="zh-Hant">Erythema with blotchy or spotty（圖說：streaky）frosting</span></td><td><span lang="zh-Hant">常見於 light chemical peels；圖說：superficial epidermal</span></td></tr>
+<tr><td>Level II</td><td><span lang="zh-Hant">White coating，底下透出輕微紅斑</span></td><td><span lang="zh-Hant">常見於 medium-depth peels；圖說：full-thickness epidermal</span></td></tr>
+<tr><td>Level III</td><td>Solid white enamel-like frosting</td><td><span lang="zh-Hant">見於 deeper chemical peels，表示穿透到 papillary dermis；圖說：epidermal or dermal</span></td></tr>
+</tbody>
+</table></div>
+<h3><span lang="zh-Hant">After the peel（術後立即處置）</span></h3>
+<ul>
+<li>Cool saline compresses <strong class="ex-n">5–10 minutes</strong><span lang="zh-Hant">：只是為了舒適，因為 frosting 後反應已完成。</span><span class="ex-ref">p.3898</span></li>
+<li><strong><span lang="zh-Hant">只有 glycolic acid peels 需要 neutralization</span></strong><span lang="zh-Hant">。之後輕柔塗 bland emollient 與 broad-spectrum sunscreen。</span><span class="ex-ref">p.3898</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="superficial" data-w="1660">
+<h2><span lang="zh-Hant">5. Superficial Chemical Peeling（淺層換膚）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<ul>
+<li><span lang="zh-Hant">Indications：acne（尤其 comedonal acne）、enlarged pores、PIH、melasma、mild photodamage、fine textural concerns。</span><span class="ex-ref">p.3899</span></li>
+<li>Agents：<strong>10%–20% TCA</strong>（<strong class="ex-n">20%–35%</strong><span lang="zh-Hant"> TCA 達到 complete epidermal peel）、Jessner solution、resorcinol、salicylic acid、α-hydroxy acids（如 glycolic acid）。</span><span class="ex-ref">p.3899</span></li>
+<li><strong>Jessner solution</strong> = <strong class="ex-n">14%</strong> salicylic acid + <strong class="ex-n">14%</strong> lactic acid + <strong class="ex-n">14%</strong> resorcinol in ethanol。<span class="ex-ref">p.3899</span></li>
+<li><span lang="zh-Hant">機轉：破壞 corneocyte adhesion → 再生較厚的 epidermis、basal cell layer 正常化、melanin 分散；也可能造成 dermal 變化（dermal collagen 增加、elastic fibers 品質改善）。</span><span class="ex-ref">p.3899</span></li>
+<li><span lang="zh-Hant">預期 </span><strong class="ex-n">2–4 days</strong><span lang="zh-Hant"> 完全恢復。</span><span class="ex-ref">p.3899</span></li>
+</ul>
+<h3><span lang="zh-Hant">Salicylic acid（水楊酸）</span></h3>
+<ul>
+<li><span lang="zh-Hant">天然 </span><strong>β-hydroxy acid</strong><span lang="zh-Hant">，來自 willow tree 樹皮；被視為各種膚色都安全的 peel，用於 acne、melasma、PIH。</span><span class="ex-ref">p.3899</span></li>
+<li><strong>Lipophilic</strong><span lang="zh-Hant">，可有效溶解 stratum corneum 並有 comedolysis 作用，因此對 comedonal 與 papular/pustular acne 有益。</span><span class="ex-ref">p.3899–3900</span></li>
+<li><span lang="zh-Hant">Meguid 等 split-face study：inflammatory acne lesions 以 30% salicylic acid 優於 25% TCA；salicylic acid 側 </span><strong class="ex-n">95%</strong><span lang="zh-Hant"> 病人的 total lesions（comedonal 與 inflammatory）改善。</span><span class="ex-ref">p.3900</span></li>
+<li><span lang="zh-Hant">Grimes pilot study：SPT V 與 VI 病人先以 4% hydroquinone 預處理，再做 20% 與 30% salicylic acid 漸進系列，</span><strong class="ex-n">88%</strong><span lang="zh-Hant"> 病人的 dyschromia 改善。</span><span class="ex-ref">p.3900</span></li>
+<li><span lang="zh-Hant">Salicylic acid 是 dyschromia 的優先選擇：是 peeling agents 中 </span><strong>least inflammatory</strong><span lang="zh-Hant">，產生 PIH 的風險最低。</span><span class="ex-ref">p.3900</span></li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Inflammatory（發炎性高）→ Noninflammatory（發炎性低）</span></th></tr></thead>
+<tbody>
+<tr><td>Jessner、Resorcinol → Glycolic → TCA → Salicylic acid</td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite"><span lang="zh-Hant">Fig. 213-6 Spectrum of superficial chemical peeling，p.3901（依原頁圖片）。</span></p>
+<h3><span lang="zh-Hant">α-Hydroxy acids / glycolic acid（甘醇酸）</span></h3>
+<ul>
+<li><span lang="zh-Hant">AHAs 包括 glycolic acid 以及 lactic、citric、malic、tartaric acid 等天然、無毒的酸。</span><span class="ex-ref">p.3900</span></li>
+<li>Glycolic acid <strong class="ex-n">10%–70%</strong><span lang="zh-Hant"> 常用於 acne、dyschromias、mild photoaging，多數膚色安全。</span><span class="ex-ref">p.3900</span></li>
+<li><span lang="zh-Hant">與其他 superficial agents 不同，glycolic acid 的作用 </span><strong>time dependent</strong><span lang="zh-Hant">，必須以 normal saline、water 或 sodium bicarbonate </span><strong>neutralize</strong>。<span class="ex-ref">p.3900</span></li>
+<li><span lang="zh-Hant">AHAs 經由表皮內 keratinocyte cohesion 喪失造成傷害；70% glycolic acid 也可增加 fibroblast proliferation、collagen 與 elastic fiber 形成、melanin dispersion。</span><span class="ex-ref">p.3900</span></li>
+</ul>
+<aside class="ex-trap"><strong><span lang="zh-Hant">易錯</span></strong><span lang="zh-Hant">Glycolic acid 的作用 time dependent，必須 neutralize（p.3900）；課本寫只有 glycolic acid peels 需要 neutralization（p.3898）。TCA 則是 self-neutralizing（p.3900）。</span></aside>
+</section>
+
+<section class="ex-note" id="medium" data-w="1361">
+<h2><span lang="zh-Hant">6. Medium-Depth Chemical Peeling（中層換膚）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<ul>
+<li>Indications：mild to moderate photoaging、pigmentary disorders、lentigines、epidermal growths、rhytides、actinic keratoses。<span class="ex-ref">p.3900</span></li>
+<li>Agents：<strong>45%–60% TCA</strong><span lang="zh-Hant">，以及 combination peels。</span><span class="ex-ref">p.3900</span></li>
+<li><strong><span lang="zh-Hant">50% TCA 已不再使用</span></strong><span lang="zh-Hant">：較深穿透到 dermis 而有 scar 風險。</span><span class="ex-ref">p.3900</span></li>
+<li><span lang="zh-Hant">Combination peels 因術後 dyschromia 與 scarring 風險較低，是較偏好的 medium-depth peels。</span><span class="ex-ref">p.3900</span></li>
+<li><span lang="zh-Hant">Histology：solar elastosis 減少、fibroblast proliferation、collagen 增加、elastic fibers 重組。</span><span class="ex-ref">p.3900</span></li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col">Combination peel</th><th scope="col"><span lang="zh-Hant">Components（組成）</span></th></tr></thead>
+<tbody>
+<tr><td>Monheit peel</td><td>Jessner solution + 35% TCA</td></tr>
+<tr><td>Coleman peel</td><td>70% glycolic acid + 35% TCA</td></tr>
+<tr><td>Brody peel</td><td>Solid CO2 + 35% TCA</td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">p.3900。</p>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col">Medium-depth wounding（Table 213-5）</th></tr></thead>
+<tbody>
+<tr><td>Trichloroacetic acid（TCA）50%</td></tr>
+<tr><td>Liquified phenol USP（U.S. Pharmacopoeia）88%</td></tr>
+<tr><td>Solid carbon dioxide + TCA 35% to 50%</td></tr>
+<tr><td>Jessner solution + TCA</td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite"><span lang="zh-Hant">Table 213-5，p.3901。表中列有 TCA 50%，但內文寫 50% TCA 因 scar 風險已不再使用（p.3900）。</span></p>
+<h3><span lang="zh-Hant">TCA（三氯醋酸）</span></h3>
+<ul>
+<li><span lang="zh-Hant">Crystalline inorganic compound，造成 keratocoagulation（protein denaturation）與細胞死亡，表現為 white frosting。</span><span class="ex-ref">p.3900</span></li>
+<li><strong>Self-neutralizing</strong><span lang="zh-Hant">；效果 </span><strong>cumulative</strong><span lang="zh-Hant">，每次塗抹都比上一次更深。</span><span class="ex-ref">p.3900</span></li>
+<li><span lang="zh-Hant">可用 1–4 支 cotton-tipped applicators 相對定量；鬆弛或有皺紋的皮膚要撐開，避免藥液積在皺摺。</span><span class="ex-ref">p.3900</span></li>
+<li><span lang="zh-Hant">Level II–III frosting 一般在塗 TCA 後 </span><strong class="ex-n">30 seconds–2 minutes</strong><span lang="zh-Hant"> 內完成；較厚的 epidermal growths 可能需要追加；frosting 不佳處可能需小心補塗。</span><span class="ex-ref">p.3900</span></li>
+<li><span lang="zh-Hant">結束時放 cool saline compresses，再塗 bland emollient 與 sunscreen。</span><span class="ex-ref">p.3900–3901</span></li>
+</ul>
+<h3><span lang="zh-Hant">Expected course（術後病程）</span></h3>
+<ul>
+<li><span lang="zh-Hant">預期 erythema、edema、desquamation；eyelid edema 可能嚴重到眼睛閉合。</span><span class="ex-ref">p.3901</span></li>
+<li><span lang="zh-Hant">Desquamation 在 </span><strong class="ex-n">3–4 days</strong><span lang="zh-Hant"> 內結束（此時 erythema 加劇）；新皮膚 </span><strong class="ex-n">6–7 days</strong><span lang="zh-Hant"> 出現；</span><strong class="ex-n">7–10 days</strong><span lang="zh-Hant"> 內癒合完成；之後類似曬傷的 erythema 預期 </span><strong class="ex-n">3–4 weeks</strong><span lang="zh-Hant"> 內消退。</span><span class="ex-ref">p.3901</span></li>
+<li><span lang="zh-Hant">TCA 用於 </span><strong>SPT IV–VI</strong><span lang="zh-Hant"> 應謹慎。</span><span class="ex-ref">p.3901</span></li>
+</ul>
+<aside class="ex-trap"><strong><span lang="zh-Hant">易錯</span></strong><span lang="zh-Hant">Frosting 完成後絕不可再「overcoat」TCA，累積的 TCA 會造成更深的 peel（p.3901）。</span></aside>
+</section>
+
+<section class="ex-note" id="deep" data-w="1184">
+<h2><span lang="zh-Hant">7. Deep Chemical Peeling（深層換膚）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<ul>
+<li><span lang="zh-Hant">Indications：deep rhytides 與 severe photoaging（Glogau categories III and IV）；agent 如 Baker phenol。</span><span class="ex-ref">p.3901</span></li>
+<li><strong>Baker-Gordon phenol peel</strong><span lang="zh-Hant">：phenol 以 croton oil、hexachlorophene、water 稀釋到 </span><strong class="ex-n">45%–55%</strong>。<span class="ex-ref">p.3901</span></li>
+<li><span lang="zh-Hant">兩種做法：</span><strong>occluded</strong><span lang="zh-Hant">（塗完後貼 zinc oxide tape 增加吸收）與 </span><strong>unoccluded</strong><span lang="zh-Hant">（McCollough 描述，需較大量藥液，但穿透深度比 occluded 淺）。</span><span class="ex-ref">p.3901</span></li>
+<li><span lang="zh-Hant">兩者都有固有風險，因可能的 </span><strong>cardiac、renal、hepatic toxicities</strong><span lang="zh-Hant">，需要 monitoring 與 IV fluid。</span><span class="ex-ref">p.3901</span></li>
+<li><span lang="zh-Hant">Baker-Gordon deep peel 是較積極、有固有風險的處置，但為所有 resurfacing procedures 中 </span><strong>most permanent</strong><span lang="zh-Hant"> 的 skin rejuvenation。</span><span class="ex-ref">p.3901</span></li>
+</ul>
+<h3>TCA CROSS（chemical reconstruction of skin scars）</h3>
+<ul>
+<li><span lang="zh-Hant">高濃度 TCA 治療 atrophic scars；由 Lee 等首先描述：用尖頭木棒沾 TCA 用力壓在 scar 基底，直到出現 white frost。</span><span class="ex-ref">p.3901</span></li>
+<li><span lang="zh-Hant">高濃度（</span><strong class="ex-n">70%–100%</strong><span lang="zh-Hant">）TCA 穿透到 deep dermis，在此層產生 remodeling：dermal expansion、collagen proliferation，使凹陷的 atrophic scars 抬高。</span><span class="ex-ref">p.3901</span></li>
+<li><span lang="zh-Hant">Agarwal 等：</span><strong>70% TCA CROSS</strong><span lang="zh-Hant"> 成功治療 SPT IV 與 V 的 boxcar、rolling、ice pick scars；有 PIH 但隨時間及 depigmenting creams 改善；未見 keloid、persistent erythema、HSV reactivation。</span><span class="ex-ref">p.3901</span></li>
+</ul>
+<h3><span lang="zh-Hant">Wound healing stages（癒合四階段）</span></h3>
+<p><span lang="zh-Hant">Medium-depth 與 deep peeling agents 在 deep reticular dermis 造成明顯發炎與傷害，以 4 個特徵階段癒合：</span><span class="ex-ref">p.3901</span></p>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col">Stage</th><th scope="col"><span lang="zh-Hant">Timing（時間）</span></th></tr></thead>
+<tbody>
+<tr><td>Inflammation、Coagulation</td><td><span lang="zh-Hant">塗藥後數小時內</span></td></tr>
+<tr><td>Reepithelialization</td><td>Day <strong class="ex-n">3</strong><span lang="zh-Hant"> 開始，持續到 days </span><strong class="ex-n">10–14</strong></td></tr>
+<tr><td><span lang="zh-Hant">Fibroplasia（最後階段；含 neoangiogenesis 與 collagen proliferation）</span></td><td><span lang="zh-Hant">持續 </span><strong class="ex-n">3–4 months</strong></td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><span lang="zh-Hant">Butler 等：50% TCA 與 phenol peels 後明顯可見 dermal collagen 與 elastic fiber networks 重組，與 deep peel 後 rhytides 與 photoaging 改善有關。</span><span class="ex-ref">p.3901</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="postop" data-w="229">
+<h2><span lang="zh-Hant">8. Postoperative Care（術後照護）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<ul>
+<li><span lang="zh-Hant">每天清潔最多 </span><strong class="ex-n">4 times</strong><span lang="zh-Hant">，以預防感染並清除壞死脫屑。</span><span class="ex-ref">p.3901</span></li>
+<li><span lang="zh-Hant">常用 </span><strong>dilute 0.25% acetic acid</strong><span lang="zh-Hant">（1 tablespoon vinegar in 1 pint water）清潔，因其對 </span><em>Pseudomonas</em><span lang="zh-Hant"> 與其他 Gram-negative bacteria 有抗菌作用。</span><span class="ex-ref">p.3901</span></li>
+<li><span lang="zh-Hant">清潔後拍乾、塗 bland emollient；每日 sunscreen、避免過度日曬。</span><span class="ex-ref">p.3901</span>、Table 213-4 <span class="ex-ref">p.3898</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="complications" data-w="1539">
+<h2><span lang="zh-Hant">9. Complications（併發症）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<h3><span lang="zh-Hant">Intraoperative（術中）</span></h3>
+<ul>
+<li><span lang="zh-Hant">包括但不限於：incorrect peel concentrations、使用過期產品、藥液誤放位置、未正確 neutralize。</span><span class="ex-ref">p.3902</span></li>
+<li><span lang="zh-Hant">預防：確認濃度與有效期限；從儲存瓶取出完整結晶可能使塗到皮膚的濃度更高，所以先把藥液倒到 secondary container；藥液絕不可從臉上方傳遞或滴到皮膚；neutralizing solution 要標示清楚（e.g. glycolic acid peel 用 sodium bicarbonate）並放在床邊。</span><span class="ex-ref">p.3902</span></li>
+</ul>
+<h3><span lang="zh-Hant">Postoperative（術後）</span></h3>
+<ul>
+<li><span lang="zh-Hant">Infection（bacterial、viral、fungal）、prolonged erythema、pruritus、pigmentary alterations、contact dermatitis、milia/acne、原有皮膚病惡化、scarring。</span><span class="ex-ref">p.3902</span></li>
+<li><span lang="zh-Hant">頻繁回診、及早發現併發症很重要，尤其 scarring 風險本來就較高的 medium 與 deep peels。</span><span class="ex-ref">p.3902</span></li>
+<li><strong>Delayed wound healing</strong><span lang="zh-Hant"> 與 </span><strong>persistent erythema</strong><span lang="zh-Hant"> 表示皮膚未正常癒合，代表有 scarring 潛在風險。</span><span class="ex-ref">p.3902</span></li>
+<li><span lang="zh-Hant">Delayed healing：在預期 reepithelialization 時出現 friable、stellate erosions；erosions 可能代表感染，</span><strong><span lang="zh-Hant">都應做培養</span></strong><span lang="zh-Hant">；以 artificial wound dressings 與 topical 或 systemic corticosteroids 治療。</span><span class="ex-ref">p.3902</span></li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col">Peel depth</th><th scope="col"><span lang="zh-Hant">Persistent erythema 定義（erythema 持續超過）</span></th></tr></thead>
+<tbody>
+<tr><td>Superficial peel</td><td><strong class="ex-n">3–5 days</strong></td></tr>
+<tr><td>Medium-depth peel</td><td><strong class="ex-n">15–30 days</strong></td></tr>
+<tr><td>Deep chemical peel</td><td><strong class="ex-n">60–90 days</strong></td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite">p.3902。</p>
+<ul>
+<li><span lang="zh-Hant">Persistent erythema 病因：潛在皮膚病（rosacea、atopy）、contact dermatitis 或對 peeling agent 敏感、aggressive peeling technique；應及早以 topical 和／或 systemic corticosteroids 治療。</span><span class="ex-ref">p.3902</span></li>
+<li>Risk of scarring（medium and deep peeling，Fig. 213-8）：intrinsic（skin susceptible to overinjury）、operative（overtreatment with peel）、postoperative（infection、trauma）。<span class="ex-ref">p.3902</span></li>
+</ul>
+<h3><span lang="zh-Hant">Pigmentary changes（色素變化）</span></h3>
+<ul>
+<li><strong>PIH</strong><span lang="zh-Hant"> 與其他 dyschromias 在 </span><strong>SPT IV–VI</strong><span lang="zh-Hant"> 較常見，medium 與 deep peels 風險高於 superficial peels。</span><span class="ex-ref">p.3902</span></li>
+<li><span lang="zh-Hant">Hyperpigmentation 在使用 hormonal therapies（包括 oral contraceptive pills）與 photosensitizing medications 的人也較常見。</span><span class="ex-ref">p.3903</span></li>
+<li><span lang="zh-Hant">一般而言，深膚色者應選 superficial peels；圍術期可建議 hydroquinone（± retinoid）減少 hyperpigmentation 風險。</span><span class="ex-ref">p.3903</span></li>
+<li><strong>Hypopigmentation</strong><span lang="zh-Hant"> 可能是 </span><strong>phenol peels</strong><span lang="zh-Hant"> 的併發症：膚色類似 axillae、postauricular 等不曬太陽的部位，與塗抹的 phenol 量成正比；穿透更深可抹平 papillary dermis，呈更淡的「</span><strong>alabaster</strong><span lang="zh-Hant">」質地。</span><span class="ex-ref">p.3903</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="microdermabrasion" data-w="760">
+<h2><span lang="zh-Hant">10. Microdermabrasion（微晶磨皮）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<ul>
+<li><span lang="zh-Hant">1985 年由 Marini 與 Lo Brutto 發展；</span><strong>closed-system</strong><span lang="zh-Hant"> mechanical resurfacing，使用 abrasive </span><strong>aluminum oxide crystals</strong><span lang="zh-Hant"> 磨除表淺 epidermis。</span><span class="ex-ref">p.3903</span></li>
+<li><span lang="zh-Hant">機器以壓縮源噴出結晶，移除 keratinocytes 與 sebum，再以 vacuum suction 收回廢物容器；磨除強度取決於 </span><strong>vacuum strength</strong><span lang="zh-Hant"> 與 </span><strong>contact time</strong>。<span class="ex-ref">p.3903</span></li>
+<li><span lang="zh-Hant">傷害深度與臨床效果一般與 superficial chemical peels 相當。</span><span class="ex-ref">p.3903</span></li>
+<li><span lang="zh-Hant">Histology（Freedman 等，一系列治療後）：恢復「basket-weave」stratum corneum、epidermis 與 dermis 增厚、collagen 與 elastic fibers 增加。</span><span class="ex-ref">p.3903</span></li>
+<li><span lang="zh-Hant">被視為多數膚色都安全的處置，耐受良好、不需麻醉。Indications：enlarged pores、fine rhytides、mild photodamage、acne scarring；通常需多次治療。</span><span class="ex-ref">p.3903</span></li>
+<li><span lang="zh-Hant">Side effects 輕微短暫：erythema、petechiae/purpura、tenderness。Persistent erythema、telangiectases、PIH 等併發症不常見。</span><span class="ex-ref">p.3903</span></li>
+<li><span lang="zh-Hant">Underlying rosacea 病人宜避免（best avoided）；SPT V 與 VI 不鼓勵 aggressive technique。</span><span class="ex-ref">p.3903</span></li>
+<li><span lang="zh-Hant">操作者罕見併發症：吸入 aluminum oxide crystals 造成 </span><strong>pulmonary fibrosis</strong><span lang="zh-Hant"> 與 </span><strong>foreign-body granuloma</strong><span lang="zh-Hant">；操作者應戴護目鏡與口罩。</span><span class="ex-ref">p.3903</span></li>
+</ul>
+</section>
+
+<section class="ex-note" id="dermabrasion" data-w="2084">
+<h2><span lang="zh-Hant">11. Manual Dermasanding &amp; Motorized Dermabrasion（手動與電動磨皮）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<h3><span lang="zh-Hant">Manual dermasanding（手動磨皮）</span></h3>
+<ul>
+<li><span lang="zh-Hant">以不同粒度的 sterile sandpaper 磨除 epidermis 與部分 dermis；用 </span><strong class="ex-n">200</strong><span lang="zh-Hant"> 或 </span><strong class="ex-n">400</strong><span lang="zh-Hant"> grit sandpaper 包在 gauze 或 cotton-tipped applicator 上，磨到出現 </span><strong>punctate bleeding</strong>。<span class="ex-ref">p.3903</span></li>
+<li><span lang="zh-Hant">省錢省時，常用於治療 </span><strong>surgical scars</strong><span lang="zh-Hant">。Poulos 等 split-scar study：術後 </span><strong class="ex-n">6–8 weeks</strong><span lang="zh-Hant"> 做 manual dermabrasion，surgical scar 外觀改善，尤其 scar color 與 elevation。</span><span class="ex-ref">p.3903</span></li>
+<li><span lang="zh-Hant">磨完要徹底沖洗，移除 </span><strong>silica-carbide crystals</strong><span lang="zh-Hant">，否則可能嵌入皮膚形成 granulomas 或 tattoos。</span><span class="ex-ref">p.3903</span></li>
+<li><span lang="zh-Hant">Fig. 213-9：sterile sandpaper 沾水，捲在 2×2 inch gauze、3 mL syringe 或 dental roll 上；manual dermasanding 可合併 medium-depth chemical peel，對選擇性區域做較深的 resurfacing。</span><span class="ex-ref">p.3904</span></li>
+</ul>
+<h3><span lang="zh-Hant">Motorized dermabrasion（電動磨皮）</span></h3>
+<ul>
+<li><span lang="zh-Hant">手持裝置配不同粗細的 burrs，移除 epidermis 和／或 dermis。</span><span class="ex-ref">p.3903</span></li>
+<li><span lang="zh-Hant">Biopsy：rete ridge pattern 正常化、</span><strong>type I collagen</strong><span lang="zh-Hant"> 增加、elastic fibers 增加。</span><span class="ex-ref">p.3903</span></li>
+<li><span lang="zh-Hant">Indications：moderate to severe photodamage（包括 textural changes）、</span><strong>rhinophyma</strong>、scar revision。<span class="ex-ref">p.3903</span></li>
+<li><span lang="zh-Hant">SPT IV–VI 因術後色素變化的可能性應謹慎；可選擇術前術後使用 topical retinoid 或 hydroquinone。</span><span class="ex-ref">p.3903</span></li>
+<li><span lang="zh-Hant">麻醉：局部麻醉注射；也可能做 regional nerve blocks；範圍較大時可能需要 sedative 和／或 general anesthesia。醫師與助手要穿 gown、戴護目鏡（皮膚顆粒與血液 aerosolization）。</span><span class="ex-ref">p.3904</span></li>
+<li><span lang="zh-Hant">常用 burrs：</span><strong>diamond fraises</strong><span lang="zh-Hant"> 與 </span><strong>wire brushes</strong><span lang="zh-Hant">；深度由施加壓力與轉速控制。</span><span class="ex-ref">p.3904</span></li>
+<li><strong>Punctate bleeding</strong><span lang="zh-Hant"> 表示傷到 papillary dermis；較 </span><strong>confluent bleeding</strong><span lang="zh-Hant"> 表示傷到 reticular dermis。為減少 scarring 等不良事件，治療絕不可深過 </span><strong>mid-reticular dermis</strong>。<span class="ex-ref">p.3904</span></li>
+<li><span lang="zh-Hant">術後：cool saline-soaked gauze、bland emollient；每天以 0.25% acetic acid 清潔，保持濕潤到約 </span><strong class="ex-n">7–10 days</strong><span lang="zh-Hant"> reepithelialization；嚴格避免 UV、每天 broad-spectrum sunscreen。一般 </span><strong class="ex-n">2–4 weeks</strong><span lang="zh-Hant"> 癒合，術後 erythema 預期 </span><strong class="ex-n">1–2 months</strong><span lang="zh-Hant"> 消退。</span><span class="ex-ref">p.3904</span></li>
+</ul>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col"><span lang="zh-Hant">Level（深度）</span></th><th scope="col"><span lang="zh-Hant">Surgical landmarks（術中標誌）</span></th></tr></thead>
+<tbody>
+<tr><td>Papillary dermis／capillary loops</td><td>Small red dots（fraise）；corn rows of bleeding（brush）</td></tr>
+<tr><td>Upper reticular dermis</td><td>Large red dots（fraise）；white parallel lines in collagen（brush）</td></tr>
+<tr><td>Mid-deep reticular dermis</td><td>Yellow globules（sebaceous glands）；frayed collagen bundles</td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite"><span lang="zh-Hant">Fig. 213-10 Surgical landmarks，p.3904（依原頁圖片）。</span></p>
+<div class="ex-table-wrap"><table class="ex-table">
+<thead><tr><th scope="col">Manual dermabrasion</th><th scope="col">Motorized dermabrasion</th></tr></thead>
+<tbody>
+<tr><td>Minimal cost of equipment, no maintenance, disposable</td><td><span lang="zh-Hant">High cost of machine；burrs 與 fraises 需 gas sterilization；需 face shields、draping</span></td></tr>
+<tr><td>No aerosolization of blood and infectious particles</td><td>Aerosolization of blood and infectious particles</td></tr>
+<tr><td>Difficult to perform in concavities（alar groove、nasolabial fold）</td><td><span lang="zh-Hant">Specialized burr shapes 便於處理較小單位或凹處</span></td></tr>
+<tr><td>Longer procedure time</td><td>Shorter procedure time</td></tr>
+<tr><td><span lang="zh-Hant">依使用材料，術後清潔不足時有 granuloma formation 風險</span></td><td>No risk for granuloma formation</td></tr>
+</tbody>
+</table></div>
+<p class="ex-cite"><span lang="zh-Hant">Table 213-6 Manual vs Motorized Dermabrasion，p.3903（依原頁圖片，兩欄並列）。</span></p>
+</section>
+
+<section class="ex-note" id="pathology" data-w="517">
+<h2><span lang="zh-Hant">12. Related Histopathology（相關病理，McKee 補充）</span></h2><p class="ex-en-pending">English translation pending; the Chinese original is shown.</p>
+<ul>
+<li><strong>Postinflammatory hyperpigmentation</strong><span lang="zh-Hant">：可能發生於 chemical peeling 等 cosmetic procedures 後；各種族都會發生，但深膚色者較常見、較明顯。</span><span class="ex-ref ex-ref-mckee">McKee p.1012–1013</span></li>
+<li><span lang="zh-Hant">PIH 病理有兩種型態：</span><strong>epidermal</strong><span lang="zh-Hant">（basal cells 色素增加）與 </span><strong>dermal</strong><span lang="zh-Hant">（upper dermis 色素與 melanophages，basal cells 色素減少）；某些病例在 dermal–epidermal junction 可見 colloid bodies。</span><span class="ex-ref ex-ref-mckee">McKee p.1013</span></li>
+<li><strong>Postinflammatory hypopigmentation</strong><span lang="zh-Hant">：也見於 cryotherapy 與 dermabrasion 後；病理為 basal cell layer 色素局部減少，melanocyte 數目通常在正常範圍。</span><span class="ex-ref ex-ref-mckee">McKee p.1001</span></li>
+<li><strong>Secondary milia</strong><span lang="zh-Hant"> 可能併發於 dermabrasion、chemical peeling 等多種情況。</span><span class="ex-ref ex-ref-mckee">McKee p.1685</span><span lang="zh-Hant">（Fitzpatrick 亦將 milia/acne 列為 peel 術後併發症，</span><span class="ex-ref">p.3902</span>）</li>
+</ul>
+</section>
+</section></div></div></main><style> .mag-foot-top{ max-width:1440px; margin:0 auto; display:grid; grid-template-columns:1.4fr 2fr; gap:clamp(32px,5vw,80px); padding-bottom:48px; border-bottom:0.5px solid rgba(247,243,236,.16); }          .mag-foot-disclaimer{ max-width:1440px; margin:32px auto 0; display:grid; grid-template-columns:120px 1fr; gap:24px; padding:24px 0; border-bottom:0.5px solid rgba(247,243,236,.16); } .mag-disc-tag{ font-family:Inter,ui-monospace,monospace; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:rgba(247,243,236,.5); padding-top:4px; } .mag-foot-disclaimer p{ margin:0; font-size:13px; line-height:1.7; color:rgba(247,243,236,.78); } .mag-foot-bot{ max-width:1440px; margin:24px auto 0; display:flex; justify-content:space-between; align-items:center; gap:16px; font-family:Inter,ui-monospace,monospace; font-size:11px; letter-spacing:.1em; color:rgba(247,243,236,.55); flex-wrap:wrap; } @media (max-width:980px){ .mag-foot-top{ grid-template-columns:1fr; } .mag-foot-disclaimer{ grid-template-columns:1fr; }  } @media (max-width:560px){  }</style>
 <footer class="mag-footer"><div class="mag-foot-top"><div class="mag-foot-brand"><div class="mag-foot-brand-title"><span class="mfb-en" data-zh="陳翊嘉 醫師" data-en="Dr. Chen Yi-Jia">Dr. Chen Yi-Jia</span><br><span class="mfb-zh" data-zh="皮膚科衛教筆記" data-en="Dermatology Notes">Dermatology Notes</span></div><p data-zh="從診間到日常、好好照顧你的皮膚。" data-en="From the clinic to your everyday skin.">From the clinic to your everyday skin.</p></div><div class="mag-foot-cols"><div><div class="mag-foot-heading" data-zh="網站" data-en="Site">Site</div><ul><li><a href="/en" data-zh="首頁" data-en="Home">Home</a></li><li><a href="/en/blog" data-zh="衛教文章" data-en="Articles">Articles</a></li><li><a href="/en/blog/topics" data-zh="主題地圖" data-en="Topic map">Topic map</a></li><li><a href="/en/tools" data-zh="量表計算器" data-en="Calculators">Calculators</a></li><li><a href="/en/glossary" data-zh="醫學詞彙" data-en="Glossary">Glossary</a></li></ul></div><div><div class="mag-foot-heading" data-zh="關於" data-en="About">About</div><ul><li><a href="/en/about" data-zh="作者" data-en="Author">Author</a></li><li><a href="/en/privacy" data-zh="隱私權政策" data-en="Privacy">Privacy</a></li><li><a href="mailto:expertise88864@gmail.com" data-zh="聯絡 Email" data-en="Contact">Contact</a></li></ul></div><div><div class="mag-foot-heading" data-zh="訂閱" data-en="Subscribe">Subscribe</div><ul><li><a href="/blog/feed.xml">RSS Feed</a></li><li><a href="/blog/atom.xml">Atom Feed</a></li></ul></div></div></div><div class="mag-foot-disclaimer"><span class="mag-disc-tag">Disclaimer</span><p data-zh="本網站內容僅作為一般醫學教育與資訊參考、不構成個別醫療建議、亦不能取代面對面的問診、檢查與處方。任何用藥、停藥、調整劑量或就醫決定、請以您的主治醫師判斷為準。" data-en="All content is for general educational reference only, does not constitute individual medical advice, and cannot replace an in-person consultation, examination or prescription. Decisions to start, stop or adjust any medication, or to seek care, should follow your treating physician's judgement.">All content is for general educational reference only, does not constitute individual medical advice, and cannot replace an in-person consultation, examination or prescription. Decisions to start, stop or adjust any medication, or to seek care, should follow your treating physician's judgement.</p></div><div class="mag-foot-bot"><span>© <span id="yr">2026</span> Chen, Yi-Jia M.D. · <span data-zh="皮膚科衛教筆記" data-en="Dermatology Notes">Dermatology Notes</span></span><span data-zh="Made with patience, in Taiwan." data-en="Made with patience, in Taiwan.">Made with patience, in Taiwan.</span><!-- build 2026-05-14 02:00 (R20： 拔 Tailwind CDN 改本地 7KB CSS(省 600ms+ LCP)、CSP+HSTS 安全表頭、移除 meta keywords、4 個新計算器(VAS/IGA/ASIS/VASI)、文章圖片變大+lightbox 點擊放大、PHQ-9 移除/DLQI 全篇加入、雙語 MutationObserver 自動翻譯動態內容、GitHub Actions CI(html-validate/link-check/meta/Lighthouse)、4 假 PMID 修正 | SW v48) --></div></footer>
 <script defer src="/assets/inline/en-locale-banner.js"></script>
 <script src="/blog/blog-shared.min.js?v=202611252330" defer></script>

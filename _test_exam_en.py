@@ -208,10 +208,29 @@ class NotesTest(unittest.TestCase):
         self.assertEqual(_exam_en.entry_problems("s", zh, ok), [])
         bad = dict(ok, **{"0": "about 70 million people, 9.2 million visits in 2004"})
         self.assertIn("numbers lost ['7']", _exam_en.entry_problems("s", zh, bad)[0])
+        for wrong in ("about 700 people", "about 700 billion people", "about 7 people"):
+            bad = dict(ok, **{"0": wrong + ", 9.2 million visits in 2004"})
+            self.assertIn("numbers lost ['7']", _exam_en.entry_problems("s", zh, bad)[0], wrong)
+        for right in ("about 0.7 billion people", "about 700,000,000 people"):
+            good = dict(ok, **{"0": right + ", 9.2 million visits in 2004"})
+            self.assertEqual(_exam_en.entry_problems("s", zh, good), [], right)
 
     def test_question_hits_are_english(self):
         self.assertEqual(self.g.expand_hits("{{hit:101-01}}", 1, {"101-01"}),
                          '<span class="ex-hit">Tested in 1 question: <a href="#q-101-01">101-01</a></span>')
+        self.assertIn('<a href="/en/exam/year-101#q-101-01">',
+                      self.g.expand_hits("{{hit:101-01}}", 1, set()))
+
+    def test_untranslated_chapter_keeps_every_section(self):
+        g = self.g
+        n, frag = min(_exam_en.note_chapters().items(), key=lambda kv: len(kv[1]))
+        g.EN_OVERLAY[0] = _exam_en.Overlay()
+        g.EN_OVERLAY[0]._cache[f"notes/fitz-{n}"] = {}
+        html, pending, count = g.en_notes(n, frag)
+        self.assertEqual((count, pending), (0, set(_exam_en.note_sections(frag))))
+        marked = g.mark_pending_sections(g.add_note_weights(html), pending)
+        self.assertEqual(marked.count("ex-en-pending"), len(pending))
+        self.assertEqual(set(re.findall(r'<section class="ex-note" id="([a-z0-9-]+)"', marked)), pending)
 
 
 def notes_noindex(units, n: int) -> bool:
@@ -219,10 +238,18 @@ def notes_noindex(units, n: int) -> bool:
     unit = f"notes/fitz-{n}"
     ov = _exam_en.load_overlay(unit)
     status = [_exam_en.apply(r, ov.get(k))[1] for k, r in units[unit].items()]
-    return "en" not in status or any(s in ("stale", "missing") for s in status)
+    return any(s in ("stale", "missing") for s in status)
 
 
 class PagesTest(unittest.TestCase):
+    def test_english_notes_share_the_zh_reading_weights(self):
+        weight = re.compile(r'<section class="ex-note" id="([a-z0-9-]+)" data-w="(\d+)"')
+        for n in sorted(_exam_en.note_chapters()):
+            zh = (ROOT / "exam" / f"fitz-{n}.html").read_text(encoding="utf-8")
+            en = (EN / f"fitz-{n}.html").read_text(encoding="utf-8")
+            with self.subTest(chapter=n):
+                self.assertEqual(dict(weight.findall(en)), dict(weight.findall(zh)))
+
     def test_every_zh_page_except_concepts_has_an_english_page(self):
         zh = {p.name for p in (ROOT / "exam").glob("*.html") if not p.name.startswith("concepts")}
         self.assertEqual(zh, {p.name for p in EN.glob("*.html")})

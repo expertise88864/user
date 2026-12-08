@@ -195,17 +195,28 @@ TAG = re.compile(r"</?[A-Za-z][^<>]*>|\[/?i\]")
 CN_SCALE = {"萬": 10 ** 4, "億": 10 ** 8}
 
 
-def scaled_forms(num: str, zh: str) -> set[str]:
-    """English spellings of a zh number written with 萬/億: "7 億" may become
-    "700 million" or "700,000,000"; "920 萬" may become "9.2 million"."""
-    out: set[str] = set()
-    for unit, mult in CN_SCALE.items():
-        if re.search(rf"(?<![\d.]){re.escape(num)}\s*{unit}", zh):
-            value = float(num) * mult
-            for div in (1, 10 ** 3, 10 ** 6, 10 ** 9):
-                v = round(value / div, 6)
-                out.add(str(int(v)) if v == int(v) else f"{v:g}")
-    return out
+MAGNITUDES = ((1, ""), (10 ** 3, "thousand"), (10 ** 6, "million"), (10 ** 9, "billion"))
+
+
+def scaled(num: str, zh: str) -> list[float]:
+    """Values of `num` written with 萬/億 in the zh text ("7 億" -> 7e8)."""
+    return [float(num) * mult for unit, mult in CN_SCALE.items()
+            if re.search(rf"(?<![\d.]){re.escape(num)}\s*{unit}", zh)]
+
+
+def scaled_match(values: list[float], en: str) -> bool:
+    """A zh number written with 萬/億 survives when the English states the same
+    quantity: "7 億" as "700 million", "0.7 billion" or "700,000,000"
+    (not "7", "700" or "700 billion"); "920 萬" as "9.2 million". `en` has no commas."""
+    for value in values:
+        for div, word in MAGNITUDES:
+            v = round(value / div, 6)
+            text = re.escape(str(int(v)) if v == int(v) else f"{v:g}")
+            after = (rf"[\s-]*{word}\b" if word
+                     else r"(?![\s-]*(?:thousand|million|billion)\b)")
+            if re.search(rf"(?<![\d.]){text}(?![\d.]){after}", en, re.I):
+                return True
+    return False
 
 
 def entry_problems(key: str, zh: dict[str, str], en: dict, *, html_text: bool = False) -> list[str]:
@@ -224,8 +235,12 @@ def entry_problems(key: str, zh: dict[str, str], en: dict, *, html_text: bool = 
         # "2001 年 4 月" becomes "April 2001": a month name keeps its number.
         months = {str(MONTHS.index(m) + 1) for m in re.findall("|".join(MONTHS), et)}
         en_nums = set(NUM.findall(et)) | set(NUM.findall(et.replace(",", "")))
-        miss = sorted(n for n in set(NUM.findall(zt)) - en_nums - months
-                      if not scaled_forms(n, zt) & en_nums)
+        flat = et.replace(",", "")
+
+        def lost(n: str) -> bool:
+            values = scaled(n, zt)
+            return not scaled_match(values, flat) if values else n not in en_nums
+        miss = sorted(n for n in set(NUM.findall(zt)) - months if lost(n))
         if miss:
             out.append(f"{key} {p}: numbers lost {miss}")
         elow = et.lower()
