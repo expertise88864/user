@@ -31,6 +31,7 @@ import hashlib
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -198,25 +199,30 @@ CN_SCALE = {"萬": 10 ** 4, "億": 10 ** 8}
 MAGNITUDES = ((1, ""), (10 ** 3, "thousand"), (10 ** 6, "million"), (10 ** 9, "billion"))
 
 
-def scaled(num: str, zh: str) -> list[float]:
-    """Values of `num` written with 萬/億 in the zh text ("7 億" -> 7e8)."""
-    return [float(num) * mult for unit, mult in CN_SCALE.items()
-            if re.search(rf"(?<![\d.]){re.escape(num)}\s*{unit}", zh)]
+SCALED = re.compile(rf"(?<![\d.])(\d+(?:\.\d+)?)\s*([萬億])")
 
 
-def scaled_match(values: list[float], en: str) -> bool:
-    """A zh number written with 萬/億 survives when the English states the same
-    quantity: "7 億" as "700 million", "0.7 billion" or "700,000,000"
-    (not "7", "700" or "700 billion"); "920 萬" as "9.2 million". `en` has no commas."""
-    for value in values:
-        for div, word in MAGNITUDES:
-            v = round(value / div, 6)
-            text = re.escape(str(int(v)) if v == int(v) else f"{v:g}")
-            after = (rf"[\s-]*{word}\b" if word
-                     else r"(?![\s-]*(?:thousand|million|billion)\b)")
-            if re.search(rf"(?<![\d.]){text}(?![\d.]){after}", en, re.I):
-                return True
-    return False
+def scaled_counts(en: str, value: float) -> int:
+    """How many times the English states `value`: as "700 million", "0.7 billion"
+    or "700,000,000" (a number at the end of a sentence counts). `en` has no commas."""
+    count = 0
+    for div, word in MAGNITUDES:
+        v = round(value / div, 6)
+        text = re.escape(str(int(v)) if v == int(v) else f"{v:g}")
+        after = (rf"[\s-]*{word}\b" if word
+                 else r"(?![\s-]*(?:thousand|million|billion)\b)")
+        count += len(re.findall(rf"(?<![\d.]){text}(?!\.?\d){after}", en, re.I))
+    return count
+
+
+def scaled_lost(zh: str, en: str) -> tuple[list[str], str]:
+    """(zh numbers written with 萬/億 whose quantity the English does not state as
+    often as the zh does, zh text with those quantities removed). Each quantity is
+    checked on its own: "7 萬至 7 億" needs both 70 thousand and 700 million."""
+    values = Counter(float(m.group(1)) * CN_SCALE[m.group(2)] for m in SCALED.finditer(zh))
+    nums = {float(m.group(1)) * CN_SCALE[m.group(2)]: m.group(1) for m in SCALED.finditer(zh)}
+    lost = [nums[v] for v, need in values.items() if scaled_counts(en, v) < need]
+    return lost, SCALED.sub(" ", zh)
 
 
 def entry_problems(key: str, zh: dict[str, str], en: dict, *, html_text: bool = False) -> list[str]:
@@ -235,12 +241,8 @@ def entry_problems(key: str, zh: dict[str, str], en: dict, *, html_text: bool = 
         # "2001 年 4 月" becomes "April 2001": a month name keeps its number.
         months = {str(MONTHS.index(m) + 1) for m in re.findall("|".join(MONTHS), et)}
         en_nums = set(NUM.findall(et)) | set(NUM.findall(et.replace(",", "")))
-        flat = et.replace(",", "")
-
-        def lost(n: str) -> bool:
-            values = scaled(n, zt)
-            return not scaled_match(values, flat) if values else n not in en_nums
-        miss = sorted(n for n in set(NUM.findall(zt)) - months if lost(n))
+        lost_scaled, rest = scaled_lost(zt, et.replace(",", ""))
+        miss = sorted(set(lost_scaled) | (set(NUM.findall(rest)) - en_nums - months))
         if miss:
             out.append(f"{key} {p}: numbers lost {miss}")
         elow = et.lower()

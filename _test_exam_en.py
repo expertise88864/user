@@ -215,11 +215,29 @@ class NotesTest(unittest.TestCase):
             good = dict(ok, **{"0": right + ", 9.2 million visits in 2004"})
             self.assertEqual(_exam_en.entry_problems("s", zh, good), [], right)
 
+    def test_every_magnitude_is_checked_on_its_own(self):
+        def problems(zh_text, en_text):
+            zh = {"0": zh_text}
+            return _exam_en.entry_problems("s", zh, {"_src": _exam_en.src_hash(zh), "0": en_text})
+        self.assertTrue(problems("7 月有 7 億人", "July had 700 people"))
+        self.assertEqual(problems("7 月有 7 億人", "July had 700 million people"), [])
+        self.assertTrue(problems("7 萬至 7 億", "70 thousand to 700 people"))
+        self.assertEqual(problems("7 萬至 7 億", "70 thousand to 700 million"), [])
+        self.assertEqual(problems("總數為 7 億。", "The total was 700,000,000."), [])
+        self.assertTrue(problems("總數為 7 億。", "The total was 700,000,000.5"))
+
     def test_question_hits_are_english(self):
         self.assertEqual(self.g.expand_hits("{{hit:101-01}}", 1, {"101-01"}),
                          '<span class="ex-hit">Tested in 1 question: <a href="#q-101-01">101-01</a></span>')
         self.assertIn('<a href="/en/exam/year-101#q-101-01">',
                       self.g.expand_hits("{{hit:101-01}}", 1, set()))
+
+    def test_pending_outline_names_are_the_visible_english(self):
+        g = self.g
+        item = g.toc_item("def", "1. Definition &amp; Overview（定義與總覽）")
+        self.assertNotIn("aria-label", item)
+        self.assertNotIn("定義", item)
+        self.assertIn(">1. Definition &amp; Overview</a>", item)
 
     def test_untranslated_chapter_keeps_every_section(self):
         g = self.g
@@ -242,6 +260,13 @@ def notes_noindex(units, n: int) -> bool:
 
 
 class PagesTest(unittest.TestCase):
+    def test_english_accessible_names_have_no_chinese(self):
+        attr = re.compile(r'(?:aria-label|title)="([^"]*)"')
+        for page in sorted(EN.glob("*.html")):
+            names = [v for v in attr.findall(page.read_text(encoding="utf-8")) if CJK.search(v)]
+            with self.subTest(page=page.name):
+                self.assertEqual(names, [])
+
     def test_english_notes_share_the_zh_reading_weights(self):
         weight = re.compile(r'<section class="ex-note" id="([a-z0-9-]+)" data-w="(\d+)"')
         for n in sorted(_exam_en.note_chapters()):

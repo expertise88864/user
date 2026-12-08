@@ -610,13 +610,30 @@ def en_shell(head: str, mid: str, tail: str, *, noindex: bool) -> tuple[str, str
         head = head.replace(zh, en)
     if noindex:
         head = set_noindex(head + "</head>").removesuffix("</head>")
-    mid, tail = (rewrite_en_internal_links(translate_aria_labels(apply_data_en(strip_zh_only(part))))
+    mid, tail = (rewrite_en_internal_links(en_header_attrs(translate_aria_labels(apply_data_en(strip_zh_only(part)))))
                  for part in (mid, tail))
     tail, n = re.subn(r'(<script\s+src="/blog/blog-shared(?:\.min)?\.js[^"]*"[^>]*></script>)',
                       lambda m: EN_LANG_BOOTSTRAP + "\n" + m.group(1), tail, count=1)
     if n != 1:
         raise SystemExit("notes.html no longer loads blog-shared.js in its tail")
     return head, mid, tail
+
+
+def en_header_attrs(part: str) -> str:
+    """The site header's Chinese aria-labels and tooltips, in English."""
+    for zh, en in EN_HEADER_ATTRS:
+        part = part.replace(zh, en)
+    return part
+
+
+# The same header copy _gen_en_pages.prefer_static_english_blocks swaps on /en pages.
+EN_HEADER_ATTRS = (('aria-label="主導覽"', 'aria-label="Main navigation"'),
+                   ('aria-label="搜尋"', 'aria-label="Search"'),
+                   ('title="搜尋文章 (Cmd/Ctrl + K)"', 'title="Search articles (Cmd/Ctrl + K)"'),
+                   ('aria-label="切換暗色模式"', 'aria-label="Toggle dark mode"'),
+                   ('title="切換亮 / 暗"', 'title="Toggle light / dark"'),
+                   ('aria-label="開啟選單"', 'aria-label="Open menu"'),
+                   ('title="語言切換"', 'title="Language"'))
 
 
 # English pages only: the translation notice and the pending marker.
@@ -960,7 +977,12 @@ def toc_label(title: str) -> tuple[str, str]:
 def toc_item(sid: str, title: str) -> str:
     label, full = toc_label(title)
     name = re.sub(r"\s+", " ", TAGS.sub("", label)).strip()
-    extra = f' title="{full}" aria-label="{full}"' if name != full else ""
+    # An English page's pending (Chinese) heading: an attribute cannot carry
+    # lang="zh-Hant", so the entry's accessible name stays its visible label; the
+    # dropped part is the Chinese gloss of that label, and the section heading
+    # itself shows the full text, language-tagged.
+    extra = (f' title="{full}" aria-label="{full}"'
+             if name != full and not (is_en() and CJK.search(full)) else "")
     return f'<li><a href="#{sid}"{extra}>{label}</a></li>'
 
 
