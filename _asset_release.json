@@ -16,9 +16,9 @@
     "blog/blog-calculators.min.js": "8ea09fd4c3f65c67d55016f002d7a9f7e98b2eb8e5d7bfb39824a7573c280f7c",
     "blog/blog-diagrams.min.js": "c8811221e63c1b10c994e6c5cba34cb77b7ec908409bff6e0059a861d3f08294",
     "blog/blog-hub.min.js": "e3cdad4eb631f5e2f1f2fcd3108041a5bc31741faa21158766e49fd3eb83d7e1",
-    "blog/blog-lang.min.js": "b5da78d7c0c7896cc34b0e1ab77a2b9b88be665b1a4c2f05598c3e19f10a102c",
+    "blog/blog-lang.min.js": "eda3fbe3105c8b92748f362221ba3ecbf070f9e0f813641d24167fe3fdec70eb",
     "blog/blog-search.min.js": "1228c58d99873daf053d2e8d1138441c0f4d7631ab5c3ad443c9ff213702c7a9",
-    "blog/blog-shared.min.js": "6bd6927e6257c7cb8cdd83b07d9457bb2de754d1d79173a683ce237919f208a7",
+    "blog/blog-shared.min.js": "b3dbd6bd8ba96287f47623409ba189ed3ad6ff6a863db9c1ba73141feb76a534",
     "blog/blog-support.min.js": "4f30ca6fb09ad2648c7b4c0b97328ee128effd62ffba8cbcdb753ed69a6c054b"
   },
   "caches": {

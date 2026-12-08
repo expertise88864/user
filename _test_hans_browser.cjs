@@ -41,6 +41,17 @@ function serve(context, root) {
 const seedChoice = choice => `try { if (localStorage.getItem('dn_lang_choice') === null) ` +
   `localStorage.setItem('dn_lang_choice', ${JSON.stringify(choice)}); } catch (e) {}`;
 
+// A gtag stand-in that keeps search_result_click events across navigation.
+const recordSearchClicks = () => {
+  window.gtag = (...args) => {
+    if (args[1] !== 'search_result_click') return;
+    const list = JSON.parse(sessionStorage.getItem('dnClicks') || '[]');
+    list.push(args[2].result_url);
+    sessionStorage.setItem('dnClicks', JSON.stringify(list));
+  };
+};
+const searchClicks = page => page.evaluate(() => JSON.parse(sessionStorage.getItem('dnClicks') || '[]'));
+
 const langReady = page => page.waitForFunction(() => window.DN && window.DN.langReady === true);
 
 async function withContext(browser, options, init, fn) {
@@ -149,13 +160,15 @@ module.exports = async function checkHansChoice(browser) {
   await withContext(browser, {}, seedChoice('hans'), async page => {
     await page.goto(ORIGIN + '/exam/fitz-15#bm-structure', { waitUntil: 'load' });
     await page.waitForFunction(() => document.documentElement.lang === 'zh-Hans' && window.DN && window.DN.langReady === true);
+    // The reader moves to another section first; the new tab follows.
+    await page.evaluate(() => { location.hash = '#bmz-targets'; });
     const [popup] = await Promise.all([
       page.context().waitForEvent('page'),
       page.locator('#dn-hans-notice-hant').click({ modifiers: [process.platform === 'darwin' ? 'Meta' : 'Control'] }),
     ]);
     await popup.waitForLoadState('load');
     const url = new URL(popup.url());
-    assert.equal(url.pathname + url.hash, '/exam/fitz-15#bm-structure');
+    assert.equal(url.pathname + url.hash, '/exam/fitz-15#bmz-targets');
     await page.waitForTimeout(300);
     assert.equal(new URL(page.url()).pathname, '/exam/fitz-15');
     assert.equal(await page.locator('html').getAttribute('lang'), 'zh-Hans');
@@ -325,16 +338,52 @@ module.exports = async function checkHansChoice(browser) {
     await page.goto(ORIGIN + '/zh-hans/about', { waitUntil: 'commit' });
     await page.waitForFunction(() => window.DN && typeof window.DN.openSearch === 'function');
     assert.equal(await page.evaluate(() => typeof window.DN.hansHref), 'undefined');
+    await page.evaluate(recordSearchClicks);
     await page.evaluate(() => window.DN.openSearch());
     await page.locator('#dn-cmdk-input').fill('glossary');
     await page.locator('#dn-cmdk-results .row').first().waitFor();
     await page.locator('#dn-cmdk-input').press('Enter');
     await page.waitForTimeout(300);
     assert.equal(new URL(page.url()).pathname, '/zh-hans/about');
+    assert.equal(requests, 2, 'the failed load and its pending retry');
+    assert.deepEqual(await searchClicks(page), [], 'counted when the navigation is committed');
     release();
     await page.waitForURL(u => u.pathname === '/zh-hans/glossary');
-    assert.equal(requests, 2);
+    assert.deepEqual(await searchClicks(page), ['/glossary'], 'one Enter is one search_result_click');
     rows.push('Cmd-K waits for the language bundle retry');
+  });
+  // A pending Enter is dropped when the reader changes the query or closes
+  // the dialog; a new Enter opens the result submitted then, counted once.
+  await withContext(browser, {}, null, async page => {
+    let release, requests = 0;
+    const held = new Promise(resolve => { release = resolve; });
+    await page.route('**/blog/blog-lang.min.js*', async route => {
+      if (++requests === 1) return route.abort();
+      await held;
+      await route.fallback();
+    });
+    await page.goto(ORIGIN + '/zh-hans/about', { waitUntil: 'commit' });
+    await page.waitForFunction(() => window.DN && typeof window.DN.openSearch === 'function');
+    await page.evaluate(recordSearchClicks);
+    await page.evaluate(() => window.DN.openSearch());
+    const input = page.locator('#dn-cmdk-input');
+    await input.fill('glossary');
+    await page.locator('#dn-cmdk-results .row').first().waitFor();
+    await input.press('Enter');
+    await input.fill('about');
+    await page.evaluate(() => window.DN.closeSearch());
+    release();
+    await page.waitForFunction(() => window.DN.langReady === true);
+    await page.waitForTimeout(300);
+    assert.equal(new URL(page.url()).pathname, '/zh-hans/about', 'a dropped Enter does not navigate');
+    assert.deepEqual(await searchClicks(page), []);
+    await page.evaluate(() => window.DN.openSearch());
+    await input.fill('glossary');
+    await page.locator('#dn-cmdk-results .row').first().waitFor();
+    await input.press('Enter');
+    await page.waitForURL(u => u.pathname === '/zh-hans/glossary');
+    assert.deepEqual(await searchClicks(page), ['/glossary']);
+    rows.push('pending Cmd-K Enter dropped on query change or close');
   });
   // The mobile bar is left out on About, also on its mirror.
   await withContext(browser, { viewport: { width: 390, height: 844 } }, null, async page => {

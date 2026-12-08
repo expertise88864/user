@@ -519,6 +519,7 @@
     var searchEpoch = 0;
     function close() {
       searchEpoch += 1;
+      goTicket++;
       overlay.classList.remove('open');
       if (nativeDialog && overlay.open) overlay.close();
       var target = [returnFocus, document.getElementById('dn-nav-search'), document.getElementById('dn-nav-burger')].find(function (el) {
@@ -644,36 +645,37 @@
       var act = rows[activeIdx];
       if (act) act.scrollIntoView({ block: 'nearest' });
     }
+    // zh-Hans (mirror or Simplified view): Enter opens the same destination
+    // as the rendered link, which the mirror link observer rewrites. A mirror
+    // whose language bundle is still on its way (a retry after a failed load)
+    // opens the submitted result once the bundle can map it, unless the
+    // reader has changed the query or closed the dialog since.
+    var goTicket = 0;
     function go() {
-      var m = currentMatches[activeIdx];
-      if (m) {
-        try {
-          if (typeof gtag === 'function') gtag('event', 'search_result_click', {
-            result_url: m.url,
-            result_position: activeIdx,
-          });
-        } catch (e) {}
-        // zh-Hans (mirror or Simplified view): the same destination as the
-        // rendered link, which the mirror link observer rewrites; resolved
-        // here because the index may be built before blog-lang.js loads. A
-        // mirror whose language bundle is still on its way (a retry after a
-        // failed load) navigates once the bundle can map the destination.
-        if (DN.isHans()) {
-          if (!DN.hansHref) {
-            DN.ensureLangBundle().then(go, function () {});
-            return;
-          }
-          m.url = DN.hansHref(m.url);
-        }
-        location.href = safeSiteUrl(m.url);
+      var m = currentMatches[activeIdx], pos = activeIdx, ticket = ++goTicket;
+      if (!m) return;
+      if (DN.isHans() && !DN.hansHref) {
+        DN.ensureLangBundle().then(function () { if (ticket === goTicket) openResult(m, pos); }, function () {});
+        return;
       }
+      openResult(m, pos);
+    }
+    function openResult(m, pos) {
+      try {
+        if (typeof gtag === 'function') gtag('event', 'search_result_click', {
+          result_url: m.url,
+          result_position: pos,
+        });
+      } catch (e) {}
+      if (DN.isHans()) m = { url: DN.hansHref(m.url) };
+      location.href = safeSiteUrl(m.url);
     }
 
     // Public API for static nav button to call
     DN.openSearch = open;
     DN.closeSearch = close;
 
-    input.addEventListener('input', function () { render(input.value); });
+    input.addEventListener('input', function () { goTicket++; render(input.value); });
     input.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowDown') { e.preventDefault(); setActive(activeIdx + 1); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(activeIdx - 1); }

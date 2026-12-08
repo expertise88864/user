@@ -120,6 +120,7 @@
         back.addEventListener('click', function (event) {
           DN.setLangChoice('zh');
           DN.setLang('zh');
+          back.href = location.pathname + location.search + location.hash;
           if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
           location.reload();
