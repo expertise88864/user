@@ -294,7 +294,9 @@ class PagesTest(unittest.TestCase):
                 self.assertIn('<html lang="en"', html)
                 self.assertIn(f'<link rel="canonical" href="{DOMAIN}{zh_path}" />', html)
                 self.assertNotIn('hreflang="en"', html)
-                self.assertIn(f'id="dn-en-banner-zh" lang="zh-Hant"', html)
+                # No translation-notice banner on the English exam pages (user 2026-12-09).
+                self.assertNotIn('id="dn-en-banner', html)
+                self.assertNotIn('not yet reviewed by the author', html)
                 title = re.search(r"<title>(.*?)</title>", html).group(1)
                 self.assertFalse(CJK.search(title), title)
                 robots = re.search(r'<meta name="robots" content="([^"]*)"', html).group(1)

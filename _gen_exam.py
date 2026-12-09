@@ -568,8 +568,6 @@ def page(shell, *, path, title, description, og_title, crumbs, jsonld_type, body
         inner = f'<div class="ex-layout">{toc}<div class="ex-content">{content}</div></div>'
     else:
         inner = f'<div class="max-w-3xl mx-auto px-5 sm:px-8 pt-12 sm:pt-14 pb-16">{content}</div>'
-    if is_en():
-        inner = EN_NOTICE.format(zh=path) + inner
     mock_attr = f' data-mock-data="{ep("/exam/mock-data.json")}?v={MOCK_VERSION[0]}"' if mock_data else ""
     main = (f'<main id="main-content" class="ex-main" data-exam-page="{page_kind}" '
             f'data-exam-data="{ep("/exam/exam-data.json")}?v={DATA_VERSION[0]}"{mock_attr}>{inner}</main>')
@@ -636,24 +634,13 @@ EN_HEADER_ATTRS = (('aria-label="主導覽"', 'aria-label="Main navigation"'),
                    ('title="語言切換"', 'title="Language"'))
 
 
-# English pages only: the translation notice and the pending marker.
-EN_CSS = (".ex-en-banner{background:linear-gradient(180deg,#ecfeff,#cffafe);border-bottom:1px solid #67e8f9;"
-          "padding:9px 18px;text-align:center;font-size:12.5px;color:#0c5159;line-height:1.5;font-weight:600}"
-          ".ex-en-banner a{color:#083a40;font-weight:800;text-decoration:underline}"
-          ".ex-en-pending{font-size:12.5px;color:#8a5a00;background:#fff7e6;border-left:3px solid #f0b44c;"
+# English pages only: the pending marker.
+EN_CSS = (".ex-en-pending{font-size:12.5px;color:#8a5a00;background:#fff7e6;border-left:3px solid #f0b44c;"
           "padding:4px 10px;margin:6px 0}\n")
 # CSS ::before/::after labels of the mobile table layouts, English pages.
 EN_STYLE_TEXT = (('content:"考過 "', 'content:"Tested in "'), ('content:" 年"', 'content:" years"'),
                  ('content:"玻片題 "', 'content:"Slides: "'), ('content:"照片題 "', 'content:"Photos: "'),
                  ('content:"為什麼算："', 'content:"Why it fits: "'), ('content:"怎麼分："', 'content:"How to tell: "'))
-
-
-# English pages only: the courtesy-translation notice at the top of <main> (D-13, D-25).
-EN_NOTICE = (
-    '<div id="dn-en-banner" class="ex-en-banner">English translation of the Chinese study notes; '
-    'the <a href="{zh}" id="dn-en-banner-zh" lang="zh-Hant">中文版</a> is authoritative. '
-    'Translated for convenience and not yet reviewed by the author.</div>'
-)
 
 
 # ---------------------------------------------------------------- questions
