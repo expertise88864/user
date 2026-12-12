@@ -1,6 +1,13 @@
 # CLAUDE.md — chendermatologist.com 操作手冊(給每一個 AI session)
 
-## 最新使用者定案：審查模型改為 gpt-6.2-astra／medium（2026-11-18）
+## 最新使用者定案：所有 review 與第二意見一律 gpt-6.3-astra／medium（2026-12-12）
+
+本節優先於下方所有關於審查模型與 effort 的敘述（下方 2026-11-18 的 gpt-6.2-astra 一節已由本節取代）。
+- 所有程式審查（PR review、diff review、`--resume` 續審、反駁續審、quota-pending 與舊 pending 補審）與「諮詢第二意見」的 `codex exec` 一律 `gpt-6.3-astra`、reasoning effort `medium`；仍經 repo wrapper、唯讀、以 session 紀錄證明實際模型與 effort，證明不了就 fail closed，不 fallback 到其他模型或 effort。
+- PR commit status 改為 `codex-review/gpt-6.3-astra`；舊 `codex-review/gpt-6.2-astra` 與 `codex-review/gpt-6.1-sol` status、舊 profile 的 session 不再算現行核可，也不能 `--resume`，需以新 profile 重新首輪審查；`--pending` 只把已完成（merged／closed）PR 的舊 APPROVE 視為歷史核可。
+- Codex CLI：gpt-6.3-astra 需要 0.177.3 以上（2026-12-12 實測 0.169.1 被拒）；wrapper 仍挑本機版本最高者、Windows 只接受原生 `codex.exe`。不支援時先問使用者，不得降級。
+
+## 已由 2026-12-12 定案取代：審查模型改為 gpt-6.2-astra／medium（2026-11-18）
 
 本節優先於下方所有關於審查模型與 effort 的敘述。
 - 所有程式審查（PR review、diff review、`--resume` 續審、quota-pending 與舊 pending 補審）一律 `gpt-6.2-astra`、reasoning effort `medium`，取代 2026-10-14 起的 `gpt-6.1-sol`／`xhigh`；仍經 repo wrapper、唯讀、以 session 紀錄證明實際模型與 effort，證明不了就 fail closed，不 fallback 到其他模型或 effort。
@@ -12,13 +19,13 @@
 
 本節優先於下方及舊文件中所有「逐 commit review」「push 前 review」「review trailer」「audit commit」規則；模型、CI、Preview、資料保護與醫療內容核可要求不變。
 - 不再逐 commit review，也不用 pre-commit／commit-msg hook 審查；commit 不需要 review trailer。
-- 分支推上 `codex/*` 後執行 `python tools/pr_review.py`：開（或找到）指向 main 的同庫 PR（本網站 `require_pr` 的 PR CI 與 Preview 也用同一個 PR），以 `gpt-6.2-astra`／`medium` 唯讀審查 `merge-base(main, head)..head` 整段 diff，結論與 findings 寫成 PR comment，並在 exact head SHA 設 `codex-review/gpt-6.2-astra` commit status。
+- 分支推上 `codex/*` 後執行 `python tools/pr_review.py`：開（或找到）指向 main 的同庫 PR（本網站 `require_pr` 的 PR CI 與 Preview 也用同一個 PR），以 `gpt-6.3-astra`／`medium`（2026-12-12 起）唯讀審查 `merge-base(main, head)..head` 整段 diff，結論與 findings 寫成 PR comment，並在 exact head SHA 設 `codex-review/gpt-6.3-astra` commit status。
 - findings 逐條驗證（CONFIRMED／REJECTED／UNCERTAIN），只修 CONFIRMED；修正後 push，再跑 `python tools/pr_review.py --resume`（同一 session）直到 APPROVE。head 一變，舊 APPROVE 即作廢。
 - 續審只審「上次裁決的 head → 目前 head」的差異並複核前一輪 findings；rebase 使舊 head 不在歷史中時自動改為整段重審（PR comment 註明）。生成物（清單在 `tools/review_scope.py`，依 PIPELINE.md）首輪與續審都改審產生器與源頭資料＋少量抽樣頁，一致性由 CI「Canonical generated file consistency」把關。`--verification 檔案` 把本機驗證摘要帶進提示（使用者 2026-10-15 核可，D-19）。
 - 有 finding 經驗證為 REJECTED、程式不該改時：把證據寫成反駁檔（不可含 diff），執行 `python tools/pr_review.py --resume --rebuttal 反駁檔`，在同一 session 請審查者重新查證；同一 head 只能反駁一次，審查者不接受就維持 REQUEST_CHANGES（使用者定案 2026-10-15）。
 - 推 main 時 pre-push hook（`_delivery.py`）除候選 CI、PR 與作者意圖檢查外，還要求 exact head 有本人建立的 APPROVE status，且審查範圍涵蓋所有要進 main 的 commit（增量續審的 status 帶 `prev=`／`s=`，gate 沿鏈回溯到同一 session、同一 base 的整段審查）。額度不足時 status 為 quota-pending：可照常發佈但不是通過；額度恢復後用 `python tools/pr_review.py --pending` 找出並補審，結果寫在同一 PR。
 - 不再產生 audit commit；「空 audit commit 也走候選流程」已刪除。純文件變更仍走候選分支、CI、Preview 與 PR review。
-- 切換前帶 `Claude-Opus-5-Review: pending` 的舊 commit 仍需補審，2026-11-18 起改用 `gpt-6.2-astra`／`medium`（`--pr <號碼> --checkout DIR`，見上方定案），結果記在 PR comment 或 issue，不再寫 audit commit。
+- 切換前帶 `Claude-Opus-5-Review: pending` 的舊 commit 仍需補審，2026-12-12 起改用 `gpt-6.3-astra`／`medium`（`--pr <號碼> --checkout DIR`，見上方定案），結果記在 PR comment 或 issue，不再寫 audit commit。
 
 ## 最新使用者定案：遠端 CI 候選驗證與正式發佈（2026-09-06）
 本節取代下方／舊任務／舊排程中「每次候選 push 前完整本機 CI」及「直接推 main 再修」的規則；不變更醫療內容核可、獨立 Codex/Claude review 或資料保護要求。
@@ -28,7 +35,7 @@
 - HsiaoEye 視覺基準只能由 Ubuntu 產生並人工確認，不自動接受差異；保留 CMS 新修改，衝突停止，不 force-push。CMS 存檔不等於正式發佈完成。
 - 晨報候選 CI 不得寄信、寫回正式 state 或觸發正式排程；變更產報/LLM/外部資料關鍵路徑時另做不寄信 dry-run。既有正式寄信排程不得因候選驗證中斷。
 - CI 失敗持續診斷並修正可確認缺陷，修正後重跑完整遠端驗證；取消、逾時、缺失、讀不到及應跑卻跳過皆不通過。禁止 skip-ci、降門檻或繞 hook 製造全綠。
-- 審查方式見上方 2026-10-15 定案（每個 PR 一次，gpt-6.2-astra／medium／read-only）；quota pending 只延後模型審查，不豁免正式發佈的遠端 CI。
+- 審查方式見上方 2026-10-15 定案（每個 PR 一次，gpt-6.3-astra／medium／read-only）；quota pending 只延後模型審查，不豁免正式發佈的遠端 CI。
 - main 發佈後還要驗證 exact-SHA 正式 CI／部署及適用 smoke checks，才可宣告交付；純文件變更也走候選流程。
 - 詳細入口、範圍與限制見 REMOTE_CI_DELIVERY.md。不得把本機快速檢查說成完整 CI，也不得把候選 CI 綠燈當作正式部署成功。
 
@@ -53,12 +60,12 @@ zh-Hant 為源頭、`/en/` 鏡像為生成物。~53 篇文章 + ~130 支根目�
    模型不得自行判斷臨床正確性。流程:草稿 → 使用者說「通過」→ 注入 → 候選 push → PR review(`tools/pr_review.py`)→ 發佈。
 2. **合規紅線**:作者是住院醫師 —— schema/內文**不得**掛醫院隸屬(worksFor/affiliation)、
    不得出現掛號/預約/價格/診所名(醫療法 §9)。`hasCredential` 只放「醫師」執照、不放號碼。
-3. **每個 PR 必過一次 Codex `gpt-6.2-astra`/`medium` review**(使用者 2026-10-15 定案,取代逐 commit／每次 push 前審查)。流程:
+3. **每個 PR 必過一次 Codex `gpt-6.3-astra`/`medium` review**(2026-12-12 起;使用者 2026-10-15 定案,取代逐 commit／每次 push 前審查)。流程:
    `codex/*` 候選推上後跑 `python tools/pr_review.py`(開／找 PR,經 repo wrapper `tools/codex_review.sh` 唯讀審查
    `merge-base(main, head)..head`;不貼 diff,MCP 與直接 `codex exec` 都不用)
    → 逐條驗證 finding、只修 CONFIRMED(REJECTED 可附證據 `--resume --rebuttal` 每個 head 一次)
    → push 後 `python tools/pr_review.py --resume` 直到 APPROVE 才推 main
-   (pre-push hook 檢查 exact head 的 `codex-review/gpt-6.2-astra` status)。額度不足記 quota-pending:可發佈但不是通過,
+   (pre-push hook 檢查 exact head 的 `codex-review/gpt-6.3-astra` status)。額度不足記 quota-pending:可發佈但不是通過,
    之後 `--pending` 補審;codex 因其他原因不可用且使用者未明示跳過 → **不推 main**。本專案 codex 已實際攔下多次真問題。
 4. **生成物不手改**。哪些是生成物、改了源頭要跑什麼:見 PIPELINE.md。
    通則:`en/**`、`sitemap.xml`、feeds、`llms-full.txt`、`ai/*.json`、`.well-known/ai.txt`、

@@ -6,8 +6,8 @@
 #   tools/codex_review.sh resume [session-id]
 #
 # mode:
-#   diff / targeted / deep  相容模式名稱；皆固定 gpt-6.2-astra / medium / read-only
-#                           (使用者 2026-11-18 定案,取代 2026-10-14 的 gpt-6.1-sol / xhigh:
+#   diff / targeted / deep  相容模式名稱；皆固定 gpt-6.3-astra / medium / read-only
+#                           (使用者 2026-12-12 定案,取代 2026-11-18 的 gpt-6.2-astra / medium 與 2026-10-14 的 gpt-6.1-sol / xhigh:
 #                           任何 review 一律如此,不降級)。
 #                           完整交付差異，沒有檔案、finding 或輪數上限。
 #   resume                  修正後沿用同一個已驗證 session 續審至通過。上一輪可信審查
@@ -30,7 +30,7 @@
 #   CODEX_REVIEW_HARDEN=0      關閉 web_search/apps 的額外 -c 硬化(若該 CLI 版本不認這些鍵)。
 #   CODEX_REVIEW_STRICT=0      關閉 --strict-config。
 #   CODEX_REVIEW_CLI           明示要用的 Codex CLI;未設時由 codex_review_identity.py which
-#                              挑版本最高者(桌面版內附 0.163.0-alpha 不支援 gpt-6.2-astra,npm 0.169.1 可以)。
+#                              挑版本最高者(gpt-6.3-astra 需要 0.177.3 以上,2026-12-12 實測 0.169.1 被拒)。
 #                              不論哪一支,實際模型/effort 一律由 session 紀錄驗證。
 #   CODEX_REVIEW_TIP / CODEX_REVIEW_BASE
 #                              tools/pr_review.py 設定:整個 PR 一次審查(使用者 2026-10-15 定案),
@@ -41,7 +41,7 @@
 #   CODEX_REVIEW_REBUTTAL_FILE PR 續審時對 REJECTED finding 的證據(不可含 diff),審查者自行查證。
 set -uo pipefail
 
-MODEL="gpt-6.2-astra"
+MODEL="gpt-6.3-astra"
 HARDEN="${CODEX_REVIEW_HARDEN:-1}"
 STRICT="${CODEX_REVIEW_STRICT:-1}"
 

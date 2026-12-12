@@ -7,8 +7,8 @@ tools/codex_review.ps1 — 本 repo 唯一的外部 code-review 入口(Codex CLI
   .\tools\codex_review.ps1 resume [session-id]
 
 mode:
-  diff / targeted / deep  相容模式名稱；皆固定 gpt-6.2-astra / medium / read-only
-                          (使用者 2026-11-18 定案,取代 2026-10-14 的 gpt-6.1-sol / xhigh:
+  diff / targeted / deep  相容模式名稱；皆固定 gpt-6.3-astra / medium / read-only
+                          (使用者 2026-12-12 定案,取代 2026-11-18 的 gpt-6.2-astra / medium 與 2026-10-14 的 gpt-6.1-sol / xhigh:
                           任何 review 一律如此,不降級)。
                           完整交付差異，沒有檔案、finding 或輪數上限。
   resume                  修正後沿用同一個已驗證 session，完整重審至通過。
@@ -25,7 +25,7 @@ mode:
   CODEX_REVIEW_HARDEN=0      關閉 web_search/apps 的額外 -c 硬化。
   CODEX_REVIEW_STRICT=0      關閉 --strict-config。
   CODEX_REVIEW_CLI           明示要用的 Codex CLI;未設時由 codex_review_identity.py which
-                             挑版本最高者(桌面版內附 0.163.0-alpha 不支援 gpt-6.2-astra,npm 0.169.1 可以)。
+                             挑版本最高者(gpt-6.3-astra 需要 0.177.3 以上,2026-12-12 實測 0.169.1 被拒)。
                              不論哪一支,實際模型/effort 一律由 session 紀錄驗證。
 #>
 [CmdletBinding()]
@@ -38,7 +38,7 @@ param(
 # 刻意用 Continue 而非 Stop:PS 5.1 對 native exe 做 2>&1 會把每行 stderr 包成 NativeCommandError,
 # 在 Stop 模式下被誤判為終止錯誤。本腳本改以 $LASTEXITCODE 與明確 Die() 控制流程。
 $ErrorActionPreference = 'Continue'
-$Model = 'gpt-6.2-astra'
+$Model = 'gpt-6.3-astra'
 $Harden = if ($env:CODEX_REVIEW_HARDEN) { $env:CODEX_REVIEW_HARDEN } else { '1' }
 $Strict = if ($env:CODEX_REVIEW_STRICT) { $env:CODEX_REVIEW_STRICT } else { '1' }
 

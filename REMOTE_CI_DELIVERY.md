@@ -9,8 +9,8 @@ change medical content, visual baselines, credentials, recipients or scoring.
 2. Make task-owned changes; run relevant local regression tests, syntax/lint and
    required generators. Commit the exact source and generated artifacts together.
 3. Commit freely; there is no per-commit review and no review trailer (user decision
-   2026-10-15). Pre-switch pending backfill also uses gpt-6.2-astra/medium (2026-11-18; formerly
-   Claude Opus 5.5/high).
+   2026-10-15). Pre-switch pending backfill also uses gpt-6.3-astra/medium (2026-12-12; gpt-6.2-astra
+   from 2026-11-18, formerly Claude Opus 5.5/high).
 4. Install the tracked pre-push hook with the documented existing hook mechanism.
 5. Push the exact SHA to codex/* normally. The hook runs the offline delivery tests.
    Full tests, types, coverage, browsers and generation drift run on GitHub.
@@ -19,8 +19,8 @@ change medical content, visual baselines, credentials, recipients or scoring.
 7. Run: python _delivery.py verify FULL_SHA --phase candidate --wait 1800
 8. Review the whole PR once: python tools/pr_review.py (opens the PR if needed; the
    same PR serves require_pr, PR CI and Preview).
-   gpt-6.2-astra/medium read-only reviews merge-base(main, head)..head; the verdict goes to a
-   PR comment and to the owner's `codex-review/gpt-6.2-astra` status on the exact head.
+   gpt-6.3-astra/medium (2026-12-12; needs Codex CLI 0.177.3+) read-only reviews merge-base(main, head)..head; the verdict goes to a
+   PR comment and to the owner's `codex-review/gpt-6.3-astra` status on the exact head.
    Validate findings, fix only CONFIRMED ones, push, then python tools/pr_review.py --resume
    until APPROVE. A new head needs a new verdict (and new CI/Preview evidence). A finding
    REJECTED with evidence may be rebutted once per head: python tools/pr_review.py --resume

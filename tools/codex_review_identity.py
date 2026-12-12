@@ -14,10 +14,10 @@ import subprocess
 import sys
 
 UUID = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", re.I)
-# User decision 2026-11-18: every review runs gpt-6.2-astra at medium effort
-# (replacing gpt-6.1-sol / xhigh from 2026-10-14).
+# User decision 2026-12-12: every review runs gpt-6.3-astra at medium effort
+# (replacing gpt-6.2-astra / medium from 2026-11-18 and gpt-6.1-sol / xhigh from 2026-10-14).
 # There is no fallback model or effort; a session that cannot prove both fails.
-MODEL = "gpt-6.2-astra"
+MODEL = "gpt-6.3-astra"
 EFFORT = "medium"
 _VERSION = re.compile(r"(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.]+))?")
 
@@ -112,8 +112,9 @@ def codex_candidates() -> list[str]:
 
 def find_codex() -> tuple[str, str]:
     """Highest-version runnable CLI. Bundled and npm builds lag each other: in
-    2026-11 the desktop app's bundled 0.163.0-alpha rejects gpt-6.2-astra for
-    ChatGPT accounts while npm 0.169.1 accepts it (in 2026-10 it was the other
+    2026-12 npm 0.177.3 runs gpt-6.3-astra for ChatGPT accounts while 0.169.1
+    rejects it; in 2026-11 the desktop app's bundled 0.163.0-alpha rejected
+    gpt-6.2-astra while npm 0.169.1 accepted it (in 2026-10 it was the other
     way round), so a fixed-location lookup could pick a CLI that cannot run the
     required model. The chosen CLI is not trusted for the model either: verify()
     still checks the actual session record."""

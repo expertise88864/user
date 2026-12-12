@@ -287,14 +287,15 @@ class RecordRetryTests(unittest.TestCase):
 
 
 class ProfileSwitchTests(unittest.TestCase):
-    """PR #164 round 1: the 2026-11-18 switch to gpt-6.2-astra / medium."""
+    """PR #164 round 1: the 2026-11-18 switch to gpt-6.2-astra / medium (and 2026-12-12 to gpt-6.3-astra)."""
 
     def test_retry_refuses_a_verdict_from_another_profile(self):
         import tempfile
         from unittest.mock import patch
         base = {"repo": "owner/repo", "pr": 7, "verdict": "APPROVE", "base": "c" * 40, "head": SHA,
                 "session": "s", "bound_session": "s", "message": "APPROVE", "resume": False}
-        for profile in ({}, {"model": "gpt-6.1-sol", "effort": "xhigh"}, {"model": pr.MODEL, "effort": "xhigh"}):
+        for profile in ({}, {"model": "gpt-6.1-sol", "effort": "xhigh"}, {"model": pr.MODEL, "effort": "xhigh"},
+                        {"model": "gpt-6.2-astra", "effort": "medium"}):
             with self.subTest(profile=profile), tempfile.TemporaryDirectory() as tmp:
                 unrecorded = Path(tmp) / "u.json"
                 unrecorded.write_text(json.dumps({**base, **profile}), encoding="utf-8")
@@ -303,6 +304,12 @@ class ProfileSwitchTests(unittest.TestCase):
                                     Path(tmp) / "b.json", unrecorded)
                 record.assert_not_called()
                 self.assertTrue(unrecorded.is_file())
+
+    def test_current_profile_is_gpt_6_3_astra_and_6_2_is_legacy(self):
+        # User decision 2026-12-12.
+        self.assertEqual((pr.MODEL, pr.EFFORT, pr.CONTEXT),
+                         ("gpt-6.3-astra", "medium", "codex-review/gpt-6.3-astra"))
+        self.assertEqual(pr.LEGACY_CONTEXTS, ("codex-review/gpt-6.2-astra", "codex-review/gpt-6.1-sol"))
 
     def test_backfill_recovers_the_range_from_a_legacy_status(self):
         legacy = pr.LEGACY_CONTEXTS[0]
