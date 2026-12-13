@@ -977,7 +977,8 @@ def toc_item(sid: str, title: str) -> str:
 def toc_html(note: str | None, qs_count: int, *, mobile: bool = False, concepts: int = 0) -> str:
     items = [toc_item(sid, title) for sid, title in SECTION.findall(note or "")]
     if concepts:  # the 本章考點 block sits between the notes and the questions
-        items.append(f'<li class="ex-toc-cx"><a href="#concepts-h">本章考點（{concepts}）</a></li>')
+        items.append(f'<li class="ex-toc-cx"><a href="#concepts-h">'
+                     f'{T(f"本章考點（{concepts}）", f"Key concepts ({concepts})")}</a></li>')
     if qs_count:  # chapters never tested have notes only
         items.append(f'<li class="ex-toc-qs"><a href="#qs-h">'
                      f'{T(f"考題（{qs_count} 題）", f"Questions ({qs_count})")}</a></li>')
@@ -998,7 +999,7 @@ def toc_html(note: str | None, qs_count: int, *, mobile: bool = False, concepts:
 # (data/exam/notes/fitz-<n>.frag) gets a 「本章考點」 block. Chapters without notes
 # show none yet; their concepts are still listed on the overview page.
 CONCEPT_PAGE_SIZE = 50
-FLAG_LABELS = {"official_conflict": "官方答案有疑義"}
+FLAG_LABELS = {"official_conflict": ("官方答案有疑義", "Official answer disputed")}
 # /exam/concepts used to render all 2,000+ concepts (1.9 MB). Each concept now
 # lives on exactly one page per Fitzpatrick part, chosen by its own chapter
 # (/exam/concepts-p<k>, flat so no concepts/ folder sits next to concepts.html);
@@ -1028,18 +1029,35 @@ def part_name(data: dict, k: int) -> str:
 
 
 def concept_href(data: dict, c: dict) -> str:
-    return f"/exam/concepts-p{part_of(data, c['ch'])}#c-{c['id']}"
+    return ep(f"/exam/concepts-p{part_of(data, c['ch'])}#c-{c['id']}")
+
+
+def n_questions(n: int) -> str:
+    return T(f"{n} 題", f"{n} question" + ("" if n == 1 else "s"))
+
+
+def trap_count(t: dict) -> str:
+    """How often a misconception was a distractor, and in how many questions when that differs."""
+    n, nq = t["n"], t["nq"]
+    return T(f"{n} 次" + (f"（{nq} 題）" if nq != n else ""),
+             f"×{n}" + (f" ({n_questions(nq)})" if nq != n else ""))
+
+
+def concept_pending(c: dict) -> bool:
+    """English build: this concept still shows its Chinese text."""
+    return is_en() and c["id"] in EN_PENDING["concepts"]
 
 
 def concept_name(c: dict) -> str:
     """Chinese name on its own line, the English name below it in small muted type
     (doctor decision 2026-10-18: no back-to-back brackets such as 「（Dsg1）（PF autoantigen）」)."""
     en = f"<small>{esc(c['en'])}</small>" if c["en"] else ""
-    return f'<span class="cx-name">{esc(c["zh"])}{en}</span>'
+    name = zh_spans(esc(c["zh"])) if concept_pending(c) else esc(c["zh"])
+    return f'<span class="cx-name">{name}{en}</span>'
 
 
 def qid_href(qid: str, on_page: set[str]) -> str:
-    return f"#q-{qid}" if qid in on_page else f"/exam/year-{qid.split('-')[0]}#q-{qid}"
+    return f"#q-{qid}" if qid in on_page else ep(f"/exam/year-{qid.split('-')[0]}") + f"#q-{qid}"
 
 
 def concept_item(c: dict, data: dict, *, on_page: set[str], current_chapter: int | None,
@@ -1049,25 +1067,27 @@ def concept_item(c: dict, data: dict, *, on_page: set[str], current_chapter: int
     are styled chips (see EXAM_STYLE), not emphasis."""
     qs = data["qmap"]
     n_traps = sum(t["n"] for t in c["traps"])
-    meta = f'<b>{len(c["how"])} 題</b>'
+    meta = f'<b>{n_questions(len(c["how"]))}</b>'
     if overview:
         meta += f'<i>Ch.{c["ch"]}</i>'
     if n_traps:
-        meta += f"<em>陷阱 {n_traps} 次</em>"
-    meta += f'<span>{"・".join(str(y) for y in c["years"])} 年</span>'
+        meta += f'<em>{T(f"陷阱 {n_traps} 次", f"trap ×{n_traps}")}</em>'
+    years = [str(y) for y in c["years"]]
+    meta += f'<span>{T("・".join(years) + " 年", "Year " + ", ".join(years))}</span>'
     how = []
     for h in sorted(c["how"], key=lambda h: h["q"]):
         q = qs[h["q"]]
-        tag = "<em>誘答</em>" if h.get("trap") else ""
-        flags = "".join(f'<em class="cx-flag">{esc(FLAG_LABELS.get(f, f))}</em>' for f in h.get("flags", []))
-        how.append(f'<li><a href="{qid_href(h["q"], on_page)}">{q["year"]} 年第 {q["number"]} 題</a>'
+        tag = f'<em>{T("誘答", "distractor")}</em>' if h.get("trap") else ""
+        flags = "".join(f'<em class="cx-flag">{esc(T(*FLAG_LABELS[f]) if f in FLAG_LABELS else f)}</em>'
+                        for f in h.get("flags", []))
+        label = T(f'{q["year"]} 年第 {q["number"]} 題', f'Year {q["year"]} · Q{q["number"]}')
+        how.append(f'<li><a href="{qid_href(h["q"], on_page)}">{label}</a>'
                    f'<b>{esc("".join(h["k"]))}</b>{tag}{flags}<span>{esc(h["t"])}</span></li>')
-    parts = f'<ul class="cx-how" aria-label="考法">{"".join(how)}</ul>'
+    parts = f'<ul class="cx-how" aria-label="{T("考法", "How it was tested")}">{"".join(how)}</ul>'
     if c["traps"]:
-        traps = "".join(
-            f'<li>{esc(t["desc"])}<b>{t["n"]} 次{"（%d 題）" % t["nq"] if t["nq"] != t["n"] else ""}</b></li>'
-            for t in c["traps"])
-        parts += f'<p class="cx-h">常被當成陷阱的錯誤觀念</p><ul class="cx-traps">{traps}</ul>'
+        traps = "".join(f'<li>{esc(t["desc"])}<b>{trap_count(t)}</b></li>' for t in c["traps"])
+        parts += (f'<p class="cx-h">{T("常被當成陷阱的錯誤觀念", "Misconceptions used as traps")}</p>'
+                  f'<ul class="cx-traps">{traps}</ul>')
     chips = []
     for ch in c["chs"]:
         # The overview names only the concept's own chapter in full (the filter lists every title).
@@ -1077,17 +1097,22 @@ def concept_item(c: dict, data: dict, *, on_page: set[str], current_chapter: int
         if ch == current_chapter or ch not in CHAPTER_PAGES:
             chips.append(label)
         else:
-            chips.append(f'<a href="/exam/fitz-{ch}">{label}</a>')
-    parts += f'<p class="cx-chs">牽涉章節：{"、".join(chips)}</p>'
+            chips.append(f'<a href="{ep(f"/exam/fitz-{ch}")}">{label}</a>')
+    parts += f'<p class="cx-chs">{T("牽涉章節：", "Chapters involved: ")}{T("、", ", ").join(chips)}</p>'
     # data-ch: every chapter involved, the concept's own chapter first.
     chs = [c["ch"]] + [ch for ch in c["chs"] if ch != c["ch"]]
     attrs = f' data-ch="{" ".join(map(str, chs))}"' if overview else ""
+    if concept_pending(c):
+        parts = zh_spans(parts)
     return (f'<li id="c-{c["id"]}"{attrs}><details><summary>{concept_name(c)}'
             f'<span class="cx-meta">{meta}</span></summary><div>{parts}</div></details></li>')
 
 
 def concept_rule(data: dict) -> str:
-    return f'<p class="cx-rule"><strong>統計方式</strong>：{esc(data["concept_rule"])}</p>'
+    rule = esc(data["concept_rule"])
+    if is_en() and "_rule" in EN_PENDING["concepts"]:
+        rule = zh_spans(rule)
+    return f'<p class="cx-rule"><strong>{T("統計方式", "How we count")}</strong>{T("：", ": ")}{rule}</p>'
 
 
 def chapter_concepts_html(data: dict, n: int, on_page: set[str]) -> tuple[str, int]:
@@ -1109,18 +1134,26 @@ def chapter_concepts_html(data: dict, n: int, on_page: set[str]) -> tuple[str, i
     if also:
         lis = "".join(
             f'<li><a href="{concept_href(data, c)}">{concept_name(c)}</a>'
-            f'<span class="cx-meta"><i>Ch.{c["ch"]}</i><span>本章 {here} 題</span></span></li>'
+            f'<span class="cx-meta"><i>Ch.{c["ch"]}</i>'
+            f'<span>{T(f"本章 {here} 題", f"{n_questions(here)} here")}</span></span></li>'
             for c, here in sorted(also, key=lambda x: (-x[1], x[0]["ch"], x[0]["id"])))
-        also_html = (f'<details class="cx-also"><summary>本章考題也考到的其他章考點（{len(also)}）</summary>'
-                     f'<ul>{lis}</ul></details>')
+        summary = T(f"本章考題也考到的其他章考點（{len(also)}）",
+                    f"Concepts of other chapters tested by this chapter's questions ({len(also)})")
+        also_html = f'<details class="cx-also"><summary>{summary}</summary><ul>{lis}</ul></details>'
     total_q = len({h["q"] for c in own for h in c["how"]})
+    k = part_of(data, n)
+    part_link = f'<a href="{ep(f"/exam/concepts-p{k}")}?ch={n}">{esc(part_name(data, k))} {T("考點頁", "concepts page")}</a>'
+    hub_link = f'<a href="{ep("/exam/concepts")}">{T("考點總覽", "Key concepts overview")}</a>'
+    intro = T(f'本章 {len(own)} 個考點，出現在 {total_q} 題，依考過的題數排序。'
+              '點開考點可看到每一次的考法；題號可直接跳到該題。'
+              f'本章考點也收在{part_link}，所有章節的考點請見{hub_link}。',
+              f'{len(own)} concepts from this chapter, tested in {n_questions(total_q)}, most tested first. '
+              'Open a concept to see each way it was tested; a question number jumps to that question. '
+              f'These concepts are also on the {part_link}; concepts of every chapter are in the {hub_link}.')
     html_out = (
         '<section class="cx-block" aria-labelledby="concepts-h">'
-        f'<h2 id="concepts-h" class="ex-h2">本章考點</h2>'
-        f'<p class="ex-meta">本章 {len(own)} 個考點，出現在 {total_q} 題，依考過的題數排序。'
-        '點開考點可看到每一次的考法；題號可直接跳到該題。'
-        f'本章考點也收在<a href="/exam/concepts-p{part_of(data, n)}?ch={n}">{esc(part_name(data, part_of(data, n)))} 考點頁</a>，'
-        '所有章節的考點請見<a href="/exam/concepts">考點總覽</a>。</p>'
+        f'<h2 id="concepts-h" class="ex-h2">{T("本章考點", "Key concepts")}</h2>'
+        f'<p class="ex-meta">{intro}</p>'
         f'{concept_rule(data)}<ol class="cx-list">{items}</ol>{also_html}</section>'
     )
     return html_out, len(own)
@@ -1129,17 +1162,22 @@ def chapter_concepts_html(data: dict, n: int, on_page: set[str]) -> tuple[str, i
 def concept_tools(options: str, *, hub: bool) -> str:
     """Search box, chapter filter and sort switch (hidden until exam.js wires them)."""
     target = "cx-results" if hub else "cx-all"
-    label = "搜尋所有考點（中文或英文名稱）" if hub else "搜尋本頁考點（中文、英文或考法）"
+    label = (T("搜尋所有考點（中文或英文名稱）", "Search all concepts (by name)") if hub
+             else T("搜尋本頁考點（中文、英文或考法）", "Search this page's concepts (name or how tested)"))
+    placeholder = T("例如 pemphigus、Dsg1、光敏感", "e.g. pemphigus, Dsg1, photosensitivity")
     return (
         '<div class="cx-tools" data-cx-tools hidden>'
         f'<label class="ex-search-label" for="cx-q">{label}</label>'
         '<input id="cx-q" class="ex-search-input cx-q" type="search" autocomplete="off" autocapitalize="off" '
-        f'spellcheck="false" enterkeyhint="search" placeholder="例如 pemphigus、Dsg1、光敏感" aria-controls="{target}">'
+        f'spellcheck="false" enterkeyhint="search" placeholder="{placeholder}" aria-controls="{target}">'
         '<div class="cx-filters">'
-        f'<label class="ex-check">章節 <select class="ex-select cx-ch-select" aria-label="依章節篩選" aria-controls="{target}">'
-        f'<option value="">全部章節</option>{options}</select></label>'
-        f'<label class="ex-check">排序 <select class="ex-select cx-sort" aria-label="排序方式" aria-controls="{target}">'
-        '<option value="n">考過的題數</option><option value="ch">章節順序</option></select></label></div>'
+        f'<label class="ex-check">{T("章節", "Chapter")} <select class="ex-select cx-ch-select" '
+        f'aria-label="{T("依章節篩選", "Filter by chapter")}" aria-controls="{target}">'
+        f'<option value="">{T("全部章節", "All chapters")}</option>{options}</select></label>'
+        f'<label class="ex-check">{T("排序", "Sort")} <select class="ex-select cx-sort" '
+        f'aria-label="{T("排序方式", "Sort order")}" aria-controls="{target}">'
+        f'<option value="n">{T("考過的題數", "Most tested")}</option>'
+        f'<option value="ch">{T("章節順序", "Chapter order")}</option></select></label></div>'
         '<p class="cx-status" role="status" aria-live="polite"></p></div>'
     )
 
@@ -1147,14 +1185,14 @@ def concept_tools(options: str, *, hub: bool) -> str:
 def chapter_options(data, concepts) -> str:
     per_chapter = Counter(ch for c in concepts for ch in c["chs"])
     return "".join(
-        f'<option value="{ch}">Ch.{ch} {esc(data["chapters"][ch]["title"])}（{per_chapter[ch]}）</option>'
+        f'<option value="{ch}">Ch.{ch} {esc(data["chapters"][ch]["title"])}{T("（%d）", " (%d)") % per_chapter[ch]}</option>'
         for ch in sorted(per_chapter))
 
 
 def concept_link(data, c: dict) -> str:
     """A concept as one line linking to its part page (hub lists)."""
     return (f'<li><a href="{concept_href(data, c)}">{concept_name(c)}</a>'
-            f'<span class="cx-meta"><b>{len(c["how"])} 題</b><i>Ch.{c["ch"]}</i></span></li>')
+            f'<span class="cx-meta"><b>{n_questions(len(c["how"]))}</b><i>Ch.{c["ch"]}</i></span></li>')
 
 
 def concepts_hub_page(shell, data, by_part: dict[int, list], index_url: str, card) -> str:
@@ -1165,33 +1203,49 @@ def concepts_hub_page(shell, data, by_part: dict[int, list], index_url: str, car
     top = [c for c in sorted(concepts, key=lambda c: -len(c["how"]))
            if len(c["how"]) >= HUB_TOP_MIN][:HUB_TOP_MAX]
     parts = "".join(
-        f'<li><a href="/exam/concepts-p{k}">{esc(part_name(data, k))}</a>'
-        f'<span class="cx-meta"><b>{len(items)} 個考點</b></span></li>'
+        f'<li><a href="{ep(f"/exam/concepts-p{k}")}">{esc(part_name(data, k))}</a>'
+        f'<span class="cx-meta"><b>{T(f"{len(items)} 個考點", f"{len(items)} concepts")}</b></span></li>'
         for k, items in sorted(by_part.items()))
+    empty = T("沒有符合的考點，請換個關鍵字或章節。", "No concepts match. Try another keyword or chapter.")
     body = (
-        '<p class="ex-kicker">考點</p><h1 class="ex-h1">考點總覽</h1>'
-        f'<p class="ex-lead">把 101–115 年 {n_q} 題拆成 {len(concepts)} 個考點，其中 {multi} 個考過兩題以上。'
-        '考點依 Fitzpatrick 9e 的 Part 分頁，每頁依考過的題數排序；點開考點可看到每一次的考法、牽涉的章節，'
-        '以及常被拿來當陷阱的錯誤觀念。</p>'
+        f'<p class="ex-kicker">{T("考點", "Key concepts")}</p>'
+        f'<h1 class="ex-h1">{T("考點總覽", "Key Concepts Overview")}</h1>'
+        '<p class="ex-lead">'
+        + T(f'把 101–115 年 {n_q} 題拆成 {len(concepts)} 個考點，其中 {multi} 個考過兩題以上。'
+            '考點依 Fitzpatrick 9e 的 Part 分頁，每頁依考過的題數排序；點開考點可看到每一次的考法、牽涉的章節，'
+            '以及常被拿來當陷阱的錯誤觀念。',
+            f'The {n_q} questions of ROC years 101–115 (2012–2026) broken down into {len(concepts)} tested concepts, '
+            f'{multi} of them tested by two or more questions. Concepts are grouped by Fitzpatrick 9e Part, '
+            'each page most tested first; open a concept to see each way it was tested, the chapters involved '
+            'and the misconceptions used as distractors.')
+        + '</p>'
         f'{NOTICE}{concept_rule(data)}'
         f'<div class="cx-hub" data-cx-hub="{index_url}">{concept_tools(chapter_options(data, concepts), hub=True)}'
         '<ol class="cx-links" id="cx-results" hidden></ol>'
-        '<p class="ex-pending cx-empty" hidden>沒有符合的考點，請換個關鍵字或章節。</p>'
+        f'<p class="ex-pending cx-empty" hidden>{empty}</p>'
         '<div class="ex-more-wrap cx-more-wrap" hidden>'
-        '<button type="button" class="ex-more" aria-controls="cx-results">載入更多</button></div></div>'
-        '<section aria-labelledby="cx-parts-h"><h2 id="cx-parts-h" class="ex-h2">依 Fitzpatrick Part 瀏覽</h2>'
+        f'<button type="button" class="ex-more" aria-controls="cx-results">{T("載入更多", "Load more")}</button></div></div>'
+        f'<section aria-labelledby="cx-parts-h"><h2 id="cx-parts-h" class="ex-h2">'
+        f'{T("依 Fitzpatrick Part 瀏覽", "Browse by Fitzpatrick Part")}</h2>'
         f'<ul class="cx-links cx-parts">{parts}</ul></section>'
-        '<section aria-labelledby="cx-top-h"><h2 id="cx-top-h" class="ex-h2">最常考的考點</h2>'
-        f'<p class="ex-meta">考過 {HUB_TOP_MIN} 題以上的 {len(top)} 個考點，依題數排序；'
-        '點選後到所屬 Part 的考點頁看完整考法。</p>'
+        f'<section aria-labelledby="cx-top-h"><h2 id="cx-top-h" class="ex-h2">{T("最常考的考點", "Most tested concepts")}</h2>'
+        '<p class="ex-meta">'
+        + T(f'考過 {HUB_TOP_MIN} 題以上的 {len(top)} 個考點，依題數排序；點選後到所屬 Part 的考點頁看完整考法。',
+            f'The {len(top)} concepts tested by {HUB_TOP_MIN} or more questions, most tested first; '
+            "each opens on its Part's page with every way it was tested.")
+        + '</p>'
         f'<ol class="cx-links">{"".join(concept_link(data, c) for c in top)}</ol></section>'
     )
-    title = "皮膚科專科醫師考試考點總覽"
-    desc = (f"皮膚科專科醫師甄審筆試 101–115 年考題拆解的 {len(concepts)} 個考點，依 Fitzpatrick Part 分頁、"
-            "依出題次數排序，列出每次的考法、牽涉的章節與常見陷阱選項。")
-    return page(shell, path="/exam/concepts", title=f"{title} | 陳翊嘉醫師 · ChenDermatologist",
-                description=desc, og_title=title, crumbs=[("考點總覽", "/exam/concepts")],
-                jsonld_type="CollectionPage", body=body, page_kind="concepts-hub", card=card)
+    title = T("皮膚科專科醫師考試考點總覽", "Dermatology Board Exam: Key Concepts Overview")
+    desc = T(f"皮膚科專科醫師甄審筆試 101–115 年考題拆解的 {len(concepts)} 個考點，依 Fitzpatrick Part 分頁、"
+             "依出題次數排序，列出每次的考法、牽涉的章節與常見陷阱選項。",
+             f"The {len(concepts)} concepts tested by the Taiwan dermatology board exam in ROC years 101–115 "
+             "(2012–2026), grouped by Fitzpatrick Part and ranked by how often they were tested, with each way "
+             "they were tested, the chapters involved and common distractors.")
+    pending = is_en() and ("_rule" in EN_PENDING["concepts"] or any(concept_pending(c) for c in top))
+    return page(shell, path="/exam/concepts", title=fit_title(title) if is_en() else f"{title} | 陳翊嘉醫師 · ChenDermatologist",
+                description=desc, og_title=title, crumbs=[(T("考點總覽", "Key concepts"), "/exam/concepts")],
+                jsonld_type="CollectionPage", body=body, page_kind="concepts-hub", card=card, noindex=pending)
 
 
 def concepts_part_page(shell, data, k: int, concepts: list[dict], parts: list[int], card) -> str:
@@ -1200,34 +1254,46 @@ def concepts_part_page(shell, data, k: int, concepts: list[dict], parts: list[in
     items = "".join(concept_item(c, data, on_page=set(), current_chapter=None, overview=True) for c in concepts)
     chapters = sorted({c["ch"] for c in concepts})
     at = parts.index(k)
+    hub = T("考點總覽", "Key concepts overview")
     nav = []
     if at:
-        nav.append(f'<a href="/exam/concepts-p{parts[at - 1]}">← {esc(part_name(data, parts[at - 1]))}</a>')
-    nav.append('<a href="/exam/concepts">考點總覽</a>')
+        nav.append(f'<a href="{ep(f"/exam/concepts-p{parts[at - 1]}")}">← {esc(part_name(data, parts[at - 1]))}</a>')
+    nav.append(f'<a href="{ep("/exam/concepts")}">{hub}</a>')
     if at + 1 < len(parts):
-        nav.append(f'<a href="/exam/concepts-p{parts[at + 1]}">{esc(part_name(data, parts[at + 1]))} →</a>')
+        nav.append(f'<a href="{ep(f"/exam/concepts-p{parts[at + 1]}")}">{esc(part_name(data, parts[at + 1]))} →</a>')
     pager = f'<p class="ex-meta cx-pager">{" · ".join(nav)}</p>'
     span = f"Ch.{chapters[0]}–{chapters[-1]}" if len(chapters) > 1 else f"Ch.{chapters[0]}"
+    hub_link = f'<a href="{ep("/exam/concepts")}">{hub}</a>'
+    empty = T("沒有符合的考點，請換個關鍵字或章節。", "No concepts match. Try another keyword or chapter.")
     body = (
-        f'<p class="ex-kicker">考點 · Fitzpatrick 9e</p><h1 class="ex-h1">{esc(name)} 考點</h1>'
-        f'<p class="ex-lead">本頁收錄所屬章節在 {esc(name)}（{span}）的 {len(concepts)} 個考點，'
-        '依考過的題數排序；點開考點可看到每一次的考法、牽涉的章節，以及常被拿來當陷阱的錯誤觀念。'
-        '其他 Part 的考點與跨頁搜尋請見<a href="/exam/concepts">考點總覽</a>。</p>'
-        f'{pager}{NOTICE}{concept_rule(data)}'
+        f'<p class="ex-kicker">{T("考點", "Key concepts")} · Fitzpatrick 9e</p>'
+        f'<h1 class="ex-h1">{esc(name)} {T("考點", "Concepts")}</h1>'
+        '<p class="ex-lead">'
+        + T(f'本頁收錄所屬章節在 {esc(name)}（{span}）的 {len(concepts)} 個考點，'
+            '依考過的題數排序；點開考點可看到每一次的考法、牽涉的章節，以及常被拿來當陷阱的錯誤觀念。'
+            f'其他 Part 的考點與跨頁搜尋請見{hub_link}。',
+            f'The {len(concepts)} concepts whose own chapter is in {esc(name)} ({span}), most tested first; '
+            'open a concept to see each way it was tested, the chapters involved and the misconceptions used '
+            f'as distractors. Concepts of other Parts, and a search across all of them, are in the {hub_link}.')
+        + f'</p>{pager}{NOTICE}{concept_rule(data)}'
         f'{concept_tools(chapter_options(data, concepts), hub=False)}'
         f'<ol class="cx-list" id="cx-all" data-cx-page="{CONCEPT_PAGE_SIZE}">{items}</ol>'
-        '<p class="ex-pending cx-empty" hidden>沒有符合的考點，請換個關鍵字或章節。</p>'
+        f'<p class="ex-pending cx-empty" hidden>{empty}</p>'
         '<div class="ex-more-wrap cx-more-wrap" hidden>'
-        '<button type="button" class="ex-more" aria-controls="cx-all">載入更多</button></div>'
+        f'<button type="button" class="ex-more" aria-controls="cx-all">{T("載入更多", "Load more")}</button></div>'
         f'{pager}'
     )
-    title = f"專科考試考點：{name}"
-    desc = (f"皮膚科專科醫師甄審筆試 101–115 年考點中，屬於 Fitzpatrick 9e {name}（{span}）"
-            f"的 {len(concepts)} 個考點，依出題次數排序，列出每次的考法、牽涉的章節與常見陷阱選項。")
+    title = T(f"專科考試考點：{name}", f"Board Exam Concepts: {name}")
+    desc = T(f"皮膚科專科醫師甄審筆試 101–115 年考點中，屬於 Fitzpatrick 9e {name}（{span}）"
+             f"的 {len(concepts)} 個考點，依出題次數排序，列出每次的考法、牽涉的章節與常見陷阱選項。",
+             f"The {len(concepts)} Taiwan dermatology board exam concepts (ROC years 101–115) from Fitzpatrick 9e "
+             f"{name} ({span}), ranked by how often they were tested, with each way they were tested, "
+             "the chapters involved and common distractors.")
+    pending = is_en() and ("_rule" in EN_PENDING["concepts"] or any(concept_pending(c) for c in concepts))
     return page(shell, path=f"/exam/concepts-p{k}", title=fit_title(title),
                 description=desc, og_title=title,
-                crumbs=[("考點總覽", "/exam/concepts"), (name, f"/exam/concepts-p{k}")],
-                jsonld_type="CollectionPage", body=body, page_kind="concepts", card=card)
+                crumbs=[(T("考點總覽", "Key concepts"), "/exam/concepts"), (name, f"/exam/concepts-p{k}")],
+                jsonld_type="CollectionPage", body=body, page_kind="concepts", card=card, noindex=pending)
 
 
 def concepts_index(data, concepts: list[dict]) -> dict:
@@ -1368,6 +1434,9 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
         notes_html = ('<section class="ex-notes"><h2 class="ex-h2">Study notes</h2>'
                       '<p class="ex-pending">Notes for this chapter have not been written yet.</p></section>')
     year_text = " · ".join(f"year {y}: {c}" for y, c in sorted(years.items()))
+    concepts_html, n_concepts = chapter_concepts_html(data, n, on_page)
+    concepts_pending = bool(n_concepts) and ("_rule" in EN_PENDING["concepts"]
+                                             or any(concept_pending(c) for c in data["concepts"] if c["ch"] == n))
     body = (
         f'<p class="ex-kicker">Fitzpatrick 9e · {esc(chapter["part"].title() if chapter["part"] else "")}</p>'
         f'<h1 class="ex-h1">Ch.{n} {esc(chapter["title"])}</h1>'
@@ -1375,7 +1444,8 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
         + (f'{len(qs)} questions ({explained} with explanations)</p><p class="ex-meta">{esc(year_text)}</p>' if qs
            else "not tested in ROC years 101–115</p>")
         + f'{NOTICE}{links_html(data["links"].get(n))}'
-        + (zh_spans(toc_html(note_en, len(qs), mobile=True)) if note_en else "") + notes_html
+        + (zh_spans(toc_html(note_en, len(qs), mobile=True, concepts=n_concepts)) if note_en else "")
+        + notes_html + concepts_html
         + (f'<section aria-labelledby="qs-h"><h2 id="qs-h" class="ex-h2">Questions</h2>{mode_bar()}'
            + "".join(question_html(q, data, current_chapter=n) for q in qs) + "</section>" if qs else "")
     )
@@ -1386,8 +1456,8 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
     card = (f"fitz-{n}", {})
     return page(shell, path=zh_path, title=fit_title(title), description=desc, og_title=title,
                 crumbs=[(f"Ch.{n}", zh_path)], jsonld_type="WebPage", body=body, page_kind="chapter",
-                toc=zh_spans(toc_html(note_en, len(qs))) if note_en else "", card=card,
-                noindex=bool(pending))
+                toc=zh_spans(toc_html(note_en, len(qs), concepts=n_concepts)) if note_en else "", card=card,
+                noindex=bool(pending) or concepts_pending)
 
 
 def year_page(shell, data, year: int, qs: list[dict]) -> str:
@@ -3085,8 +3155,8 @@ def hub_page_en(shell, data, by_chapter, by_year, by_book, card) -> str:
         f'<p class="ex-meta"><a class="ex-cta" href="{ep("/exam/practice")}">Choose years / random questions</a></p></section>'
         + (('<section class="ex-hub-card" aria-labelledby="hub-concepts-h"><h2 class="ex-h2" id="hub-concepts-h">Key concepts</h2>'
             f'<p class="ex-meta">The past questions broken down into {len(data["concepts"])} tested concepts, ranked by how often '
-            'they were asked, with how each was asked, the chapters involved and common traps (in Chinese).</p>'
-            '<p class="ex-meta"><a class="ex-cta" href="/exam/concepts" lang="zh-Hant">考點總覽</a> (Chinese)</p></section>')
+            'they were asked, with how each was asked, the chapters involved and common traps.</p>'
+            '<p class="ex-meta"><a class="ex-cta" href="/en/exam/concepts">See the key concepts</a></p></section>')
            if data["concepts"] else "") +
         (('<section class="ex-hub-card" aria-labelledby="hub-slides-h"><h2 class="ex-h2" id="hub-slides-h">Practical exam</h2>'
           f'<p class="ex-meta">Answer keys of the {len(data["slides"]["questions"])} practical-exam questions from ROC years '
@@ -3415,6 +3485,15 @@ def en_data(data: dict) -> dict:
     data["timemachine"] = {k: en_put("timemachine", k, v) for k, v in data["timemachine"].items()}
     data["slide_cards_zh"] = data["slide_cards"]
     data["slide_cards"] = {k: en_put("slide_cards", k, v) for k, v in data["slide_cards"].items()}
+    concepts = []
+    for c in data["concepts"]:
+        rec = en_put("concepts", c["id"], _exam_en.concept_record(c))
+        concepts.append(dict(c, zh=rec["name"],
+                             how=[dict(h, t=r["t"]) for h, r in zip(c["how"], rec["how"], strict=True)],
+                             traps=[dict(t, desc=r["desc"]) for t, r in zip(c["traps"], rec["traps"], strict=True)]))
+    data["concepts"] = concepts
+    if data["concepts"]:
+        data["concept_rule"] = en_put("concepts", "_rule", {"rule": data["concept_rule"]})["rule"]
     return data
 
 
@@ -3503,26 +3582,28 @@ def build(content_date: str | None = None) -> dict[str, str]:
             patterns = {"patterns": [en_put("slide_patterns", "pattern:" + p["id"], p) for p in patterns["patterns"]],
                         "tables": [en_put("slide_patterns", "table:" + t["id"], t) for t in patterns["tables"]]}
         files["slides.html"] = slides_page(shell, data["slides"], hub_card, cards, cards_url, quiz_url, patterns)
-    if is_en():
-        # Concepts, the notes search and the nav search stay Chinese-only (notes untranslated).
-        files["exam-data.json"] = client
-        if data["mock"]:
-            files["mock-data.json"] = mock
-        return files
     if data["concepts"]:
         by_part: dict[int, list] = defaultdict(list)
         for c in data["concepts"]:
             by_part[part_of(data, c["ch"])].append(c)
-        concepts_card = ("concepts", {"kicker": "專科考試 · 考點", "title": "考點總覽",
-                                      "subtitle": f"歷屆考題拆成 {len(data['concepts'])} 個考點",
-                                      "foot": "依出題次數排序 · 考法與常見陷阱"})
+        # The English pages reuse the zh share card (page() ignores the text there).
+        concepts_card = ("concepts", {} if is_en() else {
+            "kicker": "專科考試 · 考點", "title": "考點總覽",
+            "subtitle": f"歷屆考題拆成 {len(data['concepts'])} 個考點",
+            "foot": "依出題次數排序 · 考法與常見陷阱"})
         cx_index = json.dumps(concepts_index(data, data["concepts"]), ensure_ascii=False,
                               separators=(",", ":")) + "\n"
-        cx_url = f"/exam/concepts-index.json?v={hashlib.sha256(cx_index.encode('utf-8')).hexdigest()[:10]}"
+        cx_url = f"{ep('/exam/concepts-index.json')}?v={hashlib.sha256(cx_index.encode('utf-8')).hexdigest()[:10]}"
         files["concepts.html"] = concepts_hub_page(shell, data, by_part, cx_url, concepts_card)
         for k, items in sorted(by_part.items()):
             files[f"concepts-p{k}.html"] = concepts_part_page(shell, data, k, items, sorted(by_part), concepts_card)
         files["concepts-index.json"] = cx_index
+    if is_en():
+        # The notes search and the nav search stay Chinese-only for now.
+        files["exam-data.json"] = client
+        if data["mock"]:
+            files["mock-data.json"] = mock
+        return files
     files["exam-data.json"] = client
     files["search-index.json"] = index
     files["nav-search.json"] = json.dumps(nav_search(data, pages, hub_index), ensure_ascii=False, separators=(",", ":")) + "\n"

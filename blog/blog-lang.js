@@ -200,14 +200,14 @@
     if (!want || want === current) return;
     // Offered whenever the page in the preferred language exists. The exam
     // section has no zh-Hans mirror: its Simplified view is the zh-Hant page
-    // converted in place, and /en/exam mirrors it except the concept pages.
+    // converted in place, and /en/exam mirrors every exam page.
     var target = null, client = false, exam = isExam();
     if (want === 'hans') {
       target = DN.alternatePath('zh-Hans');
       if (!target && exam) { if (current === 'zh') client = true; else target = zhPath(); }
     } else if (want === 'zh') {
       target = DN.alternatePath('zh-Hant') || (exam && current === 'en' ? zhPath() : null);
-    } else if (DN.isHansMirror() || DN.alternatePath('zh-Hans') || (exam && !/^\/exam\/concepts/.test(location.pathname))) {
+    } else if (DN.isHansMirror() || DN.alternatePath('zh-Hans') || exam) {
       // The /en mirror covers the same pages as the zh-Hans mirror.
       target = enPath();
     }

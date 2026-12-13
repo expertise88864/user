@@ -37,6 +37,9 @@ AUTHOR_URL = f"{DOMAIN}/about"
 # no space) sitting in twitter:data2 while the JSON-LD graph carried two others.
 # Imported rather than re-typed so there is one place the author's name exists.
 from _normalize_schema import PHYSICIAN_NAME as AUTHOR_NAME  # noqa: E402
+# English mirrors (en/blog/) get the English byline, title and tag only (D-26:
+# they are indexed on their own, so their share metadata must be English too).
+AUTHOR_NAME_EN = "Dr. Yi-Jia Chen"
 
 # Map cat -> human-readable section label (mirrors _normalize_schema.py).
 CAT_TO_SECTION = {
@@ -68,6 +71,7 @@ def parse_articles() -> dict[str, dict[str, str]]:
             "tag": field("tag"),
             "tag_en": field("tag_en"),
             "title": field("title"),
+            "title_en": field("title_en"),
         }
     return out
 
@@ -77,8 +81,8 @@ def extract_jsonld_value(src: str, field: str) -> str:
     return m.group(1) if m else ""
 
 
-def build_meta_block(slug: str, meta_record: dict[str, str], src: str) -> str:
-    """Build the OG / Twitter / article:* meta block for one article."""
+def build_meta_block(slug: str, meta_record: dict[str, str], src: str, *, en: bool = False) -> str:
+    """Build the OG / Twitter / article:* meta block for one article (`en`: its English mirror)."""
     published = meta_record.get("date") or extract_jsonld_value(src, "datePublished")
     # ISO 8601 with timezone — Facebook prefers full ISO. Day precision is fine.
     if published and "T" not in published:
@@ -93,7 +97,7 @@ def build_meta_block(slug: str, meta_record: dict[str, str], src: str) -> str:
         modified_iso = modified_raw or published_iso
 
     section_label = CAT_TO_SECTION.get(meta_record.get("cat", ""), "")
-    tag_zh = meta_record.get("tag", "")
+    tag_zh = "" if en else meta_record.get("tag", "")
     tag_en = meta_record.get("tag_en", "")
 
     # Read time from existing JSON-LD (set by _normalize_schema.compute_metrics).
@@ -115,7 +119,7 @@ def build_meta_block(slug: str, meta_record: dict[str, str], src: str) -> str:
     img_w, img_h = (str(size[0]), str(size[1])) if size else ("1200", "630")
 
     # OG image alt: same as title (already cleaned upstream).
-    title = meta_record.get("title", "").strip()
+    title = meta_record.get("title_en" if en else "title", "").strip()
     # If no title from DN.ARTICLES (shouldn't happen), fall back to <title>.
     if not title:
         t_m = re.search(r"<title>([^<]+)</title>", src)
@@ -144,7 +148,7 @@ def build_meta_block(slug: str, meta_record: dict[str, str], src: str) -> str:
         lines.append('<meta name="twitter:label1" content="Reading time" />')
         lines.append(f'<meta name="twitter:data1" content="{minutes} min" />')
     lines.append('<meta name="twitter:label2" content="Written by" />')
-    lines.append(f'<meta name="twitter:data2" content="{AUTHOR_NAME}" />')
+    lines.append(f'<meta name="twitter:data2" content="{AUTHOR_NAME_EN if en else AUTHOR_NAME}" />')
     lines.append(f'<meta name="twitter:image:alt" content="{_attr_escape(img_alt)}" />')
     # CODE_REVIEW SEO-4 — twitter:image belongs in this block, not next to
     # og:image. 13 articles had none, and inserting it after og:image did not
@@ -208,7 +212,7 @@ def inject(path: Path, catalog: dict[str, dict[str, str]]) -> bool:
     # already falls back to JSON-LD datePublished/dateModified and <title>, and
     # emits section/tag lines only when it has them, so an empty record is safe.
     record = catalog.get(slug, {})
-    block = build_meta_block(slug, record, original)
+    block = build_meta_block(slug, record, original, en=path.parent.parent.name == "en")
 
     # Strip orphan duplicate metas that follow end-marker (legacy artifacts).
     src = ORPHAN_RUN_RE.sub(r'\1', original)

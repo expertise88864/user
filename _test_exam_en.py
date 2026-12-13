@@ -264,6 +264,29 @@ def notes_noindex(units, n: int) -> bool:
     return any(s in ("stale", "missing") for s in status)
 
 
+def concepts_pending(units) -> set[str]:
+    """Concept ids (and "_rule") whose English is missing or stale."""
+    ov = _exam_en.load_overlay("concepts")
+    return {k for k, r in units["concepts"].items()
+            if _exam_en.apply(r, ov.get(k))[1] in ("stale", "missing")}
+
+
+CONCEPT_ITEM = re.compile(r'<li id="c-([A-Za-z0-9-]+)"')
+CONCEPT_LINK = re.compile(r'href="/en/exam/concepts-p\d+#c-([A-Za-z0-9-]+)"')
+
+
+def concept_noindex(html: str, page: str, pending: set[str]) -> bool:
+    """English pages showing a concept (in full, or by name on the hub) whose English is
+    missing or stale are noindex; so is any page showing the counting rule while it is."""
+    if page == "concepts":
+        shown = set(CONCEPT_LINK.findall(html))
+    else:
+        shown = set(CONCEPT_ITEM.findall(html))
+    if not shown:
+        return False
+    return "_rule" in pending or bool(shown & pending)
+
+
 class PagesTest(unittest.TestCase):
     def test_english_accessible_names_have_no_chinese(self):
         attr = re.compile(r'(?:aria-label|title)="([^"]*)"')
@@ -280,15 +303,17 @@ class PagesTest(unittest.TestCase):
             with self.subTest(chapter=n):
                 self.assertEqual(dict(weight.findall(en)), dict(weight.findall(zh)))
 
-    def test_every_zh_page_except_concepts_has_an_english_page(self):
-        zh = {p.name for p in (ROOT / "exam").glob("*.html") if not p.name.startswith("concepts")}
+    def test_every_zh_page_has_an_english_page(self):
+        zh = {p.name for p in (ROOT / "exam").glob("*.html")}
         self.assertEqual(zh, {p.name for p in EN.glob("*.html")})
+        self.assertTrue((EN / "concepts-index.json").exists())
 
     def test_english_pages_are_indexed_on_their_own(self):
         # D-26 (supersedes D-17): self canonical, and the zh and English pages
         # carry the same reciprocal hreflang cluster (no cluster while noindex).
         units = _exam_en.units()
         notes = {int(u.split("-")[1]) for u in units if u.startswith("notes/")}
+        pending = concepts_pending(units)
         alt = re.compile(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)" />')
         for page in sorted(EN.glob("*.html")):
             html = page.read_text(encoding="utf-8")
@@ -315,10 +340,11 @@ class PagesTest(unittest.TestCase):
                 robots = re.search(r'<meta name="robots" content="([^"]*)"', html).group(1)
                 m = re.fullmatch(r"fitz-(\d+)", page.stem)
                 self.assertEqual("noindex" in robots,
-                                 bool(m and int(m.group(1)) in notes and notes_noindex(units, int(m.group(1)))))
-                # Exam links stay inside the English section, except the Chinese-only concepts.
+                                 bool(m and int(m.group(1)) in notes and notes_noindex(units, int(m.group(1))))
+                                 or concept_noindex(html, page.stem, pending))
+                # Exam links stay inside the English section (the language switch names the zh page).
                 for href in re.findall(r'href="(/exam[^"#?]*)', html):
-                    self.assertTrue(href.startswith("/exam/concepts") or href == zh_path, href)
+                    self.assertEqual(href, zh_path)
 
 
 if __name__ == "__main__":

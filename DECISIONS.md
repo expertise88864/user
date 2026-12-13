@@ -30,6 +30,12 @@ Codex review、遠端 CI 與正式交付流程照常適用。重開：使用者�
 標題上方「醫師審閱」照常顯示上線日期（`_review_dates.json` source "published"），與 D-20 相同；使用者 2026-11-18 針對本系列明示「照 JAAD 系列顯示」，不使用「待審」狀態。
 Codex review、遠端 CI 與正式交付流程照常適用。重開：使用者撤回此授權。
 
+**D-27 全站英文的病人頁字串照草稿上線；韓文／日文翻譯版先上線、醫師上線後審閱**(2026-12-13,使用者定案)
+(1) 全站英文（D-26 第二階段）盤點後剩下約 25 段病人頁英文草稿（12 個圖表 aria-label、玫瑰痤瘡「點火」誘因圖卡 8 格、詞彙字典說明與搜尋框、贊助頁介面字），使用者選「照草稿上線」。已寫入繁中源頭的 `data-en` 與 `_gen_en_pages.ARIA_LABEL_TRANSLATIONS`（生成物不手改）。
+(2) 第三、四階段的韓文（/ko/**）與日文（/ja/**）衛教文章，使用者選「先上線、之後審」：比照考試區（D-18／D-25），翻完照正常流程上線；翻譯時發現的疑似原文或翻譯問題列清單給醫師事後核對。
+這是 D-01 的範圍例外，只限韓文／日文翻譯版；繁中原文（以及英文以外新寫的醫療文字）仍照 D-01 先經醫師核可才上線。翻譯忠於繁中原文、不改正內容、不補模型知識；藥名用學名，台灣健保內容照原文忠實翻譯；不加「翻譯僅供參考」聲明橫幅（使用者 2026-12-09 定案）。
+Codex review、遠端 CI 與正式交付流程照常適用。重開：使用者撤回此授權。
+
 **D-26 英文（/en）與簡體（/zh-hans）改為獨立收錄；多語言路線：全站英文 → 全站韓文 → 全站日文**(2026-12-13,使用者定案；取代 D-17)
 使用者原話：「下一步做支援日文及韓文」；範圍「先做完全站英文 做完之後 改作全韓文 之後做全站日文」；日韓「獨立收錄」；並且「英文/簡體中文也要改獨立收錄 (先做獨立收錄)」。
 (1) 先做獨立收錄：每個有英文或簡體版本的頁面（首頁、關於、工具、詞彙表等根目錄頁、全部文章、考試區 /exam/** 的英文頁），各語言版本 canonical／og:url／JSON-LD 頁面網址都指向自己；
@@ -58,7 +64,7 @@ Codex review、遠端 CI 與正式交付流程照常適用。重開：使用者�
 文章標題下方不再顯示「封面與閱讀資訊」那一排（文章編號 №、閱讀時間、作者連結、字數），只保留封面圖；已讀記錄（捲動 70%＋停留 30 秒）照舊在背景運作。封面上的「皮膚科衛教」依文章類型改寫：疾病總覽「皮膚科疾病完整介紹」、研究「皮膚科最新研究」、迷思「皮膚科迷思破解」、治療「皮膚科治療解析」，其他維持「皮膚科衛教筆記」；痘痘封面的大標題非總覽時寫「痘痘 / 痤瘡」。頁首與頁尾的網站名稱「皮膚科衛教筆記」不變。重開：使用者要求恢復閱讀資訊。
 
 **D-25 專科考試區英文版（/en/exam/**）先上線、醫師上線後審閱**(2026-12-07,使用者定案)
-考試區英文版由同一支 `_gen_exam.py` 產生到 `en/exam/`，翻譯以覆蓋檔 `data/exam/en/*.json` 保存（只存英文字串與中文原文雜湊 `_src`；答案、頁碼、結構仍以中文資料為準）。與 D-18 相同：讀者是住院醫師，譯文直接上線、醫師上線後審閱；翻譯忠於中文原文，不得改正內容、不補模型知識，原文疑似錯誤只列報告給醫師。術語用英文標準名詞、藥名用學名；民國年保留並附西元。中文改了而譯文未更新（雜湊不符）或尚未翻譯的題目，英文頁暫顯示中文並標「English translation pending」，不擋 CI；`python _exam_en.py report --list` 列出待譯。原依 D-17：英文頁 canonical／og:url 指中文頁、不發 hreflang="en"、不進 sitemap（2026-12-13 起改依 D-26 獨立收錄：canonical 自指、與中文頁互指 hreflang、進 sitemap）；章節頁的重點整理尚未翻譯，英文章節頁只有考題並連回中文重點，該頁 noindex 直到該章重點翻完。考點總覽（/exam/concepts*）暫不翻譯，英文網址暫時轉到中文頁（vercel.json 302）。第一批：介面、考古題 750 題與詳解、模擬題 500 題、實物測驗重點卡／型態索引／比較表、時光機；Fitzpatrick 各章重點依考古題出題數由多到少、每批約 30 章（使用者 2026-12-07 定案）。英文考試頁不放「English translation of the Chinese study notes…」翻譯說明橫幅（使用者 2026-12-09 定案；回中文頁用頁首語言選單）。Codex review、遠端 CI 與正式交付流程照常適用。重開：使用者撤回此授權。
+考試區英文版由同一支 `_gen_exam.py` 產生到 `en/exam/`，翻譯以覆蓋檔 `data/exam/en/*.json` 保存（只存英文字串與中文原文雜湊 `_src`；答案、頁碼、結構仍以中文資料為準）。與 D-18 相同：讀者是住院醫師，譯文直接上線、醫師上線後審閱；翻譯忠於中文原文，不得改正內容、不補模型知識，原文疑似錯誤只列報告給醫師。術語用英文標準名詞、藥名用學名；民國年保留並附西元。中文改了而譯文未更新（雜湊不符）或尚未翻譯的題目，英文頁暫顯示中文並標「English translation pending」，不擋 CI；`python _exam_en.py report --list` 列出待譯。原依 D-17：英文頁 canonical／og:url 指中文頁、不發 hreflang="en"、不進 sitemap（2026-12-13 起改依 D-26 獨立收錄：canonical 自指、與中文頁互指 hreflang、進 sitemap）；章節重點已全部譯完（217 章）；某章重點或其考點仍有待譯時，該英文章節頁 noindex。考點總覽（/exam/concepts*，2,167 個考點與統計方式說明）2026-12-13 起也有英文頁（覆蓋檔 `data/exam/en/concepts.json`），原本把英文網址轉到中文頁的 vercel.json 302 已移除；顯示待譯考點的英文頁 noindex。其他英文頁連到考試區時一律連英文頁。第一批：介面、考古題 750 題與詳解、模擬題 500 題、實物測驗重點卡／型態索引／比較表、時光機；Fitzpatrick 各章重點依考古題出題數由多到少、每批約 30 章（使用者 2026-12-07 定案）。英文考試頁不放「English translation of the Chinese study notes…」翻譯說明橫幅（使用者 2026-12-09 定案；回中文頁用頁首語言選單）。Codex review、遠端 CI 與正式交付流程照常適用。重開：使用者撤回此授權。
 
 **D-22 一個疾病一篇總覽：同疾病的舊衛教文章併入總覽、舊網址 301 到段落**(2026-11-18,使用者定案)
 使用者希望每個疾病只有一篇完整的長文總覽（大綱導覽、圖文並茂、只用自繪圖解不放照片），讓讀者不必開多個網頁；研究類文章（最新研究）保持獨立並從總覽連過去。舊文章從 DN.ARTICLES 與首頁標籤移除、刪除頁面，zh／en 舊網址（含 .html）在 vercel.json 永久轉址到總覽對應段落，站內連結改指新段落。第一批：異位性皮膚炎（atopic-dermatitis-overview 沿用網址；併入 atopic-dermatitis-topical→#topical、atopic-dermatitis-systemic→#systemic、atopic-dermatitis-special-populations→#comorbidities、pediatric-eczema→#children）。第二批：乾癬（psoriasis-overview 沿用網址；併入 psoriasis-topical→#topical、psoriasis-systemic→#treatment（原文涵蓋照光、口服、生物製劑，故轉到治療階梯）、psoriasis-special-populations→#comorbidities、psoriasis-myths→#myths；PASI／NAPSI 計算器移到總覽，站內連結依原段落對到 #biologics、#dn-pasi 等）。第三批：痤瘡（新網址 acne-overview；只併入 acne-myths→#myths、isotretinoin-patient→#isotretinoin；acne-scar-treatment、isotretinoin-clinical、topical-acids 兩篇、spironolactone 研究保留獨立；GAGS／ASIS 計算器移到總覽；原本以 acne-myths 為範例頁的檢查與測試改用 acne-overview）。改寫的既有總覽保留首次發布日，另以 revised 欄位排序。第四批：口周皮膚炎（沿用 perioral-dermatitis-guide 網址改寫為總覽，無退役頁；首次發布日 2026-05-13 不變，revised 2026-11-20；中英頁改用相同段落錨點，原 en-* 錨點不再存在）。第五批：蕁麻疹（新網址 urticaria-overview；只併入 urticaria-myths→#myths；UAS7 計算器移到總覽，站內連結 #dn-uas7 保留、#uct 對到 #activity；舊頁的肥大細胞示意圖不搬，總覽用自繪圖；原本以 urticaria-myths 為範例頁的計算器測試改用 urticaria-overview）。第六批：手部濕疹（新網址 hand-eczema-overview；純新增、無退役頁，contact-dermatitis 保留獨立並連到總覽）。第七批：帶狀疱疹（新網址 herpes-zoster-overview；只併入 shingles-myths→#myths；DLQI 計算器移到總覽；舊頁的 dermatome-map 示意圖不搬，總覽用自繪圖，dermatome-map 仍供 mpox-care 使用，原本以 shingles-myths 為範例頁的圖解檢視測試改用 mpox-care）。第八批：病毒疣（新網址 warts-overview；只併入 warts-myths→#myths，舊錨點 m1–m6、m1-en–m6-en、tx、tx-en、longtail、end、end-en、refs 在新頁保留；DLQI 計算器移到總覽；舊頁的錯誤敘述〔Bleomycin 健保給付、清除率 50–70%、廠牌名稱等〕隨舊頁退役，不再出現在 ai/faq.json、llms-full.txt、搜尋索引與翻譯檔；舊頁在 blog-diagrams 的空對應移除）。轉址一律 statusCode 301。內容規則同 D-21。重開：使用者改回多篇架構。
@@ -99,9 +105,9 @@ Diffbot, FacebookBot, Amazonbot, Bytespider, omgili*, AhrefsBot, SemrushBot, MJ1
 BLEXBot, PetalBot。歷史:曾短暫全放(2026-06-15),隨後收斂為此分流並加 REQUIRED_BLOCKED 測試防回歸。
 改動必同步三檔(robots.txt / .well-known/ai.txt / llms.txt,見 PIPELINE.md)。重開:使用者指示。
 
-**D-07 URL 形式:trailingSlash:false,一律無尾斜線**(2026-06;EN 部分已被 D-17 取代)
+**D-07 URL 形式:trailingSlash:false,一律無尾斜線**(2026-06;EN canonical 部分見 D-26)
 所有內部 URL(sitemap/canonical/og/hreflang/內部連結)一律用無尾斜線形式(`/blog` 非 `/blog/`、`/en` 非 `/en/`)。曾因 `/en/`、`/blog/` 造成 GSC「頁面會重新導向」,已修。
-**註**:本則原說「EN 首頁 canonical=/en」——**D-17 之後 EN 全站 canonical 改指向 zh**(見 D-17);無尾斜線原則本身仍有效(適用於 zh)。
+**註**:本則原說「EN 首頁 canonical=/en」——D-17 期間 EN 全站 canonical 曾改指向 zh;**2026-12-13 起依 D-26 恢復各語言自指 canonical**(EN 首頁 canonical=/en)。無尾斜線原則本身仍有效(適用於所有語言)。
 
 **D-08 導覽列 URL 一律無尾斜線(`/blog`、`/en`);~~刻意不修~~ → 已於 2026-07-01 修正**
 原判斷「純美觀、風險>收益」。**推翻理由**:使用者連續多次在 GSC 見「頁面會重新導向」含 `/en/`、

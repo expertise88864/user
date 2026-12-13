@@ -33,11 +33,9 @@ DOMAIN = 'https://chendermatologist.com'
 
 SKIP = {'404.html', 'offline.html', 'admin.html', 'dashboard.html', 'notes.html', 'reset-sw.html'}
 # The board-exam section has its own English pages (en/exam/, written by
-# _gen_exam.py, DECISIONS D-25). Links from other English pages keep the Chinese
-# concept pages and chapter pages: the chapter notes those links point to are not
-# translated yet (the English chapter page has the questions only).
+# _gen_exam.py, DECISIONS D-25): every exam page, chapter notes and concepts
+# included, so links from other English pages go to the English exam pages.
 NO_EN_MIRROR_DIRS: set[str] = set()
-EN_EXAM_ZH_ONLY = re.compile(r'exam/(?:concepts(?:-p\d+)?|fitz-\d+)')
 
 EN_OG_OVERRIDES = {
     'privacy.html': {
@@ -398,6 +396,8 @@ def prefer_static_english_blocks(src: str) -> str:
     src = src.replace('aria-label="依問題找文章"', 'aria-label="Browse by question"')
     src = src.replace('aria-label="比較表格，可左右捲動"', 'aria-label="Comparison table; scroll horizontally"')
     src = src.replace('placeholder="例如：杜避炎 打多久"', 'placeholder="For example: dupilumab duration"')
+    src = src.replace('placeholder="搜尋詞彙（中英皆可）— 例如 \'PASI\'、\'生物製劑\'、\'IL-17\'..."',
+                      'placeholder="Search terms (Chinese or English) — e.g. \'PASI\', \'biologics\', \'IL-17\'..."')
     src = src.replace('title="搜尋文章 (Cmd/Ctrl + K)"', 'title="Search articles (Cmd/Ctrl + K)"')
     src = src.replace('aria-label="贊助本站"', 'aria-label="Support this site"')
     src = src.replace('title="街口轉帳支持作者"', 'title="Support this site"')
@@ -495,7 +495,7 @@ def en_mirror_exists(path: str) -> bool:
     if rel.split('/', 1)[0] in NO_EN_MIRROR_DIRS:
         return False
     if rel.startswith('exam/'):
-        return not EN_EXAM_ZH_ONLY.fullmatch(rel) and os.path.exists(os.path.join(ROOT, rel + '.html'))
+        return os.path.exists(os.path.join(ROOT, rel + '.html'))
     # No-slash directory form (e.g. /blog, /tools) → <dir>/index.html.
     # Needed since nav links use the canonical no-trailing-slash form
     # (trailingSlash:false); without this the EN rewriter would leave a
@@ -1052,6 +1052,33 @@ ARIA_LABEL_TRANSLATIONS: dict[str, str] = {
         "Bar chart of biologic-associated HBV reactivation risk in psoriasis patients with chronic HBV carriage: 26% without antiviral prophylaxis; 7.7% with antiviral prophylaxis (entecavir or tenofovir); secukinumab + prophylaxis and ustekinumab + prophylaxis show no reactivation cases in current data; TNF-α inhibitors have the most reactivation events.",
     "生物製劑類別決策樹：拿到哪一支生物製劑、要做哪些篩檢與門診詢問。TNF-α → 結核每年 + B 肝；IL-12/23 與 IL-23 → 依個別風險；IL-17 → 問口腔念珠菌 + 腸道症狀。":
         "Biologic class decision tree: required screening and mechanism-of-action questions before initiating any biologic. TNF-α → strict annual TB + HBV screening; IL-12/23 and IL-23 → individual-risk based; IL-17 → mucocutaneous fungal infection prophylaxis + IBD considerations.",
+    # Chart descriptions approved by the doctor 2026-12-13 (full-site English, D-26).
+    '三種化膿性汗腺炎生物製劑作用標的示意圖：adalimumab 抑制 TNF-α、secukinumab 抑制 IL-17A、bimekizumab 同時抑制 IL-17A 與 IL-17F；HS 隧道高度表現 IL-17 家族細胞激素。':
+        'Diagram of the targets of three hidradenitis suppurativa biologics: adalimumab blocks TNF-α, secukinumab blocks IL-17A, and bimekizumab blocks both IL-17A and IL-17F; HS tunnels strongly express IL-17 family cytokines.',
+    'BE-HEARD I 與 II 第 16 週 HiSCR 50 達標比例長條圖：BE-HEARD I 每 2 週組 48%、每 4 週組 45%、安慰劑 29%；BE-HEARD II 每 2 週組 52%、每 4 週組 54%、安慰劑 32%。':
+        'Bar chart of HiSCR50 response at week 16 in BE-HEARD I and II: BE-HEARD I every-2-weeks 48%, every-4-weeks 45%, placebo 29%; BE-HEARD II every-2-weeks 52%, every-4-weeks 54%, placebo 32%.',
+    '五種異位性皮膚炎表現型示意圖：classic 對稱屈側、廣泛苔蘚化、廣泛發炎、錢幣狀濕疹樣、結節性癢疹樣':
+        'Diagram of five atopic dermatitis phenotypes: classic symmetric flexural, generalized lichenified, generalized inflammatory, nummular eczema-like, and prurigo nodularis-like.',
+    '圓禿 JAK 抑制劑第一、二、三線達標率長條圖：第一種 SALT≤20 為 35.8%、SALT≤10 為 27.4%；第二種 48.8% 與 32.6%；第三種 52.4% 與 38.1%，顯示換藥後達標比例不降反升。':
+        'Bar chart of response rates for the first, second and third JAK inhibitor in alopecia areata: first SALT≤20 35.8% and SALT≤10 27.4%; second 48.8% and 32.6%; third 52.4% and 38.1% — response rates did not fall after switching, they rose.',
+    '換第二種 JAK 抑制劑達標 SALT≤20 的預測因子森林圖：第一種有反應校正後 OR 3.33（顯著）、家族史 OR 0.30（不顯著）、第一種療程≥18月為趨勢（不顯著）。':
+        'Forest plot of predictors of reaching SALT≤20 on a second JAK inhibitor: response to the first agent, adjusted OR 3.33 (significant); family history OR 0.30 (not significant); first course ≥18 months, a trend (not significant).',
+    '換藥路徑達標率長條圖：tofacitinib→ritlecitinib 87.5%（n=9）、baricitinib→tofacitinib 100%（n=4）、tofacitinib→baricitinib 51.0%（n=59）、baricitinib→ritlecitinib 42.9%（n=20）、tofacitinib→upadacitinib 0%（n=3）。':
+        'Bar chart of response rates by switching sequence: tofacitinib→ritlecitinib 87.5% (n=9), baricitinib→tofacitinib 100% (n=4), tofacitinib→baricitinib 51.0% (n=59), baricitinib→ritlecitinib 42.9% (n=20), tofacitinib→upadacitinib 0% (n=3).',
+    '指甲乾癬 6 大常見徵象示意圖：凹點、甲床油滴變色、甲床剝離、甲下角化、指甲碎裂變形、線狀出血，分別標示來自甲基質或甲床的侵犯。':
+        'Diagram of six common signs of nail psoriasis: pitting, oil-drop discoloration, onycholysis, subungual hyperkeratosis, crumbling and deformity, and splinter hemorrhages, each marked as nail-matrix or nail-bed involvement.',
+    '指甲乾癬病灶內注射示意圖：先做手指神經阻斷麻醉，再依病灶來源把藥注射到甲基質或甲床，藥物在基質形成緩釋 depot。':
+        'Diagram of intralesional injection for nail psoriasis: a digital nerve block first, then the drug injected into the nail matrix or nail bed depending on where the lesion arises; in the matrix the drug forms a slow-release depot.',
+    '慢性 B 肝乾癬病人接受生物製劑的再活化風險柱狀比較：未抗病毒預防約 26%、抗病毒預防（entecavir 或 tenofovir）約 7.7%；secukinumab + 預防、ustekinumab + 預防在現有資料中無復活個案；TNF-α 仍有少數復活個案':
+        'Bar chart comparing hepatitis B reactivation risk in psoriasis patients with chronic hepatitis B on biologics: about 26% without antiviral prophylaxis and about 7.7% with prophylaxis (entecavir or tenofovir); no reactivation in the available data with secukinumab or ustekinumab plus prophylaxis; a few cases still occurred with TNF-α inhibitors.',
+    'Spironolactone 治療 ≥45 歲女性的高血鉀風險矩陣：以年齡（45-64 vs ≥65）與共病（無 vs ≥1 項）分為 4 格，最低風險 6.3% 在「45-64 + 無共病」格，最高風險 28.1% 在「≥65 + ≥1 共病」格。':
+        'Hyperkalemia risk matrix for spironolactone in women aged ≥45: four cells by age (45–64 vs ≥65) and comorbidity (none vs ≥1); lowest risk 6.3% in "45–64, no comorbidity", highest 28.1% in "≥65, ≥1 comorbidity".',
+    'Spironolactone 高血鉀時序圖：起始後 1-4 週（研究分析窗，與仿單建議的 1 週內首次追蹤相近）實際只抓到 0.8% 個案；平均高血鉀在 20.5 個月才出現；可能誘因為脫水、新增共病、新增藥物。':
+        "Timeline of hyperkalemia on spironolactone: weeks 1–4 after starting (the study's analysis window, close to the label's advice to check within the first week) caught only 0.8% of cases; on average hyperkalemia appeared at 20.5 months; possible triggers were dehydration, a new comorbidity or a new drug.",
+    'Spironolactone 合併 LDOM 副作用頻率長條圖：多毛 12.3%、姿態性低血壓 12.0%、月經異常 7.4%、水腫 4.6%、頭痛 4.2%、乳房脹痛 4.2%、起疹 3.5%、心悸 3.0%。':
+        'Bar chart of side-effect frequency with spironolactone plus low-dose oral minoxidil: hypertrichosis 12.3%, orthostatic hypotension 12.0%, menstrual irregularity 7.4%, edema 4.6%, headache 4.2%, breast tenderness 4.2%, rash 3.5%, palpitations 3.0%.',
+    # Glossary search box (2026-12-13).
+    '搜尋醫學詞彙': 'Search the glossary',
 }
 
 
@@ -1260,6 +1287,8 @@ def transform(src: str, zh_canonical_path: str, en_canonical_path: str, source_r
 
     s = re.sub(r'<meta property="og:locale" content="[^"]*" ?/?>', '<meta property="og:locale" content="en_US" />', s, count=1)
     s = re.sub(r'<meta property="og:locale:alternate" content="[^"]*" ?/?>', '<meta property="og:locale:alternate" content="zh_TW" />', s, count=1)
+    # The zh home page's site name carries a Chinese tagline; English pages use the bare name.
+    s = re.sub(r'(<meta property="og:site_name" content=")[^"]*[\u4e00-\u9fff][^"]*(")', r'\1ChenDermatologist\2', s)
     return s
 
 

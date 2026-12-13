@@ -2455,8 +2455,9 @@
       shown = end;
       wrap.hidden = shown >= matches.length;
       if (!wrap.hidden) {
-        more.textContent = '載入更多（' + (shown + 1) + '–' + Math.min(shown + page, matches.length) +
-          '，共 ' + matches.length + ' 個）';
+        more.textContent = L('載入更多（' + (shown + 1) + '–' + Math.min(shown + page, matches.length) +
+          '，共 ' + matches.length + ' 個）',
+          'Load more (' + (shown + 1) + '–' + Math.min(shown + page, matches.length) + ' of ' + matches.length + ')');
       }
     }
     function apply() {
@@ -2485,10 +2486,13 @@
       empty.hidden = matches.length > 0;
       var msg = '';
       if (q || ch) {
-        msg = '找到 ' + matches.length + ' 個考點';
-        if (q && named.length && other.length) msg += '（名稱符合的 ' + named.length + ' 個排在前面）';
+        msg = L('找到 ' + matches.length + ' 個考點', matches.length + ' concepts found');
+        if (q && named.length && other.length) {
+          msg += L('（名稱符合的 ' + named.length + ' 個排在前面）', ' (the ' + named.length + ' with a matching name first)');
+        }
       } else {
-        msg = '共 ' + matches.length + ' 個考點，依' + (sort.value === 'ch' ? '章節順序' : '考過的題數') + '排列';
+        msg = L('共 ' + matches.length + ' 個考點，依' + (sort.value === 'ch' ? '章節順序' : '考過的題數') + '排列',
+          matches.length + ' concepts, ' + (sort.value === 'ch' ? 'in chapter order' : 'most tested first'));
       }
       status.textContent = msg;
       try {
@@ -2583,12 +2587,13 @@
           });
         loading.catch(function () {
           loading = null;
-          status.textContent = '考點索引載入失敗，請重新整理頁面，或從下方的 Part 列表瀏覽。';
+          status.textContent = L('考點索引載入失敗，請重新整理頁面，或從下方的 Part 列表瀏覽。',
+            'The concept index failed to load. Reload the page, or browse by Part below.');
         });
       }
       return loading;
     }
-    function href(c) { return '/exam/concepts-p' + c.part + '#c-' + c.id; }
+    function href(c) { return EXAM_BASE + 'concepts-p' + c.part + '#c-' + c.id; }
     function item(c) {
       var li = el('li');
       var a = el('a');
@@ -2598,7 +2603,7 @@
       a.appendChild(name);
       li.appendChild(a);
       var meta = el('span', 'cx-meta');
-      meta.appendChild(el('b', '', c.n + ' 題'));
+      meta.appendChild(el('b', '', L(c.n + ' 題', c.n + (c.n === 1 ? ' question' : ' questions'))));
       meta.appendChild(el('i', '', 'Ch.' + c.ch));
       li.appendChild(meta);
       return li;
@@ -2611,8 +2616,9 @@
       shown = end;
       wrap.hidden = shown >= matches.length;
       if (!wrap.hidden) {
-        more.textContent = '載入更多（' + (shown + 1) + '–' + Math.min(shown + PAGE, matches.length) +
-          '，共 ' + matches.length + ' 個）';
+        more.textContent = L('載入更多（' + (shown + 1) + '–' + Math.min(shown + PAGE, matches.length) +
+          '，共 ' + matches.length + ' 個）',
+          'Load more (' + (shown + 1) + '–' + Math.min(shown + PAGE, matches.length) + ' of ' + matches.length + ')');
       }
     }
     function remember() {
@@ -2637,10 +2643,11 @@
         wrap.hidden = true;
         empty.hidden = true;
         list.textContent = '';
-        status.textContent = sort.value === 'ch' ? '輸入關鍵字或選擇章節後，結果依章節順序排列。' : '';
+        status.textContent = sort.value === 'ch'
+          ? L('輸入關鍵字或選擇章節後，結果依章節順序排列。', 'Type a keyword or pick a chapter; results will be in chapter order.') : '';
         return;
       }
-      status.textContent = '搜尋中…';
+      status.textContent = L('搜尋中…', 'Searching…');
       load().then(function (rows) {
         if (mine !== generation) return;  // the filter changed (or was cleared) meanwhile
         // Simplified view (D-24): names are shown converted (乾癬 as 银屑病),
@@ -2657,8 +2664,10 @@
         list.hidden = matches.length === 0;
         showMore(PAGE);
         empty.hidden = matches.length > 0;
-        status.textContent = '找到 ' + matches.length + ' 個考點' +
-          (q ? '（比對考點名稱；考法內容請在各 Part 頁面內搜尋）' : '') + '，點選後到所屬 Part 頁面';
+        status.textContent = L('找到 ' + matches.length + ' 個考點' +
+          (q ? '（比對考點名稱；考法內容請在各 Part 頁面內搜尋）' : '') + '，點選後到所屬 Part 頁面',
+          matches.length + ' concepts found' +
+          (q ? ' (names only; search the Part pages for how they were tested)' : '') + '. Each opens on its Part page.');
       }, function () { /* message set by load() */ });
     }
     function redirectOldLink() {

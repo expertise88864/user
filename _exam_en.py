@@ -20,7 +20,8 @@ Subcommands (all stdlib):
                                               `_src` must come back unchanged from extract and still match
                                               the zh text (an edit since extraction is refused, not stamped)
     report                                    count translated / stale / missing per unit
-Units: questions, explanations, mock, slide_cards, slide_patterns, timemachine and
+Units: questions, explanations, mock, slide_cards, slide_patterns, timemachine, concepts
+(考點: name / how.<i>.t / traps.<i>.desc, plus _rule) and
 notes/fitz-<n> (one per chapter; records are note sections, paths are text-run indices).
     check                                     validate overlays (no CJK, paths, numbers, Latin terms)
 """
@@ -107,8 +108,24 @@ def units() -> dict[str, dict[str, dict]]:
         "slide_patterns": {**{"pattern:" + p["id"]: p for p in pats["patterns"]},
                            **{"table:" + t["id"]: t for t in pats["tables"]}},
         "timemachine": _load("timemachine"),
+        "concepts": concept_records(),
         **{f"notes/fitz-{n}": note_sections(frag) for n, frag in note_chapters().items()},
     }
+
+
+def concept_record(c: dict) -> dict:
+    """The prose of one 考點 (data/exam/concepts/concepts.json): its name sentence,
+    each 考法 line and each trap. Ids, chapters, years and answer keys are structure."""
+    return {"name": c["zh"], "how": [{"t": h["t"]} for h in c["how"]],
+            "traps": [{"desc": t["desc"]} for t in c["traps"]]}
+
+
+def concept_records() -> dict[str, dict]:
+    path = DATA / "concepts" / "concepts.json"
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {"_rule": {"rule": data["_meta"]["rule"]}, **{c["id"]: concept_record(c) for c in data["concepts"]}}
 
 
 def leaves(record, prefix: str = "") -> dict[str, str]:
