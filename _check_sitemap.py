@@ -130,6 +130,14 @@ def main() -> int:
             for alt in url_el.findall("xhtml:link", NS)
             if (alt.get("rel") or "").lower() == "alternate"
         ]
+        html_cluster = sorted(set(re.findall(
+            r'<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"', src, re.I)))
+        if html_cluster and sorted(set(alt_hrefs)) != html_cluster:
+            rel = html_path.relative_to(ROOT).as_posix()
+            errors.append(f"{loc}: sitemap alternate set differs from the hreflang cluster in {rel}")
+        if not html_cluster and any(href != loc for _lang, href in alt_hrefs):
+            rel = html_path.relative_to(ROOT).as_posix()
+            errors.append(f"{loc}: sitemap lists alternates that {rel} does not declare")
         if alt_hrefs:
             langs = [lang for lang, _ in alt_hrefs]
             if "x-default" not in langs:

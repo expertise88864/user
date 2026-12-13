@@ -259,7 +259,9 @@ def emit_url(out: list[str], loc: str, lastmod: str, changefreq: str, priority: 
 
 
 def alternates_for(zh_url: str, en_url: str | None) -> dict[str, str]:
-    alts = {'zh-Hant-TW': zh_url, 'x-default': zh_url}
+    # Same members as the pages' own hreflang cluster (_gen_en_pages.hreflang_cluster):
+    # zh-Hant and zh-Hant-TW and x-default name the zh page.
+    alts = {'zh-Hant': zh_url, 'zh-Hant-TW': zh_url, 'x-default': zh_url}
     if en_url:
         alts['en'] = en_url
     # DECISIONS D-24 — the generated zh-Hans mirror is an indexable alternate.

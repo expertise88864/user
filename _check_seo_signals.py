@@ -437,8 +437,10 @@ def check_hreflang_clusters() -> None:
     * every page that carries hreflang links is itself in its cluster;
     * every member of a cluster exists, is indexable, canonicals to the URL the
       cluster names, and carries the identical cluster (reciprocity);
-    * x-default names the zh-Hant (or zh-Hant-TW) page;
-    * every indexable en/ and zh-hans/ page is a member of some cluster.
+    * zh-Hant (or zh-Hant-TW) and x-default are present and name the same
+      zh-Hant page, which on a zh-Hant page is the page itself;
+    * every indexable en/ and zh-hans/ page is listed in another page's
+      cluster (its original's), not only in its own.
     """
     pages = 0
     bad = 0
@@ -477,9 +479,15 @@ def check_hreflang_clusters() -> None:
         if canon not in hrefs:
             err(rel, f"hreflang cluster does not include the page's canonical ({canon})")
             bad += 1
-        x_default = dict(cluster).get("x-default")
-        if x_default != (dict(cluster).get("zh-Hant") or dict(cluster).get("zh-Hant-TW")):
-            err(rel, f"x-default must name the zh-Hant page ({x_default})")
+        by_lang = dict(cluster)
+        x_default = by_lang.get("x-default")
+        zh_page = by_lang.get("zh-Hant") or by_lang.get("zh-Hant-TW")
+        if not x_default or not zh_page or x_default != zh_page:
+            err(rel, f"cluster must name the zh-Hant page as zh-Hant/zh-Hant-TW and x-default "
+                     f"(x-default={x_default}, zh-Hant={zh_page})")
+            bad += 1
+        elif parts[0] not in {"en", "zh-hans"} and zh_page != canon:
+            err(rel, f"zh-Hant page's cluster must name the page itself as zh-Hant ({zh_page})")
             bad += 1
         for lang, href in cluster:
             target = _file_for_url(href)
@@ -488,7 +496,8 @@ def check_hreflang_clusters() -> None:
                 bad += 1
                 continue
             if target == fp:
-                members_seen.add(target.relative_to(ROOT).as_posix())
+                # Membership of a translated page is established only by another
+                # page's cluster (its original's), never by its own self-reference.
                 continue
             tsrc = target.read_text(encoding="utf-8", errors="replace")
             trel = target.relative_to(ROOT).as_posix()

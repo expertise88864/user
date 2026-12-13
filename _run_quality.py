@@ -291,6 +291,7 @@ CHECK_STEPS: list[list[str]] = [
     [PY, "_test_release.py"],
     [PY, "_test_translation_failures.py"],
     [PY, "_test_link_fragments.py"],
+    [PY, "_test_hreflang_clusters.py"],
     [PY, "_test_article_candidate.py"],
     [PY, "_test_article_request.py"],
     [PY, "_test_article_visibility.py"],
