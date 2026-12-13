@@ -1435,8 +1435,11 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
                       '<p class="ex-pending">Notes for this chapter have not been written yet.</p></section>')
     year_text = " · ".join(f"year {y}: {c}" for y, c in sorted(years.items()))
     concepts_html, n_concepts = chapter_concepts_html(data, n, on_page)
-    concepts_pending = bool(n_concepts) and ("_rule" in EN_PENDING["concepts"]
-                                             or any(concept_pending(c) for c in data["concepts"] if c["ch"] == n))
+    # Pending concepts it shows: its own, and (by name) those of other chapters its questions tested.
+    concepts_pending = bool(n_concepts) and (
+        "_rule" in EN_PENDING["concepts"]
+        or any(concept_pending(c) for c in data["concepts"]
+               if c["ch"] == n or any(h["q"] in on_page for h in c["how"])))
     body = (
         f'<p class="ex-kicker">Fitzpatrick 9e · {esc(chapter["part"].title() if chapter["part"] else "")}</p>'
         f'<h1 class="ex-h1">Ch.{n} {esc(chapter["title"])}</h1>'

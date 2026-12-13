@@ -68,5 +68,22 @@ class ClusterTests(unittest.TestCase):
         self.assertTrue(any("must name the zh-Hant page" in e for e in errs), errs)
 
 
+
+class EnglishShareMetadataTests(unittest.TestCase):
+    """English mirrors are indexed on their own (D-26): their share metadata is English."""
+
+    def test_english_title_with_escaped_apostrophe(self):
+        import _normalize_og_article_meta as og
+
+        catalog = og.parse_articles()
+        self.assertEqual(catalog["tinea-myths"]["title_en"], "7 Athlete's Foot / Nail Fungus Myths")
+        src = '<meta property="og:image" content="https://chendermatologist.com/x.png" />'
+        block = og.build_meta_block("tinea-myths", catalog["tinea-myths"], src, en=True)
+        self.assertIn('og:image:alt" content="7 Athlete\'s Foot / Nail Fungus Myths"', block)
+        self.assertIn('twitter:data2" content="Dr. Yi-Jia Chen"', block)
+        self.assertNotIn('article:tag" content="足癬"', block)
+        zh = og.build_meta_block("tinea-myths", catalog["tinea-myths"], src)
+        self.assertIn('article:tag" content="足癬"', zh)
+
 if __name__ == "__main__":
     unittest.main()

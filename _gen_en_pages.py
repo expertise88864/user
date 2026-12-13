@@ -397,7 +397,7 @@ def prefer_static_english_blocks(src: str) -> str:
     src = src.replace('aria-label="比較表格，可左右捲動"', 'aria-label="Comparison table; scroll horizontally"')
     src = src.replace('placeholder="例如：杜避炎 打多久"', 'placeholder="For example: dupilumab duration"')
     src = src.replace('placeholder="搜尋詞彙（中英皆可）— 例如 \'PASI\'、\'生物製劑\'、\'IL-17\'..."',
-                      'placeholder="Search terms (Chinese or English) — e.g. \'PASI\', \'biologics\', \'IL-17\'..."')
+                      'placeholder="Search terms — e.g. \'PASI\', \'biologics\', \'IL-17\'..."')
     src = src.replace('title="搜尋文章 (Cmd/Ctrl + K)"', 'title="Search articles (Cmd/Ctrl + K)"')
     src = src.replace('aria-label="贊助本站"', 'aria-label="Support this site"')
     src = src.replace('title="街口轉帳支持作者"', 'title="Support this site"')

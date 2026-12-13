@@ -278,10 +278,9 @@ CONCEPT_LINK = re.compile(r'href="/en/exam/concepts-p\d+#c-([A-Za-z0-9-]+)"')
 def concept_noindex(html: str, page: str, pending: set[str]) -> bool:
     """English pages showing a concept (in full, or by name on the hub) whose English is
     missing or stale are noindex; so is any page showing the counting rule while it is."""
-    if page == "concepts":
-        shown = set(CONCEPT_LINK.findall(html))
-    else:
-        shown = set(CONCEPT_ITEM.findall(html))
+    shown = set(CONCEPT_LINK.findall(html))  # hub list; a chapter's concepts of other chapters
+    if page != "concepts":
+        shown |= set(CONCEPT_ITEM.findall(html))
     if not shown:
         return False
     return "_rule" in pending or bool(shown & pending)

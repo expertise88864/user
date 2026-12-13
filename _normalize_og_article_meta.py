@@ -62,8 +62,9 @@ def parse_articles() -> dict[str, dict[str, str]]:
         slug = entry_m.group(1)
 
         def field(name: str) -> str:
-            mm = re.search(rf"\b{name}:'([^']*)'", e)
-            return mm.group(1) if mm else ""
+            # JS single-quoted literal: \' and \\ are escapes ("7 Athlete\'s Foot").
+            mm = re.search(rf"\b{name}:'((?:[^'\\]|\\.)*)'", e)
+            return re.sub(r"\\(.)", r"\1", mm.group(1)) if mm else ""
 
         out[slug] = {
             "date": field("date"),
