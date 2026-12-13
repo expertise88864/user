@@ -12,8 +12,8 @@ git diff → Codex GPT-5.5 review   # APPROVE 才 push(全域規則)
 
 ## 1. SEO(技術面)
 - 命令:`_check_seo_signals.py`、`_check_sitemap.py`、`_check_robots.py`、`_check_meta.py`
-- 通過:全部 [OK];sitemap URL 數 = 可索引 zh 頁數;zh 頁 canonical 自指、**en 頁 canonical→zh(D-17 收斂)**;URL 一律無尾斜線(`/en` 不是 `/en/`)。
-- 基線(2026-07-06):全綠;**sitemap 63 URLs(zh-only,D-17 後 /en 已退出 sitemap)**;生成的可索引頁**已不發 `hreflang="en"`**(D-17;2026-07-07 併把 scaffold `new-article.ps1`/`admin.html` 的殘留一併移除);`/en/`、`/blog/` 尾斜線 bug 已修。
+- 通過:全部 [OK];sitemap 含所有可索引的 zh、en、zh-hans 頁;**各語言頁 canonical 自指、hreflang 互指且相同(D-26,取代 D-17)**;URL 一律無尾斜線(`/en` 不是 `/en/`)。
+- 基線(2026-07-06,D-17 時期,已過時;2026-12-13 起依 D-26):全綠;**sitemap 63 URLs(zh-only,D-17 後 /en 已退出 sitemap)**;生成的可索引頁**已不發 `hreflang="en"`**(D-17;2026-07-07 併把 scaffold `new-article.ps1`/`admin.html` 的殘留一併移除);`/en/`、`/blog/` 尾斜線 bug 已修。
 - 失敗處置:訊息會指出檔案 — 改**源頭**(見 PIPELINE.md)再 regen,不改產物。
 - 判斷力提醒:**排名/流量問題 ≠ 技術 SEO 問題**。gate 全綠時流量低是站外權重問題(新網域),
   不要再磨站內。收錄真相只看 GSC(WebSearch 是美國節點、不支援 site:,不可作準)。

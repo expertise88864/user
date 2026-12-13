@@ -30,12 +30,22 @@ Codex review、遠端 CI 與正式交付流程照常適用。重開：使用者�
 標題上方「醫師審閱」照常顯示上線日期（`_review_dates.json` source "published"），與 D-20 相同；使用者 2026-11-18 針對本系列明示「照 JAAD 系列顯示」，不使用「待審」狀態。
 Codex review、遠端 CI 與正式交付流程照常適用。重開：使用者撤回此授權。
 
+**D-26 英文（/en）與簡體（/zh-hans）改為獨立收錄；多語言路線：全站英文 → 全站韓文 → 全站日文**(2026-12-13,使用者定案；取代 D-17)
+使用者原話：「下一步做支援日文及韓文」；範圍「先做完全站英文 做完之後 改作全韓文 之後做全站日文」；日韓「獨立收錄」；並且「英文/簡體中文也要改獨立收錄 (先做獨立收錄)」。
+(1) 先做獨立收錄：每個有英文或簡體版本的頁面（首頁、關於、工具、詞彙表等根目錄頁、全部文章、考試區 /exam/** 的英文頁），各語言版本 canonical／og:url／JSON-LD 頁面網址都指向自己；
+所有版本帶同一組互指的 hreflang（zh-Hant、zh-Hant-TW、x-default 指繁中頁；en；有簡體鏡像的再加 zh-Hans），noindex 的版本不列入；可索引的 /en 頁進 sitemap（與 /zh-hans 相同：lastmod 跟繁中頁、priority 低一級、同一組 alternate）。
+只有真的還沒翻譯完的頁面（例如考試區某章重點仍待譯）維持 noindex。實作在產生器：`_gen_en_pages.hreflang_cluster`（共用）、`_gen_en_pages.transform`、`_gen_exam.add_hreflang`、`_gen_feeds.en_route_for`；
+檢查：`_check_seo_signals.check_hreflang_clusters`（自指 canonical、互指且完全相同的 cluster、x-default=繁中）、`_check_sitemap`（可索引的 en／zh-hans 頁都要在 sitemap）、`_check_metadata_uniqueness`（不再放行共用 canonical）。
+全站／跨站的實體 @id（/about#physician、/#website、/glossary#term-…、/tools#tool-…）仍各語言共用，只有頁面本身的網址改為各自語言。英文只做底部提示、不自動切換（D-24 不變）。
+(2) 之後依序：全站英文（文章、疾病總覽、期刊月報、about／glossary／tools 等全部翻成英文）→ 全站韓文 /ko/**（含考試區）→ 全站日文 /ja/**（含考試區），每一階段上線後才做下一階段，都獨立收錄、加入語言選單與瀏覽器語言自動選擇。
+翻譯頁不加「翻譯僅供參考／以中文版為準」之類的聲明橫幅（使用者 2026-12-09 定案）。Codex review、遠端 CI 與正式交付流程照常適用。重開：使用者撤回此授權。
+
 **D-24 簡體中文版（/zh-hans/）與語言自動選擇**(2026-12-07,使用者定案)
 使用者要求全站支援簡體中文，並依使用者語言自動選取。四項選擇皆採建議案：
 (1) 範圍：首頁、關於、工具、詞彙表、隱私、贊助與全部已發布文章（與 /en 同一批）在建置時產生 `/zh-hans/` 鏡像（`_gen_hans_pages.py`，生成物不手改）；
 考試區 /exam/** 不產生鏡像，改由瀏覽器端即時轉換顯示（`assets/hans/hans.bundle.js`），網址與原始 HTML 仍為繁中、不收錄。
 (2) 搜尋收錄：簡體頁**獨立收錄**——canonical 指自己、hreflang 標 zh-Hant／zh-Hant-TW／zh-Hans／x-default（x-default 仍指繁中）、進 sitemap。
-這與 D-17（/en 不獨立收錄）相反，英文維持 D-17 不變。
+當時英文仍依 D-17 不獨立收錄；2026-12-13 起英文也改為獨立收錄（D-26）。
 (3) 自動選語言：第一次來依瀏覽器語言（navigator.languages）在底部顯示不擋內容的提示，且要使用者互動後才出現；
 按「切換」或「維持」、或用語言選單，才記成明確選擇（localStorage `dn_lang_choice`）；之後從站外進入時，`<head>` 內聯腳本才在繁↔簡之間自動切換，站內連結一律照網址。
 英文只提示、不自動轉。不依 UA／Accept-Language 轉址，爬蟲沒有選擇記錄，所以永遠不會被轉址（Google 多語網站指南不建議依推測語言自動轉址）。
@@ -48,7 +58,7 @@ Codex review、遠端 CI 與正式交付流程照常適用。重開：使用者�
 文章標題下方不再顯示「封面與閱讀資訊」那一排（文章編號 №、閱讀時間、作者連結、字數），只保留封面圖；已讀記錄（捲動 70%＋停留 30 秒）照舊在背景運作。封面上的「皮膚科衛教」依文章類型改寫：疾病總覽「皮膚科疾病完整介紹」、研究「皮膚科最新研究」、迷思「皮膚科迷思破解」、治療「皮膚科治療解析」，其他維持「皮膚科衛教筆記」；痘痘封面的大標題非總覽時寫「痘痘 / 痤瘡」。頁首與頁尾的網站名稱「皮膚科衛教筆記」不變。重開：使用者要求恢復閱讀資訊。
 
 **D-25 專科考試區英文版（/en/exam/**）先上線、醫師上線後審閱**(2026-12-07,使用者定案)
-考試區英文版由同一支 `_gen_exam.py` 產生到 `en/exam/`，翻譯以覆蓋檔 `data/exam/en/*.json` 保存（只存英文字串與中文原文雜湊 `_src`；答案、頁碼、結構仍以中文資料為準）。與 D-18 相同：讀者是住院醫師，譯文直接上線、醫師上線後審閱；翻譯忠於中文原文，不得改正內容、不補模型知識，原文疑似錯誤只列報告給醫師。術語用英文標準名詞、藥名用學名；民國年保留並附西元。中文改了而譯文未更新（雜湊不符）或尚未翻譯的題目，英文頁暫顯示中文並標「English translation pending」，不擋 CI；`python _exam_en.py report --list` 列出待譯。依 D-17：英文頁 canonical／og:url 指中文頁、不發 hreflang="en"、不進 sitemap；章節頁的重點整理尚未翻譯，英文章節頁只有考題並連回中文重點，該頁 noindex 直到該章重點翻完。考點總覽（/exam/concepts*）暫不翻譯，英文網址暫時轉到中文頁（vercel.json 302）。第一批：介面、考古題 750 題與詳解、模擬題 500 題、實物測驗重點卡／型態索引／比較表、時光機；Fitzpatrick 各章重點依考古題出題數由多到少、每批約 30 章（使用者 2026-12-07 定案）。英文考試頁不放「English translation of the Chinese study notes…」翻譯說明橫幅（使用者 2026-12-09 定案；回中文頁用頁首語言選單）。Codex review、遠端 CI 與正式交付流程照常適用。重開：使用者撤回此授權。
+考試區英文版由同一支 `_gen_exam.py` 產生到 `en/exam/`，翻譯以覆蓋檔 `data/exam/en/*.json` 保存（只存英文字串與中文原文雜湊 `_src`；答案、頁碼、結構仍以中文資料為準）。與 D-18 相同：讀者是住院醫師，譯文直接上線、醫師上線後審閱；翻譯忠於中文原文，不得改正內容、不補模型知識，原文疑似錯誤只列報告給醫師。術語用英文標準名詞、藥名用學名；民國年保留並附西元。中文改了而譯文未更新（雜湊不符）或尚未翻譯的題目，英文頁暫顯示中文並標「English translation pending」，不擋 CI；`python _exam_en.py report --list` 列出待譯。原依 D-17：英文頁 canonical／og:url 指中文頁、不發 hreflang="en"、不進 sitemap（2026-12-13 起改依 D-26 獨立收錄：canonical 自指、與中文頁互指 hreflang、進 sitemap）；章節頁的重點整理尚未翻譯，英文章節頁只有考題並連回中文重點，該頁 noindex 直到該章重點翻完。考點總覽（/exam/concepts*）暫不翻譯，英文網址暫時轉到中文頁（vercel.json 302）。第一批：介面、考古題 750 題與詳解、模擬題 500 題、實物測驗重點卡／型態索引／比較表、時光機；Fitzpatrick 各章重點依考古題出題數由多到少、每批約 30 章（使用者 2026-12-07 定案）。英文考試頁不放「English translation of the Chinese study notes…」翻譯說明橫幅（使用者 2026-12-09 定案；回中文頁用頁首語言選單）。Codex review、遠端 CI 與正式交付流程照常適用。重開：使用者撤回此授權。
 
 **D-22 一個疾病一篇總覽：同疾病的舊衛教文章併入總覽、舊網址 301 到段落**(2026-11-18,使用者定案)
 使用者希望每個疾病只有一篇完整的長文總覽（大綱導覽、圖文並茂、只用自繪圖解不放照片），讓讀者不必開多個網頁；研究類文章（最新研究）保持獨立並從總覽連過去。舊文章從 DN.ARTICLES 與首頁標籤移除、刪除頁面，zh／en 舊網址（含 .html）在 vercel.json 永久轉址到總覽對應段落，站內連結改指新段落。第一批：異位性皮膚炎（atopic-dermatitis-overview 沿用網址；併入 atopic-dermatitis-topical→#topical、atopic-dermatitis-systemic→#systemic、atopic-dermatitis-special-populations→#comorbidities、pediatric-eczema→#children）。第二批：乾癬（psoriasis-overview 沿用網址；併入 psoriasis-topical→#topical、psoriasis-systemic→#treatment（原文涵蓋照光、口服、生物製劑，故轉到治療階梯）、psoriasis-special-populations→#comorbidities、psoriasis-myths→#myths；PASI／NAPSI 計算器移到總覽，站內連結依原段落對到 #biologics、#dn-pasi 等）。第三批：痤瘡（新網址 acne-overview；只併入 acne-myths→#myths、isotretinoin-patient→#isotretinoin；acne-scar-treatment、isotretinoin-clinical、topical-acids 兩篇、spironolactone 研究保留獨立；GAGS／ASIS 計算器移到總覽；原本以 acne-myths 為範例頁的檢查與測試改用 acne-overview）。改寫的既有總覽保留首次發布日，另以 revised 欄位排序。第四批：口周皮膚炎（沿用 perioral-dermatitis-guide 網址改寫為總覽，無退役頁；首次發布日 2026-05-13 不變，revised 2026-11-20；中英頁改用相同段落錨點，原 en-* 錨點不再存在）。第五批：蕁麻疹（新網址 urticaria-overview；只併入 urticaria-myths→#myths；UAS7 計算器移到總覽，站內連結 #dn-uas7 保留、#uct 對到 #activity；舊頁的肥大細胞示意圖不搬，總覽用自繪圖；原本以 urticaria-myths 為範例頁的計算器測試改用 urticaria-overview）。第六批：手部濕疹（新網址 hand-eczema-overview；純新增、無退役頁，contact-dermatitis 保留獨立並連到總覽）。第七批：帶狀疱疹（新網址 herpes-zoster-overview；只併入 shingles-myths→#myths；DLQI 計算器移到總覽；舊頁的 dermatome-map 示意圖不搬，總覽用自繪圖，dermatome-map 仍供 mpox-care 使用，原本以 shingles-myths 為範例頁的圖解檢視測試改用 mpox-care）。第八批：病毒疣（新網址 warts-overview；只併入 warts-myths→#myths，舊錨點 m1–m6、m1-en–m6-en、tx、tx-en、longtail、end、end-en、refs 在新頁保留；DLQI 計算器移到總覽；舊頁的錯誤敘述〔Bleomycin 健保給付、清除率 50–70%、廠牌名稱等〕隨舊頁退役，不再出現在 ai/faq.json、llms-full.txt、搜尋索引與翻譯檔；舊頁在 blog-diagrams 的空對應移除）。轉址一律 statusCode 301。內容規則同 D-21。重開：使用者改回多篇架構。
@@ -120,7 +130,7 @@ EN 不進 llms-full 語料;llms.txt 明示 EN 非醫療決策依據。內容一�
 **D-14 FTU 用量表唯一正規位置 = topical-steroids-guide**(2026-06 路線圖定案)
 異膚等其他文章只放連結指過來,不重複表格(防 duplicate content 與版本漂移)。
 
-**D-17 /en 鏡像收斂指向 zh(不獨立索引)**(2026-07-04,使用者定案)
+**D-17 /en 鏡像收斂指向 zh(不獨立索引)**(2026-07-04,使用者定案)——**已由 D-26(2026-12-13)取代,以下僅留作歷史紀錄**
 GSC 證據:Google 一直爬 /en 但**不收錄**(thin machine-translation);且 en 頁 JSON-LD 早就指
 zh /blog、與其 canonical=/en 不一致(Codex 抓到)。決策:把 /en 當純翻譯,權重全部收斂到 zh。
 實作(改源頭):`_gen_en_pages` en 頁 canonical+og:url→zh、hreflang_cluster **不再發 hreflang="en"**(2026-07-07 併移除 scaffold `new-article.ps1`/`admin.html` 的 hreflang="en",杜絕新文章重新引入);

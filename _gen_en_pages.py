@@ -520,6 +520,44 @@ def to_en_path(path: str) -> str:
     return '/en' + path
 
 
+GLOBAL_ENTITY_FRAGMENTS = ('#physician', '#person', '#organization', '#website', '#logo')
+LD_BLOCK_RE = re.compile(r'(<script\b[^>]*application/ld\+json[^>]*>)([\s\S]*?)(</script\s*>)', re.I)
+
+
+def localize_page_urls(src: str, zh_canonical_path: str, en_canonical_path: str) -> str:
+    """DECISIONS D-26: the English page's own JSON-LD URLs name the English URL.
+
+    In every JSON-LD block, the zh page's URL (bare or with a page fragment such
+    as #webpage / #article) becomes the English URL, and BreadcrumbList items
+    that have an English mirror point into /en. Site-wide entities (/about#physician,
+    /#website, the site root as WebSite url ...) stay shared between languages,
+    like the zh-Hans mirror (_gen_hans_pages.rewrite_jsonld_urls).
+    """
+    zh_url = DOMAIN + zh_canonical_path
+    en_url = DOMAIN + en_canonical_path
+
+    def own_url(m: re.Match[str]) -> str:
+        frag = m.group(1) or ''
+        if frag in GLOBAL_ENTITY_FRAGMENTS:
+            return m.group(0)
+        return '"' + en_url + frag + '"'
+
+    def crumb(m: re.Match[str]) -> str:
+        route = m.group(2)[len(DOMAIN):] or '/'
+        if not (route == '/' or (local_html_exists(route) and en_mirror_exists(route))):
+            return m.group(0)
+        return m.group(1) + '"' + DOMAIN + to_en_path(route.rstrip('/') or '/') + '"'
+
+    def block(m: re.Match[str]) -> str:
+        body = m.group(2)
+        if zh_canonical_path != '/':
+            body = re.sub('"' + re.escape(zh_url) + r'(#[^"]*)?"', own_url, body)
+        body = re.sub(r'("item"\s*:\s*)"(' + re.escape(DOMAIN) + r'[^"#?]*)"', crumb, body)
+        return m.group(1) + body + m.group(3)
+
+    return LD_BLOCK_RE.sub(block, src)
+
+
 def rewrite_en_internal_links(src: str) -> str:
     """Keep English pages on the English mirror for local page links."""
 
@@ -829,22 +867,22 @@ def is_noindex(src: str) -> bool:
 
 
 def hreflang_cluster(zh_canonical_path: str, en_canonical_path: str | None) -> str:
-    # EN-consolidation (DECISIONS D-17): the /en mirror is a courtesy machine
-    # translation that Google was crawling but not indexing. We consolidate all
-    # ranking signal onto the ZH canonical (EN canonical -> zh, EN articles
-    # already noindex). So we no longer advertise `hreflang="en"` as an
-    # independent alternate — en_canonical_path is intentionally ignored.
-    # Emitting only the ZH self-references keeps x-default pointed at zh.
-    #
-    # DECISIONS D-24: the generated zh-Hans mirror (/zh-hans/, _gen_hans_pages)
-    # IS an independent alternate, so pages that have one also list it. The
-    # zh-Hans copy inherits this exact cluster, which keeps the annotations
-    # reciprocal. LANG_PREF_SCRIPT follows the cluster because it reads it.
+    # DECISIONS D-26 (2026-12-13, supersedes D-17): every language version is
+    # indexed on its own. The cluster lists each version that exists and is
+    # indexable -- zh-Hant (also x-default and zh-Hant-TW), the English mirror
+    # when the caller passes its path (callers pass None for a missing or
+    # noindex English page), and the generated zh-Hans mirror (D-24) -- and
+    # every version carries this same cluster, so the annotations stay
+    # reciprocal. The zh-Hans copy inherits the zh-Hant source's cluster;
+    # the exam generator (_gen_exam.py) calls this for /exam/** as well.
+    # LANG_PREF_SCRIPT follows the cluster because it reads it.
     links = [
         f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}{zh_canonical_path}" />',
         f'<link rel="alternate" hreflang="zh-Hant" href="{DOMAIN}{zh_canonical_path}" />',
         f'<link rel="alternate" hreflang="zh-Hant-TW" href="{DOMAIN}{zh_canonical_path}" />',
     ]
+    if en_canonical_path:
+        links.append(f'<link rel="alternate" hreflang="en" href="{DOMAIN}{en_canonical_path}" />')
     if has_hans_mirror(zh_canonical_path):
         links.append(f'<link rel="alternate" hreflang="zh-Hans" href="{DOMAIN}{hans_route_for(zh_canonical_path)}" />')
         links.append(LANG_PREF_SCRIPT)
@@ -858,7 +896,7 @@ def hreflang_cluster(zh_canonical_path: str, en_canonical_path: str | None) -> s
 # means they followed a link on purpose), and only to the alternate this page
 # declares. Crawlers carry no stored choice, so they are never redirected; no
 # user-agent or Accept-Language sniffing is involved. English is never an
-# automatic target (D-17 keeps /en a courtesy translation).
+# automatic target (D-24: English is only suggested, never switched to).
 LANG_PREF_SCRIPT = (
     "<script id=\"dn-lang-pref\">(function(){try{var c=localStorage.getItem('dn_lang_choice'),"
     "d=document.documentElement.lang,h=d==='zh-Hans'?'hans':/^zh/i.test(d)?'zh':'';"
@@ -1180,17 +1218,13 @@ def transform(src: str, zh_canonical_path: str, en_canonical_path: str, source_r
 
     s = re.sub(r'<html\s+lang="[^"]*"', '<html lang="en"', s, count=1)
 
-    # EN-consolidation (DECISIONS D-17): point the EN page's canonical + og:url
-    # at the ZH original so ranking signal consolidates onto the authoritative
-    # Chinese page. Cross-language canonical is a soft signal Google may ignore;
-    # most EN mirrors remain index,follow under the current D-17 policy. Only
-    # the explicit quality guards above set noindex. Canonical and JSON-LD
-    # (which already use /blog) remain internally consistent.
-    new_canonical = f'{DOMAIN}{zh_canonical_path}'
+    # DECISIONS D-26 (supersedes D-17): the English page is indexed on its own,
+    # so its canonical and og:url name the English URL itself. The page-level
+    # JSON-LD URLs follow (localize_page_urls below; _normalize_schema.py
+    # --include-en and _localize_en_jsonld.py keep them on the canonical).
+    new_canonical = f'{DOMAIN}{en_canonical_path}'
     # CODE_REVIEW — lambda replacement (not a raw f-string) so a backslash or
     # digit sequence in new_canonical can't be parsed as a regex backreference.
-    # Same guard the og:url replacement below and set_meta() already use; this
-    # was the last raw-f-string re.sub replacement in the module.
     s = re.sub(
         r'<link\s+rel="canonical"\s+href="[^"]*"\s*/?>',
         lambda m: f'<link rel="canonical" href="{new_canonical}" />',
@@ -1204,6 +1238,7 @@ def transform(src: str, zh_canonical_path: str, en_canonical_path: str, source_r
         count=1,
         flags=re.I,
     )
+    s = localize_page_urls(s, zh_canonical_path, en_canonical_path)
 
     s = replace_hreflang_cluster(s, None if is_noindex(s) else hreflang_cluster(zh_canonical_path, en_canonical_path))
 
@@ -1232,17 +1267,20 @@ def sync_source_hreflang(pairs: list[tuple[str, str, str]]) -> int:
     changed = 0
     for source_file, zh_canonical, en_canonical in pairs:
         en_file = os.path.join(ROOT, en_canonical.strip('/').replace('/', os.sep) + '.html')
-        if en_canonical == '/en':
-            en_file = os.path.join(ROOT, 'en', 'index.html')
+        if not os.path.exists(en_file):
+            # /en -> en/index.html, /en/blog -> en/blog/index.html
+            en_file = os.path.join(ROOT, en_canonical.strip('/').replace('/', os.sep), 'index.html')
         # CODE_REVIEW — use Path.read_text() context-manager equivalent
         # so file handle is released immediately. Previous open(...).read()
         # leaked handles on long runs (60+ articles per call).
         en_indexable = False
         if os.path.exists(en_file):
             en_indexable = not is_noindex(Path(en_file).read_text(encoding='utf-8'))
-        cluster = hreflang_cluster(zh_canonical, en_canonical if en_indexable else None)
         with open(source_file, 'r', encoding='utf-8') as fp:
             src = fp.read()
+        # A noindex source (unpublished draft) is no cluster member (D-26), so it
+        # carries no hreflang links, like its noindex English mirror.
+        cluster = None if is_noindex(src) else hreflang_cluster(zh_canonical, en_canonical if en_indexable else None)
         next_src = replace_hreflang_cluster(src, cluster)
         if next_src != src:
             with open(source_file, 'w', encoding='utf-8') as fp:

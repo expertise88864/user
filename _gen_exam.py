@@ -529,8 +529,9 @@ OG_CARDS: dict[str, dict] = {}  # card name -> text fields, filled by page()
 def page(shell, *, path, title, description, og_title, crumbs, jsonld_type, body, page_kind, toc="",
          mock_data=False, card: tuple[str, dict], noindex: bool = False) -> str:
     """One exam page. `path` and the crumb paths are always the zh-Hant paths;
-    the English build maps them with ep() and points canonical/og:url at the zh
-    page (D-17), reusing the zh page's dates and share card."""
+    the English build maps them with ep(); its canonical, og:url and JSON-LD url
+    name the English page itself (D-26), and it reuses the zh page's dates and
+    share card. main() adds the hreflang cluster once both builds exist."""
     head, mid, tail = shell
     crumb_items = [(T("首頁", "Home"), "/"), (T("專科考試", "Board Exam"), "/exam")] + crumbs
     if path == "/exam":
@@ -551,15 +552,15 @@ def page(shell, *, path, title, description, og_title, crumbs, jsonld_type, body
     body = with_updated(body, modified)
     jsonld = [
         {"@context": "https://schema.org", "@type": jsonld_type, "name": og_title,
-         # D-17: the English page's canonical, og:url and JSON-LD url all name the zh page.
-         "description": description, "url": DOMAIN + path, "inLanguage": T("zh-Hant-TW", "en"),
+         # D-26: canonical, og:url and JSON-LD url all name the page itself.
+         "description": description, "url": DOMAIN + ep(path), "inLanguage": T("zh-Hant-TW", "en"),
          "datePublished": published, "dateModified": modified,
          "image": {"@type": "ImageObject", "url": image, "width": 1200, "height": 630},
          "author": {"@type": "Person", "name": T("陳翊嘉 醫師", "Dr. Yi-Jia Chen")},
          "audience": {"@type": "Audience", "audienceType": T("皮膚科住院醫師", "Dermatology residents")}},
         breadcrumb(crumb_items),
     ]
-    out = set_head(head, title=title, description=description, path=path, og_title=og_title,
+    out = set_head(head, title=title, description=description, path=ep(path), og_title=og_title,
                    jsonld=jsonld, image=image)
     if is_en():
         out, mid, tail = en_shell(out, mid, tail, noindex=noindex)
@@ -4042,6 +4043,39 @@ def preview_css() -> str:
     return PREVIEW_BASE + match.group(1)
 
 
+CANONICAL_TAG_RE = re.compile(r'<link rel="canonical" href="[^"]*" />')
+
+
+def add_hreflang(files: dict[str, str], en_files: dict[str, str]) -> None:
+    """DECISIONS D-26: reciprocal hreflang on every exam page that has an English page.
+
+    Both versions of a page carry the same cluster (zh-Hant / zh-Hant-TW /
+    x-default = the zh page, en = the English page); an English page that is
+    noindex (chapter notes still pending) is left out of it and gets none
+    itself. Pages without an English version (the 考點 pages) carry no cluster.
+    The cluster goes right after the canonical link."""
+    from _gen_en_pages import hreflang_cluster, is_noindex
+
+    for name, zh_html in files.items():
+        if not name.endswith(".html") or name not in en_files:
+            continue
+        zh_route = "/exam" if name == "index.html" else "/exam/" + name[:-len(".html")]
+        en_html = en_files[name]
+        en_ok = not is_noindex(en_html)
+        cluster = hreflang_cluster(zh_route, ep_en(zh_route) if en_ok else None)
+        pages = [(files, name, zh_html)] + ([(en_files, name, en_html)] if en_ok else [])
+        for target, key, html in pages:
+            out, n = CANONICAL_TAG_RE.subn(lambda m: m.group(0) + "\n" + cluster, html, count=1)
+            if n != 1:
+                raise SystemExit(f"exam page {key} has no canonical link")
+            target[key] = out
+
+
+def ep_en(path: str) -> str:
+    """The English URL of a zh exam path (ep() for the English build)."""
+    return "/en" + path
+
+
 def main(argv: list[str] | None = None) -> int:
     import argparse
 
@@ -4061,6 +4095,7 @@ def main(argv: list[str] | None = None) -> int:
         en_files = build(args.content_date)
     finally:
         LANG[0] = "zh"
+    add_hreflang(files, en_files)
     stale = []
     # The date ledger and the share card text are written with the pages. Under
     # --check a page whose content changed without regeneration shows up here

@@ -24,7 +24,7 @@
 1. 從元素的 `data-en` 屬性取代 inner HTML
 2. 或者整段以 `<div id="proseEn">` 並排區塊取代 `<div id="proseZh">`
 
-**推薦做法（也是 POD 文章用的方式）：proseEn 並排區塊**，保留完整對照內容，方便生成英文鏡像；英文索引策略維持 D-17：
+**推薦做法（也是 POD 文章用的方式）：proseEn 並排區塊**，保留完整對照內容，方便生成英文鏡像；英文頁依 D-26 獨立收錄：
 
 ```html
 <article ...>
@@ -107,7 +107,7 @@ powershell -ExecutionPolicy Bypass -File new-article.ps1
 python _run_quality.py build
 ```
 
-這會依正式順序生成英文鏡像、schema、feeds、搜尋索引及 runtime bundles，並執行完整品質檢查。英文 canonical 依 D-17 維持指向中文版本。GitHub Actions 只核對生成物是否一致，不會自動提交缺少的生成物；所有此次需要交付的來源與生成檔都必須先在本機完成。
+這會依正式順序生成英文鏡像、schema、feeds、搜尋索引及 runtime bundles，並執行完整品質檢查。英文頁依 D-26 的 canonical 指向自己、與中文及簡體頁互指 hreflang，並列入 sitemap。GitHub Actions 只核對生成物是否一致，不會自動提交缺少的生成物；所有此次需要交付的來源與生成檔都必須先在本機完成。
 
 ### Step 6：核對本機檢查與獨立審查
 

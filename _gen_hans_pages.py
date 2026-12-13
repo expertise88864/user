@@ -11,7 +11,7 @@ DECISIONS D-24 (owner's choice 2026-12-07):
     data/zh-hans/terms.json. See _hans_core.mjs.
   * The mirror is independently indexable: self canonical, hreflang
     zh-Hant / zh-Hant-TW / zh-Hans / x-default (x-default stays zh-Hant), and
-    sitemap entries (_gen_feeds.py). /en keeps D-17 unchanged.
+    sitemap entries (_gen_feeds.py). /en is indexed the same way (D-26).
   * Every page carries a notice that the content follows Taiwan's medical
     context, NHI rules and drug approvals.
 

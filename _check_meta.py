@@ -221,21 +221,12 @@ def check_html(canonical_host: str | None, fast: bool = False):
                         err(rel, f'og:image references missing file: /assets/og/{fn}')
 
     # 10. duplicate canonical
-    # CODE_REVIEW TD-09 — an EN mirror pointing at its ZH original is DECISION
-    # D-17, not a duplicate: /en is a translation whose ranking signal is
-    # deliberately consolidated onto the Chinese page. _check_metadata_uniqueness
-    # already exempts exactly this pair and says so. Here it produced 62 standing
-    # warnings on every full sweep — noise for something the repo chose on
-    # purpose, which is how a reader learns to skim past real findings.
+    # DECISIONS D-26 (2026-12-13) retired D-17's EN->ZH consolidation: every
+    # language version canonicals to itself, so no pair is exempt any more
+    # (_check_metadata_uniqueness.py fails the build on the same condition).
     for url, paths in canonicals_seen.items():
         if len(paths) <= 1:
             continue
-        en_mirrors = [p for p in paths if p.startswith('en/')]
-        zh_originals = [p for p in paths if not p.startswith('en/')]
-        if len(zh_originals) == 1 and en_mirrors and all(
-            p[len('en/'):] == zh_originals[0] for p in en_mirrors
-        ):
-            continue  # D-17 EN→ZH consolidation
         warn('canonical', f'duplicate canonical "{url}" used by {len(paths)} pages: {paths[:3]}')
 
 

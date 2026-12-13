@@ -284,16 +284,29 @@ class PagesTest(unittest.TestCase):
         zh = {p.name for p in (ROOT / "exam").glob("*.html") if not p.name.startswith("concepts")}
         self.assertEqual(zh, {p.name for p in EN.glob("*.html")})
 
-    def test_english_pages_point_at_the_zh_page(self):
+    def test_english_pages_are_indexed_on_their_own(self):
+        # D-26 (supersedes D-17): self canonical, and the zh and English pages
+        # carry the same reciprocal hreflang cluster (no cluster while noindex).
         units = _exam_en.units()
         notes = {int(u.split("-")[1]) for u in units if u.startswith("notes/")}
+        alt = re.compile(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)" />')
         for page in sorted(EN.glob("*.html")):
             html = page.read_text(encoding="utf-8")
             zh_path = "/exam" if page.stem == "index" else f"/exam/{page.stem}"
+            zh_html = (ROOT / "exam" / page.name).read_text(encoding="utf-8")
             with self.subTest(page=page.name):
                 self.assertIn('<html lang="en"', html)
-                self.assertIn(f'<link rel="canonical" href="{DOMAIN}{zh_path}" />', html)
-                self.assertNotIn('hreflang="en"', html)
+                self.assertIn(f'<link rel="canonical" href="{DOMAIN}/en{zh_path}" />', html)
+                self.assertIn(f'<meta property="og:url" content="{DOMAIN}/en{zh_path}" />', html)
+                self.assertIn(f'<link rel="canonical" href="{DOMAIN}{zh_path}" />', zh_html)
+                cluster = {"x-default": DOMAIN + zh_path, "zh-Hant": DOMAIN + zh_path,
+                           "zh-Hant-TW": DOMAIN + zh_path, "en": f"{DOMAIN}/en{zh_path}"}
+                if 'content="noindex' in html:
+                    self.assertEqual(alt.findall(html), [])
+                    self.assertNotIn('hreflang="en"', zh_html)
+                else:
+                    self.assertEqual(dict(alt.findall(html)), cluster)
+                    self.assertEqual(dict(alt.findall(zh_html)), cluster)
                 # No translation-notice banner on the English exam pages (user 2026-12-09).
                 self.assertNotIn('id="dn-en-banner', html)
                 self.assertNotIn('not yet reviewed by the author', html)

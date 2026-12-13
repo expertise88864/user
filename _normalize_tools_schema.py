@@ -110,11 +110,10 @@ TOOL_TO_DISEASE = {
 
 def build_app(tool: dict, lang: str) -> dict:
     inLang = "en" if lang == "en" else "zh-Hant-TW"
-    # EN-consolidation (DECISIONS D-17): EN /tools canonicals to the ZH /tools,
-    # so its WebApplication @id + url must reference the ZH canonical (not /en).
-    # inLanguage stays "en" (the tool UI is English) — only the URLs consolidate.
-    canonical_path = re.sub(r'^/en/', '/', tool["url"])
-    abs_url = CANONICAL_HOST + canonical_path
+    # DECISIONS D-26 (supersedes D-17): /en/tools is indexed on its own, so the
+    # WebApplication url is the tool's address in the page's language. The @id
+    # stays /tools#tool-<id>: one calculator entity shared by every language.
+    abs_url = CANONICAL_HOST + tool["url"]
     app: dict = {
         "@type": "WebApplication",
         "@id": CANONICAL_HOST + "/tools#tool-" + tool["id"],

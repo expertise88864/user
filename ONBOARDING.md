@@ -14,7 +14,7 @@
 
 靜態 HTML 由 Python／Node 管線產生英文鏡像、搜尋、schema、feeds、runtime 與其他生成物。後台含 Word 式編輯、雲端文章與設定草稿、版本綁定作者申請及發布狀態觀察，相關 API 位於 `api/admin/`。
 
-中文是權威來源，英文索引政策保留 DECISIONS D-17。文章與檔案數、SW 版本和效能門檻應讀取目前來源，不沿用舊 session 的計數。改生成物須修改相應來源並依管線重建。
+中文是權威來源；英文與簡體版本依 DECISIONS D-26 各自獨立收錄（D-17 已取代）。文章與檔案數、SW 版本和效能門檻應讀取目前來源，不沿用舊 session 的計數。改生成物須修改相應來源並依管線重建。
 
 作者操作見 [AUTHOR_WORKFLOW.md](AUTHOR_WORKFLOW.md)，管線見 [PIPELINE.md](PIPELINE.md)。特殊 SVG／互動區塊保留原稿，Word 系統剪貼簿與手機實機試作須與自動化證據分列。
 

@@ -401,103 +401,118 @@ def check_llms_full_clean() -> None:
         print(f"[OK] llms-full.txt has no raw attribute leakage")
 
 
-# ─── 11. Hreflang reciprocity — every cross-link must round-trip ─────
-def check_hreflang_reciprocity() -> None:
-    """CODE_REVIEW: every ZH article that advertises `hreflang="en"`
-    pointing at /en/blog/<slug> must have the EN counterpart on disk
-    AND that EN page must back-link with `hreflang="zh-Hant"` to the
-    ZH canonical. Google flags one-way hreflang clusters as broken
-    and quietly drops them from the language alternate index.
+# ─── 11. Language versions: self canonical + one reciprocal hreflang cluster ──
+HREFLANG_RE = re.compile(r'<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"', re.I)
+CANONICAL_RE = re.compile(r'<link\s+rel="canonical"\s+href="([^"]+)"', re.I)
+NOINDEX_RE = re.compile(r'<meta[^>]+name="robots"[^>]+content="[^"]*noindex', re.I)
+
+
+def _file_for_url(url: str) -> Path | None:
+    if not url.startswith(DOMAIN + "/"):
+        return None
+    route = url[len(DOMAIN):].split("#", 1)[0].split("?", 1)[0].rstrip("/")
+    if not route:
+        return ROOT / "index.html"
+    rel = route.lstrip("/")
+    for candidate in (ROOT / (rel + ".html"), ROOT / rel / "index.html"):
+        if candidate.exists():
+            return candidate
+    return None
+
+
+def _url_for_file(fp: Path) -> str:
+    rel = fp.relative_to(ROOT).as_posix()
+    if rel == "index.html":
+        return DOMAIN + "/"
+    if rel.endswith("/index.html"):
+        return DOMAIN + "/" + rel[:-len("/index.html")]
+    return DOMAIN + "/" + rel[:-len(".html")]
+
+
+def check_hreflang_clusters() -> None:
+    """DECISIONS D-26 (supersedes D-17): every language version is indexed on
+    its own. Google drops one-way or inconsistent hreflang annotations, so:
+
+    * an indexable page under en/ or zh-hans/ has a self-referencing canonical;
+    * every page that carries hreflang links is itself in its cluster;
+    * every member of a cluster exists, is indexable, canonicals to the URL the
+      cluster names, and carries the identical cluster (reciprocity);
+    * x-default names the zh-Hant (or zh-Hant-TW) page;
+    * every indexable en/ and zh-hans/ page is a member of some cluster.
     """
-    zh_dir = ROOT / "blog"
-    en_dir = ROOT / "en" / "blog"
-    if not (zh_dir.exists() and en_dir.exists()):
-        return
+    pages = 0
     bad = 0
-    pairs_checked = 0
-    for zh_fp in sorted(zh_dir.glob("*.html")):
-        if zh_fp.name in {"index.html", "topics.html"}:
+    members_seen: set[str] = set()
+    for fp in sorted(ROOT.rglob("*.html")):
+        parts = fp.relative_to(ROOT).parts
+        if parts[0] in LOCAL_AUDIT_DIRS or parts[0] in {".git", "node_modules", "pagefind", "admin"}:
             continue
-        zh_src = zh_fp.read_text(encoding="utf-8", errors="replace")
-        # Look for the EN hreflang advertisement
-        en_link_m = re.search(
-            r'<link\s+rel="alternate"\s+hreflang="en"\s+href="([^"]+)"',
-            zh_src, re.I)
-        if not en_link_m:
-            continue  # this article doesn't claim an EN mirror — fine
-        en_url = en_link_m.group(1)
-        # Resolve EN URL → local file
-        if not en_url.startswith(f"{DOMAIN}/en/blog/"):
-            err(zh_fp.relative_to(ROOT).as_posix(),
-                f"hreflang en points outside /en/blog/: {en_url}")
+        if fp.name == "admin.html":
+            continue  # the editor's article scaffold, not a published page
+        src = fp.read_text(encoding="utf-8", errors="replace")
+        rel = fp.relative_to(ROOT).as_posix()
+        own = _url_for_file(fp)
+        noindex = bool(NOINDEX_RE.search(src))
+        canon_m = CANONICAL_RE.search(src)
+        canon = canon_m.group(1) if canon_m else ""
+        if not noindex and parts[0] in {"en", "zh-hans"} and canon != own:
+            err(rel, f"translated page must canonical to itself ({own}), found {canon or 'none'}")
+            bad += 1
+        cluster = sorted(set(HREFLANG_RE.findall(src)))
+        if not cluster:
+            if not noindex and parts[0] in {"en", "zh-hans"}:
+                err(rel, "indexable translated page has no hreflang cluster")
+                bad += 1
+            continue
+        if noindex:
+            err(rel, "noindex page carries an hreflang cluster")
             bad += 1
             continue
-        en_slug = en_url[len(f"{DOMAIN}/en/blog/"):].rstrip("/")
-        en_fp = en_dir / f"{en_slug}.html"
-        if not en_fp.exists():
-            err(zh_fp.relative_to(ROOT).as_posix(),
-                f"hreflang en points at {en_url} but file missing on disk")
+        pages += 1
+        hrefs = {href for _lang, href in cluster}
+        langs = [lang for lang, _href in cluster]
+        if len(langs) != len(set(langs)):
+            err(rel, f"hreflang cluster repeats a language: {langs}")
             bad += 1
-            continue
-        en_src = en_fp.read_text(encoding="utf-8", errors="replace")
-        # EN must back-link
-        zh_back = re.search(
-            r'<link\s+rel="alternate"\s+hreflang="zh(?:-Hant(?:-TW)?)?"\s+href="([^"]+)"',
-            en_src, re.I)
-        if not zh_back:
-            err(en_fp.relative_to(ROOT).as_posix(),
-                f"missing back-link hreflang=zh-* to ZH source "
-                f"{zh_fp.relative_to(ROOT).as_posix()}")
+        if canon not in hrefs:
+            err(rel, f"hreflang cluster does not include the page's canonical ({canon})")
             bad += 1
+        x_default = dict(cluster).get("x-default")
+        if x_default != (dict(cluster).get("zh-Hant") or dict(cluster).get("zh-Hant-TW")):
+            err(rel, f"x-default must name the zh-Hant page ({x_default})")
+            bad += 1
+        for lang, href in cluster:
+            target = _file_for_url(href)
+            if target is None:
+                err(rel, f"hreflang {lang} target has no local page: {href}")
+                bad += 1
+                continue
+            if target == fp:
+                members_seen.add(target.relative_to(ROOT).as_posix())
+                continue
+            tsrc = target.read_text(encoding="utf-8", errors="replace")
+            trel = target.relative_to(ROOT).as_posix()
+            if NOINDEX_RE.search(tsrc):
+                err(rel, f"hreflang {lang} advertises noindex page {trel}")
+                bad += 1
+                continue
+            tcanon = CANONICAL_RE.search(tsrc)
+            if not tcanon or tcanon.group(1) != href:
+                err(rel, f"hreflang {lang} target {trel} canonicals elsewhere "
+                         f"({tcanon.group(1) if tcanon else 'none'})")
+                bad += 1
+            if sorted(set(HREFLANG_RE.findall(tsrc))) != cluster:
+                err(rel, f"hreflang {lang} target {trel} carries a different cluster (not reciprocal)")
+                bad += 1
+            members_seen.add(trel)
+    for fp in sorted(list((ROOT / "en").rglob("*.html")) + list((ROOT / "zh-hans").rglob("*.html"))):
+        trel = fp.relative_to(ROOT).as_posix()
+        if trel in members_seen or NOINDEX_RE.search(fp.read_text(encoding="utf-8", errors="replace")):
             continue
-        pairs_checked += 1
+        err(trel, "indexable translated page is not in its original's hreflang cluster")
+        bad += 1
     if bad == 0:
-        print(f"[OK] hreflang reciprocity verified on {pairs_checked} ZH→EN pairs")
-
-
-# ─── 11b. hreflang must not point to a noindex page ──────────────────
-def check_hreflang_targets_indexable() -> None:
-    """SEO_AUDIT A4 (CI codification): if a ZH page advertises
-    hreflang="en" pointing at /en/blog/<slug>, the EN file must
-    NOT be noindex. Google's hreflang docs say noindex pages
-    should not be part of an alternate cluster — including them
-    causes Google to silently drop the cluster.
-
-    This guard catches the regression mode where a ZH article gets
-    a stale hreflang en link to a noindex EN counterpart.
-    """
-    zh_dir = ROOT / "blog"
-    en_dir = ROOT / "en" / "blog"
-    if not (zh_dir.exists() and en_dir.exists()):
-        return
-    bad = 0
-    for zh_fp in sorted(zh_dir.glob("*.html")):
-        if zh_fp.name in {"index.html", "topics.html"}:
-            continue
-        zh_src = zh_fp.read_text(encoding="utf-8", errors="replace")
-        en_link_m = re.search(
-            r'<link\s+rel="alternate"\s+hreflang="en"\s+href="([^"]+)"',
-            zh_src, re.I)
-        if not en_link_m:
-            continue  # no advertised cluster, fine
-        en_url = en_link_m.group(1)
-        if not en_url.startswith(f"{DOMAIN}/en/blog/"):
-            continue
-        en_slug = en_url[len(f"{DOMAIN}/en/blog/"):].rstrip("/")
-        en_fp = en_dir / f"{en_slug}.html"
-        if not en_fp.exists():
-            continue  # caught by check_hreflang_reciprocity
-        en_src = en_fp.read_text(encoding="utf-8", errors="replace")
-        if re.search(r'<meta[^>]+name="robots"[^>]+content="[^"]*noindex',
-                     en_src, re.I):
-            err(zh_fp.relative_to(ROOT).as_posix(),
-                f"hreflang en advertises noindex page: {en_url} — "
-                f"Google will drop the alternate cluster. Either make "
-                f"the EN page indexable OR remove the hreflang en line "
-                f"from the ZH source.")
-            bad += 1
-    if bad == 0:
-        print(f"[OK] no hreflang en pointing to noindex EN pages")
+        print(f"[OK] hreflang clusters self-consistent and reciprocal on {pages} pages")
 
 
 # ─── 12. Mojibake detector — no literal '????' bleed in data-* attrs ──
@@ -1477,8 +1492,7 @@ def main() -> int:
     check_no_duplicate_medical_webpage()
     check_speakable_selectors_resolve()
     check_llms_full_clean()
-    check_hreflang_reciprocity()
-    check_hreflang_targets_indexable()
+    check_hreflang_clusters()
     check_no_mojibake_in_data_attrs()
     check_drug_schema_present()
     check_citations_block_present()

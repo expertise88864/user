@@ -842,10 +842,10 @@ class MetadataPublicScopeTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root=Path(self.temp.name)
 
-    def page(self,name,title='Authored page',description='Original public summary',noindex=False):
+    def page(self,name,title='Authored page',description='Original public summary',noindex=False,url='https://example.test/guide'):
         source=('<html><head><title>'+title+'</title><meta name="description" content="'+description+'">'
                 '<meta property="og:title" content="'+title+'"><meta property="og:description" content="'+description+'">'
-                '<meta property="og:url" content="https://example.test/guide"><link rel="canonical" href="https://example.test/guide">'
+                '<meta property="og:url" content="'+url+'"><link rel="canonical" href="'+url+'">'
                 + ('<meta name="robots" content="noindex">' if noindex else '') + '</head><body>Fixture</body></html>')
         p=self.root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(source,encoding='utf8')
 
@@ -879,11 +879,17 @@ class MetadataPublicScopeTests(unittest.TestCase):
                 self.assertIn(name,output)
                 (self.root/name).unlink()
 
-    def test_english_canonical_exception_retains_english_metadata_checks(self):
+    def test_english_pages_need_their_own_canonical_and_metadata(self):
+        # DECISIONS D-26 (supersedes D-17): /en is indexed on its own, so an English
+        # page sharing its zh original's canonical / og:url is a duplicate again.
         self.page('index.html',title='中文頁面',description='中文摘要')
         self.page('en/index.html',title='English page',description='English summary')
+        code,output=self.result();self.assertEqual(code,1)
+        self.assertIn('duplicate canonical "https://example.test/guide"',output)
+        self.assertIn('duplicate og:url "https://example.test/guide"',output)
+        self.page('en/index.html',title='English page',description='English summary',url='https://example.test/en/guide')
         self.assertEqual(self.result()[0],0)
-        self.page('en/another.html',title='English page',description='English summary')
+        self.page('en/another.html',title='English page',description='English summary',url='https://example.test/en/other')
         code,output=self.result();self.assertEqual(code,1)
         self.assertIn('duplicate title on 2 indexable pages',output)
         self.assertIn('duplicate description on 2 indexable pages',output)

@@ -236,11 +236,14 @@ class FragmentTests(unittest.TestCase):
         result = mentions.derive_mentions('先，後', index, '', max_mentions=1)
         self.assertEqual(result[0]['@id'], '#term-earlier')
 
-    def test_english_tool_schema_keeps_calculator_fragment_on_canonical_url(self):
+    def test_english_tool_schema_keeps_calculator_fragment_on_english_url(self):
+        # DECISIONS D-26: /en is indexed on its own, so the English tool's url stays
+        # on the English article (with its calculator fragment); the @id is shared.
         source = '<article class="tool-block" id="scorad"><h2>SCORAD</h2><a href="/en/blog/atopic-dermatitis-overview#dn-scorad">Open</a></article>'
         tool = tools_schema.parse_tools(source)[0]
         app = tools_schema.build_app(tool, 'en')
-        self.assertEqual(app['url'], 'https://chendermatologist.com/blog/atopic-dermatitis-overview#dn-scorad')
+        self.assertEqual(app['url'], 'https://chendermatologist.com/en/blog/atopic-dermatitis-overview#dn-scorad')
+        self.assertEqual(app['@id'], 'https://chendermatologist.com/tools#tool-scorad')
         self.assertEqual(app['inLanguage'], 'en')
 
     def check(self, href):

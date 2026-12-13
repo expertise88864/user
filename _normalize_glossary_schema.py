@@ -158,9 +158,9 @@ def build_terms(cards: list[str], lang: str, slugs: list[str] | None = None) -> 
 
     `lang` is 'zh' or 'en' — controls which fields become `name` vs
     `alternateName` and the localized inDefinedTermSet URL."""
-    # EN-consolidation (DECISIONS D-17): EN glossary canonicals to ZH /glossary,
-    # so its DefinedTermSet @id/url must reference /glossary (not /en/glossary)
-    # to stay consistent with the canonical.
+    # The DefinedTermSet and DefinedTerm @ids are entity identities shared by
+    # every language version of /glossary (_check_bilingual_attrs.py), so they
+    # stay on /glossary even on /en/glossary.
     set_url = CANONICAL_HOST + "/glossary"
     set_id = set_url + "#termset"
 
@@ -200,21 +200,16 @@ def build_terms(cards: list[str], lang: str, slugs: list[str] | None = None) -> 
             # Schema.org: termCode is the category/subject label
             term["termCode"] = cat
         if link:
-            # EN-consolidation (DECISIONS D-17): the EN glossary's DefinedTerm
-            # url points at the article that defines the term. The visible card
-            # link stays /en/... (D-08, users browse EN), but the structured-data
-            # url must reference the ZH canonical, so strip the /en prefix here.
-            if lang == "en" and link.startswith("/en/"):
-                link = link[3:]  # /en/blog/x#a -> /blog/x#a
+            # DECISIONS D-26 (supersedes D-17): the url is the article that
+            # defines the term, in the page's own language: /en/glossary keeps
+            # the card's /en/... link, which is indexed on its own.
             term["url"] = link if link.startswith('http') else CANONICAL_HOST + link
         terms.append(term)
     return terms
 
 
 def build_termset(terms: list[dict], lang: str) -> dict:
-    # EN-consolidation (DECISIONS D-17): EN glossary canonicals to ZH /glossary,
-    # so its DefinedTermSet @id/url must reference /glossary (not /en/glossary)
-    # to stay consistent with the canonical.
+    # Shared entity identity across language versions (see build_terms).
     set_url = CANONICAL_HOST + "/glossary"
     set_id = set_url + "#termset"
     # CODE_REVIEW TD-59 — count derived from the cards actually parsed.

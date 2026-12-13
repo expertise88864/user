@@ -149,6 +149,19 @@ def main() -> int:
                     rel = target.relative_to(ROOT).as_posix()
                     errors.append(f"{loc}: hreflang {lang} target is noindex ({rel})")
 
+    # DECISIONS D-26: translated pages are indexed on their own, so every
+    # indexable page under en/ and zh-hans/ must be listed.
+    listed = set(page_locs)
+    for tree_dir in ("en", "zh-hans"):
+        for path in sorted((ROOT / tree_dir).rglob("*.html")):
+            src = path.read_text(encoding="utf-8")
+            if is_noindex(src):
+                continue
+            canonical = canonical_of(src)
+            if canonical not in listed:
+                rel = path.relative_to(ROOT).as_posix()
+                errors.append(f"{rel}: indexable translated page missing from sitemap ({canonical or 'no canonical'})")
+
     duplicates = sorted({url for url in page_locs if page_locs.count(url) > 1})
     for url in duplicates:
         errors.append(f"{url}: duplicate sitemap <loc>")
