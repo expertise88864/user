@@ -299,8 +299,40 @@ function countPreviewRequests(context, base, counter) {
   context.on('requestfailed', request => { if (own(request)) counter.browser++; });
 }
 
+// The header search's full text is Pagefind, a WebAssembly engine, so it must run under the
+// deployment's own CSP: a query found only in a page body (not in any title or heading index)
+// must come back from the real Pagefind index of that page's language.
+const FULL_TEXT_QUERIES = [
+  ['/en', 'neuroendocrine skin cancer', /^\/en\/exam\/fitz-113(?:\.html)?$/],
+  ['/', 'Merkel cell carcinoma', /^\/exam\/fitz-113(?:\.html)?$/],
+];
+
+async function checkFullTextSearch(contexts, base, secret) {
+  const context = await contexts.newContext({ viewport: { width: 1440, height: 900 } });
+  try {
+    await authenticatePreview(context, base, secret);
+    for (const [route, query, expected] of FULL_TEXT_QUERIES) {
+      const page = await context.newPage();
+      try {
+        await page.goto(new URL(route, base).href, { waitUntil: 'load' });
+        const result = await page.evaluate(async q => {
+          try {
+            const pagefind = await import('/pagefind/pagefind.js');
+            const found = await pagefind.search(q);
+            const data = await Promise.all(found.results.slice(0, 20).map(r => r.data()));
+            return { urls: data.map(d => String(d.url || '').split('#')[0]) };
+          } catch (error) { return { error: String(error && error.message || error) }; }
+        }, query);
+        assert.equal(result.error, undefined, route + ': Pagefind must run under the deployed CSP: ' + result.error);
+        assert.ok(result.urls.some(url => expected.test(url)),
+          route + ': full-text search for "' + query + '" must find ' + expected + ', got ' + result.urls.join(', '));
+      } finally { await page.close(); }
+    }
+  } finally { await context.close(); }
+}
+
 module.exports = { previewHeaders, checkHubStatus, authenticatePreview, checkStaticHome, checkDeployedFiles,
-  vercelDeployment, readCensus, compareCensus, expectedCensus, cdnSample };
+  vercelDeployment, readCensus, compareCensus, expectedCensus, cdnSample, checkFullTextSearch };
 
 if (require.main === module) (async () => {
   const { chromium } = require('playwright');
@@ -336,6 +368,8 @@ if (require.main === module) (async () => {
         ' internal files; CDN sample ' + files.cdnRequests + ' requests, ' + files.adminBasicAuth +
         ' admin files behind Basic Auth');
     } finally { await filesContext.close(); }
+    await checkFullTextSearch(contexts, base, secret);
+    console.log('Full-text search (Pagefind) runs under the deployed CSP: ' + FULL_TEXT_QUERIES.length + ' queries');
     for (const width of [390, 800, 1440]) {
       // Every width starts from fresh contexts: no cookies, caches or service worker carry over.
       await checkStaticHome(contexts, base, secret, width);

@@ -175,6 +175,12 @@ def check_inline_script_hashes(errors: list[str], config: dict) -> None:
 
     for source, csp in csps:
         directives = parse_csp(csp)
+        script_src = directives.get("script-src", [])
+        if "'unsafe-eval'" in script_src:
+            errors.append(f"vercel.json: {source} script-src must not allow 'unsafe-eval'")
+        # Only the public pages run Pagefind; the admin CSP keeps WebAssembly blocked.
+        if source != "/(.*)" and "'wasm-unsafe-eval'" in script_src:
+            errors.append(f"vercel.json: {source} script-src should not allow 'wasm-unsafe-eval'")
         if "'unsafe-inline'" in directives.get("script-src", []):
             errors.append(
                 f"vercel.json: {source} script-src still allows 'unsafe-inline' — "
@@ -434,6 +440,10 @@ def main() -> int:
         required_sources = {
             "script-src": [
                 "'self'",
+                # Pagefind (header site search) compiles its WebAssembly search engine;
+                # Chromium refuses WebAssembly.instantiate under a CSP without this.
+                # It allows WebAssembly compilation only, not eval() of JavaScript.
+                "'wasm-unsafe-eval'",
                 "https://www.googletagmanager.com",
                 "https://pagead2.googlesyndication.com",
                 "https://www.clarity.ms",
@@ -488,6 +498,8 @@ def main() -> int:
         ):
             forbid_csp_source(errors, directives, "connect-src", admin_only)
         forbid_csp_source(errors, directives, "script-src", "https://fonts.googleapis.com")
+        # 'wasm-unsafe-eval' is the narrow WebAssembly permission; JavaScript eval stays blocked.
+        forbid_csp_source(errors, directives, "script-src", "'unsafe-eval'")
         # CODE_REVIEW TD-61 — unpkg was allowed for the CDN option of web-vitals.
         # OPEN_SOURCE_INTEGRATIONS.md offered "import from unpkg OR self-host the
         # iife build (recommended for CSP + offline reliability)" and the repo

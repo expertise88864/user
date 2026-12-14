@@ -62,6 +62,26 @@ class CspSourceScopeTests(unittest.TestCase):
             self.write(name, f"<script>window.other = {i};</script>")
         self.assertEqual(set(generator.collect_hashes()[0]), set(self.public + included))
 
+    def test_only_the_public_csp_may_compile_webassembly(self):
+        # Pagefind needs 'wasm-unsafe-eval' on public pages; eval() stays blocked
+        # everywhere and the admin rules keep WebAssembly blocked too.
+        config = self.config()
+        public = config["headers"][0]["headers"][0]
+        public["value"] = public["value"].replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'")
+        errors = []
+        checker.check_inline_script_hashes(errors, config)
+        self.assertEqual(errors, [])
+        public["value"] = public["value"].replace("'wasm-unsafe-eval'", "'unsafe-eval'")
+        errors = []
+        checker.check_inline_script_hashes(errors, config)
+        self.assertTrue(any("'unsafe-eval'" in e for e in errors), errors)
+        public["value"] = public["value"].replace("'unsafe-eval'", "'wasm-unsafe-eval'")
+        config["headers"].append({"source": "/admin.html", "headers": [{
+            "key": "Content-Security-Policy", "value": public["value"]}]})
+        errors = []
+        checker.check_inline_script_hashes(errors, config)
+        self.assertTrue(any("/admin.html script-src should not allow 'wasm-unsafe-eval'" in e for e in errors), errors)
+
     def test_checker_still_rejects_a_missing_public_script_hash(self):
         config = self.config()
         self.add_reports()
