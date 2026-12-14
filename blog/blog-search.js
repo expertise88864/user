@@ -195,6 +195,10 @@
       }).slice(0, 2).map(function (s) { return { url: cleanUrl(s.url), title: s.title }; });
       var row = byKey[key];
       if (row) {
+        // The Korean page's own URL wins over the catalog's zh one (Korean
+        // exam pages have no ko-runtime.js to rewrite the link).
+        var own = cleanUrl(d.url).split('#')[0];
+        if (/^\/ko\//.test(own) && !/^\/ko\//.test(row.url)) row.url = own;
         if (!row.excerpt) row.excerpt = d.excerpt;
         if (!row.subs.length) row.subs = subs;
         return;

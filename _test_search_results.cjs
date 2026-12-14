@@ -154,6 +154,7 @@ test('a published Korean page and its catalog entry are one result (D-29)', asyn
   x.run('nhi');
   for (let i = 0; i < 10; i += 1) await tick();
   const urls = x.S.matches.map(m => m.url);
-  assert.equal(urls.filter(u => /nhi-derm-drugs/.test(u)).length, 1, JSON.stringify(urls));
+  assert.equal(JSON.stringify(urls.filter(u => /nhi-derm-drugs/.test(u))), '["/ko/blog/nhi-derm-drugs"]', JSON.stringify(urls));
+  assert.match(x.S.results.innerHTML, /href="\/ko\/blog\/nhi-derm-drugs"/);
   assert.ok(urls.includes('/ko/exam/fitz-28'), 'Korean exam pages stay their own result: ' + JSON.stringify(urls));
 });
