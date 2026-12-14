@@ -1,11 +1,11 @@
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const source=fs.readFileSync('blog/blog-shared.js','utf8').replace("import('/pagefind/pagefind.js')",'Promise.resolve(window.testPagefind)');
 const tick=()=>new Promise(r=>setImmediate(r));
-function setup(en,search,fulltext=[]){
+function setup(en,search,fulltext=[],module={}){
  const handlers={},classes=new Set(),input={value:'',focus(){},addEventListener:(name,fn)=>handlers[name]=fn},results={innerHTML:'',querySelectorAll(){return[]}};
  const overlay={classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c)},querySelector:s=>s==='#dn-cmdk-input'?input:results,addEventListener(){}};
  const document={getElementById(){return null},createElement:t=>t==='style'?{}:overlay,head:{appendChild(){}},body:{appendChild(){}},addEventListener(){},querySelectorAll(){return[]},querySelector(){return null}};
- const window={testPagefind:{search}};
+ const window={testPagefind:Object.assign({search},module)};
  vm.runInNewContext(source,{window,document,location:{pathname:en?'/en/blog/acne':'/blog/acne'},fetch:()=>Promise.resolve({ok:true,json:async()=>fulltext})});
  const dn=window.DN;dn.detectLang=()=>en?'en':'zh';dn.ARTICLES=[{slug:'acne',title:'痘痘',title_en:'Acne guide',tag:'痘痘',tag_en:'Acne'},{slug:'eczema',title:'濕疹',title_en:'Eczema guide'}];dn.initCmdK();
  return {dn,input,results,query(value){input.value=value;handlers.input();}};
@@ -68,4 +68,11 @@ test('older result data cannot replace a newer normalized query',async()=>{
  assert.equal(typeof oldData,'function');
  oldData({url:'/en/blog/acne',meta:{title:'Stale data'},excerpt:''});await tick();await tick();
  assert.match(x.results.innerHTML,/Newest result/);assert.doesNotMatch(x.results.innerHTML,/Stale data/);
+});
+test('Pagefind runs on the main thread, never in its year-cached worker',async()=>{
+ const calls=[];
+ const x=setup(true,async q=>{calls.push('search');return {results:[]};},[],{options:async o=>{calls.push(JSON.stringify(o));}});
+ x.dn.openSearch();await tick();await tick();x.query('acne');await tick();await tick();
+ assert.equal(calls[0],'{"noWorker":true}');
+ assert.ok(calls.includes('search'));
 });

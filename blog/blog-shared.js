@@ -70,7 +70,7 @@
   DN.ensureLangBundle = function () {
     return DN._langLoad || (DN._langLoad = new Promise(function (ok, fail) {
       var s = document.createElement('script');
-      s.src = '/blog/blog-lang.min.js?v=202612141200';
+      s.src = '/blog/blog-lang.min.js?v=202612141500';
       s.onload = ok;
       // The zh-Hans recorder (hans-watch.js) is drained by this bundle's
       // converter: release it when the bundle fails.
@@ -245,7 +245,7 @@
     if (!DN._articleVisualBundleLoading) {
       DN._articleVisualBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-visuals.min.js?v=202612141200';
+        s.src = '/blog/blog-article-visuals.min.js?v=202612141500';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -477,7 +477,12 @@
       if (PAGEFIND || PAGEFIND_LOADING) return;
       PAGEFIND_LOADING = true;
       // Use fetch+import dance because Vite/Pagefind module path is hard-coded.
+      // noWorker: /pagefind/pagefind-worker.js has a fixed URL cached for a year, and a
+      // worker keeps the CSP it was first served with; on the main thread the search
+      // runs under this page's current CSP (which allows WebAssembly).
+      // (options() before the first search only stores the init options, synchronously.)
       import('/pagefind/pagefind.js').then(function (mod) {
+        if (mod.options) mod.options({ noWorker: true });
         PAGEFIND = mod;
         // Re-render with pagefind if the overlay is still open
         refreshOpenResults();
@@ -510,7 +515,7 @@
       if (!DN.searchRender && !DN._searchBundle) {
         DN._searchBundle = 1;
         var s = document.createElement('script');
-        s.src = '/blog/blog-search.min.js?v=202612141200';
+        s.src = '/blog/blog-search.min.js?v=202612141500';
         s.onload = SEARCH.rerender;
         s.onerror = function () { DN._searchBundle = 0; };
         document.head.appendChild(s);
@@ -1196,7 +1201,7 @@
       // CODE_REVIEW — reset promise cache on failure (see ensureArticleVisualBundle).
       DN._articleReadingBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-reading.min.js?v=202612141200';
+        s.src = '/blog/blog-article-reading.min.js?v=202612141500';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1232,7 +1237,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._articleFooterBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-footer.min.js?v=202612141200';
+        s.src = '/blog/blog-article-footer.min.js?v=202612141500';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1262,7 +1267,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._calculatorBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-calculators.min.js?v=202612141200';
+        s.src = '/blog/blog-calculators.min.js?v=202612141500';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1401,7 +1406,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._hubBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-hub.min.js?v=202612141200';
+        s.src = '/blog/blog-hub.min.js?v=202612141500';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1433,7 +1438,7 @@
     if (!DN._supportBundleLoading) {
       DN._supportBundleLoading = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = '/blog/blog-support.min.js?v=202612141200';
+        script.src = '/blog/blog-support.min.js?v=202612141500';
         script.onload = function () {
           if (typeof DN.injectSupportUI === 'function') resolve();
           else reject(new Error('Support bundle unavailable'));

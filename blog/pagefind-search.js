@@ -18,6 +18,8 @@ async function loadPagefind() {
   if (pagefind) return pagefind;
   try {
     pagefind = await import('/pagefind/pagefind.js');
+    // Main thread: the fixed-URL worker may be cached with an older CSP (see blog-shared.js).
+    await pagefind.options({ noWorker: true });
     return pagefind;
   } catch (e) {
     console.warn('[pagefind] index not built — run _setup_pagefind.bat first', e);

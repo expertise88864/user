@@ -318,6 +318,7 @@ async function checkFullTextSearch(contexts, base, secret) {
         const result = await page.evaluate(async q => {
           try {
             const pagefind = await import('/pagefind/pagefind.js');
+            await pagefind.options({ noWorker: true });  // as blog-shared.js loads it
             const found = await pagefind.search(q);
             const data = await Promise.all(found.results.slice(0, 20).map(r => r.data()));
             return { urls: data.map(d => String(d.url || '').split('#')[0]) };
