@@ -19,9 +19,10 @@
 
   DN.LANGS = [
     { code: 'zh', label: '中文',    htmlLang: 'zh-TW' },
-    { code: 'en', label: 'English', htmlLang: 'en'    }
+    { code: 'en', label: 'English', htmlLang: 'en'    },
+    { code: 'ko', label: '한국어', htmlLang: 'ko'    }
   ];
-  DN.LANG_KEY = { 'zh': 'zh', 'en': 'en', 'hans': 'hans' };
+  DN.LANG_KEY = { 'zh': 'zh', 'en': 'en', 'hans': 'hans', 'ko': 'ko' };
 
   DN.cookieGet = function (name) {
     try {
@@ -42,10 +43,10 @@
   // is ZH. Saved preferences and browser language must not silently replace
   // already-painted ZH content with a partial EN translation. The language
   // toggle navigates to the complete pre-rendered mirror.
+  // /ko/* pages are the Korean section (DECISIONS D-28).
   DN.detectLang = function () {
-    if (location.pathname.startsWith('/en/') ||
-        location.pathname === '/en') return 'en';
-    return 'zh';
+    var m = /^\/(en|ko)(?:\/|$)/.exec(location.pathname);
+    return m ? m[1] : 'zh';
   };
 
   DN.setLang = function (code) {
@@ -70,7 +71,7 @@
   DN.ensureLangBundle = function () {
     return DN._langLoad || (DN._langLoad = new Promise(function (ok, fail) {
       var s = document.createElement('script');
-      s.src = '/blog/blog-lang.min.js?v=202612141500';
+      s.src = '/blog/blog-lang.min.js?v=202612142300';
       s.onload = ok;
       // The zh-Hans recorder (hans-watch.js) is drained by this bundle's
       // converter: release it when the bundle fails.
@@ -245,7 +246,7 @@
     if (!DN._articleVisualBundleLoading) {
       DN._articleVisualBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-visuals.min.js?v=202612141500';
+        s.src = '/blog/blog-article-visuals.min.js?v=202612142300';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -515,7 +516,7 @@
       if (!DN.searchRender && !DN._searchBundle) {
         DN._searchBundle = 1;
         var s = document.createElement('script');
-        s.src = '/blog/blog-search.min.js?v=202612141500';
+        s.src = '/blog/blog-search.min.js?v=202612142300';
         s.onload = SEARCH.rerender;
         s.onerror = function () { DN._searchBundle = 0; };
         document.head.appendChild(s);
@@ -1201,7 +1202,7 @@
       // CODE_REVIEW — reset promise cache on failure (see ensureArticleVisualBundle).
       DN._articleReadingBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-reading.min.js?v=202612141500';
+        s.src = '/blog/blog-article-reading.min.js?v=202612142300';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1237,7 +1238,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._articleFooterBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-footer.min.js?v=202612141500';
+        s.src = '/blog/blog-article-footer.min.js?v=202612142300';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1267,7 +1268,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._calculatorBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-calculators.min.js?v=202612141500';
+        s.src = '/blog/blog-calculators.min.js?v=202612142300';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1406,7 +1407,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._hubBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-hub.min.js?v=202612141500';
+        s.src = '/blog/blog-hub.min.js?v=202612142300';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1438,7 +1439,7 @@
     if (!DN._supportBundleLoading) {
       DN._supportBundleLoading = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = '/blog/blog-support.min.js?v=202612141500';
+        script.src = '/blog/blog-support.min.js?v=202612142300';
         script.onload = function () {
           if (typeof DN.injectSupportUI === 'function') resolve();
           else reject(new Error('Support bundle unavailable'));

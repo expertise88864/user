@@ -187,6 +187,7 @@
       if (/^zh-(?:hans|cn|sg|my)\b/.test(tag)) return 'hans';
       if (/^zh(?:$|-)/.test(tag)) return 'zh';
       if (/^en(?:$|-)/.test(tag)) return 'en';
+      if (/^ko(?:$|-)/.test(tag)) return 'ko';
     }
     return null;
   };
@@ -195,14 +196,21 @@
     try {
       if (DN.getLangChoice() || localStorage.getItem('dn_lang_suggest_closed')) return;
     } catch (e) { return; }
-    var current = DN.detectLang() === 'en' ? 'en' : (DN.isHans() ? 'hans' : 'zh');
+    var current = DN.detectLang() !== 'zh' ? DN.detectLang() : (DN.isHans() ? 'hans' : 'zh');
     var want = DN.preferredLangFromBrowser();
     if (!want || want === current) return;
     // Offered whenever the page in the preferred language exists. The exam
     // section has no zh-Hans mirror: its Simplified view is the zh-Hant page
     // converted in place, and /en/exam mirrors every exam page.
     var target = null, client = false, exam = isExam();
-    if (want === 'hans') {
+    if (want === 'ko') {
+      // Korean (D-28) only where this page declares an indexable Korean version.
+      target = DN.alternatePath('ko');
+    } else if (current === 'ko') {
+      // From a Korean page: its declared alternates, else the same route.
+      target = want === 'en' ? (DN.alternatePath('en') || enPath())
+        : (want === 'hans' ? DN.alternatePath('zh-Hans') : null) || zhPath();
+    } else if (want === 'hans') {
       target = DN.alternatePath('zh-Hans');
       if (!target && exam) { if (current === 'zh') client = true; else target = zhPath(); }
     } else if (want === 'zh') {
@@ -215,10 +223,12 @@
     var copy = {
       hans: ['检测到您的浏览器使用简体中文。', '切换到简体中文'],
       zh: ['偵測到您的瀏覽器使用繁體中文。', '切換到繁體中文'],
-      en: ['Your browser prefers English. A courtesy English translation of this page is available.', 'Read in English']
+      en: ['Your browser prefers English. A courtesy English translation of this page is available.', 'Read in English'],
+      ko: ['브라우저 언어가 한국어입니다. 이 페이지의 한국어판이 있습니다.', '한국어로 보기']
     }[want];
     // "Stay" keeps the current page language, so it is labelled in it.
-    var stayLabel = {zh: '繼續使用繁體中文', hans: '继续使用简体中文', en: 'Stay in English'}[current];
+    var stayLabel = {zh: '繼續使用繁體中文', hans: '继续使用简体中文', en: 'Stay in English', ko: '한국어로 계속 보기'}[current];
+    var tagFor = {hans: 'zh-Hans', zh: 'zh-Hant', en: 'en', ko: 'ko'};
     var shown = false;
     function show() {
       if (shown) return;
@@ -227,8 +237,8 @@
       var bar = document.createElement('div');
       bar.id = 'dn-lang-suggest';
       bar.setAttribute('role', 'region');
-      bar.setAttribute('aria-label', want === 'en' ? 'Language suggestion' : (want === 'hans' ? '语言建议' : '語言建議'));
-      bar.setAttribute('lang', want === 'en' ? 'en' : (want === 'hans' ? 'zh-Hans' : 'zh-Hant'));
+      bar.setAttribute('aria-label', {en: 'Language suggestion', hans: '语言建议', zh: '語言建議', ko: '언어 제안'}[want]);
+      bar.setAttribute('lang', tagFor[want]);
       // Each label is already in its own script: the zh-Hans converter must
       // not touch it.
       bar.setAttribute('translate', 'no');
@@ -244,10 +254,9 @@
         return b;
       }
       var go = button(copy[1], true), stay = button(stayLabel, false), close = button('×', false);
-      var tagFor = {hans: 'zh-Hans', zh: 'zh-Hant', en: 'en'};
       go.setAttribute('lang', tagFor[want]);
       stay.setAttribute('lang', tagFor[current]);
-      close.setAttribute('aria-label', {zh: '關閉', hans: '关闭', en: 'Close'}[current]);
+      close.setAttribute('aria-label', {zh: '關閉', hans: '关闭', en: 'Close', ko: '닫기'}[current]);
       close.style.minWidth = '40px';
       go.addEventListener('click', function () {
         DN.setLangChoice(want);
@@ -291,17 +300,19 @@
     } catch (e) { /* keep the fragment */ }
     return hash;
   }
-  // The /en page for the current zh-Hant or zh-Hans page.
+  // The /en page for the current zh-Hant, zh-Hans or Korean page.
   function enPath() {
-    var p = DN.isHansMirror() ? location.pathname.slice(DN.HANS_PREFIX.length) || '/' : location.pathname;
+    var p = DN.isHansMirror() ? location.pathname.slice(DN.HANS_PREFIX.length) || '/'
+      : location.pathname.replace(/^\/ko(?=\/|$)/, '') || '/';
     return p === '/' || p === '/index.html' ? '/en' : '/en' + p;
   }
-  // The zh-Hant page for an /en page; the reader's choice of 简体 then opens
-  // it in the Simplified view when it has no mirror (DN.langInit).
+  // The zh-Hant page for an /en or /ko page; the reader's choice of 简体 then
+  // opens it in the Simplified view when it has no mirror (DN.langInit).
   function zhPath() {
-    return DN.alternatePath('zh-Hant') || location.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+    return DN.alternatePath('zh-Hant') || location.pathname.replace(/^\/(?:en|ko)(?=\/|$)/, '') || '/';
   }
-  function isExam() { return /^(?:\/en)?\/exam(?:\/|$)/.test(location.pathname); }
+  function isExam() { return /^(?:\/(?:en|ko))?\/exam(?:\/|$)/.test(location.pathname); }
+  function isKo() { return DN.detectLang() === 'ko'; }
   function go(path, lang) { if (path) location.href = path + location.search + hashFor(lang); }
   DN.enhanceLangSelect = function () {
     var toggle = select();
@@ -309,6 +320,15 @@
     toggle.dataset.dnHans = '1';
     // Mirror pages ship the menu disabled until this handler is bound.
     toggle.disabled = false;
+    // 한국어 (D-28): on Korean pages and on pages that declare an indexable
+    // Korean version; the label is in its own script and language.
+    if ((isKo() || DN.alternatePath('ko')) && !toggle.querySelector('option[value="ko"]')) {
+      var koOpt = document.createElement('option');
+      koOpt.value = 'ko';
+      koOpt.textContent = '한국어';
+      koOpt.setAttribute('lang', 'ko');
+      toggle.appendChild(koOpt);
+    }
     // zh-Hans mirror pages already carry the option (_gen_hans_pages.py).
     if (!toggle.querySelector('option[value="hans"]')) {
       var zhOpt = toggle.querySelector('option[value="zh"]');
@@ -324,11 +344,17 @@
       var lang = toggle.value, mirror = DN.isHansMirror();
       DN.setLangChoice(lang);
       var handled = true;
-      if (lang === 'hans') {
+      if (lang === 'ko') {
+        go(DN.alternatePath('ko'), 'ko');
+      } else if (isKo()) {
+        // Leaving a Korean page: its declared alternates, else the same route.
+        go(lang === 'en' ? DN.alternatePath('en') || enPath()
+          : (lang === 'hans' && DN.alternatePath('zh-Hans')) || zhPath(), lang);
+      } else if (lang === 'hans') {
         if (!mirror && !DN.hansClientActive) {
           var alt = DN.alternatePath('zh-Hans');
           if (alt) go(alt, 'hans');
-          else if (DN.detectLang() === 'en') go(zhPath(), 'hans');
+          else if (DN.detectLang() !== 'zh') go(zhPath(), 'hans');
           else DN.startHansClient();
         }
       } else if (lang === 'zh' && mirror) {

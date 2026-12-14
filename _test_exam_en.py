@@ -52,6 +52,22 @@ class OverlayTest(unittest.TestCase):
         ok = {"_src": _exam_en.src_hash(dated), "stem": "From April 2001"}
         self.assertEqual(_exam_en.entry_problems("k", dated, ok), [])
 
+    def test_korean_validation(self):
+        # D-28: Hangul, no Han left, digits and Latin terms kept (萬 -> 만 keeps the digits).
+        zh = {"stem": "PASI 大於 10 者，約 1,200 萬人"}
+        ok = {"_src": _exam_en.src_hash(zh), "stem": "PASI 10 초과, 약 1,200만 명"}
+        self.assertEqual(_exam_en.entry_problems("k", zh, ok, lang="ko"), [])
+        bad = {"_src": _exam_en.src_hash(zh), "stem": "점수 초과 者, 약 만 명"}
+        problems = _exam_en.entry_problems("k", zh, bad, lang="ko")
+        self.assertTrue(any("Han characters left" in p for p in problems), problems)
+        self.assertTrue(any("numbers lost" in p for p in problems), problems)
+        self.assertTrue(any("Latin terms lost" in p for p in problems), problems)
+        english = {"_src": _exam_en.src_hash(zh), "stem": "PASI above 10, about 1,200 10k people"}
+        self.assertTrue(any("no Hangul" in p for p in _exam_en.entry_problems("k", zh, english, lang="ko")))
+        self.assertEqual(_exam_en.lang_dir("ko"), _exam_en.DATA / "ko")
+        with self.assertRaises(ValueError):
+            _exam_en.lang_dir("xx")
+
     def test_validation_flags_markup_added_to_plain_text(self):
         zh = {"t": "真皮乳頭水腫"}
         en = {"_src": _exam_en.src_hash(zh), "t": "<b>Papillary dermal edema</b>"}
@@ -368,6 +384,10 @@ class PagesTest(unittest.TestCase):
                 self.assertIn(f'<link rel="canonical" href="{DOMAIN}{zh_path}" />', zh_html)
                 cluster = {"x-default": DOMAIN + zh_path, "zh-Hant": DOMAIN + zh_path,
                            "zh-Hant-TW": DOMAIN + zh_path, "en": f"{DOMAIN}/en{zh_path}"}
+                # D-28: an indexable Korean page joins the cluster (_test_exam_ko.py checks it).
+                ko_page = ROOT / "ko" / "exam" / page.name
+                if ko_page.exists() and 'content="noindex' not in ko_page.read_text(encoding="utf-8"):
+                    cluster["ko"] = f"{DOMAIN}/ko{zh_path}"
                 if 'content="noindex' in html:
                     self.assertEqual(alt.findall(html), [])
                     self.assertNotIn('hreflang="en"', zh_html)

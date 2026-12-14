@@ -429,17 +429,21 @@ def _url_for_file(fp: Path) -> str:
     return DOMAIN + "/" + rel[:-len(".html")]
 
 
+# Translated trees: English (D-26), Korean (D-28) and the zh-Hans mirror (D-24).
+TRANSLATED_DIRS = ("en", "ko", "zh-hans")
+
+
 def check_hreflang_clusters() -> None:
     """DECISIONS D-26 (supersedes D-17): every language version is indexed on
     its own. Google drops one-way or inconsistent hreflang annotations, so:
 
-    * an indexable page under en/ or zh-hans/ has a self-referencing canonical;
+    * an indexable page under en/, ko/ or zh-hans/ has a self-referencing canonical;
     * every page that carries hreflang links is itself in its cluster;
     * every member of a cluster exists, is indexable, canonicals to the URL the
       cluster names, and carries the identical cluster (reciprocity);
     * zh-Hant (or zh-Hant-TW) and x-default are present and name the same
       zh-Hant page, which on a zh-Hant page is the page itself;
-    * every indexable en/ and zh-hans/ page is listed in another page's
+    * every indexable en/, ko/ and zh-hans/ page is listed in another page's
       cluster (its original's), not only in its own.
     """
     pages = 0
@@ -457,12 +461,12 @@ def check_hreflang_clusters() -> None:
         noindex = bool(NOINDEX_RE.search(src))
         canon_m = CANONICAL_RE.search(src)
         canon = canon_m.group(1) if canon_m else ""
-        if not noindex and parts[0] in {"en", "zh-hans"} and canon != own:
+        if not noindex and parts[0] in TRANSLATED_DIRS and canon != own:
             err(rel, f"translated page must canonical to itself ({own}), found {canon or 'none'}")
             bad += 1
         cluster = sorted(set(HREFLANG_RE.findall(src)))
         if not cluster:
-            if not noindex and parts[0] in {"en", "zh-hans"}:
+            if not noindex and parts[0] in TRANSLATED_DIRS:
                 err(rel, "indexable translated page has no hreflang cluster")
                 bad += 1
             continue
@@ -486,7 +490,7 @@ def check_hreflang_clusters() -> None:
             err(rel, f"cluster must name the zh-Hant page as zh-Hant/zh-Hant-TW and x-default "
                      f"(x-default={x_default}, zh-Hant={zh_page})")
             bad += 1
-        elif parts[0] not in {"en", "zh-hans"} and zh_page != canon:
+        elif parts[0] not in TRANSLATED_DIRS and zh_page != canon:
             err(rel, f"zh-Hant page's cluster must name the page itself as zh-Hant ({zh_page})")
             bad += 1
         for lang, href in cluster:
@@ -514,7 +518,7 @@ def check_hreflang_clusters() -> None:
                 err(rel, f"hreflang {lang} target {trel} carries a different cluster (not reciprocal)")
                 bad += 1
             members_seen.add(trel)
-    for fp in sorted(list((ROOT / "en").rglob("*.html")) + list((ROOT / "zh-hans").rglob("*.html"))):
+    for fp in sorted(p for d in TRANSLATED_DIRS for p in (ROOT / d).rglob("*.html")):
         trel = fp.relative_to(ROOT).as_posix()
         if trel in members_seen or NOINDEX_RE.search(fp.read_text(encoding="utf-8", errors="replace")):
             continue

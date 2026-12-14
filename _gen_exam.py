@@ -66,18 +66,27 @@ OTHER_BOOKS = {
     "kantor": ("Dermatologic Surgery (Kantor)", "皮膚外科"),
 }
 OTHER_BOOKS_EN = {"mckee": "Pathology", "kantor": "Dermatologic surgery"}
+OTHER_BOOKS_KO = {"mckee": "병리", "kantor": "피부외과"}
 
 
 def book_names(book: str) -> tuple[str, str]:
     name, short = OTHER_BOOKS[book]
-    return name, T(short, OTHER_BOOKS_EN[book])
+    return name, T(short, OTHER_BOOKS_EN[book], OTHER_BOOKS_KO[book])
 
 
-# English build: records whose translation is missing or out of date with the zh
-# text, per _exam_en unit; they render in Chinese, marked (user decision 2026-12-07).
+# Translated builds (English, Korean): records whose translation is missing or out of
+# date with the zh text, per _exam_en unit; they render in Chinese, marked (user
+# decision 2026-12-07). The name is historical: it holds the current build language's.
 EN_PENDING: dict[str, set[str]] = defaultdict(set)
 EN_PENDING_NOTE = ('<p class="ex-en-pending">English translation pending; '
                    'the Chinese original is shown.</p>')
+KO_PENDING_NOTE = '<p class="ex-en-pending">한국어 번역 준비 중입니다. 중국어 원문을 표시합니다.</p>'
+# Every pending record a page shows carries the note; a translated page showing one is noindex.
+PENDING_MARK = '<p class="ex-en-pending">'
+
+
+def pending_note() -> str:
+    return KO_PENDING_NOTE if is_ko() else EN_PENDING_NOTE
 # A pending record's Chinese text runs get lang="zh-Hant" one by one, so English
 # labels, placeholders and terms around them keep the page language.
 ZH_RUN = re.compile(r"(?:(?<=>)|^)([^<>]*[㐀-鿿豈-﫿][^<>]*)(?=<|$)")
@@ -88,28 +97,62 @@ def zh_spans(html: str) -> str:
 
 
 EN_FREE_NOTE = {"官方公告此題送分": "Voided by the society: every answer scores"}
+KO_FREE_NOTE = {"官方公告此題送分": "학회 공고로 전원 정답 처리"}
 
 
 # ---------------------------------------------------------------- language
-# The English section (/en/exam/**, DECISIONS D-25) is rendered by the same code
-# with LANG[0] == "en": T(zh, en) picks the copy, ep() the URL, and the exam data
-# is overlaid with data/exam/en/*.json (_exam_en.py). The zh-Hant output must stay
-# byte-identical whatever this module does for English.
+# The English section (/en/exam/**, DECISIONS D-25) and the Korean one (/ko/exam/**,
+# D-28) are rendered by the same code with LANG[0] == "en" / "ko": T(zh, en, ko) picks
+# the copy, ep() the URL, and the exam data is overlaid with data/exam/<lang>/*.json
+# (_exam_en.py). The zh-Hant output must stay byte-identical whatever this module does
+# for the translations. The Korean site has no root pages yet: links to non-exam pages
+# stay on the zh-Hant URLs (ep() maps /exam paths only).
 LANG = ["zh"]
 EN_ROOT = ROOT / "en" / "exam"
+KO_ROOT = ROOT / "ko" / "exam"
+# Copy a Korean build asked for without a Korean text (the zh text of a T() call, the
+# English of a TR() call); main() fails the build while any is left.
+KO_MISSING: set[str] = set()
 
 
 def is_en() -> bool:
     return LANG[0] == "en"
 
 
-def T(zh: str, en: str) -> str:
-    return en if LANG[0] == "en" else zh
+def is_ko() -> bool:
+    return LANG[0] == "ko"
+
+
+def is_tr() -> bool:
+    """A translated build (English or Korean): the overlay, pending records, own URLs."""
+    return LANG[0] != "zh"
+
+
+def T(zh: str, en: str, ko: str | None = None) -> str:
+    if LANG[0] == "zh":
+        return zh
+    if LANG[0] == "ko":
+        if ko is None:
+            KO_MISSING.add(zh)
+            return en
+        return ko
+    return en
+
+
+def TR(en: str, ko: str | None = None) -> str:
+    """Copy of the translated builds only (code that never runs for zh)."""
+    if LANG[0] == "ko":
+        if ko is None:
+            KO_MISSING.add(en)
+            return en
+        return ko
+    return en
 
 
 def ep(path: str) -> str:
     """Site path of an exam page in the current language ("/exam/x" -> "/en/exam/x")."""
-    return "/en" + path if LANG[0] == "en" and (path == "/exam" or path.startswith("/exam/")) else path
+    return ("/" + LANG[0] + path if is_tr() and (path == "/exam" or path.startswith("/exam/"))
+            else path)
 
 
 def esc(text: str) -> str:
@@ -270,6 +313,7 @@ def validate_timemachine(tm, qids: set[str]) -> list[str]:
 
 MOCK_LABEL = "模擬題，非官方考題"
 MOCK_LABEL_EN = "practice questions, not official exam questions"
+MOCK_LABEL_KO = "모의 문제, 공식 기출 문제 아님"
 MOCK_ID = re.compile(r"M-\d{2,3}")
 SINGLE_KEYS = ["A", "B", "C", "D"]
 COMBO_OPTIONS = {"A": "①③", "B": "②④", "C": "①②③", "D": "④", "E": "①②③④"}
@@ -362,10 +406,11 @@ def mock_client_data(data) -> dict:
         row["expl"] = {"summary": q["expl"]["summary"], "items": [
             {"key": it["key"], "label": it["label"], "ok": it["ok"], "text": it["text"],
              "refs": [ref_label(r) for r in it["refs"]]} for it in q["expl"]["items"]]}
-        if is_en() and q["id"] in EN_PENDING["mock"]:
+        if is_tr() and q["id"] in EN_PENDING["mock"]:
             row["pending"] = True
         out.append(row)
-    return {"label": T(MOCK_LABEL, MOCK_LABEL_EN[:1].upper() + MOCK_LABEL_EN[1:]), "questions": out}
+    return {"label": T(MOCK_LABEL, MOCK_LABEL_EN[:1].upper() + MOCK_LABEL_EN[1:], MOCK_LABEL_KO),
+            "questions": out}
 
 
 # ---------------------------------------------------------------- page shell
@@ -435,7 +480,7 @@ def crumbs_html(items: list[tuple[str, str]]) -> str:
         else:
             parts.append(f'<a href="{path}">{esc(name)}</a>')
     sep = '<span class="ex-sep" aria-hidden="true">/</span>'
-    return f'<nav class="crumbs" aria-label="{T("麵包屑", "Breadcrumb")}">{sep.join(parts)}</nav>'
+    return f'<nav class="crumbs" aria-label="{T("麵包屑", "Breadcrumb", "현재 위치")}">{sep.join(parts)}</nav>'
 
 
 DATA_VERSION = [""]  # content hash of exam-data.json, set by build() before any page renders
@@ -507,7 +552,7 @@ def ledger_text(ledger: dict[str, dict]) -> str:
 
 def with_updated(body: str, modified: str) -> str:
     """「最後更新」 at the end of the meta line under the H1 (its own line if there is none)."""
-    stamp = f'<span class="ex-updated">{T("最後更新：", "Last updated: ")}<time datetime="{modified}">{modified}</time></span>'
+    stamp = f'<span class="ex-updated">{T("最後更新：", "Last updated: ", "최종 업데이트: ")}<time datetime="{modified}">{modified}</time></span>'
     end = body.index("</h1>") + len("</h1>")
     if body.startswith('<p class="ex-meta">', end):
         close = body.index("</p>", end)
@@ -533,17 +578,21 @@ def page(shell, *, path, title, description, og_title, crumbs, jsonld_type, body
     name the English page itself (D-26), and it reuses the zh page's dates and
     share card. main() adds the hreflang cluster once both builds exist."""
     head, mid, tail = shell
-    crumb_items = [(T("首頁", "Home"), "/"), (T("專科考試", "Board Exam"), "/exam")] + crumbs
+    home = [(T("首頁", "Home", "홈"), "/"), (T("專科考試", "Board Exam", "전문의 시험"), "/exam")]
+    crumb_items = home + crumbs
     if path == "/exam":
-        crumb_items = [(T("首頁", "Home"), "/"), (T("專科考試", "Board Exam"), "/exam")]
-    crumb_items = [(name, ep(p) if p != "/" else T("/", "/en")) for name, p in crumb_items]
+        crumb_items = home
+    # The Korean site has no home page yet: its Home crumb is the zh-Hant one.
+    crumb_items = [(name, ep(p) if p != "/" else T("/", "/en", "/")) for name, p in crumb_items]
     card_name, card_fields = card
     image = f"{OG_URL}{card_name}.png"
-    if is_en():
+    if is_tr():
+        # A translated page showing a pending record (it carries the pending note) is noindex.
+        noindex = noindex or PENDING_MARK in body
         # The zh build ran first: same dates and share card as the zh page.
         dates = NEW_LEDGER.get(path) or LEDGER.get(path)
         if not dates:
-            raise SystemExit(f"English page {path} has no zh page")
+            raise SystemExit(f"translated page {path} has no zh page")
         published, modified = dates["published"], dates["modified"]
     else:
         if OG_CARDS.setdefault(card_name, card_fields) != card_fields:
@@ -553,17 +602,18 @@ def page(shell, *, path, title, description, og_title, crumbs, jsonld_type, body
     jsonld = [
         {"@context": "https://schema.org", "@type": jsonld_type, "name": og_title,
          # D-26: canonical, og:url and JSON-LD url all name the page itself.
-         "description": description, "url": DOMAIN + ep(path), "inLanguage": T("zh-Hant-TW", "en"),
+         "description": description, "url": DOMAIN + ep(path), "inLanguage": T("zh-Hant-TW", "en", "ko"),
          "datePublished": published, "dateModified": modified,
          "image": {"@type": "ImageObject", "url": image, "width": 1200, "height": 630},
-         "author": {"@type": "Person", "name": T("陳翊嘉 醫師", "Dr. Yi-Jia Chen")},
-         "audience": {"@type": "Audience", "audienceType": T("皮膚科住院醫師", "Dermatology residents")}},
+         "author": {"@type": "Person", "name": T("陳翊嘉 醫師", "Dr. Yi-Jia Chen", "Dr. Yi-Jia Chen")},
+         "audience": {"@type": "Audience",
+                      "audienceType": T("皮膚科住院醫師", "Dermatology residents", "피부과 전공의")}},
         breadcrumb(crumb_items),
     ]
     out = set_head(head, title=title, description=description, path=ep(path), og_title=og_title,
                    jsonld=jsonld, image=image)
-    if is_en():
-        out, mid, tail = en_shell(out, mid, tail, noindex=noindex)
+    if is_tr():
+        out, mid, tail = tr_shell(out, mid, tail, noindex=noindex)
     content = f"{crumbs_html(crumb_items)}{body}"
     if toc:
         inner = f'<div class="ex-layout">{toc}<div class="ex-content">{content}</div></div>'
@@ -581,34 +631,39 @@ NOTICE = ""
 
 def mode_bar() -> str:
     return (
-        f'<div class="ex-toolbar" role="group" aria-label="{T("作答模式", "Answer mode")}">'
-        f'<button type="button" class="ex-mode" data-mode="quiz" aria-pressed="false">{T("作答模式", "Quiz mode")}</button>'
-        f'<button type="button" class="ex-mode" data-mode="browse" aria-pressed="true">{T("瀏覽模式", "Browse mode")}</button>'
+        f'<div class="ex-toolbar" role="group" aria-label="{T("作答模式", "Answer mode", "풀이 방식")}">'
+        f'<button type="button" class="ex-mode" data-mode="quiz" aria-pressed="false">{T("作答模式", "Quiz mode", "풀이 모드")}</button>'
+        f'<button type="button" class="ex-mode" data-mode="browse" aria-pressed="true">{T("瀏覽模式", "Browse mode", "보기 모드")}</button>'
         '<span class="ex-toolbar-hint">'
         + T("作答模式：選完送出才顯示詳解。瀏覽模式：直接顯示答案與詳解。",
-            "Quiz mode: the explanation appears after you submit. Browse mode: answers and explanations are shown.")
+            "Quiz mode: the explanation appears after you submit. Browse mode: answers and explanations are shown.",
+            "풀이 모드: 답을 고르고 제출해야 해설이 표시됨. 보기 모드: 정답과 해설이 바로 표시됨.")
         + "</span></div>"
     )
 
 
-def en_shell(head: str, mid: str, tail: str, *, noindex: bool) -> tuple[str, str, str]:
-    """English page shell from the zh one: lang, locale, robots, the nav/footer's data-en
-    copy and links into the English mirror, and the English text of EXAM_STYLE's labels."""
+def tr_shell(head: str, mid: str, tail: str, *, noindex: bool) -> tuple[str, str, str]:
+    """Translated page shell from the zh one: lang, locale, robots, the pending CSS and the
+    text of EXAM_STYLE's labels; English also takes the nav/footer's data-en copy and links
+    into the English mirror, Korean the _ko_ui chrome (ko_chrome)."""
     from _gen_en_pages import (EN_LANG_BOOTSTRAP, apply_data_en, rewrite_en_internal_links, set_noindex,
                                strip_zh_only, translate_aria_labels)
 
-    head = re.sub(r'<html\s+lang="[^"]*"', '<html lang="en"', head, count=1)
+    lang, locale = ("ko", "ko_KR") if is_ko() else ("en", "en_US")
+    head = re.sub(r'<html\s+lang="[^"]*"', f'<html lang="{lang}"', head, count=1)
     head = re.sub(r'<meta property="og:locale" content="[^"]*" ?/?>',
-                  '<meta property="og:locale" content="en_US" />', head, count=1)
+                  f'<meta property="og:locale" content="{locale}" />', head, count=1)
     if EXAM_STYLE not in head:
         raise SystemExit("the page head lost EXAM_STYLE")
     head = head.replace(EXAM_STYLE, EXAM_STYLE.removesuffix("</style>\n") + EN_CSS + "</style>\n")
-    for zh, en in EN_STYLE_TEXT:
+    for zh, text in (KO_STYLE_TEXT if is_ko() else EN_STYLE_TEXT):
         if zh not in head:
             raise SystemExit(f"EXAM_STYLE no longer has {zh}")
-        head = head.replace(zh, en)
+        head = head.replace(zh, text)
     if noindex:
         head = set_noindex(head + "</head>").removesuffix("</head>")
+    if is_ko():
+        return head, ko_chrome(strip_zh_only(mid)), ko_chrome(strip_zh_only(tail))
     mid, tail = (rewrite_en_internal_links(en_header_attrs(translate_aria_labels(apply_data_en(strip_zh_only(part)))))
                  for part in (mid, tail))
     tail, n = re.subn(r'(<script\s+src="/blog/blog-shared(?:\.min)?\.js[^"]*"[^>]*></script>)',
@@ -642,6 +697,58 @@ EN_CSS = (".ex-en-pending{font-size:12.5px;color:#8a5a00;background:#fff7e6;bord
 EN_STYLE_TEXT = (('content:"考過 "', 'content:"Tested in "'), ('content:" 年"', 'content:" years"'),
                  ('content:"玻片題 "', 'content:"Slides: "'), ('content:"照片題 "', 'content:"Photos: "'),
                  ('content:"為什麼算："', 'content:"Why it fits: "'), ('content:"怎麼分："', 'content:"How to tell: "'))
+KO_STYLE_TEXT = (('content:"考過 "', 'content:"출제 "'), ('content:" 年"', 'content:"개 연도"'),
+                 ('content:"玻片題 "', 'content:"슬라이드 문제 "'), ('content:"照片題 "', 'content:"사진 문제 "'),
+                 ('content:"為什麼算："', 'content:"해당 이유: "'), ('content:"怎麼分："', 'content:"감별법: "'))
+
+
+# Korean pages: the site chrome (header and footer of notes.html) from _ko_ui.UI. An
+# element whose text is its data-zh value gets the Korean; data-zh/data-en stay for
+# blog-shared.js. Chinese attribute values and the mobile nav's CSS labels are
+# swapped too. Exam links go to /ko/exam; every other link stays on the zh-Hant page
+# (the Korean site has no root pages yet). Any Chinese left fails the build.
+CHROME_TEXT = re.compile(r'(<([a-z][a-z0-9]*)\b[^<>]*?\sdata-zh="([^"]*)"[^<>]*>)([^<]*)(</\2>)')
+CHROME_ATTR = re.compile(r'\b(aria-label|title|alt|placeholder)="([^"]*)"')
+CHROME_CSS = re.compile(r"content:'([^']*)'")
+CHROME_EXAM_LINK = re.compile(r'href="(/exam(?:[/?#][^"]*)?)"')
+# Chinese that stays: data-zh/data-en values, HTML comments (build notes) and the
+# language menu's own name for Chinese.
+CHROME_KEEP = re.compile(r'\sdata-(?:zh|en)(?:-[a-z-]+)?="[^"]*"|<!--.*?-->|<option value="zh">中文</option>', re.S)
+
+
+def ko_chrome(part: str) -> str:
+    from _ko_ui import UI
+
+    missing: list[str] = []
+
+    def ko(zh: str) -> str:
+        if zh not in UI:
+            missing.append(zh)
+            return zh
+        return UI[zh]
+
+    def text(m: re.Match) -> str:
+        if m.group(4) != m.group(3) or not m.group(4).strip():
+            return m.group(0)
+        return m.group(1) + esc(ko(html.unescape(m.group(4)))) + m.group(5)
+
+    def attr(m: re.Match) -> str:
+        if not CJK.search(m.group(2)):
+            return m.group(0)
+        return f'{m.group(1)}="{esc(ko(html.unescape(m.group(2))))}"'
+
+    def css(m: re.Match) -> str:
+        return f"content:'{ko(m.group(1))}'" if CJK.search(m.group(1)) else m.group(0)
+
+    part = CHROME_TEXT.sub(text, part)
+    part = CHROME_ATTR.sub(attr, part)
+    part = CHROME_CSS.sub(css, part)
+    part = CHROME_EXAM_LINK.sub(lambda m: f'href="{ep(m.group(1))}"', part)
+    left = CJK.findall(CHROME_KEEP.sub("", part))
+    if missing or left:
+        raise SystemExit(f"_ko_ui.UI has no Korean for the site chrome: {sorted(set(missing))}"
+                         f"{'; Chinese left: ' + ''.join(left[:40]) if left else ''}")
+    return part
 
 
 # ---------------------------------------------------------------- questions
@@ -662,7 +769,8 @@ TITLE_WIDTH_MAX = 100  # _check_meta.py TITLE_WIDTH_MAX
 
 def suffixed(title: str) -> str:
     """A page <title> with the full site suffix."""
-    return title + T(" | 陳翊嘉醫師 · ChenDermatologist", " | Dr. Yi-Jia Chen · ChenDermatologist")
+    return title + T(" | 陳翊嘉醫師 · ChenDermatologist", " | Dr. Yi-Jia Chen · ChenDermatologist",
+                     " | Dr. Yi-Jia Chen · ChenDermatologist")
 
 
 def fit_title(title: str) -> str:
@@ -671,7 +779,7 @@ def fit_title(title: str) -> str:
     from _check_meta_descriptions import cjk_width
 
     bare = title.removeprefix("Fitzpatrick ")
-    for suffix in (SITE_SUFFIXES_EN if is_en() else SITE_SUFFIXES):
+    for suffix in (SITE_SUFFIXES_EN if is_tr() else SITE_SUFFIXES):
         for head in (title, bare):
             if cjk_width(esc(head + suffix)) <= TITLE_WIDTH_MAX:
                 return head + suffix
@@ -710,9 +818,10 @@ def question_html(q: dict, data: dict, *, current_chapter: int | None = None, sh
     for book in tag.get("other", []):
         name, short = book_names(book)
         chips.append(f'<a class="ex-chip ex-chip-book" href="{ep(f"/exam/{book}")}#q-{qid}" title="{esc(name)}">{esc(short)}</a>')
-    number = T(f'{q["year"]} 年第 {q["number"]} 題', f'Year {q["year"]} · Q{q["number"]}')
+    number = T(f'{q["year"]} 年第 {q["number"]} 題', f'Year {q["year"]} · Q{q["number"]}',
+               f'{q["year"]}년 {q["number"]}번')
     year_label = (f'<a href="{ep(f"/exam/year-{q["year"]}")}#q-{qid}">{number}</a>' if show_year
-                  else T(f'第 {q["number"]} 題', f'Q{q["number"]}'))
+                  else T(f'第 {q["number"]} 題', f'Q{q["number"]}', f'{q["number"]}번'))
     q_pending = qid in EN_PENDING["questions"]
     e_pending = qid in EN_PENDING["explanations"]
     statements = ""
@@ -728,36 +837,38 @@ def question_html(q: dict, data: dict, *, current_chapter: int | None = None, sh
         f'<span class="ex-opt-text" id="t-{qid}-{k}">{esc_lines(v)}</span></label>'
         for k, v in q["options"].items()
     )
-    note = (f'<span class="ex-flag">{esc(T(q["note"], EN_FREE_NOTE.get(q["note"], q["note"])))}</span>'
+    note = (f'<span class="ex-flag">{esc(T(q["note"], EN_FREE_NOTE.get(q["note"], q["note"]), KO_FREE_NOTE.get(q["note"], q["note"])))}</span>'
             if q.get("note") else "")
-    answer_html = (f'<p class="ex-answer">{T("官方答案：", "Official answer: ")}'
-                   f'<strong>{esc(T("、", ", ").join(q["answer"]))}</strong>{note}</p>')
+    answer_html = (f'<p class="ex-answer">{T("官方答案：", "Official answer: ", "공식 정답: ")}'
+                   f'<strong>{esc(T("、", ", ", ", ").join(q["answer"]))}</strong>{note}</p>')
     if expl:
         items = "".join(
             f'<li class="{"ex-ok" if it["ok"] else "ex-no"}"><span class="ex-item-key">{esc(it["key"])}</span>'
             f'<span class="ex-item-label">{esc(it["label"])}</span>'
             f'<span class="ex-item-text">{rich(it["text"])}</span>'
-            f'<span class="ex-item-refs">{T("；", "; ").join(ref_html(r, current_chapter, chapters) for r in it["refs"])}</span></li>'
+            f'<span class="ex-item-refs">{T("；", "; ", "; ").join(ref_html(r, current_chapter, chapters) for r in it["refs"])}</span></li>'
             for it in expl["items"]
         )
-        flags = "".join(f'<p class="ex-flag-note"><span class="ex-flag-tag">{T("附註", "Note")}</span>{rich(f)}</p>'
+        flags = "".join(f'<p class="ex-flag-note"><span class="ex-flag-tag">{T("附註", "Note", "참고")}</span>{rich(f)}</p>'
                         for f in expl.get("flags", []))
         expl_html = (f'<p class="ex-summary">{rich(expl["summary"])}</p><ul class="ex-items">{items}</ul>'
                      f'{flags}{dispute_html(expl.get("dispute"))}')
         if e_pending:
-            expl_html = EN_PENDING_NOTE + expl_html
+            expl_html = pending_note() + expl_html
     else:
         homes = [f'<a href="{ep(f"/exam/fitz-{c}")}">Ch.{c}</a>' for c in tag["fitz"]]
-        where = T(f'（相關章節：{"、".join(homes)}）', f' (related chapters: {", ".join(homes)})') if homes else ""
-        expl_html = f'<p class="ex-pending">{T("詳解尚未整理", "No explanation yet")}{where}{T("。", ".")}</p>'
+        where = T(f'（相關章節：{"、".join(homes)}）', f' (related chapters: {", ".join(homes)})',
+                  f' (관련 챕터: {", ".join(homes)})') if homes else ""
+        expl_html = (f'<p class="ex-pending">{T("詳解尚未整理", "No explanation yet", "해설 준비 중")}{where}'
+                     f'{T("。", ".", ".")}</p>')
     tm = data["timemachine"].get(qid)
     tm_html = timemachine_html(tm)
     t_pending = bool(tm) and qid in EN_PENDING["timemachine"]
     if t_pending:
-        tm_html = EN_PENDING_NOTE + tm_html
+        tm_html = pending_note() + tm_html
     expl_html += tm_html
     quote = (f'<div class="ex-quote" data-ymyl="quoted-exam"><p class="ex-stem">{esc_lines(q["stem"])}</p>{statements}'
-             f'<fieldset class="ex-opts"><legend class="ex-sr">{T("選項", "Options")}</legend>{opts}</fieldset></div>')
+             f'<fieldset class="ex-opts"><legend class="ex-sr">{T("選項", "Options", "선택지")}</legend>{opts}</fieldset></div>')
     html = (
         f'<article class="ex-q" id="q-{qid}" data-qid="{qid}" data-answer="{"".join(sorted(answer))}"'
         f'{" data-free" if q.get("free") else ""}>'
@@ -765,9 +876,9 @@ def question_html(q: dict, data: dict, *, current_chapter: int | None = None, sh
         f'<span class="ex-chips">{"".join(chips)}</span></header>'
         # Verbatim official exam text: the YMYL claim audit skips this block
         # (the society's wording is quoted, not the site's own claim).
-        + (EN_PENDING_NOTE + quote if q_pending else quote) +
-        f'<div class="ex-actions"><button type="button" class="ex-submit">{T("送出答案", "Submit")}</button>'
-        f'<button type="button" class="ex-reset">{T("重新作答", "Try again")}</button>'
+        + (pending_note() + quote if q_pending else quote) +
+        f'<div class="ex-actions"><button type="button" class="ex-submit">{T("送出答案", "Submit", "답안 제출")}</button>'
+        f'<button type="button" class="ex-reset">{T("重新作答", "Try again", "다시 풀기")}</button>'
         '<span class="ex-result" aria-live="polite"></span></div>'
         f'<div class="ex-reveal">{answer_html}<div class="ex-expl">{expl_html}</div></div>'
         "</article>"
@@ -785,12 +896,16 @@ DISPUTE_KINDS_EN = {
     "old": "outdated concept", "missing": "not in the textbooks", "conflict": "sources disagree",
     "ambiguous": "ambiguous options", "typo": "misprint in the question", "figure": "missing figure or table",
 }
+DISPUTE_KINDS_KO = {
+    "old": "예전 개념", "missing": "교재에 언급 없음", "conflict": "출처 간 상충",
+    "ambiguous": "선택지가 모호함", "typo": "문제 오기", "figure": "그림 또는 표 누락",
+}
 
 
 def labelled(text: str) -> str:
     """'考試答案：…' -> bold label + text (the label is part of the data).
-    English: 'Exam answer: …' (a label of at most four words before ': ')."""
-    if is_en() and not CJK.search(text):
+    English, Korean: 'Exam answer: …' (a label of at most four words before ': ')."""
+    if is_tr() and not CJK.search(text):
         head, sep, body = text.partition(": ")
         if sep and 0 < len(head.split()) <= 4 and len(head) <= 24:
             return f"<strong>{esc(head)}</strong>: {rich(body)}"
@@ -802,7 +917,7 @@ def labelled(text: str) -> str:
 
 
 def source_html(src: dict) -> str:
-    year = T(f"（{src['year']}）", f" ({src['year']})") if src.get("year") else ""
+    year = T(f"（{src['year']}）", f" ({src['year']})", f" ({src['year']})") if src.get("year") else ""
     pmid = f" PMID {esc(str(src['pmid']))}" if src.get("pmid") else ""
     return (f'<li><a href="{esc(src["url"])}" target="_blank" rel="noopener noreferrer">{rich(src["title"])}</a>'
             f'{esc(year)}{pmid}</li>')
@@ -811,9 +926,10 @@ def source_html(src: dict) -> str:
 def dispute_html(dispute: dict | None) -> str:
     if not dispute:
         return ""
-    kind = (DISPUTE_KINDS_EN.get(dispute.get("kind"), "disputed") if is_en()
+    kind = (DISPUTE_KINDS_KO.get(dispute.get("kind"), "이의") if is_ko()
+            else DISPUTE_KINDS_EN.get(dispute.get("kind"), "disputed") if is_en()
             else DISPUTE_KINDS.get(dispute.get("kind"), "疑義"))
-    parts = [f'<p class="ex-dispute-h">⚠ {T("疑義題", "Disputed question")} · {esc(kind)}</p>',
+    parts = [f'<p class="ex-dispute-h">⚠ {T("疑義題", "Disputed question", "이의 제기 문항")} · {esc(kind)}</p>',
              f'<p>{labelled(dispute["exam"])}</p>']
     if dispute.get("current"):
         parts.append(f'<p>{labelled(dispute["current"])}</p>')
@@ -829,18 +945,23 @@ def timemachine_html(tm: dict | None) -> str:
         return ""
     impact = tm["answer_impact"]
     level_cls = "ex-tm-diff" if impact["level"] == TM_LEVELS[1] else "ex-tm-same"
-    en = is_en() and not CJK.search(tm["then"])
-    labels = ((("In the exam year", "then"), ("Current view", "now"), ("When it changed", "changed")) if en
-              else (("考試當年", "then"), ("現行觀念", "now"), ("何時改變", "changed")))
+    # A pending entry (still Chinese) keeps the Chinese labels.
+    tr = is_tr() and not CJK.search(tm["then"])
+
+    def lab(zh: str, en: str, ko: str) -> str:
+        return T(zh, en, ko) if tr else zh
+    labels = ((lab("考試當年", "In the exam year", "시험 당시"), "then"), (lab("現行觀念", "Current view", "현재 개념"), "now"),
+              (lab("何時改變", "When it changed", "변경 시점"), "changed"))
     level = impact["level"]
-    if en:
-        level = "No effect on the answer" if level == TM_LEVELS[0] else "Answer differs under the current view"
+    if tr:
+        level = (T(level, "No effect on the answer", "정답에 영향 없음") if level == TM_LEVELS[0]
+                 else T(level, "Answer differs under the current view", "현재 개념으로는 정답이 달라짐"))
     rows = "".join(f"<dt>{label}</dt><dd>{rich(tm[key])}</dd>" for label, key in labels)
-    rows += (f'<dt>{"Effect on the answer" if en else "對答案的影響"}</dt>'
+    rows += (f'<dt>{lab("對答案的影響", "Effect on the answer", "정답에 대한 영향")}</dt>'
              f'<dd><span class="ex-tm-level {level_cls}">{esc(level)}</span>'
              f'{rich(impact["note"])}</dd>')
-    return (f'<div class="ex-tm"><p class="ex-tm-h">{"Exam year vs current view" if en else "考試當年 vs 現行觀念"}</p>'
-            f'<dl class="ex-tm-rows">{rows}</dl><p class="ex-tm-src-h">{"References" if en else "參考文獻"}</p>'
+    return (f'<div class="ex-tm"><p class="ex-tm-h">{lab("考試當年 vs 現行觀念", "Exam year vs current view", "시험 당시 vs 현재 개념")}</p>'
+            f'<dl class="ex-tm-rows">{rows}</dl><p class="ex-tm-src-h">{lab("參考文獻", "References", "참고문헌")}</p>'
             f'<ul class="ex-sources">{"".join(source_html(s) for s in tm["sources"])}</ul></div>')
 
 
@@ -849,8 +970,10 @@ def links_html(links: dict | None) -> str:
     if not links:
         return ""
     groups = []
-    for key, name in (("dermnet", T("DermNet（臨床照片與疾病介紹）", "DermNet (clinical photos and disease overviews)")),
-                      ("pathologyoutlines", T("PathologyOutlines（病理圖片）", "PathologyOutlines (pathology images)"))):
+    for key, name in (("dermnet", T("DermNet（臨床照片與疾病介紹）", "DermNet (clinical photos and disease overviews)",
+                                    "DermNet (임상 사진과 질환 소개)")),
+                      ("pathologyoutlines", T("PathologyOutlines（病理圖片）", "PathologyOutlines (pathology images)",
+                                              "PathologyOutlines (병리 사진)"))):
         items = links.get(key) or []
         if items:
             lis = "".join(f'<li><a href="{esc(i["url"])}" target="_blank" rel="noopener noreferrer">{esc(i["label"])}</a></li>'
@@ -859,9 +982,10 @@ def links_html(links: dict | None) -> str:
     if not groups:
         return ""
     return ('<section class="ex-links" aria-labelledby="links-h"><h2 id="links-h" class="ex-h2 ex-h2-sm">'
-            + T("圖片與延伸閱讀", "Images and further reading") + '</h2><p class="ex-meta">'
+            + T("圖片與延伸閱讀", "Images and further reading", "사진 및 추가 자료") + '</h2><p class="ex-meta">'
             + T("課本圖片有版權，請到以下網站看臨床與病理照片（外部網站，另開新分頁）。",
-                "Textbook figures are copyrighted; see clinical and pathology photos on these sites (external, opens in a new tab).")
+                "Textbook figures are copyrighted; see clinical and pathology photos on these sites (external, opens in a new tab).",
+                "교재 그림은 저작권이 있으므로 아래 사이트에서 임상 및 병리 사진을 볼 것 (외부 사이트, 새 탭에서 열림).")
             + '</p>'
             f'{"".join(groups)}</section>')
 
@@ -914,8 +1038,8 @@ def expand_hits(fragment: str, chapter: int, on_page: set[str]) -> str:
             href = f"#q-{qid}" if qid in on_page else f"{ep(f'/exam/year-{year}')}#q-{qid}"
             links.append(f'<a href="{href}">{esc(qid)}</a>')
         plural = "" if len(ids) == 1 else "s"
-        return (f'<span class="ex-hit">{T(f"考過 {len(ids)} 題：", f"Tested in {len(ids)} question{plural}: ")}'
-                f'{T("、", ", ").join(links)}</span>')
+        return (f'<span class="ex-hit">{T(f"考過 {len(ids)} 題：", f"Tested in {len(ids)} question{plural}: ", f"{len(ids)}문항 출제: ")}'
+                f'{T("、", ", ", ", ").join(links)}</span>')
     out = re.sub(r"\{\{hit:([0-9,\- ]+)\}\}", repl, fragment)
     if "{{" in out:
         raise SystemExit(f"fitz-{chapter} notes: unexpanded placeholder")
@@ -953,7 +1077,9 @@ def toc_label(title: str) -> tuple[str, str]:
     kept. A heading with no English left (Chinese only) keeps its full text.
     The full heading goes to the tooltip and the accessible name."""
     full = re.sub(r"\s+", " ", TAGS.sub("", title)).strip()
-    label = ZH_PAREN.sub(lambda m: "" if CJK.search(TAGS.sub("", m.group(0))) else m.group(0), title)
+    # Korean notes gloss their English headings in Hangul: dropped the same way.
+    gloss = NATIVE if is_ko() else CJK
+    label = ZH_PAREN.sub(lambda m: "" if gloss.search(TAGS.sub("", m.group(0))) else m.group(0), title)
     label = re.sub(r"\s+", " ", label)
     label = re.sub(r"\s+([：；，、])", r"\1", label).strip()
     label = re.sub(r"[\s：；，、:;,]+$", "", label)
@@ -970,7 +1096,7 @@ def toc_item(sid: str, title: str) -> str:
     # dropped part is the Chinese gloss of that label, and the section heading
     # itself shows the full text, language-tagged.
     extra = (f' title="{full}" aria-label="{full}"'
-             if name != full and not (is_en() and CJK.search(full)) else "")
+             if name != full and not (is_tr() and CJK.search(full)) else "")
     return f'<li><a href="#{sid}"{extra}>{label}</a></li>'
 
 
@@ -978,13 +1104,14 @@ def toc_html(note: str | None, qs_count: int, *, mobile: bool = False, concepts:
     items = [toc_item(sid, title) for sid, title in SECTION.findall(note or "")]
     if concepts:  # the 本章考點 block sits between the notes and the questions
         items.append(f'<li class="ex-toc-cx"><a href="#concepts-h">'
-                     f'{T(f"本章考點（{concepts}）", f"Key concepts ({concepts})")}</a></li>')
+                     f'{T(f"本章考點（{concepts}）", f"Key concepts ({concepts})", f"이 챕터의 출제 포인트 ({concepts})")}</a></li>')
     if qs_count:  # chapters never tested have notes only
         items.append(f'<li class="ex-toc-qs"><a href="#qs-h">'
-                     f'{T(f"考題（{qs_count} 題）", f"Questions ({qs_count})")}</a></li>')
-    cls, state, label = (("ex-toc ex-toc-mobile", "", T("本章目錄（展開式）", "Chapter outline (expandable)")) if mobile
-                         else ("ex-toc ex-toc-side", " open", T("本章目錄", "Chapter outline")))
-    return (f'<details class="{cls}"{state}><summary>{T("本章目錄", "Chapter outline")}</summary>'
+                     f'{T(f"考題（{qs_count} 題）", f"Questions ({qs_count})", f"기출문제 ({qs_count}문항)")}</a></li>')
+    cls, state, label = (("ex-toc ex-toc-mobile", "", T("本章目錄（展開式）", "Chapter outline (expandable)",
+                                                       "이 챕터 목차 (펼치기)")) if mobile
+                         else ("ex-toc ex-toc-side", " open", T("本章目錄", "Chapter outline", "이 챕터 목차")))
+    return (f'<details class="{cls}"{state}><summary>{T("本章目錄", "Chapter outline", "이 챕터 목차")}</summary>'
             f'<nav aria-label="{label}"><ol>{"".join(items)}</ol></nav></details>')
 
 
@@ -999,7 +1126,7 @@ def toc_html(note: str | None, qs_count: int, *, mobile: bool = False, concepts:
 # (data/exam/notes/fitz-<n>.frag) gets a 「本章考點」 block. Chapters without notes
 # show none yet; their concepts are still listed on the overview page.
 CONCEPT_PAGE_SIZE = 50
-FLAG_LABELS = {"official_conflict": ("官方答案有疑義", "Official answer disputed")}
+FLAG_LABELS = {"official_conflict": ("官方答案有疑義", "Official answer disputed", "공식 정답에 이의 있음")}
 # /exam/concepts used to render all 2,000+ concepts (1.9 MB). Each concept now
 # lives on exactly one page per Fitzpatrick part, chosen by its own chapter
 # (/exam/concepts-p<k>, flat so no concepts/ folder sits next to concepts.html);
@@ -1033,19 +1160,20 @@ def concept_href(data: dict, c: dict) -> str:
 
 
 def n_questions(n: int) -> str:
-    return T(f"{n} 題", f"{n} question" + ("" if n == 1 else "s"))
+    return T(f"{n} 題", f"{n} question" + ("" if n == 1 else "s"), f"{n}문항")
 
 
 def trap_count(t: dict) -> str:
     """How often a misconception was a distractor, and in how many questions when that differs."""
     n, nq = t["n"], t["nq"]
     return T(f"{n} 次" + (f"（{nq} 題）" if nq != n else ""),
-             f"×{n}" + (f" ({n_questions(nq)})" if nq != n else ""))
+             f"×{n}" + (f" ({n_questions(nq)})" if nq != n else ""),
+             f"{n}회" + (f" ({n_questions(nq)})" if nq != n else ""))
 
 
 def concept_pending(c: dict) -> bool:
-    """English build: this concept still shows its Chinese text."""
-    return is_en() and c["id"] in EN_PENDING["concepts"]
+    """Translated build: this concept still shows its Chinese text."""
+    return is_tr() and c["id"] in EN_PENDING["concepts"]
 
 
 def concept_name(c: dict) -> str:
@@ -1071,22 +1199,23 @@ def concept_item(c: dict, data: dict, *, on_page: set[str], current_chapter: int
     if overview:
         meta += f'<i>Ch.{c["ch"]}</i>'
     if n_traps:
-        meta += f'<em>{T(f"陷阱 {n_traps} 次", f"trap ×{n_traps}")}</em>'
+        meta += f'<em>{T(f"陷阱 {n_traps} 次", f"trap ×{n_traps}", f"함정 {n_traps}회")}</em>'
     years = [str(y) for y in c["years"]]
-    meta += f'<span>{T("・".join(years) + " 年", "Year " + ", ".join(years))}</span>'
+    meta += f'<span>{T("・".join(years) + " 年", "Year " + ", ".join(years), "・".join(years) + "년")}</span>'
     how = []
     for h in sorted(c["how"], key=lambda h: h["q"]):
         q = qs[h["q"]]
-        tag = f'<em>{T("誘答", "distractor")}</em>' if h.get("trap") else ""
+        tag = f'<em>{T("誘答", "distractor", "오답 유도")}</em>' if h.get("trap") else ""
         flags = "".join(f'<em class="cx-flag">{esc(T(*FLAG_LABELS[f]) if f in FLAG_LABELS else f)}</em>'
                         for f in h.get("flags", []))
-        label = T(f'{q["year"]} 年第 {q["number"]} 題', f'Year {q["year"]} · Q{q["number"]}')
+        label = T(f'{q["year"]} 年第 {q["number"]} 題', f'Year {q["year"]} · Q{q["number"]}',
+                  f'{q["year"]}년 {q["number"]}번')
         how.append(f'<li><a href="{qid_href(h["q"], on_page)}">{label}</a>'
                    f'<b>{esc("".join(h["k"]))}</b>{tag}{flags}<span>{esc(h["t"])}</span></li>')
-    parts = f'<ul class="cx-how" aria-label="{T("考法", "How it was tested")}">{"".join(how)}</ul>'
+    parts = f'<ul class="cx-how" aria-label="{T("考法", "How it was tested", "출제 방식")}">{"".join(how)}</ul>'
     if c["traps"]:
         traps = "".join(f'<li>{esc(t["desc"])}<b>{trap_count(t)}</b></li>' for t in c["traps"])
-        parts += (f'<p class="cx-h">{T("常被當成陷阱的錯誤觀念", "Misconceptions used as traps")}</p>'
+        parts += (f'<p class="cx-h">{T("常被當成陷阱的錯誤觀念", "Misconceptions used as traps", "함정으로 자주 쓰인 잘못된 개념")}</p>'
                   f'<ul class="cx-traps">{traps}</ul>')
     chips = []
     for ch in c["chs"]:
@@ -1098,7 +1227,7 @@ def concept_item(c: dict, data: dict, *, on_page: set[str], current_chapter: int
             chips.append(label)
         else:
             chips.append(f'<a href="{ep(f"/exam/fitz-{ch}")}">{label}</a>')
-    parts += f'<p class="cx-chs">{T("牽涉章節：", "Chapters involved: ")}{T("、", ", ").join(chips)}</p>'
+    parts += f'<p class="cx-chs">{T("牽涉章節：", "Chapters involved: ", "관련 챕터: ")}{T("、", ", ", ", ").join(chips)}</p>'
     # data-ch: every chapter involved, the concept's own chapter first.
     chs = [c["ch"]] + [ch for ch in c["chs"] if ch != c["ch"]]
     attrs = f' data-ch="{" ".join(map(str, chs))}"' if overview else ""
@@ -1110,9 +1239,10 @@ def concept_item(c: dict, data: dict, *, on_page: set[str], current_chapter: int
 
 def concept_rule(data: dict) -> str:
     rule = esc(data["concept_rule"])
-    if is_en() and "_rule" in EN_PENDING["concepts"]:
+    if is_tr() and "_rule" in EN_PENDING["concepts"]:
         rule = zh_spans(rule)
-    return f'<p class="cx-rule"><strong>{T("統計方式", "How we count")}</strong>{T("：", ": ")}{rule}</p>'
+    return (f'<p class="cx-rule"><strong>{T("統計方式", "How we count", "집계 방식")}</strong>'
+            f'{T("：", ": ", ": ")}{rule}</p>')
 
 
 def chapter_concepts_html(data: dict, n: int, on_page: set[str]) -> tuple[str, int]:
@@ -1135,24 +1265,29 @@ def chapter_concepts_html(data: dict, n: int, on_page: set[str]) -> tuple[str, i
         lis = "".join(
             f'<li><a href="{concept_href(data, c)}">{concept_name(c)}</a>'
             f'<span class="cx-meta"><i>Ch.{c["ch"]}</i>'
-            f'<span>{T(f"本章 {here} 題", f"{n_questions(here)} here")}</span></span></li>'
+            f'<span>{T(f"本章 {here} 題", f"{n_questions(here)} here", f"이 챕터 {here}문항")}</span></span></li>'
             for c, here in sorted(also, key=lambda x: (-x[1], x[0]["ch"], x[0]["id"])))
         summary = T(f"本章考題也考到的其他章考點（{len(also)}）",
-                    f"Concepts of other chapters tested by this chapter's questions ({len(also)})")
+                    f"Concepts of other chapters tested by this chapter's questions ({len(also)})",
+                    f"이 챕터 문제가 함께 다룬 다른 챕터의 출제 포인트 ({len(also)})")
         also_html = f'<details class="cx-also"><summary>{summary}</summary><ul>{lis}</ul></details>'
     total_q = len({h["q"] for c in own for h in c["how"]})
     k = part_of(data, n)
-    part_link = f'<a href="{ep(f"/exam/concepts-p{k}")}?ch={n}">{esc(part_name(data, k))} {T("考點頁", "concepts page")}</a>'
-    hub_link = f'<a href="{ep("/exam/concepts")}">{T("考點總覽", "Key concepts overview")}</a>'
+    part_link = (f'<a href="{ep(f"/exam/concepts-p{k}")}?ch={n}">{esc(part_name(data, k))} '
+                 f'{T("考點頁", "concepts page", "출제 포인트 페이지")}</a>')
+    hub_link = f'<a href="{ep("/exam/concepts")}">{T("考點總覽", "Key concepts overview", "출제 포인트 총정리")}</a>'
     intro = T(f'本章 {len(own)} 個考點，出現在 {total_q} 題，依考過的題數排序。'
               '點開考點可看到每一次的考法；題號可直接跳到該題。'
               f'本章考點也收在{part_link}，所有章節的考點請見{hub_link}。',
               f'{len(own)} concepts from this chapter, tested in {n_questions(total_q)}, most tested first. '
               'Open a concept to see each way it was tested; a question number jumps to that question. '
-              f'These concepts are also on the {part_link}; concepts of every chapter are in the {hub_link}.')
+              f'These concepts are also on the {part_link}; concepts of every chapter are in the {hub_link}.',
+              f'이 챕터의 출제 포인트 {len(own)}개, {n_questions(total_q)}에 출제됨, 출제 문항 수 순으로 정렬. '
+              '출제 포인트를 펼치면 매번의 출제 방식이 보이고, 문항 번호를 누르면 해당 문제로 이동함. '
+              f'이 챕터의 출제 포인트는 {part_link}에도 있으며, 모든 챕터의 출제 포인트는 {hub_link}에서 볼 수 있음.')
     html_out = (
         '<section class="cx-block" aria-labelledby="concepts-h">'
-        f'<h2 id="concepts-h" class="ex-h2">{T("本章考點", "Key concepts")}</h2>'
+        f'<h2 id="concepts-h" class="ex-h2">{T("本章考點", "Key concepts", "이 챕터의 출제 포인트")}</h2>'
         f'<p class="ex-meta">{intro}</p>'
         f'{concept_rule(data)}<ol class="cx-list">{items}</ol>{also_html}</section>'
     )
@@ -1162,22 +1297,23 @@ def chapter_concepts_html(data: dict, n: int, on_page: set[str]) -> tuple[str, i
 def concept_tools(options: str, *, hub: bool) -> str:
     """Search box, chapter filter and sort switch (hidden until exam.js wires them)."""
     target = "cx-results" if hub else "cx-all"
-    label = (T("搜尋所有考點（中文或英文名稱）", "Search all concepts (by name)") if hub
-             else T("搜尋本頁考點（中文、英文或考法）", "Search this page's concepts (name or how tested)"))
-    placeholder = T("例如 pemphigus、Dsg1、光敏感", "e.g. pemphigus, Dsg1, photosensitivity")
+    label = (T("搜尋所有考點（中文或英文名稱）", "Search all concepts (by name)", "모든 출제 포인트 검색 (이름)") if hub
+             else T("搜尋本頁考點（中文、英文或考法）", "Search this page's concepts (name or how tested)",
+                    "이 페이지의 출제 포인트 검색 (이름 또는 출제 방식)"))
+    placeholder = T("例如 pemphigus、Dsg1、光敏感", "e.g. pemphigus, Dsg1, photosensitivity", "예: pemphigus, Dsg1, 광과민")
     return (
         '<div class="cx-tools" data-cx-tools hidden>'
         f'<label class="ex-search-label" for="cx-q">{label}</label>'
         '<input id="cx-q" class="ex-search-input cx-q" type="search" autocomplete="off" autocapitalize="off" '
         f'spellcheck="false" enterkeyhint="search" placeholder="{placeholder}" aria-controls="{target}">'
         '<div class="cx-filters">'
-        f'<label class="ex-check">{T("章節", "Chapter")} <select class="ex-select cx-ch-select" '
-        f'aria-label="{T("依章節篩選", "Filter by chapter")}" aria-controls="{target}">'
-        f'<option value="">{T("全部章節", "All chapters")}</option>{options}</select></label>'
-        f'<label class="ex-check">{T("排序", "Sort")} <select class="ex-select cx-sort" '
-        f'aria-label="{T("排序方式", "Sort order")}" aria-controls="{target}">'
-        f'<option value="n">{T("考過的題數", "Most tested")}</option>'
-        f'<option value="ch">{T("章節順序", "Chapter order")}</option></select></label></div>'
+        f'<label class="ex-check">{T("章節", "Chapter", "챕터")} <select class="ex-select cx-ch-select" '
+        f'aria-label="{T("依章節篩選", "Filter by chapter", "챕터별 필터")}" aria-controls="{target}">'
+        f'<option value="">{T("全部章節", "All chapters", "전체 챕터")}</option>{options}</select></label>'
+        f'<label class="ex-check">{T("排序", "Sort", "정렬")} <select class="ex-select cx-sort" '
+        f'aria-label="{T("排序方式", "Sort order", "정렬 방식")}" aria-controls="{target}">'
+        f'<option value="n">{T("考過的題數", "Most tested", "출제 문항 수")}</option>'
+        f'<option value="ch">{T("章節順序", "Chapter order", "챕터 순서")}</option></select></label></div>'
         '<p class="cx-status" role="status" aria-live="polite"></p></div>'
     )
 
@@ -1185,7 +1321,7 @@ def concept_tools(options: str, *, hub: bool) -> str:
 def chapter_options(data, concepts) -> str:
     per_chapter = Counter(ch for c in concepts for ch in c["chs"])
     return "".join(
-        f'<option value="{ch}">Ch.{ch} {esc(data["chapters"][ch]["title"])}{T("（%d）", " (%d)") % per_chapter[ch]}</option>'
+        f'<option value="{ch}">Ch.{ch} {esc(data["chapters"][ch]["title"])}{T("（%d）", " (%d)", " (%d)") % per_chapter[ch]}</option>'
         for ch in sorted(per_chapter))
 
 
@@ -1204,12 +1340,13 @@ def concepts_hub_page(shell, data, by_part: dict[int, list], index_url: str, car
            if len(c["how"]) >= HUB_TOP_MIN][:HUB_TOP_MAX]
     parts = "".join(
         f'<li><a href="{ep(f"/exam/concepts-p{k}")}">{esc(part_name(data, k))}</a>'
-        f'<span class="cx-meta"><b>{T(f"{len(items)} 個考點", f"{len(items)} concepts")}</b></span></li>'
+        f'<span class="cx-meta"><b>{T(f"{len(items)} 個考點", f"{len(items)} concepts", f"출제 포인트 {len(items)}개")}</b></span></li>'
         for k, items in sorted(by_part.items()))
-    empty = T("沒有符合的考點，請換個關鍵字或章節。", "No concepts match. Try another keyword or chapter.")
+    empty = T("沒有符合的考點，請換個關鍵字或章節。", "No concepts match. Try another keyword or chapter.",
+              "일치하는 출제 포인트가 없음. 다른 키워드나 챕터로 찾아볼 것.")
     body = (
-        f'<p class="ex-kicker">{T("考點", "Key concepts")}</p>'
-        f'<h1 class="ex-h1">{T("考點總覽", "Key Concepts Overview")}</h1>'
+        f'<p class="ex-kicker">{T("考點", "Key concepts", "출제 포인트")}</p>'
+        f'<h1 class="ex-h1">{T("考點總覽", "Key Concepts Overview", "출제 포인트 총정리")}</h1>'
         '<p class="ex-lead">'
         + T(f'把 101–115 年 {n_q} 題拆成 {len(concepts)} 個考點，其中 {multi} 個考過兩題以上。'
             '考點依 Fitzpatrick 9e 的 Part 分頁，每頁依考過的題數排序；點開考點可看到每一次的考法、牽涉的章節，'
@@ -1217,34 +1354,45 @@ def concepts_hub_page(shell, data, by_part: dict[int, list], index_url: str, car
             f'The {n_q} questions of ROC years 101–115 (2012–2026) broken down into {len(concepts)} tested concepts, '
             f'{multi} of them tested by two or more questions. Concepts are grouped by Fitzpatrick 9e Part, '
             'each page most tested first; open a concept to see each way it was tested, the chapters involved '
-            'and the misconceptions used as distractors.')
+            'and the misconceptions used as distractors.',
+            f'민국 101–115년(2012–2026년) 기출 {n_q}문항을 출제 포인트 {len(concepts)}개로 나누었고, '
+            f'그중 {multi}개는 2문항 이상 출제됨. 출제 포인트는 Fitzpatrick 9e의 Part별로 페이지를 나누고, '
+            '각 페이지는 출제 문항 수 순으로 정렬함. 출제 포인트를 펼치면 매번의 출제 방식, 관련 챕터, '
+            '함정으로 자주 쓰인 잘못된 개념을 볼 수 있음.')
         + '</p>'
         f'{NOTICE}{concept_rule(data)}'
         f'<div class="cx-hub" data-cx-hub="{index_url}">{concept_tools(chapter_options(data, concepts), hub=True)}'
         '<ol class="cx-links" id="cx-results" hidden></ol>'
         f'<p class="ex-pending cx-empty" hidden>{empty}</p>'
         '<div class="ex-more-wrap cx-more-wrap" hidden>'
-        f'<button type="button" class="ex-more" aria-controls="cx-results">{T("載入更多", "Load more")}</button></div></div>'
+        f'<button type="button" class="ex-more" aria-controls="cx-results">{T("載入更多", "Load more", "더 보기")}</button></div></div>'
         f'<section aria-labelledby="cx-parts-h"><h2 id="cx-parts-h" class="ex-h2">'
-        f'{T("依 Fitzpatrick Part 瀏覽", "Browse by Fitzpatrick Part")}</h2>'
+        f'{T("依 Fitzpatrick Part 瀏覽", "Browse by Fitzpatrick Part", "Fitzpatrick Part별 보기")}</h2>'
         f'<ul class="cx-links cx-parts">{parts}</ul></section>'
-        f'<section aria-labelledby="cx-top-h"><h2 id="cx-top-h" class="ex-h2">{T("最常考的考點", "Most tested concepts")}</h2>'
+        f'<section aria-labelledby="cx-top-h"><h2 id="cx-top-h" class="ex-h2">'
+        f'{T("最常考的考點", "Most tested concepts", "가장 많이 출제된 출제 포인트")}</h2>'
         '<p class="ex-meta">'
         + T(f'考過 {HUB_TOP_MIN} 題以上的 {len(top)} 個考點，依題數排序；點選後到所屬 Part 的考點頁看完整考法。',
             f'The {len(top)} concepts tested by {HUB_TOP_MIN} or more questions, most tested first; '
-            "each opens on its Part's page with every way it was tested.")
+            "each opens on its Part's page with every way it was tested.",
+            f'{HUB_TOP_MIN}문항 이상 출제된 출제 포인트 {len(top)}개, 출제 문항 수 순. '
+            '누르면 해당 Part의 출제 포인트 페이지에서 전체 출제 방식을 볼 수 있음.')
         + '</p>'
         f'<ol class="cx-links">{"".join(concept_link(data, c) for c in top)}</ol></section>'
     )
-    title = T("皮膚科專科醫師考試考點總覽", "Dermatology Board Exam: Key Concepts Overview")
+    title = T("皮膚科專科醫師考試考點總覽", "Dermatology Board Exam: Key Concepts Overview",
+              "피부과 전문의 시험 출제 포인트 총정리")
     desc = T(f"皮膚科專科醫師甄審筆試 101–115 年考題拆解的 {len(concepts)} 個考點，依 Fitzpatrick Part 分頁、"
              "依出題次數排序，列出每次的考法、牽涉的章節與常見陷阱選項。",
              f"The {len(concepts)} concepts tested by the Taiwan dermatology board exam in ROC years 101–115 "
              "(2012–2026), grouped by Fitzpatrick Part and ranked by how often they were tested, with each way "
-             "they were tested, the chapters involved and common distractors.")
-    pending = is_en() and ("_rule" in EN_PENDING["concepts"] or any(concept_pending(c) for c in top))
-    return page(shell, path="/exam/concepts", title=fit_title(title) if is_en() else f"{title} | 陳翊嘉醫師 · ChenDermatologist",
-                description=desc, og_title=title, crumbs=[(T("考點總覽", "Key concepts"), "/exam/concepts")],
+             "they were tested, the chapters involved and common distractors.",
+             f"대만 피부과 전문의 시험 민국 101–115년(2012–2026년) 기출문제를 나눈 출제 포인트 {len(concepts)}개를 "
+             "Fitzpatrick Part별로 나누고 출제 횟수 순으로 정렬해, 매번의 출제 방식, 관련 챕터와 "
+             "자주 나오는 함정 선택지를 정리함.")
+    pending = is_tr() and ("_rule" in EN_PENDING["concepts"] or any(concept_pending(c) for c in top))
+    return page(shell, path="/exam/concepts", title=fit_title(title) if is_tr() else f"{title} | 陳翊嘉醫師 · ChenDermatologist",
+                description=desc, og_title=title, crumbs=[(T("考點總覽", "Key concepts", "출제 포인트 총정리"), "/exam/concepts")],
                 jsonld_type="CollectionPage", body=body, page_kind="concepts-hub", card=card, noindex=pending)
 
 
@@ -1254,7 +1402,7 @@ def concepts_part_page(shell, data, k: int, concepts: list[dict], parts: list[in
     items = "".join(concept_item(c, data, on_page=set(), current_chapter=None, overview=True) for c in concepts)
     chapters = sorted({c["ch"] for c in concepts})
     at = parts.index(k)
-    hub = T("考點總覽", "Key concepts overview")
+    hub = T("考點總覽", "Key concepts overview", "출제 포인트 총정리")
     nav = []
     if at:
         nav.append(f'<a href="{ep(f"/exam/concepts-p{parts[at - 1]}")}">← {esc(part_name(data, parts[at - 1]))}</a>')
@@ -1264,35 +1412,41 @@ def concepts_part_page(shell, data, k: int, concepts: list[dict], parts: list[in
     pager = f'<p class="ex-meta cx-pager">{" · ".join(nav)}</p>'
     span = f"Ch.{chapters[0]}–{chapters[-1]}" if len(chapters) > 1 else f"Ch.{chapters[0]}"
     hub_link = f'<a href="{ep("/exam/concepts")}">{hub}</a>'
-    empty = T("沒有符合的考點，請換個關鍵字或章節。", "No concepts match. Try another keyword or chapter.")
+    empty = T("沒有符合的考點，請換個關鍵字或章節。", "No concepts match. Try another keyword or chapter.",
+              "일치하는 출제 포인트가 없음. 다른 키워드나 챕터로 찾아볼 것.")
     body = (
-        f'<p class="ex-kicker">{T("考點", "Key concepts")} · Fitzpatrick 9e</p>'
-        f'<h1 class="ex-h1">{esc(name)} {T("考點", "Concepts")}</h1>'
+        f'<p class="ex-kicker">{T("考點", "Key concepts", "출제 포인트")} · Fitzpatrick 9e</p>'
+        f'<h1 class="ex-h1">{esc(name)} {T("考點", "Concepts", "출제 포인트")}</h1>'
         '<p class="ex-lead">'
         + T(f'本頁收錄所屬章節在 {esc(name)}（{span}）的 {len(concepts)} 個考點，'
             '依考過的題數排序；點開考點可看到每一次的考法、牽涉的章節，以及常被拿來當陷阱的錯誤觀念。'
             f'其他 Part 的考點與跨頁搜尋請見{hub_link}。',
             f'The {len(concepts)} concepts whose own chapter is in {esc(name)} ({span}), most tested first; '
             'open a concept to see each way it was tested, the chapters involved and the misconceptions used '
-            f'as distractors. Concepts of other Parts, and a search across all of them, are in the {hub_link}.')
+            f'as distractors. Concepts of other Parts, and a search across all of them, are in the {hub_link}.',
+            f'소속 챕터가 {esc(name)}({span})에 속하는 출제 포인트 {len(concepts)}개, 출제 문항 수 순. '
+            '출제 포인트를 펼치면 매번의 출제 방식, 관련 챕터, 함정으로 자주 쓰인 잘못된 개념을 볼 수 있음. '
+            f'다른 Part의 출제 포인트와 전체 검색은 {hub_link}에서 볼 수 있음.')
         + f'</p>{pager}{NOTICE}{concept_rule(data)}'
         f'{concept_tools(chapter_options(data, concepts), hub=False)}'
         f'<ol class="cx-list" id="cx-all" data-cx-page="{CONCEPT_PAGE_SIZE}">{items}</ol>'
         f'<p class="ex-pending cx-empty" hidden>{empty}</p>'
         '<div class="ex-more-wrap cx-more-wrap" hidden>'
-        f'<button type="button" class="ex-more" aria-controls="cx-all">{T("載入更多", "Load more")}</button></div>'
+        f'<button type="button" class="ex-more" aria-controls="cx-all">{T("載入更多", "Load more", "더 보기")}</button></div>'
         f'{pager}'
     )
-    title = T(f"專科考試考點：{name}", f"Board Exam Concepts: {name}")
+    title = T(f"專科考試考點：{name}", f"Board Exam Concepts: {name}", f"전문의 시험 출제 포인트: {name}")
     desc = T(f"皮膚科專科醫師甄審筆試 101–115 年考點中，屬於 Fitzpatrick 9e {name}（{span}）"
              f"的 {len(concepts)} 個考點，依出題次數排序，列出每次的考法、牽涉的章節與常見陷阱選項。",
              f"The {len(concepts)} Taiwan dermatology board exam concepts (ROC years 101–115) from Fitzpatrick 9e "
              f"{name} ({span}), ranked by how often they were tested, with each way they were tested, "
-             "the chapters involved and common distractors.")
-    pending = is_en() and ("_rule" in EN_PENDING["concepts"] or any(concept_pending(c) for c in concepts))
+             "the chapters involved and common distractors.",
+             f"대만 피부과 전문의 시험 민국 101–115년 출제 포인트 가운데 Fitzpatrick 9e {name}({span})에 속하는 "
+             f"{len(concepts)}개를 출제 횟수 순으로 정렬하고, 매번의 출제 방식, 관련 챕터와 자주 나오는 함정 선택지를 정리함.")
+    pending = is_tr() and ("_rule" in EN_PENDING["concepts"] or any(concept_pending(c) for c in concepts))
     return page(shell, path=f"/exam/concepts-p{k}", title=fit_title(title),
                 description=desc, og_title=title,
-                crumbs=[(T("考點總覽", "Key concepts"), "/exam/concepts"), (name, f"/exam/concepts-p{k}")],
+                crumbs=[(T("考點總覽", "Key concepts", "출제 포인트 총정리"), "/exam/concepts"), (name, f"/exam/concepts-p{k}")],
                 jsonld_type="CollectionPage", body=body, page_kind="concepts", card=card, noindex=pending)
 
 
@@ -1318,6 +1472,12 @@ NOTES_TOOLS_EN = (
     '<span class="ex-legend-trap">Red box</span> = common trap'
     '<strong class="ex-n">Bold numbers</strong> = cut-off values</span></div>'
 )
+NOTES_TOOLS_KO = (
+    '<div class="ex-notes-tools">'
+    '<span class="ex-legend"><mark class="ex-key">형광 표시</mark> = 출제됨 (뒤에 문항 번호)'
+    '<span class="ex-legend-trap">빨간 상자</span> = 자주 틀리는 함정'
+    '<strong class="ex-n">굵은 숫자</strong> = 기준값</span></div>'
+)
 
 
 # Filled and unhidden by exam.js (reading coverage of this chapter's notes);
@@ -1329,7 +1489,7 @@ READING_STATUS = '<p class="ex-reading" id="ex-reading" hidden></p>'
 
 def chapter_page(shell, data, chapter: dict, qs: list[dict]) -> str:
     n = chapter["chapter"]
-    if is_en():
+    if is_tr():
         return chapter_page_en(shell, data, chapter, qs)
     years = Counter(q["year"] for q in qs)
     on_page = {q["id"] for q in qs}
@@ -1375,8 +1535,8 @@ def chapter_page(shell, data, chapter: dict, qs: list[dict]) -> str:
 
 def en_notes(n: int, note: str) -> tuple[str, set[str], int]:
     """(notes with every current translation applied, pending section ids, translated
-    section count). A pending section (zh changed since translation, or not translated
-    yet) keeps its Chinese text; chapter_page_en marks it."""
+    section count) in the build language. A pending section (zh changed since
+    translation, or not translated yet) keeps its Chinese text; chapter_page_en marks it."""
     import _exam_en
 
     unit = f"notes/fitz-{n}"
@@ -1397,7 +1557,7 @@ def en_notes(n: int, note: str) -> tuple[str, set[str], int]:
 
 # The zh notes run a page reference straight into the next sentence (no spaces in
 # Chinese); in English a word or highlighted fact after it needs a space.
-EN_REF_GAP = re.compile(r'(<span class="ex-ref[^"]*">[^<]*</span>)(?=[A-Za-z0-9(]|<(?:mark|strong|em)\b)')
+EN_REF_GAP = re.compile(r'(<span class="ex-ref[^"]*">[^<]*</span>)(?=[A-Za-z0-9(가-힯]|<(?:mark|strong|em)\b)')
 
 
 def mark_pending_sections(rendered: str, pending: set[str]) -> str:
@@ -1406,13 +1566,13 @@ def mark_pending_sections(rendered: str, pending: set[str]) -> str:
         if m.group(1) not in pending:
             return m.group(0)
         sec = zh_spans(m.group(0))
-        return re.sub(r"(</h2>)", lambda h: h.group(1) + EN_PENDING_NOTE, sec, count=1)
+        return re.sub(r"(</h2>)", lambda h: h.group(1) + pending_note(), sec, count=1)
     return re.sub(r'<section class="ex-note" id="([a-z0-9-]+)"[^>]*>.*?</section>', repl, rendered, flags=re.S)
 
 
 def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
-    """English chapter page: the questions and the translated study notes in English
-    (notes batches, user decision 2026-12-07). A section not translated yet, or edited
+    """Translated (English, Korean) chapter page: the questions and the translated study
+    notes (notes batches, user decision 2026-12-07). A section not translated yet, or edited
     in zh since translation, shows the Chinese, marked; this holds for every section of a
     chapter not translated at all, so its anchors and outline stay. noindex while any
     section of the chapter is untranslated."""
@@ -1428,12 +1588,15 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
         note_en, pending, _done = en_notes(n, note)
         rendered = add_note_weights(wrap_tables(expand_marks(expand_hits(note_en, n, on_page), on_page)),
                                     zh_note_weights(note, n, on_page))
-        notes_html = (f'<section class="ex-notes" aria-labelledby="notes-h"><h2 id="notes-h" class="ex-h2">Study notes</h2>'
-                      f'{NOTES_TOOLS_EN}{READING_STATUS}{mark_pending_sections(rendered, pending)}</section>')
+        notes_html = (f'<section class="ex-notes" aria-labelledby="notes-h"><h2 id="notes-h" class="ex-h2">'
+                      f'{TR("Study notes", "핵심 정리")}</h2>'
+                      f'{NOTES_TOOLS_KO if is_ko() else NOTES_TOOLS_EN}{READING_STATUS}'
+                      f'{mark_pending_sections(rendered, pending)}</section>')
     else:
-        notes_html = ('<section class="ex-notes"><h2 class="ex-h2">Study notes</h2>'
-                      '<p class="ex-pending">Notes for this chapter have not been written yet.</p></section>')
-    year_text = " · ".join(f"year {y}: {c}" for y, c in sorted(years.items()))
+        notes_html = (f'<section class="ex-notes"><h2 class="ex-h2">{TR("Study notes", "핵심 정리")}</h2>'
+                      f'<p class="ex-pending">{TR("Notes for this chapter have not been written yet.", "이 챕터의 핵심 정리는 아직 준비 중임.")}'
+                      '</p></section>')
+    year_text = TR(" · ", " · ").join(TR(f"year {y}: {c}", f"{y}년: {c}문항") for y, c in sorted(years.items()))
     concepts_html, n_concepts = chapter_concepts_html(data, n, on_page)
     # Pending concepts it shows: its own, and (by name) those of other chapters its questions tested.
     concepts_pending = bool(n_concepts) and (
@@ -1443,19 +1606,26 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
     body = (
         f'<p class="ex-kicker">Fitzpatrick 9e · {esc(chapter["part"].title() if chapter["part"] else "")}</p>'
         f'<h1 class="ex-h1">Ch.{n} {esc(chapter["title"])}</h1>'
-        f'<p class="ex-meta">Textbook pp. {chapter["pageStart"]}–{chapter["pageEnd"]} · '
-        + (f'{len(qs)} questions ({explained} with explanations)</p><p class="ex-meta">{esc(year_text)}</p>' if qs
-           else "not tested in ROC years 101–115</p>")
+        f'<p class="ex-meta">{TR("Textbook pp.", "교재")} {chapter["pageStart"]}–{chapter["pageEnd"]}{TR("", "쪽")} · '
+        + (TR(f'{len(qs)} questions ({explained} with explanations)', f'기출 {len(qs)}문항 (해설 {explained}문항)')
+           + f'</p><p class="ex-meta">{esc(year_text)}</p>' if qs
+           else TR("not tested in ROC years 101–115", "민국 101–115년 기출 없음") + "</p>")
         + f'{NOTICE}{links_html(data["links"].get(n))}'
         + (zh_spans(toc_html(note_en, len(qs), mobile=True, concepts=n_concepts)) if note_en else "")
         + notes_html + concepts_html
-        + (f'<section aria-labelledby="qs-h"><h2 id="qs-h" class="ex-h2">Questions</h2>{mode_bar()}'
+        + (f'<section aria-labelledby="qs-h"><h2 id="qs-h" class="ex-h2">{TR("Questions", "기출문제")}</h2>{mode_bar()}'
            + "".join(question_html(q, data, current_chapter=n) for q in qs) + "</section>" if qs else "")
     )
-    title = f"Fitzpatrick Ch.{n} {chapter['title']}: Board Exam Questions"
-    desc = (f"Dermatology board exam review for Fitzpatrick's Dermatology 9e chapter {n}, {chapter['title']}"
-            + (f": {len(qs)} past questions from ROC years 101–115 (2012–2026)"
-               + (" with explanations." if explained else ".") if qs else "."))
+    title = TR(f"Fitzpatrick Ch.{n} {chapter['title']}: Board Exam Questions",
+               f"Fitzpatrick Ch.{n} {chapter['title']}: 전문의 시험 핵심 정리와 기출문제")
+    desc = TR(f"Dermatology board exam review for Fitzpatrick's Dermatology 9e chapter {n}, {chapter['title']}"
+              + (f": {len(qs)} past questions from ROC years 101–115 (2012–2026)"
+                 + (" with explanations." if explained else ".") if qs else "."),
+              f"피부과 전문의 시험 공부 노트: Fitzpatrick's Dermatology 9e Ch.{n} {chapter['title']}"
+              + (f". 민국 101–115년(2012–2026년) 기출 {len(qs)}문항을 공식 정답"
+                 + (", 교재 쪽수를 밝힌 해설" if explained else "")
+                 + ("과 함께 싣고 핵심 정리를 덧붙임." if note else "과 함께 실음.") if qs
+                 else ". 민국 101–115년(2012–2026년)에는 출제되지 않았으며 핵심 정리를 실음."))
     card = (f"fitz-{n}", {})
     return page(shell, path=zh_path, title=fit_title(title), description=desc, og_title=title,
                 crumbs=[(f"Ch.{n}", zh_path)], jsonld_type="WebPage", body=body, page_kind="chapter",
@@ -1466,41 +1636,49 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
 def year_page(shell, data, year: int, qs: list[dict]) -> str:
     n_expl = sum(1 for q in qs if q["id"] in data["explanations"])
     body = (
-        f'<p class="ex-kicker">{T("年度考古卷", "Past paper")}</p><h1 class="ex-h1">'
+        f'<p class="ex-kicker">{T("年度考古卷", "Past paper", "연도별 기출문제")}</p><h1 class="ex-h1">'
         + T(f"{year} 年度皮膚科專科醫師甄審筆試 · 選擇題",
-            f"Year {year} ({year + 1911}) Taiwan Dermatology Board Exam · Multiple Choice")
+            f"Year {year} ({year + 1911}) Taiwan Dermatology Board Exam · Multiple Choice",
+            f"민국 {year}년({year + 1911}년) 대만 피부과 전문의 필기시험 · 객관식")
         + '</h1><p class="ex-meta">'
-        + T(f"共 {len(qs)} 題 · 已有詳解 {n_expl} 題", f"{len(qs)} questions · {n_expl} with explanations")
+        + T(f"共 {len(qs)} 題 · 已有詳解 {n_expl} 題", f"{len(qs)} questions · {n_expl} with explanations",
+            f"총 {len(qs)}문항 · 해설 {n_expl}문항")
         + f'</p>{NOTICE}'
         '<div class="ex-exam-bar" data-exam-bar>'
-        f'<button type="button" class="ex-start">{T("開始計時作答", "Start timed attempt")}</button>'
+        f'<button type="button" class="ex-start">{T("開始計時作答", "Start timed attempt", "시간 재며 풀기 시작")}</button>'
         '<span class="ex-timer" aria-live="off">00:00</span>'
-        f'<button type="button" class="ex-finish">{T("交卷並計分", "Finish and score")}</button>'
+        f'<button type="button" class="ex-finish">{T("交卷並計分", "Finish and score", "제출하고 채점")}</button>'
         '<span class="ex-score" aria-live="polite"></span></div>'
         f"{mode_bar()}"
         + "".join(question_html(q, data, show_year=False) for q in qs)
     )
     title = T(f"{year} 年皮膚科專科醫師甄審筆試選擇題（考古卷）",
-              f"Year {year} ({year + 1911}) Dermatology Board Exam Past Paper")
+              f"Year {year} ({year + 1911}) Dermatology Board Exam Past Paper",
+              f"민국 {year}년({year + 1911}년) 피부과 전문의 시험 기출문제")
     desc = T(f"{year} 年度皮膚科專科醫師甄審筆試選擇題 {len(qs)} 題，可計時作答、交卷計分，並對照官方答案與 Fitzpatrick 詳解。",
              f"All {len(qs)} multiple-choice questions of the ROC year {year} ({year + 1911}) Taiwan dermatology "
-             "board exam: timed attempt and scoring, official answers and explanations citing Fitzpatrick 9e.")
+             "board exam: timed attempt and scoring, official answers and explanations citing Fitzpatrick 9e.",
+             f"민국 {year}년({year + 1911}년) 대만 피부과 전문의 필기시험 객관식 {len(qs)}문항 전체. "
+             "시간을 재며 풀고 제출해 채점할 수 있으며, 공식 정답과 Fitzpatrick 9e 쪽수를 밝힌 해설을 함께 확인할 수 있음.")
     card = (f"year-{year}", {"kicker": "專科考試 · 考古卷", "title": f"{year} 年甄審筆試",
                              "subtitle": "皮膚科專科醫師甄審筆試選擇題",
                              "foot": f"選擇題 {len(qs)} 題 · 計時作答"})
     return page(shell, path=f"/exam/year-{year}", title=suffixed(title),
-                description=desc, og_title=title, crumbs=[(T(f"{year} 年", f"Year {year}"), f"/exam/year-{year}")],
+                description=desc, og_title=title, crumbs=[(T(f"{year} 年", f"Year {year}", f"{year}년"), f"/exam/year-{year}")],
                 jsonld_type="WebPage", body=body, page_kind="year", card=card)
 
 
 def book_expl_note(data, qs: list[dict]) -> str:
     """How many of the page's questions have an explanation (worded from the data)."""
     done = sum(1 for q in qs if q["id"] in data["explanations"])
-    if is_en():
-        have = ("Every question has an explanation" if done == len(qs)
-                else f"{done} of them have explanations; the rest show the official answer only")
-        return (f"{have}. Sources are the textbook pages cited with each question; questions also covered "
-                "by Fitzpatrick show the chapter next to the question number.")
+    if is_tr():
+        have = (TR("Every question has an explanation", "모든 문항에 해설이 있음") if done == len(qs)
+                else TR(f"{done} of them have explanations; the rest show the official answer only",
+                        f"그중 {done}문항에 해설이 있고, 나머지는 공식 정답만 표시함"))
+        return have + TR(". Sources are the textbook pages cited with each question; questions also covered "
+                         "by Fitzpatrick show the chapter next to the question number.",
+                         ". 근거는 각 문항에 붙은 교재 쪽수를 참고할 것. Fitzpatrick에서도 다루는 문항은 "
+                         "문항 번호 옆에 챕터를 표시함.")
     have = "每題都有詳解" if done == len(qs) else f"其中 {done} 題有詳解，其餘只列出官方答案"
     return f"{have}，依據見每題所附的書目頁碼；Fitzpatrick 也有涵蓋的題目，題號旁會標出章節。"
 
@@ -1509,21 +1687,26 @@ def book_page(shell, data, book: str, qs: list[dict]) -> str:
     name, zh_short = OTHER_BOOKS[book]
     short = book_names(book)[1]
     body = (
-        f'<p class="ex-kicker">{T("其他參考書", "Other reference books")}</p><h1 class="ex-h1">'
-        + T(f"{esc(short)}題 · {esc(name)}", f"{esc(short)} questions · {esc(name)}") + '</h1><p class="ex-meta">'
+        f'<p class="ex-kicker">{T("其他參考書", "Other reference books", "기타 참고서")}</p><h1 class="ex-h1">'
+        + T(f"{esc(short)}題 · {esc(name)}", f"{esc(short)} questions · {esc(name)}",
+            f"{esc(short)} 문제 · {esc(name)}") + '</h1><p class="ex-meta">'
         + T(f"主要考 {esc(name)} 內容的考題，共 {len(qs)} 題。",
-            f"Questions mainly on {esc(name)}: {len(qs)} in all. ")
+            f"Questions mainly on {esc(name)}: {len(qs)} in all. ",
+            f"주로 {esc(name)} 내용을 묻는 문제, 총 {len(qs)}문항. ")
         + f"{book_expl_note(data, qs)}</p>"
         f"{NOTICE}{mode_bar()}" + "".join(question_html(q, data) for q in qs)
     )
-    title = T(f"皮膚科專科考試 {short}題（{name}）", f"Dermatology Board Exam {short} Questions ({name})")
+    title = T(f"皮膚科專科考試 {short}題（{name}）", f"Dermatology Board Exam {short} Questions ({name})",
+              f"피부과 전문의 시험 {short} 문제 ({name})")
     desc = T(f"皮膚科專科醫師甄審筆試 101–115 年中以 {name} 為主的{short}題，共 {len(qs)} 題，附官方答案。",
              f"The {len(qs)} {short.lower()} questions of the ROC year 101–115 (2012–2026) Taiwan dermatology "
-             f"board exams that mainly test {name}, with official answers.")
+             f"board exams that mainly test {name}, with official answers.",
+             f"대만 피부과 전문의 필기시험 민국 101–115년(2012–2026년) 기출 가운데 주로 {name} 내용을 묻는 "
+             f"{short} 문제 {len(qs)}문항을 공식 정답과 함께 정리함.")
     card = (book, {"kicker": "專科考試 · 其他參考書", "title": f"{zh_short}題", "subtitle": name,
                    "foot": f"考題 {len(qs)} 題"})
     return page(shell, path=f"/exam/{book}", title=suffixed(title),
-                description=desc, og_title=title, crumbs=[(T(f"{short}題", f"{short} questions"), f"/exam/{book}")],
+                description=desc, og_title=title, crumbs=[(T(f"{short}題", f"{short} questions", f"{short} 문제"), f"/exam/{book}")],
                 jsonld_type="WebPage", body=body, page_kind="book", card=card)
 
 
@@ -1539,30 +1722,35 @@ def practice_chapters(data, by_chapter) -> str:
         boxes = []
         for n in groups[k]:
             zh = chapter_zh(data, n)
-            name = f"Ch.{n} {data['chapters'][n]['title']}" + (f"（{zh}）" if zh and not is_en() else "")
-            count = (T(f"{len(by_chapter[n])} 題", f"{len(by_chapter[n])} Q") if n in tested
-                     else T("0 題，僅模擬題", "0 Q, mock only"))
+            name = f"Ch.{n} {data['chapters'][n]['title']}" + (f"（{zh}）" if zh and not is_tr() else "")
+            count = (T(f"{len(by_chapter[n])} 題", f"{len(by_chapter[n])} Q", f"{len(by_chapter[n])}문항") if n in tested
+                     else T("0 題，僅模擬題", "0 Q, mock only", "0문항, 모의 문제만"))
             boxes.append(
                 f'<label class="ex-check"><input type="checkbox" name="ex-chap" value="{n}" aria-label="{esc(name)}"> '
                 f'<span>{esc(name)} <span class="ex-chap-n">{count}</span></span></label>')
         out.append(
             f'<details class="ex-chap-part"><summary>{esc(part_name(data, k))} '
             f'<span class="ex-chap-n" data-part-picked="{k}">'
-            + T(f"（{len(boxes)} 章）", f"({len(boxes)} chapters)") + '</span></summary>'
+            + T(f"（{len(boxes)} 章）", f"({len(boxes)} chapters)", f"({len(boxes)}개 챕터)") + '</span></summary>'
             f'<div class="ex-chap-list" data-part="{k}">'
             f'<button type="button" class="ex-part-all" aria-label="{esc(part_name(data, k))} '
-            + T("全選或全不選", "select or clear all") + '">'
-            + T("整個 Part 全選／全不選", "Select or clear the whole Part") + '</button>'
+            + T("全選或全不選", "select or clear all", "전체 선택 또는 해제") + '">'
+            + T("整個 Part 全選／全不選", "Select or clear the whole Part", "Part 전체 선택/해제") + '</button>'
             f'{"".join(boxes)}</div></details>')
-    if is_en():
+    if is_tr():
+        every, pick = TR("All chapters", "전체 챕터"), TR("Choose chapters", "챕터 직접 선택")
         return (
-            '<fieldset class="ex-fieldset ex-chap-set"><legend>Chapters</legend>'
-            '<label class="ex-check"><input type="radio" name="ex-scope" value="all" aria-label="All chapters" checked> All chapters</label>'
-            '<label class="ex-check"><input type="radio" name="ex-scope" value="pick" aria-label="Choose chapters"> Choose chapters</label>'
+            f'<fieldset class="ex-fieldset ex-chap-set"><legend>{TR("Chapters", "챕터")}</legend>'
+            f'<label class="ex-check"><input type="radio" name="ex-scope" value="all" aria-label="{every}" checked> {every}</label>'
+            f'<label class="ex-check"><input type="radio" name="ex-scope" value="pick" aria-label="{pick}"> {pick}</label>'
             '<div class="ex-chap-pick" hidden>'
-            '<p class="ex-mock-note">Pick any number of chapters; a question can belong to several chapters and is included '
-            'if any of them is picked. Counts are past questions from ROC years 101–115.</p>'
-            '<div class="ex-toolbar"><button type="button" class="ex-chap-none">Clear chapter choice</button>'
+            '<p class="ex-mock-note">'
+            + TR('Pick any number of chapters; a question can belong to several chapters and is included '
+                 'if any of them is picked. Counts are past questions from ROC years 101–115.',
+                 '여러 챕터를 고를 수 있음. 한 문제가 여러 챕터에 속할 수 있으며, 그중 하나만 골라도 포함됨. '
+                 '문항 수는 민국 101–115년 기출문제 기준.')
+            + '</p><div class="ex-toolbar"><button type="button" class="ex-chap-none">'
+            + TR("Clear chapter choice", "챕터 선택 해제") + '</button>'
             '<span class="ex-chap-count" aria-live="polite"></span></div>'
             f'{"".join(out)}</div></fieldset>')
     return (
@@ -1577,7 +1765,7 @@ def practice_chapters(data, by_chapter) -> str:
 
 
 def practice_page(shell, data, by_year, by_chapter, n_mock: int, card) -> str:
-    if is_en():
+    if is_tr():
         return practice_page_en(shell, data, by_year, by_chapter, n_mock, card)
     # 模擬考 replaces the year selection with the mock bank; shown only once the bank has questions.
     mock = (
@@ -1636,85 +1824,125 @@ def practice_page(shell, data, by_year, by_chapter, n_mock: int, card) -> str:
 
 def practice_page_en(shell, data, by_year, by_chapter, n_mock: int, card) -> str:
     mock = (
-        '<fieldset class="ex-fieldset ex-mock-set"><legend>Mock exam</legend>'
-        f'<label class="ex-check"><input type="checkbox" name="ex-mock" value="1" aria-label="Mock exam (bank of {n_mock} questions)">'
-        f' Mock exam (bank of {n_mock} questions)</label>'
-        f'<p class="ex-mock-note">When ticked, questions come from the mock bank instead ({MOCK_LABEL_EN}; '
-        "the year choice does not apply, chapters and attempt status still do). The mock questions were newly written "
-        "from Fitzpatrick and McKee in the style of past exams; each was answered independently and checked sentence by "
-        "sentence against the source. Their attempts are stored separately and do not count toward past-question "
-        "statistics or the wrong-answer list.</p></fieldset>"
+        f'<fieldset class="ex-fieldset ex-mock-set"><legend>{TR("Mock exam", "모의고사")}</legend>'
+        f'<label class="ex-check"><input type="checkbox" name="ex-mock" value="1" aria-label="'
+        + TR(f"Mock exam (bank of {n_mock} questions)", f"모의고사 (문제은행 {n_mock}문항)") + '">'
+        f' {TR(f"Mock exam (bank of {n_mock} questions)", f"모의고사 (문제은행 {n_mock}문항)")}</label>'
+        '<p class="ex-mock-note">'
+        + TR(f'When ticked, questions come from the mock bank instead ({MOCK_LABEL_EN}; '
+             "the year choice does not apply, chapters and attempt status still do). The mock questions were newly written "
+             "from Fitzpatrick and McKee in the style of past exams; each was answered independently and checked sentence by "
+             "sentence against the source. Their attempts are stored separately and do not count toward past-question "
+             "statistics or the wrong-answer list.",
+             f'선택하면 모의 문제에서 출제함 ({MOCK_LABEL_KO}; 연도 선택은 적용되지 않고, 챕터와 풀이 상태는 선택 가능). '
+             '모의 문제는 Fitzpatrick과 McKee를 바탕으로 역대 기출 유형에 맞춰 새로 작성했으며, 문항마다 독립적으로 풀어 보고 '
+             '원문과 한 문장씩 대조해 확인함. 풀이 기록은 따로 저장되며 기출문제 풀이 통계와 오답 노트에는 포함되지 않음.')
+        + "</p></fieldset>"
     ) if n_mock else ""
     years = "".join(
-        f'<label class="ex-check"><input type="checkbox" name="ex-year" value="{y}" checked aria-label="Year {y}"> {y}</label>'
+        f'<label class="ex-check"><input type="checkbox" name="ex-year" value="{y}" checked '
+        f'aria-label="{TR(f"Year {y}", f"{y}년")}"> {TR(str(y), f"{y}년")}</label>'
         for y in sorted(by_year)
     )
-    year_links = "".join(f'<li><a href="{ep(f"/exam/year-{y}")}">Year {y}</a></li>' for y in sorted(by_year))
+    year_links = "".join(f'<li><a href="{ep(f"/exam/year-{y}")}">{TR(f"Year {y}", f"{y}년")}</a></li>'
+                         for y in sorted(by_year))
     radio = lambda name, value, label, checked="": (  # noqa: E731
         f'<label class="ex-check"><input type="radio" name="{name}" value="{value}" aria-label="{label}"{checked}> {label}</label>')
     body = (
-        '<p class="ex-kicker">Past papers</p><h1 class="ex-h1">Choose years / random questions</h1>'
+        f'<p class="ex-kicker">{TR("Past papers", "기출문제")}</p>'
+        f'<h1 class="ex-h1">{TR("Choose years / random questions", "연도 선택 / 무작위 출제")}</h1>'
         f"{NOTICE}"
         '<form class="ex-practice-form" data-practice-form>'
         f"{mock}"
-        '<fieldset class="ex-fieldset ex-year-set"><legend>Exam years (ROC)</legend>'
+        f'<fieldset class="ex-fieldset ex-year-set"><legend>{TR("Exam years (ROC)", "출제 연도 (민국)")}</legend>'
         f'<div class="ex-checks">{years}</div>'
-        '<div class="ex-toolbar"><button type="button" class="ex-years-all">Select all</button>'
-        '<button type="button" class="ex-years-none">Clear all</button></div></fieldset>'
+        f'<div class="ex-toolbar"><button type="button" class="ex-years-all">{TR("Select all", "전체 선택")}</button>'
+        f'<button type="button" class="ex-years-none">{TR("Clear all", "전체 해제")}</button></div></fieldset>'
         f"{practice_chapters(data, by_chapter)}"
-        '<fieldset class="ex-fieldset"><legend>Attempt status</legend>'
-        + radio("ex-status", "all", "Any", " checked") + radio("ex-status", "new", "Not attempted")
-        + radio("ex-status", "wrong", "Answered wrong") + radio("ex-status", "todo", "Not attempted or wrong")
-        + '<p class="ex-mock-note">Based on the attempts saved on this device; "Answered wrong" means the most recent '
-        'attempt was wrong, counted separately from the wrong-answer list.</p></fieldset>'
-        '<fieldset class="ex-fieldset"><legend>Number of questions</legend>'
-        '<select name="ex-count" class="ex-select" aria-label="Number of questions">'
-        '<option value="10">10</option><option value="25">25</option><option value="50" selected>50</option>'
-        '<option value="100">100</option><option value="0">All</option></select></fieldset>'
-        '<fieldset class="ex-fieldset"><legend>Order</legend>'
-        + radio("ex-order", "random", "Random", " checked") + radio("ex-order", "year", "By year and number")
+        f'<fieldset class="ex-fieldset"><legend>{TR("Attempt status", "풀이 상태")}</legend>'
+        + radio("ex-status", "all", TR("Any", "전체"), " checked") + radio("ex-status", "new", TR("Not attempted", "안 푼 문제"))
+        + radio("ex-status", "wrong", TR("Answered wrong", "틀린 문제"))
+        + radio("ex-status", "todo", TR("Not attempted or wrong", "안 풀었거나 틀린 문제"))
+        + '<p class="ex-mock-note">'
+        + TR('Based on the attempts saved on this device; "Answered wrong" means the most recent '
+             'attempt was wrong, counted separately from the wrong-answer list.',
+             '이 기기에 저장된 풀이 기록 기준. "틀린 문제"는 가장 최근 풀이에서 틀린 문제를 뜻하며, 오답 노트와는 별도로 집계함.')
+        + '</p></fieldset>'
+        f'<fieldset class="ex-fieldset"><legend>{TR("Number of questions", "문항 수")}</legend>'
+        f'<select name="ex-count" class="ex-select" aria-label="{TR("Number of questions", "문항 수")}">'
+        + "".join(f'<option value="{v}"{" selected" if v == 50 else ""}>{TR(str(v), f"{v}문항")}</option>'
+                  for v in (10, 25, 50, 100))
+        + f'<option value="0">{TR("All", "전체")}</option></select></fieldset>'
+        f'<fieldset class="ex-fieldset"><legend>{TR("Order", "출제 순서")}</legend>'
+        + radio("ex-order", "random", TR("Random", "무작위"), " checked")
+        + radio("ex-order", "year", TR("By year and number", "연도와 문항 번호 순"))
         + '</fieldset>'
-        '<div class="ex-toolbar"><button type="button" class="ex-build">Build the paper and start the timer</button>'
+        '<div class="ex-toolbar"><button type="button" class="ex-build">'
+        + TR("Build the paper and start the timer", "시험지 생성 및 타이머 시작") + '</button>'
         '<span class="ex-build-note" aria-live="polite"></span></div></form>'
         '<div class="ex-exam-bar" data-exam-bar hidden>'
         '<span class="ex-timer" aria-live="off">00:00</span>'
-        '<button type="button" class="ex-finish">Finish and score</button>'
+        f'<button type="button" class="ex-finish">{TR("Finish and score", "제출하고 채점")}</button>'
         '<span class="ex-score" aria-live="polite"></span></div>'
         '<div id="ex-practice-list" class="ex-review-list">'
-        '<p class="ex-pending">Choose the range, number and order, then press "Build the paper".</p></div>'
-        '<noscript><p class="ex-meta">This feature needs JavaScript. Without it, open a single year\'s past paper:</p>'
+        '<p class="ex-pending">'
+        + TR('Choose the range, number and order, then press "Build the paper".',
+             '출제 범위, 문항 수와 순서를 고른 뒤 "시험지 생성"을 누를 것.') + '</p></div>'
+        '<noscript><p class="ex-meta">'
+        + TR("This feature needs JavaScript. Without it, open a single year's past paper:",
+             "이 기능은 JavaScript가 필요함. 사용할 수 없으면 연도별 기출문제를 바로 열 것:") + '</p>'
         f'<ul class="ex-year-links">{year_links}</ul></noscript>'
     )
-    title = "Dermatology Board Exam Past Papers: Choose Years or Random Questions"
-    desc = ("Pick years and a question count from the ROC year 101–115 (2012–2026) Taiwan dermatology board exam "
-            "multiple-choice questions, in random or exam order, with a timer and scoring"
-            + (f"; or take a mock exam ({n_mock} practice questions, not official exam questions)." if n_mock else "."))
+    title = TR("Dermatology Board Exam Past Papers: Choose Years or Random Questions",
+               "피부과 전문의 시험 기출문제: 연도 선택과 무작위 출제")
+    desc = TR("Pick years and a question count from the ROC year 101–115 (2012–2026) Taiwan dermatology board exam "
+              "multiple-choice questions, in random or exam order, with a timer and scoring"
+              + (f"; or take a mock exam ({n_mock} practice questions, not official exam questions)." if n_mock else "."),
+              "대만 피부과 전문의 필기시험 민국 101–115년(2012–2026년) 객관식 기출문제에서 연도와 문항 수를 골라 "
+              "무작위 또는 출제 순서대로 풀고, 시간을 재며 제출해 채점할 수 있음"
+              + (f". 모의고사({n_mock}문항, {MOCK_LABEL_KO})도 풀 수 있음." if n_mock else "."))
     return page(shell, path="/exam/practice", title=suffixed(title),
-                description=desc, og_title=title, crumbs=[("Choose / random", "/exam/practice")],
-                jsonld_type="WebPage", body=body, page_kind="practice", mock_data=bool(n_mock), card=card)
+                description=desc, og_title=title, crumbs=[(TR("Choose / random", "연도 선택 / 무작위"), "/exam/practice")],
+                jsonld_type="WebPage", body=body, page_kind="practice", mock_data=bool(n_mock), card=card,
+                # The mock bank renders at runtime from mock-data.json: while any mock record is
+                # still untranslated the page would show Chinese questions, so it stays noindex.
+                noindex=bool(EN_PENDING["mock"]))
 
 
 def review_page(shell, card) -> str:
-    if is_en():
+    if is_tr():
         body = (
-            '<p class="ex-kicker">Review tools</p><h1 class="ex-h1">Wrong-answer list and Anki export</h1>'
+            f'<p class="ex-kicker">{TR("Review tools", "복습 도구")}</p>'
+            f'<h1 class="ex-h1">{TR("Wrong-answer list and Anki export", "오답 노트와 Anki 내보내기")}</h1>'
             f"{NOTICE}"
-            '<p class="ex-meta">Questions answered wrong in answer mode are saved in this device\'s browser '
-            "(they do not sync between computers or phones). Once answered right, a question can be removed from the list.</p>"
-            '<div class="ex-toolbar"><button type="button" class="ex-anki" data-scope="wrong">Export wrong answers to Anki (CSV)</button>'
-            '<button type="button" class="ex-anki" data-scope="all">Export all questions to Anki (CSV)</button>'
-            '<button type="button" class="ex-clear-wrong">Clear the wrong-answer list</button></div>'
-            '<p class="ex-meta">To import into Anki: File → Import, field separator comma; the first field is the front, '
-            'the second the back; tick "Allow HTML in fields".</p>'
+            '<p class="ex-meta">'
+            + TR("Questions answered wrong in answer mode are saved in this device's browser "
+                 "(they do not sync between computers or phones). Once answered right, a question can be removed from the list.",
+                 "풀이 모드에서 틀린 문제는 이 기기의 브라우저에 자동 저장됨 (다른 컴퓨터나 휴대폰과 동기화되지 않음). "
+                 "맞히고 나면 오답 노트에서 뺄 수 있음.") + '</p>'
+            '<div class="ex-toolbar"><button type="button" class="ex-anki" data-scope="wrong">'
+            + TR("Export wrong answers to Anki (CSV)", "오답을 Anki로 내보내기 (CSV)") + '</button>'
+            '<button type="button" class="ex-anki" data-scope="all">'
+            + TR("Export all questions to Anki (CSV)", "전체 문제를 Anki로 내보내기 (CSV)") + '</button>'
+            '<button type="button" class="ex-clear-wrong">'
+            + TR("Clear the wrong-answer list", "오답 노트 비우기") + '</button></div>'
+            '<p class="ex-meta">'
+            + TR('To import into Anki: File → Import, field separator comma; the first field is the front, '
+                 'the second the back; tick "Allow HTML in fields".',
+                 'Anki로 가져오기: 파일 → 가져오기에서 필드 구분자를 쉼표로 고르고, 첫째 필드는 앞면, 둘째 필드는 뒷면이며, '
+                 '"필드에서 HTML 허용"을 선택할 것.') + '</p>'
             f"{mode_bar()}"
-            '<div id="ex-review-list" class="ex-review-list"><p class="ex-pending">No wrong answers yet, '
-            "or JavaScript is disabled in this browser.</p></div>"
+            '<div id="ex-review-list" class="ex-review-list"><p class="ex-pending">'
+            + TR("No wrong answers yet, or JavaScript is disabled in this browser.",
+                 "아직 틀린 문제가 없거나, 이 브라우저에서 JavaScript가 꺼져 있음.") + "</p></div>"
         )
-        title = "Dermatology Board Exam Wrong-Answer List"
-        desc = ("Wrong-answer list for the dermatology board exam study notes: re-practise questions answered wrong "
-                "in answer mode and export them as Anki cards.")
+        title = TR("Dermatology Board Exam Wrong-Answer List", "피부과 전문의 시험 오답 노트")
+        desc = TR("Wrong-answer list for the dermatology board exam study notes: re-practise questions answered wrong "
+                  "in answer mode and export them as Anki cards.",
+                  "피부과 전문의 시험 공부 노트의 오답 노트: 풀이 모드에서 틀린 기출문제를 모아 다시 풀고, "
+                  "Anki 카드로 내보낼 수 있음. 기록은 이 기기의 브라우저에만 저장되며 다른 기기와 동기화되지 않음.")
         return page(shell, path="/exam/review", title=suffixed(title),
-                    description=desc, og_title=title, crumbs=[("Wrong answers", "/exam/review")],
+                    description=desc, og_title=title, crumbs=[(TR("Wrong answers", "오답 노트"), "/exam/review")],
                     jsonld_type="WebPage", body=body, page_kind="review", card=card)
     body = (
         '<p class="ex-kicker">複習工具</p><h1 class="ex-h1">錯題本與 Anki 匯出</h1>'
@@ -1747,7 +1975,7 @@ def _ext(url: str, label: str) -> str:
 
 
 def info_page(shell, card) -> str:
-    if is_en():
+    if is_tr():
         return info_page_en(shell, card)
     src = lambda n, label: _ext(f"{DERMA_SPECIALIST}{n}", label)  # noqa: E731
     years = "".join(f'<a href="/exam/year-{y}">{y}</a>{"、" if y < 115 else ""}' for y in range(101, 116))
@@ -1819,82 +2047,138 @@ def info_page(shell, card) -> str:
 
 
 def info_page_en(shell, card) -> str:
-    """English /en/exam/info: the same facts as info_page(); the linked announcements stay Chinese."""
+    """Translated /en/exam/info, /ko/exam/info: the same facts as info_page(); the linked
+    announcements stay Chinese."""
     src = lambda n, label: _ext(f"{DERMA_SPECIALIST}{n}", label)  # noqa: E731
     zh_link = '<span lang="zh-Hant">{}</span>'.format
     years = ", ".join(f'<a href="{ep(f"/exam/year-{y}")}">{y}</a>' for y in range(101, 116))
+    rules = src(1, zh_link("皮膚科專科醫師甄審原則"))
+    scope = src(8, zh_link("甄審筆試出題參考範圍"))
     body = (
-        '<p class="ex-kicker">Exam information</p>'
-        '<h1 class="ex-h1">Taiwan Dermatology Board Certification Exam: Information</h1>'
-        '<p class="ex-lead">Exam dates for ROC year 116 (2027), eligibility, exam format and pass marks, summarised from the '
-        f'board certification announcements of the {_ext("https://www.derma.org.tw/specialist/download.php?id=9", "Taiwanese Dermatological Association")} '
-        '(in Chinese).</p>'
+        f'<p class="ex-kicker">{TR("Exam information", "시험 정보")}</p>'
+        '<h1 class="ex-h1">'
+        + TR("Taiwan Dermatology Board Certification Exam: Information", "대만 피부과 전문의 자격시험 정보") + '</h1>'
+        '<p class="ex-lead">'
+        + TR('Exam dates for ROC year 116 (2027), eligibility, exam format and pass marks, summarised from the '
+             f'board certification announcements of the {_ext("https://www.derma.org.tw/specialist/download.php?id=9", "Taiwanese Dermatological Association")} '
+             '(in Chinese).',
+             '민국 116년(2027년) 시험 일정, 응시 자격, 시험 형식과 합격 기준을 '
+             f'{_ext("https://www.derma.org.tw/specialist/download.php?id=9", "대만피부과학회")}의 전문의 자격시험 공고(중국어)에서 정리함.')
+        + '</p>'
 
-        '<h2 class="ex-h2" id="dates">Exam dates, ROC year 116 (2027)</h2>'
-        '<table class="ex-table"><thead><tr><th scope="col">Item</th><th scope="col">Date and time</th>'
-        '<th scope="col">Venue</th></tr></thead><tbody>'
-        '<tr><td>Written exam</td><td>Sunday 22 August 2027, morning</td><td>To be announced</td></tr>'
-        '<tr><td>Oral exam</td><td>Sunday 22 August 2027, afternoon</td><td>To be announced</td></tr>'
-        '<tr><td>Registration</td><td>Dates and method to be announced</td><td>—</td></tr>'
+        '<h2 class="ex-h2" id="dates">' + TR("Exam dates, ROC year 116 (2027)", "민국 116년(2027년) 시험 일정") + '</h2>'
+        f'<table class="ex-table"><thead><tr><th scope="col">{TR("Item", "항목")}</th>'
+        f'<th scope="col">{TR("Date and time", "날짜와 시간")}</th>'
+        f'<th scope="col">{TR("Venue", "장소")}</th></tr></thead><tbody>'
+        f'<tr><td>{TR("Written exam", "필기시험")}</td><td>{TR("Sunday 22 August 2027, morning", "2027년 8월 22일(일) 오전")}</td>'
+        f'<td>{TR("To be announced", "미정")}</td></tr>'
+        f'<tr><td>{TR("Oral exam", "구술시험")}</td><td>{TR("Sunday 22 August 2027, afternoon", "2027년 8월 22일(일) 오후")}</td>'
+        f'<td>{TR("To be announced", "미정")}</td></tr>'
+        f'<tr><td>{TR("Registration", "접수")}</td><td>{TR("Dates and method to be announced", "날짜와 방법 미정")}</td><td>—</td></tr>'
         '</tbody></table>'
-        f'<p class="ex-meta">Source: {src(14, zh_link("116年度皮膚科專科醫師甄審"))}. '
-        'The certification rules require registration, exam dates and venue to be announced three months before the exam.</p>'
-        '<p class="ex-meta">For reference, the previous year (ROC 115, 2026): registration ran from 15 July to 5 August 2026 '
-        'by registered post (postmark date counts); the written exam was on Sunday 23 August, 8 am to 12 noon, and the oral '
-        'exam the same afternoon, 1 to 6 pm, at the National Taiwan University College of Medicine '
-        f'({src(13, zh_link("115年度皮膚科專科醫師甄審"))}).</p>'
+        '<p class="ex-meta">'
+        + TR(f'Source: {src(14, zh_link("116年度皮膚科專科醫師甄審"))}. '
+             'The certification rules require registration, exam dates and venue to be announced three months before the exam.',
+             f'출처: {src(14, zh_link("116年度皮膚科專科醫師甄審"))}. '
+             '자격시험 규정상 접수, 시험 날짜와 장소는 시험 3개월 전에 공고함.')
+        + '</p><p class="ex-meta">'
+        + TR('For reference, the previous year (ROC 115, 2026): registration ran from 15 July to 5 August 2026 '
+             'by registered post (postmark date counts); the written exam was on Sunday 23 August, 8 am to 12 noon, and the oral '
+             'exam the same afternoon, 1 to 6 pm, at the National Taiwan University College of Medicine '
+             f'({src(13, zh_link("115年度皮膚科專科醫師甄審"))}).',
+             '참고로 전년도(민국 115년, 2026년)에는 접수 기간이 2026년 7월 15일부터 8월 5일까지였고 등기우편으로 접수했으며 '
+             '소인 날짜 기준이었음. 필기시험은 8월 23일(일) 오전 8–12시, 구술시험은 같은 날 오후 1–6시였고, '
+             f'장소는 국립대만대학교 의과대학이었음 ({src(13, zh_link("115年度皮膚科專科醫師甄審"))}).')
+        + '</p>'
 
-        '<h2 class="ex-h2" id="eligibility">Eligibility</h2>'
-        '<ul class="ex-list">'
-        '<li>Completed training at a dermatology residency training hospital in Taiwan, with a certificate: at least '
-        '3 years 6 months for training started on or before 31 July 2019; at least 4 years for training started on or after 1 August 2019.</li>'
-        '<li>Holders of a foreign dermatology specialist certificate recognised by the association (the written exam may be waived).</li>'
-        '<li>Those who previously held dermatology specialist status and lost it.</li>'
-        '<li>Those who passed the written exam within the previous two years but failed the oral exam.</li>'
-        '</ul>'
-        '<p class="ex-meta">Training time counts up to the day of the oral exam; a break of more than five years requires '
-        'retraining. For military service, maternity leave or statutory reasons, candidates may sit the exam up to four '
-        'months early but must make up the time before the certificate is issued. '
-        f'See the {src(1, zh_link("皮膚科專科醫師甄審原則"))} (certification rules, amended 12 October 2026).</p>'
+        '<h2 class="ex-h2" id="eligibility">' + TR("Eligibility", "응시 자격") + '</h2>'
+        '<ul class="ex-list"><li>'
+        + TR('Completed training at a dermatology residency training hospital in Taiwan, with a certificate: at least '
+             '3 years 6 months for training started on or before 31 July 2019; at least 4 years for training started on or after 1 August 2019.',
+             '대만 국내 피부과 전문의 수련병원에서 수련을 마치고 증명서를 받은 자: 2019년 7월 31일 이전에 수련을 시작한 경우 '
+             '3년 6개월 이상, 2019년 8월 1일부터 수련을 시작한 경우 4년 이상.')
+        + '</li><li>'
+        + TR('Holders of a foreign dermatology specialist certificate recognised by the association (the written exam may be waived).',
+             '학회가 인정하는 외국 피부과 전문의 자격증 소지자 (필기시험 면제 가능).')
+        + '</li><li>'
+        + TR('Those who previously held dermatology specialist status and lost it.', '피부과 전문의 자격을 가졌다가 상실한 자.')
+        + '</li><li>'
+        + TR('Those who passed the written exam within the previous two years but failed the oral exam.',
+             '최근 2년 이내에 필기시험에 합격했으나 구술시험에 불합격한 자.')
+        + '</li></ul><p class="ex-meta">'
+        + TR('Training time counts up to the day of the oral exam; a break of more than five years requires '
+             'retraining. For military service, maternity leave or statutory reasons, candidates may sit the exam up to four '
+             'months early but must make up the time before the certificate is issued. '
+             f'See the {rules} (certification rules, amended 12 October 2026).',
+             '수련 기간은 구술시험 당일까지 계산하며, 5년 넘게 중단하면 다시 수련해야 함. 병역, 출산휴가 또는 법령에 따른 사유가 '
+             '있으면 최대 4개월 앞당겨 응시할 수 있으나 자격증 발급 전까지 부족한 기간을 채워야 함. '
+             f'자세한 내용은 {rules}(자격시험 규정, 2026년 10월 12일 개정) 참고.')
+        + '</p>'
 
-        '<h2 class="ex-h2" id="format">Exam format</h2>'
-        '<ul class="ex-list">'
-        '<li><strong>Written exam</strong>: multiple-choice questions plus a practical test (station rotation); '
-        'questions are written in Chinese and technical terms may be in English.</li>'
-        '<li><strong>Practical test</strong>: microscope slides are drawn from the 626 diseases listed by the association; '
-        'fungus questions appear only in the practical test, as single-answer questions, drawn from the 40 strains of the '
-        'core fungal teaching list for residents.</li>'
-        '<li><strong>Oral exam</strong>: conducted by at least five examiners, covering the same scope as the written exam.</li>'
-        '</ul>'
-        f'<p class="ex-meta">Sources: {src(1, zh_link("皮膚科專科醫師甄審原則"))}, points 3 and 4 (written and oral exams); '
-        f'{src(8, zh_link("甄審筆試出題參考範圍"))} (the 626 slide diseases and 40 core fungi).</p>'
+        '<h2 class="ex-h2" id="format">' + TR("Exam format", "시험 형식") + '</h2>'
+        '<ul class="ex-list"><li>'
+        + TR('<strong>Written exam</strong>: multiple-choice questions plus a practical test (station rotation); '
+             'questions are written in Chinese and technical terms may be in English.',
+             '<strong>필기시험</strong>: 객관식 + 실물 시험(스테이션 순환). 문제는 중국어로 출제하며 전문 용어는 영어를 쓸 수 있음.')
+        + '</li><li>'
+        + TR('<strong>Practical test</strong>: microscope slides are drawn from the 626 diseases listed by the association; '
+             'fungus questions appear only in the practical test, as single-answer questions, drawn from the 40 strains of the '
+             'core fungal teaching list for residents.',
+             '<strong>실물 시험</strong>: 현미경 슬라이드는 학회가 공고한 626개 질환에서 출제함. 진균 문제는 실물 시험에만 '
+             '단일 정답형으로 나오며, 범위는 전공의 수련 핵심 진균 교육 목록 40균주임.')
+        + '</li><li>'
+        + TR('<strong>Oral exam</strong>: conducted by at least five examiners, covering the same scope as the written exam.',
+             '<strong>구술시험</strong>: 구술 위원 5명 이상이 진행하며, 범위는 필기시험과 같음.')
+        + '</li></ul><p class="ex-meta">'
+        + TR(f'Sources: {rules}, points 3 and 4 (written and oral exams); '
+             f'{scope} (the 626 slide diseases and 40 core fungi).',
+             f'출처: {rules} 제3, 4항(필기시험과 구술시험), {scope}(슬라이드 626개 질환과 핵심 진균 40균주).')
+        + '</p>'
 
-        '<h2 class="ex-h2" id="passing">Pass marks</h2>'
-        '<ul class="ex-list">'
-        '<li>Written exam: at least 60 in the multiple-choice part, and an average of at least 60 across the multiple-choice '
-        'part and the practical test (out of 100).</li>'
-        '<li>Oral exam: the examiners\' average score must be at least 60.</li>'
-        '<li>Passing requires both the written and the oral exam. All candidates may sit the oral exam, but the oral score is '
-        'not kept for those who fail the written exam; for those who fail the oral exam, a written pass is kept for two years.</li>'
-        '<li>Publications add up to 10 points to the average of the multiple-choice part and the practical test: 1 point per '
-        'first-author paper in an SCI/SCIE journal; in Dermatologica Sinica, 3 points for an original article, 2 for a review, '
-        '1 for a short report or correspondence. Sole first authorship only; the acceptance date counts.</li>'
-        '</ul>'
-        f'<p class="ex-meta">Source: {src(1, zh_link("皮膚科專科醫師甄審原則"))}, points 3 and 5.</p>'
+        '<h2 class="ex-h2" id="passing">' + TR("Pass marks", "합격 기준") + '</h2>'
+        '<ul class="ex-list"><li>'
+        + TR('Written exam: at least 60 in the multiple-choice part, and an average of at least 60 across the multiple-choice '
+             'part and the practical test (out of 100).',
+             '필기시험: 객관식 60점 이상, 그리고 객관식과 실물 시험의 평균 60점 이상 (100점 만점).')
+        + '</li><li>'
+        + TR("Oral exam: the examiners' average score must be at least 60.", '구술시험: 구술 위원 평가 점수의 평균 60점 이상.')
+        + '</li><li>'
+        + TR('Passing requires both the written and the oral exam. All candidates may sit the oral exam, but the oral score is '
+             'not kept for those who fail the written exam; for those who fail the oral exam, a written pass is kept for two years.',
+             '필기시험과 구술시험에 모두 통과해야 합격임. 모든 응시자가 구술시험을 볼 수 있으나, 필기시험 불합격자의 구술시험 '
+             '성적은 유지되지 않음. 구술시험 불합격자의 필기시험 합격 성적은 2년간 유지됨.')
+        + '</li><li>'
+        + TR('Publications add up to 10 points to the average of the multiple-choice part and the practical test: 1 point per '
+             'first-author paper in an SCI/SCIE journal; in Dermatologica Sinica, 3 points for an original article, 2 for a review, '
+             '1 for a short report or correspondence. Sole first authorship only; the acceptance date counts.',
+             '논문 가산점은 최대 10점이며 객관식과 실물 시험의 평균 점수에 더함: SCI/SCIE 학술지 제1저자 논문 편당 1점, '
+             'Dermatologica Sinica 원저 3점, 종설 2점, 단보 또는 서신 1점. 단독 제1저자만 인정하며 게재 승인일 기준.')
+        + '</li></ul><p class="ex-meta">'
+        + TR(f'Source: {rules}, points 3 and 5.', f'출처: {rules} 제3, 5항.')
+        + '</p>'
 
-        '<h2 class="ex-h2" id="past">Past exam papers</h2>'
-        '<p class="ex-meta">The association publishes past multiple-choice questions, practical tests and answer keys in its '
-        f'{_ext("https://www.derma.org.tw/specialist/download.php?id=9", "past exam announcements")}. '
-        'This site turns the ROC year 101–115 multiple-choice questions into answerable past papers, each question with an '
-        f'explanation: years {years}; or <a href="{ep("/exam/practice")}">choose years or random questions</a>.</p>'
+        '<h2 class="ex-h2" id="past">' + TR("Past exam papers", "역대 기출문제") + '</h2>'
+        '<p class="ex-meta">'
+        + TR('The association publishes past multiple-choice questions, practical tests and answer keys in its '
+             f'{_ext("https://www.derma.org.tw/specialist/download.php?id=9", "past exam announcements")}. '
+             'This site turns the ROC year 101–115 multiple-choice questions into answerable past papers, each question with an '
+             f'explanation: years {years}; or <a href="{ep("/exam/practice")}">choose years or random questions</a>.',
+             '학회는 '
+             f'{_ext("https://www.derma.org.tw/specialist/download.php?id=9", "역대 기출문제 공고")}에서 '
+             '역대 객관식, 실물 시험과 공식 정답을 공개함. 이 사이트는 민국 101–115년 객관식을 풀 수 있는 기출문제로 정리하고 '
+             f'문항마다 해설을 붙임: {years}년. <a href="{ep("/exam/practice")}">연도를 골라 풀거나 무작위로 출제</a>할 수도 있음.')
+        + '</p>'
     )
-    title = "Taiwan Dermatology Board Exam Information: 2027 Dates, Eligibility and Pass Marks"
-    desc = ("Taiwan dermatology board certification exam for ROC year 116 (2027): written and oral exam dates, eligibility, "
-            "format (multiple choice, practical test, oral exam), pass marks and publication points, summarised from the "
-            "Taiwanese Dermatological Association announcements.")
+    title = TR("Taiwan Dermatology Board Exam Information: 2027 Dates, Eligibility and Pass Marks",
+               "대만 피부과 전문의 시험 정보: 2027년 일정, 응시 자격과 합격 기준")
+    desc = TR("Taiwan dermatology board certification exam for ROC year 116 (2027): written and oral exam dates, eligibility, "
+              "format (multiple choice, practical test, oral exam), pass marks and publication points, summarised from the "
+              "Taiwanese Dermatological Association announcements.",
+              "대만 피부과 전문의 자격시험 민국 116년(2027년) 필기시험과 구술시험 일정, 응시 자격, 시험 형식(객관식, 실물 시험, "
+              "구술시험), 합격 기준과 논문 가산점을 대만피부과학회 공고에서 정리함.")
     return page(shell, path="/exam/info", title=suffixed(title),
-                description=desc, og_title="Taiwan Dermatology Board Exam Information",
-                crumbs=[("Exam information", "/exam/info")],
+                description=desc, og_title=TR("Taiwan Dermatology Board Exam Information", "대만 피부과 전문의 시험 정보"),
+                crumbs=[(TR("Exam information", "시험 정보"), "/exam/info")],
                 jsonld_type="WebPage", body=body, page_kind="info", card=card)
 
 
@@ -1980,6 +2264,10 @@ CARD_FIELDS_EN = {"low": "Low power", "high": "High power", "stains": "Special s
                   "ddx": "Look-alikes and how to tell them apart", "assoc": "Textbook associations",
                   "forms": "Forms tested"}
 CARD_NONE_EN = "Not mentioned in the textbook"
+CARD_FIELDS_KO = {"low": "저배율", "high": "고배율", "stains": "특수 염색 / IHC",
+                  "ddx": "비슷한 질환과 감별법", "assoc": "교재 관련 사항", "forms": "출제된 형태"}
+# The Korean overlay writes a field McKee does not cover as exactly this text.
+CARD_NONE_KO = "교과서에 언급 없음"
 # The few Chinese notes in slides.json (answer-key remarks), for the English page.
 SLIDE_NOTE_EN = {
     "anti-TNF 治療後": "after anti-TNF therapy",
@@ -1996,14 +2284,30 @@ SLIDE_NOTE_EN = {
     "考 Hurley 分期（stage 3）": "asks the Hurley stage (stage 3)",
     "考分期（stage IIB）": "asks the stage (stage IIB)",
 }
+SLIDE_NOTE_KO = {
+    "anti-TNF 治療後": "anti-TNF 치료 후",
+    "tumor stage 或 large cell transformation": "tumor stage 또는 large cell transformation",
+    "皮膚病灶為 pilar leiomyoma；第二小題：renal cell carcinoma":
+        "피부 병변은 pilar leiomyoma; 둘째 소문항: renal cell carcinoma",
+    "皮膚鏡": "피부확대경",
+    "皮膚鏡配對題": "피부확대경 짝짓기 문제",
+    "皮膚鏡（starburst pattern）": "피부확대경 (starburst pattern)",
+    "第二小題：CD8+": "둘째 소문항: CD8+",
+    "第二小題：Melkersson-Rosenthal syndrome": "둘째 소문항: Melkersson-Rosenthal syndrome",
+    "第二小題：Mycobacterium marinum": "둘째 소문항: Mycobacterium marinum",
+    "第二小題：plasmacytosis": "둘째 소문항: plasmacytosis",
+    "考 Hurley 分期（stage 3）": "Hurley 병기를 물음 (stage 3)",
+    "考分期（stage IIB）": "병기를 물음 (stage IIB)",
+}
 
 
 def is_card_none(text: str) -> bool:
-    return text in (CARD_NONE, CARD_NONE_EN)
+    return text in (CARD_NONE, CARD_NONE_EN, CARD_NONE_KO)
 
 
 def slide_note(text: str) -> str:
-    return SLIDE_NOTE_EN.get(text, text) if is_en() else text
+    return (SLIDE_NOTE_KO.get(text, text) if is_ko() else SLIDE_NOTE_EN.get(text, text) if is_en()
+            else text)
 
 
 def card_slug(name: str) -> str:
@@ -2128,34 +2432,37 @@ def slide_card_html(c: dict, targets: dict[str, str] | None = None,
                     else m.group(0))
         return CARD_BOLD.sub(sub, text)
     rows = []
-    # English page, card translation pending: its Chinese bullets, marked.
-    pending = is_en() and c["name"] in EN_PENDING["slide_cards"]
+    # Translated page, card translation pending: its Chinese bullets, marked.
+    pending = is_tr() and c["name"] in EN_PENDING["slide_cards"]
     if pending:
-        rows.append(EN_PENDING_NOTE)
+        rows.append(pending_note())
     for field, label in CARD_FIELDS:
         if c.get(field):
             lis = "".join(f"<li>{link_ddx(card_text(b['t'])) if field == 'ddx' else card_text(b['t'])}"
                           f"{refs(b['refs'])}</li>" for b in c[field])
             extra = ""
             if field == "ddx" and (backrefs or {}).get(c["name"]):
-                extra = ('<p class="sl-backref">' + T("也把本病列為鑑別的重點卡：", "Cards that list this as a look-alike: ")
-                         + T("、", ", ").join(card_link(n, esc(n)) for n in backrefs[c["name"]]) + "</p>")
-            rows.append(f'<div class="sl-card-f"><h4>{T(label, CARD_FIELDS_EN[field])}</h4><ul>{lis}</ul>{extra}</div>')
+                extra = ('<p class="sl-backref">' + T("也把本病列為鑑別的重點卡：", "Cards that list this as a look-alike: ",
+                                                      "이 질환을 감별 대상으로 든 요점 카드: ")
+                         + T("、", ", ", ", ").join(card_link(n, esc(n)) for n in backrefs[c["name"]]) + "</p>")
+            rows.append(f'<div class="sl-card-f"><h4>{T(label, CARD_FIELDS_EN[field], CARD_FIELDS_KO[field])}</h4>'
+                        f'<ul>{lis}</ul>{extra}</div>')
     if c.get("mcq"):
         lis = "".join(f'<li><a href="{ep("/exam/year-" + m["id"].split("-")[0])}#q-{m["id"]}">{m["id"]}</a> '
                       f'{esc(m["topic"])}</li>' for m in sorted(c["mcq"], key=lambda m: m["id"]))
-        rows.append(f'<div class="sl-card-f"><h4>{T("選擇題也考過", "Also asked in multiple-choice questions")}</h4>'
+        rows.append(f'<div class="sl-card-f"><h4>{T("選擇題也考過", "Also asked in multiple-choice questions", "객관식에서도 출제됨")}</h4>'
                     f'<ul>{lis}</ul></div>')
     pages = sorted({int(p) for field, _ in CARD_FIELDS for b in c.get(field, []) for _, p in b["refs"]})
     links = " · ".join(_ext(esc(link["url"]), esc(link["site"]))
-                       + (CARD_LINK_NOTE.get(link["site"], "") if not is_en()
-                          else " (sign-in required)" if link["site"] in CARD_LINK_NOTE else "")
+                       + (CARD_LINK_NOTE.get(link["site"], "") if not is_tr()
+                          else TR(" (sign-in required)", " (로그인 필요)") if link["site"] in CARD_LINK_NOTE else "")
                        for link in c.get("links", []))
-    zh = "" if is_en() else f' <span>{esc(c["zh"])}</span>'
+    zh = "" if is_tr() else f' <span>{esc(c["zh"])}</span>'
     html = (f'<div class="sl-card"><p class="sl-card-h">{esc(c["name"])}{zh}</p>'
             f'{"".join(rows)}<p class="sl-card-foot">'
-            + (f'<span>{T("看圖：", "Images: ")}{links}</span>' if links else "")
-            + f'<span class="sl-card-src">{T("依 McKee 5e 整理：p.", "From McKee 5e: p.")}{", ".join(map(str, pages))}</span></p></div>')
+            + (f'<span>{T("看圖：", "Images: ", "사진 보기: ")}{links}</span>' if links else "")
+            + f'<span class="sl-card-src">{T("依 McKee 5e 整理：p.", "From McKee 5e: p.", "McKee 5e 기준 정리: p.")}'
+            f'{", ".join(map(str, pages))}</span></p></div>')
     # Pending card: every Chinese text run (bullets, MCQ topics) gets lang="zh-Hant".
     return zh_spans(html) if pending else html
 
@@ -2250,9 +2557,9 @@ def slide_quiz(cards: dict[str, dict], meta: dict[str, tuple[str, int]]) -> list
     for name, c in sorted(cards.items(), key=lambda kv: kv[0].lower()):
         pats = quiz_patterns(name, c["zh"])
         g, years = meta[name]
-        entry = {"s": card_slug(name), "name": name, "zh": T(c["zh"], ""), "g": g, "n": years,
+        entry = {"s": card_slug(name), "name": name, "zh": T(c["zh"], "", ""), "g": g, "n": years,
                  "mcq": sorted(m["id"] for m in c.get("mcq", []))}
-        if is_en() and name in EN_PENDING["slide_cards"]:
+        if is_tr() and name in EN_PENDING["slide_cards"]:
             entry["pending"] = True
         for field in QUIZ_FIELDS:
             entry[field] = [card_text(quiz_mask(b["t"], pats)) for b in c[field] if not is_card_none(b["t"])]
@@ -2267,12 +2574,12 @@ def hit_label(q: dict) -> str:
 def hit_tip(dx: dict) -> str:
     parts = []
     if dx.get("variant"):
-        parts.append(T("答案寫法：", "Answer written as: ") + dx["variant"])
+        parts.append(T("答案寫法：", "Answer written as: ", "답안 표기: ") + dx["variant"])
     if dx.get("also"):
-        parts.append(T("也給滿分：", "Also full credit: ") + dx["also"])
+        parts.append(T("也給滿分：", "Also full credit: ", "만점 인정: ") + dx["also"])
     if dx.get("note"):
-        parts.append(T("附註：", "Note: ") + slide_note(dx["note"]))
-    return T("；", "; ").join(parts)
+        parts.append(T("附註：", "Note: ", "참고: ") + slide_note(dx["note"]))
+    return T("；", "; ", "; ").join(parts)
 
 
 def slide_hits_html(hits: list[tuple[dict, dict]]) -> str:
@@ -2335,20 +2642,22 @@ def slide_dx_rows(groups: dict[str, list], items: dict[int, dict], same: dict[in
         if g != group:
             group = g
             label = (f'Ch.{g} {esc(items[ids[0]]["chapter"])}' if ids
-                     else T("清單外（626 項清單沒有對應項目）", "Off-list (no matching item on the 626 list)"))
+                     else T("清單外（626 項清單沒有對應項目）", "Off-list (no matching item on the 626 list)",
+                            "목록 외 (626항목 목록에 해당 항목 없음)"))
             rows.append(f'<tr class="sl-grp" data-g="{g}"><th scope="colgroup" colspan="2">'
                         f'<span class="sl-grp-t">{label}</span>'
-                        f'<span class="ex-count">{T(f"{sizes[g]} 個", str(sizes[g]))}</span></th></tr>')
+                        f'<span class="ex-count">{T(f"{sizes[g]} 個", str(sizes[g]), f"{sizes[g]}개")}</span></th></tr>')
         listed = "".join(f'<span class="sl-item">Ch.{items[i]["ch"]} {esc(items[i]["name"])}</span>'
-                         for i in ids) or f'<span class="sl-off">{T("清單外", "Off-list")}</span>'
-        more = (f'<span class="sl-more"><span class="sl-k">{T("考過", "Tested")}</span>{slide_hits_html(hits)}'
-                f'<span class="sl-k">{T("626 項", "626 list")}</span>{listed}')
+                         for i in ids) or f'<span class="sl-off">{T("清單外", "Off-list", "목록 외")}</span>'
+        more = (f'<span class="sl-more"><span class="sl-k">{T("考過", "Tested", "출제")}</span>{slide_hits_html(hits)}'
+                f'<span class="sl-k">{T("626 項", "626 list", "626항목")}</span>{listed}')
         texts = []
-        for field, label in (("variant", T("答案寫法", "Answer written as")), ("also", T("也給滿分", "Also full credit")),
-                             ("note", T("附註", "Note"))):
+        for field, label in (("variant", T("答案寫法", "Answer written as", "답안 표기")),
+                             ("also", T("也給滿分", "Also full credit", "만점 인정")),
+                             ("note", T("附註", "Note", "참고"))):
             values = per_hit(hits, field)
             if values:
-                if is_en():
+                if is_tr():
                     shown = "; ".join(f"{slide_note(v)} ({', '.join(where)})" for v, where in values)
                     more += f'<span class="sl-sub">{label}: {esc(shown)}</span>'
                     texts += [slide_note(v) for v, _ in values]
@@ -2359,16 +2668,17 @@ def slide_dx_rows(groups: dict[str, list], items: dict[int, dict], same: dict[in
         more += "</span>"
         card = (cards or {}).get(name)
         # The Chinese name comes from the study card, also for photo rows that have no card button.
-        zh_name = "" if is_en() else (zh_names or {}).get(name, "")
+        zh_name = "" if is_tr() else (zh_names or {}).get(name, "")
         zh = f'<span class="sl-zh">{esc(zh_name)}</span>' if zh_name else ""
         search = " ".join([name, *([zh_name] if zh_name else []), *texts, *(items[i]["name"] for i in ids)]).lower()
         # Buttons stay hidden until exam.js runs; without it the record shows in full.
         if card:
             # The card text sits in slide-cards.json and is fetched on the first click.
             btn = (f'<button type="button" class="sl-card-btn" data-card="{card_slug(name)}" '
-                   f'aria-expanded="false" hidden>{T("重點卡", "Study card")}</button>')
+                   f'aria-expanded="false" hidden>{T("重點卡", "Study card", "요점 카드")}</button>')
         else:
-            btn = f'<button type="button" class="sl-rec-btn" aria-expanded="false" hidden>{T("考試紀錄", "Exam record")}</button>'
+            btn = (f'<button type="button" class="sl-rec-btn" aria-expanded="false" hidden>'
+                   f'{T("考試紀錄", "Exam record", "출제 기록")}</button>')
         anchor = f' id="dx-{card_slug(name)}"' if card else ""
         rows.append(
             f'<tr{anchor} data-s="{esc(search)}" data-g="{g}" data-l="{rank}" data-y="{years_rank[name]}" data-n="{years}">'
@@ -2381,14 +2691,17 @@ def slide_dx_table(caption_id: str, groups: dict[str, list], items: dict[int, di
                    cards: dict[str, dict] | None = None, cards_url: str = "",
                    zh_names: dict[str, str] | None = None) -> str:
     attr = f' data-cards="{esc(cards_url)}"' if cards and cards_url else ""
-    if is_en():
+    if is_tr():
         return (
-            f'<label class="ex-check sl-sort" hidden>Sort <select class="ex-select" data-sl-sort="{caption_id}" '
-            'aria-label="Diagnosis table order"><option value="list">By 626-list chapter</option>'
-            '<option value="years">By number of years tested</option></select></label>'
+            f'<label class="ex-check sl-sort" hidden>{TR("Sort", "정렬")} <select class="ex-select" data-sl-sort="{caption_id}" '
+            f'aria-label="{TR("Diagnosis table order", "진단 표 정렬 방식")}"><option value="list">'
+            f'{TR("By 626-list chapter", "626항목 목록 챕터 순")}</option>'
+            f'<option value="years">{TR("By number of years tested", "출제 연도 수 순")}</option></select></label>'
             f'<div class="ex-table-wrap"><table class="ex-table sl-table sl-dx" id="{caption_id}-t" data-sort="list" aria-labelledby="{caption_id}"{attr}>'
-            '<thead><tr><th scope="col">Diagnosis (open "Study card" or "Exam record" for the year–question numbers and the 626 list)</th>'
-            '<th scope="col">Years tested</th></tr></thead>'
+            '<thead><tr><th scope="col">'
+            + TR('Diagnosis (open "Study card" or "Exam record" for the year–question numbers and the 626 list)',
+                 '진단 ("요점 카드" 또는 "출제 기록"을 누르면 출제 연도–문항과 626항목 목록이 보임)')
+            + f'</th><th scope="col">{TR("Years tested", "출제 연도 수")}</th></tr></thead>'
             f'<tbody>{slide_dx_rows(groups, items, same, cards, zh_names)}</tbody></table></div>')
     return (
         f'<label class="ex-check sl-sort" hidden>排序 <select class="ex-select" data-sl-sort="{caption_id}" '
@@ -2408,36 +2721,45 @@ def slide_quiz_section(slides: dict, cards: dict[str, dict], quiz_url: str) -> s
     order = sorted(per_group, key=lambda g: (g == "off", int(g) if g != "off" else 0))
     options = "".join(
         f'<option value="{g}">'
-        + (f"Ch.{g} {esc(labels[g])}" if g != "off" else T("清單外", "Off-list"))
-        + T(f"（{per_group[g]} 張）", f" ({per_group[g]} cards)") + "</option>"
+        + (f"Ch.{g} {esc(labels[g])}" if g != "off" else T("清單外", "Off-list", "목록 외"))
+        + T(f"（{per_group[g]} 張）", f" ({per_group[g]} cards)", f" ({per_group[g]}장)") + "</option>"
         for g in order)
     n_hy = sum(1 for n in cards if meta[n][1] >= 3)
-    if is_en():
+    if is_tr():
+        hy = TR("Only diagnoses tested in 3 or more years", "3개 연도 이상 출제된 진단만")
         return (
             f'<section aria-labelledby="sl-quiz-h" class="sl-quiz" data-sl-quiz="{esc(quiz_url)}" hidden>'
-            '<h2 class="ex-h2" id="sl-quiz-h">Self-test: guess the diagnosis from the features</h2>'
-            f'<p class="ex-meta">Random questions from {len(cards)} study cards: first read the low- and high-power features '
-            f'(the diagnosis, other names, abbreviations and the Chinese name are masked as "{QUIZ_MASK}"), '
-            'decide on a diagnosis, then press "Reveal answer"; if stuck, look at the special stain / IHC hint first. '
-            'Answers are not recorded. The features come from the study cards, summarised from McKee 5e; page numbers are on the full card.</p>'
-            '<div class="sl-quiz-opts">'
-            '<label class="ex-check">Range <select class="ex-select" id="sl-quiz-g" aria-label="Self-test range">'
-            f'<option value="">All ({len(cards)} cards)</option>{options}</select></label>'
-            '<label class="ex-check"><input type="checkbox" id="sl-quiz-hy" aria-label="Only diagnoses tested in 3 or more years"> '
-            f'Only diagnoses tested in 3 or more years ({n_hy} cards)</label>'
-            '<button type="button" class="sl-quiz-start">Start</button></div>'
+            '<h2 class="ex-h2" id="sl-quiz-h">'
+            + TR("Self-test: guess the diagnosis from the features", "자가 테스트: 소견을 보고 진단 맞히기") + '</h2>'
+            '<p class="ex-meta">'
+            + TR(f'Random questions from {len(cards)} study cards: first read the low- and high-power features '
+                 f'(the diagnosis, other names, abbreviations and the Chinese name are masked as "{QUIZ_MASK}"), '
+                 'decide on a diagnosis, then press "Reveal answer"; if stuck, look at the special stain / IHC hint first. '
+                 'Answers are not recorded. The features come from the study cards, summarised from McKee 5e; page numbers are on the full card.',
+                 f'요점 카드 {len(cards)}장에서 무작위로 출제: 먼저 저배율과 고배율 소견을 읽고 '
+                 f'(진단명, 다른 이름, 약어와 중국어 이름은 "{QUIZ_MASK}"로 가림), 진단을 정한 뒤 "정답 보기"를 누를 것. '
+                 '떠오르지 않으면 특수 염색 / IHC 힌트를 먼저 볼 것. 풀이는 기록되지 않음. '
+                 '소견은 McKee 5e를 바탕으로 정리한 요점 카드에서 가져왔으며, 쪽수는 전체 요점 카드에 있음.')
+            + '</p><div class="sl-quiz-opts">'
+            f'<label class="ex-check">{TR("Range", "범위")} <select class="ex-select" id="sl-quiz-g" '
+            f'aria-label="{TR("Self-test range", "자가 테스트 출제 범위")}">'
+            f'<option value="">{TR(f"All ({len(cards)} cards)", f"전체 ({len(cards)}장)")}</option>{options}</select></label>'
+            f'<label class="ex-check"><input type="checkbox" id="sl-quiz-hy" aria-label="{hy}"> '
+            f'{hy} ({TR(f"{n_hy} cards", f"{n_hy}장")})</label>'
+            f'<button type="button" class="sl-quiz-start">{TR("Start", "시작")}</button></div>'
             '<p class="sl-quiz-status" role="status" aria-live="polite"></p>'
             '<div class="sl-quiz-q" hidden>'
-            f'{EN_PENDING_NOTE.replace("<p ", "<p hidden ", 1)}'
-            '<div class="sl-card-f"><h3>Low power</h3><ul data-f="low"></ul></div>'
-            '<div class="sl-card-f"><h3>High power</h3><ul data-f="high"></ul></div>'
-            '<div class="sl-card-f sl-quiz-hint" hidden><h3>Special stains / IHC</h3><ul data-f="stains"></ul></div>'
+            f'{pending_note().replace("<p ", "<p hidden ", 1)}'
+            f'<div class="sl-card-f"><h3>{TR("Low power", "저배율")}</h3><ul data-f="low"></ul></div>'
+            f'<div class="sl-card-f"><h3>{TR("High power", "고배율")}</h3><ul data-f="high"></ul></div>'
+            f'<div class="sl-card-f sl-quiz-hint" hidden><h3>{TR("Special stains / IHC", "특수 염색 / IHC")}</h3>'
+            '<ul data-f="stains"></ul></div>'
             '<div class="sl-quiz-ans" tabindex="-1" hidden><p class="sl-card-h"><span class="sl-quiz-name"></span> '
             '<span class="sl-quiz-zh"></span></p><p class="sl-quiz-meta"></p></div>'
             '<div class="ex-toolbar sl-quiz-bar">'
-            '<button type="button" class="sl-quiz-hintbtn">Show stain hint</button>'
-            '<button type="button" class="sl-quiz-reveal">Reveal answer</button>'
-            '<button type="button" class="sl-quiz-next">Next</button></div></div></section>')
+            f'<button type="button" class="sl-quiz-hintbtn">{TR("Show stain hint", "염색 힌트 보기")}</button>'
+            f'<button type="button" class="sl-quiz-reveal">{TR("Reveal answer", "정답 보기")}</button>'
+            f'<button type="button" class="sl-quiz-next">{TR("Next", "다음 문제")}</button></div></div></section>')
     return (
         f'<section aria-labelledby="sl-quiz-h" class="sl-quiz" data-sl-quiz="{esc(quiz_url)}" hidden>'
         '<h2 class="ex-h2" id="sl-quiz-h">自我測驗：看特徵猜診斷</h2>'
@@ -2474,6 +2796,8 @@ CMP_ROWS = ("低倍分布／位置", "表皮", "浸潤細胞／特徵細胞", "�
 CMP_ROWS_EN = dict(zip(CMP_ROWS, ("Low-power distribution / location", "Epidermis", "Infiltrate / characteristic cells",
                                   "Characteristic material or structures", "Special stains / IHC / DIF",
                                   "Most useful distinguishing point")))
+CMP_ROWS_KO = dict(zip(CMP_ROWS, ("저배율 분포 / 위치", "표피", "침윤 세포 / 특징적 세포", "특징적 물질 또는 구조",
+                                  "특수 염색 / IHC / DIF", "가장 유용한 감별점")))
 
 
 def bullet_digest(text: str) -> str:
@@ -2563,7 +2887,7 @@ def load_slide_patterns(cards: dict[str, dict]) -> dict:
 
 def stmt_html(s: dict) -> str:
     if is_card_none(s["t"]):
-        return f'<span class="sl-none">{T(CARD_NONE, CARD_NONE_EN)}</span>'
+        return f'<span class="sl-none">{T(CARD_NONE, CARD_NONE_EN, CARD_NONE_KO)}</span>'
     pages = ", ".join(dict.fromkeys(p for _, p in s["refs"]))
     return f'{card_text(s["t"])} <span class="sl-ref">McKee 5e p.{pages}</span>'
 
@@ -2571,40 +2895,46 @@ def stmt_html(s: dict) -> str:
 def slide_patterns_section(patterns: list[dict], cards: dict[str, dict]) -> str:
     """型態索引 tab: static, so it also reads without JS."""
     def pend(key: str, html: str) -> str:
-        return zh_spans(html) if is_en() and key in EN_PENDING["slide_patterns"] else html
+        return zh_spans(html) if is_tr() and key in EN_PENDING["slide_patterns"] else html
     nav = "".join(pend("pattern:" + p["id"], f'<li><a href="#pat-{p["id"]}">{esc(p["name"])}</a>')
                   + f' <span class="ex-count">{len(p["members"])}</span></li>' for p in patterns)
     blocks = []
     for p in patterns:
         # English page, pattern translation pending: its Chinese text, marked; the
         # English headers and diagnosis names keep the page language.
-        pending = is_en() and "pattern:" + p["id"] in EN_PENDING["slide_patterns"]
+        pending = is_tr() and "pattern:" + p["id"] in EN_PENDING["slide_patterns"]
         rows = "".join(
             f'<tr><th scope="row">{card_link(m["name"], esc(m["name"]), "dx")}'
-            + ("" if is_en() else f'<span class="sl-zh">{esc(cards[m["name"]]["zh"])}</span>')
+            + ("" if is_tr() else f'<span class="sl-zh">{esc(cards[m["name"]]["zh"])}</span>')
             + f'</th><td>{stmt_html(m["why"])}</td><td>{stmt_html(m["tell"])}</td></tr>'
             for m in p["members"])
         head = (f'<h3 class="sl-pat-h3" id="pat-{p["id"]}">{esc(p["name"])}'
-                f'<span class="ex-count">{T(str(len(p["members"])) + " 個", str(len(p["members"])))}</span></h3>')
+                f'<span class="ex-count">{T(str(len(p["members"])) + " 個", str(len(p["members"])), str(len(p["members"])) + "개")}</span></h3>')
         def_html = f'<p class="sl-pat-def">{stmt_html(p["def"])}</p>'
         if pending:
-            head, def_html, rows = zh_spans(head) + EN_PENDING_NOTE, zh_spans(def_html), zh_spans(rows)
+            head, def_html, rows = zh_spans(head) + pending_note(), zh_spans(def_html), zh_spans(rows)
         blocks.append(
             head + def_html +
             '<div class="ex-table-wrap"><table class="ex-table sl-pat">'
-            f'<thead><tr><th scope="col">{T("診斷", "Diagnosis")}</th><th scope="col">{T("為什麼算這個型態", "Why it fits this pattern")}</th>'
-            f'<th scope="col">{T("和同型態其他病怎麼分", "How to tell it from the others in this pattern")}</th></tr></thead>'
+            f'<thead><tr><th scope="col">{T("診斷", "Diagnosis", "진단")}</th>'
+            f'<th scope="col">{T("為什麼算這個型態", "Why it fits this pattern", "이 패턴에 해당하는 이유")}</th>'
+            f'<th scope="col">{T("和同型態其他病怎麼分", "How to tell it from the others in this pattern", "같은 패턴의 다른 질환과 감별법")}</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>')
     n = len({m["name"] for p in patterns for m in p["members"]})
-    if is_en():
+    if is_tr():
         return (
             '<section aria-labelledby="sl-pat-h" class="sl-pat-sec">'
-            '<h2 class="ex-h2" id="sl-pat-h">Pattern index: what you see first at low power</h2>'
-            f'<p class="ex-meta">{len(patterns)} low-power patterns and {n} diagnoses with study cards. A pattern lists only '
-            'the diagnoses whose McKee section describes it as common or typical; those that show it only in a few cases, '
-            'in particular subtypes or "sometimes" are left out. Click a diagnosis to open its study card. '
-            'Summarised from McKee 5e, with a page number on every statement.</p>'
-            f'<ul class="sl-pat-nav">{nav}</ul>{"".join(blocks)}</section>')
+            '<h2 class="ex-h2" id="sl-pat-h">'
+            + TR("Pattern index: what you see first at low power", "패턴 색인: 저배율에서 먼저 보이는 것") + '</h2>'
+            '<p class="ex-meta">'
+            + TR(f'{len(patterns)} low-power patterns and {n} diagnoses with study cards. A pattern lists only '
+                 'the diagnoses whose McKee section describes it as common or typical; those that show it only in a few cases, '
+                 'in particular subtypes or "sometimes" are left out. Click a diagnosis to open its study card. '
+                 'Summarised from McKee 5e, with a page number on every statement.',
+                 f'저배율 패턴 {len(patterns)}개, 요점 카드가 있는 진단 {n}개. 각 패턴에는 McKee의 해당 질환 항목에서 '
+                 '흔하거나 전형적인 소견으로 기술한 진단만 실었고, 일부 증례나 특정 아형에서만 또는 "때때로" 보이는 경우는 '
+                 '제외함. 진단명을 누르면 요점 카드가 열림. McKee 5e를 바탕으로 정리했으며 문장마다 쪽수를 표시함.')
+            + f'</p><ul class="sl-pat-nav">{nav}</ul>{"".join(blocks)}</section>')
     return (
         '<section aria-labelledby="sl-pat-h" class="sl-pat-sec">'
         '<h2 class="ex-h2" id="sl-pat-h">型態索引：低倍先看到什麼</h2>'
@@ -2617,31 +2947,36 @@ def slide_patterns_section(patterns: list[dict], cards: dict[str, dict]) -> str:
 def slide_compare_section(tables: list[dict]) -> str:
     """比較表 tab: look-alike cards side by side, one row per feature."""
     def pending(t: dict) -> bool:
-        return is_en() and "table:" + t["id"] in EN_PENDING["slide_patterns"]
+        return is_tr() and "table:" + t["id"] in EN_PENDING["slide_patterns"]
     nav = "".join((zh_spans if pending(t) else str)(f'<li><a href="#cmp-{t["id"]}">{esc(t["title"])}</a></li>')
                   for t in tables)
     blocks = []
     for t in tables:
         head = "".join(f'<th scope="col">{card_link(c, esc(c), "dx")}</th>' for c in t["cols"])
-        rows = "".join(f'<tr><th scope="row">{esc(T(r["label"], CMP_ROWS_EN.get(r["label"], r["label"])))}</th>'
+        rows = "".join(f'<tr><th scope="row">{esc(T(r["label"], CMP_ROWS_EN.get(r["label"], r["label"]), CMP_ROWS_KO.get(r["label"], r["label"])))}</th>'
                        + "".join(f"<td>{stmt_html(cell)}</td>" for cell in r["cells"]) + "</tr>"
                        for r in t["rows"])
         title = f'<h3 class="sl-pat-h3" id="cmp-{t["id"]}">{esc(t["title"])}</h3>'
         if pending(t):
-            title, rows = zh_spans(title) + EN_PENDING_NOTE, zh_spans(rows)
+            title, rows = zh_spans(title) + pending_note(), zh_spans(rows)
         blocks.append(
             title
             + f'<div class="ex-table-wrap sl-cmp-wrap"><table class="ex-table sl-cmp" data-cols="{len(t["cols"])}">'
-            f'<thead><tr><th scope="col"><span class="ex-sr">{T("比較項目", "Feature")}</span></th>{head}</tr></thead>'
+            f'<thead><tr><th scope="col"><span class="ex-sr">{T("比較項目", "Feature", "비교 항목")}</span></th>{head}</tr></thead>'
             f'<tbody>{rows}</tbody></table></div>')
-    if is_en():
+    if is_tr():
         return (
             '<section aria-labelledby="sl-cmp-h" class="sl-pat-sec">'
-            '<h2 class="ex-h2" id="sl-cmp-h">Comparison tables: look-alikes side by side</h2>'
-            f'<p class="ex-meta">{len(tables)} groups of diagnoses often confused with each other, compared on the same '
-            f'features; cells McKee does not cover say "{CARD_NONE_EN}". Click a diagnosis at the top of a column to open its '
-            'study card. On phones the tables scroll sideways. Summarised from McKee 5e, with a page number in every cell.</p>'
-            f'<ul class="sl-pat-nav">{nav}</ul>{"".join(blocks)}</section>')
+            '<h2 class="ex-h2" id="sl-cmp-h">'
+            + TR("Comparison tables: look-alikes side by side", "비교표: 비슷한 질환 나란히 보기") + '</h2>'
+            '<p class="ex-meta">'
+            + TR(f'{len(tables)} groups of diagnoses often confused with each other, compared on the same '
+                 f'features; cells McKee does not cover say "{CARD_NONE_EN}". Click a diagnosis at the top of a column to open its '
+                 'study card. On phones the tables scroll sideways. Summarised from McKee 5e, with a page number in every cell.',
+                 f'자주 감별 대상이 되는 진단 {len(tables)}개 묶음을 같은 항목으로 나란히 비교함. McKee에 없는 칸은 '
+                 f'"{CARD_NONE_KO}"으로 표시함. 열 위쪽의 진단명을 누르면 요점 카드가 열림. 휴대폰에서는 표를 좌우로 밀어 볼 수 있음. '
+                 'McKee 5e를 바탕으로 정리했으며 칸마다 쪽수를 표시함.')
+            + f'</p><ul class="sl-pat-nav">{nav}</ul>{"".join(blocks)}</section>')
     return (
         '<section aria-labelledby="sl-cmp-h" class="sl-pat-sec">'
         '<h2 class="ex-h2" id="sl-cmp-h">比較表：長得像的病並排看</h2>'
@@ -2652,7 +2987,7 @@ def slide_compare_section(tables: list[dict]) -> str:
 
 def slides_page(shell, slides: dict, card, cards: dict[str, dict] | None = None, cards_url: str = "",
                 quiz_url: str = "", patterns: dict | None = None) -> str:
-    if is_en():
+    if is_tr():
         return slides_page_en(shell, slides, card, cards, cards_url, quiz_url, patterns)
     items = {it["id"]: it for it in slides["list"]}
     qs = slides["questions"]
@@ -2851,117 +3186,170 @@ def slides_page_en(shell, slides: dict, card, cards: dict[str, dict] | None = No
                 f'<td>{slide_hits_html(s) or "—"}</td><td>{slide_hits_html(p) or "—"}</td></tr>')
         ch_html.append(
             f'<details class="ex-part sl-ch" data-ch="{ch}"><summary>Ch.{ch} {esc(its[0]["chapter"])} '
-            f'<span class="ex-count">{len(its)} items · {done} tested as slides</span></summary>'
+            f'<span class="ex-count">{TR(f"{len(its)} items · {done} tested as slides", f"{len(its)}항목 · 슬라이드 출제 {done}항목")}</span></summary>'
             '<div class="ex-table-wrap"><table class="ex-table sl-table sl-list">'
-            '<thead><tr><th scope="col">List item</th><th scope="col">Slide questions</th><th scope="col">Photo questions</th>'
+            f'<thead><tr><th scope="col">{TR("List item", "목록 항목")}</th><th scope="col">{TR("Slide questions", "슬라이드 문제")}</th>'
+            f'<th scope="col">{TR("Photo questions", "사진 문제")}</th>'
             f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div></details>')
 
     def culture_cell(q: dict) -> str:
         if not q["dx"]:
-            return "(answer is an option letter)"
-        return "; ".join(esc(dx["name"]) + (f'<span class="sl-sub">Also full credit: {esc(dx["also"])}</span>'
+            return TR("(answer is an option letter)", "(정답이 선택지 기호임)")
+        return "; ".join(esc(dx["name"]) + (f'<span class="sl-sub">{TR("Also full credit", "만점 인정")}: {esc(dx["also"])}</span>'
                                              if dx["also"] else "") for dx in q["dx"])
     culture_rows = "".join(
         f'<tr data-s="{esc(" ".join(dx["name"] + " " + dx["also"] for dx in q["dx"]).lower())}">'
         f'<td>{hit_label(q)}</td><td>{culture_cell(q)}</td></tr>'
         for q in qs if q["type"] == "culture")
-    block_text = ", ".join(f"year {y}: first {n}" for y, n in sorted(blocks.items()))
+    block_text = ", ".join(TR(f"year {y}: first {n}", f"{y}년: 앞 {n}문항") for y, n in sorted(blocks.items()))
+    hy = TR("Only diagnoses tested in 3 or more years", "3개 연도 이상 출제된 진단만")
     body = (
-        '<p class="ex-kicker">Practical exam</p>'
-        '<h1 class="ex-h1">Practical exam: what has been tested</h1>'
-        f'<p class="ex-lead">The answer keys of all {len(qs)} practical-exam questions from ROC years 101–115 (2012–2026), '
-        'organised as "diagnosis × year" and matched to the 626-item practical exam (microscope slide) reference list '
-        f'published by the association: {n_slide} microscope slide questions, {n_culture} fungal culture slides and '
-        f'{n_photo} clinical photo questions.</p>'
-        '<div class="sl-summary">'
-        f'<p><b>{len(by_type["slide"])}</b><span>diagnoses tested as slides</span></p>'
-        f'<p><b>{tested_items}</b><span>of the 626 items tested as slides</span></p>'
-        f'<p><b>{626 - tested_items}</b><span>items never tested as slides</span></p></div>'
-        '<details class="sl-about"><summary>How this was compiled (sources and counting)</summary><ul class="ex-list sl-notes">'
-        '<li>Only diagnoses given full credit in the answer key count. Differential-diagnosis lists, partial-credit answers '
-        'and related diseases or tests asked in a second sub-question do not. When the key also accepts another name, it is '
-        'listed under "Also full credit".</li>'
-        '<li>Question types follow the wording of each year\'s question booklet: each year opens with microscope slide '
-        f'questions ({block_text}), followed by clinical photo questions (some with pathology photos printed in the booklet). '
-        'Fungal culture slides are listed separately and not matched to the 626 list.</li>'
-        '<li>A year–question label such as <span class="sl-hit">109-3</span> means year 109, question 3; hover over it to '
-        'see how that year\'s key wrote the answer. The brackets after "Answer written as", "Also full credit" and "Note" '
-        'give the year–question numbers where that wording appears.</li>'
-        '<li>When the same disease appears in several chapters of the 626 list (for example verruciform xanthoma), every '
-        'chapter is marked.</li>'
-        '<li>The year 113 practical-exam booklet file is identical to year 114\'s, so year 113 question types are inferred '
-        f'from the answers. Another {no_dx} questions whose full-credit answer is not a diagnosis of the lesion (for example '
-        'a differential list, a cause or organism, or a ranking of topical steroid potency), or only an option letter, are '
-        'left out and count toward no list item.</li>'
-        '<li>Only diagnosis names and years are listed; question text and scoring rubrics are not published.</li>'
-        + (f'<li>In the slide diagnosis table, "Study card" under a diagnosis opens its low power, high power, special stains / '
-           f"IHC, look-alikes and how to tell them apart, summarised from McKee's Pathology of the Skin 5th Edition with a "
-           f'page number on every point; fields the textbook does not cover say "{CARD_NONE_EN}". {len(cards)} cards so far'
-           + (f'; the {no_card} diagnoses without their own McKee section have no card' if no_card else '')
-           + '. For images, follow the PathologyOutlines, DermNet or PathPresenter (Dermatopathology for Residents, free '
-           'account required) links at the foot of each card.</li>' if cards else '')
+        f'<p class="ex-kicker">{TR("Practical exam", "실물 시험")}</p>'
+        f'<h1 class="ex-h1">{TR("Practical exam: what has been tested", "실물 시험: 역대 출제 내용")}</h1>'
+        '<p class="ex-lead">'
+        + TR(f'The answer keys of all {len(qs)} practical-exam questions from ROC years 101–115 (2012–2026), '
+             'organised as "diagnosis × year" and matched to the 626-item practical exam (microscope slide) reference list '
+             f'published by the association: {n_slide} microscope slide questions, {n_culture} fungal culture slides and '
+             f'{n_photo} clinical photo questions.',
+             f'민국 101–115년(2012–2026년) 실물 시험 {len(qs)}문항의 공식 정답을 "진단 × 연도"로 정리하고, '
+             '학회가 공고한 626항목 "실물 시험(현미경 슬라이드) 출제 참고 범위"와 대조함. 그중 현미경 슬라이드 문제 '
+             f'{n_slide}문항, 진균 배양 슬라이드 {n_culture}문항, 임상 사진 문제 {n_photo}문항.')
+        + '</p><div class="sl-summary">'
+        f'<p><b>{len(by_type["slide"])}</b><span>{TR("diagnoses tested as slides", "슬라이드 문제로 출제된 진단")}</span></p>'
+        f'<p><b>{tested_items}</b><span>{TR("of the 626 items tested as slides", "626항목 중 슬라이드 문제로 출제된 항목")}</span></p>'
+        f'<p><b>{626 - tested_items}</b><span>{TR("items never tested as slides", "슬라이드 문제로 출제된 적 없는 항목")}</span></p></div>'
+        f'<details class="sl-about"><summary>{TR("How this was compiled (sources and counting)", "정리 방법 (자료 출처와 집계 방식)")}</summary>'
+        '<ul class="ex-list sl-notes"><li>'
+        + TR('Only diagnoses given full credit in the answer key count. Differential-diagnosis lists, partial-credit answers '
+             'and related diseases or tests asked in a second sub-question do not. When the key also accepts another name, it is '
+             'listed under "Also full credit".',
+             '공식 정답에서 만점을 준 진단만 집계함. 감별 진단 목록, 부분 점수 답안, 둘째 소문항에서 묻는 관련 질환이나 검사는 '
+             '포함하지 않음. 공식 정답이 다른 이름도 함께 인정하면 "만점 인정"에 표시함.')
+        + '</li><li>'
+        + TR('Question types follow the wording of each year\'s question booklet: each year opens with microscope slide '
+             f'questions ({block_text}), followed by clinical photo questions (some with pathology photos printed in the booklet). '
+             'Fungal culture slides are listed separately and not matched to the 626 list.',
+             f'문제 유형은 해마다 시험지의 문제 문구로 판단함: 매년 앞부분은 현미경 슬라이드 문제({block_text})이고, '
+             '그 뒤는 임상 사진 문제(일부는 시험지에 인쇄된 병리 사진 포함)임. 진균 배양 슬라이드는 따로 정리했으며 '
+             '626항목 목록과 대조하지 않음.')
+        + '</li><li>'
+        + TR('A year–question label such as <span class="sl-hit">109-3</span> means year 109, question 3; hover over it to '
+             'see how that year\'s key wrote the answer. The brackets after "Answer written as", "Also full credit" and "Note" '
+             'give the year–question numbers where that wording appears.',
+             '"연도–문항"은 예를 들어 <span class="sl-hit">109-3</span>이면 109년 3번 문항임. 마우스를 올리면 그해 정답의 '
+             '표기가 보임. "답안 표기", "만점 인정", "참고" 뒤 괄호는 그 표기가 나온 연도–문항임.')
+        + '</li><li>'
+        + TR('When the same disease appears in several chapters of the 626 list (for example verruciform xanthoma), every '
+             'chapter is marked.',
+             '626항목 목록에서 같은 질환이 여러 챕터에 나오면(예: verruciform xanthoma) 모든 챕터에 표시함.')
+        + '</li><li>'
+        + TR('The year 113 practical-exam booklet file is identical to year 114\'s, so year 113 question types are inferred '
+             f'from the answers. Another {no_dx} questions whose full-credit answer is not a diagnosis of the lesion (for example '
+             'a differential list, a cause or organism, or a ranking of topical steroid potency), or only an option letter, are '
+             'left out and count toward no list item.',
+             '113년 실물 시험 시험지 파일은 114년과 같아서 113년 문제 유형은 정답 내용으로 추정함. '
+             f'이 밖에 만점 답안이 병변의 진단이 아닌 {no_dx}문항(예: 감별 진단 목록, 원인이나 원인균, 국소 스테로이드 '
+             '강도 순서)이나 선택지 기호만 있는 문항은 넣지 않았으며, 어떤 목록 항목에도 집계하지 않음.')
+        + '</li><li>'
+        + TR('Only diagnosis names and years are listed; question text and scoring rubrics are not published.',
+             '진단명과 연도만 실었으며, 문제 원문과 채점 기준은 싣지 않음.')
+        + '</li>'
+        + ('<li>' + TR(f'In the slide diagnosis table, "Study card" under a diagnosis opens its low power, high power, special stains / '
+                       f"IHC, look-alikes and how to tell them apart, summarised from McKee's Pathology of the Skin 5th Edition with a "
+                       f'page number on every point; fields the textbook does not cover say "{CARD_NONE_EN}". {len(cards)} cards so far'
+                       + (f'; the {no_card} diagnoses without their own McKee section have no card' if no_card else '')
+                       + '. For images, follow the PathologyOutlines, DermNet or PathPresenter (Dermatopathology for Residents, free '
+                       'account required) links at the foot of each card.',
+                       '슬라이드 문제 진단 표에서 진단 아래의 "요점 카드"를 누르면 저배율, 고배율, 특수 염색 / IHC, '
+                       "비슷한 질환과 감별법이 펼쳐짐. 내용은 McKee's Pathology of the Skin 5th Edition을 바탕으로 정리했으며 "
+                       f'항목마다 쪽수를 표시하고, 교재에 없는 칸은 "{CARD_NONE_KO}"으로 표시함. 현재 {len(cards)}장'
+                       + (f'이며, McKee에 독립 항목이 없는 진단 {no_card}개는 요점 카드가 없음' if no_card else '임')
+                       + '. 사진은 카드 아래의 PathologyOutlines, DermNet 또는 PathPresenter(Dermatopathology for Residents, '
+                       '무료 가입 후 로그인 필요) 링크에서 볼 것.') + '</li>' if cards else '')
         + '</ul></details>'
-        '<p class="ex-meta">Sources: practical-exam questions and answer keys of the Taiwanese Dermatological Association '
-        'board certification exams, ROC years 101–115; the '
-        f'{_ext("https://www.derma.org.tw/specialist/index.php?id=8", "written exam reference scope")} (in Chinese). '
-        'From year 116 the reference book is McKee 6th edition; list chapters follow the list published by the association.</p>'
+        '<p class="ex-meta">'
+        + TR('Sources: practical-exam questions and answer keys of the Taiwanese Dermatological Association '
+             'board certification exams, ROC years 101–115; the '
+             f'{_ext("https://www.derma.org.tw/specialist/index.php?id=8", "written exam reference scope")} (in Chinese). '
+             'From year 116 the reference book is McKee 6th edition; list chapters follow the list published by the association.',
+             '출처: 대만피부과학회 민국 101–115년 전문의 필기시험 실물 시험 문제와 공식 정답, '
+             f'{_ext("https://www.derma.org.tw/specialist/index.php?id=8", "필기시험 출제 참고 범위")} (중국어). '
+             '116년부터 참고서는 McKee 6판으로 바뀌며, 목록의 챕터는 학회가 공고한 목록을 기준으로 함.')
+        + '</p>'
 
-        '<div class="sl-tabs" role="tablist" aria-label="Practical exam sections" hidden>'
-        f'<button type="button" role="tab" data-tab="sl-slide-h">Slides<span>{len(by_type["slide"])}</span></button>'
-        + (f'<button type="button" role="tab" data-tab="sl-quiz-h" data-notools>Self-test<span>{len(cards)}</span></button>'
+        f'<div class="sl-tabs" role="tablist" aria-label="{TR("Practical exam sections", "실물 시험 분류")}" hidden>'
+        f'<button type="button" role="tab" data-tab="sl-slide-h">{TR("Slides", "슬라이드")}<span>{len(by_type["slide"])}</span></button>'
+        + (f'<button type="button" role="tab" data-tab="sl-quiz-h" data-notools>{TR("Self-test", "자가 테스트")}<span>{len(cards)}</span></button>'
            if cards and quiz_url else "")
-        + (f'<button type="button" role="tab" data-tab="sl-pat-h" data-notools>Pattern index<span>{len(pats)}</span></button>'
+        + (f'<button type="button" role="tab" data-tab="sl-pat-h" data-notools>{TR("Pattern index", "패턴 색인")}<span>{len(pats)}</span></button>'
            if pats else "")
-        + (f'<button type="button" role="tab" data-tab="sl-cmp-h" data-notools>Comparisons<span>{len(tabs)}</span></button>'
+        + (f'<button type="button" role="tab" data-tab="sl-cmp-h" data-notools>{TR("Comparisons", "비교표")}<span>{len(tabs)}</span></button>'
            if tabs else "") +
-        f'<button type="button" role="tab" data-tab="sl-photo-h">Photos<span>{len(by_type["photo"])}</span></button>'
-        f'<button type="button" role="tab" data-tab="sl-culture-h">Fungal cultures<span>{n_culture}</span></button>'
-        '<button type="button" role="tab" data-tab="sl-list-h">626 list<span>626</span></button></div>'
+        f'<button type="button" role="tab" data-tab="sl-photo-h">{TR("Photos", "사진")}<span>{len(by_type["photo"])}</span></button>'
+        f'<button type="button" role="tab" data-tab="sl-culture-h">{TR("Fungal cultures", "진균 배양")}<span>{n_culture}</span></button>'
+        f'<button type="button" role="tab" data-tab="sl-list-h">{TR("626 list", "626항목 목록")}<span>626</span></button></div>'
         '<div class="sl-tools" data-sl-tools hidden>'
-        '<label class="ex-search-label" for="sl-q">Search diagnoses or list items</label>'
+        f'<label class="ex-search-label" for="sl-q">{TR("Search diagnoses or list items", "진단 또는 목록 항목 검색 (영문)")}</label>'
         '<input id="sl-q" class="ex-search-input" type="search" autocomplete="off" autocapitalize="off" '
-        'spellcheck="false" enterkeyhint="search" placeholder="e.g. leprosy, amyloid, Rosai">'
-        '<label class="ex-check sl-hy"><input type="checkbox" id="sl-hy" aria-label="Only diagnoses tested in 3 or more years"> '
-        'Only diagnoses tested in 3 or more years</label>'
+        f'spellcheck="false" enterkeyhint="search" placeholder="{TR("e.g. leprosy, amyloid, Rosai", "예: leprosy, amyloid, Rosai")}">'
+        f'<label class="ex-check sl-hy"><input type="checkbox" id="sl-hy" aria-label="{hy}"> '
+        f'{hy}</label>'
         '<p class="sl-status" role="status" aria-live="polite"></p></div>'
 
-        f'<section aria-labelledby="sl-slide-h"><h2 class="ex-h2 sl-h2" id="sl-slide-h">Diagnoses tested as slides'
-        f'<span class="ex-count">{len(by_type["slide"])}</span></h2>'
-        '<p class="ex-meta">Grouped by the chapters of the 626 list and in list order (a disease listed in several chapters '
-        'sits under the first); click a chapter name to collapse it. You can also sort by the number of years tested, then '
-        f'by number of questions. "Off-list" means the 626 list has no matching item ({off_list}); these come last.</p>'
-        f'{slide_dx_table("sl-slide-h", by_type["slide"], items, slides["same"], cards, cards_url)}</section>'
+        f'<section aria-labelledby="sl-slide-h"><h2 class="ex-h2 sl-h2" id="sl-slide-h">{TR("Diagnoses tested as slides", "슬라이드 문제로 출제된 진단")}'
+        f'<span class="ex-count">{TR(str(len(by_type["slide"])), str(len(by_type["slide"])) + "개")}</span></h2>'
+        '<p class="ex-meta">'
+        + TR('Grouped by the chapters of the 626 list and in list order (a disease listed in several chapters '
+             'sits under the first); click a chapter name to collapse it. You can also sort by the number of years tested, then '
+             f'by number of questions. "Off-list" means the 626 list has no matching item ({off_list}); these come last.',
+             '626항목 목록의 챕터별로 묶어 목록 순서로 배열함(여러 챕터에 나오는 질환은 가장 앞 챕터에 둠). 챕터명을 누르면 접힘. '
+             '출제 연도 수 순으로도 정렬할 수 있으며, 연도 수가 같으면 문항 수 순. '
+             f'"목록 외"는 626항목 목록에 해당 항목이 없다는 뜻이며({off_list}개), 맨 뒤에 둠.')
+        + f'</p>{slide_dx_table("sl-slide-h", by_type["slide"], items, slides["same"], cards, cards_url)}</section>'
         + (slide_quiz_section(slides, cards, quiz_url) if cards and quiz_url else "")
         + (slide_patterns_section(pats, cards) if pats else "")
         + (slide_compare_section(tabs) if tabs else "") +
 
-        '<section aria-labelledby="sl-list-h"><h2 class="ex-h2" id="sl-list-h">The 626 list, chapter by chapter</h2>'
-        f'<p class="ex-meta">{tested_items} items tested as slides, {626 - tested_items} never; '
-        f'{photo_only} of these appeared only in photo questions. Open a chapter to see the years each item was tested.</p>'
-        '<label class="ex-check sl-filter" hidden>Show <select class="ex-select" id="sl-state" aria-label="Filter by tested or not">'
-        '<option value="">All items</option><option value="slide">Tested as slides</option>'
-        '<option value="none">Never tested as slides</option></select></label>'
+        f'<section aria-labelledby="sl-list-h"><h2 class="ex-h2" id="sl-list-h">{TR("The 626 list, chapter by chapter", "626항목 목록 챕터별 대조")}</h2>'
+        '<p class="ex-meta">'
+        + TR(f'{tested_items} items tested as slides, {626 - tested_items} never; '
+             f'{photo_only} of these appeared only in photo questions. Open a chapter to see the years each item was tested.',
+             f'슬라이드 문제로 출제된 항목 {tested_items}개, 출제된 적 없는 항목 {626 - tested_items}개. '
+             f'그중 {photo_only}개는 사진 문제에만 나왔음. 챕터를 펼치면 항목별 출제 연도를 볼 수 있음.')
+        + f'</p><label class="ex-check sl-filter" hidden>{TR("Show", "표시")} <select class="ex-select" id="sl-state" '
+        f'aria-label="{TR("Filter by tested or not", "출제 여부로 필터")}">'
+        f'<option value="">{TR("All items", "전체 항목")}</option><option value="slide">{TR("Tested as slides", "슬라이드 문제로 출제됨")}</option>'
+        f'<option value="none">{TR("Never tested as slides", "슬라이드 문제로 출제된 적 없음")}</option></select></label>'
         f'{"".join(ch_html)}</section>'
 
-        '<section aria-labelledby="sl-culture-h"><h2 class="ex-h2 sl-h2" id="sl-culture-h">Fungal culture slides'
-        f'<span class="ex-count">{n_culture}</span></h2>'
-        '<p class="ex-meta">Slides of culture colonies: name the organism or pick the species.</p>'
+        f'<section aria-labelledby="sl-culture-h"><h2 class="ex-h2 sl-h2" id="sl-culture-h">{TR("Fungal culture slides", "진균 배양 슬라이드")}'
+        f'<span class="ex-count">{TR(str(n_culture), f"{n_culture}문항")}</span></h2>'
+        f'<p class="ex-meta">{TR("Slides of culture colonies: name the organism or pick the species.", "배양 집락 슬라이드로, 균 이름을 쓰거나 균종을 고르는 문제.")}</p>'
         '<div class="ex-table-wrap"><table class="ex-table sl-table sl-culture" aria-labelledby="sl-culture-h">'
-        f'<thead><tr><th scope="col">Year–question</th><th scope="col">Organism</th></tr></thead><tbody>{culture_rows}</tbody>'
+        f'<thead><tr><th scope="col">{TR("Year–question", "연도–문항")}</th><th scope="col">{TR("Organism", "균종")}</th></tr></thead>'
+        f'<tbody>{culture_rows}</tbody>'
         '</table></div></section>'
 
-        f'<section aria-labelledby="sl-photo-h"><h2 class="ex-h2 sl-h2" id="sl-photo-h">Diagnoses tested as photos'
-        f'<span class="ex-count">{len(by_type["photo"])}</span></h2>'
-        '<p class="ex-meta">Questions with clinical photos, dermoscopy and images printed in the booklet, grouped and sorted as above.</p>'
-        f'{slide_dx_table("sl-photo-h", by_type["photo"], items, slides["same"])}</section>'
-        '<p class="ex-pending sl-empty" hidden>No matching diagnosis or list item; try another word.</p>'
+        f'<section aria-labelledby="sl-photo-h"><h2 class="ex-h2 sl-h2" id="sl-photo-h">{TR("Diagnoses tested as photos", "사진 문제로 출제된 진단")}'
+        f'<span class="ex-count">{TR(str(len(by_type["photo"])), str(len(by_type["photo"])) + "개")}</span></h2>'
+        '<p class="ex-meta">'
+        + TR('Questions with clinical photos, dermoscopy and images printed in the booklet, grouped and sorted as above.',
+             '임상 사진, 피부확대경 사진과 시험지에 인쇄된 그림이 나오는 문제이며, 묶음과 정렬 방식은 위와 같음.')
+        + f'</p>{slide_dx_table("sl-photo-h", by_type["photo"], items, slides["same"])}</section>'
+        '<p class="ex-pending sl-empty" hidden>'
+        + TR("No matching diagnosis or list item; try another word.", "일치하는 진단이나 목록 항목이 없음. 다른 키워드로 찾아볼 것.")
+        + '</p>'
     )
-    title = "Dermatology Board Exam Practical Test: What Has Been Tested"
-    desc = (f"Answer keys of the {len(qs)} practical-exam questions of the ROC year 101–115 (2012–2026) Taiwan "
-            f"dermatology board exams: the {len(by_type['slide'])} diagnoses tested as slides, grouped by the chapters of "
-            "the 626-item slide list and matched item by item, plus fungal culture slides and clinical photo questions.")
+    title = TR("Dermatology Board Exam Practical Test: What Has Been Tested",
+               "피부과 전문의 시험 실물 시험: 역대 출제 내용")
+    desc = TR(f"Answer keys of the {len(qs)} practical-exam questions of the ROC year 101–115 (2012–2026) Taiwan "
+              f"dermatology board exams: the {len(by_type['slide'])} diagnoses tested as slides, grouped by the chapters of "
+              "the 626-item slide list and matched item by item, plus fungal culture slides and clinical photo questions.",
+              f"대만 피부과 전문의 시험 민국 101–115년(2012–2026년) 실물 시험 {len(qs)}문항의 공식 정답 정리: "
+              f"슬라이드 문제로 출제된 진단 {len(by_type['slide'])}개를 626항목 슬라이드 목록의 챕터별로 묶어 항목마다 대조하고, "
+              "진균 배양 슬라이드와 임상 사진 문제도 함께 정리함.")
     return page(shell, path="/exam/slides", title=suffixed(title),
-                description=desc, og_title=title, crumbs=[("Practical exam", "/exam/slides")],
+                description=desc, og_title=title, crumbs=[(TR("Practical exam", "실물 시험"), "/exam/slides")],
                 jsonld_type="CollectionPage", body=body, page_kind="slides", card=card)
 
 
@@ -2974,24 +3362,27 @@ def search_box() -> str:
     return (
         f'<div class="ex-search" data-exam-search="{index}" hidden>'
         '<label class="ex-search-label" for="ex-search-input">'
-        + T("搜尋疾病或主題（全名、縮寫或中文）", "Search diseases or topics (full name or abbreviation)") + '</label>'
+        + T("搜尋疾病或主題（全名、縮寫或中文）", "Search diseases or topics (full name or abbreviation)",
+            "질환 또는 주제 검색 (전체 이름, 약어 또는 한국어)") + '</label>'
         '<input id="ex-search-input" class="ex-search-input" type="text" role="combobox" '
         'aria-autocomplete="list" aria-expanded="false" aria-controls="ex-search-results" '
         'aria-describedby="ex-search-hint" autocomplete="off" autocapitalize="off" spellcheck="false" '
-        'enterkeyhint="search" placeholder="' + T("例如 HES、pemphigus、梅毒", "e.g. HES, pemphigus, syphilis") + '">'
+        'enterkeyhint="search" placeholder="' + T("例如 HES、pemphigus、梅毒", "e.g. HES, pemphigus, syphilis",
+                                                  "예: HES, pemphigus, 매독") + '">'
         '<p id="ex-search-hint" class="ex-search-hint">'
         + T("結果依章節分組，點選後直接跳到該章的段落；可用上下鍵選擇、Enter 開啟。",
             "Results are grouped by chapter and open the matching section of the chapter; "
-            "use the arrow keys to choose and Enter to open.") + '</p>'
+            "use the arrow keys to choose and Enter to open.",
+            "결과는 챕터별로 묶이며, 누르면 해당 챕터의 단락으로 바로 이동함. 위아래 화살표 키로 고르고 Enter로 열 수 있음.") + '</p>'
         '<p id="ex-search-status" class="ex-search-status" role="status" aria-live="polite"></p>'
         '<div id="ex-search-results" class="ex-search-results" role="listbox" aria-label="'
-        + T("搜尋結果", "Search results") + '" hidden></div>'
+        + T("搜尋結果", "Search results", "검색 결과") + '" hidden></div>'
         "</div>"
     )
 
 
 def hub_page(shell, data, by_chapter, by_year, by_book, card) -> str:
-    if is_en():
+    if is_tr():
         return hub_page_en(shell, data, by_chapter, by_year, by_book, card)
     chapters = data["chapters"]
     total = len(data["questions"])
@@ -3104,7 +3495,10 @@ def hub_page(shell, data, by_chapter, by_year, by_book, card) -> str:
 
 
 def hub_page_en(shell, data, by_chapter, by_year, by_book, card) -> str:
-    """English /en/exam: the hub, with the notes search over the English notes."""
+    # Korean hub (D-28): say how many chapters' notes still show the Chinese source, so the
+    # indexable hub does not promise notes the Korean pages do not have yet.
+    notes_pending = sum(1 for n, note in data["notes"].items() if en_notes(n, note)[1]) if is_ko() else 0
+    """Translated /en/exam, /ko/exam: the hub, with the notes search over the translated notes."""
     chapters = data["chapters"]
     total = len(data["questions"])
     ranked = sorted(by_chapter.items(), key=lambda kv: (-len(kv[1]), kv[0]))
@@ -3126,7 +3520,8 @@ def hub_page_en(shell, data, by_chapter, by_year, by_book, card) -> str:
             title = esc(chapters[n]["title"])
             name = (f'<a href="{ep(f"/exam/fitz-{n}")}">Ch.{n} {title}</a>' if qs or n in data["notes"] else f'Ch.{n} {title}')
             reading_cell = ('<td class="ex-num ex-pg-reading">—</td>' if n in data["notes"]
-                            else '<td class="ex-num ex-pg-reading" title="No notes for this chapter yet">—</td>')
+                            else '<td class="ex-num ex-pg-reading" title="'
+                            + TR("No notes for this chapter yet", "이 챕터는 아직 핵심 정리가 없음") + '">—</td>')
             prog_rows.append(
                 f'<tr data-ch="{n}" data-order="{idx}" data-qids="{",".join(q["id"] for q in qs)}"'
                 f'{" data-notes=\"1\"" if n in data["notes"] else ""}'
@@ -3134,79 +3529,130 @@ def hub_page_en(shell, data, by_chapter, by_year, by_book, card) -> str:
                 f'<th scope="row">{name}</th>{reading_cell}<td class="ex-num">{len(qs)}</td>'
                 '<td class="ex-num ex-pg-done">—</td><td class="ex-num ex-pg-acc">—</td><td class="ex-pg-date">—</td>'
                 f'<td class="ex-pg-readcell"><input type="checkbox" class="ex-pg-read" data-ch="{n}" '
-                f'aria-label="Ch.{n} textbook chapter read" disabled></td></tr>'
+                f'aria-label="Ch.{n} {TR("textbook chapter read", "교재 다 읽음")}" disabled></td></tr>'
             )
         count = sum(len(by_chapter.get(n, [])) for n in nums)
         part_html.append(
-            f'<details class="ex-part"><summary>{esc((part or "").title())} <span class="ex-count">{count} question tags</span></summary>'
-            '<div class="ex-table-wrap"><table class="ex-progress"><thead><tr><th scope="col">Chapter</th>'
-            '<th scope="col">Reading</th><th scope="col">Questions</th><th scope="col">Done</th><th scope="col">Accuracy</th>'
-            '<th scope="col">Last attempt</th><th scope="col">Textbook read</th></tr></thead>'
+            f'<details class="ex-part"><summary>{esc((part or "").title())} '
+            f'<span class="ex-count">{TR(f"{count} question tags", f"문항 태그 {count}개")}</span></summary>'
+            '<div class="ex-table-wrap"><table class="ex-progress"><thead><tr>'
+            f'<th scope="col">{TR("Chapter", "챕터")}</th>'
+            f'<th scope="col">{TR("Reading", "읽기")}</th><th scope="col">{TR("Questions", "문항 수")}</th>'
+            f'<th scope="col">{TR("Done", "푼 문항")}</th><th scope="col">{TR("Accuracy", "정답률")}</th>'
+            f'<th scope="col">{TR("Last attempt", "마지막 풀이")}</th><th scope="col">{TR("Textbook read", "교재 다 읽음")}</th></tr></thead>'
             f'<tbody>{"".join(prog_rows)}</tbody></table></div></details>'
         )
     books = "".join(
-        f'<li><a href="{ep(f"/exam/{b}")}">{esc(book_names(b)[1])} questions ({esc(OTHER_BOOKS[b][0])})</a> '
-        f'<span class="ex-count">{len(qs)}</span></li>'
+        f'<li><a href="{ep(f"/exam/{b}")}">{esc(book_names(b)[1])}{TR(" questions", " 문제")} ({esc(OTHER_BOOKS[b][0])})</a> '
+        f'<span class="ex-count">{TR(str(len(qs)), f"{len(qs)}문항")}</span></li>'
         for b, qs in sorted(by_book.items())
     )
     refs = "".join(f"<li>{esc(book)}</li>" for book in REFERENCE_BOOKS)
     body = (
-        '<h1 class="ex-h1">Taiwan Dermatology Board Exam Review'
-        '<span class="ex-h1-zh">Past questions from ROC years 101–115 with explanations, by Fitzpatrick chapter</span></h1>'
-        f'<p class="ex-meta">{total} past questions, ROC years 101–115 (2012–2026) · chapter notes in Chinese</p>'
-        f'<a class="ex-info-banner" href="{ep("/exam/info")}"><span class="ex-info-banner-k">2027 exam information</span>'
-        '<span class="ex-info-banner-t">Written and oral exam dates, eligibility, format and pass marks</span>'
+        '<h1 class="ex-h1">'
+        + TR("Taiwan Dermatology Board Exam Review", "대만 피부과 전문의 시험 핵심 정리")
+        + '<span class="ex-h1-zh">'
+        + TR("Past questions from ROC years 101–115 with explanations, by Fitzpatrick chapter",
+             "Fitzpatrick 챕터별 핵심 정리 + 민국 101–115년 기출문제 해설")
+        + '</span></h1>'
+        '<p class="ex-meta">'
+        + TR(f"{total} past questions, ROC years 101–115 (2012–2026) · chapter notes in Chinese",
+             f"민국 101–115년(2012–2026년) 기출 {total}문항 · 챕터 {len(data['notes'])}개 핵심 정리"
+             + (f" (이 중 {notes_pending}개 챕터는 한국어 번역 준비 중이라 중국어 원문으로 표시됨)" if notes_pending else ""))
+        + '</p>'
+        f'<a class="ex-info-banner" href="{ep("/exam/info")}"><span class="ex-info-banner-k">'
+        + TR("2027 exam information", "2027년 시험 정보") + '</span>'
+        '<span class="ex-info-banner-t">'
+        + TR("Written and oral exam dates, eligibility, format and pass marks",
+             "필기시험과 구술시험 일정, 응시 자격, 시험 형식과 합격 기준") + '</span>'
         '<span class="ex-info-banner-go" aria-hidden="true">→</span></a>'
-        '<h2 class="ex-h2 ex-h2-sm">Current reference books for the written exam</h2>'
+        '<h2 class="ex-h2 ex-h2-sm">'
+        + TR("Current reference books for the written exam", "현재 필기시험 출제 참고 범위") + '</h2>'
         f'<ol class="ex-refs">{refs}</ol>{NOTICE}'
         '<div class="ex-hub-cards">'
-        '<section class="ex-hub-card" aria-labelledby="hub-practice-h"><h2 class="ex-h2" id="hub-practice-h">Past papers</h2>'
-        '<p class="ex-meta">Build a paper from chosen years, or draw random questions from all years'
-        + (f'; or take a mock exam ({len(data["mock"])} {MOCK_LABEL_EN})' if data["mock"] else "") + '.</p>'
-        f'<p class="ex-meta"><a class="ex-cta" href="{ep("/exam/practice")}">Choose years / random questions</a></p></section>'
-        + (('<section class="ex-hub-card" aria-labelledby="hub-concepts-h"><h2 class="ex-h2" id="hub-concepts-h">Key concepts</h2>'
-            f'<p class="ex-meta">The past questions broken down into {len(data["concepts"])} tested concepts, ranked by how often '
-            'they were asked, with how each was asked, the chapters involved and common traps.</p>'
-            '<p class="ex-meta"><a class="ex-cta" href="/en/exam/concepts">See the key concepts</a></p></section>')
+        '<section class="ex-hub-card" aria-labelledby="hub-practice-h"><h2 class="ex-h2" id="hub-practice-h">'
+        + TR("Past papers", "기출문제") + '</h2>'
+        '<p class="ex-meta">'
+        + TR("Build a paper from chosen years, or draw random questions from all years",
+             "연도를 골라 시험지를 만들거나 전체 기출에서 무작위로 출제")
+        + (TR(f'; or take a mock exam ({len(data["mock"])} {MOCK_LABEL_EN})',
+              f'. 모의고사({len(data["mock"])}문항, {MOCK_LABEL_KO})도 풀 수 있음') if data["mock"] else "") + '.</p>'
+        f'<p class="ex-meta"><a class="ex-cta" href="{ep("/exam/practice")}">'
+        + TR("Choose years / random questions", "연도 선택 / 무작위 출제") + '</a></p></section>'
+        + (('<section class="ex-hub-card" aria-labelledby="hub-concepts-h"><h2 class="ex-h2" id="hub-concepts-h">'
+            + TR("Key concepts", "출제 포인트 총정리") + '</h2>'
+            '<p class="ex-meta">'
+            + TR(f'The past questions broken down into {len(data["concepts"])} tested concepts, ranked by how often '
+                 'they were asked, with how each was asked, the chapters involved and common traps.',
+                 f'역대 기출을 출제 포인트 {len(data["concepts"])}개로 나누어 출제 문항 수 순으로 정렬하고, '
+                 '매번의 출제 방식, 관련 챕터와 자주 나오는 함정을 정리함. 검색과 챕터별 필터 가능.')
+            + f'</p><p class="ex-meta"><a class="ex-cta" href="{ep("/exam/concepts")}">'
+            + TR("See the key concepts", "출제 포인트 총정리 보기") + '</a></p></section>')
            if data["concepts"] else "") +
-        (('<section class="ex-hub-card" aria-labelledby="hub-slides-h"><h2 class="ex-h2" id="hub-slides-h">Practical exam</h2>'
-          f'<p class="ex-meta">Answer keys of the {len(data["slides"]["questions"])} practical-exam questions from ROC years '
-          '101–115, organised as the diagnoses tested as slides and the years, matched chapter by chapter to the 626-item slide list.</p>'
-          f'<p class="ex-meta"><a class="ex-cta" href="{ep("/exam/slides")}">See the practical exam tables</a></p></section>')
+        (('<section class="ex-hub-card" aria-labelledby="hub-slides-h"><h2 class="ex-h2" id="hub-slides-h">'
+          + TR("Practical exam", "실물 시험") + '</h2>'
+          '<p class="ex-meta">'
+          + TR(f'Answer keys of the {len(data["slides"]["questions"])} practical-exam questions from ROC years '
+               '101–115, organised as the diagnoses tested as slides and the years, matched chapter by chapter to the 626-item slide list.',
+               f'민국 101–115년 실물 시험 {len(data["slides"]["questions"])}문항의 공식 정답을 슬라이드 문제로 출제된 '
+               '진단과 연도로 정리하고, 626항목 슬라이드 출제 범위와 챕터별로 대조함.')
+          + f'</p><p class="ex-meta"><a class="ex-cta" href="{ep("/exam/slides")}">'
+          + TR("See the practical exam tables", "실물 시험 총정리 보기") + '</a></p></section>')
          if data["slides"] else "") +
         '</div>'
         f'{search_box()}'
         '<section class="ex-continue" aria-labelledby="ex-continue-h" hidden></section>'
-        '<h2 class="ex-h2">Chapters and study progress</h2>'
-        '<p class="ex-meta">Questions done, accuracy (from the most recent attempt at each question) and "Textbook read" are '
-        'stored only in this device\'s browser and do not sync between computers or phones. Accuracy below 60% is shown in red.</p>'
-        '<p class="ex-meta">Chapter statistics count only the questions answered on that chapter\'s page.</p>'
-        '<p class="ex-meta">The "Reading" column tracks reading of each chapter\'s notes (on the Chinese pages): a section counts '
-        'as read after it stays on screen long enough, about 75% read completes a round (the number after ✓), and the next '
-        'round starts from 0%; also stored only on this device.</p>'
+        '<h2 class="ex-h2">' + TR("Chapters and study progress", "챕터별 보기와 공부 진도") + '</h2>'
+        '<p class="ex-meta">'
+        + TR('Questions done, accuracy (from the most recent attempt at each question) and "Textbook read" are '
+             'stored only in this device\'s browser and do not sync between computers or phones. Accuracy below 60% is shown in red.',
+             '푼 문항 수, 정답률(문항별 가장 최근 풀이 기준)과 "교재 다 읽음"은 이 기기의 브라우저에만 저장되며, '
+             '다른 컴퓨터나 휴대폰과 동기화되지 않음. 정답률 60% 미만은 빨간색으로 표시함.')
+        + '</p><p class="ex-meta">'
+        + TR("Chapter statistics count only the questions answered on that chapter's page.",
+             "챕터 통계는 해당 챕터 페이지에서 푼 문항만 집계함.")
+        + '</p><p class="ex-meta">'
+        + TR('The "Reading" column tracks reading of each chapter\'s notes (on the Chinese pages): a section counts '
+             'as read after it stays on screen long enough, about 75% read completes a round (the number after ✓), and the next '
+             'round starts from 0%; also stored only on this device.',
+             '"읽기" 열은 챕터별 핵심 정리의 읽기 진도를 기록함: 각 단락이 화면에 충분히 오래 머물러야 읽은 것으로 치고, '
+             '약 75%를 읽으면 한 번 완독(✓ 뒤 숫자가 횟수)이며, 그다음은 0%부터 새로 시작함. 역시 이 기기에만 저장됨.')
+        + '</p>'
         f'<div class="ex-toolbar ex-progress-bar" data-exam-total="{total}"><span id="ex-progress-summary" class="ex-meta" aria-live="polite"></span>'
-        '<label class="ex-check">Sort <select class="ex-select ex-progress-sort" aria-label="Chapter order" disabled>'
-        '<option value="order">Chapter order</option><option value="todo">Not attempted first</option>'
-        '<option value="low">Lowest accuracy first</option><option value="reading">Least read first</option></select></label></div>'
+        f'<label class="ex-check">{TR("Sort", "정렬")} <select class="ex-select ex-progress-sort" '
+        f'aria-label="{TR("Chapter order", "챕터 정렬")}" disabled>'
+        f'<option value="order">{TR("Chapter order", "챕터 순서")}</option>'
+        f'<option value="todo">{TR("Not attempted first", "안 푼 챕터 먼저")}</option>'
+        f'<option value="low">{TR("Lowest accuracy first", "정답률 낮은 순")}</option>'
+        f'<option value="reading">{TR("Least read first", "읽기 진도 낮은 순")}</option></select></label></div>'
         + "".join(part_html)
-        + '<h2 class="ex-h2" id="rank-h">Most tested chapters</h2>'
-        f'<p class="ex-meta">The {len(ranked)} chapters with questions, by number of questions. A question can count toward '
-        'several chapters, so the sum exceeds the number of questions.</p>'
-        '<table class="ex-rank" id="ex-rank" aria-labelledby="rank-h" data-rank-page="25"><thead><tr><th scope="col">Chapter</th>'
-        '<th scope="col">Questions</th><th scope="col"><span class="ex-sr">Share</span></th></tr></thead>'
+        + '<h2 class="ex-h2" id="rank-h">' + TR("Most tested chapters", "출제 빈도: 가장 많이 출제된 챕터") + '</h2>'
+        '<p class="ex-meta">'
+        + TR(f'The {len(ranked)} chapters with questions, by number of questions. A question can count toward '
+             'several chapters, so the sum exceeds the number of questions.',
+             f'기출이 있는 챕터 {len(ranked)}개를 문항 수 순으로 정렬함. 한 문항이 여러 챕터에 집계될 수 있어 '
+             '합계가 문항 수보다 많음.')
+        + '</p>'
+        '<table class="ex-rank" id="ex-rank" aria-labelledby="rank-h" data-rank-page="25"><thead><tr>'
+        f'<th scope="col">{TR("Chapter", "챕터")}</th>'
+        f'<th scope="col">{TR("Questions", "문항 수")}</th><th scope="col"><span class="ex-sr">{TR("Share", "비율")}</span></th></tr></thead>'
         f"<tbody>{rows}</tbody></table>"
         '<div class="ex-more-wrap" hidden><span class="ex-more-count" aria-live="polite"></span>'
-        '<button type="button" class="ex-more" aria-controls="ex-rank">Show more</button></div>'
-        + '<h2 class="ex-h2">Other reference books and tools</h2>'
-        f'<ul class="ex-chapter-list">{books}<li><a href="{ep("/exam/review")}">Wrong-answer list and Anki export</a></li></ul>'
+        f'<button type="button" class="ex-more" aria-controls="ex-rank">{TR("Show more", "더 보기")}</button></div>'
+        + '<h2 class="ex-h2">' + TR("Other reference books and tools", "기타 참고서와 도구") + '</h2>'
+        f'<ul class="ex-chapter-list">{books}<li><a href="{ep("/exam/review")}">'
+        + TR("Wrong-answer list and Anki export", "오답 노트와 Anki 내보내기") + '</a></li></ul>'
     )
-    title = "Taiwan Dermatology Board Exam Review: Past Questions with Explanations"
-    desc = (f"Taiwan dermatology board exam review: {total} past multiple-choice questions from ROC years 101–115 "
-            "(2012–2026) with explanations citing Fitzpatrick 9e, pathology (McKee) and dermatologic surgery (Kantor) "
-            "questions, chapter frequency, a mock exam and a wrong-answer list.")
+    title = TR("Taiwan Dermatology Board Exam Review: Past Questions with Explanations",
+               "피부과 전문의 시험 핵심 정리와 기출문제: Fitzpatrick 챕터별 노트·민국 101–115년 해설")
+    desc = TR(f"Taiwan dermatology board exam review: {total} past multiple-choice questions from ROC years 101–115 "
+              "(2012–2026) with explanations citing Fitzpatrick 9e, pathology (McKee) and dermatologic surgery (Kantor) "
+              "questions, chapter frequency, a mock exam and a wrong-answer list.",
+              "대만 피부과 전문의 필기시험 핵심 정리: Fitzpatrick 9e 챕터별 출제 포인트와 표, 민국 101–115년(2012–2026년) "
+              f"기출 {total}문항과 해설, 병리(McKee)와 피부외과(Kantor) 문제, 출제 빈도 통계, 모의고사와 오답 노트.")
     return page(shell, path="/exam", title=suffixed(title),
-                description=desc, og_title="Taiwan Dermatology Board Exam Review", crumbs=[],
-                jsonld_type="CollectionPage", body=body, page_kind="hub", card=card)
+                description=desc, og_title=TR("Taiwan Dermatology Board Exam Review", "대만 피부과 전문의 시험 핵심 정리"),
+                crumbs=[], jsonld_type="CollectionPage", body=body, page_kind="hub", card=card)
 
 
 # ---------------------------------------------------------------- search index
@@ -3292,7 +3738,7 @@ def split_name(raw: str) -> tuple[list[str], list[str], list[tuple[str, str]]]:
             names.append(part)
     if base and not is_abbr(base) and LATIN.search(base):
         pairs.extend((base, a) for a in abbrs if long_form(a, base))
-        pairs.extend((base, n) for n in names[1:] if CJK.search(n) and not LATIN.search(n))
+        pairs.extend((base, n) for n in names[1:] if NATIVE.search(n) and not LATIN.search(n))
     return names, abbrs, pairs
 
 
@@ -3404,7 +3850,7 @@ def search_index(data, by_chapter) -> dict:
                 terms.add(got_names, got_abbrs)
                 pairs += got_pairs
             for full, other in pairs + prose_pairs(plain(body)):
-                if CJK.search(other):
+                if NATIVE.search(other):  # a native-language name (Chinese, Korean)
                     if other not in chinese[gloss_key(full)]:
                         chinese[gloss_key(full)].append(other)
                     continue
@@ -3482,8 +3928,8 @@ def client_data(data) -> dict:
         tm = data["timemachine"].get(q["id"])
         if tm:
             row["tm"] = tm
-        # English page: which parts still show the Chinese original (each marked where it is).
-        if is_en():
+        # Translated page: which parts still show the Chinese original (each marked where it is).
+        if is_tr():
             if q["id"] in EN_PENDING["questions"]:
                 row["pending"] = True
             if expl and q["id"] in EN_PENDING["explanations"]:
@@ -3494,11 +3940,11 @@ def client_data(data) -> dict:
     return {"questions": out}
 
 
-EN_OVERLAY: list = [None]  # _exam_en.Overlay of the English build
+EN_OVERLAY: list = [None]  # _exam_en.Overlay of the current translated build (English or Korean)
 
 
 def en_put(unit: str, key: str, record):
-    """The English version of a zh record, or the zh record marked pending."""
+    """The translated version of a zh record, or the zh record marked pending."""
     rec, status = EN_OVERLAY[0].get(unit, key, record)
     if status in ("stale", "missing"):
         EN_PENDING[unit].add(key)
@@ -3506,10 +3952,10 @@ def en_put(unit: str, key: str, record):
 
 
 def en_data(data: dict) -> dict:
-    """The exam data with data/exam/en/*.json applied (validation ran on the zh data in load())."""
+    """The exam data with data/exam/<lang>/*.json applied (validation ran on the zh data in load())."""
     import _exam_en
 
-    EN_OVERLAY[0] = _exam_en.Overlay()
+    EN_OVERLAY[0] = _exam_en.Overlay(LANG[0])
     EN_PENDING.clear()
     data = dict(data)
     data["questions"] = [en_put("questions", q["id"], q) for q in data["questions"]]
@@ -3532,14 +3978,14 @@ def en_data(data: dict) -> dict:
 
 
 def build(content_date: str | None = None) -> dict[str, str]:
-    """Every exam/ output by file name (en/exam/ when LANG is "en"). Also fills NEW_LEDGER
-    (page dates) and OG_CARDS (share card text); main() writes those to data/exam/. The
-    English build runs after the zh build and reuses its dates."""
+    """Every exam/ output by file name (en/exam/, ko/exam/ when LANG is "en", "ko"). Also
+    fills NEW_LEDGER (page dates) and OG_CARDS (share card text); main() writes those to
+    data/exam/. The translated builds run after the zh build and reuse its dates."""
     data = load()
-    if is_en():
+    if is_tr():
         data = en_data(data)
     shell = split_template()
-    if not is_en():
+    if not is_tr():
         LEDGER.clear()
         LEDGER.update(load_ledger())
         NEW_LEDGER.clear()
@@ -3613,7 +4059,7 @@ def build(content_date: str | None = None) -> dict[str, str]:
             files["slide-quiz.json"] = quiz_json
         # Shortened copies of card bullets are checked against the zh cards.
         patterns = load_slide_patterns(data.get("slide_cards_zh", cards))
-        if is_en():
+        if is_tr():
             patterns = {"patterns": [en_put("slide_patterns", "pattern:" + p["id"], p) for p in patterns["patterns"]],
                         "tables": [en_put("slide_patterns", "table:" + t["id"], t) for t in patterns["tables"]]}
         files["slides.html"] = slides_page(shell, data["slides"], hub_card, cards, cards_url, quiz_url, patterns)
@@ -3622,7 +4068,7 @@ def build(content_date: str | None = None) -> dict[str, str]:
         for c in data["concepts"]:
             by_part[part_of(data, c["ch"])].append(c)
         # The English pages reuse the zh share card (page() ignores the text there).
-        concepts_card = ("concepts", {} if is_en() else {
+        concepts_card = ("concepts", {} if is_tr() else {
             "kicker": "專科考試 · 考點", "title": "考點總覽",
             "subtitle": f"歷屆考題拆成 {len(data['concepts'])} 個考點",
             "foot": "依出題次數排序 · 考法與常見陷阱"})
@@ -4156,24 +4602,27 @@ def preview_css() -> str:
 CANONICAL_TAG_RE = re.compile(r'<link rel="canonical" href="[^"]*" />')
 
 
-def add_hreflang(files: dict[str, str], en_files: dict[str, str]) -> None:
-    """DECISIONS D-26: reciprocal hreflang on every exam page that has an English page.
+def add_hreflang(files: dict[str, str], en_files: dict[str, str], ko_files: dict[str, str] | None = None) -> None:
+    """DECISIONS D-26, D-28: reciprocal hreflang on every exam page that has a translated page.
 
-    Both versions of a page carry the same cluster (zh-Hant / zh-Hant-TW /
-    x-default = the zh page, en = the English page); an English page that is
-    noindex (chapter notes still pending) is left out of it and gets none
-    itself. Pages without an English version (the 考點 pages) carry no cluster.
-    The cluster goes right after the canonical link."""
+    Every version of a page carries the same cluster (zh-Hant / zh-Hant-TW / x-default =
+    the zh page, en = the English page, ko = the Korean page); a translated page that is
+    noindex (records still pending translation) is left out of it and gets none itself.
+    Pages without a translated version carry no cluster. The cluster goes right after
+    the canonical link."""
     from _gen_en_pages import hreflang_cluster, is_noindex
 
+    ko_files = ko_files if ko_files is not None else {}
     for name, zh_html in files.items():
-        if not name.endswith(".html") or name not in en_files:
+        if not name.endswith(".html") or (name not in en_files and name not in ko_files):
             continue
         zh_route = "/exam" if name == "index.html" else "/exam/" + name[:-len(".html")]
-        en_html = en_files[name]
-        en_ok = not is_noindex(en_html)
-        cluster = hreflang_cluster(zh_route, ep_en(zh_route) if en_ok else None)
-        pages = [(files, name, zh_html)] + ([(en_files, name, en_html)] if en_ok else [])
+        en_ok = name in en_files and not is_noindex(en_files[name])
+        ko_ok = name in ko_files and not is_noindex(ko_files[name])
+        cluster = hreflang_cluster(zh_route, ep_en(zh_route) if en_ok else None,
+                                   ko_canonical_path=ep_ko(zh_route) if ko_ok else None)
+        pages = ([(files, name, zh_html)] + ([(en_files, name, en_files[name])] if en_ok else [])
+                 + ([(ko_files, name, ko_files[name])] if ko_ok else []))
         for target, key, html in pages:
             out, n = CANONICAL_TAG_RE.subn(lambda m: m.group(0) + "\n" + cluster, html, count=1)
             if n != 1:
@@ -4184,6 +4633,20 @@ def add_hreflang(files: dict[str, str], en_files: dict[str, str]) -> None:
 def ep_en(path: str) -> str:
     """The English URL of a zh exam path (ep() for the English build)."""
     return "/en" + path
+
+
+def ep_ko(path: str) -> str:
+    """The Korean URL of a zh exam path (ep() for the Korean build)."""
+    return "/ko" + path
+
+
+def pending_summary() -> dict:
+    """{unit: count} of the records the last translated build left pending."""
+    pending = {unit: len(keys) for unit, keys in EN_PENDING.items() if keys and not unit.startswith("notes/")}
+    note_units = [keys for unit, keys in EN_PENDING.items() if keys and unit.startswith("notes/")]
+    if note_units:
+        pending["notes"] = f"{sum(map(len, note_units))} sections in {len(note_units)} chapters"
+    return pending
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -4200,12 +4663,21 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--content-date has no effect with --check")
     check = args.check
     files = build(args.content_date)
+    # The translated builds run after the zh one and reuse its page dates and share cards.
     LANG[0] = "en"
     try:
         en_files = build(args.content_date)
+        en_pending = pending_summary()
+        LANG[0] = "ko"
+        KO_MISSING.clear()
+        ko_files = build(args.content_date)
+        ko_pending = pending_summary()
     finally:
         LANG[0] = "zh"
-    add_hreflang(files, en_files)
+    if KO_MISSING:
+        raise SystemExit(f"{len(KO_MISSING)} exam strings have no Korean (give T()/TR() a ko text): "
+                         + "; ".join(sorted(KO_MISSING)[:10]))
+    add_hreflang(files, en_files, ko_files)
     stale = []
     # The date ledger and the share card text are written with the pages. Under
     # --check a page whose content changed without regeneration shows up here
@@ -4218,7 +4690,8 @@ def main(argv: list[str] | None = None) -> int:
                 stale.append(path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path))
         else:
             path.write_text(content, encoding="utf-8", newline="\n")
-    for root, outputs in ((OUT, files), (EN_ROOT, en_files)):
+    outputs_by_root = ((OUT, files), (EN_ROOT, en_files), (KO_ROOT, ko_files))
+    for root, outputs in outputs_by_root:
         for name, content in outputs.items():
             path = root / name
             label = path.relative_to(ROOT).as_posix()
@@ -4229,22 +4702,19 @@ def main(argv: list[str] | None = None) -> int:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8", newline="\n")
     if check:
-        unexpected = [p.relative_to(ROOT).as_posix() for p in EN_ROOT.glob("*")
-                      if p.is_file() and p.name not in en_files] if EN_ROOT.exists() else []
+        unexpected = [p.relative_to(ROOT).as_posix() for root, outputs in outputs_by_root[1:] if root.exists()
+                      for p in root.glob("*") if p.is_file() and p.name not in outputs]
         if stale or unexpected:
             print(f"exam pages out of date: {(stale + unexpected)[:5]} (run python _gen_exam.py)")
             return 1
         return 0
-    for root, expected in ((OUT, set(files) | {"exam.js"}), (EN_ROOT, set(en_files))):
+    for root, expected in ((OUT, set(files) | {"exam.js"}), (EN_ROOT, set(en_files)), (KO_ROOT, set(ko_files))):
         for path in root.iterdir():
             if path.is_file() and path.name not in expected:
                 path.unlink()
-    pending = {unit: len(keys) for unit, keys in EN_PENDING.items() if keys and not unit.startswith("notes/")}
-    note_units = [keys for unit, keys in EN_PENDING.items() if keys and unit.startswith("notes/")]
-    if note_units:
-        pending["notes"] = f"{sum(map(len, note_units))} sections in {len(note_units)} chapters"
-    print(f"wrote {len(files)} exam files and {len(en_files)} English exam files"
-          + (f"; English pending: {pending} (python _exam_en.py report --list)" if pending else ""))
+    print(f"wrote {len(files)} exam files, {len(en_files)} English and {len(ko_files)} Korean exam files"
+          + (f"; English pending: {en_pending} (python _exam_en.py report --list)" if en_pending else "")
+          + (f"; Korean pending: {ko_pending} (python _exam_en.py --lang ko report --list)" if ko_pending else ""))
     return 0
 
 

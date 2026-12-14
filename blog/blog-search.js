@@ -17,14 +17,18 @@
   var MAX_ARTICLES = 6;
   var MAX_EXAM = 8;
   var GENERIC_SUBS = { '重點整理': 1, '考題': 1, '本章考點': 1, '圖片與延伸閱讀': 1, '本章目錄': 1,
-    'Study notes': 1, 'Questions': 1, 'Key concepts': 1, 'Images and further reading': 1, 'Chapter outline': 1 };
+    'Study notes': 1, 'Questions': 1, 'Key concepts': 1, 'Images and further reading': 1, 'Chapter outline': 1,
+    '핵심 정리': 1, '기출문제': 1, '이 챕터의 출제 포인트': 1, '사진 및 추가 자료': 1, '이 챕터 목차': 1 };
   // The exam notes of each site language: its exam pages, the two hub pages listed
   // with the chapters, and the label of the exam group of results.
   var EXAM_LANG = {
     zh: { base: '/exam', hub: '皮膚科專科醫師考試重點整理', concepts: '考點總覽', label: '考試重點' },
-    en: { base: '/en/exam', hub: 'Taiwan Dermatology Board Exam Review', concepts: 'Key Concepts Overview', label: 'Board exam notes' }
+    en: { base: '/en/exam', hub: 'Taiwan Dermatology Board Exam Review', concepts: 'Key Concepts Overview', label: 'Board exam notes' },
+    ko: { base: '/ko/exam', hub: '대만 피부과 전문의 시험 핵심 정리', concepts: '출제 포인트 총정리', label: '전문의 시험 노트' }
   };
-  function examLang(S) { return EXAM_LANG[S.lang || (S.isEn ? 'en' : 'zh')] || EXAM_LANG.zh; }
+  // The page's language: /ko pages are Korean (D-28), /en pages English.
+  function pageLang(S) { return S.lang || (DN.detectLang ? DN.detectLang() : (S.isEn ? 'en' : 'zh')); }
+  function examLang(S) { return EXAM_LANG[pageLang(S)] || EXAM_LANG.zh; }
   var EXAM = null;
   var examLoading = null;
   var lastSearch = null;
@@ -232,7 +236,7 @@
   function paint(S, q, words, local, datas, pending) {
     var groups = merge(S, q, local, datas);
     var order = [
-      { rows: groups.article, label: S.isEn ? 'Articles' : '衛教文章' },
+      { rows: groups.article, label: pageLang(S) === 'ko' ? '건강 정보 글' : (S.isEn ? 'Articles' : '衛教文章') },
       { rows: groups.exam, label: examLang(S).label }
     ];
     // Patient articles lead unless only the exam notes match well.
@@ -248,8 +252,9 @@
         matches.push({ url: row.url, title: row.title });
       });
     });
-    if (pending) html += '<div class="dn-sp">' + (S.isEn ? 'Searching full text…' : '全文搜尋中…') + '</div>';
-    else if (!matches.length) html = '<div id="dn-cmdk-empty">' + (S.isEn ? 'No matching content found' : '找不到符合的內容') + '</div>';
+    var ko = pageLang(S) === 'ko';
+    if (pending) html += '<div class="dn-sp">' + (ko ? '전문 검색 중…' : (S.isEn ? 'Searching full text…' : '全文搜尋中…')) + '</div>';
+    else if (!matches.length) html = '<div id="dn-cmdk-empty">' + (ko ? '일치하는 내용이 없습니다' : (S.isEn ? 'No matching content found' : '找不到符合的內容')) + '</div>';
     S.results.innerHTML = html;
     // Repainting the same query (Pagefind arriving, exam index loaded) keeps
     // the row picked with the arrow keys.

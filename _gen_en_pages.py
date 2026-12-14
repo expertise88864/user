@@ -866,7 +866,8 @@ def is_noindex(src: str) -> bool:
     return bool(m and 'noindex' in m.group(1).lower())
 
 
-def hreflang_cluster(zh_canonical_path: str, en_canonical_path: str | None) -> str:
+def hreflang_cluster(zh_canonical_path: str, en_canonical_path: str | None, *,
+                     ko_canonical_path: str | None = None) -> str:
     # DECISIONS D-26 (2026-12-13, supersedes D-17): every language version is
     # indexed on its own. The cluster lists each version that exists and is
     # indexable -- zh-Hant (also x-default and zh-Hant-TW), the English mirror
@@ -883,8 +884,12 @@ def hreflang_cluster(zh_canonical_path: str, en_canonical_path: str | None) -> s
     ]
     if en_canonical_path:
         links.append(f'<link rel="alternate" hreflang="en" href="{DOMAIN}{en_canonical_path}" />')
+    # The Korean version (D-28), when the caller passes its path (so far only /ko/exam/**).
+    if ko_canonical_path:
+        links.append(f'<link rel="alternate" hreflang="ko" href="{DOMAIN}{ko_canonical_path}" />')
     if has_hans_mirror(zh_canonical_path):
         links.append(f'<link rel="alternate" hreflang="zh-Hans" href="{DOMAIN}{hans_route_for(zh_canonical_path)}" />')
+    if has_hans_mirror(zh_canonical_path) or ko_canonical_path:
         links.append(LANG_PREF_SCRIPT)
     return '\n'.join(links)
 
@@ -896,13 +901,14 @@ def hreflang_cluster(zh_canonical_path: str, en_canonical_path: str | None) -> s
 # means they followed a link on purpose), and only to the alternate this page
 # declares. Crawlers carry no stored choice, so they are never redirected; no
 # user-agent or Accept-Language sniffing is involved. English is never an
-# automatic target (D-24: English is only suggested, never switched to).
+# automatic target (D-24: English is only suggested, never switched to);
+# Korean is, like zh-Hans (D-28, D-26(2)).
 LANG_PREF_SCRIPT = (
     "<script id=\"dn-lang-pref\">(function(){try{var c=localStorage.getItem('dn_lang_choice'),"
-    "d=document.documentElement.lang,h=d==='zh-Hans'?'hans':/^zh/i.test(d)?'zh':'';"
-    "if((c!=='zh'&&c!=='hans')||!h||c===h)return;var r=document.referrer;"
+    "d=document.documentElement.lang,h=d==='zh-Hans'?'hans':/^zh/i.test(d)?'zh':d==='ko'?'ko':'';"
+    "if((c!=='zh'&&c!=='hans'&&c!=='ko')||!h||c===h)return;var r=document.referrer;"
     "if(r&&new URL(r).host===location.host)return;"
-    "var a=document.querySelector('link[rel=\"alternate\"][hreflang=\"'+(c==='hans'?'zh-Hans':'zh-Hant')+'\"]');"
+    "var a=document.querySelector('link[rel=\"alternate\"][hreflang=\"'+(c==='hans'?'zh-Hans':c==='ko'?'ko':'zh-Hant')+'\"]');"
     "if(!a)return;var u=new URL(a.href);"
     "if(u.host!==location.host&&u.host!=='chendermatologist.com')return;"
     "if(u.pathname!==location.pathname)location.replace(u.pathname+location.search+location.hash)"

@@ -158,9 +158,9 @@ def main() -> int:
                     errors.append(f"{loc}: hreflang {lang} target is noindex ({rel})")
 
     # DECISIONS D-26: translated pages are indexed on their own, so every
-    # indexable page under en/ and zh-hans/ must be listed.
+    # indexable page under en/, ko/ (D-28) and zh-hans/ must be listed.
     listed = set(page_locs)
-    for tree_dir in ("en", "zh-hans"):
+    for tree_dir in ("en", "ko", "zh-hans"):
         for path in sorted((ROOT / tree_dir).rglob("*.html")):
             src = path.read_text(encoding="utf-8")
             if is_noindex(src):

@@ -75,8 +75,8 @@ def group_of(path: str, tree: Tree) -> int | None:
     # except the hand-written exam.js.
     if len(parts) == 2 and parts[0] == "exam" and parts[1] != "exam.js":
         return 0
-    # ... and every en/exam/ file, deleting any other file there (D-25).
-    if len(parts) == 3 and parts[:2] == ["en", "exam"]:
+    # ... and every en/exam/ and ko/exam/ file, deleting any other file there (D-25, D-28).
+    if len(parts) == 3 and parts[:2] in (["en", "exam"], ["ko", "exam"]):
         return 0
     # _gen_en_pages.py mirrors each blog/*.html to en/blog/ but never deletes orphans.
     if len(parts) == 3 and parts[:2] == ["en", "blog"] and path.endswith(".html") \

@@ -94,12 +94,14 @@ class SearchScopeTest(unittest.TestCase):
         spec.loader.exec_module(builder)
         public = ['index.html', 'about.html', 'blog/article.html', 'en/index.html', 'en/blog/article.html',
                   'exam/index.html', 'exam/fitz-45.html', 'exam/concepts.html', 'exam/concepts-p20.html',
-                  'en/exam/index.html', 'en/exam/fitz-45.html', 'en/exam/concepts.html', 'en/exam/concepts-p20.html']
+                  'en/exam/index.html', 'en/exam/fitz-45.html', 'en/exam/concepts.html', 'en/exam/concepts-p20.html',
+                  'ko/exam/index.html', 'ko/exam/fitz-45.html', 'ko/exam/concepts.html']
         # Year pages repeat chapter questions; practice/review are interactive shells.
         private = ['.git/retired-workspaces/blog/private.html', '.codex-review/evidence.html',
                    'node_modules/example/index.html', 'backup/blog/article.html',
                    'exam/year-115.html', 'exam/practice.html', 'exam/review.html', 'exam/concepts-px.html',
-                   'en/exam/year-115.html', 'en/exam/practice.html', 'en/exam/review.html']
+                   'en/exam/year-115.html', 'en/exam/practice.html', 'en/exam/review.html',
+                   'ko/exam/year-115.html', 'ko/exam/practice.html', 'ko/index.html', 'ko/blog/article.html']
         with tempfile.TemporaryDirectory(prefix='pagefind-scope-') as folder:
             root = Path(folder)
             self.write_catalog(root)
@@ -125,7 +127,8 @@ class SearchScopeTest(unittest.TestCase):
             self.assertEqual(urls, {'/', '/about.html', '/blog/article.html', '/en/', '/en/blog/article.html',
                                     '/exam/', '/exam/fitz-45.html', '/exam/concepts.html',
                                     '/exam/concepts-p20.html', '/en/exam/', '/en/exam/fitz-45.html',
-                                    '/en/exam/concepts.html', '/en/exam/concepts-p20.html'})
+                                    '/en/exam/concepts.html', '/en/exam/concepts-p20.html',
+                                    '/ko/exam/', '/ko/exam/fitz-45.html', '/ko/exam/concepts.html'})
 
     def test_author_visibility_and_robots_apply_to_both_languages(self):
         import _run_pagefind as builder

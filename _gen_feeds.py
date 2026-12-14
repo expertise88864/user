@@ -206,6 +206,19 @@ def en_route_for(zh_url: str) -> str | None:
     return en_url if is_indexable(en_file) else None
 
 
+def ko_route_for(zh_url: str) -> str | None:
+    """The Korean URL of a zh page when that Korean page exists and is indexable
+    (DECISIONS D-28: /ko pages are indexed on their own, like /en under D-26)."""
+    ko_url = '/ko' if zh_url == '/' else '/ko' + zh_url
+    if zh_url == '/':
+        ko_file = ROOT / 'ko' / 'index.html'
+    elif zh_url in ('/blog', '/exam'):
+        ko_file = ROOT / 'ko' / zh_url.strip('/') / 'index.html'
+    else:
+        ko_file = ROOT / 'ko' / (zh_url.strip('/') + '.html')
+    return ko_url if is_indexable(ko_file) else None
+
+
 DATE_MODIFIED_RE = re.compile(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})')
 
 
@@ -264,6 +277,9 @@ def alternates_for(zh_url: str, en_url: str | None) -> dict[str, str]:
     alts = {'zh-Hant': zh_url, 'zh-Hant-TW': zh_url, 'x-default': zh_url}
     if en_url:
         alts['en'] = en_url
+    ko_url = ko_route_for(zh_url)
+    if ko_url:
+        alts['ko'] = ko_url
     # DECISIONS D-24 — the generated zh-Hans mirror is an indexable alternate.
     hans = hans_route_for_sitemap(zh_url)
     if hans:
@@ -383,6 +399,33 @@ def build_sitemap() -> str:
         lastmod_src = _article_date_modified(a['slug']) or a['date']
         lastmod = _parse_date_safe(lastmod_src, a.get('slug', '')).strftime('%Y-%m-%d')
         emit_url(out, en, lastmod, 'monthly', '0.7', alternates_for(zh, en))
+
+    # Korean URLs (DECISIONS D-28): listed like the English ones, only where the
+    # Korean page exists and is indexable (pages still pending translation are noindex).
+    for p in STATIC_PAGES:
+        zh = p['url']
+        ko = ko_route_for(zh)
+        if not ko or not is_indexable(file_for_route(zh)):
+            continue
+        emit_url(out, ko, current_lastmods.get(f'{DOMAIN}{zh}', today), p['changefreq'],
+                 f'{max(float(p["priority"]) - 0.1, 0.1):.1f}', alternates_for(zh, en_route_for(zh)))
+
+    for exam_file in exam_pages():
+        route = '/exam' if exam_file.name == 'index.html' else f'/exam/{exam_file.stem}'
+        ko = ko_route_for(route)
+        if not ko:
+            continue
+        emit_url(out, ko, exam_dates[route], 'monthly', '0.5' if route == '/exam' else '0.3',
+                 alternates_for(route, en_route_for(route)))
+
+    for a in ARTICLES:
+        zh = f'/blog/{a["slug"]}'
+        ko = ko_route_for(zh)
+        if not ko:
+            continue
+        lastmod_src = _article_date_modified(a['slug']) or a['date']
+        lastmod = _parse_date_safe(lastmod_src, a.get('slug', '')).strftime('%Y-%m-%d')
+        emit_url(out, ko, lastmod, 'monthly', '0.7', alternates_for(zh, en_route_for(zh)))
 
     out.append('</urlset>')
     return '\n'.join(out) + '\n'

@@ -1,6 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""English overlay for the exam section (/en/exam/**, DECISIONS D-25).
+"""Translation overlays for the exam section: English (/en/exam/**, DECISIONS D-25),
+Korean (/ko/exam/**, D-28) and later Japanese, one directory per language:
+data/exam/<lang>/ (`--lang`, default en). The format below is the same for each.
 
 The zh-Hant exam data in data/exam/*.json stays the single source of truth for
 answers, refs, keys and structure. data/exam/en/<name>.json holds ONLY the
@@ -24,6 +26,7 @@ Units: questions, explanations, mock, slide_cards, slide_patterns, timemachine, 
 (考點: name / how.<i>.t / traps.<i>.desc, plus _rule) and
 notes/fitz-<n> (one per chapter; records are note sections, paths are text-run indices).
     check                                     validate overlays (no CJK, paths, numbers, Latin terms)
+Every subcommand takes --lang (en, ko); the checks are per language (LANG_RULES).
 """
 from __future__ import annotations
 
@@ -41,6 +44,14 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "exam"
 EN = DATA / "en"
+LANGS = ("en", "ko")
+
+
+def lang_dir(lang: str = "en") -> Path:
+    """data/exam/<lang>/: the overlays of one target language."""
+    if lang not in LANGS:
+        raise ValueError(f"unknown exam overlay language {lang!r}")
+    return DATA / lang
 
 CJK = re.compile(r"[㐀-鿿豈-﫿]")
 # Keys whose values are never shown as prose or are enum codes the generator maps itself.
@@ -149,8 +160,8 @@ def src_hash(zh_leaves: dict[str, str]) -> str:
     return hashlib.sha1(blob.encode("utf-8")).hexdigest()[:12]
 
 
-def load_overlay(unit: str) -> dict[str, dict]:
-    path = EN / f"{unit}.json"
+def load_overlay(unit: str, lang: str = "en") -> dict[str, dict]:
+    path = lang_dir(lang) / f"{unit}.json"
     if not path.exists():
         return {}
     return json.loads(path.read_text(encoding="utf-8"))
@@ -188,13 +199,14 @@ def apply(record, entry: dict | None):
 class Overlay:
     """Lazy per-unit overlay with status bookkeeping for the generator."""
 
-    def __init__(self):
+    def __init__(self, lang: str = "en"):
+        self.lang = lang
         self._cache: dict[str, dict] = {}
         self.status: dict[str, dict[str, str]] = {}
 
     def get(self, unit: str, key: str, record):
         if unit not in self._cache:
-            self._cache[unit] = load_overlay(unit)
+            self._cache[unit] = load_overlay(unit, self.lang)
         rec, st = apply(record, self._cache[unit].get(key))
         self.status.setdefault(unit, {})[key] = st
         return rec, st
@@ -245,8 +257,36 @@ def scaled_lost(zh: str, en: str) -> tuple[list[str], str]:
     return lost, SCALED.sub(" ", zh)
 
 
-def entry_problems(key: str, zh: dict[str, str], en: dict, *, html_text: bool = False) -> list[str]:
+HANGUL = re.compile(r"[\uac00-\ud7af]")
+
+
+def ko_problems(key: str, p: str, z: str, k: str) -> list[str]:
+    """Korean text checks of one value (D-28): no Han characters left (Korean is written
+    in Hangul; Han here means untranslated Chinese, which holds for Korean only), Hangul
+    present, every number kept (萬/億 become 만/억 with the same digits, so the digits
+    survive as written) and every Latin term kept."""
+    out = []
+    if CJK.search(k):
+        out.append(f"{key} {p}: Han characters left in Korean: {CJK.findall(k)[:6]}")
+    zt, kt = TAG.sub(" ", z), TAG.sub(" ", k)
+    if not HANGUL.search(kt):
+        out.append(f"{key} {p}: no Hangul in Korean: {kt[:60]}")
+    ko_nums = set(NUM.findall(kt)) | set(NUM.findall(kt.replace(",", "")))
+    miss = sorted(n for n in set(NUM.findall(zt)) if n not in ko_nums)
+    if miss:
+        out.append(f"{key} {p}: numbers lost {miss}")
+    klow = kt.lower()
+    lost = sorted({w for w in LATIN.findall(zt) if w.lower() not in klow})
+    if lost:
+        out.append(f"{key} {p}: Latin terms lost {lost[:6]}")
+    return out
+
+
+def entry_problems(key: str, zh: dict[str, str], en: dict, *, html_text: bool = False,
+                   lang: str = "en") -> list[str]:
     """Problems of one translated record; html_text: its values are HTML (notes), not plain text."""
+    if lang == "ko":
+        return ko_entry_problems(key, zh, en, html_text=html_text)
     out = []
     if en.get("_src") != src_hash(zh):
         return []  # stale entries are reported, not validated
@@ -279,16 +319,36 @@ def entry_problems(key: str, zh: dict[str, str], en: dict, *, html_text: bool = 
     return out
 
 
+def ko_entry_problems(key: str, zh: dict[str, str], ko: dict, *, html_text: bool = False) -> list[str]:
+    out = []
+    if ko.get("_src") != src_hash(zh):
+        return []  # stale entries are reported, not validated
+    for p, z in zh.items():
+        k = ko.get(p)
+        if not isinstance(k, str) or not k.strip():
+            out.append(f"{key} {p}: missing Korean")
+            continue
+        out += ko_problems(key, p, z, k)
+        if sorted(TAG.findall(z)) != sorted(TAG.findall(k)):
+            out.append(f"{key} {p}: markup differs")
+        if html_text and re.search(r"[<>]|&(?![a-zA-Z]+;|#\d+;)", TAG.sub("", k)):
+            out.append(f"{key} {p}: bare < > or & (write &lt; &gt; &amp;)")
+    extra = sorted(set(ko) - set(zh) - {"_src"})
+    if extra:
+        out.append(f"{key}: unknown paths {extra[:4]}")
+    return out
+
+
 def cmd_extract(args) -> int:
     recs = units()[args.unit]
-    ov = load_overlay(args.unit)
+    ov = load_overlay(args.unit, args.lang)
     ids = args.ids.split(",") if args.ids else list(recs)
     out = {}
     for k in ids:
         zh = leaves(recs[k])
         if not zh:
             continue
-        if not args.all and apply(recs[k], ov.get(k))[1] == "en":
+        if not args.all and apply(recs[k], ov.get(k))[1] == "en":  # "en" = translated, any language
             continue
         out[k] = {"_src": src_hash(zh), **zh}
     text = json.dumps(out, ensure_ascii=False, indent=1)
@@ -329,7 +389,7 @@ def merge_into(recs: dict, ov: dict, got: dict, name: str = "") -> tuple[int, li
 
 def cmd_merge(args) -> int:
     recs = units()[args.unit]
-    ov = load_overlay(args.unit)
+    ov = load_overlay(args.unit, args.lang)
     n = 0
     bad = []
     for f in args.files:
@@ -339,18 +399,19 @@ def cmd_merge(args) -> int:
         bad += b
     order = list(recs)
     ov = {k: ov[k] for k in order if k in ov}
-    (EN / f"{args.unit}.json").parent.mkdir(parents=True, exist_ok=True)
-    (EN / f"{args.unit}.json").write_text(json.dumps(ov, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
-    print(f"merged {n} records into data/exam/en/{args.unit}.json")
+    out = lang_dir(args.lang) / f"{args.unit}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(ov, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"merged {n} records into data/exam/{args.lang}/{args.unit}.json")
     for b in bad:
         print("  !", b)
     return 1 if bad else 0
 
 
-def status_counts() -> dict[str, dict[str, int]]:
+def status_counts(lang: str = "en") -> dict[str, dict[str, int]]:
     out = {}
     for unit, recs in units().items():
-        ov = load_overlay(unit)
+        ov = load_overlay(unit, lang)
         c = {"en": 0, "stale": 0, "missing": 0}
         for k, r in recs.items():
             st = apply(r, ov.get(k))[1]
@@ -363,7 +424,7 @@ def status_counts() -> dict[str, dict[str, int]]:
 def cmd_report(args) -> int:
     notes = {"en": 0, "stale": 0, "missing": 0}
     started = []  # chapters with at least one translated section
-    for unit, c in status_counts().items():
+    for unit, c in status_counts(args.lang).items():
         if unit.startswith("notes/"):
             for k in notes:
                 notes[k] += c[k]
@@ -378,7 +439,7 @@ def cmd_report(args) -> int:
         print("  chapters: " + ", ".join(started))
     if args.list:
         for unit, recs in units().items():
-            ov = load_overlay(unit)
+            ov = load_overlay(unit, args.lang)
             for k, r in recs.items():
                 st = apply(r, ov.get(k))[1]
                 if st in ("stale", "missing"):
@@ -386,22 +447,22 @@ def cmd_report(args) -> int:
     return 0
 
 
-def problems() -> list[str]:
+def problems(lang: str = "en") -> list[str]:
     out = []
     all_units = units()
     for unit in all_units:
-        ov = load_overlay(unit)
+        ov = load_overlay(unit, lang)
         for k, en in ov.items():
             if k not in all_units[unit]:
                 out.append(f"{unit} {k}: record no longer exists")
                 continue
             out.extend(f"{unit} {p}" for p in entry_problems(k, leaves(all_units[unit][k]), en,
-                                                              html_text=unit.startswith("notes/")))
+                                                              html_text=unit.startswith("notes/"), lang=lang))
     return out
 
 
 def cmd_check(args) -> int:
-    probs = problems()
+    probs = problems(args.lang)
     for p in probs:
         print(p)
     print(f"{len(probs)} problem(s)")
@@ -410,6 +471,7 @@ def cmd_check(args) -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--lang", choices=LANGS, default="en", help="target language of the overlays")
     sub = ap.add_subparsers(dest="cmd", required=True)
     e = sub.add_parser("extract")
     e.add_argument("unit")

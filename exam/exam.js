@@ -37,10 +37,16 @@
   // Kept apart from every official-question record above, so mock questions
   // never reach the hub statistics, chapter progress or the wrong notebook.
   var MOCK_PROGRESS_KEY = 'dnExamMockProgress';
-  // English pages (/en/exam/**, <html lang="en">) get the English copy: L(zh, en).
+  // English pages (/en/exam/**, <html lang="en">) get the English copy: L(zh, en, ko).
+  // Korean pages (/ko/exam/**, <html lang="ko">) get the Korean copy.
   var EN = /^en\b/i.test(document.documentElement.getAttribute('lang') || '');
-  function L(zh, en) { return EN ? en : zh; }
-  var EXAM_BASE = EN ? '/en/exam/' : '/exam/';
+  var KO = /^ko\b/i.test(document.documentElement.getAttribute('lang') || '');
+  // A translated page (English or Korean): not the Chinese source.
+  var TR = EN || KO;
+  function L(zh, en, ko) { return KO ? ko : (EN ? en : zh); }
+  // For text the Chinese source never needs: English or Korean only.
+  function EK(en, ko) { return KO ? ko : en; }
+  var EXAM_BASE = KO ? '/ko/exam/' : (EN ? '/en/exam/' : '/exam/');
   // English page, a record still pending translation: each run of Chinese text inside
   // `root` gets lang="zh-Hant", so English labels and terms keep the page language.
   function markZh(root) {
@@ -60,9 +66,11 @@
   // English chapter pages lack the note sections, so their reading places live
   // apart: a Chinese place never points at an anchor the English page lacks
   // (which would forget it), and the hub's 「繼續閱讀」 reopens the language it came from.
+  // Korean pages keep their own reading places for the same reason.
   if (EN) POS_KEY = 'dnExamPosEn';
-  var LIST_SEP = L('、', ', ');
-  var MOCK_LABEL = L('模擬題，非官方考題', 'Practice question, not an official exam question');
+  if (KO) POS_KEY = 'dnExamPosKo';
+  var LIST_SEP = L('、', ', ', ', ');
+  var MOCK_LABEL = L('模擬題，非官方考題', 'Practice question, not an official exam question', '모의 문제, 공식 기출 문제 아님');
   var body = document.body;
 
   function store(key, value) {
@@ -222,7 +230,8 @@
   function lostPaper() {
     paper = null;
     if (paperBar) paperBar.stop(L('這份試卷已在其他分頁交卷或重新開始，本頁不再計時或保存；請重新整理頁面。',
-      'This paper was handed in or restarted in another tab; this page no longer times or saves it. Please reload the page.'));
+      'This paper was handed in or restarted in another tab; this page no longer times or saves it. Please reload the page.',
+      '이 시험지는 다른 탭에서 제출되었거나 다시 시작되어, 이 페이지에서는 더 이상 시간을 재거나 저장하지 않습니다. 페이지를 새로 고쳐 주세요.'));
   }
   // Take over the copy another tab saved: its answers and its start time.
   function adoptPaper(next) {
@@ -266,8 +275,8 @@
     return (card.getAttribute('data-answer') || '').split('').join(LIST_SEP);
   }
   function verdict(card, ok) {
-    if (card.hasAttribute('data-free')) return L('此題官方公告送分，任何選項皆給分', 'Voided by the society: every answer scores');
-    return ok ? L('答對了', 'Correct') : L('答錯了，正確答案是 ', 'Wrong; the correct answer is ') + answerLetters(card);
+    if (card.hasAttribute('data-free')) return L('此題官方公告送分，任何選項皆給分', 'Voided by the society: every answer scores', '학회 공고에 따라 모든 보기가 정답 처리된 문제입니다');
+    return ok ? L('答對了', 'Correct', '정답입니다') : L('答錯了，正確答案是 ', 'Wrong; the correct answer is ', '오답입니다. 정답은 ') + answerLetters(card);
   }
   // Lock a graded card and show its result (the explanation opens through CSS).
   function showGraded(card, ok, text, silent) {
@@ -291,7 +300,7 @@
     // including nothing at all when a whole paper is handed in.
     var free = card.hasAttribute('data-free');
     if (!picked && !(free && silent)) {
-      if (!silent && result) result.textContent = L('請先選擇一個選項', 'Choose an option first');
+      if (!silent && result) result.textContent = L('請先選擇一個選項', 'Choose an option first', '먼저 보기를 선택하세요');
       return null;
     }
     var answer = card.getAttribute('data-answer') || '';
@@ -326,9 +335,9 @@
     if (input) input.checked = true;
     var ok = free || (input ? (card.getAttribute('data-answer') || '').indexOf(key) !== -1 : !!rec[0]);
     var text = input || free ? verdict(card, ok)
-      : (ok ? L('上次答對了', 'Correct last time') : L('上次答錯了，正確答案是 ', 'Wrong last time; the correct answer is ')
-        + answerLetters(card)) + L('（舊紀錄未保存所選選項）', ' (older records did not keep the option picked)');
-    if (rec && rec[1]) text += L('（' + day(rec[1]) + ' 作答）', ' (answered ' + day(rec[1]) + ')');
+      : (ok ? L('上次答對了', 'Correct last time', '지난번에는 정답이었습니다') : L('上次答錯了，正確答案是 ', 'Wrong last time; the correct answer is ', '지난번에는 오답이었습니다. 정답은 ')
+        + answerLetters(card)) + L('（舊紀錄未保存所選選項）', ' (older records did not keep the option picked)', ' (이전 기록에는 선택한 보기가 저장되어 있지 않음)');
+    if (rec && rec[1]) text += L('（' + day(rec[1]) + ' 作答）', ' (answered ' + day(rec[1]) + ')', ' (' + day(rec[1]) + ' 풀이)');
     showGraded(card, ok, text, true);
     return ok;
   }
@@ -441,7 +450,8 @@
     var done = cards.filter(isAnswered).length;
     var todo = cards.length - done;
     answerBar.count.textContent = L('已作答 ' + done + '／' + cards.length + ' 題，未作答 ' + todo + ' 題',
-      done + ' of ' + cards.length + ' answered, ' + todo + ' not answered');
+      done + ' of ' + cards.length + ' answered, ' + todo + ' not answered',
+      '풀이 완료 ' + done + '/' + cards.length + '문항, 미풀이 ' + todo + '문항');
     answerBar.jump.disabled = todo === 0;
     if (answerBar.clear) answerBar.clear.disabled = done === 0;
   }
@@ -473,11 +483,11 @@
   function buildAnswerBar(clearLabel, scopeLabel) {
     var bar = el('div', 'ex-answer-bar');
     bar.setAttribute('role', 'group');
-    bar.setAttribute('aria-label', L('作答紀錄', 'Answer record'));
+    bar.setAttribute('aria-label', L('作答紀錄', 'Answer record', '풀이 기록'));
     var count = el('span', 'ex-answer-count');
-    var only = el('button', 'ex-only-todo', L('只看未作答', 'Show unanswered only'));
+    var only = el('button', 'ex-only-todo', L('只看未作答', 'Show unanswered only', '미풀이만 보기'));
     only.setAttribute('aria-pressed', 'false');
-    var jump = el('button', 'ex-jump-todo', L('跳到第一個未作答', 'Go to the first unanswered'));
+    var jump = el('button', 'ex-jump-todo', L('跳到第一個未作答', 'Go to the first unanswered', '첫 미풀이 문제로 이동'));
     bar.appendChild(count);
     bar.appendChild(only);
     bar.appendChild(jump);
@@ -515,7 +525,11 @@
             'The chapter\'s "Done", accuracy and last-attempt date on the board exam hub go back to zero. Questions whose ' +
             'most recent attempt was in this chapter also leave the hub\'s site-wide "Answered / accuracy"; attempts made ' +
             'later in other chapters or papers are kept.\n' +
-            'Other chapters\' statistics are not affected; the wrong-answer list is kept, and a question leaves it only when answered right.'))) return;
+            'Other chapters\' statistics are not affected; the wrong-answer list is kept, and a question leaves it only when answered right.',
+            '이 챕터에서 푼 ' + done + '문항의 기록을 지우고 다시 풀까요?\n' +
+            '전문의 시험 홈에서 이 챕터의 "완료" 수, 정답률, 마지막 풀이 날짜가 0으로 돌아갑니다. 가장 최근 풀이가 이 챕터였던 문제는 ' +
+            '홈의 전체 "풀이 수/정답률"에서도 빠지며, 이후 다른 챕터나 시험지에서 푼 기록은 유지됩니다.\n' +
+            '다른 챕터의 통계는 영향을 받지 않습니다. 오답 노트는 유지되고, 다시 맞혔을 때만 오답 노트에서 빠집니다.'))) return;
           clearChapter(slug);
           cards.forEach(resetQuestion);
         } else {
@@ -524,7 +538,10 @@
             '錯題本保留，重新答對時才移出。',
             'Clear the record of the ' + done + ' questions answered on ' + scopeLabel + ' and start again?\n' +
             'The hub\'s site-wide "Answered / accuracy" is recalculated (chapter statistics count only answers given on ' +
-            'chapter pages and are not affected); the wrong-answer list is kept, and a question leaves it only when answered right.'))) return;
+            'chapter pages and are not affected); the wrong-answer list is kept, and a question leaves it only when answered right.',
+            scopeLabel + '에서 푼 ' + done + '문항의 기록을 지우고 다시 풀까요?\n' +
+            '홈의 전체 "풀이 수/정답률"이 함께 다시 계산됩니다(챕터별 통계는 챕터 페이지에서 푼 문제만 집계하므로 영향을 받지 않습니다). ' +
+            '오답 노트는 유지되고, 다시 맞혔을 때만 오답 노트에서 빠집니다.'))) return;
           var map = progressMap();
           cards.forEach(function (card) {
             delete map[card.getAttribute('data-qid')];
@@ -638,14 +655,14 @@
           var result = card.querySelector('.ex-result');
           if (result) {
             result.setAttribute('aria-live', 'off');
-            result.textContent = L('未作答，正確答案是 ', 'Not answered; the correct answer is ') + answerLetters(card);
+            result.textContent = L('未作答，正確答案是 ', 'Not answered; the correct answer is ', '미풀이. 정답은 ') + answerLetters(card);
           }
         } else if (ok) {
           right += 1;
         }
       });
-      scoreEl.textContent = L('得分 ', 'Score ') + right + ' / ' + cards.length
-        + (blank ? L('（未作答 ' + blank + ' 題）', ' (' + blank + ' not answered)') : '');
+      scoreEl.textContent = L('得分 ', 'Score ', '점수 ') + right + ' / ' + cards.length
+        + (blank ? L('（未作答 ' + blank + ' 題）', ' (' + blank + ' not answered)', ' (미풀이 ' + blank + '문항)') : '');
       updateAnswerBar();
     });
     paperBar = { start: start, stop: stop };
@@ -685,9 +702,9 @@
     var head = el('header', 'ex-q-head');
     var no = el('span', 'ex-q-no');
     if (q.mock) {
-      no.appendChild(document.createTextNode(L('模擬題 ', 'Mock ') + q.id));
+      no.appendChild(document.createTextNode(L('模擬題 ', 'Mock ', '모의 문제 ') + q.id));
     } else {
-      var link = el('a', null, L(q.year + ' 年第 ' + q.number + ' 題', 'Year ' + q.year + ' · Q' + q.number));
+      var link = el('a', null, L(q.year + ' 年第 ' + q.number + ' 題', 'Year ' + q.year + ' · Q' + q.number, q.year + '년 ' + q.number + '번'));
       link.href = EXAM_BASE + 'year-' + q.year + '#q-' + q.id;
       no.appendChild(link);
     }
@@ -704,10 +721,13 @@
     // English page, translation still pending: the Chinese original, noted where it is
     // shown (markZh tags its Chinese text). A mock record is one unit: its explanation
     // follows its question.
-    var zhQ = EN && !!q.pending;
-    var zhE = EN && (!!q.expl_pending || (zhQ && !!q.mock));
-    var zhT = EN && !!q.tm_pending;
-    function pendingNote() { return el('p', 'ex-en-pending', 'English translation pending; the Chinese original is shown.'); }
+    var zhQ = TR && !!q.pending;
+    var zhE = TR && (!!q.expl_pending || (zhQ && !!q.mock));
+    var zhT = TR && !!q.tm_pending;
+    function pendingNote() {
+      return el('p', 'ex-en-pending', EK('English translation pending; the Chinese original is shown.',
+        '한국어 번역 준비 중입니다. 중국어 원문을 표시합니다.'));
+    }
     if (zhQ) card.appendChild(pendingNote());
     card.appendChild(richText('p', 'ex-stem', q.stem));
     if (q.statements) {
@@ -721,7 +741,7 @@
       card.appendChild(ul);
     }
     var fs = el('fieldset', 'ex-opts');
-    fs.appendChild(el('legend', 'ex-sr', L('選項', 'Options')));
+    fs.appendChild(el('legend', 'ex-sr', L('選項', 'Options', '보기')));
     Object.keys(q.options).forEach(function (k) {
       var label = el('label', 'ex-opt');
       label.setAttribute('data-key', k);
@@ -742,10 +762,10 @@
     });
     card.appendChild(fs);
     var actions = el('div', 'ex-actions');
-    actions.appendChild(el('button', 'ex-submit', L('送出答案', 'Submit')));
-    actions.appendChild(el('button', 'ex-reset', L('重新作答', 'Try again')));
+    actions.appendChild(el('button', 'ex-submit', L('送出答案', 'Submit', '제출')));
+    actions.appendChild(el('button', 'ex-reset', L('重新作答', 'Try again', '다시 풀기')));
     if (removable) {
-      var remove = el('button', 'ex-remove', L('移出錯題本', 'Remove from the wrong-answer list'));
+      var remove = el('button', 'ex-remove', L('移出錯題本', 'Remove from the wrong-answer list', '오답 노트에서 제거'));
       remove.addEventListener('click', function () {
         markWrong(q.id, false);
         // Re-render so the 「共 N 題錯題」 count and the empty state stay current.
@@ -758,8 +778,8 @@
     actions.appendChild(el('span', 'ex-result'));
     card.appendChild(actions);
     var reveal = el('div', 'ex-reveal');
-    var ans = el('p', 'ex-answer', q.mock ? L('答案（' + MOCK_LABEL + '）：', 'Answer (' + MOCK_LABEL.toLowerCase() + '): ')
-      : L('官方答案：', 'Official answer: '));
+    var ans = el('p', 'ex-answer', q.mock ? L('答案（' + MOCK_LABEL + '）：', 'Answer (' + MOCK_LABEL.toLowerCase() + '): ', '정답(' + MOCK_LABEL + '): ')
+      : L('官方答案：', 'Official answer: ', '공식 정답: '));
     ans.appendChild(el('strong', null, q.answer.join(LIST_SEP)));
     if (q.note) ans.appendChild(el('span', 'ex-flag', q.note));
     reveal.appendChild(ans);
@@ -772,18 +792,18 @@
         li.appendChild(el('span', 'ex-item-key', it.key));
         li.appendChild(el('span', 'ex-item-label', it.label));
         li.appendChild(richText('span', 'ex-item-text', it.text));
-        li.appendChild(el('span', 'ex-item-refs', it.refs.join(L('；', '; '))));
+        li.appendChild(el('span', 'ex-item-refs', it.refs.join(L('；', '; ', '; '))));
         items.appendChild(li);
       });
       reveal.appendChild(items);
       (q.expl.flags || []).forEach(function (flag) {
         var note = richText('p', 'ex-flag-note', flag);
-        note.insertBefore(el('span', 'ex-flag-tag', L('附註', 'Note')), note.firstChild);
+        note.insertBefore(el('span', 'ex-flag-tag', L('附註', 'Note', '참고')), note.firstChild);
         reveal.appendChild(note);
       });
       if (q.expl.dispute) reveal.appendChild(disputeBlock(q.expl.dispute));
     } else {
-      reveal.appendChild(el('p', 'ex-pending', L('詳解尚未整理。', 'No explanation yet.')));
+      reveal.appendChild(el('p', 'ex-pending', L('詳解尚未整理。', 'No explanation yet.', '해설이 아직 정리되지 않았습니다.')));
     }
     // Last in the reveal, so quiz mode hides it with the answer (as on the static pages).
     if (q.tm) {
@@ -798,21 +818,24 @@
     return card;
   }
 
-  var DISPUTE_KINDS = EN ? {
+  var DISPUTE_KINDS = KO ? {
+    old: '구버전 개념', missing: '교과서에 언급 없음', conflict: '설명이 상충함',
+    ambiguous: '보기가 모호함', typo: '문제 오기', figure: '그림 또는 표 누락'
+  } : EN ? {
     old: 'outdated concept', missing: 'not in the textbooks', conflict: 'sources disagree',
     ambiguous: 'ambiguous options', typo: 'misprint in the question', figure: 'missing figure or table'
   } : {
     old: '舊版觀念', missing: '課本未提及', conflict: '說法矛盾',
     ambiguous: '選項模稜兩可', typo: '題目誤植', figure: '缺圖或缺表'
   };
-  var DISPUTE_OTHER = L('疑義', 'disputed');
+  var DISPUTE_OTHER = L('疑義', 'disputed', '이의 제기');
   var CJK = /[\u3400-\u9fff]/;
   // '考試答案：…' keeps its label bold, as on the static pages ('Exam answer: …' in English).
   function labelled(text) {
     var p = el('p');
     text = String(text);
     var e = text.indexOf(': ');
-    if (EN && !CJK.test(text) && e > 0 && e <= 24 && text.slice(0, e).split(' ').length <= 4) {
+    if (TR && !CJK.test(text) && e > 0 && e <= 24 && text.slice(0, e).split(' ').length <= 4) {
       p.appendChild(el('strong', null, text.slice(0, e)));
       p.appendChild(document.createTextNode(': '));
       p.appendChild(richText('span', null, text.slice(e + 2)));
@@ -837,7 +860,7 @@
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
       li.appendChild(a);
-      li.appendChild(document.createTextNode((src.year ? L('（' + src.year + '）', ' (' + src.year + ')') : '')
+      li.appendChild(document.createTextNode((src.year ? L('（' + src.year + '）', ' (' + src.year + ')', ' (' + src.year + ')') : '')
         + (src.pmid ? ' PMID ' + src.pmid : '')));
       ul.appendChild(li);
     });
@@ -845,7 +868,7 @@
   }
   function disputeBlock(d) {
     var box = el('div', 'ex-dispute');
-    box.appendChild(el('p', 'ex-dispute-h', L('⚠ 疑義題 · ', '⚠ Disputed question · ') + (DISPUTE_KINDS[d.kind] || DISPUTE_OTHER)));
+    box.appendChild(el('p', 'ex-dispute-h', L('⚠ 疑義題 · ', '⚠ Disputed question · ', '⚠ 이의 제기 문항 · ') + (DISPUTE_KINDS[d.kind] || DISPUTE_OTHER)));
     box.appendChild(labelled(d.exam));
     if (d.current) box.appendChild(labelled(d.current));
     if (d.sources && d.sources.length) box.appendChild(sourceList(d.sources));
@@ -853,28 +876,31 @@
   }
   // 「考試當年 vs 現行觀念」, same markup as _gen_exam.timemachine_html.
   var TM_DIFF = '依現行觀念答案會不同';
-  // The level is a fixed Chinese code in the data; English pages show it in English.
+  // The level is a fixed Chinese code in the data; English and Korean pages show it translated.
   function tmLevel(level) {
-    if (!EN) return level;
+    if (!TR) return level;
+    if (KO) return level === TM_DIFF ? '현행 관점에서는 정답이 달라짐' : '정답에 영향 없음';
     return level === TM_DIFF ? 'Answer differs under the current view' : 'No effect on the answer';
   }
   function timeMachineBlock(tm) {
     var box = el('div', 'ex-tm');
-    var en = EN && !CJK.test(tm.then);
-    box.appendChild(el('p', 'ex-tm-h', en ? 'Exam year vs current view' : '考試當年 vs 現行觀念'));
+    // `en`: the page is translated and this record is too (English or Korean labels).
+    var en = TR && !CJK.test(tm.then);
+    box.appendChild(el('p', 'ex-tm-h', en ? EK('Exam year vs current view', '출제 당시 vs 현행 관점') : '考試當年 vs 現行觀念'));
     var dl = el('dl', 'ex-tm-rows');
-    (en ? [['In the exam year', tm.then], ['Current view', tm.now], ['When it changed', tm.changed]]
+    (en ? (KO ? [['출제 당시', tm.then], ['현행 관점', tm.now], ['변경 시기', tm.changed]]
+      : [['In the exam year', tm.then], ['Current view', tm.now], ['When it changed', tm.changed]])
       : [['考試當年', tm.then], ['現行觀念', tm.now], ['何時改變', tm.changed]]).forEach(function (row) {
       dl.appendChild(el('dt', null, row[0]));
       dl.appendChild(richText('dd', null, row[1]));
     });
-    dl.appendChild(el('dt', null, en ? 'Effect on the answer' : '對答案的影響'));
+    dl.appendChild(el('dt', null, en ? EK('Effect on the answer', '정답에 미치는 영향') : '對答案的影響'));
     var impact = richText('dd', null, tm.answer_impact.note);
     impact.insertBefore(el('span', 'ex-tm-level ' + (tm.answer_impact.level === TM_DIFF ? 'ex-tm-diff' : 'ex-tm-same'),
       en ? tmLevel(tm.answer_impact.level) : tm.answer_impact.level), impact.firstChild);
     dl.appendChild(impact);
     box.appendChild(dl);
-    box.appendChild(el('p', 'ex-tm-src-h', en ? 'References' : '參考文獻'));
+    box.appendChild(el('p', 'ex-tm-src-h', en ? EK('References', '참고문헌') : '參考文獻'));
     box.appendChild(sourceList(tm.sources || []));
     return box;
   }
@@ -897,7 +923,7 @@
   function examData() {
     if (!dataPromise) {
       var main = document.querySelector('[data-exam-data]');
-      var url = (main && main.getAttribute('data-exam-data')) || '/exam/exam-data.json';
+      var url = (main && main.getAttribute('data-exam-data')) || (KO ? '/ko/exam/exam-data.json' : '/exam/exam-data.json');
       dataPromise = fetch(url, { credentials: 'same-origin' })
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
     }
@@ -913,13 +939,14 @@
       var rows = wrong.map(function (id) { return byId[id]; }).filter(Boolean);
       if (!rows.length) {
         list.appendChild(el('p', 'ex-pending', L('目前沒有錯題。到章節頁或年度考古卷切換「作答模式」作答，答錯的題目會出現在這裡。',
-          'No wrong answers yet. Switch to quiz mode on a chapter page or a year\'s paper; questions answered wrong appear here.')));
+          'No wrong answers yet. Switch to quiz mode on a chapter page or a year\'s paper; questions answered wrong appear here.',
+          '아직 오답이 없습니다. 챕터 페이지나 연도별 기출 페이지에서 "풀이 모드"로 전환해 풀면, 틀린 문제가 여기에 나타납니다.')));
         return;
       }
-      list.appendChild(el('p', 'ex-meta', L('共 ' + rows.length + ' 題錯題', rows.length + ' wrong answers')));
+      list.appendChild(el('p', 'ex-meta', L('共 ' + rows.length + ' 題錯題', rows.length + ' wrong answers', '오답 총 ' + rows.length + '문항')));
       rows.forEach(function (q) { list.appendChild(renderCard(q, true)); });
     }).catch(function () {
-      list.appendChild(el('p', 'ex-pending', L('題庫載入失敗，請重新整理頁面。', 'The questions could not be loaded; please reload the page.')));
+      list.appendChild(el('p', 'ex-pending', L('題庫載入失敗，請重新整理頁面。', 'The questions could not be loaded; please reload the page.', '문제를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.')));
     });
   }
 
@@ -935,21 +962,23 @@
       var front = htmlText(q.stem) + '<br>';
       (q.statements || []).forEach(function (s) { front += htmlText(s.id + ' ' + s.text) + '<br>'; });
       Object.keys(q.options).forEach(function (k) { front += htmlText('(' + k + ') ' + q.options[k]) + '<br>'; });
-      front += '<small>' + L(q.year + ' 年第 ' + q.number + ' 題', 'Year ' + q.year + ' · Q' + q.number) + '</small>';
-      var back = L('答案：', 'Answer: ') + q.answer.join(LIST_SEP)
-        + (q.note ? htmlText(L('（' + q.note + '）', ' (' + q.note + ')')) : '');
-      var srcYear = function (src) { return src.year ? L('（' + src.year + '）', ' (' + src.year + ')') : ''; };
+      front += '<small>' + L(q.year + ' 年第 ' + q.number + ' 題', 'Year ' + q.year + ' · Q' + q.number, q.year + '년 ' + q.number + '번') + '</small>';
+      var back = L('答案：', 'Answer: ', '정답: ') + q.answer.join(LIST_SEP)
+        + (q.note ? htmlText(L('（' + q.note + '）', ' (' + q.note + ')', ' (' + q.note + ')')) : '');
+      var srcYear = function (src) { return src.year ? L('（' + src.year + '）', ' (' + src.year + ')', ' (' + src.year + ')') : ''; };
       if (q.expl) {
         back += '<br>' + htmlText(q.expl.summary);
         q.expl.items.forEach(function (it) {
           back += '<br>' + htmlText(L(it.key + ' ' + it.label + '：' + it.text + '（' + it.refs.join('；') + '）',
+            it.key + ' ' + it.label + ': ' + it.text + ' (' + it.refs.join('; ') + ')',
             it.key + ' ' + it.label + ': ' + it.text + ' (' + it.refs.join('; ') + ')'));
         });
-        (q.expl.flags || []).forEach(function (flag) { back += '<br>' + htmlText(L('附註：', 'Note: ') + flag); });
+        (q.expl.flags || []).forEach(function (flag) { back += '<br>' + htmlText(L('附註：', 'Note: ', '참고: ') + flag); });
         var d = q.expl.dispute;
         if (d) {
           back += '<br>' + htmlText(L('⚠ 疑義題（' + (DISPUTE_KINDS[d.kind] || DISPUTE_OTHER) + '）',
-            '⚠ Disputed question (' + (DISPUTE_KINDS[d.kind] || DISPUTE_OTHER) + ') ') + d.exam);
+            '⚠ Disputed question (' + (DISPUTE_KINDS[d.kind] || DISPUTE_OTHER) + ') ',
+            '⚠ 이의 제기 문항(' + (DISPUTE_KINDS[d.kind] || DISPUTE_OTHER) + ') ') + d.exam);
           if (d.current) back += '<br>' + htmlText(d.current);
           (d.sources || []).forEach(function (src) {
             back += '<br>' + htmlText(src.title + srcYear(src) + ' ' + src.url);
@@ -958,9 +987,13 @@
       }
       var tm = q.tm;
       if (tm) {
-        var en = EN && !CJK.test(tm.then);
-        back += '<br>' + htmlText(en ? 'Exam year vs current view' : '考試當年 vs 現行觀念');
-        back += en
+        var en = TR && !CJK.test(tm.then);
+        back += '<br>' + htmlText(en ? EK('Exam year vs current view', '출제 당시 vs 현행 관점') : '考試當年 vs 現行觀念');
+        back += en && KO
+          ? '<br>' + htmlText('출제 당시: ' + tm.then) + '<br>' + htmlText('현행 관점: ' + tm.now)
+            + '<br>' + htmlText('변경 시기: ' + tm.changed)
+            + '<br>' + htmlText('정답에 미치는 영향(' + tmLevel(tm.answer_impact.level) + '): ' + tm.answer_impact.note)
+          : en
           ? '<br>' + htmlText('In the exam year: ' + tm.then) + '<br>' + htmlText('Current view: ' + tm.now)
             + '<br>' + htmlText('When it changed: ' + tm.changed)
             + '<br>' + htmlText('Effect on the answer (' + tmLevel(tm.answer_impact.level) + '): ' + tm.answer_impact.note)
@@ -1024,14 +1057,14 @@
       if (!pick) return;
       pick.hidden = chosen('ex-scope') !== 'pick';
       var n = pickedChapters().length;
-      form.querySelector('.ex-chap-count').textContent = n ? L('已選 ' + n + ' 章', n + ' chapters chosen')
-        : L('尚未選章節', 'No chapter chosen');
+      form.querySelector('.ex-chap-count').textContent = n ? L('已選 ' + n + ' 章', n + ' chapters chosen', n + '개 챕터 선택')
+        : L('尚未選章節', 'No chapter chosen', '선택한 챕터 없음');
       form.querySelectorAll('.ex-chap-list').forEach(function (group) {
         var boxes = Array.prototype.slice.call(group.querySelectorAll('input[name=ex-chap]'));
         var on = boxes.filter(function (box) { return box.checked; }).length;
         var label = form.querySelector('[data-part-picked="' + group.getAttribute('data-part') + '"]');
-        if (label) label.textContent = on ? L('（已選 ' + on + '／' + boxes.length + ' 章）', '(' + on + ' of ' + boxes.length + ' chapters chosen)')
-          : L('（' + boxes.length + ' 章）', '(' + boxes.length + ' chapters)');
+        if (label) label.textContent = on ? L('（已選 ' + on + '／' + boxes.length + ' 章）', '(' + on + ' of ' + boxes.length + ' chapters chosen)', '(' + on + '/' + boxes.length + '개 챕터 선택)')
+          : L('（' + boxes.length + ' 章）', '(' + boxes.length + ' chapters)', '(' + boxes.length + '개 챕터)');
       });
     }
     form.querySelectorAll('input[name=ex-scope]').forEach(function (box) { box.addEventListener('change', syncChapters); });
@@ -1073,7 +1106,9 @@
         list.appendChild(el('p', 'ex-mock-notice', L('以下為' + MOCK_LABEL + '：依 Fitzpatrick 與 McKee 新撰寫，' +
           '並非臺灣皮膚科醫學會的歷屆試題；作答紀錄不計入考古題統計與錯題本。',
           'The questions below are practice questions, newly written from Fitzpatrick and McKee, not past questions of the ' +
-          'Taiwanese Dermatological Association; their attempts do not count toward past-question statistics or the wrong-answer list.')));
+          'Taiwanese Dermatological Association; their attempts do not count toward past-question statistics or the wrong-answer list.',
+          '아래는 모의 문제입니다. Fitzpatrick과 McKee를 바탕으로 새로 작성한 문제이며, 대만피부과학회(Taiwanese Dermatological Association)의 ' +
+          '기출 문제가 아닙니다. 풀이 기록은 기출 통계와 오답 노트에 반영되지 않습니다.')));
       }
       pool.forEach(function (q, i) {
         var card = renderCard(q, false);
@@ -1093,13 +1128,13 @@
       var mock = !!(mockBox && mockBox.checked);
       var years = [];
       form.querySelectorAll('input[name=ex-year]:checked').forEach(function (box) { years.push(Number(box.value)); });
-      if (!mock && !years.length) { note.textContent = L('請至少選一個年份', 'Choose at least one year'); return; }
+      if (!mock && !years.length) { note.textContent = L('請至少選一個年份', 'Choose at least one year', '연도를 하나 이상 선택하세요'); return; }
       var chapters = chosen('ex-scope') === 'pick' ? pickedChapters() : null;
-      if (chapters && !chapters.length) { note.textContent = L('請至少選一章', 'Choose at least one chapter'); return; }
+      if (chapters && !chapters.length) { note.textContent = L('請至少選一章', 'Choose at least one chapter', '챕터를 하나 이상 선택하세요'); return; }
       var status = chosen('ex-status');
       var count = Number(form.querySelector('select[name=ex-count]').value);
       var order = form.querySelector('input[name=ex-order]:checked').value;
-      note.textContent = L('題目載入中…', 'Loading questions…');
+      note.textContent = L('題目載入中…', 'Loading questions…', '문제를 불러오는 중…');
       (mock ? mockData() : examData()).then(function (data) {
         if (seq !== buildSeq) return;
         var pool = mock ? data.questions.slice()
@@ -1114,7 +1149,8 @@
         if (!found) {
           // Nothing is replaced: a paper already on screen stays as it is.
           note.textContent = L('沒有符合條件的題目，請放寬' + (mock ? '' : '年份、') + '章節或作答狀況',
-            'No questions match; widen the ' + (mock ? '' : 'years, ') + 'chapters or attempt status');
+            'No questions match; widen the ' + (mock ? '' : 'years, ') + 'chapters or attempt status',
+            '조건에 맞는 문제가 없습니다. ' + (mock ? '' : '연도, ') + '챕터 또는 풀이 상태 조건을 넓혀 보세요');
           return;
         }
         if (order === 'random') shuffle(pool);
@@ -1129,19 +1165,21 @@
         note.textContent = L('共 ' + pool.length + ' 題' + (mock ? MOCK_LABEL : '') +
           (found < count ? '（符合條件的只有 ' + found + ' 題）' : '') + '，計時開始',
           pool.length + (mock ? ' practice questions' : ' questions') +
-          (found < count ? ' (only ' + found + ' match)' : '') + '; the timer has started');
+          (found < count ? ' (only ' + found + ' match)' : '') + '; the timer has started',
+          '총 ' + pool.length + '문항' + (mock ? ' (' + MOCK_LABEL + ')' : '') +
+          (found < count ? ' (조건에 맞는 문제는 ' + found + '문항뿐)' : '') + ', 타이머 시작');
         barApi.start(paper.start);
         setOnlyTodo(false);
         updateAnswerBar();
         list.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }).catch(function () {
-        if (seq === buildSeq) note.textContent = L('題庫載入失敗，請重新整理頁面。', 'The questions could not be loaded; please reload the page.');
+        if (seq === buildSeq) note.textContent = L('題庫載入失敗，請重新整理頁面。', 'The questions could not be loaded; please reload the page.', '문제를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.');
       });
     });
     // A paper generated earlier and not handed in yet continues where it was.
     var saved = loadPaper('practice');
     if (!saved || !Array.isArray(saved.ids) || !saved.ids.length) return;
-    note.textContent = L('載入上次未交卷的試卷…', 'Loading the paper you have not handed in…');
+    note.textContent = L('載入上次未交卷的試卷…', 'Loading the paper you have not handed in…', '지난번에 제출하지 않은 시험지를 불러오는 중…');
     var savedMock = saved.mock === true;
     if (savedMock && mockBox) { mockBox.checked = true; syncMock(); }
     var resumeSeq = buildSeq;
@@ -1154,7 +1192,7 @@
       // Another tab may have handed it in or saved to it while the data loaded.
       saved = loadPaper('practice');
       if (!saved || !Array.isArray(saved.ids) || !saved.ids.length) { say(''); return; }
-      if ((saved.mock === true) !== savedMock) { say(L('試卷已在其他分頁更換，請重新整理頁面。', 'The paper was replaced in another tab; please reload the page.')); return; }
+      if ((saved.mock === true) !== savedMock) { say(L('試卷已在其他分頁更換，請重新整理頁面。', 'The paper was replaced in another tab; please reload the page.', '다른 탭에서 시험지가 교체되었습니다. 페이지를 새로 고쳐 주세요.')); return; }
       var byId = {};
       data.questions.forEach(function (q) { byId[q.id] = q; });
       var pool = saved.ids.map(function (id) { return byId[id]; }).filter(Boolean);
@@ -1169,9 +1207,10 @@
       if (paper) barApi.start(paper.start);
       updateAnswerBar();
       say(L('已接續上次未交卷的試卷（共 ' + pool.length + ' 題）。按「產生試卷並開始計時」會改出一份新的試卷。',
-        'Continuing the paper you had not handed in (' + pool.length + ' questions). "Build the paper and start the timer" makes a new one.'));
+        'Continuing the paper you had not handed in (' + pool.length + ' questions). "Build the paper and start the timer" makes a new one.',
+        '지난번에 제출하지 않은 시험지를 이어서 진행합니다(총 ' + pool.length + '문항). "시험지 생성 및 타이머 시작"을 누르면 새 시험지가 만들어집니다.'));
     }).catch(function () {
-      say(L('題庫載入失敗，請重新整理頁面。', 'The questions could not be loaded; please reload the page.'));
+      say(L('題庫載入失敗，請重新整理頁面。', 'The questions could not be loaded; please reload the page.', '문제를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.'));
     });
   }
 
@@ -1271,13 +1310,14 @@
     var rec = first ? onPage(first) : freshRecord('');  // what the status line shows
 
     var line = el('span', 'ex-reading-text');
-    var reset = el('button', 'ex-reading-reset', L('重設本章閱讀紀錄', 'Reset reading record for this chapter'));
+    var reset = el('button', 'ex-reading-reset', L('重設本章閱讀紀錄', 'Reset reading record for this chapter', '이 챕터 읽기 기록 초기화'));
     reset.type = 'button';
     status.appendChild(line);
     status.appendChild(reset);
     function render() {
       var text = L('本章重點：第 ' + (rec.r + 1) + ' 輪，已讀 ' + rec.pct + '%' + (rec.r >= 1 ? '（已讀完 ' + rec.r + ' 次）' : ''),
-        'Chapter notes: round ' + (rec.r + 1) + ', ' + rec.pct + '% read' + (rec.r >= 1 ? ' (finished ' + rec.r + (rec.r === 1 ? ' time)' : ' times)') : ''));
+        'Chapter notes: round ' + (rec.r + 1) + ', ' + rec.pct + '% read' + (rec.r >= 1 ? ' (finished ' + rec.r + (rec.r === 1 ? ' time)' : ' times)') : ''),
+        '챕터 핵심 정리: ' + (rec.r + 1) + '회독, ' + rec.pct + '% 읽음' + (rec.r >= 1 ? ' (' + rec.r + '회 완독)' : ''));
       if (line.textContent !== text) line.textContent = text;
     }
     render();
@@ -1324,7 +1364,7 @@
       rec = base;
       render();
       if (finished || changedRound) resetTimers();
-      if (finished) showToast(L('本章重點第 ' + rec.r + ' 輪讀完 ✓', 'Chapter notes round ' + rec.r + ' finished ✓'));
+      if (finished) showToast(L('本章重點第 ' + rec.r + ' 輪讀完 ✓', 'Chapter notes round ' + rec.r + ' finished ✓', '챕터 핵심 정리 ' + rec.r + '회독 완료 ✓'));
     }
 
     var active = [], timer = null, last = 0;
@@ -1388,7 +1428,7 @@
 
     reset.addEventListener('click', function () {
       var ok = false;
-      try { ok = window.confirm(L('重設本章的閱讀次數與進度？作答紀錄不受影響。', 'Reset the reading rounds and progress for this chapter? Your answers are not affected.')); } catch (e) { ok = false; }
+      try { ok = window.confirm(L('重設本章的閱讀次數與進度？作答紀錄不受影響。', 'Reset the reading rounds and progress for this chapter? Your answers are not affected.', '이 챕터의 읽기 횟수와 진행률을 초기화할까요? 풀이 기록에는 영향이 없습니다.')); } catch (e) { ok = false; }
       if (!ok) return;
       // A new generation, so tabs that still hold older reads cannot revive them.
       var fresh = freshRecord(newGeneration());
@@ -1410,7 +1450,7 @@
     box.appendChild(el('span', 'ex-resume-text', text));
     var close = el('button', 'ex-resume-close', '×');
     close.type = 'button';
-    close.setAttribute('aria-label', L('關閉提示', 'Close'));
+    close.setAttribute('aria-label', L('關閉提示', 'Close', '닫기'));
     box.appendChild(close);
     var timer = setTimeout(dismiss, 6000);
     function dismiss() { clearTimeout(timer); box.remove(); }
@@ -1455,7 +1495,10 @@
       '，課本已讀完 ' + Object.keys(readMap()).length + ' 章',
       answered + (totalCount ? ' / ' + totalCount : '') + ' questions answered' +
       (answered ? ', accuracy ' + Math.round(100 * right / answered) + '%' : '') +
-      ', ' + Object.keys(readMap()).length + ' textbook chapters read');
+      ', ' + Object.keys(readMap()).length + ' textbook chapters read',
+      '풀이 ' + answered + (totalCount ? ' / ' + totalCount : '') + '문항' +
+      (answered ? ', 정답률 ' + Math.round(100 * right / answered) + '%' : '') +
+      ', 교과서 완독 ' + Object.keys(readMap()).length + '개 챕터');
     var noteRows = document.querySelectorAll('.ex-progress tbody tr[data-notes]');
     if (noteRows.length) {
       var reading = readingMap();
@@ -1467,7 +1510,8 @@
         if (rec && rec.r >= 2) twice += 1;
       });
       el2.textContent += L('，重點已讀完 ' + once + '／' + noteRows.length + ' 章（其中 ' + twice + ' 章 2 次以上）',
-        ', notes read through in ' + once + ' of ' + noteRows.length + ' chapters (' + twice + ' of them twice or more)');
+        ', notes read through in ' + once + ' of ' + noteRows.length + ' chapters (' + twice + ' of them twice or more)',
+        ', 핵심 정리 완독 ' + once + '/' + noteRows.length + '개 챕터 (그중 ' + twice + '개 챕터는 2회 이상)');
     }
   }
   // 閱讀 cell of a chapter with notes: ✓rounds badge, coverage bar and percentage.
@@ -1482,8 +1526,8 @@
     if (r >= 1) {
       var badge = el('span', 'ex-rd-badge', '✓' + r);
       badge.setAttribute('role', 'img');
-      badge.setAttribute('aria-label', L('讀完 ' + r + ' 次', 'Read through ' + r + ' times'));
-      badge.title = L('讀完 ' + r + ' 次', 'Read through ' + r + ' times');
+      badge.setAttribute('aria-label', L('讀完 ' + r + ' 次', 'Read through ' + r + ' times', '완독 ' + r + '회'));
+      badge.title = L('讀完 ' + r + ' 次', 'Read through ' + r + ' times', '완독 ' + r + '회');
       wrap.appendChild(badge);
     }
     // Bar and percentage stay together; on a narrow cell the badge sits above them.
@@ -1512,8 +1556,8 @@
       if (r < 1) return;
       var badge = el('span', 'ex-rd-badge', '✓' + r);
       badge.setAttribute('role', 'img');
-      badge.setAttribute('aria-label', L('讀完 ' + r + ' 次', 'Read through ' + r + ' times'));
-      badge.title = L('讀完 ' + r + ' 次', 'Read through ' + r + ' times');
+      badge.setAttribute('aria-label', L('讀完 ' + r + ' 次', 'Read through ' + r + ' times', '완독 ' + r + '회'));
+      badge.title = L('讀完 ' + r + ' 次', 'Read through ' + r + ' times', '완독 ' + r + '회');
       cell.appendChild(badge);
     });
   }
@@ -1647,7 +1691,8 @@
       status.textContent = narrowed
         ? L('符合：玻片題診斷 ' + shown.dx + ' 個、清單項目 ' + shown.list + ' 項、真菌玻片 ' + shown.culture + ' 題、照片題診斷 ' + shown.photo + ' 個',
           'Matches: ' + shown.dx + ' slide diagnoses, ' + shown.list + ' list items, ' + shown.culture + ' fungal slides, '
-          + shown.photo + ' photo diagnoses')
+          + shown.photo + ' photo diagnoses',
+          '일치: 슬라이드 문제 진단 ' + shown.dx + '개, 목록 항목 ' + shown.list + '개, 진균 슬라이드 ' + shown.culture + '문항, 사진 문제 진단 ' + shown.photo + '개')
         : '';
       if (empty) empty.hidden = !(narrowed && total === 0);
       updateSlideGroups();
@@ -1878,7 +1923,7 @@
             err.className = 'sl-card-err-row';
             err.setAttribute('data-for', slug);
             err.innerHTML = '<td colspan="' + cols + '"><p class="sl-card-err" role="alert">'
-              + L('重點卡載入失敗，請確認網路後再點一次。', 'The study card could not be loaded; check the connection and click again.') + '</p></td>';
+              + L('重點卡載入失敗，請確認網路後再點一次。', 'The study card could not be loaded; check the connection and click again.', '핵심 카드를 불러오지 못했습니다. 네트워크를 확인한 뒤 다시 눌러 주세요.') + '</p></td>';
             err.hidden = tr.hidden;
             tr.parentNode.insertBefore(err, tr.nextSibling);
             updateSlideGroups();
@@ -1967,7 +2012,7 @@
     function fill(field, items, pending) {
       var ul = box.querySelector('ul[data-f="' + field + '"]');
       ul.innerHTML = items.length ? items.map(function (t) { return '<li>' + t + '</li>'; }).join('')
-        : '<li>' + L('課本未提及', 'Not mentioned in the textbook') + '</li>';
+        : '<li>' + L('課本未提及', 'Not mentioned in the textbook', '교과서에 언급 없음') + '</li>';
       if (pending) markZh(ul);
     }
     function show() {
@@ -1982,7 +2027,7 @@
       ans.hidden = true;
       revealBtn.hidden = false;
       box.hidden = false;
-      status.textContent = L('第 ' + (at + 1) + ' 題／共 ' + pool.length + ' 題', 'Question ' + (at + 1) + ' of ' + pool.length);
+      status.textContent = L('第 ' + (at + 1) + ' 題／共 ' + pool.length + ' 題', 'Question ' + (at + 1) + ' of ' + pool.length, (at + 1) + '번 문제 / 총 ' + pool.length + '문항');
     }
     function draw() {
       startBtn.disabled = true;
@@ -1994,11 +2039,11 @@
           var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
         }
         at = 0;
-        startBtn.textContent = L('重新抽題', 'Draw again');
-        if (!pool.length) { box.hidden = true; status.textContent = L('這個範圍沒有重點卡，請換個範圍。', 'No study cards in this range; choose another.'); return; }
+        startBtn.textContent = L('重新抽題', 'Draw again', '다시 뽑기');
+        if (!pool.length) { box.hidden = true; status.textContent = L('這個範圍沒有重點卡，請換個範圍。', 'No study cards in this range; choose another.', '이 범위에는 핵심 카드가 없습니다. 다른 범위를 선택하세요.'); return; }
         show();
       }).catch(function () {
-        status.textContent = L('自我測驗題目載入失敗，請確認網路後再按一次。', 'The self-test could not be loaded; check the connection and press again.');
+        status.textContent = L('自我測驗題目載入失敗，請確認網路後再按一次。', 'The self-test could not be loaded; check the connection and press again.', '자가 테스트 문제를 불러오지 못했습니다. 네트워크를 확인한 뒤 다시 눌러 주세요.');
       }).then(function () { startBtn.disabled = false; });
     }
     startBtn.addEventListener('click', draw);
@@ -2010,15 +2055,15 @@
       ans.querySelector('.sl-quiz-name').textContent = c.name;
       ans.querySelector('.sl-quiz-zh').textContent = c.zh;
       var meta = ans.querySelector('.sl-quiz-meta');
-      meta.textContent = L('玻片題考過 ' + c.n + ' 年 · ', 'Tested as a slide in ' + c.n + (c.n === 1 ? ' year · ' : ' years · '));
+      meta.textContent = L('玻片題考過 ' + c.n + ' 年 · ', 'Tested as a slide in ' + c.n + (c.n === 1 ? ' year · ' : ' years · '), '슬라이드 문제로 ' + c.n + '개 연도 출제 · ');
       var open = document.createElement('a');
       open.href = '#card-' + c.s;
       open.className = 'sl-xref';
       open.setAttribute('data-card', c.s);
-      open.textContent = L('看完整重點卡', 'Open the full study card');
+      open.textContent = L('看完整重點卡', 'Open the full study card', '핵심 카드 전체 보기');
       meta.appendChild(open);
       if (c.mcq.length) {
-        meta.appendChild(document.createTextNode(L(' · 選擇題也考過：', ' · Also asked in multiple choice: ')));
+        meta.appendChild(document.createTextNode(L(' · 選擇題也考過：', ' · Also asked in multiple choice: ', ' · 객관식에서도 출제: ')));
         c.mcq.forEach(function (id, k) {
           if (k) meta.appendChild(document.createTextNode(LIST_SEP));
           var a = document.createElement('a');
@@ -2043,7 +2088,8 @@
     var summaryEl = document.getElementById('ex-progress-summary');
     if (!storageWorks()) {
       if (summaryEl) summaryEl.textContent = L('這個瀏覽器無法儲存資料（例如無痕模式或停用網站資料），讀書進度無法記錄。',
-        'This browser cannot store data (for example in private mode or with site data disabled), so study progress cannot be recorded.');
+        'This browser cannot store data (for example in private mode or with site data disabled), so study progress cannot be recorded.',
+        '이 브라우저는 데이터를 저장할 수 없어(예: 시크릿 모드 또는 사이트 데이터 차단) 학습 진행 상황을 기록할 수 없습니다.');
       return;
     }
     document.querySelectorAll('.ex-pg-read').forEach(function (box) {
@@ -2054,7 +2100,8 @@
         if (!saveRead(current)) {
           box.checked = !box.checked;  // the change could not be kept
           if (summaryEl) summaryEl.textContent = L('無法儲存「課本已讀完」，請確認瀏覽器允許網站資料。',
-            '"Textbook read" could not be saved; check that the browser allows site data.');
+            '"Textbook read" could not be saved; check that the browser allows site data.',
+            '"교과서 완독"을 저장하지 못했습니다. 브라우저가 사이트 데이터를 허용하는지 확인하세요.');
           return;
         }
         progressSummary();
@@ -2076,10 +2123,10 @@
   // ---------------------------------------------------------- hub: continue reading
   function relativeTime(t) {
     var diff = Date.now() - t;
-    if (diff < 60000) return L('剛剛', 'just now');
-    if (diff < 3600000) return Math.floor(diff / 60000) + L(' 分鐘前', ' min ago');
-    if (diff < 86400000) return Math.floor(diff / 3600000) + L(' 小時前', ' h ago');
-    if (diff < 30 * 86400000) return Math.floor(diff / 86400000) + L(' 天前', ' days ago');
+    if (diff < 60000) return L('剛剛', 'just now', '방금 전');
+    if (diff < 3600000) return Math.floor(diff / 60000) + L(' 分鐘前', ' min ago', '분 전');
+    if (diff < 86400000) return Math.floor(diff / 3600000) + L(' 小時前', ' h ago', '시간 전');
+    if (diff < 30 * 86400000) return Math.floor(diff / 86400000) + L(' 天前', ' days ago', '일 전');
     return day(t);
   }
   function shortTitle(title) {
@@ -2113,24 +2160,24 @@
       if (!list.length) { box.hidden = true; return; }
       var top = list[0];
       var info = rows[top.n];
-      var heading = el('h2', 'ex-h2 ex-h2-sm', L('繼續閱讀', 'Continue reading'));
+      var heading = el('h2', 'ex-h2 ex-h2-sm', L('繼續閱讀', 'Continue reading', '이어서 읽기'));
       heading.id = 'ex-continue-h';
       box.appendChild(heading);
       box.appendChild(el('p', 'ex-continue-main', 'Ch.' + top.n + ' ' + info.title + (top.h ? ' 〈' + top.h + '〉' : '')));
       var sub = relativeTime(top.t);
       if (info.notes) {
         var reading = readingMap();
-        sub += L(' · 本章重點已讀 ', ' · notes read ') + (own(reading, 'fitz-' + top.n) ? reading['fitz-' + top.n].pct : 0) + '%';
+        sub += L(' · 本章重點已讀 ', ' · notes read ', ' · 핵심 정리 읽음 ') + (own(reading, 'fitz-' + top.n) ? reading['fitz-' + top.n].pct : 0) + '%';
       }
       box.appendChild(el('p', 'ex-continue-sub', sub));
       var go = el('p', 'ex-continue-go');
-      var cta = el('a', 'ex-cta', L('繼續 →', 'Continue →'));
+      var cta = el('a', 'ex-cta', L('繼續 →', 'Continue →', '이어서 →'));
       cta.href = EXAM_BASE + 'fitz-' + top.n;  // no #: the page itself reopens at the saved place
       go.appendChild(cta);
       box.appendChild(go);
       var more = list.slice(1, 4);
       if (more.length) {
-        var line = el('p', 'ex-continue-more', L('最近也讀過：', 'Also read recently: '));
+        var line = el('p', 'ex-continue-more', L('最近也讀過：', 'Also read recently: ', '최근 읽은 챕터: '));
         more.forEach(function (item, i) {
           if (i) line.appendChild(el('span', 'ex-continue-sep', '·'));
           var a = el('a', null, 'Ch.' + item.n + ' ' + shortTitle(rows[item.n].title));
@@ -2296,7 +2343,8 @@
       if (!result) { status.textContent = ''; return; }
       if (!result.total) {
         status.textContent = L('找不到「' + result.query + '」。可以試試英文全名、縮寫或中文名稱。',
-          'Nothing found for “' + result.query + '”. Try the full English name or an abbreviation.');
+          'Nothing found for “' + result.query + '”. Try the full English name or an abbreviation.',
+          '“' + result.query + '”에 대한 결과가 없습니다. 한국어 이름, 영문 전체 이름 또는 약어로 검색해 보세요.');
         return;
       }
       var shownGroups = result.groups.slice(0, SEARCH_GROUPS);
@@ -2320,13 +2368,13 @@
           opt.href = EXAM_BASE + 'fitz-' + e.ch + (e.sid ? '#' + e.sid : '');
           opt.appendChild(el('span', 'ex-sr', chLabel + ' '));
           opt.appendChild(el('span', 'ex-s-sec', e.sid ? '› ' + e.title
-            : (index.notes[e.ch] ? L('章節頁（重點整理與考題）', 'Chapter page (notes and questions)')
-              : L('章節頁（尚無重點整理，可看考題）', 'Chapter page (no notes yet; questions only)'))));
+            : (index.notes[e.ch] ? L('章節頁（重點整理與考題）', 'Chapter page (notes and questions)', '챕터 페이지(핵심 정리와 기출 문제)')
+              : L('章節頁（尚無重點整理，可看考題）', 'Chapter page (no notes yet; questions only)', '챕터 페이지(핵심 정리는 아직 없고 기출 문제만 있음)'))));
           var names = [];
           hit.matched.forEach(function (m) {
             if (names.length < 3 && m.score === hit.matched[0].score && names.indexOf(m.text) < 0) names.push(m.text);
           });
-          opt.appendChild(el('span', 'ex-s-hit', L('命中：' + names.join('、'), 'Matched: ' + names.join(', '))));
+          opt.appendChild(el('span', 'ex-s-hit', L('命中：' + names.join('、'), 'Matched: ' + names.join(', '), '일치: ' + names.join(', '))));
           opt.addEventListener('mousemove', function () {
             var i = options.indexOf(opt);
             if (i !== active) setActive(i);
@@ -2337,7 +2385,8 @@
         if (g.hits.length > SEARCH_PER_GROUP) {
           var more = g.hits.length - SEARCH_PER_GROUP;
           group.appendChild(el('p', 'ex-s-more', L('本章另有 ' + more + ' 個段落也提到，請輸入更完整的名稱。',
-            more + ' more section' + (more === 1 ? '' : 's') + ' of this chapter also match; type a fuller name.')));
+            more + ' more section' + (more === 1 ? '' : 's') + ' of this chapter also match; type a fuller name.',
+            '이 챕터에 ' + more + '개 단락이 더 일치합니다. 더 구체적인 이름을 입력하세요.')));
         }
         list.appendChild(group);
       });
@@ -2347,19 +2396,21 @@
       status.textContent = L('找到 ' + result.total + ' 筆，分布在 ' + nch + ' 章' +
         (nch > SEARCH_GROUPS ? '（先列出最相關的 ' + SEARCH_GROUPS + ' 章）' : '') + '。',
         result.total + ' match' + (result.total === 1 ? '' : 'es') + ' in ' + nch + ' chapter' + (nch === 1 ? '' : 's') +
-        (nch > SEARCH_GROUPS ? ' (the ' + SEARCH_GROUPS + ' most relevant chapters are listed)' : '') + '.');
+        (nch > SEARCH_GROUPS ? ' (the ' + SEARCH_GROUPS + ' most relevant chapters are listed)' : '') + '.',
+        '총 ' + result.total + '건, ' + nch + '개 챕터에 분포' +
+        (nch > SEARCH_GROUPS ? ' (관련도가 높은 ' + SEARCH_GROUPS + '개 챕터만 표시)' : '') + '.');
     }
     function run() {
       var query = input.value;
       if (!normTerm(query)) { render(null); return; }
-      if (!index) status.textContent = L('搜尋索引載入中…', 'Loading the search index…');
+      if (!index) status.textContent = L('搜尋索引載入中…', 'Loading the search index…', '검색 색인을 불러오는 중…');
       loadIndex().then(function () {
         if (input.value !== query) return;
         render(searchIndex(index, query));
         shownQuery = query;
       }).catch(function () {
         close();
-        status.textContent = L('搜尋索引載入失敗，請重新整理頁面。', 'The search index failed to load; please reload the page.');
+        status.textContent = L('搜尋索引載入失敗，請重新整理頁面。', 'The search index failed to load; please reload the page.', '검색 색인을 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.');
       });
     }
     input.addEventListener('focus', function () { loadIndex().catch(function () {}); });
@@ -2405,7 +2456,7 @@
     var shown = page;
     for (var i = page; i < rows.length; i++) rows[i].hidden = true;
     function label() {
-      if (count) count.textContent = L('已顯示 ' + shown + '／' + rows.length + ' 章', shown + ' of ' + rows.length + ' chapters shown');
+      if (count) count.textContent = L('已顯示 ' + shown + '／' + rows.length + ' 章', shown + ' of ' + rows.length + ' chapters shown', shown + '/' + rows.length + '개 챕터 표시 중');
     }
     label();
     wrap.hidden = false;
@@ -2466,7 +2517,8 @@
       if (!wrap.hidden) {
         more.textContent = L('載入更多（' + (shown + 1) + '–' + Math.min(shown + page, matches.length) +
           '，共 ' + matches.length + ' 個）',
-          'Load more (' + (shown + 1) + '–' + Math.min(shown + page, matches.length) + ' of ' + matches.length + ')');
+          'Load more (' + (shown + 1) + '–' + Math.min(shown + page, matches.length) + ' of ' + matches.length + ')',
+          '더 보기 (' + (shown + 1) + '–' + Math.min(shown + page, matches.length) + ', 총 ' + matches.length + '개)');
       }
     }
     function apply() {
@@ -2495,13 +2547,14 @@
       empty.hidden = matches.length > 0;
       var msg = '';
       if (q || ch) {
-        msg = L('找到 ' + matches.length + ' 個考點', matches.length + ' concepts found');
+        msg = L('找到 ' + matches.length + ' 個考點', matches.length + ' concepts found', '출제 포인트 ' + matches.length + '개 찾음');
         if (q && named.length && other.length) {
-          msg += L('（名稱符合的 ' + named.length + ' 個排在前面）', ' (the ' + named.length + ' with a matching name first)');
+          msg += L('（名稱符合的 ' + named.length + ' 個排在前面）', ' (the ' + named.length + ' with a matching name first)', ' (이름이 일치하는 ' + named.length + '개를 앞에 표시)');
         }
       } else {
         msg = L('共 ' + matches.length + ' 個考點，依' + (sort.value === 'ch' ? '章節順序' : '考過的題數') + '排列',
-          matches.length + ' concepts, ' + (sort.value === 'ch' ? 'in chapter order' : 'most tested first'));
+          matches.length + ' concepts, ' + (sort.value === 'ch' ? 'in chapter order' : 'most tested first'),
+          '출제 포인트 총 ' + matches.length + '개, ' + (sort.value === 'ch' ? '챕터' : '출제 문항 수') + ' 순으로 정렬');
       }
       status.textContent = msg;
       try {
@@ -2597,7 +2650,8 @@
         loading.catch(function () {
           loading = null;
           status.textContent = L('考點索引載入失敗，請重新整理頁面，或從下方的 Part 列表瀏覽。',
-            'The concept index failed to load. Reload the page, or browse by Part below.');
+            'The concept index failed to load. Reload the page, or browse by Part below.',
+            '출제 포인트 색인을 불러오지 못했습니다. 페이지를 새로 고치거나 아래 Part 목록에서 찾아보세요.');
         });
       }
       return loading;
@@ -2612,7 +2666,7 @@
       a.appendChild(name);
       li.appendChild(a);
       var meta = el('span', 'cx-meta');
-      meta.appendChild(el('b', '', L(c.n + ' 題', c.n + (c.n === 1 ? ' question' : ' questions'))));
+      meta.appendChild(el('b', '', L(c.n + ' 題', c.n + (c.n === 1 ? ' question' : ' questions'), c.n + '문항')));
       meta.appendChild(el('i', '', 'Ch.' + c.ch));
       li.appendChild(meta);
       return li;
@@ -2627,7 +2681,8 @@
       if (!wrap.hidden) {
         more.textContent = L('載入更多（' + (shown + 1) + '–' + Math.min(shown + PAGE, matches.length) +
           '，共 ' + matches.length + ' 個）',
-          'Load more (' + (shown + 1) + '–' + Math.min(shown + PAGE, matches.length) + ' of ' + matches.length + ')');
+          'Load more (' + (shown + 1) + '–' + Math.min(shown + PAGE, matches.length) + ' of ' + matches.length + ')',
+          '더 보기 (' + (shown + 1) + '–' + Math.min(shown + PAGE, matches.length) + ', 총 ' + matches.length + '개)');
       }
     }
     function remember() {
@@ -2653,10 +2708,10 @@
         empty.hidden = true;
         list.textContent = '';
         status.textContent = sort.value === 'ch'
-          ? L('輸入關鍵字或選擇章節後，結果依章節順序排列。', 'Type a keyword or pick a chapter; results will be in chapter order.') : '';
+          ? L('輸入關鍵字或選擇章節後，結果依章節順序排列。', 'Type a keyword or pick a chapter; results will be in chapter order.', '키워드를 입력하거나 챕터를 선택하면 결과가 챕터 순으로 정렬됩니다.') : '';
         return;
       }
-      status.textContent = L('搜尋中…', 'Searching…');
+      status.textContent = L('搜尋中…', 'Searching…', '검색 중…');
       load().then(function (rows) {
         if (mine !== generation) return;  // the filter changed (or was cleared) meanwhile
         // Simplified view (D-24): names are shown converted (乾癬 as 银屑病),
@@ -2676,7 +2731,9 @@
         status.textContent = L('找到 ' + matches.length + ' 個考點' +
           (q ? '（比對考點名稱；考法內容請在各 Part 頁面內搜尋）' : '') + '，點選後到所屬 Part 頁面',
           matches.length + ' concepts found' +
-          (q ? ' (names only; search the Part pages for how they were tested)' : '') + '. Each opens on its Part page.');
+          (q ? ' (names only; search the Part pages for how they were tested)' : '') + '. Each opens on its Part page.',
+          '출제 포인트 ' + matches.length + '개 찾음' +
+          (q ? ' (이름만 비교하며, 출제 방식은 각 Part 페이지에서 검색하세요)' : '') + '. 클릭하면 해당 Part 페이지로 이동합니다.');
       }, function () { /* message set by load() */ });
     }
     function redirectOldLink() {
@@ -2747,10 +2804,10 @@
     return isMap(map) ? map : {};
   }
   function anchorTitle(node) {
-    if (node.id === 'qs-h') return L('考題', 'Questions');
+    if (node.id === 'qs-h') return L('考題', 'Questions', '문제');
     if (node.classList.contains('ex-q')) {
       var no = node.querySelector('.ex-q-no');
-      return L('考題 ', 'Question ') + (no ? no.textContent.trim() : '');
+      return L('考題 ', 'Question ', '문제 ') + (no ? no.textContent.trim() : '');
     }
     var h = node.querySelector('h2');
     return (h ? h.textContent : node.id).replace(/\s+/g, ' ').trim();
@@ -2841,10 +2898,10 @@
   function showResumeHint(title, restart) {
     var box = el('div', 'ex-resume');
     box.setAttribute('role', 'status');
-    box.appendChild(el('span', 'ex-resume-text', L('已回到上次閱讀位置：〈' + title + '〉', 'Back where you left off: ' + title)));
-    var top = el('button', 'ex-resume-top', L('從頭開始', 'Start from the top'));
+    box.appendChild(el('span', 'ex-resume-text', L('已回到上次閱讀位置：〈' + title + '〉', 'Back where you left off: ' + title, '지난번 읽던 위치로 돌아왔습니다: ' + title)));
+    var top = el('button', 'ex-resume-top', L('從頭開始', 'Start from the top', '처음부터 보기'));
     var close = el('button', 'ex-resume-close', '×');
-    close.setAttribute('aria-label', L('關閉提示', 'Close'));
+    close.setAttribute('aria-label', L('關閉提示', 'Close', '닫기'));
     top.type = close.type = 'button';
     box.appendChild(top);
     box.appendChild(close);
@@ -2939,7 +2996,8 @@
     var barApi = bar ? wireExamBar(bar) : null;
     window.addEventListener('storage', syncPaperFromStorage);
     var kind = pageKind();
-    var CLEAR_SCOPE = EN ? { chapter: 'this chapter', year: 'this paper', book: 'this page' }
+    var CLEAR_SCOPE = KO ? { chapter: '이 챕터', year: '이 시험지', book: '이 페이지' }
+      : EN ? { chapter: 'this chapter', year: 'this paper', book: 'this page' }
       : { chapter: '本章', year: '本卷', book: '本頁' };
     var modeBar = document.querySelector('.ex-mode');
     modeBar = modeBar && modeBar.closest('.ex-toolbar');
@@ -2958,7 +3016,7 @@
         restoreFromProgress(cards);
       }
       var scope = CLEAR_SCOPE[kind];
-      modeBar.parentNode.insertBefore(buildAnswerBar(L('清除' + scope + '作答紀錄', 'Clear the answers on ' + scope), scope),
+      modeBar.parentNode.insertBefore(buildAnswerBar(L('清除' + scope + '作答紀錄', 'Clear the answers on ' + scope, scope + ' 풀이 기록 지우기'), scope),
         modeBar.nextSibling);
       updateAnswerBar();
     }

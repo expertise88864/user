@@ -438,6 +438,13 @@ test('URL language stays stable across browser language and saved preferences', 
   for (const path of ['/en', '/en/', '/en/tools', '/en/blog/acne-myths']) {
     assert.equal(runtime('dn_lang=zh', path, 'zh-TW').detectLang(), 'en');
   }
+  // The Korean section (D-28); /korea or /kotlin-like paths stay zh.
+  for (const path of ['/ko', '/ko/', '/ko/exam', '/ko/exam/fitz-17']) {
+    assert.equal(runtime('dn_lang=zh', path, 'zh-TW').detectLang(), 'ko');
+  }
+  for (const path of ['/korea', '/kotlin/exam', '/exam/ko']) {
+    assert.equal(runtime('dn_lang=ko', path, 'ko-KR').detectLang(), 'zh');
+  }
 });
 
 // Exercise the exact server path resolver on both platforms, without opening

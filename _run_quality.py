@@ -254,6 +254,10 @@ CHECK_STEPS: list[list[str]] = [
     [PY, "-m", "unittest", "_test_exam_seo"],
     # English exam section (D-25): overlay staleness and validation, en/exam page contract.
     [PY, "-m", "unittest", "_test_exam_en"],
+    # Korean exam overlays (D-28): no Han left, Hangul present, numbers/terms/markup kept.
+    [PY, "_exam_en.py", "--lang", "ko", "check"],
+    # Korean exam section (D-28): every T() string has Korean, ko/exam page contract, hreflang.
+    [PY, "-m", "unittest", "_test_exam_ko"],
     # exam.js progress: per-chapter statistics vs. site-wide records, on the
     # real generated pages (parse5 DOM + in-memory localStorage).
     ["node", "--test", "_test_exam_progress.mjs"],

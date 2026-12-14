@@ -56,10 +56,11 @@ NOINDEX_RE = re.compile(
 def cjk_width(s: str) -> int:
     """Return CJK-aware width: each ASCII char = 1, each CJK char = 2.
     Approximates SERP rendering width better than raw char count.
+    Hangul syllables (the Korean pages, D-28) are full width as well.
     """
     w = 0
     for ch in s:
-        if "一" <= ch <= "鿿" or "　" <= ch <= "〿":
+        if "一" <= ch <= "鿿" or "　" <= ch <= "〿" or "가" <= ch <= "힣":
             w += 2
         elif "＀" <= ch <= "￯":  # full-width forms
             w += 2
