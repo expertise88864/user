@@ -212,7 +212,29 @@ class PruneTests(unittest.TestCase):
         self.assertEqual(ko.kept_entries('blog__b', {'丙': '다', '甲': '가'}, used), {'丙': '다'})
 
 
+class ExtractTests(unittest.TestCase):
+    def test_limit_holds_across_routes(self):
+        units = {'/a': [('html', '甲'), ('html', '乙')], '/b': [('html', '丙')]}
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(ko, 'page_units', lambda: units), \
+                mock.patch.object(ko, 'load_table', lambda name: {}), \
+                mock.patch.object(ko, 'page_status', lambda route, found, common: (None, [t for _, t in found])):
+            out = Path(tmp) / 'batch.json'
+            args = mock.Mock(routes='/a,/b', out=str(out), limit=1, only_common=False, skip_common=False)
+            ko.cmd_extract(args)
+            self.assertEqual(len(json.loads(out.read_text(encoding='utf-8'))), 1)
+
+
 class SiteTests(unittest.TestCase):
+    def test_sitemap_reads_the_manifest_not_generated_files(self):
+        # _gen_feeds runs before _gen_ko_pages: a newly published page is in
+        # the sitemap on the first build, and an unpublished one is not.
+        import _gen_feeds
+        with mock.patch.object(ko, 'ko_route_if_published',
+                               lambda route: '/ko/blog/acne-overview' if route == '/blog/acne-overview' else None):
+            self.assertEqual(_gen_feeds.ko_route_for('/blog/acne-overview'), '/ko/blog/acne-overview')
+            self.assertIsNone(_gen_feeds.ko_route_for('/blog/rosacea-myths'))
+
     def test_published_pages_are_complete_or_reported(self):
         # Every published page exists as a source page; the manifest is sorted.
         manifest = json.loads(ko.MANIFEST.read_text(encoding='utf-8'))['published']

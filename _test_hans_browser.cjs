@@ -598,6 +598,12 @@ module.exports = async function checkHansChoice(browser) {
     await page.evaluate(() => window.DN.openSearch());
     await page.locator('#dn-cmdk-input').fill('sunscreen-myths');
     await page.locator('#dn-cmdk-results .row').first().waitFor();
+    // Enter that confirms a Hangul composition opens nothing.
+    const before = page.url();
+    await page.evaluate(() => document.getElementById('dn-cmdk-input').dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true, cancelable: true })));
+    await page.waitForTimeout(300);
+    assert.equal(page.url(), before);
     await page.locator('#dn-cmdk-input').press('Enter');
     await page.waitForURL(u => u.pathname === '/ko/blog/sunscreen-myths');
     rows.push('Korean site page runtime text, toolbar and Cmd-K Enter');

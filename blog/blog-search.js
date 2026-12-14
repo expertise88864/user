@@ -59,8 +59,10 @@
     return url + hash;
   }
 
+  // A published Korean site page (/ko/blog/x) is the same result as the
+  // catalog's /blog/x, which ko-runtime.js shows as /ko/blog/x (D-29).
   function pageKey(url) {
-    return cleanUrl(url).split('#')[0];
+    return cleanUrl(url).split('#')[0].replace(/^\/ko(?=\/(?!exam(?:\/|$))|$)/, '') || '/';
   }
 
   // /exam, /en/exam (and later /ko/exam, /ja/exam).

@@ -180,7 +180,10 @@
   // the Chinese one. Open the rewritten link instead, like a click (the shared
   // runtime has no room left in its size budget for this).
   document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Enter' || e.isComposing || !e.target || e.target.id !== 'dn-cmdk-input') return;
+    if (e.key !== 'Enter' || !e.target || e.target.id !== 'dn-cmdk-input') return;
+    // Enter that confirms a Hangul composition: let the IME finish it, but
+    // keep the shared handler from opening a result.
+    if (e.isComposing || e.keyCode === 229) { e.stopImmediatePropagation(); return; }
     var row = document.querySelector('#dn-cmdk-results .row.active');
     var link = row && (row.tagName === 'A' ? row : row.querySelector('a[href]'));
     var href = link && link.getAttribute('href');

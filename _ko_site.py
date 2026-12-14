@@ -632,6 +632,8 @@ def cmd_extract(args) -> int:
                                    'page': COMMON if text in shared else page_key(route)}
             if args.limit and len(batch) >= args.limit:
                 break
+        if args.limit and len(batch) >= args.limit:
+            break
     Path(args.out).write_text(json.dumps(batch, ensure_ascii=False, indent=1) + '\n',
                               encoding='utf-8', newline='\n')
     han = sum(len(CJK_RE.findall(v['zh'])) for v in batch.values())

@@ -208,8 +208,21 @@ def en_route_for(zh_url: str) -> str | None:
 
 def ko_route_for(zh_url: str) -> str | None:
     """The Korean URL of a zh page when that Korean page exists and is indexable
-    (DECISIONS D-28: /ko pages are indexed on their own, like /en under D-26)."""
+    (DECISIONS D-28: /ko pages are indexed on their own, like /en under D-26).
+
+    Korean site pages (D-29) are written by _gen_ko_pages.py after this runs,
+    so they come from the publication manifest and the zh page's own robots
+    (the Korean page copies them), not from a file that may not exist yet."""
     ko_url = '/ko' if zh_url == '/' else '/ko' + zh_url
+    if zh_url != '/exam' and not zh_url.startswith('/exam/'):
+        from _ko_site import ko_route_if_published
+        if zh_url == '/':
+            zh_file = ROOT / 'index.html'
+        elif zh_url == '/blog':
+            zh_file = ROOT / 'blog' / 'index.html'
+        else:
+            zh_file = ROOT / (zh_url.strip('/') + '.html')
+        return ko_url if ko_route_if_published(zh_url) and is_indexable(zh_file) else None
     if zh_url == '/':
         ko_file = ROOT / 'ko' / 'index.html'
     elif zh_url in ('/blog', '/exam'):

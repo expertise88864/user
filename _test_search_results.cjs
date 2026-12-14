@@ -146,3 +146,14 @@ test('a query equal to a chapter name ranks that chapter above titles that merel
   for (let i = 0; i < 4; i += 1) await tick();
   assert.equal(JSON.stringify(x.S.matches.map(m => m.url)), JSON.stringify(['/exam/fitz-52', '/exam/fitz-57']));
 });
+
+test('a published Korean page and its catalog entry are one result (D-29)', async () => {
+  const x = setup({ exam: [], index: [{ title: '健保規範', url: '/blog/nhi-derm-drugs', search: 'nhi 健保規範', meta: '' }],
+    pagefind: pf([{ url: '/ko/blog/nhi-derm-drugs.html', meta: { title: '건강보험 규정' }, excerpt: 'NHI', sub_results: [] },
+      { url: '/ko/exam/fitz-28.html', meta: { title: 'Ch.28 Psoriasis' }, excerpt: 'NHI', sub_results: [] }]) });
+  x.run('nhi');
+  for (let i = 0; i < 10; i += 1) await tick();
+  const urls = x.S.matches.map(m => m.url);
+  assert.equal(urls.filter(u => /nhi-derm-drugs/.test(u)).length, 1, JSON.stringify(urls));
+  assert.ok(urls.includes('/ko/exam/fitz-28'), 'Korean exam pages stay their own result: ' + JSON.stringify(urls));
+});
