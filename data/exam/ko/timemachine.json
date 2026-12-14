@@ -1,0 +1,92 @@
+{
+ "101-04": {
+  "_src": "e4257d50e9c3",
+  "then": "민국 101년(2012년) 시험은 '2세 미만 발병'을 랑게르한스세포 조직구증(Langerhans cell histiocytosis, LCH)의 불량 예후 인자(④)로 보았고, 공식 정답은 B(②④)임. 이는 예전의 위험도 분류로, 국제조직구학회(Histiocyte Society)의 LCH-II 시험(1996–2001)은 아직 '2세 미만' 또는 위험 장기(risk organ) 침범으로 고위험군을 정의하였음.",
+  "now": "국제조직구학회는 LCH-II의 다변량 분석에서 진단 시 2세 미만은 예후적 의미가 없었으며 고위험군은 위험 장기 침범만으로 정의하면 된다고 설명함; LCH-II에서 2세 미만이면서 위험 장기 침범이 없는 환자는 전원 생존하였음. LCH-III부터는 위험 장기 침범만으로 분류함. 2013년 지침이 제시한 위험 장기는 조혈계, 비장, 간이며, 위험 장기 침범이 있는 경우에만 사망 위험이 있고 치료 반응이 불량하면 예후가 특히 나쁨.",
+  "changed": "2001년 4월 LCH-III 시험의 환자 등록이 시작된 때부터(LCH-II 결과에 따라 위험도 분류 수정).",
+  "answer_impact.note": "현행 위험도 분류에서는 ④가 더 이상 불량 예후 인자가 아니므로 B는 더 이상 옳지 않음. 2013년 지침은 위험 장기 침범과 치료 반응으로 예후를 판단하며 ①(육아종 반응)과 ③(요붕증)은 모두 여기에 포함되지 않음; ②의 성립 여부와 관계없이 다섯 선택지 중 옳은 조합이 없어 이 문제는 정답이 없게 됨.",
+  "sources.0.title": "Histiocyte Society – LCH-II (1996-2001) (Wayback Machine 2025-03-15 보관본, 원본 페이지는 404)"
+ },
+ "104-25": {
+  "_src": "43794bfd825d",
+  "then": "민국 104년(2015년) 시험 A 선택지(공식 정답에 따라 옳은 것으로 간주): 고용량 경구 스테로이드를 2주 넘게 사용한 경우 3개월 이내에는 생백신 접종을 권하지 않으며, 이는 1993/1994년 ACIP 판의 '최소 3개월'과 같음.",
+  "now": "현행 미국 질병통제예방센터(CDC)/예방접종자문위원회(Advisory Committee on Immunization Practices, ACIP) 권고: 고용량 전신 스테로이드를 14일 이상 사용한 경우 중단 후 최소 1개월이 지나 생바이러스 백신(live virus vaccine)을 접종함. 일부 리뷰 문헌(Liu 2013)은 여전히 최소 3개월로 기술함.",
+  "changed": "2002년 ACIP/AAFP 일반 권고부터 중단 후 3개월에서 1개월로 변경됨.",
+  "answer_impact.note": "A의 3개월은 현행 권고보다 보수적일 뿐임; 이 문제는 틀린 서술을 묻고 있으며 공식 정답 D(triamcinolone의 반감기가 짧음)는 영향을 받지 않음."
+ },
+ "104-42": {
+  "_src": "f6dde4f08f72",
+  "then": "민국 104년(2015년) 시험 ③(공식 정답에 따라 옳은 것으로 간주): HIV 환자의 혈액에 의한 바늘 자상 후에는 노출 후 예방(postexposure prophylaxis, PEP)으로 '최소 두 가지' 항레트로바이러스제(antiretroviral drug)를 투여받아야 함. 미국 공중보건국(US Public Health Service, USPHS) 2013년판은 더 이상 노출 중증도에 따라 약제 수를 정하지 않으며(이전에는 저위험 노출에 두 가지 사용 가능), 모든 직업적 HIV 노출에 3가지(또는 그 이상) 약제를 4주간 사용하는 것으로 바뀌었음.",
+  "now": "USPHS 2025년 개정판: PEP는 여전히 28일간 복용; 1차 처방은 integrase strand transfer inhibitor 1종에 nucleoside reverse transcriptase inhibitor 2종을 더한 3제 요법이며, 2제 요법은 PEP에서의 유효성 자료가 없다고 명시함. 신규: 노출원 환자의 혈중 바이러스 양이 검출되지 않는 경우(undetectable viral load) 공동 의사결정(shared clinical decision-making)을 통해 PEP를 시작하지 않거나 조기에 중단할 수 있음.",
+  "changed": "2013년 USPHS 개정판부터 일률적으로 3가지 이상; 2025년 9월 USPHS 개정판에서 1차 처방을 개정하고 바이러스 양이 검출되지 않는 노출원에 대한 공동 의사결정을 추가함.",
+  "answer_impact.note": "현행도 3제 요법이므로 '최소 두 가지'에 부합함; 문제 지문에 노출원 환자의 바이러스 양이 언급되어 있지 않으므로 일반적으로는 여전히 PEP를 권하며, ③은 성립하고 정답 E는 변함없음."
+ },
+ "105-16": {
+  "_src": "4988949107fd",
+  "then": "민국 105년(2016년) 시험은 ③ '면역염색에서 CD34, vimentin, factor XIIIa 양성'을 옳은 것으로 보았고 공식 정답은 A(①③)임. 교과서(McKee 5e p.1743, Fitzpatrick 9e p.36)에는 DFSP 종양세포가 CD34 양성, factor XIIIa 음성이라고 기술되어 있어 ③의 factor XIIIa 양성과 일치하지 않음.",
+  "now": "Abenoza와 Lillemoe 1993: 대부분의 DFSP에서 factor XIIIa 반응 세포가 극히 적거나 없음. Goldblum과 Tuthill 1997: DFSP 24예 중 18예(75%)에서 factor XIIIa 염색이 보였으나 점수가 낮았고(평균 1.3/5, dermatofibroma는 4.1/5), 대부분의 증례에서 양성 세포는 포획된 비종양성 dermal dendrocytes로 간주됨; 저자들은 DFSP에 factor XIIIa 양성 세포가 소수 있을 수 있다고 주의를 줌. Jozwik 2024 리뷰: DFSP 종양세포는 전형적으로 CD34 강양성, factor XIIIa 음성임. 이들 논문의 초록(Jozwik 2024는 전문)에는 모두 vimentin에 대한 언급이 없음.",
+  "changed": "개념은 변하지 않음: Abenoza 1993에서 이미 대부분의 DFSP에 factor XIIIa 반응 세포가 극히 적거나 없음이 발견되었고, Goldblum 1997은 DFSP의 양성 세포가 대부분 비종양 세포라고 보았음(모두 이 문제의 출제보다 이전); 2024년 리뷰도 여전히 DFSP 종양세포를 factor XIIIa 음성으로 기술함.",
+  "answer_impact.note": "종양세포 기준으로는 ③이 성립하지 않음. 교과서에 따르면 ②(위축성 판 양상을 보일 수 있음)와 ④(전이가 드묾)도 여전히 틀리므로 ①만 성립하지만, 선택지에 '①' 단독 항목이 없어(A ①③, B ②④, C ①②③, D ④, E ①②③④ 모두 틀린 서술을 포함) 이 문제는 정답이 없게 됨. DFSP 내에 포획된 비종양성 factor XIIIa 양성 세포까지 포함하면 ③이 간신히 성립함."
+ },
+ "106-23": {
+  "_src": "5edcedfc53c5",
+  "then": "민국 106년(2017년) 시험 B 선택지(공식 정답에 따라 옳은 것으로 간주)는 욕창(pressure ulcer) 4단계 분류를 그대로 사용했고, C 선택지는 '거즈가 hydrocolloid보다 낫다'를 틀린 서술로 삼았음.",
+  "now": "미국 욕창자문위원회(National Pressure Ulcer Advisory Panel, NPUAP) 2016년 개정: 명칭을 압력 손상(pressure injury)으로 바꾸고, 단계 표기를 로마숫자에서 아라비아숫자로 변경하였으며, Deep Tissue Pressure Injury 명칭에서 suspected를 삭제함. 2017년 Cochrane 네트워크 메타분석(network meta-analysis)은 근거 확실성이 낮거나 매우 낮아 어떤 드레싱이나 외용제가 욕창 치유를 가장 촉진하는지 판단할 수 없었고, 대부분의 치료가 생리식염수 거즈보다 나은지도 불분명함; 그중 친수성 콜로이드(hydrocolloid) 드레싱과 생리식염수 거즈의 비교는 확실성이 매우 낮은 근거로, 치유율에 차이가 있는지 판단할 수 없음.",
+  "changed": "2016년 NPUAP의 단계 개정부터; 드레싱 근거는 2017년 Cochrane 리뷰 참조.",
+  "answer_impact.note": "거즈가 더 도움이 된다는 체계적 연구는 없으므로 C는 새 개념과 옛 개념 모두에서 틀리며 정답 C는 변함없음; B는 단계 명칭과 숫자 표기만 바뀐 것임."
+ },
+ "106-24": {
+  "_src": "b99b07b51bf3",
+  "then": "민국 106년(2017년) 시험은 구판 Fitzpatrick의 근거 중심 장과 OCEBM 2009 등급에 따라, 명확한 평가를 거치지 않은 전문가 의견은 가장 낮은 level 5이므로 ④ '전문가 의견은 Level 1'이 틀렸다고 봄.",
+  "now": "옥스퍼드 근거중심의학센터(Oxford Centre for Evidence-Based Medicine, OCEBM) 2011판은 1a/1b/1c를 단일 level 1로 단순화함; 치료 효과의 level 1은 무작위 시험 또는 n-of-1 시험의 체계적 문헌고찰(systematic review)이고, level 5는 기전 기반 추론(mechanism-based reasoning)으로 바뀌었으며, 표에는 더 이상 전문가 의견(expert opinion)이라는 등급이 없음.",
+  "changed": "2011년 OCEBM Levels of Evidence 개정부터.",
+  "answer_impact.note": "전문가 의견은 새 판과 옛 판 모두에서 Level 1일 수 없으므로 ④는 여전히 틀리며 정답 D는 변함없음.",
+  "sources.1.title": "OCEBM Levels of Evidence Working Group. The Oxford 2011 Levels of Evidence (표 PDF, Wayback을 통해 확보)"
+ },
+ "106-44": {
+  "_src": "49bdc123caaf",
+  "then": "민국 106년(2017년) 시험 D 선택지(공식 정답에 따라 옳은 것으로 간주): 고용량 스테로이드를 2주 넘게 사용한 후에는 최소 3개월 동안 생백신 접종이 적합하지 않으며, 이는 1993/1994년 ACIP 판과 같음.",
+  "now": "현행 미국 질병통제예방센터(CDC)/예방접종자문위원회(Advisory Committee on Immunization Practices, ACIP) 권고: 고용량 전신 스테로이드를 14일 이상 사용한 경우 중단 후 최소 1개월이 지나 생바이러스 백신(live virus vaccine)을 접종함. 일부 리뷰 문헌(Liu 2013)은 여전히 3개월을 따름.",
+  "changed": "2002년 ACIP/AAFP 일반 권고부터 중단 후 3개월에서 1개월로 변경됨.",
+  "answer_impact.note": "D의 3개월은 현행 권고보다 보수적일 뿐임; 이 문제는 틀린 서술을 묻고 있으며 공식 정답 C(저용량으로도 항체 생성을 억제할 수 있음)는 영향을 받지 않음."
+ },
+ "107-02": {
+  "_src": "f227dfae6ec1",
+  "then": "민국 107년(2018년) 시험 A 'UV index는 15단계로 나뉘며 10단계 이상은 위험 범위'에 대해 공식 정답은 D(모두 해당)로, A를 옳은 것으로 본 것임. 이는 대만 환경보호서의 예전 분류와 대체로 일치함: 2000–2003년의 익일 자외선지수 예보는 UVI 0~2 미량급, 3~4 저량급, 5~6 중량급, 7~9 과량급, 10~15 위험급으로 나누었음(총 5단계, 지수 범위는 15까지이며 10 이상이 위험급).",
+  "now": "세계보건기구(WHO) 2002년 Global Solar UV Index는 Low(1–2), Moderate(3–5), High(6–7), Very high(8–10), Extreme(11+)의 5단계로 나뉘며, Extreme은 11 이상으로 상한이 없음. 중앙기상서의 현행 분류는 WHO 규범을 따름: 0–2 저량급, 3–5 중량급, 6–7 고량급, 8–10 과량급, 11 이상 위험급; 지수 10은 과량급이며 위험급이 아님.",
+  "changed": "환경보호서의 2003년 12월 예보에는 여전히 예전 분류를 사용하였고, 늦어도 2007년 10월의 예보 페이지에서는 WHO와 같은 경계(0~2/3~5/6~7/8~10/11+)로 바뀌었음; 정확한 개정 연도는 공고를 찾지 못하였으며 두 시점 사이이고 모두 이 문제의 출제보다 이전임. WHO의 새 분류는 2002년에 발표됨.",
+  "answer_impact.note": "현행 분류에서는 A가 성립하지 않음; B, C는 교과서 근거가 있어 여전히 옳음. 이 문제는 단일 선택형이며 D(모두 해당)는 A가 틀려 성립하지 않고 B, C가 동시에 옳으므로, 현행 개념으로는 유일한 정답이 없음.",
+  "sources.1.title": "행정원 환경보호서 익일 자외선지수 예보(민국 92년 12월 9일 발표; Wayback Machine 보관본)",
+  "sources.2.title": "환경보호서 대기질 모니터링망 자외선지수 예보(2007년 10월; Wayback Machine 보관본)",
+  "sources.3.title": "중앙기상서 자외선 예보(자외선지수 분류는 WHO 관련 규범에 근거)"
+ },
+ "107-19": {
+  "_src": "3cf8728f7970",
+  "then": "민국 107년(2018년) 시험은 뎅기열(dengue) 진단에 도움이 되는 임상 소견 중 틀린 것을 물었고, 공식 정답은 B(②④)로 ② 백혈구 감소(leukopenia)와 ④ 손바닥과 발바닥에 분포하는 발진을 진단에 도움이 되지 않는 것으로 본 것임. 가능한 이유는 leukopenia가 검사 수치이지 '임상 소견'이 아니라는 점임; 반면 Fitzpatrick 9e는 leukopenia를 dengue의 지지적 검사 이상으로 기재함.",
+  "now": "세계보건기구(WHO) 2009년 dengue 지침의 권고 증례 분류(Figure 1.4)는 probable dengue의 조건으로 다음을 제시함: 유행 지역 거주 또는 방문, 발열, 그리고 다음 중 두 가지 이상——nausea/vomiting, rash, aches and pains, tourniquet test positive, leukopenia, any warning sign. 미국 질병통제예방센터(CDC) 2026년 증례 정의(발열 또는 오한이 있고 더 가능성 높은 다른 진단이 없어야 함)도 leukopenia(예: 총 백혈구 수 <5,000/mm³)와 rash를 임상 조건으로 제시함; 대만 질병관리서의 2015년 의료계 공문이 제시한 뎅기열 의심 증상에도 발진과 백혈구 감소가 포함됨. 손바닥·발바닥 발진에 대해서는 이 세 문서 모두 rash(발진)만 제시하고 부위는 규정하지 않았으며, Fitzpatrick은 dengue 발진이 손바닥과 발바닥을 자주 침범한다고 기술함; ④가 진단에 도움이 되지 않는지는 이들 자료로 확정할 수 없음.",
+  "changed": "WHO 2009년 새 지침(2009년 4월 출판)의 권고 분류에서 이미 leukopenia를 probable dengue의 조건으로 제시하였으며, 이는 이 문제의 출제보다 이전임.",
+  "answer_impact.note": "WHO 2009 등의 진단 조건에 따르면 ②는 진단에 도움이 되므로 B(②④)는 더 이상 성립하지 않음; ①③은 전형적인 소견임. ④도 진단에 도움이 된다면 네 항목이 모두 옳아 다섯 선택지가 모두 성립하지 않고, ④가 진단에 도움이 되지 않는다면 정답은 D(④)가 됨. ④는 현재 자료로 확정할 수 없으며 B가 성립하지 않는다는 것만 확정할 수 있음.",
+  "sources.2.title": "올해 뎅기열 중증 사망 사례가 발생함, 의사의 경각심을 높이고 뎅기열 증례 신고를 강화하며 적절한 임상 처치를 하도록 당부함(질병관리서 의료계 공문 제277호)"
+ },
+ "107-49": {
+  "_src": "6d84e3459d7c",
+  "then": "민국 107년(2018년) 시험 ③(공식 정답에 따라 옳은 것으로 간주): 혈중 calcidiol(25-hydroxyvitamin D)의 '현재 공인된 합리적 하한은 30 ng/mL'로, 이는 내분비학회(Endocrine Society)가 이전에 지지한 목표치임.",
+  "now": "2024년 내분비학회 임상 지침: 25(OH)D 30 ng/mL(75 nmol/L)의 목표치를 더 이상 지지하지 않으며, 특정 25(OH)D 농도로 비타민 D 충분, 부족, 결핍을 정의하지도 않음; 질병 예방에 필요한 최적 목표 농도를 규정할 명확한 근거가 없다고 보며, 일반 인구에서는 25(OH)D를 일상적으로 검사하지 않을 것을 권고하고, 1–18세, 75세 이상, 임신, 당뇨병 전단계 고위험군에게는 경험적 보충(empiric supplementation)을 권고함.",
+  "changed": "2024년 6월 Endocrine Society 질병 예방을 위한 비타민 D 지침부터.",
+  "answer_impact.note": "2024년 지침에 따르면 ③ '공인된 하한 30 ng/mL'은 성립하지 않아 E는 더 이상 옳지 않음; ①②④는 해설에 따라 여전히 성립하지만 선택지에 ①②④의 조합이 없어 이 문제는 정답이 없게 됨."
+ },
+ "109-15": {
+  "_src": "79baa479bc33",
+  "then": "민국 109년(2020년) 시험은 한센병(Hansen disease)의 권장 치료 약제를 물었고, 공식 정답은 C(dapsone, clofazimine, rifampicin)임. 시험이 근거로 한 Fitzpatrick 9e(ch159)에 실린 것은 예전의 세계보건기구(WHO) 다제 병합요법(multidrug therapy, MDT)으로, clofazimine은 다균형(multibacillary, MB)에만 쓰고 소균형(paucibacillary, PB)에는 dapsone에 rifampicin을 더해 6개월간 사용함.",
+  "now": "WHO 2018년 지침: 모든 한센병 환자에게 rifampicin, dapsone, clofazimine 3제를 사용할 수 있으며, PB는 6개월, MB는 12개월 치료함(조건부 권고, 근거 수준 낮음); 지침은 3제로 바꾼 이유를 3제 6개월의 임상 결과가 2제 6개월보다 우수하다는 근거가 있고 MB가 PB로 잘못 분류되는 영향을 줄일 수 있기 때문이라고 설명함. Rifampicin 내성인 경우 clarithromycin, minocycline 또는 quinolone 등 2차 약제 중 최소 두 가지에 clofazimine을 더하여 사용함.",
+  "changed": "2018년 10월 WHO 한센병 진단, 치료 및 예방 지침부터(이 문제의 출제보다 이전).",
+  "answer_impact.note": "바뀐 것은 PB에 clofazimine을 추가하는지와 치료 기간이며, ①②③은 새 방안과 옛 방안 모두에서 권장 약제임; doxycycline은 WHO의 1차 또는 2차 약제에 포함되지 않으므로 ④는 여전히 성립하지 않으며 정답 C는 변함없음."
+ },
+ "112-11": {
+  "_src": "b326fe5e2013",
+  "then": "민국 112년(2023년) 시험 D 선택지는 Fitzpatrick 9e ch19에 따라, UVA가 산화 유사 돌연변이(oxidation-like mutation)와 T→G 변화를 일으키며 이를 UVA 지문 돌연변이(UVA fingerprint)라 함.",
+  "now": "Brash 2015 메타분석은 UVC, UVB, UVA 및 모사 일광이 일으키는 돌연변이가 대체로 비슷하며, T→G는 햄스터 세포에서만 뚜렷하고, T→G로 UVA 기원을 판정하는 것은 신뢰할 만한 근거가 부족하다고 지적함. 생체 내 마우스 피부에서 UVA1이 유발하는 돌연변이는 이피리미딘(dipyrimidine) 위치의 C→T가 주를 이루며, 이는 산화 손상이 아니라 cyclobutane pyrimidine dimer(CPD)에서 비롯됨(Ikehata 2008).",
+  "changed": "2008년 Ikehata의 생체 내 마우스 연구에서 반증이 나왔고, 2015년 Brash 메타분석이 결론을 확정함.",
+  "answer_impact.note": "현행 개념에서는 D가 성립하지 않음; A–C도 해설에 따라 모두 틀리므로 이 문제는 정답이 없게 됨."
+ }
+}
