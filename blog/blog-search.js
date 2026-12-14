@@ -32,7 +32,7 @@
   var EXAM = null;
   var examLoading = null;
   var lastSearch = null;
-  var lastPainted = null;
+  var lastPainted = null, lastMatches = [];
   var EXAM_BY_URL = {};
 
   function escapeHtml(value) {
@@ -263,9 +263,16 @@
     else if (!matches.length) html = '<div id="dn-cmdk-empty">' + (ko ? '일치하는 내용이 없습니다' : (S.isEn ? 'No matching content found' : '找不到符合的內容')) + '</div>';
     S.results.innerHTML = html;
     // Repainting the same query (Pagefind arriving, exam index loaded) keeps
-    // the row picked with the arrow keys.
-    S.set(matches, q === lastPainted);
+    // the row picked with the arrow keys. A row that now carries its Korean
+    // page's URL is still the same page: the shared runtime matches the
+    // selection by URL, so the rows it holds take the new URL first.
+    var keep = q === lastPainted;
+    if (keep) lastMatches.forEach(function (old) {
+      matches.forEach(function (m) { if (m.url !== old.url && pageKey(m.url) === pageKey(old.url)) old.url = m.url; });
+    });
+    S.set(matches, keep);
     lastPainted = q;
+    lastMatches = matches;
   }
 
   function injectStyle() {

@@ -158,3 +158,27 @@ test('a published Korean page and its catalog entry are one result (D-29)', asyn
   assert.match(x.S.results.innerHTML, /href="\/ko\/blog\/nhi-derm-drugs"/);
   assert.ok(urls.includes('/ko/exam/fitz-28'), 'Korean exam pages stay their own result: ' + JSON.stringify(urls));
 });
+
+test('a selected article keeps its selection when Pagefind gives it the Korean URL (D-29)', async () => {
+  let release;
+  const slow = { search: () => new Promise(r => { release = r; }) };
+  const x = setup({ exam: [], index: [
+    { title: '健保 A', url: '/blog/a', search: 'nhi a', meta: '' },
+    { title: '健保 B', url: '/blog/nhi-derm-drugs', search: 'nhi b', meta: '' }], pagefind: slow });
+  // The shared runtime's selection keeping (blog-shared.js SEARCH.set).
+  let current = [], active = 0;
+  x.S.set = (m, keep) => {
+    const url = keep && current[active] && current[active].url;
+    current = m; active = 0;
+    m.forEach((r, i) => { if (url && r.url === url) active = i; });
+  };
+  x.run('nhi');
+  for (let i = 0; i < 4; i += 1) await tick();
+  active = current.findIndex(m => m.url === '/blog/nhi-derm-drugs');
+  assert.ok(active > 0, JSON.stringify(current));
+  release({ results: [
+    { id: 'r0', data: async () => ({ url: '/ko/blog/zz.html', meta: { title: 'NHI zz' }, excerpt: 'NHI', rank: 12, sub_results: [] }) },
+    { id: 'r1', data: async () => ({ url: '/ko/blog/nhi-derm-drugs.html', meta: { title: '건강보험' }, excerpt: 'NHI', rank: 1, sub_results: [] }) }] });
+  for (let i = 0; i < 10; i += 1) await tick();
+  assert.equal(current[active].url, '/ko/blog/nhi-derm-drugs', JSON.stringify(current.map(m => m.url)) + ' active=' + active);
+});
