@@ -31,6 +31,7 @@ FIXED = {
     ".well-known/ai.txt": 4, "ai/summary.json": 4, "ai/faq.json": 4, "ai/service.json": 4,
     "robots.txt": 5, "admin/exam-preview.css": 0,
     "assets/hans/hans.bundle.js": 8, "assets/hans/hans.LICENSE.txt": 8,
+    "assets/ko/ko-runtime.js": 9,
 }
 # (name, generator and its tracked sources)
 GROUPS = (
@@ -46,6 +47,9 @@ GROUPS = (
                        "(also _gen_hans_pages.py --check)"),
     ("zh-Hans converter bundle", "_build_hans.mjs from _hans_runtime.mjs, _hans_core.mjs, "
                                  "data/zh-hans/terms.json and lockfile-pinned opencc-js (also _build_hans.mjs --check)"),
+    ("Korean site pages", "_gen_ko_pages.py from the same-name zh-Hant page and data/ko/site/*.json; "
+                          "ko-runtime.js from _ko_runtime.js and data/ko/site/runtime.json "
+                          "(also _gen_ko_pages.py --check)"),
 )
 
 
@@ -85,6 +89,9 @@ def group_of(path: str, tree: Tree) -> int | None:
     # _gen_hans_pages.py writes every zh-hans/ page and deletes any other one there.
     if parts[0] == "zh-hans" and path.endswith(".html"):
         return 7
+    # _gen_ko_pages.py writes every ko/ page outside ko/exam/ and deletes any other one there.
+    if parts[0] == "ko" and parts[1:2] != ["exam"] and path.endswith(".html"):
+        return 9
     if len(parts) == 2 and parts[0] == "blog" and path.endswith(".min.js") \
             and path[len("blog/"):-len(".min.js")] in tree.bundles:
         return 6

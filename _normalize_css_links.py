@@ -14,7 +14,7 @@ from _regen_fixed_points import FixedPoints
 
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-ASSET_VERSION = "202612150100"
+ASSET_VERSION = "202612151200"
 
 
 def normalize_text_color_utilities(src: str) -> str:

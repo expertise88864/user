@@ -19,10 +19,10 @@ function serve(context, root) {
     if ((url.origin !== ORIGIN && url.origin !== LOCAL) || request.method() !== 'GET') return route.abort();
     let name = decodeURIComponent(url.pathname).slice(1);
     if (!name) name = 'index.html';
-    else if (['zh-hans', 'blog', 'zh-hans/blog', 'exam', 'en', 'en/blog', 'en/exam', 'ko/exam'].includes(name)) name += '/index.html';
+    else if (['zh-hans', 'blog', 'zh-hans/blog', 'exam', 'en', 'en/blog', 'en/exam', 'ko', 'ko/blog', 'ko/exam'].includes(name)) name += '/index.html';
     else if (!path.extname(name)) name += '.html';
     if (name.includes('\\') || name.split('/').some(part => part.startsWith('.')) ||
-        !/^(?:zh-hans\/|blog\/|exam\/|en\/|ko\/exam\/|assets\/|data\/|(?:index|support|about|glossary)\.html$)/.test(name) ||
+        !/^(?:zh-hans\/|blog\/|exam\/|en\/|ko\/|assets\/|data\/|(?:index|support|about|glossary)\.html$)/.test(name) ||
         name === 'assets/inline/analytics-loader.js') return route.abort();
     const file = path.resolve(root, name);
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
@@ -530,7 +530,8 @@ module.exports = async function checkHansChoice(browser) {
   });
 
   // 14. Korean pages relabel the search dialog and the mobile toolbar that
-  //     blog-shared.js builds in zh/en; the toolbar leads to the Korean hub.
+  //     blog-shared.js builds in zh/en; the toolbar leads to the Korean exam
+  //     hub and to the Korean home and About pages (D-29).
   await withContext(browser, { viewport: { width: 390, height: 800 } }, null, async page => {
     await page.goto(ORIGIN + '/ko/exam/fitz-28', { waitUntil: 'load' });
     await langReady(page);
@@ -542,7 +543,7 @@ module.exports = async function checkHansChoice(browser) {
     assert.equal(await bar.getAttribute('aria-label'), '빠른 메뉴');
     assert.deepEqual(await bar.locator('a').evaluateAll(links => links.map(a =>
       [a.getAttribute('href'), a.getAttribute('aria-label'), a.textContent.trim()])),
-    [['/', '홈', '홈'], ['/ko/exam', '전문의 시험', '전문의 시험'], ['/about', '소개', '소개']]);
+    [['/ko', '홈', '홈'], ['/ko/exam', '전문의 시험', '전문의 시험'], ['/ko/about', '소개', '소개']]);
     await page.evaluate(() => { window.DN.initCmdK(); window.DN.openSearch(); });
     const dialog = page.locator('#dn-cmdk-overlay');
     await page.waitForFunction(() => {
@@ -560,6 +561,33 @@ module.exports = async function checkHansChoice(browser) {
       return empty && empty.textContent === '일치하는 내용이 없습니다';
     });
     rows.push('Korean search dialog and toolbar');
+  });
+
+  // 15. A Korean site page (D-29): text the page scripts render after load
+  //     (reading tools, the generated cover) is Korean, and internal links
+  //     lead to the Korean pages that exist. A page's other text may still
+  //     show Chinese until a changed string is translated (D-29(2)), so only
+  //     these stable strings are checked.
+  await withContext(browser, { viewport: { width: 390, height: 800 } }, null, async page => {
+    await page.goto(ORIGIN + '/ko/blog/rosacea-myths', { waitUntil: 'load' });
+    await langReady(page);
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 600) {
+        window.scrollTo(0, y);
+        await new Promise(resolve => setTimeout(resolve, 50));
+      }
+    });
+    await page.waitForFunction(() => document.querySelector('[title^="\uae00\uaf34 \ud06c\uae30"]'));
+    const sizes = await page.locator('[title^="\uae00\uaf34 \ud06c\uae30"]').evaluateAll(buttons =>
+      buttons.map(b => [b.getAttribute('title'), b.getAttribute('aria-label')]));
+    assert.ok(sizes.length >= 4, JSON.stringify(sizes));
+    assert.ok(sizes.every(pair => !/[\u3400-\u9fff]/.test(pair.join(' '))), JSON.stringify(sizes));
+    const cover = await page.locator('svg text').allTextContents();
+    assert.ok(cover.some(text => text.startsWith('Dr. Yi-Jia Chen \u00b7 ')), cover.join(' | '));
+    const hrefs = await page.locator('header a[href^="/"]').evaluateAll(links => links.map(a => a.getAttribute('href')));
+    assert.ok(hrefs.includes('/ko/blog') && hrefs.includes('/ko/about') && hrefs.includes('/ko/exam'), hrefs.join(' '));
+    assert.equal(await page.locator('#langToggle').inputValue(), 'ko');
+    rows.push('Korean site page runtime text');
   });
 
   return { cases: rows.length, rows };

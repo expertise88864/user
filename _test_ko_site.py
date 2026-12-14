@@ -1,0 +1,217 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""Tests of the Korean site pages (DECISIONS D-29): _ko_site.py, _gen_ko_pages.py."""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import _gen_ko_pages as gen
+import _ko_site as ko
+
+
+def collect(src: str) -> list[tuple[str, str]]:
+    found: list[tuple[str, str]] = []
+
+    def fn(kind: str, text: str) -> str:
+        found.append((kind, text))
+        return text
+
+    out = ko.walk(src, fn)
+    assert out == src, 'an identity table must reproduce the page'
+    return found
+
+
+class UnitTests(unittest.TestCase):
+    def test_wrapper_is_peeled_and_siblings_split(self):
+        src = ('<nav><a href="/blog" class="x">衛教文章</a><a href="/about">關於我</a></nav>'
+               '<p><span class="chip">處方用藥</span> · <span class="tag">帶狀疱疹</span>'
+               '<time>2026-11-25</time></p>')
+        self.assertEqual(collect(src), [('html', '衛教文章'), ('html', '關於我'),
+                                        ('html', '處方用藥'), ('html', '帶狀疱疹')])
+
+    def test_sentence_with_inline_markup_is_one_unit(self):
+        src = '<p>主要影響<strong>臉部中央</strong>，約佔成人 5%<span class="cite">(Hampton 2021)</span>。</p>'
+        self.assertEqual(collect(src), [('html', src[3:-4])])
+
+    def test_attributes_json_and_css(self):
+        src = ('<head><title>關於我</title><meta name="description" content="個人簡介" />'
+               '<script type="application/ld+json">{"name":"首頁","url":"https://x/a"}</script>'
+               "<style>#a::after{content:'搜尋'}</style></head>"
+               '<img alt="照片" src="/a.png"><script>var a="不翻";</script>')
+        self.assertEqual(collect(src), [('html', '關於我'), ('attr', '個人簡介'), ('json', '首頁'),
+                                        ('css', '搜尋'), ('attr', '照片')])
+
+    def test_physician_jsonld_name_stays(self):
+        page = ('<script type="application/ld+json">{"author":{"@id":"https://chendermatologist.com/about#physician",'
+                '"name":"陳翊嘉 醫師"},"headline":"玫瑰斑"}</script>')
+        self.assertEqual([(k, t) for k, t in ko.units(page)], [('json', '玫瑰斑')])
+
+    def test_quoted_markup_inside_attribute_does_not_split_a_tag(self):
+        src = '<div class="a" data-x="甲<span class=\'b\'>乙</span>">內容</div>'
+        self.assertEqual(collect(src), [('html', '內容')])
+
+    def test_language_menu_keeps_language_names(self):
+        src = ('<select id="langToggle" class="lang-select" title="語言切換">'
+               '<option value="zh">中文</option><option value="en">EN</option></select>')
+        self.assertEqual(collect(src), [('attr', '語言切換')])
+
+    def test_unbalanced_run_translates_text_nodes(self):
+        src = '<div>前文<b>粗體</div><div>後文</b>結尾</div>'
+        self.assertEqual([t for _, t in collect(src)], ['前文', '粗體', '後文', '結尾'])
+
+    def test_prepare_drops_english_prose_and_language_pairs(self):
+        src = ('<div id="proseZh"><p data-zh="中" data-en="En">中</p></div>'
+               '<div id="proseEn"><div><p>English</p></div></div>'
+               '<button data-zh-aria-label="回到頂端" data-en-aria-label="Back to top">x</button>'
+               '<script>var s = \'data-zh="保留"\';</script>')
+        out = ko.prepare(src)
+        self.assertNotIn('proseEn', out)
+        self.assertNotIn('data-en', out)
+        self.assertNotIn(' data-zh=', out.split('<script>')[0])
+        self.assertIn('data-zh-aria-label="回到頂端"', out)
+        self.assertIn('data-zh="保留"', out)
+        # data-zh-* values are translated (the runtime copies them into the attribute).
+        self.assertIn(('attr', '回到頂端'), collect(out))
+
+
+class LookupTests(unittest.TestCase):
+    def test_page_table_then_common_then_chrome_then_names(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'data/ko/site').mkdir(parents=True)
+            (root / 'data/ko/site/about.json').write_text(json.dumps({'經歷': '경력'}), encoding='utf-8')
+            (root / 'data/ko/site/common.json').write_text(json.dumps({'經歷': 'X', '結語': '맺음말'}),
+                                                           encoding='utf-8')
+            lookup = ko.Lookup('/about', root)
+            self.assertEqual(lookup('html', '經歷'), '경력')
+            self.assertEqual(lookup('html', '結語'), '맺음말')
+            self.assertEqual(lookup('attr', '搜尋'), '검색')  # _ko_ui.UI
+            self.assertEqual(lookup('json', '陳翊嘉醫師'), 'Dr. Yi-Jia Chen')
+            self.assertEqual(lookup('html', '未翻'), '未翻')
+            self.assertEqual(lookup.missing, ['未翻'])
+
+
+class MergeChecks(unittest.TestCase):
+    def problems(self, zh: str, ko_text: str, kinds=('html',)) -> list[str]:
+        return ko.unit_problems('k', zh, ko_text, set(kinds))
+
+    def test_good_unit_passes(self):
+        self.assertEqual(self.problems('約佔成人 <strong>5%</strong>', '성인의 약 <strong>5%</strong>'), [])
+
+    def test_markup_numbers_latin_and_han(self):
+        self.assertTrue(any('markup' in p for p in self.problems('<b>甲</b>乙', '갑을')))
+        self.assertTrue(any('numbers lost' in p for p in self.problems('約 5%', '약 %')))
+        self.assertTrue(any('Latin' in p for p in self.problems('用 adalimumab', '아달리무맙 사용')))
+        self.assertTrue(any('Han' in p for p in self.problems('甲乙', '갑乙')))
+
+    def test_attribute_and_html_safety(self):
+        self.assertTrue(any('attribute' in p for p in self.problems('標題', '"제목"', ('attr',))))
+        self.assertTrue(any('bare' in p for p in self.problems('甲', '갑 < 을')))
+        self.assertEqual(self.problems('甲', '갑 &lt; 을'), [])
+
+    def test_name_only_unit_needs_no_hangul(self):
+        self.assertEqual(self.problems('Dupilumab（杜避炎）', 'Dupilumab'), [])
+        self.assertTrue(self.problems('杜避炎', 'Dupilumab'))
+
+
+class GeneratorTests(unittest.TestCase):
+    PAGE = ('<!doctype html><html lang="zh-Hant-TW"><head>'
+            '<link rel="canonical" href="https://chendermatologist.com/blog/a" />'
+            '<meta property="og:url" content="https://chendermatologist.com/blog/a" />'
+            '<meta property="og:locale" content="zh_TW" />'
+            '<meta property="og:locale:alternate" content="en_US" />'
+            '<script type="application/ld+json">{"inLanguage":"zh-Hant-TW",'
+            '"url":"https://chendermatologist.com/blog/a","author":{"@id":"https://chendermatologist.com/about#physician"},'
+            '"isPartOf":"https://chendermatologist.com/blog/b"}</script>'
+            '<script defer src="/x.js"></script></head><body>'
+            '<a href="/blog/a#faq">a</a><a href="/blog/b">b</a><a href="/exam/fitz-1">e</a>'
+            '<a href="https://example.com/">x</a><p lang="zh-Hant">中</p></body></html>')
+
+    def test_finish_page(self):
+        published = frozenset({'/blog/a', '/about'})
+        with mock.patch.object(gen, 'has_ko_page', lambda r: ko.clean_route(r) in published):
+            out = gen.finish_page(self.PAGE, '/blog/a')
+        self.assertIn('<html lang="ko">', out)
+        self.assertIn('<link rel="canonical" href="https://chendermatologist.com/ko/blog/a" />', out)
+        self.assertIn('content="https://chendermatologist.com/ko/blog/a"', out)
+        self.assertIn('og:locale" content="ko_KR"', out)
+        self.assertIn('og:locale:alternate" content="zh_TW"', out)
+        self.assertIn('"inLanguage":"ko"', out)
+        self.assertIn('"url":"https://chendermatologist.com/ko/blog/a"', out)
+        self.assertIn('https://chendermatologist.com/about#physician', out)  # shared entity
+        self.assertIn('"isPartOf":"https://chendermatologist.com/blog/b"', out)  # not published
+        self.assertIn('href="/ko/blog/a#faq"', out)
+        self.assertIn('href="/blog/b"', out)
+        self.assertIn('href="/ko/exam/fitz-1"', out)
+        self.assertIn('lang="ko">中', out)
+
+    def test_punctuation_and_build_notes(self):
+        out = gen.normalize_text('<!-- build 拔 CDN --><!-- keep --><p>(a)（Differin）、PA+++：<b>x</b>。</p>'
+                                 '<script>var a = "、";</script><img alt="（甲）">')
+        self.assertEqual(out, '<!-- keep --><p>(a)(Differin), PA+++: <b>x</b>.</p>'
+                              '<script>var a = "、";</script><img alt="（甲）">')
+
+    def test_runtime_script_first_and_versioned(self):
+        out = gen.add_runtime_script(self.PAGE, gen.runtime_tag('x'))
+        self.assertLess(out.index('ko-runtime.js?v='), out.index('/x.js'))
+
+    def test_runtime_data_is_script_safe(self):
+        with mock.patch.object(gen, 'runtime_table', lambda root: {'甲': '</script> '}), \
+                mock.patch.object(gen, 'published_routes', lambda root: frozenset({'/'})):
+            script = gen.runtime_script()
+        self.assertNotIn('</script>', script)
+        self.assertIn('<\\/script>', script)
+        self.assertNotIn(' ', script)
+        self.assertIn('"p":["/"]', script)
+
+
+class RuntimeTests(unittest.TestCase):
+    def test_strings_from_markup_and_attribute_edges(self):
+        js = ("var a = '<a class=\"x\">查看完整 ' + n + ' 使用指南 →</a>';\n"
+              "var b = '\" data-kind=\"W\" aria-label=\"第 ' + i + ' 天風團 / Day ' + i;\n"
+              "var c = '<input placeholder=\"搜尋文章\" />';\n"
+              "var d = '輕度(PASI &lt; 5) — 通常以<strong>外用</strong>';\n"
+              "var e = '陳翊嘉醫師 · ';\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'x.js').write_text(js, encoding='utf-8')
+            with mock.patch.object(ko, 'RUNTIME_SOURCES', ('x.js',)):
+                found = ko.runtime_strings(root)
+        self.assertEqual(found, ['查看完整', '使用指南 →', '第', '天風團 / Day', '搜尋文章',
+                                 '輕度(PASI < 5) — 通常以', '外用'])
+
+    @unittest.skipUnless(shutil.which('node'), 'node is not installed')
+    def test_engine_joins_entries_and_keeps_partial_text(self):
+        table = {'字型大小': '글꼴 크기', '小': '작게', '第': '제', '天風團 / Day': '일 팽진 / Day',
+                 '篇文章': '개의 글', '陳翊嘉醫師': 'Dr. Yi-Jia Chen', '皮膚科迷思破解': '피부과 속설',
+                 '皮膚科常用藥物健保規範完整整理': '피부과 상용 약물 건강보험 규정 총정리'}
+        cases = ['字型大小 小', '第 3 天風團 / Day 3 wheals', '5 篇文章', '陳翊嘉醫師 · 皮膚科迷思破解',
+                 '皮膚科常用藥物健保規範完整整⋯', '共 5 篇文章', '。', 'abc', 'SPF 30-50、PA+++']
+        source = Path(gen.RUNTIME_SOURCE).read_text(encoding='utf-8')
+        body = source[source.index('  function has('):source.index('  // The Korean path')]
+        script = ('var T = %s, CJK = /[\u3400-\u9fff]/;\n%s\n'
+                  'console.log(JSON.stringify(%s.map(translate)));'
+                  % (json.dumps(table, ensure_ascii=False), body, json.dumps(cases, ensure_ascii=False)))
+        out = subprocess.run(['node', '-e', script], capture_output=True, text=True, encoding='utf-8', check=True)
+        self.assertEqual(json.loads(out.stdout), [
+            '글꼴 크기 작게', '제 3일 팽진 / Day 3 wheals', '5개의 글', 'Dr. Yi-Jia Chen · 피부과 속설',
+            '피부과 상용 약물 건강보험 규정⋯', None, '.', None, 'SPF 30-50, PA+++'])
+
+
+class SiteTests(unittest.TestCase):
+    def test_published_pages_are_complete_or_reported(self):
+        # Every published page exists as a source page; the manifest is sorted.
+        manifest = json.loads(ko.MANIFEST.read_text(encoding='utf-8'))['published']
+        self.assertEqual(manifest, sorted(manifest))
+        self.assertTrue(set(manifest) <= set(ko.source_pages()))
+
+
+if __name__ == '__main__':
+    unittest.main()

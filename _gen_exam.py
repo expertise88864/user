@@ -582,8 +582,8 @@ def page(shell, *, path, title, description, og_title, crumbs, jsonld_type, body
     crumb_items = home + crumbs
     if path == "/exam":
         crumb_items = home
-    # The Korean site has no home page yet: its Home crumb is the zh-Hant one.
-    crumb_items = [(name, ep(p) if p != "/" else T("/", "/en", "/")) for name, p in crumb_items]
+    # The Korean Home crumb is /ko once the Korean home page is published (D-29).
+    crumb_items = [(name, ep(p) if p != "/" else T("/", "/en", ko_site_link("/"))) for name, p in crumb_items]
     card_name, card_fields = card
     image = f"{OG_URL}{card_name}.png"
     if is_tr():
@@ -714,6 +714,27 @@ CHROME_EXAM_LINK = re.compile(r'href="(/exam(?:[/?#][^"]*)?)"')
 # Chinese that stays: data-zh/data-en values, HTML comments (build notes) and the
 # language menu's own name for Chinese.
 CHROME_KEEP = re.compile(r'\sdata-(?:zh|en)(?:-[a-z-]+)?="[^"]*"|<!--.*?-->|<option value="zh">中文</option>', re.S)
+
+
+def ko_site_link(path: str) -> str:
+    """The Korean site page for a zh path when it is published (D-29), else the path."""
+    from _ko_site import ko_route_if_published
+    return ko_route_if_published(path) or path
+
+
+KO_SITE_LINK = re.compile(r'(<a\b[^>]*?\bhref=")(/(?!exam(?:[/?#"]|$)|ko(?:[/?#"]|$)|en(?:[/?#"]|$)|zh-hans)[^"]*)(")')
+
+
+def ko_site_links(page: str) -> str:
+    """Links of a Korean exam page to the home page, About and articles lead to
+    their Korean pages once published (D-29); exam links are already Korean."""
+    def patch(m: re.Match) -> str:
+        href = m.group(2)
+        cut = min([i for i in (href.find("#"), href.find("?")) if i >= 0] or [len(href)])
+        target = ko_site_link(href[:cut])
+        return m.group(0) if target == href[:cut] else m.group(1) + target + href[cut:] + m.group(3)
+
+    return KO_SITE_LINK.sub(patch, page)
 
 
 def ko_chrome(part: str) -> str:
@@ -4671,6 +4692,8 @@ def main(argv: list[str] | None = None) -> int:
         LANG[0] = "ko"
         KO_MISSING.clear()
         ko_files = build(args.content_date)
+        ko_files = {name: ko_site_links(content) if name.endswith(".html") else content
+                    for name, content in ko_files.items()}
         ko_pending = pending_summary()
     finally:
         LANG[0] = "zh"

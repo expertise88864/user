@@ -88,6 +88,8 @@ data/exam/**(考試題庫/標註/    _gen_exam.py              ──►  exam/*
 繁中頁(上面全部正規化後)＋      _gen_hans_pages.py        ──►  zh-hans/**(簡體鏡像，D-24；建置後段才跑)
   data/zh-hans/terms.json      _build_hans.mjs           ──►  assets/hans/hans.bundle.js(考試區與動態文字的瀏覽器端轉換)
   (醫師核可的術語表)
+繁中頁＋data/ko/site/*.json     _gen_ko_pages.py          ──►  ko/**(考試區以外的韓文頁，D-29；只產生 pages.json 登記的頁)
+  (韓文譯文，_ko_site.py 收)                              ──►  assets/ko/ko-runtime.js(韓文頁的瀏覽器端文字，源頭 _ko_runtime.js)
 ```
 \* `llms.txt` 手維護,但其中的文章數/大小由 `_normalize_llms_counts.py` 自動校正。
 
@@ -106,6 +108,7 @@ zh 文章 HTML 同時是「源頭」也是「被管線就地改寫的對象」:�
 | zh 文章內文(段落/表格/FAQ 文字) | `python _run_quality.py build`(會重生 en/feeds/llms) | gate exit 0 |
 | DN.ARTICLES(新文章/改標題/日期) | `python _run_quality.py build` | `_check_articles.py`, gate |
 | `data/zh-hans/terms.json`（簡體術語表，需醫師核可）或 `assets/hans/*.mjs` | `python _run_quality.py build`（重生 zh-hans/** 與 hans.bundle.js） | `_gen_hans_pages.py --check`、`node _build_hans.mjs --check` |
+| `data/ko/site/*.json`（韓文譯文，用 `_ko_site.py merge` 收）、`_ko_runtime.js` | `python _run_quality.py build`（重生 ko/** 與 ko-runtime.js） | `_gen_ko_pages.py --check`、`_test_ko_site.py` |
 | 某個 `_normalize_*`/`_gen_*` 腳本 | `python _run_quality.py build`(跑兩次確認冪等) | 第二次 git diff 為空 |
 | `_normalize_robots.py` 的 UA 清單 | `python _normalize_robots.py` + **同步三檔**(見下) | `_check_robots.py` |
 | `vercel.json`(redirect/header) | 不用 regen | `_check_deployment.py` + codex review |

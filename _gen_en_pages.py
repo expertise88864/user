@@ -884,7 +884,11 @@ def hreflang_cluster(zh_canonical_path: str, en_canonical_path: str | None, *,
     ]
     if en_canonical_path:
         links.append(f'<link rel="alternate" hreflang="en" href="{DOMAIN}{en_canonical_path}" />')
-    # The Korean version (D-28), when the caller passes its path (so far only /ko/exam/**).
+    # The Korean version: /ko/exam/** when the exam generator passes its path
+    # (D-28), otherwise a published Korean site page (D-29, _ko_site.py).
+    if ko_canonical_path is None:
+        from _ko_site import ko_route_if_published
+        ko_canonical_path = ko_route_if_published(zh_canonical_path)
     if ko_canonical_path:
         links.append(f'<link rel="alternate" hreflang="ko" href="{DOMAIN}{ko_canonical_path}" />')
     if has_hans_mirror(zh_canonical_path):

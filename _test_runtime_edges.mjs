@@ -206,6 +206,18 @@ test('patient search ranks title matches before descriptions and keeps drafts pr
   assert.equal(results.some(a=>a.slug==='draft'),false);
 });
 
+test('patient search on Korean pages also matches the Korean titles shown', () => {
+  const korean = {'杜避炎要打多久？停藥、減量與維持治療':'두필루맙은 얼마나 오래 맞아야 할까요?','口周皮膚炎':'구주위 피부염'};
+  hubContext.window.DN.koText = value => korean[value] || null;
+  try {
+    assert.equal(searchCatalog(searchFixtures,'두필루맙',{})[0]?.slug,'dupilumab-long-term-maintenance');
+    assert.equal(searchCatalog(searchFixtures,'구주위',{})[0]?.slug,'perioral-dermatitis-guide');
+    assert.equal(searchCatalog(searchFixtures,'杜避炎 打多久',{})[0]?.slug,'dupilumab-long-term-maintenance');
+  } finally {
+    delete hubContext.window.DN.koText;
+  }
+});
+
 test('optional font CSS preserves cached and later loads after content paints', () => {
   const listeners = new Map();
   const frames = [];

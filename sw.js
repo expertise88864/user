@@ -1,8 +1,8 @@
 /* ChenDermatologist service worker — offline-first for static, network-first for HTML
  * v4: + new articles, offline.html, LRU runtime cache, fetch retry, broken cache cleanup
  */
-const CACHE = 'cd-v291';
-const RUNTIME = 'cd-runtime-v289';
+const CACHE = 'cd-v292';
+const RUNTIME = 'cd-runtime-v290';
 // 2026-05-17 — bumped 60 → 150 after deep audit showed 48 articles × ≥3
 // lazy bundles each + cache-bust HTMLs were thrashing the previous cap.
 // Popular articles getting evicted after ~5 navigations caused repeat-
@@ -300,6 +300,8 @@ self.addEventListener('message', (e) => {
           p.startsWith('/en/') ||
           p.startsWith('/zh-hans/') ||
           p === '/zh-hans' ||
+          p.startsWith('/ko/') ||
+          p === '/ko' ||
           p.startsWith('/assets/') ||
           p === '/offline' ||
           p === '/manifest.json' ||

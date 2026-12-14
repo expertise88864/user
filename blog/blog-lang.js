@@ -40,7 +40,7 @@
       var path = url.pathname;
       if (DN.isLocalStaticHost && DN.isLocalStaticHost() && path !== '/' && !/\.html$/.test(path)) {
         // Directory indexes (/zh-hans, /en/blog, /blog ...) are index.html files.
-        path = /^(?:\/(?:zh-hans|en))?(?:\/blog)?$|^(?:\/(?:en|ko))?\/exam$/.test(path) ? path + '/index.html' : path + '.html';
+        path = /^(?:\/(?:zh-hans|en|ko))?(?:\/blog)?$|^(?:\/(?:en|ko))?\/exam$/.test(path) ? path + '/index.html' : path + '.html';
       }
       return path;
     } catch (e) { return null; }
@@ -431,6 +431,9 @@
         label = '전문의 시험';
       } else {
         label = span && KO_UI[span.textContent];
+        // Home and About lead to the Korean pages (D-29).
+        var href = a.getAttribute('href');
+        if (href === '/' || href === '/about') a.setAttribute('href', href === '/' ? '/ko' : '/ko/about');
       }
       if (!label) return;
       a.setAttribute('aria-label', label);

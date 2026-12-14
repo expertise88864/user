@@ -214,6 +214,8 @@ REGEN_STEPS: list[list[str]] = [
     # zh-Hans mirror (DECISIONS D-24) from the finished zh-Hant pages, so it
     # inherits every normalization above; before search, Pagefind, minify, CSP.
     [PY, "_gen_hans_pages.py"],
+    # Korean site pages (D-29): published pages of data/ko/site/pages.json.
+    [PY, "_gen_ko_pages.py"],
     # Board-exam section, final pass: exam/** copies the notes.html shell, so
     # it must run after every step above that edits notes.html (e.g. the
     # ASSET_VERSION ?v= rewrite) or a version bump needs two builds to settle.
@@ -281,6 +283,8 @@ CHECK_STEPS: list[list[str]] = [
     ["node", "_build_editor.mjs", "--check"],
     ["node", "_build_hans.mjs", "--check"],
     [PY, "_gen_hans_pages.py", "--check"],
+    [PY, "_gen_ko_pages.py", "--check"],
+    [PY, "-m", "unittest", "_test_ko_site"],
     ["node", "--test", "_test_hans_core.mjs"],
     [PY, "-m", "unittest", "_test_hans_pages"],
     ["node", "--test", "_test_word_editor_source.mjs"],

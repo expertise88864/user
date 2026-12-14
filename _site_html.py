@@ -9,9 +9,10 @@ from pathlib import Path
 
 SOURCE_ROOTS = ((), ('blog',), ('admin',), ('exam',))
 ENGLISH_ROOTS = (('en',), ('en', 'blog'), ('en', 'exam'))
-# Generated Korean section (DECISIONS D-28, _gen_exam.py); with the translated
-# trees, it is included whenever the English mirror is.
-KOREAN_ROOTS = (('ko', 'exam'),)
+# Generated Korean pages: the exam section (DECISIONS D-28, _gen_exam.py) and
+# the site pages (D-29, _gen_ko_pages.py); with the translated trees, they are
+# included whenever the English mirror is.
+KOREAN_ROOTS = (('ko',), ('ko', 'blog'), ('ko', 'exam'))
 # Generated zh-Hans mirror (DECISIONS D-24, _gen_hans_pages.py).
 HANS_ROOTS = (('zh-hans',), ('zh-hans', 'blog'))
 

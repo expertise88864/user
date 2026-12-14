@@ -22,14 +22,19 @@
     var terms = normalized.split(/[\s,，、;；]+/).filter(Boolean);
     var compact = normalized.replace(/\s+/g, '');
     if (!terms.length) return articles.filter(function (a) { return !a.unpublished; });
-    // zh-Hans pages show the catalog converted (乾癬 -> 银屑病); match the
-    // reader's Simplified query against the converted fields as well.
+    // zh-Hans pages show the catalog converted (乾癬 -> 银屑病) and Korean
+    // pages translated (ko-runtime.js, D-29); match the reader's query against
+    // the shown fields as well.
     var hans = DN.isHans && DN.isHans() && window.DNHans;
-    function withHans(value) { return hans ? value + ' ' + hans.convert(value) : value; }
+    var ko = !hans && typeof DN.koText === 'function' && DN.koText;
+    function withHans(value) {
+      var shown = value && (hans ? hans.convert(value) : ko ? ko(value) : null);
+      return shown ? value + ' ' + shown : value;
+    }
     return articles.filter(function (a) { return !a.unpublished; }).map(function (a, i) {
-      var title = DN.normalizeSearchText(withHans(a.title + ' ' + (a.title_en || '')));
+      var title = DN.normalizeSearchText(withHans(a.title) + ' ' + (a.title_en || ''));
       var desc = (descriptions || {})[a.slug] || {};
-      var text = DN.normalizeSearchText([title, withHans([a.tag, desc.desc].filter(Boolean).join(' ')), a.tag_en, a.slug, desc.desc_en].filter(Boolean).join(' '));
+      var text = DN.normalizeSearchText([title, withHans(a.tag), withHans(desc.desc), a.tag_en, a.slug, desc.desc_en].filter(Boolean).join(' '));
       var tight = text.replace(/\s+/g, '');
       var match = terms.every(function (term) { return tight.includes(term); });
       return {article:a, index:i, score:match ? (title.replace(/\s+/g, '').includes(compact) ? 3 : terms.every(function (term) { return title.includes(term); }) ? 2 : 1) : 0};
