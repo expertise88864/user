@@ -40,7 +40,7 @@
       var path = url.pathname;
       if (DN.isLocalStaticHost && DN.isLocalStaticHost() && path !== '/' && !/\.html$/.test(path)) {
         // Directory indexes (/zh-hans, /en/blog, /blog ...) are index.html files.
-        path = /^(?:\/(?:zh-hans|en))?(?:\/blog)?$/.test(path) ? path + '/index.html' : path + '.html';
+        path = /^(?:\/(?:zh-hans|en))?(?:\/blog)?$|^(?:\/(?:en|ko))?\/exam$/.test(path) ? path + '/index.html' : path + '.html';
       }
       return path;
     } catch (e) { return null; }
@@ -371,7 +371,94 @@
     syncSelect();
   };
 
+  // Korean labels for the search dialog and the mobile toolbar (D-28).
+  // blog-shared.js builds both in zh/en only to stay within its 75KB budget;
+  // this bundle loads on every page, so Korean pages relabel them here,
+  // whichever of the two scripts runs first.
+  var KO_UI = {
+    '搜尋': '검색', '移動': '이동', '開啟': '열기', '關閉': '닫기',
+    '搜尋中…': '검색 중…', '找不到符合的內容': '일치하는 내용이 없습니다',
+    '首頁': '홈', '關於我': '소개', '快速操作工具列': '빠른 메뉴'
+  };
+  var KO_EXAM_ICON = '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>';
+  // Korean text for an element; dropping data-zh/data-en keeps a later
+  // zh/en text pass from writing Chinese back.
+  function koLabel(el, text) {
+    if (!el || !text) return;
+    el.textContent = text;
+    el.removeAttribute('data-zh');
+    el.removeAttribute('data-en');
+  }
+  function koSearch() {
+    var dialog = document.getElementById('dn-cmdk-overlay');
+    if (!dialog || dialog.getAttribute('data-ko')) return;
+    dialog.setAttribute('data-ko', '1');
+    dialog.setAttribute('aria-label', '검색');
+    var input = dialog.querySelector('#dn-cmdk-input');
+    if (input) {
+      input.setAttribute('aria-label', '검색');
+      input.setAttribute('placeholder', '글 · 주제 · 계산기 검색… (Esc로 닫기)');
+      input.removeAttribute('data-zh-placeholder');
+      input.removeAttribute('data-en-placeholder');
+    }
+    [].forEach.call(dialog.querySelectorAll('#dn-cmdk-foot span[data-zh], #dn-cmdk-close'), function (el) {
+      koLabel(el, KO_UI[el.textContent]);
+    });
+    // Loading and no-result messages the shared runtime writes in Chinese.
+    var results = dialog.querySelector('#dn-cmdk-results');
+    function relabelEmpty() {
+      var empty = results.querySelector('#dn-cmdk-empty');
+      if (empty) koLabel(empty, KO_UI[empty.textContent]);
+    }
+    if (results && window.MutationObserver) {
+      new MutationObserver(relabelEmpty).observe(results, { childList: true });
+      relabelEmpty();
+    }
+  }
+  function koToolbar() {
+    var bar = document.getElementById('dn-sticky-cta');
+    if (!bar || bar.getAttribute('data-ko')) return;
+    bar.setAttribute('data-ko', '1');
+    bar.setAttribute('aria-label', KO_UI['快速操作工具列']);
+    [].forEach.call(bar.querySelectorAll('a'), function (a) {
+      var span = a.querySelector('span'), label;
+      if (a.getAttribute('data-cta') === 'latest' || a.getAttribute('data-cta') === 'exam') {
+        // No Korean article list: the middle entry leads to the Korean exam hub.
+        a.setAttribute('href', '/ko/exam');
+        a.setAttribute('data-cta', 'exam');
+        var icon = a.querySelector('svg');
+        if (icon) icon.innerHTML = KO_EXAM_ICON;
+        label = '전문의 시험';
+      } else {
+        label = span && KO_UI[span.textContent];
+      }
+      if (!label) return;
+      a.setAttribute('aria-label', label);
+      koLabel(span, label);
+    });
+  }
+  // Runs fn after DN[name] each time it is called (both builders are idempotent).
+  function after(name, fn) {
+    var original = DN[name];
+    if (typeof original !== 'function' || original.dnKo) return;
+    var wrapped = function () {
+      var result = original.apply(this, arguments);
+      fn();
+      return result;
+    };
+    wrapped.dnKo = true;
+    DN[name] = wrapped;
+  }
+  DN.initKoUI = function () {
+    if (DN.detectLang() !== 'ko') return;
+    after('initCmdK', koSearch);
+    after('addStickyCTA', koToolbar);
+    koSearch();
+    koToolbar();
+  };
+
   DN.langInit = function () {
+    DN.initKoUI();
     DN.enhanceLangSelect();
     // A reader who chose 简体 sees pages without a mirror converted in place.
     if (DN.getLangChoice() === 'hans' && !DN.isHansMirror() && DN.detectLang() === 'zh' &&

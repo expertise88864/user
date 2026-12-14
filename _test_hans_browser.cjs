@@ -19,10 +19,10 @@ function serve(context, root) {
     if ((url.origin !== ORIGIN && url.origin !== LOCAL) || request.method() !== 'GET') return route.abort();
     let name = decodeURIComponent(url.pathname).slice(1);
     if (!name) name = 'index.html';
-    else if (['zh-hans', 'blog', 'zh-hans/blog', 'exam', 'en', 'en/blog', 'en/exam'].includes(name)) name += '/index.html';
+    else if (['zh-hans', 'blog', 'zh-hans/blog', 'exam', 'en', 'en/blog', 'en/exam', 'ko/exam'].includes(name)) name += '/index.html';
     else if (!path.extname(name)) name += '.html';
     if (name.includes('\\') || name.split('/').some(part => part.startsWith('.')) ||
-        !/^(?:zh-hans\/|blog\/|exam\/|en\/|assets\/|data\/|(?:index|support|about|glossary)\.html$)/.test(name) ||
+        !/^(?:zh-hans\/|blog\/|exam\/|en\/|ko\/exam\/|assets\/|data\/|(?:index|support|about|glossary)\.html$)/.test(name) ||
         name === 'assets/inline/analytics-loader.js') return route.abort();
     const file = path.resolve(root, name);
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
@@ -514,6 +514,52 @@ module.exports = async function checkHansChoice(browser) {
     await bar.locator('button').first().click();
     await page.waitForURL(u => u.pathname === '/en/exam');
     rows.push('exam suggestion English');
+  });
+
+  // 13. Korean exam section (D-28) on the local static server: the three exam
+  //     hubs are directory indexes there.
+  await withContext(browser, {}, null, async page => {
+    await page.goto(LOCAL + '/exam/index.html', { waitUntil: 'load' });
+    await langReady(page);
+    await page.locator('#langToggle').selectOption('ko');
+    await page.waitForURL(u => u.pathname === '/ko/exam/index.html');
+    await langReady(page);
+    await page.locator('#langToggle').selectOption('en');
+    await page.waitForURL(u => u.pathname === '/en/exam/index.html');
+    rows.push('local exam hub paths');
+  });
+
+  // 14. Korean pages relabel the search dialog and the mobile toolbar that
+  //     blog-shared.js builds in zh/en; the toolbar leads to the Korean hub.
+  await withContext(browser, { viewport: { width: 390, height: 800 } }, null, async page => {
+    await page.goto(ORIGIN + '/ko/exam/fitz-28', { waitUntil: 'load' });
+    await langReady(page);
+    await page.waitForFunction(() => {
+      const bar = document.getElementById('dn-sticky-cta');
+      return bar && bar.getAttribute('data-ko') === '1';
+    });
+    const bar = page.locator('#dn-sticky-cta');
+    assert.equal(await bar.getAttribute('aria-label'), '빠른 메뉴');
+    assert.deepEqual(await bar.locator('a').evaluateAll(links => links.map(a =>
+      [a.getAttribute('href'), a.getAttribute('aria-label'), a.textContent.trim()])),
+    [['/', '홈', '홈'], ['/ko/exam', '전문의 시험', '전문의 시험'], ['/about', '소개', '소개']]);
+    await page.evaluate(() => { window.DN.initCmdK(); window.DN.openSearch(); });
+    const dialog = page.locator('#dn-cmdk-overlay');
+    await page.waitForFunction(() => {
+      const el = document.getElementById('dn-cmdk-overlay');
+      return el && el.getAttribute('data-ko') === '1';
+    });
+    assert.equal(await dialog.getAttribute('aria-label'), '검색');
+    assert.equal(await page.locator('#dn-cmdk-input').getAttribute('aria-label'), '검색');
+    assert.match(await page.locator('#dn-cmdk-input').getAttribute('placeholder'), /검색/);
+    assert.deepEqual(await page.locator('#dn-cmdk-foot > span > span, #dn-cmdk-close')
+      .allTextContents(), ['이동', '열기', '닫기', '닫기']);
+    await page.locator('#dn-cmdk-input').fill('뷁뷁뷁뷁');
+    await page.waitForFunction(() => {
+      const empty = document.getElementById('dn-cmdk-empty');
+      return empty && empty.textContent === '일치하는 내용이 없습니다';
+    });
+    rows.push('Korean search dialog and toolbar');
   });
 
   return { cases: rows.length, rows };
