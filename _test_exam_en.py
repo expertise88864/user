@@ -305,7 +305,50 @@ class PagesTest(unittest.TestCase):
     def test_every_zh_page_has_an_english_page(self):
         zh = {p.name for p in (ROOT / "exam").glob("*.html")}
         self.assertEqual(zh, {p.name for p in EN.glob("*.html")})
-        self.assertTrue((EN / "concepts-index.json").exists())
+        for name in ("concepts-index.json", "search-index.json", "nav-search.json"):
+            self.assertTrue((EN / name).exists(), name)
+
+    def test_english_notes_search_indexes_what_the_english_pages_show(self):
+        # The hub notes search and the site search read en/exam/*.json: the sections of the
+        # English chapter pages, under their English headings. A section still pending
+        # translation shows the Chinese, so it is left out of the English index.
+        import hashlib
+        import html as html_lib
+        zh = json.loads((ROOT / "exam" / "search-index.json").read_text(encoding="utf-8"))
+        raw = (EN / "search-index.json").read_text(encoding="utf-8")
+        en = json.loads(raw)
+        self.assertEqual(en["chapters"].keys(), zh["chapters"].keys())
+        section = re.compile(r'<section class="ex-note" id="([a-z0-9-]+)"[^>]*>(.*?)</section>', re.S)
+
+        def text(fragment):
+            return re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", "", fragment))).strip()
+
+        shown, pending = {}, set()
+        for n in {e[0] for e in zh["entries"]}:
+            page = (EN / f"fitz-{n}.html").read_text(encoding="utf-8")
+            for sid, body in section.findall(page):
+                if "ex-en-pending" in body:
+                    pending.add((n, sid))
+                else:
+                    head = re.search(r"<h2[^>]*>(.*?)</h2>", body, re.S).group(1)
+                    shown[(n, sid)] = re.sub(r"^\s*\d+[.)、]\s*", "", text(head))
+        keys = [(e[0], e[1]) for e in zh["entries"]]
+        self.assertEqual([(e[0], e[1]) for e in en["entries"]], [k for k in keys if k not in pending])
+        for n, sid, heading, *_ in en["entries"]:
+            if sid:
+                self.assertEqual(heading, shown[(n, sid)], (n, sid))
+        version = hashlib.sha256(raw.encode("utf-8")).hexdigest()[:10]
+        self.assertIn(f'data-exam-search="/en/exam/search-index.json?v={version}"',
+                      (EN / "index.html").read_text(encoding="utf-8"))
+        nav = json.loads((EN / "nav-search.json").read_text(encoding="utf-8"))
+        zh_nav = json.loads((ROOT / "exam" / "nav-search.json").read_text(encoding="utf-8"))
+        self.assertEqual([r[0] for r in nav], [r[0] for r in zh_nav])
+        for n, title, heads, _names, local in nav:
+            self.assertEqual(title, en["chapters"][str(n)])
+            self.assertEqual(local, "")  # no Chinese chapter name beside the English title
+            for sid, head in heads:
+                if (n, sid) not in pending:
+                    self.assertEqual(re.sub(r"^\s*\d+[.)、]\s*", "", head), shown[(n, sid)], (n, sid))
 
     def test_english_pages_are_indexed_on_their_own(self):
         # D-26 (supersedes D-17): self canonical, and the zh and English pages

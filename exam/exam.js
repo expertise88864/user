@@ -2163,7 +2163,9 @@
     return s.toLowerCase().replace(/[\-\u2010-\u2015_\/\u00b7]/g, ' ').replace(/[\u2019']/g, '')
       .replace(/\s+/g, ' ').trim();
   }
-  var HAS_CJK = /[\u3400-\u9fff]/;
+  // Scripts written without spaces between words (Han, kana): any substring is a
+  // word-start match. Hangul is spaced and keeps the Latin word rules.
+  var HAS_CJK = /[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]/;
 
   function prepareIndex(raw) {
     var notes = {};
@@ -2293,7 +2295,8 @@
       close();
       if (!result) { status.textContent = ''; return; }
       if (!result.total) {
-        status.textContent = '找不到「' + result.query + '」。可以試試英文全名、縮寫或中文名稱。';
+        status.textContent = L('找不到「' + result.query + '」。可以試試英文全名、縮寫或中文名稱。',
+          'Nothing found for “' + result.query + '”. Try the full English name or an abbreviation.');
         return;
       }
       var shownGroups = result.groups.slice(0, SEARCH_GROUPS);
@@ -2314,15 +2317,16 @@
           opt.setAttribute('role', 'option');
           opt.setAttribute('aria-selected', 'false');
           opt.tabIndex = -1;
-          opt.href = '/exam/fitz-' + e.ch + (e.sid ? '#' + e.sid : '');
+          opt.href = EXAM_BASE + 'fitz-' + e.ch + (e.sid ? '#' + e.sid : '');
           opt.appendChild(el('span', 'ex-sr', chLabel + ' '));
           opt.appendChild(el('span', 'ex-s-sec', e.sid ? '› ' + e.title
-            : (index.notes[e.ch] ? '章節頁（重點整理與考題）' : '章節頁（尚無重點整理，可看考題）')));
+            : (index.notes[e.ch] ? L('章節頁（重點整理與考題）', 'Chapter page (notes and questions)')
+              : L('章節頁（尚無重點整理，可看考題）', 'Chapter page (no notes yet; questions only)'))));
           var names = [];
           hit.matched.forEach(function (m) {
             if (names.length < 3 && m.score === hit.matched[0].score && names.indexOf(m.text) < 0) names.push(m.text);
           });
-          opt.appendChild(el('span', 'ex-s-hit', '命中：' + names.join('、')));
+          opt.appendChild(el('span', 'ex-s-hit', L('命中：' + names.join('、'), 'Matched: ' + names.join(', '))));
           opt.addEventListener('mousemove', function () {
             var i = options.indexOf(opt);
             if (i !== active) setActive(i);
@@ -2331,26 +2335,31 @@
           options.push(opt);
         });
         if (g.hits.length > SEARCH_PER_GROUP) {
-          group.appendChild(el('p', 'ex-s-more', '本章另有 ' + (g.hits.length - SEARCH_PER_GROUP) + ' 個段落也提到，請輸入更完整的名稱。'));
+          var more = g.hits.length - SEARCH_PER_GROUP;
+          group.appendChild(el('p', 'ex-s-more', L('本章另有 ' + more + ' 個段落也提到，請輸入更完整的名稱。',
+            more + ' more section' + (more === 1 ? '' : 's') + ' of this chapter also match; type a fuller name.')));
         }
         list.appendChild(group);
       });
       list.hidden = false;
       input.setAttribute('aria-expanded', 'true');
-      status.textContent = '找到 ' + result.total + ' 筆，分布在 ' + result.groups.length + ' 章' +
-        (result.groups.length > SEARCH_GROUPS ? '（先列出最相關的 ' + SEARCH_GROUPS + ' 章）' : '') + '。';
+      var nch = result.groups.length;
+      status.textContent = L('找到 ' + result.total + ' 筆，分布在 ' + nch + ' 章' +
+        (nch > SEARCH_GROUPS ? '（先列出最相關的 ' + SEARCH_GROUPS + ' 章）' : '') + '。',
+        result.total + ' match' + (result.total === 1 ? '' : 'es') + ' in ' + nch + ' chapter' + (nch === 1 ? '' : 's') +
+        (nch > SEARCH_GROUPS ? ' (the ' + SEARCH_GROUPS + ' most relevant chapters are listed)' : '') + '.');
     }
     function run() {
       var query = input.value;
       if (!normTerm(query)) { render(null); return; }
-      if (!index) status.textContent = '搜尋索引載入中…';
+      if (!index) status.textContent = L('搜尋索引載入中…', 'Loading the search index…');
       loadIndex().then(function () {
         if (input.value !== query) return;
         render(searchIndex(index, query));
         shownQuery = query;
       }).catch(function () {
         close();
-        status.textContent = '搜尋索引載入失敗，請重新整理頁面。';
+        status.textContent = L('搜尋索引載入失敗，請重新整理頁面。', 'The search index failed to load; please reload the page.');
       });
     }
     input.addEventListener('focus', function () { loadIndex().catch(function () {}); });

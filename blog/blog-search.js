@@ -4,9 +4,9 @@
  * shared runtime keeps its own title search as the fallback. Pagefind splits
  * Traditional Chinese into single characters, so a query such as 「乾癬」 or
  * 「異位性皮膚炎」 misses most pages. Exact substring matches over article
- * titles/headings and exam section headings (/exam/nav-search.json) are listed
- * first; Pagefind full text follows, retried character by character when an
- * exact Chinese query finds little.
+ * titles/headings and exam section headings (nav-search.json of the page's
+ * language, see EXAM_LANG) are listed first; Pagefind full text follows,
+ * retried character by character when an exact Chinese query finds little.
  */
 (function () {
   'use strict';
@@ -16,7 +16,15 @@
   var CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
   var MAX_ARTICLES = 6;
   var MAX_EXAM = 8;
-  var GENERIC_SUBS = { '重點整理': 1, '考題': 1, '本章考點': 1, '圖片與延伸閱讀': 1, '本章目錄': 1 };
+  var GENERIC_SUBS = { '重點整理': 1, '考題': 1, '本章考點': 1, '圖片與延伸閱讀': 1, '本章目錄': 1,
+    'Study notes': 1, 'Questions': 1, 'Key concepts': 1, 'Images and further reading': 1, 'Chapter outline': 1 };
+  // The exam notes of each site language: its exam pages, the two hub pages listed
+  // with the chapters, and the label of the exam group of results.
+  var EXAM_LANG = {
+    zh: { base: '/exam', hub: '皮膚科專科醫師考試重點整理', concepts: '考點總覽', label: '考試重點' },
+    en: { base: '/en/exam', hub: 'Taiwan Dermatology Board Exam Review', concepts: 'Key Concepts Overview', label: 'Board exam notes' }
+  };
+  function examLang(S) { return EXAM_LANG[S.lang || (S.isEn ? 'en' : 'zh')] || EXAM_LANG.zh; }
   var EXAM = null;
   var examLoading = null;
   var lastSearch = null;
@@ -51,8 +59,9 @@
     return cleanUrl(url).split('#')[0];
   }
 
+  // /exam, /en/exam (and later /ko/exam, /ja/exam).
   function kindOf(url) {
-    return /^\/exam(?:\/|$)/.test(url) ? 'exam' : 'article';
+    return /^\/(?:[a-z]{2}\/)?exam(?:\/|$)/.test(url) ? 'exam' : 'article';
   }
 
   // Escaped text with every query word wrapped in <mark> (case-insensitive).
@@ -74,17 +83,18 @@
   }
 
   function loadExam(S) {
-    if (EXAM || examLoading || S.isEn) return;
-    examLoading = fetch('/exam/nav-search.json', { credentials: 'omit' })
+    if (EXAM || examLoading) return;
+    var lang = examLang(S);
+    examLoading = fetch(lang.base + '/nav-search.json', { credentials: 'omit' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!Array.isArray(data)) throw new Error('exam index');
-        var list = [{ url: '/exam', title: '皮膚科專科醫師考試重點整理', heads: [] },
-                    { url: '/exam/concepts', title: '考點總覽', heads: [] }];
+        var list = [{ url: lang.base, title: lang.hub, heads: [] },
+                    { url: lang.base + '/concepts', title: lang.concepts, heads: [] }];
         data.forEach(function (row) {
           if (!Array.isArray(row) || !/^\d+$/.test(String(row[0]))) return;
           list.push({
-            url: '/exam/fitz-' + row[0],
+            url: lang.base + '/fitz-' + row[0],
             title: 'Ch.' + row[0] + ' ' + String(row[1] || '') + (row[4] ? ' · ' + String(row[4]) : ''),
             aliases: Array.isArray(row[3]) ? row[3].join(' ') : '',
             names: [String(row[1] || '')].concat(Array.isArray(row[3]) ? row[3] : []),
@@ -223,7 +233,7 @@
     var groups = merge(S, q, local, datas);
     var order = [
       { rows: groups.article, label: S.isEn ? 'Articles' : '衛教文章' },
-      { rows: groups.exam, label: '考試重點' }
+      { rows: groups.exam, label: examLang(S).label }
     ];
     // Patient articles lead unless only the exam notes match well.
     var best = function (rows) { return rows.length ? rows[0].score : -1; };

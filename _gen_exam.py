@@ -2968,18 +2968,26 @@ def slides_page_en(shell, slides: dict, card, cards: dict[str, dict] | None = No
 SEARCH_VERSION = [""]  # content hash of search-index.json, set by build()
 
 # Hidden until exam.js loads the index, so a page without JS shows no dead box.
-SEARCH_BOX = (
-    '<div class="ex-search" data-exam-search="{index}" hidden>'
-    '<label class="ex-search-label" for="ex-search-input">搜尋疾病或主題（全名、縮寫或中文）</label>'
-    '<input id="ex-search-input" class="ex-search-input" type="text" role="combobox" '
-    'aria-autocomplete="list" aria-expanded="false" aria-controls="ex-search-results" '
-    'aria-describedby="ex-search-hint" autocomplete="off" autocapitalize="off" spellcheck="false" '
-    'enterkeyhint="search" placeholder="例如 HES、pemphigus、梅毒">'
-    '<p id="ex-search-hint" class="ex-search-hint">結果依章節分組，點選後直接跳到該章的段落；可用上下鍵選擇、Enter 開啟。</p>'
-    '<p id="ex-search-status" class="ex-search-status" role="status" aria-live="polite"></p>'
-    '<div id="ex-search-results" class="ex-search-results" role="listbox" aria-label="搜尋結果" hidden></div>'
-    "</div>"
-)
+def search_box() -> str:
+    """The notes search of the hub, reading the search-index.json of the build language."""
+    index = esc(f"{ep('/exam/search-index.json')}?v={SEARCH_VERSION[0]}")
+    return (
+        f'<div class="ex-search" data-exam-search="{index}" hidden>'
+        '<label class="ex-search-label" for="ex-search-input">'
+        + T("搜尋疾病或主題（全名、縮寫或中文）", "Search diseases or topics (full name or abbreviation)") + '</label>'
+        '<input id="ex-search-input" class="ex-search-input" type="text" role="combobox" '
+        'aria-autocomplete="list" aria-expanded="false" aria-controls="ex-search-results" '
+        'aria-describedby="ex-search-hint" autocomplete="off" autocapitalize="off" spellcheck="false" '
+        'enterkeyhint="search" placeholder="' + T("例如 HES、pemphigus、梅毒", "e.g. HES, pemphigus, syphilis") + '">'
+        '<p id="ex-search-hint" class="ex-search-hint">'
+        + T("結果依章節分組，點選後直接跳到該章的段落；可用上下鍵選擇、Enter 開啟。",
+            "Results are grouped by chapter and open the matching section of the chapter; "
+            "use the arrow keys to choose and Enter to open.") + '</p>'
+        '<p id="ex-search-status" class="ex-search-status" role="status" aria-live="polite"></p>'
+        '<div id="ex-search-results" class="ex-search-results" role="listbox" aria-label="'
+        + T("搜尋結果", "Search results") + '" hidden></div>'
+        "</div>"
+    )
 
 
 def hub_page(shell, data, by_chapter, by_year, by_book, card) -> str:
@@ -3064,7 +3072,7 @@ def hub_page(shell, data, by_chapter, by_year, by_book, card) -> str:
           '<p class="ex-meta"><a class="ex-cta" href="/exam/slides">看實物測驗總表</a></p></section>')
          if data["slides"] else "") +
         '</div>'
-        f'{SEARCH_BOX.format(index=f"/exam/search-index.json?v={SEARCH_VERSION[0]}")}'
+        f'{search_box()}'
         # Filled by exam.js from this device's reading places; hidden without JS or records.
         '<section class="ex-continue" aria-labelledby="ex-continue-h" hidden></section>'
         '<h2 class="ex-h2">依章節瀏覽與讀書進度</h2>'
@@ -3096,7 +3104,7 @@ def hub_page(shell, data, by_chapter, by_year, by_book, card) -> str:
 
 
 def hub_page_en(shell, data, by_chapter, by_year, by_book, card) -> str:
-    """English /en/exam: the hub without the notes search (the notes are not translated yet)."""
+    """English /en/exam: the hub, with the notes search over the English notes."""
     chapters = data["chapters"]
     total = len(data["questions"])
     ranked = sorted(by_chapter.items(), key=lambda kv: (-len(kv[1]), kv[0]))
@@ -3167,6 +3175,7 @@ def hub_page_en(shell, data, by_chapter, by_year, by_book, card) -> str:
           f'<p class="ex-meta"><a class="ex-cta" href="{ep("/exam/slides")}">See the practical exam tables</a></p></section>')
          if data["slides"] else "") +
         '</div>'
+        f'{search_box()}'
         '<section class="ex-continue" aria-labelledby="ex-continue-h" hidden></section>'
         '<h2 class="ex-h2">Chapters and study progress</h2>'
         '<p class="ex-meta">Questions done, accuracy (from the most recent attempt at each question) and "Textbook read" are '
@@ -3211,6 +3220,9 @@ def hub_page_en(shell, data, by_chapter, by_year, by_book, card) -> str:
 TAG = re.compile(r"<[^>]+>")
 CJK = re.compile(r"[\u3400-\u9fff]")
 LATIN = re.compile(r"[A-Za-z]")
+# A name in the notes' own non-Latin script: Han, kana or Hangul. Only the zh index
+# adds Chinese chapter names; the other languages index the names of their own notes.
+NATIVE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff]")
 SECTION_BLOCK = re.compile(r'<section class="ex-note" id="([a-z0-9-]+)"(?: data-w="\d+")?>(.*?)</section>', re.S)
 PAREN = re.compile(r"[（(]([^（）()]*)[）)]")
 NAME_SOURCES = (
@@ -3276,7 +3288,7 @@ def split_name(raw: str) -> tuple[list[str], list[str], list[tuple[str, str]]]:
             continue
         if is_abbr(part):
             abbrs.append(part)
-        elif LATIN.search(part) or CJK.search(part):
+        elif LATIN.search(part) or NATIVE.search(part):
             names.append(part)
     if base and not is_abbr(base) and LATIN.search(base):
         pairs.extend((base, a) for a in abbrs if long_form(a, base))
@@ -3337,10 +3349,29 @@ def nav_search(data, pages, index: dict) -> list:
     out = []
     for n in sorted(pages):
         heads = [[sid, plain(title)] for sid, title in SECTION.findall(data["notes"].get(n) or "")]
-        zh = data["zh_titles"].get(n, [])
+        zh = local_titles(data).get(n, [])
         out.append([n, data["chapters"][n]["title"], heads,
                     list(dict.fromkeys(names.get(n, []) + zh)), zh[0] if zh else ""])
     return out
+
+
+def index_data(data) -> dict:
+    """The data the notes search indexes: the notes as the build language shows them.
+    English indexes the translated notes; a section still pending translation (its page
+    shows the Chinese) is left out until it is translated."""
+    if LANG[0] == "zh":
+        return data
+    notes = {}
+    for n, note in data["notes"].items():
+        text, pending, _done = en_notes(n, note)
+        notes[n] = SECTION_BLOCK.sub(lambda m: "" if m.group(1) in pending else m.group(0), text)
+    return dict(data, notes=notes)
+
+
+def local_titles(data) -> dict:
+    """Chapter names in the build language, searched beside the English titles (and shown
+    after them in the site search). English has none: its titles are the English ones."""
+    return data["zh_titles"] if LANG[0] == "zh" else {}
 
 
 def search_index(data, by_chapter) -> dict:
@@ -3402,7 +3433,7 @@ def search_index(data, by_chapter) -> dict:
         terms = Terms()
         names, abbrs, _ = split_name(title)
         terms.add([title] + names, abbrs + data["aliases"].get(n, []))
-        terms.add(chinese_names([title] + names) + data["zh_titles"].get(n, []), glossary_abbrs([title]))
+        terms.add(chinese_names([title] + names) + local_titles(data).get(n, []), glossary_abbrs([title]))
         primary = (len(terms.names), len(terms.abbrs))
         for group in ("dermnet", "pathologyoutlines"):
             for item in (data["links"].get(n) or {}).get(group, []):
@@ -3547,7 +3578,8 @@ def build(content_date: str | None = None) -> dict[str, str]:
     DATA_VERSION[0] = hashlib.sha256(client.encode("utf-8")).hexdigest()[:10]
     mock = json.dumps(mock_client_data(data), ensure_ascii=False, separators=(",", ":")) + "\n"
     MOCK_VERSION[0] = hashlib.sha256(mock.encode("utf-8")).hexdigest()[:10]
-    hub_index = search_index(data, pages)
+    searched = index_data(data)
+    hub_index = search_index(searched, pages)
     index = json.dumps(hub_index, ensure_ascii=False, separators=(",", ":")) + "\n"
     SEARCH_VERSION[0] = hashlib.sha256(index.encode("utf-8")).hexdigest()[:10]
     files: dict[str, str] = {}
@@ -3601,15 +3633,9 @@ def build(content_date: str | None = None) -> dict[str, str]:
         for k, items in sorted(by_part.items()):
             files[f"concepts-p{k}.html"] = concepts_part_page(shell, data, k, items, sorted(by_part), concepts_card)
         files["concepts-index.json"] = cx_index
-    if is_en():
-        # The notes search and the nav search stay Chinese-only for now.
-        files["exam-data.json"] = client
-        if data["mock"]:
-            files["mock-data.json"] = mock
-        return files
     files["exam-data.json"] = client
     files["search-index.json"] = index
-    files["nav-search.json"] = json.dumps(nav_search(data, pages, hub_index), ensure_ascii=False, separators=(",", ":")) + "\n"
+    files["nav-search.json"] = json.dumps(nav_search(searched, pages, hub_index), ensure_ascii=False, separators=(",", ":")) + "\n"
     if data["mock"]:
         files["mock-data.json"] = mock
     return files
