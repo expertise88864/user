@@ -183,5 +183,38 @@
   "14": "Side effects는 경미하고 일시적임: erythema, petechiae/purpura, tenderness. Persistent erythema, telangiectases, PIH 등의 합병증은 흔하지 않음.<span class=\"ex-ref\">p.3903</span>",
   "16": "Underlying rosacea가 있는 환자는 피하는 것이 좋음(best avoided); SPT V와 VI에서는 aggressive technique를 권하지 않음.<span class=\"ex-ref\">p.3903</span>",
   "18": "시술자에게 드문 합병증: aluminum oxide crystals를 흡입하여 <strong>pulmonary fibrosis</strong>와 <strong>foreign-body granuloma</strong>가 생길 수 있음; 시술자는 보안경과 마스크를 착용해야 함.<span class=\"ex-ref\">p.3903</span>"
+ },
+ "dermabrasion": {
+  "_src": "fffbe48f9d50",
+  "1": "11. Manual Dermasanding &amp; Motorized Dermabrasion(수동 및 전동 피부연마)",
+  "3": "Manual dermasanding(수동 피부연마)",
+  "6": "굵기가 다른 sterile sandpaper로 epidermis와 일부 dermis를 갈아냄; <strong class=\"ex-n\">200</strong> 또는 <strong class=\"ex-n\">400</strong> grit sandpaper를 gauze나 cotton-tipped applicator에 감싸 <strong>punctate bleeding</strong>이 나타날 때까지 갈아냄.<span class=\"ex-ref\">p.3903</span>",
+  "8": "비용과 시간이 적게 들며 <strong>surgical scars</strong> 치료에 흔히 사용함. Poulos 등의 split-scar study: 술후 <strong class=\"ex-n\">6–8 weeks</strong>에 manual dermabrasion을 시행하자 surgical scar의 외관이 개선되었으며, 특히 scar color와 elevation이 좋아짐.<span class=\"ex-ref\">p.3903</span>",
+  "10": "연마 후에는 철저히 세척하여 <strong>silica-carbide crystals</strong>를 제거해야 하며, 그렇지 않으면 피부에 박혀 granulomas나 tattoos를 형성할 수 있음.<span class=\"ex-ref\">p.3903</span>",
+  "12": "Fig. 213-9: sterile sandpaper를 물에 적셔 2×2 inch gauze, 3 mL syringe 또는 dental roll에 말아 사용; manual dermasanding은 medium-depth chemical peel과 병용하여 선택한 부위에 더 깊은 resurfacing을 할 수 있음.<span class=\"ex-ref\">p.3904</span>",
+  "15": "Motorized dermabrasion(전동 피부연마)",
+  "18": "굵기가 다른 burrs를 장착한 핸드헬드 장치로 epidermis 및/또는 dermis를 제거함.<span class=\"ex-ref\">p.3903</span>",
+  "20": "Biopsy: rete ridge pattern 정상화, <strong>type I collagen</strong> 증가, elastic fibers 증가.<span class=\"ex-ref\">p.3903</span>",
+  "22": "Indications: moderate to severe photodamage(textural changes 포함), <strong>rhinophyma</strong>, scar revision.<span class=\"ex-ref\">p.3903</span>",
+  "24": "SPT IV–VI는 술후 색소 변화 가능성 때문에 신중해야 하며, 술전·술후에 topical retinoid나 hydroquinone을 사용하는 방법을 선택할 수 있음.<span class=\"ex-ref\">p.3903</span>",
+  "26": "마취: 국소마취 주사; regional nerve blocks를 시행할 수도 있으며, 범위가 넓으면 sedative 및/또는 general anesthesia가 필요할 수 있음. 시술자와 보조자는 gown과 보안경을 착용해야 함(피부 입자와 혈액의 aerosolization).<span class=\"ex-ref\">p.3904</span>",
+  "28": "자주 쓰는 burrs: <strong>diamond fraises</strong>와 <strong>wire brushes</strong>; 깊이는 가하는 압력과 회전 속도로 조절함.<span class=\"ex-ref\">p.3904</span>",
+  "30": "<strong>Punctate bleeding</strong>은 papillary dermis 손상을 뜻하며, 이보다 <strong>confluent bleeding</strong>은 reticular dermis 손상을 뜻함. scarring 등 이상반응을 줄이려면 치료가 <strong>mid-reticular dermis</strong>보다 깊어서는 절대 안 됨.<span class=\"ex-ref\">p.3904</span>",
+  "32": "술후: cool saline-soaked gauze, bland emollient; 매일 0.25% acetic acid로 세척하고 약 <strong class=\"ex-n\">7–10 days</strong> reepithelialization까지 촉촉하게 유지; UV를 철저히 피하고 매일 broad-spectrum sunscreen을 사용. 보통 <strong class=\"ex-n\">2–4 weeks</strong>에 치유되며, 술후 erythema는 <strong class=\"ex-n\">1–2 months</strong>에 소실될 것으로 예상함.<span class=\"ex-ref\">p.3904</span>",
+  "38": "Level(깊이)",
+  "40": "Surgical landmarks(술중 지표)",
+  "65": "Fig. 213-10 Surgical landmarks, p.3904(원본 페이지 그림 기준).",
+  "80": "High cost of machine; burrs와 fraises는 gas sterilization 필요; face shields, draping 필요",
+  "92": "Specialized burr shapes로 더 작은 단위나 오목한 부위를 다루기 쉬움",
+  "102": "사용 재료에 따라 술후 세척이 부족하면 granuloma formation 위험이 있음",
+  "109": "Table 213-6 Manual vs Motorized Dermabrasion, p.3903(원본 페이지 그림 기준, 두 열 병렬)."
+ },
+ "pathology": {
+  "_src": "764eb2701a5d",
+  "1": "12. Related Histopathology(관련 병리, McKee 보충)",
+  "4": "<strong>Postinflammatory hyperpigmentation</strong>: chemical peeling 등 cosmetic procedures 후에 발생할 수 있음; 모든 인종에서 발생하지만 짙은 피부색에서 더 흔하고 더 뚜렷함.<span class=\"ex-ref ex-ref-mckee\">McKee p.1012–1013</span>",
+  "6": "PIH 병리는 두 가지 유형이 있음: <strong>epidermal</strong>(basal cells 색소 증가)과 <strong>dermal</strong>(upper dermis 색소 및 melanophages, basal cells 색소 감소); 일부 증례에서는 dermal–epidermal junction에서 colloid bodies가 보임.<span class=\"ex-ref ex-ref-mckee\">McKee p.1013</span>",
+  "8": "<strong>Postinflammatory hypopigmentation</strong>: cryotherapy와 dermabrasion 후에도 나타남; 병리는 basal cell layer의 색소가 국소적으로 감소하며 melanocyte 수는 대개 정상 범위임.<span class=\"ex-ref ex-ref-mckee\">McKee p.1001</span>",
+  "10": "<strong>Secondary milia</strong>는 dermabrasion, chemical peeling 등 여러 상황에서 합병할 수 있음.<span class=\"ex-ref ex-ref-mckee\">McKee p.1685</span>(Fitzpatrick도 milia/acne를 peel 술후 합병증으로 분류함, <span class=\"ex-ref\">p.3902</span>)"
  }
 }
