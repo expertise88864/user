@@ -587,7 +587,20 @@ module.exports = async function checkHansChoice(browser) {
     const hrefs = await page.locator('header a[href^="/"]').evaluateAll(links => links.map(a => a.getAttribute('href')));
     assert.ok(hrefs.includes('/ko/blog') && hrefs.includes('/ko/about') && hrefs.includes('/ko/exam'), hrefs.join(' '));
     assert.equal(await page.locator('#langToggle').inputValue(), 'ko');
-    rows.push('Korean site page runtime text');
+    // The mobile toolbar keeps the Korean article list on site pages.
+    await page.waitForFunction(() => {
+      const bar = document.getElementById('dn-sticky-cta');
+      return bar && bar.getAttribute('data-ko') === '1';
+    });
+    assert.deepEqual(await page.locator('#dn-sticky-cta a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
+      ['/ko', '/ko/blog', '/ko/about']);
+    // Cmd-K: Enter opens the Korean page of a published result, like a click.
+    await page.evaluate(() => window.DN.openSearch());
+    await page.locator('#dn-cmdk-input').fill('sunscreen-myths');
+    await page.locator('#dn-cmdk-results .row').first().waitFor();
+    await page.locator('#dn-cmdk-input').press('Enter');
+    await page.waitForURL(u => u.pathname === '/ko/blog/sunscreen-myths');
+    rows.push('Korean site page runtime text, toolbar and Cmd-K Enter');
   });
 
   return { cases: rows.length, rows };

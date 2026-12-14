@@ -174,6 +174,26 @@
     }
   }
 
+  // Search dialog (blog-shared.js): Enter opens the active result by its own
+  // URL, not the rendered link, so it would leave a published Korean page for
+  // the Chinese one. Open the rewritten link instead, like a click (the shared
+  // runtime has no room left in its size budget for this).
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || e.isComposing || !e.target || e.target.id !== 'dn-cmdk-input') return;
+    var row = document.querySelector('#dn-cmdk-results .row.active');
+    var link = row && (row.tagName === 'A' ? row : row.querySelector('a[href]'));
+    var href = link && link.getAttribute('href');
+    if (!href || !/^\/ko(?:\/|$)/.test(href)) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', 'search_result_click', {
+        result_url: href, result_position: Number(row.getAttribute('data-idx')) || 0
+      });
+    } catch (err) {}
+    location.href = href;
+  }, true);
+
   window.DN = window.DN || {};
   window.DN.koPath = koPath;
   window.DN.koText = translate;

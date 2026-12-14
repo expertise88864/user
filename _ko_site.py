@@ -749,6 +749,17 @@ def cmd_publish(args) -> int:
     return 0
 
 
+def kept_entries(name: str, table: dict[str, str], used: dict[str, set[str]]) -> dict[str, str]:
+    """The entries of one table that a current page still uses. used maps a
+    table name to its texts, with COMMON the texts on two or more pages."""
+    if name == COMMON:
+        # Text shared by two pages may become unique to one after an edit; that
+        # page's translation still lives here (lookup reads common after its own).
+        anywhere = set().union(*used.values())
+        return {k: v for k, v in table.items() if k in anywhere}
+    return {k: v for k, v in table.items() if k in used.get(name, set()) or k in used.get(COMMON, set())}
+
+
 def cmd_prune(args) -> int:
     """Drop entries no current page uses (after Chinese edits)."""
     all_units = page_units()
@@ -761,8 +772,7 @@ def cmd_prune(args) -> int:
             continue
         name = path.stem
         table = load_table(name)
-        keep = {k: v for k, v in table.items()
-                if k in used.get(name, set()) or (name != COMMON and k in used[COMMON])}
+        keep = kept_entries(name, table, used)
         if len(keep) != len(table):
             removed += len(table) - len(keep)
             save_table(name, keep)

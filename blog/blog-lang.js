@@ -378,7 +378,7 @@
   var KO_UI = {
     '搜尋': '검색', '移動': '이동', '開啟': '열기', '關閉': '닫기',
     '搜尋中…': '검색 중…', '找不到符合的內容': '일치하는 내용이 없습니다',
-    '首頁': '홈', '關於我': '소개', '快速操作工具列': '빠른 메뉴'
+    '首頁': '홈', '關於我': '소개', '快速操作工具列': '빠른 메뉴', '最新文章': '최신 글'
   };
   var KO_EXAM_ICON = '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>';
   // Korean text for an element; dropping data-zh/data-en keeps a later
@@ -420,10 +420,15 @@
     if (!bar || bar.getAttribute('data-ko')) return;
     bar.setAttribute('data-ko', '1');
     bar.setAttribute('aria-label', KO_UI['快速操作工具列']);
+    // Korean exam pages: the middle entry leads to the Korean exam hub; Korean
+    // site pages keep the Korean article list (D-29).
+    var examPage = /^\/ko\/exam(?:\/|\.html$|$)/.test(location.pathname);
     [].forEach.call(bar.querySelectorAll('a'), function (a) {
-      var span = a.querySelector('span'), label;
-      if (a.getAttribute('data-cta') === 'latest' || a.getAttribute('data-cta') === 'exam') {
-        // No Korean article list: the middle entry leads to the Korean exam hub.
+      var span = a.querySelector('span'), label, cta = a.getAttribute('data-cta');
+      if (cta === 'latest' && !examPage) {
+        a.setAttribute('href', '/ko/blog');
+        label = KO_UI['最新文章'];
+      } else if (cta === 'latest' || cta === 'exam') {
         a.setAttribute('href', '/ko/exam');
         a.setAttribute('data-cta', 'exam');
         var icon = a.querySelector('svg');

@@ -163,12 +163,12 @@ class GeneratorTests(unittest.TestCase):
         self.assertLess(out.index('ko-runtime.js?v='), out.index('/x.js'))
 
     def test_runtime_data_is_script_safe(self):
-        with mock.patch.object(gen, 'runtime_table', lambda root: {'甲': '</script> '}), \
+        with mock.patch.object(gen, 'runtime_table', lambda root: {'甲': '</script>\u2028'}), \
                 mock.patch.object(gen, 'published_routes', lambda root: frozenset({'/'})):
             script = gen.runtime_script()
         self.assertNotIn('</script>', script)
         self.assertIn('<\\/script>', script)
-        self.assertNotIn(' ', script)
+        self.assertNotIn('\u2028', script)
         self.assertIn('"p":["/"]', script)
 
 
@@ -203,6 +203,13 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(json.loads(out.stdout), [
             '글꼴 크기 작게', '제 3일 팽진 / Day 3 wheals', '5개의 글', 'Dr. Yi-Jia Chen · 피부과 속설',
             '피부과 상용 약물 건강보험 규정⋯', None, '.', None, 'SPF 30-50, PA+++'])
+
+
+class PruneTests(unittest.TestCase):
+    def test_common_entry_stays_when_one_page_still_uses_it(self):
+        used = {ko.COMMON: set(), 'blog__a': {'甲', '乙'}, 'blog__b': {'丙'}}
+        self.assertEqual(ko.kept_entries(ko.COMMON, {'甲': '가', '丁': '라'}, used), {'甲': '가'})
+        self.assertEqual(ko.kept_entries('blog__b', {'丙': '다', '甲': '가'}, used), {'丙': '다'})
 
 
 class SiteTests(unittest.TestCase):
