@@ -204,7 +204,10 @@ def finish_page(src: str, zh_route: str) -> str:
     s = re.sub(r'(<meta\s+property="og:locale:alternate"\s+content=")[^"]*(")',
                lambda m: m.group(1) + 'zh_TW' + m.group(2), s, count=1, flags=re.I)
     s = rewrite_jsonld_urls(s)
-    return normalize_text(rewrite_internal_links(s))
+    # One final newline: a source page's trailing blank lines would be new
+    # whitespace errors in a new Korean file (git diff --check).
+    return normalize_text(rewrite_internal_links(s)).rstrip('\n') + '\n'
+
 
 
 def build(root: Path = ROOT) -> tuple[dict[Path, str], dict[str, list[str]]]:

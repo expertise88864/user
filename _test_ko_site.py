@@ -151,6 +151,9 @@ class GeneratorTests(unittest.TestCase):
         self.assertIn('href="/blog/b"', out)
         self.assertIn('href="/ko/exam/fitz-1"', out)
         self.assertIn('lang="ko">中', out)
+        self.assertTrue(out.endswith('</html>\n'))
+        with mock.patch.object(gen, 'has_ko_page', lambda r: ko.clean_route(r) in published):
+            self.assertTrue(gen.finish_page(self.PAGE + '\n\n\n', '/blog/a').endswith('</html>\n'))
 
     def test_jsonld_shared_entities_and_language_per_object(self):
         """D-26: glossary terms and calculators keep one @id in every language;
