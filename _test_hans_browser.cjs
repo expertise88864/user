@@ -609,5 +609,47 @@ module.exports = async function checkHansChoice(browser) {
     rows.push('Korean site page runtime text, toolbar and Cmd-K Enter');
   });
 
+  // 16. A Korean exam page (D-29): header search leads to the published
+  //     Korean site pages in every way results are drawn — the title list
+  //     before the search bundle arrives (here it never does), the empty
+  //     query, and the bundle's rows — by click target and by Enter. The
+  //     menu and back-to-top buttons keep Korean labels.
+  const exam = '/ko/exam/fitz-28';
+  const published = fs.readFileSync(path.join(process.cwd(), 'ko/exam/fitz-28.html'), 'utf8')
+    .match(/data-ko-site="([^"]*)"/)[1].split(' ');
+  assert.ok(published.includes('/about') && published.includes('/blog/sunscreen-myths'), published.join(' '));
+  const zhPublished = hrefs => hrefs.filter(h => published.includes(h.split(/[?#]/)[0]));
+  for (const bundle of [false, true]) {
+    await withContext(browser, { viewport: { width: 390, height: 800 } }, null, async page => {
+      await page.route(/\/pagefind\//, route => route.abort());
+      if (!bundle) await page.route(/\/blog\/blog-search\.min\.js/, route => route.abort());
+      await page.goto(ORIGIN + exam, { waitUntil: 'load' });
+      await langReady(page);
+      assert.equal(await page.locator('#dn-nav-burger').getAttribute('aria-label'), '메뉴 열기');
+      await page.evaluate(() => window.DN.addScrollToTop());
+      assert.equal(await page.locator('#dn-totop').getAttribute('aria-label'), '맨 위로');
+      assert.equal(await page.locator('#dn-totop').getAttribute('title'), '맨 위로');
+      await page.evaluate(() => { window.DN.initCmdK(); window.DN.openSearch(); });
+      if (bundle) await page.waitForFunction(() => typeof window.DN.searchRender === 'function');
+      const links = () => page.locator('#dn-cmdk-results a[href]').evaluateAll(as => as.map(a => a.getAttribute('href')));
+      if (!bundle) {
+        // Empty query: the shared runtime's first catalog entries.
+        await page.locator('#dn-cmdk-results a[href]').first().waitFor();
+        const empty = await links();
+        assert.deepEqual(zhPublished(empty), [], empty.join(' '));
+      }
+      await page.locator('#dn-cmdk-input').fill(bundle ? 'sunscreen-myths' : 'about');
+      const target = bundle ? '/ko/blog/sunscreen-myths' : '/ko/about';
+      await page.waitForFunction(t => [...document.querySelectorAll('#dn-cmdk-results .row.active, #dn-cmdk-results .row.active a')]
+        .some(a => a.getAttribute('href') === t), target);
+      const shown = await links();
+      assert.deepEqual(zhPublished(shown), [], shown.join(' '));
+      assert.equal(await page.evaluate(() => typeof window.DN.searchRender === 'function'), bundle);
+      await page.locator('#dn-cmdk-input').press('Enter');
+      await page.waitForURL(u => u.pathname === target);
+    });
+  }
+  rows.push('Korean exam page search leads to Korean site pages; menu and back-to-top labels');
+
   return { cases: rows.length, rows };
 };

@@ -378,7 +378,8 @@
   var KO_UI = {
     '搜尋': '검색', '移動': '이동', '開啟': '열기', '關閉': '닫기',
     '搜尋中…': '검색 중…', '找不到符合的內容': '일치하는 내용이 없습니다',
-    '首頁': '홈', '關於我': '소개', '快速操作工具列': '빠른 메뉴', '最新文章': '최신 글'
+    '首頁': '홈', '關於我': '소개', '快速操作工具列': '빠른 메뉴', '最新文章': '최신 글',
+    '回到頂端': '맨 위로'
   };
   var KO_EXAM_ICON = '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>';
   // Korean text for an element; dropping data-zh/data-en keeps a later
@@ -445,7 +446,17 @@
       koLabel(span, label);
     });
   }
-  // Runs fn after DN[name] each time it is called (both builders are idempotent).
+  // The back-to-top button: its Korean label also goes into data-zh-*, so a
+  // later zh/en label pass keeps it.
+  function koTotop() {
+    var btn = document.getElementById('dn-totop');
+    if (!btn) return;
+    ['aria-label', 'title'].forEach(function (attr) {
+      btn.setAttribute('data-zh-' + attr, KO_UI['回到頂端']);
+      btn.setAttribute(attr, KO_UI['回到頂端']);
+    });
+  }
+  // Runs fn after DN[name] each time it is called (the builders are idempotent).
   function after(name, fn) {
     var original = DN[name];
     if (typeof original !== 'function' || original.dnKo) return;
@@ -461,8 +472,10 @@
     if (DN.detectLang() !== 'ko') return;
     after('initCmdK', koSearch);
     after('addStickyCTA', koToolbar);
+    after('addScrollToTop', koTotop);
     koSearch();
     koToolbar();
+    koTotop();
   };
 
   DN.langInit = function () {

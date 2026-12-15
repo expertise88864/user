@@ -620,6 +620,11 @@ def page(shell, *, path, title, description, og_title, crumbs, jsonld_type, body
     else:
         inner = f'<div class="max-w-3xl mx-auto px-5 sm:px-8 pt-12 sm:pt-14 pb-16">{content}</div>'
     mock_attr = f' data-mock-data="{ep("/exam/mock-data.json")}?v={MOCK_VERSION[0]}"' if mock_data else ""
+    if is_ko():
+        # Published Korean site pages (D-29): exam.js points header-search links
+        # to them at once, before any search code or data has loaded.
+        from _ko_site import published_routes
+        mock_attr += f' data-ko-site="{html.escape(" ".join(sorted(published_routes())))}"'
     main = (f'<main id="main-content" class="ex-main" data-exam-page="{page_kind}" '
             f'data-exam-data="{ep("/exam/exam-data.json")}?v={DATA_VERSION[0]}"{mock_attr}>{inner}</main>')
     tail = tail.replace("</body>", f'<script src="/exam/exam.js?v={script_version()}" defer></script>\n</body>', 1)

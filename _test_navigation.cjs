@@ -61,6 +61,9 @@ for(const [lang,open,close] of [['zh-Hant','開啟選單','關閉選單'],['en',
     assert.equal(prevented,true);assert.equal(h.isOpen(),false);assert.equal(h.doc.activeElement,h.burger);
     assert.equal(h.header.classList.contains('dn-nav-expanded'),false);
     assert.equal(h.burger.attrs['aria-label'],open);
+    // blog-shared.js's zh/en label pass copies data-zh-aria-label (or
+    // data-en- on English pages) onto aria-label; it must keep the page language.
+    assert.equal(h.burger.attrs[lang==='en'?'data-en-aria-label':'data-zh-aria-label'],open);
   });
 }
 test('outside pointer/focus and followed links close the disclosure',()=>{

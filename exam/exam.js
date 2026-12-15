@@ -3067,3 +3067,67 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+// Korean exam pages (D-29): the header search (blog-shared.js and its lazy
+// search bundle) lists site pages by their Chinese URL. Point the results at
+// the published Korean pages (listed on <main data-ko-site>) as soon as they
+// are drawn, and let Enter open the rendered link, since the shared runtime
+// opens its stored URL. This runs right after blog-shared.js, before search
+// can open, and covers every way results are drawn (title fallback, empty
+// query, the search bundle and a section link under an article).
+(function () {
+  'use strict';
+  var main = document.querySelector('main[data-ko-site]');
+  if (!main) return;
+  var routes = {};
+  main.getAttribute('data-ko-site').split(' ').forEach(function (r) { if (r) routes[r] = true; });
+  function koHref(href) {
+    if (!href || href.charAt(0) !== '/' || href.charAt(1) === '/') return null;
+    var cut = href.search(/[?#]/), path = cut < 0 ? href : href.slice(0, cut);
+    if (!routes[path]) return null;
+    return (path === '/' ? '/ko' : '/ko' + path) + (cut < 0 ? '' : href.slice(cut));
+  }
+  function fix(root) {
+    if (!root || !root.querySelectorAll) return;
+    [].forEach.call(root.querySelectorAll('a[href]'), function (a) {
+      var ko = koHref(a.getAttribute('href'));
+      if (ko) a.setAttribute('href', ko);
+    });
+  }
+  var watched = null;
+  function watch() {
+    var results = document.getElementById('dn-cmdk-results');
+    if (!results || results === watched) return;
+    watched = results;
+    fix(results);
+    new MutationObserver(function () { fix(results); }).observe(results, { childList: true, subtree: true });
+  }
+  if (window.MutationObserver) {
+    // The dialog is built on first use; watch for it until then.
+    var body = new MutationObserver(function () {
+      watch();
+      if (watched) body.disconnect();
+    });
+    body.observe(document.body, { childList: true });
+    watch();
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || !e.target || e.target.id !== 'dn-cmdk-input') return;
+    // Enter that confirms a Hangul composition: let the IME finish it, but
+    // keep the search from opening a result.
+    if (e.isComposing || e.keyCode === 229) { e.stopImmediatePropagation(); return; }
+    var row = document.querySelector('#dn-cmdk-results .row.active');
+    var link = row && (row.tagName === 'A' ? row : row.querySelector('a[href]'));
+    var href = link && link.getAttribute('href');
+    href = koHref(href) || href;
+    if (!href || !/^\/ko(?:[/?#]|$)/.test(href)) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', 'search_result_click', {
+        result_url: href, result_position: Number(row.getAttribute('data-idx')) || 0
+      });
+    } catch (err) {}
+    location.href = href;
+  }, true);
+})();

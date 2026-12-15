@@ -526,11 +526,25 @@ RUNTIME_ATTR_EDGE_RE = r'"\s*(?:[\w:-]+\s*=\s*"|/?>|$)|^\s*[\w:-]+\s*=\s*"'
 RUNTIME_TAG_RE = r'<[A-Za-z/!][^<>]*>|^[^<>]*?=\s*["\'][^"\']*["\'][^<>]*>|<[A-Za-z/!][^<>]*$|^[^<>]*"\s*>'
 
 
+# A page's own inline script (not JSON data, not an external file).
+INLINE_SCRIPT_RE = re.compile(r'<script\b(?![^>]*\bsrc=)(?![^>]*\btype=["\']application/(?:ld\+)?json)[^>]*>(.*?)</script>',
+                              re.S | re.I)
+
+
+def runtime_scripts(root: Path = ROOT) -> list[str]:
+    """The runtime scripts, then the inline scripts of every site page: a
+    page's own script may write Chinese text after load too (the glossary's
+    no-result message)."""
+    scripts = [(root / rel).read_text(encoding='utf-8') for rel in RUNTIME_SOURCES]
+    for path in source_pages(root).values():
+        scripts += INLINE_SCRIPT_RE.findall(path.read_text(encoding='utf-8'))
+    return scripts
+
+
 def runtime_strings(root: Path = ROOT) -> list[str]:
     """Chinese strings of the runtime scripts, in source order, without duplicates."""
     found: dict[str, None] = {}
-    for rel in RUNTIME_SOURCES:
-        src = (root / rel).read_text(encoding='utf-8')
+    for src in runtime_scripts(root):
         src = re.sub(r'/\*[\s\S]*?\*/', '', src)
         src = re.sub(r'(?m)^\s*//.*$', '', src)
         src = re.sub(RUNTIME_SKIP_RE, '', src)

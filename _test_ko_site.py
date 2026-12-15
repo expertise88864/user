@@ -172,6 +172,12 @@ class GeneratorTests(unittest.TestCase):
         self.assertIn('"p":["/"]', script)
 
 
+def article_list(root: Path) -> None:
+    """The article list that site-page discovery reads (no hidden articles)."""
+    (root / 'blog').mkdir(exist_ok=True)
+    (root / 'blog' / 'blog-shared.js').write_text("DN.ARTICLES = [{ slug: 'x', title: '甲', title_en: 'X' }];\n", encoding='utf-8')
+
+
 class RuntimeTests(unittest.TestCase):
     def test_strings_from_markup_and_attribute_edges(self):
         js = ("var a = '<a class=\"x\">查看完整 ' + n + ' 使用指南 →</a>';\n"
@@ -181,11 +187,27 @@ class RuntimeTests(unittest.TestCase):
               "var e = '陳翊嘉醫師 · ';\n")
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
+            article_list(root)
             (root / 'x.js').write_text(js, encoding='utf-8')
             with mock.patch.object(ko, 'RUNTIME_SOURCES', ('x.js',)):
                 found = ko.runtime_strings(root)
         self.assertEqual(found, ['查看完整', '使用指南 →', '第', '天風團 / Day', '搜尋文章',
                                  '輕度(PASI < 5) — 通常以', '外用'])
+
+    def test_strings_from_page_inline_scripts(self):
+        """A page's own script can write Chinese after load (the glossary's
+        no-result message); JSON data blocks and external scripts are not read."""
+        page = ('<html><head><script type="application/ld+json">{"name": "結構化"}</script>'
+                '<script src="/x.js"></script></head><body><p>頁面</p>'
+                '<script>var m = ok ? "" : (en ? "No match" : "找不到符合的詞彙。");</script></body></html>')
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            article_list(root)
+            (root / 'x.js').write_text("var a = '共用';\n", encoding='utf-8')
+            (root / 'glossary.html').write_text(page, encoding='utf-8')
+            with mock.patch.object(ko, 'RUNTIME_SOURCES', ('x.js',)):
+                found = ko.runtime_strings(root)
+        self.assertEqual(found, ['共用', '找不到符合的詞彙。'])
 
     @unittest.skipUnless(shutil.which('node'), 'node is not installed')
     def test_engine_joins_entries_and_keeps_partial_text(self):
