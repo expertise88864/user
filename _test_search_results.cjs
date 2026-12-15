@@ -10,12 +10,12 @@ const EXAM = [
   [12, 'Soluble Mediators', [['ps', '16. Psoriasis（乾癬的 cytokines）'], ['bad"id', 'x 乾癬']], []],
 ];
 
-function setup({ pagefind = null, index = [], exam = EXAM, en = false, lang = null } = {}) {
+function setup({ pagefind = null, index = [], exam = EXAM, en = false, lang = null, gate = null, fail = false } = {}) {
   const window = { DN: {} };
   const head = { appendChild() {} };
   const document = { getElementById() { return null; }, createElement() { return {}; }, head };
   const navSearch = lang === 'ko' ? '/ko/exam/nav-search.json' : '/exam/nav-search.json';
-  const fetch = url => Promise.resolve({ ok: url === navSearch, json: async () => exam });
+  const fetch = url => (gate || Promise.resolve()).then(() => ({ ok: !fail && url === navSearch, json: async () => exam }));
   vm.runInNewContext(source, { window, document, fetch, Promise, Object, Math, Array, String, RegExp, Error });
   let epoch = 1;
   const S = {
@@ -202,4 +202,26 @@ test('zh pages ignore the Korean site list', async () => {
   x.run('nhi');
   for (let i = 0; i < 6; i += 1) await tick();
   assert.equal(JSON.stringify(x.S.matches.map(m => m.url)), JSON.stringify(['/blog/nhi-derm-drugs']));
+});
+
+test('Korean pages show no catalog link before the Korean site list arrives (D-29)', async () => {
+  let open;
+  const gate = new Promise(r => { open = r; });
+  const x = setup({ lang: 'ko', gate, exam: [{ site: ['/about'] }],
+    index: [{ title: 'About', url: '/about', search: 'about', meta: '' }] });
+  x.run('about');
+  await tick();
+  assert.equal(JSON.stringify(x.S.matches.map(m => m.url)), '[]', 'nothing to open yet');
+  assert.doesNotMatch(x.S.results.innerHTML, /href="\/about"/);
+  assert.match(x.S.results.innerHTML, /전문 검색 중/);
+  open();
+  for (let i = 0; i < 6; i += 1) await tick();
+  assert.equal(JSON.stringify(x.S.matches.map(m => m.url)), JSON.stringify(['/ko/about']));
+});
+
+test('a Korean page whose site list fails to load still lists catalog entries', async () => {
+  const x = setup({ lang: 'ko', fail: true, index: [{ title: 'About', url: '/about', search: 'about', meta: '' }] });
+  x.run('about');
+  for (let i = 0; i < 6; i += 1) await tick();
+  assert.equal(JSON.stringify(x.S.matches.map(m => m.url)), JSON.stringify(['/about']));
 });
