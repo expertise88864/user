@@ -88,6 +88,27 @@ class OverlayTest(unittest.TestCase):
         punct = {"_src": _exam_en.src_hash(zh),
                  "stem": "PASI 10 超の治療として正しいのはどれか，50歳以下の患者、約1,200万人"}
         self.assertTrue(any("punctuation" in p for p in _exam_en.entry_problems("k", zh, punct, lang="ja")))
+        def found(z, j):
+            return _exam_en.entry_problems("k", {"t": z}, {"_src": _exam_en.src_hash({"t": z}), "t": j}, lang="ja")
+        # (Chinese, faithful Japanese, [unfaithful Japanese]) per check.
+        for z, good, bads, what in (
+            ("年紀大於40歲的病人", "40歳を超える患者", ["40歳以上の患者", "40歳の患者"], "cutoff 40"),
+            ("體重小於 50 公斤的病人", "体重50kg未満の患者", ["体重50kg以下の患者", "体重50kgの患者"], "cutoff 50"),
+            ("50 歲以下的病人", "50歳以下の患者", ["50歳の患者", "50歳未満の患者"], "cutoff 50"),
+            ("不宜超過 15–20 分鐘的止血", "15–20分を超えない止血", ["15–20分以上の止血", "15–20分の止血"], "cutoff 15"),
+            ("水溫大於或等於 20 的地方", "水温が20以上の場所", ["水温が20を超える場所"], "cutoff 20"),
+            ("長寬比可大於 4:1 的皮瓣", "長さと幅の比が4:1を超えうる皮弁", ["長さと幅の比が4:1の皮弁"], "cutoff 4"),
+            ("約 1,200 萬人的資料", "約1,200万人のデータ", ["約1,200人のデータ", "約1,200億人のデータ"], "quantity"),
+            ("7 萬至 7 萬元的費用", "7万から7万元の費用", ["7万から7元の費用"], "quantity"),
+            ("每年每百萬人 1–5 例的發生率", "年間100万人あたり1–5例の発生率", [], "quantity"),
+            ("頭髮每個月約生長1 cm", "毛髪は毎月約1 cm伸びる", ["毛髪は毎月約1 mm伸びる", "毛髪は毎月約1伸びる"], "unit"),
+            ("每日 5 mg/kg 的劑量", "1日5 mg/kgの用量", ["1日5 g/kgの用量"], "unit"),
+        ):
+            self.assertEqual(found(z, good), [], z)
+            for bad in bads:
+                self.assertTrue(any(what in p for p in found(z, bad)), (z, bad, found(z, bad)))
+        # 多於 before a period is 多 + 於 (mostly within), not "more than".
+        self.assertEqual(found("多於 2 年內自行消退", "多くは2年以内に自然消退する"), [])
         # 面皰 (comedo) is the Japanese term; 皰 anywhere else is the Chinese form of 疱.
         for zh_t, ja_t, good in (("面皰", "面皰", True), ("水皰", "水皰", False), ("水皰", "水疱", True)):
             got = _exam_en.entry_problems("k", {"t": zh_t}, {"_src": _exam_en.src_hash({"t": zh_t}), "t": ja_t},

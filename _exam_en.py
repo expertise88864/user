@@ -300,28 +300,83 @@ ZH_PUNCT = re.compile(r"[，；]")
 # A Chinese sentence, not a bare term (尋常性天疱瘡 may stay all kanji in Japanese), has
 # these; 的/在 alone also occur inside terms (生物學的製劑, 潛在性), hence the count.
 ZH_FUNCTION = re.compile(r"[的是在與和或於也但而若則會將這該並及]")
-CUT_UNIT = r"(\d+(?:\.\d+)?)\s*(?:歲|個月|週|天|年|小時|分鐘|公斤|kg|mm|cm|%|次|mg|g)?\s*"
 # Inclusive / exclusive cutoffs (以下 includes N, 未滿 excludes it); Japanese uses the same
-# words, so a different one there changes who a rule applies to.
+# words, so a different or missing one there changes who a rule applies to.
+CUT_NUM = r"(\d+(?:,\d{3})*(?:\.\d+)?)"
+CUT_UNIT = CUT_NUM + r"\s*(?:歲|個月|週|天|年|小時|分鐘|公斤|kg|mm|cm|%|次|mg|g)?\s*"
 ZH_CUT_AFTER = ((r"(?<!不)以下|以內", "le"), (r"(?<!不)以上", "ge"))
-ZH_CUT_BEFORE = ((r"未滿|不到|不滿", "lt"), (r"(?<!不)超過", "gt"))
-JA_CUT = {"le": r"以下|以内", "lt": r"未満", "ge": r"以上", "gt": r"超|を超え|より多"}
+# 多於 is left out: in these texts "多於 2 年內緩解" is 多 + 於 (mostly within 2 years).
+ZH_CUT_BEFORE = ((r"未滿|不到|不滿|[小少低]於(?!或?等於)", "lt"), (r"超過|[大高]於(?!或?等於)", "gt"),
+                 (r"[小少低]於或?等於", "le"), (r"[大多高]於或?等於", "ge"))
+# 不超過, 不宜超過, 最好不要低於: the negated word states the opposite side of the same boundary.
+ZH_NEGATED = re.compile(r"(?:不|未|沒有|勿|避免)[^\d，。；、]{0,6}$")
+CUT_OPPOSITE = {"gt": "le", "le": "gt", "lt": "ge", "ge": "lt"}
+# What may stand between a Japanese number and its word: the end of a range or ratio
+# (3–4, 4:1, 1/3), a unit (J/cm2) and a parenthesis (20°C（68°F）).
+JA_CUT_TAIL = (r"(?:\s*%?\s*[-–—~～〜/:：]\s*\d[\d.,]*)?\s*(?:/?[A-Za-zµμ°%]+[23]?)*\s*(?:（[^（）]*）)?"
+               r"[^\d、。]{0,14}?")
+JA_CUT_AFTER = {
+    "le": r"以下|以内|まで|を(?:超え|越え|超さ|上回ら)な",
+    "lt": r"未満|に満たな|弱(?=[でのが、）]|$)|より[^\d、。]{0,6}(?:小さ|少な|低|短|若|軽)|を(?:はるかに|大きく)?下回(?!らな)",
+    "ge": r"以上|を下回らな",
+    "gt": r"超(?!え|さ)|を(?:はるかに|大きく)?(?:超え|越え|超す|上回)(?!な|らな)"
+          r"|より[^\d、。]{0,6}(?:大き|多|高|長|重|厚)",
+}
+JA_CUT_BEFORE = {"le": r"≤|≦", "lt": r"<|&lt;|＜", "ge": r"≥|≧", "gt": r">|&gt;|＞"}
 JA_CUT_WORD = {"le": "以下", "lt": "未満", "ge": "以上", "gt": "超（を超える）"}
 
 
-def zh_cutoffs(t: str) -> list[tuple[str, str]]:
+def zh_cutoffs(t: str) -> list[tuple[str, set[str]]]:
+    """(number, accepted Japanese senses) of every cutoff a Chinese text states."""
     out = []
     for pat, q in ZH_CUT_AFTER:
-        out += [(m.group(1), q) for m in re.finditer(CUT_UNIT + "(?:" + pat + ")", t)]
+        out += [(m.group(1), {q}) for m in re.finditer(CUT_UNIT + "(?:" + pat + ")", t)]
     for pat, q in ZH_CUT_BEFORE:
-        out += [(m.group(1), q) for m in re.finditer("(?:" + pat + r")\s*(\d+(?:\.\d+)?)", t)]
-    return out
+        # "94% 高於 2 mg/kg/day 的 75%" compares with the 75%, not with the dose.
+        for m in re.finditer("(?:" + pat + r")\s*約?\s*" + CUT_NUM + r"(?![\d.,]|\s*[A-Za-z/]+\s*的\s*\d)", t):
+            negated = ZH_NEGATED.search(t[max(0, m.start() - 10):m.start()])
+            out.append((m.group(1), {q, CUT_OPPOSITE[q]} if negated else {q}))
+    return [(n.replace(",", ""), qs) for n, qs in out]
 
 
 def ja_cutoffs(t: str, num: str) -> set[str]:
+    t = re.sub(r"(?<=\d),(?=\d{3})", "", t)
     n = r"(?<![\d.])" + re.escape(num) + r"(?![\d.])"
-    return {q for q, pat in JA_CUT.items()
-            if re.search(n + r"[^\d]{0,8}?(?:" + pat + ")", t) or re.search("(?:" + pat + r")[^\d]{0,3}?" + n, t)}
+    return ({q for q, pat in JA_CUT_AFTER.items() if re.search(n + JA_CUT_TAIL + "(?:" + pat + ")", t)}
+            | {q for q, pat in JA_CUT_BEFORE.items() if re.search("(?:" + pat + r")\s*" + n, t)})
+
+
+# Quantities with 萬/億 (Japanese 万/億) compare by value, so 100,000 = 10万 is fine and
+# 1,200萬 -> 1,200億 is not.
+JA_SCALE = {"萬": 10 ** 4, "万": 10 ** 4, "億": 10 ** 8, "千萬": 10 ** 7, "千万": 10 ** 7,
+            "百萬": 10 ** 6, "百万": 10 ** 6, "十萬": 10 ** 5, "十万": 10 ** 5}
+QUANTITY = re.compile(r"(?<![\d.])(?<!\d,)(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
+                      r"\s*([千百十][萬万]|[萬万億])?")
+
+
+def quantities(t: str) -> tuple[list[float], list[float]]:
+    """(values written with 萬/億, all values) of a text, occurrences kept."""
+    scaled, every = [], []
+    for m in QUANTITY.finditer(t):
+        v = round(float(m.group(1).replace(",", "")) * JA_SCALE.get(m.group(2) or "", 1), 6)
+        every.append(v)
+        if m.group(2):
+            scaled.append(v)
+    every += [JA_SCALE[w] for w in re.findall(r"每\s*([百十]萬)", t)]  # 每百萬人 -> 100万人あたり
+    return scaled, every
+
+
+# A number and the unit written right after it. Latin units stay as they are; a Chinese
+# unit may become the Latin or the Japanese word.
+UNIT_LATIN = (r"(?:mm|cm|nm|[µμ]m|km|m|mg|kg|[µμ]g|mcg|ng|pg|g|m[Ll]|d[Ll]|[µμ][Ll]|[Ll]|mJ|kJ|J|mW|W|"
+              r"kHz|MHz|Hz|kDa|Da|kb|bp|mIU|IU|U|Gy|mmol|[µμ]mol|nmol|mmHg|°C|℃|%)(?![A-Za-z])")
+UNIT_PAIR = re.compile(r"(?<![\d.A-Za-z])(\d+(?:,\d{3})*(?:\.\d+)?)\s*(" + UNIT_LATIN + ")")
+
+
+def unit_pairs(t: str) -> Counter:
+    return Counter((m.group(1).replace(",", ""), m.group(2).replace("μ", "µ").replace("mcg", "µg")
+                    .replace("ml", "mL").replace("dl", "dL").replace("℃", "°C"))
+                   for m in UNIT_PAIR.finditer(t))
 
 
 def ja_problems(key: str, p: str, z: str, j: str) -> list[str]:
@@ -339,13 +394,20 @@ def ja_problems(key: str, p: str, z: str, j: str) -> list[str]:
     if (fn >= 2 or fn and len(CJK.findall(zt)) >= 12) and not KANA.search(jt):
         out.append(f"{key} {p}: no kana in Japanese: {jt[:60]}")
     cuts: dict[str, set[str]] = {}
-    for num, q in zh_cutoffs(zt):
-        cuts.setdefault(num, set()).add(q)
+    for num, qs in zh_cutoffs(zt):
+        cuts.setdefault(num, set()).update(qs)
     for num, qs in cuts.items():  # 超過 4mm 以上 names both: either word is faithful
         got = ja_cutoffs(jt, num)
-        if got and not qs & got:
+        if not qs & got:
             words = "/".join(JA_CUT_WORD[q] for q in sorted(qs))
-            out.append(f"{key} {p}: cutoff {num} is {words} in the Chinese, not {sorted(got)}")
+            out.append(f"{key} {p}: cutoff {num} is {words} in the Chinese, not {sorted(got) or 'stated'}")
+    (zh_big, zh_all), (ja_big, ja_all) = quantities(zt), quantities(jt)
+    changed = list((Counter(zh_big) - Counter(ja_all)).elements()) + list((Counter(ja_big) - Counter(zh_all)).elements())
+    if changed:
+        out.append(f"{key} {p}: 萬/億 quantity changed {[f'{v:,.0f}' for v in changed[:4]]}")
+    units = unit_pairs(zt) - unit_pairs(jt)
+    if units:
+        out.append(f"{key} {p}: number with unit lost {[' '.join(u) for u in sorted(units)][:6]}")
     ja_nums = set(NUM.findall(jt)) | set(NUM.findall(jt.replace(",", "")))
     miss = sorted(n for n in set(NUM.findall(zt)) if n not in ja_nums)
     if miss:
