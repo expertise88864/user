@@ -68,6 +68,33 @@ class OverlayTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             _exam_en.lang_dir("xx")
 
+    def test_japanese_validation(self):
+        # D-30: Japanese has kanji, so the checks look for Chinese-only characters,
+        # Chinese punctuation, missing kana in a translated sentence and changed cutoffs.
+        zh = {"stem": "下列何者是 PASI 大於 10 者的治療？50 歲以下的病人，約 1,200 萬人"}
+        ok = {"_src": _exam_en.src_hash(zh),
+              "stem": "PASI 10 超の治療として正しいのはどれか。50歳以下の患者、約1,200万人"}
+        self.assertEqual(_exam_en.entry_problems("k", zh, ok, lang="ja"), [])
+        term = {"t": "生物學的製劑"}
+        self.assertEqual(_exam_en.entry_problems(
+            "k", term, {"_src": _exam_en.src_hash(term), "t": "生物学的製剤"}, lang="ja"), [])
+        untranslated = {"_src": _exam_en.src_hash(zh), "stem": zh["stem"]}
+        problems = _exam_en.entry_problems("k", zh, untranslated, lang="ja")
+        self.assertTrue(any("Chinese-only characters" in p for p in problems), problems)
+        self.assertTrue(any("no kana" in p for p in problems), problems)
+        cut = {"_src": _exam_en.src_hash(zh),
+               "stem": "PASI 10 超の治療として正しいのはどれか。50歳未満の患者、約1,200万人"}
+        self.assertTrue(any("cutoff 50 is 以下" in p for p in _exam_en.entry_problems("k", zh, cut, lang="ja")))
+        punct = {"_src": _exam_en.src_hash(zh),
+                 "stem": "PASI 10 超の治療として正しいのはどれか，50歳以下の患者、約1,200万人"}
+        self.assertTrue(any("punctuation" in p for p in _exam_en.entry_problems("k", zh, punct, lang="ja")))
+        # 面皰 (comedo) is the Japanese term; 皰 anywhere else is the Chinese form of 疱.
+        for zh_t, ja_t, good in (("面皰", "面皰", True), ("水皰", "水皰", False), ("水皰", "水疱", True)):
+            got = _exam_en.entry_problems("k", {"t": zh_t}, {"_src": _exam_en.src_hash({"t": zh_t}), "t": ja_t},
+                                          lang="ja")
+            self.assertEqual(got == [], good, got)
+        self.assertEqual(_exam_en.lang_dir("ja"), _exam_en.DATA / "ja")
+
     def test_validation_flags_markup_added_to_plain_text(self):
         zh = {"t": "真皮乳頭水腫"}
         en = {"_src": _exam_en.src_hash(zh), "t": "<b>Papillary dermal edema</b>"}

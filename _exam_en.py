@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """Translation overlays for the exam section: English (/en/exam/**, DECISIONS D-25),
-Korean (/ko/exam/**, D-28) and later Japanese, one directory per language:
+Korean (/ko/exam/**, D-28) and Japanese (/ja/exam/**, D-30), one directory per language:
 data/exam/<lang>/ (`--lang`, default en). The format below is the same for each.
 
 The zh-Hant exam data in data/exam/*.json stays the single source of truth for
@@ -26,7 +26,7 @@ Units: questions, explanations, mock, slide_cards, slide_patterns, timemachine, 
 (考點: name / how.<i>.t / traps.<i>.desc, plus _rule) and
 notes/fitz-<n> (one per chapter; records are note sections, paths are text-run indices).
     check                                     validate overlays (no CJK, paths, numbers, Latin terms)
-Every subcommand takes --lang (en, ko); the checks are per language (LANG_RULES).
+Every subcommand takes --lang (en, ko, ja); the checks are per language.
 """
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "exam"
 EN = DATA / "en"
-LANGS = ("en", "ko")
+LANGS = ("en", "ko", "ja")
 
 
 def lang_dir(lang: str = "en") -> Path:
@@ -282,11 +282,86 @@ def ko_problems(key: str, p: str, z: str, k: str) -> list[str]:
     return out
 
 
+KANA = re.compile(r"[\u3041-\u309f\u30a0-\u30ff]")
+# Characters correct Japanese never contains: Chinese function words, Traditional forms
+# whose modern Japanese form differs (學 -> 学, 癢 -> 痒, 皰 -> 疱 …; not 鬆 搔 剝 頰, which
+# Japanese medical writing uses: 骨粗鬆症, 搔破) and Simplified forms
+# Japanese does not share. Japanese is written with kanji, so "Han left" cannot mean
+# "untranslated" (D-28); these characters and missing kana can.
+JA_FORBIDDEN = set(
+    "這們嗎呢吧您妳她牠哪麼沒讓很喔"
+    "與會說從對將點體學醫藥發關經實變屬價續隨齡歲劑檢驗斷顯傳應處當區廣觀邊總圖譯歷稱舊彈"
+    "齒寫讀聽擴擊據證黃狀腦氣灣戰數樣號歐亞惡壓圍參雜雙鐵縣蟲癢濕囊臟脫髮壞歸盡輕嚴獨舉樂"
+    "驅覺營勞燒鹽隱靜爭淨稅惱擔膽兒帶滯遞臉皰臺"
+    "攝錄黏絲綠棕顏腳鬍軀眾鄰彎擠抓啟侷觸"
+    "这们个吗对说从发关经实变价续龄岁剂检验显传应处广观边总图译历弹"
+)
+ZH_PUNCT = re.compile(r"[，；]")
+# A Chinese sentence, not a bare term (尋常性天疱瘡 may stay all kanji in Japanese), has
+# these; 的/在 alone also occur inside terms (生物學的製劑, 潛在性), hence the count.
+ZH_FUNCTION = re.compile(r"[的是在與和或於也但而若則會將這該並及]")
+CUT_UNIT = r"(\d+(?:\.\d+)?)\s*(?:歲|個月|週|天|年|小時|分鐘|公斤|kg|mm|cm|%|次|mg|g)?\s*"
+# Inclusive / exclusive cutoffs (以下 includes N, 未滿 excludes it); Japanese uses the same
+# words, so a different one there changes who a rule applies to.
+ZH_CUT_AFTER = ((r"(?<!不)以下|以內", "le"), (r"(?<!不)以上", "ge"))
+ZH_CUT_BEFORE = ((r"未滿|不到|不滿", "lt"), (r"(?<!不)超過", "gt"))
+JA_CUT = {"le": r"以下|以内", "lt": r"未満", "ge": r"以上", "gt": r"超|を超え|より多"}
+JA_CUT_WORD = {"le": "以下", "lt": "未満", "ge": "以上", "gt": "超（を超える）"}
+
+
+def zh_cutoffs(t: str) -> list[tuple[str, str]]:
+    out = []
+    for pat, q in ZH_CUT_AFTER:
+        out += [(m.group(1), q) for m in re.finditer(CUT_UNIT + "(?:" + pat + ")", t)]
+    for pat, q in ZH_CUT_BEFORE:
+        out += [(m.group(1), q) for m in re.finditer("(?:" + pat + r")\s*(\d+(?:\.\d+)?)", t)]
+    return out
+
+
+def ja_cutoffs(t: str, num: str) -> set[str]:
+    n = r"(?<![\d.])" + re.escape(num) + r"(?![\d.])"
+    return {q for q, pat in JA_CUT.items()
+            if re.search(n + r"[^\d]{0,8}?(?:" + pat + ")", t) or re.search("(?:" + pat + r")[^\d]{0,3}?" + n, t)}
+
+
+def ja_problems(key: str, p: str, z: str, j: str) -> list[str]:
+    """Japanese text checks of one value (D-30): no Chinese-only characters or Chinese
+    punctuation, kana in the translation of a Chinese sentence, the same inclusive or
+    exclusive cutoffs, every number and Latin term kept."""
+    out = []
+    zt, jt = TAG.sub(" ", z), TAG.sub(" ", j)
+    bad = sorted({c for c in jt.replace("面皰", "") if c in JA_FORBIDDEN})  # 面皰 (comedo) is Japanese
+    if bad:
+        out.append(f"{key} {p}: Chinese-only characters in Japanese: {bad[:8]}")
+    if ZH_PUNCT.search(jt):
+        out.append(f"{key} {p}: Chinese punctuation ， or ； in Japanese")
+    fn = len(ZH_FUNCTION.findall(zt))
+    if (fn >= 2 or fn and len(CJK.findall(zt)) >= 12) and not KANA.search(jt):
+        out.append(f"{key} {p}: no kana in Japanese: {jt[:60]}")
+    cuts: dict[str, set[str]] = {}
+    for num, q in zh_cutoffs(zt):
+        cuts.setdefault(num, set()).add(q)
+    for num, qs in cuts.items():  # 超過 4mm 以上 names both: either word is faithful
+        got = ja_cutoffs(jt, num)
+        if got and not qs & got:
+            words = "/".join(JA_CUT_WORD[q] for q in sorted(qs))
+            out.append(f"{key} {p}: cutoff {num} is {words} in the Chinese, not {sorted(got)}")
+    ja_nums = set(NUM.findall(jt)) | set(NUM.findall(jt.replace(",", "")))
+    miss = sorted(n for n in set(NUM.findall(zt)) if n not in ja_nums)
+    if miss:
+        out.append(f"{key} {p}: numbers lost {miss}")
+    jlow = jt.lower()
+    lost = sorted({w for w in LATIN.findall(zt) if w.lower() not in jlow})
+    if lost:
+        out.append(f"{key} {p}: Latin terms lost {lost[:6]}")
+    return out
+
+
 def entry_problems(key: str, zh: dict[str, str], en: dict, *, html_text: bool = False,
                    lang: str = "en") -> list[str]:
     """Problems of one translated record; html_text: its values are HTML (notes), not plain text."""
-    if lang == "ko":
-        return ko_entry_problems(key, zh, en, html_text=html_text)
+    if lang in ("ko", "ja"):
+        return cjk_entry_problems(key, zh, en, html_text=html_text, lang=lang)
     out = []
     if en.get("_src") != src_hash(zh):
         return []  # stale entries are reported, not validated
@@ -319,16 +394,19 @@ def entry_problems(key: str, zh: dict[str, str], en: dict, *, html_text: bool = 
     return out
 
 
-def ko_entry_problems(key: str, zh: dict[str, str], ko: dict, *, html_text: bool = False) -> list[str]:
+def cjk_entry_problems(key: str, zh: dict[str, str], ko: dict, *, html_text: bool = False,
+                       lang: str = "ko") -> list[str]:
+    """Korean or Japanese record checks; the text rules differ (ko_problems / ja_problems)."""
     out = []
     if ko.get("_src") != src_hash(zh):
         return []  # stale entries are reported, not validated
+    text_problems = ko_problems if lang == "ko" else ja_problems
     for p, z in zh.items():
         k = ko.get(p)
         if not isinstance(k, str) or not k.strip():
-            out.append(f"{key} {p}: missing Korean")
+            out.append(f"{key} {p}: missing {'Korean' if lang == 'ko' else 'Japanese'}")
             continue
-        out += ko_problems(key, p, z, k)
+        out += text_problems(key, p, z, k)
         if sorted(TAG.findall(z)) != sorted(TAG.findall(k)):
             out.append(f"{key} {p}: markup differs")
         if html_text and re.search(r"[<>]|&(?![a-zA-Z]+;|#\d+;)", TAG.sub("", k)):
