@@ -34,14 +34,6 @@
   var lastSearch = null;
   var lastPainted = null, lastMatches = [];
   var EXAM_BY_URL = {};
-  // Published Korean site pages (/ko/exam/nav-search.json, D-29): on Korean
-  // pages their catalog entries link to the Korean page. Until that list has
-  // loaded (or failed to), Korean pages list no catalog entries, so no result
-  // can open a Chinese page that has a Korean one.
-  var KO_SITE = {}, koSiteKnown = false;
-  function siteUrl(S, url) {
-    return pageLang(S) === 'ko' && KO_SITE[url] ? (url === '/' ? '/ko' : '/ko' + url) : url;
-  }
 
   function escapeHtml(value) {
     return String(value || '')
@@ -106,7 +98,6 @@
         var list = [{ url: lang.base, title: lang.hub, heads: [] },
                     { url: lang.base + '/concepts', title: lang.concepts, heads: [] }];
         data.forEach(function (row) {
-          if (row && Array.isArray(row.site)) row.site.forEach(function (u) { KO_SITE[String(u)] = true; });
           if (!Array.isArray(row) || !/^\d+$/.test(String(row[0]))) return;
           list.push({
             url: lang.base + '/fitz-' + row[0],
@@ -125,17 +116,9 @@
           EXAM_BY_URL[item.url] = item;
         });
         EXAM = list;
-        koSiteKnown = true;
         if (lastSearch && lastSearch.S.fresh(lastSearch.q, lastSearch.epoch)) lastSearch.S.rerender();
       })
-      .catch(function () {
-        examLoading = null;
-        // No list: catalog entries keep their zh URLs rather than stay hidden.
-        if (!koSiteKnown && pageLang(S) === 'ko') {
-          koSiteKnown = true;
-          if (lastSearch && lastSearch.S.fresh(lastSearch.q, lastSearch.epoch)) lastSearch.S.rerender();
-        }
-      });
+      .catch(function () { examLoading = null; });
   }
 
   // The site writes both 疱/皰 and 麻/痲 (帶狀疱疹, 帶狀皰疹); match either.
@@ -150,11 +133,10 @@
 
   function localHits(S, q, words) {
     var hits = [];
-    var waitKo = pageLang(S) === 'ko' && !koSiteKnown;
     (S.index() || []).forEach(function (it) {
-      if (waitKo || !it || !it.search || !hasAll(fold(it.search), words)) return;
+      if (!it || !it.search || !hasAll(fold(it.search), words)) return;
       var title = fold(S.norm(it.title));
-      hits.push({ url: siteUrl(S, it.url), title: it.title, meta: it.meta || '', subs: [],
+      hits.push({ url: it.url, title: it.title, meta: it.meta || '', subs: [],
         score: title.indexOf(q) >= 0 ? 100 : hasAll(title, words) ? 80 : 50 });
     });
     (EXAM || []).forEach(function (ch) {
@@ -330,7 +312,7 @@
     }
     var local = localHits(S, fold(q), words.map(fold));
     var pf = S.pagefind();
-    paint(S, q, words, local, null, !!pf || (pageLang(S) === 'ko' && !koSiteKnown));
+    paint(S, q, words, local, null, !!pf);
     if (!pf) return true;
     // Local matches are already shown; when Pagefind settles, repaint only if
     // no result link has keyboard focus (repainting would remove it). The next

@@ -4102,14 +4102,7 @@ def build(content_date: str | None = None) -> dict[str, str]:
         files["concepts-index.json"] = cx_index
     files["exam-data.json"] = client
     files["search-index.json"] = index
-    nav = nav_search(searched, pages, hub_index)
-    if is_ko():
-        # The published Korean site pages (D-29): header search on Korean pages
-        # links their catalog entries to /ko/... (blog-search.js reads this
-        # trailing object; older readers skip non-array rows).
-        from _ko_site import published_routes
-        nav.append({"site": sorted(published_routes())})
-    files["nav-search.json"] = json.dumps(nav, ensure_ascii=False, separators=(",", ":")) + "\n"
+    files["nav-search.json"] = json.dumps(nav_search(searched, pages, hub_index), ensure_ascii=False, separators=(",", ":")) + "\n"
     if data["mock"]:
         files["mock-data.json"] = mock
     return files
