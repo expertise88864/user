@@ -50,7 +50,7 @@ function fixture(lang='zh-Hant',legacyMedia=false) {
   return {header,nav,burger,link,search,theme,outside,doc,media,handlers,
     open:()=>burger.listeners.click(),isOpen:()=>nav.classList.contains('open'),searches:()=>searches};
 }
-for(const [lang,open,close] of [['zh-Hant','開啟選單','關閉選單'],['en','Open menu','Close menu']]) {
+for(const [lang,open,close] of [['zh-Hant','開啟選單','關閉選單'],['en','Open menu','Close menu'],['ko','메뉴 열기','메뉴 닫기']]) {
   test(`mobile disclosure exposes state and Escape returns focus (${lang})`,()=>{
     const h=fixture(lang);assert.equal(h.burger.attrs['aria-label'],open);
     assert.equal(h.burger.attrs['aria-controls'],h.nav.id);

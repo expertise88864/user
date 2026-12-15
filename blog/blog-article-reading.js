@@ -135,7 +135,7 @@
       if (!DN._diagramBundleLoading) {
         DN._diagramBundleLoading = new Promise(function (resolve, reject) {
           var s = document.createElement('script');
-          s.src = '/blog/blog-diagrams.min.js?v=202612151200';
+          s.src = '/blog/blog-diagrams.min.js?v=202612160900';
           s.defer = true;
           s.onload = resolve;
           s.onerror = reject;

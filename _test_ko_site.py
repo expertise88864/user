@@ -212,6 +212,16 @@ class PruneTests(unittest.TestCase):
         self.assertEqual(ko.kept_entries('blog__b', {'丙': '다', '甲': '가'}, used), {'丙': '다'})
 
 
+class UnitCheckTests(unittest.TestCase):
+    def test_han_only_inside_an_unchanged_source_tag_passes(self):
+        zh = '請<a href="mailto:a@b.c?subject=回饋">寫信</a>。'
+        ok = '<a href="mailto:a@b.c?subject=回饋">메일</a>로 알려 주십시오.'
+        self.assertEqual(ko.unit_problems('k', zh, ok, {'html'}), [])
+        changed = '<a href="mailto:a@b.c?subject=回饋意見">메일</a>로 알려 주십시오.'
+        self.assertTrue(ko.unit_problems('k', zh, changed, {'html'}))
+        self.assertTrue(ko.unit_problems('k', zh, ok.replace('메일', '寫信'), {'html'}))
+
+
 class ExtractTests(unittest.TestCase):
     def test_limit_holds_across_routes(self):
         units = {'/a': [('html', '甲'), ('html', '乙')], '/b': [('html', '丙')]}

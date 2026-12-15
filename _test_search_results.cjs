@@ -10,15 +10,16 @@ const EXAM = [
   [12, 'Soluble Mediators', [['ps', '16. Psoriasis（乾癬的 cytokines）'], ['bad"id', 'x 乾癬']], []],
 ];
 
-function setup({ pagefind = null, index = [], exam = EXAM, en = false } = {}) {
+function setup({ pagefind = null, index = [], exam = EXAM, en = false, lang = null } = {}) {
   const window = { DN: {} };
   const head = { appendChild() {} };
   const document = { getElementById() { return null; }, createElement() { return {}; }, head };
-  const fetch = url => Promise.resolve({ ok: url === '/exam/nav-search.json', json: async () => exam });
+  const navSearch = lang === 'ko' ? '/ko/exam/nav-search.json' : '/exam/nav-search.json';
+  const fetch = url => Promise.resolve({ ok: url === navSearch, json: async () => exam });
   vm.runInNewContext(source, { window, document, fetch, Promise, Object, Math, Array, String, RegExp, Error });
   let epoch = 1;
   const S = {
-    results: { innerHTML: '', addEventListener(type, fn) { this.handlers[type] = fn; }, handlers: {} }, isEn: en, norm, matches: [], renders: 0,
+    results: { innerHTML: '', addEventListener(type, fn) { this.handlers[type] = fn; }, handlers: {} }, isEn: en, lang, norm, matches: [], renders: 0,
     index: () => index, pagefind: () => pagefind,
     set(m, keep) { this.matches = m; this.keeps.push(!!keep); }, keeps: [],
     fresh: (q, e) => e === epoch,
@@ -181,4 +182,24 @@ test('a selected article keeps its selection when Pagefind gives it the Korean U
     { id: 'r1', data: async () => ({ url: '/ko/blog/nhi-derm-drugs.html', meta: { title: '건강보험' }, excerpt: 'NHI', rank: 1, sub_results: [] }) }] });
   for (let i = 0; i < 10; i += 1) await tick();
   assert.equal(current[active].url, '/ko/blog/nhi-derm-drugs', JSON.stringify(current.map(m => m.url)) + ' active=' + active);
+});
+
+test('Korean pages link catalog entries of published Korean pages to /ko from the exam index (D-29)', async () => {
+  const x = setup({ lang: 'ko', exam: [[28, 'Psoriasis', [], []], { site: ['/', '/blog/nhi-derm-drugs'] }],
+    index: [{ title: '健保', url: '/blog/nhi-derm-drugs', search: 'nhi', meta: '' },
+            { title: 'Other', url: '/blog/other', search: 'nhi other', meta: '' }] });
+  x.run('nhi');
+  for (let i = 0; i < 6; i += 1) await tick();
+  const urls = JSON.stringify(x.S.matches.map(m => m.url));
+  assert.ok(urls.includes('"/ko/blog/nhi-derm-drugs"'), urls);
+  assert.ok(urls.includes('"/blog/other"'), 'an untranslated article keeps its zh URL: ' + urls);
+  assert.match(x.S.results.innerHTML, /href="\/ko\/blog\/nhi-derm-drugs"/);
+});
+
+test('zh pages ignore the Korean site list', async () => {
+  const x = setup({ exam: [[28, 'Psoriasis', [], []], { site: ['/blog/nhi-derm-drugs'] }],
+    index: [{ title: '健保', url: '/blog/nhi-derm-drugs', search: 'nhi', meta: '' }] });
+  x.run('nhi');
+  for (let i = 0; i < 6; i += 1) await tick();
+  assert.equal(JSON.stringify(x.S.matches.map(m => m.url)), JSON.stringify(['/blog/nhi-derm-drugs']));
 });

@@ -14,9 +14,11 @@ if (header) header.classList.toggle('dn-nav-expanded', open);
 burger.setAttribute('aria-expanded', String(open));
 var zh = open ? '關閉選單' : '開啟選單';
 var en = open ? 'Close menu' : 'Open menu';
+var lang = document.documentElement.lang;
 burger.setAttribute('data-zh-aria-label', zh);
 burger.setAttribute('data-en-aria-label', en);
-burger.setAttribute('aria-label', document.documentElement.lang.indexOf('en') === 0 ? en : zh);
+burger.setAttribute('aria-label', lang.indexOf('en') === 0 ? en
+  : lang.indexOf('ko') === 0 ? (open ? '메뉴 닫기' : '메뉴 열기') : zh);
 if (restoreFocus) burger.focus();
 }
 closeMenu = function (restoreFocus) {

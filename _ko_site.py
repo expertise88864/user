@@ -665,6 +665,11 @@ def unit_problems(key: str, zh: str, ko: str, kinds: set[str]) -> list[str]:
     if not re.search(r'[\uac00-\ud7af]', plain) and re.search(r'[A-Za-z]', plain) and \
             set(re.findall(r'[A-Za-z][A-Za-z0-9-]*', plain)) <= set(re.findall(r'[A-Za-z][A-Za-z0-9-]*', zh)):
         out = [o for o in out if 'no Hangul' not in o]
+    # Han inside a tag kept exactly as in the source (a mailto subject) is not
+    # untranslated text: the reader never sees it.
+    zh_tags = set(TAG.findall(zh))
+    if not CJK_RE.search(TAG.sub('', ko)) and all(t in zh_tags for t in TAG.findall(ko) if CJK_RE.search(t)):
+        out = [o for o in out if 'Han characters left' not in o]
     if MOJIBAKE_RE.search(ko):
         out.append(f'{key}: accented letter directly before Hangul reads as mojibake '
                    f'({MOJIBAKE_RE.search(ko).group(0)!r}); add a Korean noun or a space')

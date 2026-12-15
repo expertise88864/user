@@ -34,6 +34,12 @@
   var lastSearch = null;
   var lastPainted = null, lastMatches = [];
   var EXAM_BY_URL = {};
+  // Published Korean site pages (/ko/exam/nav-search.json, D-29): on Korean
+  // pages their catalog entries link to the Korean page from the first paint.
+  var KO_SITE = {};
+  function siteUrl(S, url) {
+    return pageLang(S) === 'ko' && KO_SITE[url] ? (url === '/' ? '/ko' : '/ko' + url) : url;
+  }
 
   function escapeHtml(value) {
     return String(value || '')
@@ -98,6 +104,7 @@
         var list = [{ url: lang.base, title: lang.hub, heads: [] },
                     { url: lang.base + '/concepts', title: lang.concepts, heads: [] }];
         data.forEach(function (row) {
+          if (row && Array.isArray(row.site)) row.site.forEach(function (u) { KO_SITE[String(u)] = true; });
           if (!Array.isArray(row) || !/^\d+$/.test(String(row[0]))) return;
           list.push({
             url: lang.base + '/fitz-' + row[0],
@@ -136,7 +143,7 @@
     (S.index() || []).forEach(function (it) {
       if (!it || !it.search || !hasAll(fold(it.search), words)) return;
       var title = fold(S.norm(it.title));
-      hits.push({ url: it.url, title: it.title, meta: it.meta || '', subs: [],
+      hits.push({ url: siteUrl(S, it.url), title: it.title, meta: it.meta || '', subs: [],
         score: title.indexOf(q) >= 0 ? 100 : hasAll(title, words) ? 80 : 50 });
     });
     (EXAM || []).forEach(function (ch) {
