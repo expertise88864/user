@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 import unittest
 from pathlib import Path
 
@@ -100,13 +101,30 @@ class OverlayTest(unittest.TestCase):
             ("長寬比可大於 4:1 的皮瓣", "長さと幅の比が4:1を超えうる皮弁", ["長さと幅の比が4:1の皮弁"], "cutoff 4"),
             ("約 1,200 萬人的資料", "約1,200万人のデータ", ["約1,200人のデータ", "約1,200億人のデータ"], "quantity"),
             ("7 萬至 7 萬元的費用", "7万から7万元の費用", ["7万から7元の費用"], "quantity"),
-            ("每年每百萬人 1–5 例的發生率", "年間100万人あたり1–5例の発生率", [], "quantity"),
+            ("每年每百萬人 1–5 例的發生率", "年間100万人あたり1–5例の発生率", ["年間1–5例の発生率"], "quantity"),
+            ("療程不超過2週", "治療は2週間以下", ["治療は2週間を超える", "治療は2週間"], "cutoff 2"),
+            ("療程不應超過2週", "治療は2週間を超えて行わない", ["治療は2週間を超えて行う"], "cutoff 2"),
+            ("未治療可持續超過 3 年", "未治療では3年を超えて持続しうる", ["未治療では3年持続しうる"], "cutoff 3"),
+            ("50 歲的病人", "50歳の患者", ["50歳以上の患者", "50歳未満の患者"], "cutoff only"),
+            ("皮質醇為 5 µg/dL 或更低", "コルチゾールが 5 µg/dL 以下", ["コルチゾールが 5 µg/dL 以上", "コルチゾールが 5 µg/dL"], "cutoff 5"),
+            ("比例不超過 3–4:1 的皮瓣", "比が 3–4:1 以下の皮弁", ["比が 3–4:1 以上の皮弁"], "cutoff 3"),
+            ("見 p.417 以下把本章的重點列出", "p.417 次のとおり本章の要点を示す", [], "cutoff"),
+            ("2 週內的病灶", "2週以内の病変", [], "cutoff"),
+            ("至少 3 次的治療", "少なくとも3回の治療", ["3回の治療"], "cutoff 3"),
+            ("最多 20% 的病人", "最大20%の患者", ["20%の患者", "20%以上の患者"], "cutoff 20"),
             ("頭髮每個月約生長1 cm", "毛髪は毎月約1 cm伸びる", ["毛髪は毎月約1 mm伸びる", "毛髪は毎月約1伸びる"], "unit"),
-            ("每日 5 mg/kg 的劑量", "1日5 mg/kgの用量", ["1日5 g/kgの用量"], "unit"),
+            ("每日 5 mg/kg 的劑量", "1日5 mg/kgの用量", ["1日5 g/kgの用量", "1日5 mgの用量"], "unit"),
+            ("劑量是 20 mg/kg/天的藥", "用量は20 mg/kg/日の薬", ["用量は20 mg/kgの薬", "用量は20 mg/日の薬"], "unit"),
+            ("每日口服 35 mg/kg 的藥", "35 mg/kg/日を内服する薬", ["35 mg/日を内服する薬"], "unit"),
         ):
             self.assertEqual(found(z, good), [], z)
             for bad in bads:
                 self.assertTrue(any(what in p for p in found(z, bad)), (z, bad, found(z, bad)))
+        # A long medical word after a number must not make the cutoff search backtrack.
+        start = time.perf_counter()
+        for num in ("5", "40"):
+            _exam_en.ja_cutoffs(f"{num} {'methylchloroisothiazolinone' * 40}", num)
+        self.assertLess(time.perf_counter() - start, 1)
         # 多於 before a period is 多 + 於 (mostly within), not "more than".
         self.assertEqual(found("多於 2 年內自行消退", "多くは2年以内に自然消退する"), [])
         # 面皰 (comedo) is the Japanese term; 皰 anywhere else is the Chinese form of 疱.

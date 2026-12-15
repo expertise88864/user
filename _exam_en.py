@@ -301,20 +301,25 @@ ZH_PUNCT = re.compile(r"[，；]")
 # these; 的/在 alone also occur inside terms (生物學的製劑, 潛在性), hence the count.
 ZH_FUNCTION = re.compile(r"[的是在與和或於也但而若則會將這該並及]")
 # Inclusive / exclusive cutoffs (以下 includes N, 未滿 excludes it); Japanese uses the same
-# words, so a different or missing one there changes who a rule applies to.
+# words, so a different or missing one there changes who a rule applies to. The number of a
+# page reference is not a cutoff ("p.417 以下把…" means "the following").
 CUT_NUM = r"(\d+(?:,\d{3})*(?:\.\d+)?)"
-CUT_UNIT = CUT_NUM + r"\s*(?:歲|個月|週|天|年|小時|分鐘|公斤|kg|mm|cm|%|次|mg|g)?\s*"
-ZH_CUT_AFTER = ((r"(?<!不)以下|以內", "le"), (r"(?<!不)以上", "ge"))
+CUT_UNIT = (r"(?<![\d.])" + CUT_NUM + r"\s*(?:歲|個月|週|天|年|小時|分鐘|公斤|次|[A-Za-zµμ%°]{1,8}[23]?(?:/[A-Za-z]{1,6}[23]?){0,3})?\s*")
+ZH_CUT_AFTER = ((r"(?<!不)以下|以內|或更[少低小短輕]", "le"), (r"(?<!不)以上|或更[多高久長大]", "ge"))
 # 多於 is left out: in these texts "多於 2 年內緩解" is 多 + 於 (mostly within 2 years).
 ZH_CUT_BEFORE = ((r"未滿|不到|不滿|[小少低]於(?!或?等於)", "lt"), (r"超過|[大高]於(?!或?等於)", "gt"),
-                 (r"[小少低]於或?等於", "le"), (r"[大多高]於或?等於", "ge"))
-# 不超過, 不宜超過, 最好不要低於: the negated word states the opposite side of the same boundary.
-ZH_NEGATED = re.compile(r"(?:不|未|沒有|勿|避免)[^\d，。；、]{0,6}$")
+                 (r"[小少低]於或?等於|最多|至多", "le"), (r"[大多高]於或?等於|至少|最少|起碼", "ge"))
+# 不超過, 不宜超過, 最好不要低於: the negated word states the opposite side of the same
+# boundary. Japanese says that (以下, を超えない) or negates the clause (を超えて使用しない,
+# sense "gt!"); a plain を超える is the reverse of the rule. A negative further off may belong
+# to another word (未治療可持續超過 3 年, 不建議連續使用超過 10 天), so both readings pass there.
+ZH_NEGATED = re.compile(r"(?:不|未|沒有|沒|勿|別|無法)(?:[應宜可能得要會該再]|需要|建議|允許|曾|得以|可以)*$")
+ZH_NEGATIVE_NEAR = re.compile(r"(?:不|未|沒有|勿|避免)[^\d，。；、]{0,6}$")
 CUT_OPPOSITE = {"gt": "le", "le": "gt", "lt": "ge", "ge": "lt"}
 # What may stand between a Japanese number and its word: the end of a range or ratio
-# (3–4, 4:1, 1/3), a unit (J/cm2) and a parenthesis (20°C（68°F）).
-JA_CUT_TAIL = (r"(?:\s*%?\s*[-–—~～〜/:：]\s*\d[\d.,]*)?\s*(?:/?[A-Za-zµμ°%]+[23]?)*\s*(?:（[^（）]*）)?"
-               r"[^\d、。]{0,14}?")
+# (3–4, 4:1, 3–4:1, 1/3), a unit (J/cm2) and a parenthesis (20°C（68°F）).
+JA_CUT_TAIL = (r"(?:\s*%?\s*[-–—~～〜/:：]\s*\d[\d.,]*){0,2}\s*[A-Za-zµμ°%]{0,12}[23]?(?:/[A-Za-zµμ%]{1,8}[23]?){0,3}"
+               r"\s*(?:（[^（）]{0,40}）)?[^\d、。]{0,14}?")
 JA_CUT_AFTER = {
     "le": r"以下|以内|まで|を(?:超え|越え|超さ|上回ら)な",
     "lt": r"未満|に満たな|弱(?=[でのが、）]|$)|より[^\d、。]{0,6}(?:小さ|少な|低|短|若|軽)|を(?:はるかに|大きく)?下回(?!らな)",
@@ -322,7 +327,9 @@ JA_CUT_AFTER = {
     "gt": r"超(?!え|さ)|を(?:はるかに|大きく)?(?:超え|越え|超す|上回)(?!な|らな)"
           r"|より[^\d、。]{0,6}(?:大き|多|高|長|重|厚)",
 }
-JA_CUT_BEFORE = {"le": r"≤|≦", "lt": r"<|&lt;|＜", "ge": r"≥|≧", "gt": r">|&gt;|＞"}
+JA_CUT_BEFORE = {"le": r"≤|≦|最大|最長|最高|多くても|せいぜい", "lt": r"<|&lt;|＜",
+                 "ge": r"≥|≧|少なくとも|最低|最少", "gt": r">|&gt;|＞"}
+JA_NEGATION = re.compile(r"ない|なく|なけれ|ず|べから|避け|禁|不可|控え")
 JA_CUT_WORD = {"le": "以下", "lt": "未満", "ge": "以上", "gt": "超（を超える）"}
 
 
@@ -334,16 +341,46 @@ def zh_cutoffs(t: str) -> list[tuple[str, set[str]]]:
     for pat, q in ZH_CUT_BEFORE:
         # "94% 高於 2 mg/kg/day 的 75%" compares with the 75%, not with the dose.
         for m in re.finditer("(?:" + pat + r")\s*約?\s*" + CUT_NUM + r"(?![\d.,]|\s*[A-Za-z/]+\s*的\s*\d)", t):
-            negated = ZH_NEGATED.search(t[max(0, m.start() - 10):m.start()])
-            out.append((m.group(1), {q, CUT_OPPOSITE[q]} if negated else {q}))
+            before, senses = t[max(0, m.start() - 10):m.start()], {q}
+            if not re.match(r"至|最|起", m.group(0)):
+                if ZH_NEGATED.search(before):
+                    senses = {CUT_OPPOSITE[q], q + "!"}
+                elif ZH_NEGATIVE_NEAR.search(before):
+                    senses = {q, CUT_OPPOSITE[q]}
+            out.append((m.group(1), senses))
     return [(n.replace(",", ""), qs) for n, qs in out]
+
+
+# The reverse: a cutoff only the Japanese states. Chinese has more ways to say one than
+# zh_cutoffs reads (2 週內, 滿 18 歲, 40 歲後, >5), so any of those near the number counts.
+JA_CUT_STRICT = re.compile(CUT_NUM + r"\s*(?:歳|か月|カ月|ヶ月|週間?|日間?|年間?|時間|分|回|個|例|人|[A-Za-zµμ%°]{1,6}(?:/[A-Za-z]{1,4})*)?"
+                           r"\s*(以下|未満|以上|超(?!え|さ|音|微|短|長|軟|高|広|急|低))")
+ZH_CUT_HINT = re.compile(r"以[上下內]|或更|[內多餘逾滿後前起達至到破]|不足|不[及超]|超[過出]|[大小少高低快慢長短早晚厚薄]於|至少|最[多少大高低長短]"
+                         r"|[<>≤≥≦≧＜＞+＋]|&[lg]t;|more|less|least|most|over|under|above|below|up to|within|exceed")
+
+
+def ja_added_cutoffs(zt: str, jt: str) -> list[str]:
+    zn, out = re.sub(r"(?<=\d),(?=\d{3})", "", zt), []
+    if re.search(r"[一二兩三四五六七八九十半][^\d，。；、]{0,3}以[上下內]", zn):
+        return []  # 一週以上 -> 1週間以上: the number is not a digit in the Chinese
+    for num, word in JA_CUT_STRICT.findall(jt):
+        near = [zn[max(0, m.start() - 12):m.end() + 12]
+                for m in re.finditer(r"(?<![\d.])" + re.escape(num.replace(",", "")) + r"(?![\d.])", zn)]
+        if near and not any(ZH_CUT_HINT.search(c) for c in near):
+            out.append(num + word)
+    return out
 
 
 def ja_cutoffs(t: str, num: str) -> set[str]:
     t = re.sub(r"(?<=\d),(?=\d{3})", "", t)
     n = r"(?<![\d.])" + re.escape(num) + r"(?![\d.])"
-    return ({q for q, pat in JA_CUT_AFTER.items() if re.search(n + JA_CUT_TAIL + "(?:" + pat + ")", t)}
-            | {q for q, pat in JA_CUT_BEFORE.items() if re.search("(?:" + pat + r")\s*" + n, t)})
+    out = {q for q, pat in JA_CUT_BEFORE.items() if re.search("(?:" + pat + r")[^\d、。]{0,4}" + n, t)}
+    for q, pat in JA_CUT_AFTER.items():
+        for m in re.finditer(n + JA_CUT_TAIL + "(?:" + pat + ")", t):
+            out.add(q)
+            if JA_NEGATION.search(t[m.end():m.end() + 40].split("。")[0]):
+                out.add(q + "!")
+    return out
 
 
 # Quantities with 萬/億 (Japanese 万/億) compare by value, so 100,000 = 10万 is fine and
@@ -352,6 +389,8 @@ JA_SCALE = {"萬": 10 ** 4, "万": 10 ** 4, "億": 10 ** 8, "千萬": 10 ** 7, "
             "百萬": 10 ** 6, "百万": 10 ** 6, "十萬": 10 ** 5, "十万": 10 ** 5}
 QUANTITY = re.compile(r"(?<![\d.])(?<!\d,)(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
                       r"\s*([千百十][萬万]|[萬万億])?")
+
+BARE_SCALE = re.compile(r"(?<![\d\s.一二三四五六七八九十百千数數幾兩])([千百十][萬万])")
 
 
 def quantities(t: str) -> tuple[list[float], list[float]]:
@@ -362,21 +401,31 @@ def quantities(t: str) -> tuple[list[float], list[float]]:
         every.append(v)
         if m.group(2):
             scaled.append(v)
-    every += [JA_SCALE[w] for w in re.findall(r"每\s*([百十]萬)", t)]  # 每百萬人 -> 100万人あたり
+    for w in BARE_SCALE.findall(t):  # 每百萬人 -> 100万人あたり: the population is part of the rate
+        scaled.append(JA_SCALE[w])
+        every.append(JA_SCALE[w])
     return scaled, every
 
 
 # A number and the unit written right after it. Latin units stay as they are; a Chinese
 # unit may become the Latin or the Japanese word.
-UNIT_LATIN = (r"(?:mm|cm|nm|[µμ]m|km|m|mg|kg|[µμ]g|mcg|ng|pg|g|m[Ll]|d[Ll]|[µμ][Ll]|[Ll]|mJ|kJ|J|mW|W|"
-              r"kHz|MHz|Hz|kDa|Da|kb|bp|mIU|IU|U|Gy|mmol|[µμ]mol|nmol|mmHg|°C|℃|%)(?![A-Za-z])")
-UNIT_PAIR = re.compile(r"(?<![\d.A-Za-z])(\d+(?:,\d{3})*(?:\.\d+)?)\s*(" + UNIT_LATIN + ")")
+UNIT_LATIN = (r"(?:mmHg|mmol|[µμ]mol|nmol|mm|cm|nm|[µμ]m|km|m|mg|kg|[µμ]g|mcg|ng|pg|g|m[Ll]|d[Ll]|[µμ][Ll]|[Ll]|"
+              r"mJ|kJ|J|mW|W|kHz|MHz|Hz|kDa|Da|kb|bp|mIU|IU|U|Gy|°C|℃|%)[23²³]?(?![A-Za-z])")
+UNIT_PER = {"天": "day", "日": "day", "d": "day", "週": "week", "wk": "week", "月": "month", "年": "year",
+            "yr": "year", "次": "dose", "回": "dose", "小時": "h", "時間": "h", "hr": "h", "hour": "h",
+            "分鐘": "min", "分": "min", "公斤": "kg"}
+UNIT_DENOM = r"(?:[A-Za-zµμ]{1,6}[23²³]?(?![A-Za-z])|小時|時間|分鐘|公斤|[天日週月年次回分])"
+UNIT_PAIR = re.compile(r"(?<![\d.A-Za-z])(\d+(?:,\d{3})*(?:\.\d+)?)\s*(" + UNIT_LATIN + r")((?:\s*/\s*" + UNIT_DENOM + ")*)")
 
 
 def unit_pairs(t: str) -> Counter:
-    return Counter((m.group(1).replace(",", ""), m.group(2).replace("μ", "µ").replace("mcg", "µg")
-                    .replace("ml", "mL").replace("dl", "dL").replace("℃", "°C"))
-                   for m in UNIT_PAIR.finditer(t))
+    """(number, whole unit with its denominators) occurrences: 5 mg/kg/天 is ("5", "mg/kg/day")."""
+    out: Counter = Counter()
+    for num, unit, per in UNIT_PAIR.findall(t):
+        parts = [unit] + [UNIT_PER.get(d.strip(), d.strip()) for d in per.split("/")[1:]]
+        whole = "/".join(parts).translate(str.maketrans("μ²³", "µ23")).replace("℃", "°C").replace("mcg", "µg")
+        out[num.replace(",", ""), re.sub(r"(?<=[mdµ])l\b", "L", whole)] += 1
+    return out
 
 
 def ja_problems(key: str, p: str, z: str, j: str) -> list[str]:
@@ -393,19 +442,27 @@ def ja_problems(key: str, p: str, z: str, j: str) -> list[str]:
     fn = len(ZH_FUNCTION.findall(zt))
     if (fn >= 2 or fn and len(CJK.findall(zt)) >= 12) and not KANA.search(jt):
         out.append(f"{key} {p}: no kana in Japanese: {jt[:60]}")
-    cuts: dict[str, set[str]] = {}
+    both = {m.replace(",", "") for m in re.findall(r"超過\s*" + CUT_UNIT + "以上", zt)}
     for num, qs in zh_cutoffs(zt):
-        cuts.setdefault(num, set()).update(qs)
-    for num, qs in cuts.items():  # 超過 4mm 以上 names both: either word is faithful
+        if num in both:  # 超過 4mm 以上 names both: either word is faithful
+            qs = {"gt", "ge"}
         got = ja_cutoffs(jt, num)
         if not qs & got:
-            words = "/".join(JA_CUT_WORD[q] for q in sorted(qs))
+            words = "/".join(JA_CUT_WORD[q] for q in sorted(qs) if q in JA_CUT_WORD)
             out.append(f"{key} {p}: cutoff {num} is {words} in the Chinese, not {sorted(got) or 'stated'}")
+    added = ja_added_cutoffs(zt, jt)
+    if added:
+        out.append(f"{key} {p}: cutoff only in the Japanese {added[:4]}")
     (zh_big, zh_all), (ja_big, ja_all) = quantities(zt), quantities(jt)
     changed = list((Counter(zh_big) - Counter(ja_all)).elements()) + list((Counter(ja_big) - Counter(zh_all)).elements())
     if changed:
         out.append(f"{key} {p}: 萬/億 quantity changed {[f'{v:,.0f}' for v in changed[:4]]}")
-    units = unit_pairs(zt) - unit_pairs(jt)
+    ja_units = unit_pairs(jt)
+    units = unit_pairs(zt) - ja_units
+    for num, unit in list(units):  # 每日 5 mg/kg may be written 5 mg/kg/日
+        if any(re.search(pat, zt) and ja_units[num, unit + per] for pat, per in
+               ((r"每[日天]|[一1]\s*[日天]", "/day"), (r"每[週周]", "/week"), (r"每次|單次", "/dose"))):
+            del units[num, unit]
     if units:
         out.append(f"{key} {p}: number with unit lost {[' '.join(u) for u in sorted(units)][:6]}")
     ja_nums = set(NUM.findall(jt)) | set(NUM.findall(jt.replace(",", "")))
