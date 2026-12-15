@@ -5025,7 +5025,7 @@
   "items.1.label": "옳음",
   "items.1.text": "LCH의 약 60%가 BRAF V600E 돌연변이를 가지며(Fig. 117-1에서는 50%–65%) 가장 흔한 돌연변이임; BRAF 야생형 중 33%가 MAP2K1 돌연변이를 가짐. McKee: BRAF V600E 약 50%, MAP2K1이 추가로 19%를 차지함.",
   "items.2.label": "옳음",
-  "items.2.text": "1세 미만 소아에서 피부에만 국한된 진정한 LCH가 더 흔함; 18개월을 넘으면 multisystem LCH의 위험이 높아짐.",
+  "items.2.text": "1세 이하 소아에서 피부에만 국한된 진정한 LCH가 더 흔함; 18개월을 넘으면 multisystem LCH의 위험이 높아짐.",
   "items.3.label": "틀림(이 문제의 정답)",
   "items.3.text": "폐는 최근 연구에서 폐 침범이 불량한 예후 인자임을 확인하지 못하여 더 이상 high-risk organ으로 분류되지 않음. 또한 diabetes insipidus가 불량한 예후를 예측한다는 자료도 없음. 실제 at-risk organs는 조혈계, 간, 비장임.",
   "flags.0": "McKee 5e(p.1491)는 여전히 골수, 간, 폐 침범을 high-risk 인자로 기술함; 이 문제는 Fitzpatrick 9e의 더 최신 위험 분류(폐는 더 이상 risk organ이 아님)에 따라 판단하였으며 공식 정답과 일치함."
@@ -6073,7 +6073,7 @@
   "items.1.label": "옳음",
   "items.1.text": "절개선을 cosmetic unit의 경계나 윤곽선에 두면 시선이 변화를 예상하는 자연스러운 전환 구역에 흉터가 가려져 덜 눈에 띔.",
   "items.2.label": "옳음",
-  "items.2.text": "Ellipse의 이상적인 길이 대 너비 비는 3.5:1로 dog-ear를 줄임; 조직 신전성이 나쁘거나 볼록한 부위에서는 4:1 이상으로 늘릴 수 있고 오목하거나 조직이 이완된 부위에서는 3:1 미만으로 줄일 수 있음.",
+  "items.2.text": "Ellipse의 이상적인 길이 대 너비 비는 3.5:1로 dog-ear를 줄임; 조직 신전성이 나쁘거나 볼록한 부위에서는 4:1 이상으로 늘릴 수 있고 오목하거나 조직이 이완된 부위에서는 3:1 이하로 줄일 수 있음.",
   "items.3.label": "옳음",
   "items.3.text": "Fusiform excision의 장축은 relaxed skin tension lines를 따라야 함; RSTL은 대체로 아래 근육의 당기는 방향과 수직임."
  },
@@ -8276,7 +8276,7 @@
   "_src": "be1dbf5c9c93",
   "summary": "①②③이 옳음, 정답 C.",
   "items.0.label": "옳음",
-  "items.0.text": "Tetracyclines는 빠르게 석회화되는 조직에 침착하여 치아에 비가역적인 황갈색 착색을 일으키고 태아 골격 성장을 억제한다는 보고가 있음; 따라서 임산부(특히 임신 4개월 이후)에게 투여하지 않아야 하며, 9세 미만 소아의 acne에도 권장되지 않음.",
+  "items.0.text": "Tetracyclines는 빠르게 석회화되는 조직에 침착하여 치아에 비가역적인 황갈색 착색을 일으키고 태아 골격 성장을 억제한다는 보고가 있음; 따라서 임산부(특히 임신 4개월 이후)에게 투여하지 않아야 하며, 9세 이하 소아의 acne에도 권장되지 않음.",
   "items.1.label": "옳음",
   "items.1.text": "Isotretinoin은 피지샘 활동을 강하게 억제함; 일부 환자에서는 억제가 적어도 1년 지속될 수 있으나 대부분의 환자는 약을 끊은 후 2–4개월에 피지 분비가 정상으로 회복되므로, 피지 억제로 장기 관해를 설명할 수 없음.",
   "items.2.label": "옳음",

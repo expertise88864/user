@@ -109,7 +109,7 @@
  "yaws-clinical": {
   "_src": "8802a55368d3",
   "1": "7. Yaws: Clinical Features(요스: 임상 양상)",
-  "4": "전염성 병변과의 <strong>직접 피부 접촉</strong>으로 전파되며 피부 찰과상이나 미란이 감염에 유리함; <strong class=\"ex-n\">15세 미만</strong> 소아에서 가장 많이 침범하며 발생 정점은 <strong class=\"ex-n\">6–10 years</strong>.<span class=\"ex-ref\">p.3178</span>",
+  "4": "전염성 병변과의 <strong>직접 피부 접촉</strong>으로 전파되며 피부 찰과상이나 미란이 감염에 유리함; <strong class=\"ex-n\">15세 이하</strong> 소아에서 가장 많이 침범하며 발생 정점은 <strong class=\"ex-n\">6–10 years</strong>.<span class=\"ex-ref\">p.3178</span>",
   "10": "Stage(병기)",
   "12": "Timing(시기)",
   "14": "Key findings(요점)",
