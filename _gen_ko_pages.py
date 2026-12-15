@@ -66,16 +66,47 @@ def rewrite_internal_links(src: str) -> str:
     return re.sub(r'(<a\b[^>]*?\bhref=)(["\'])([^"\']+)\2', patch, src, flags=re.I)
 
 
+def shared_entity(frag: str) -> bool:
+    """Entity ids every language shares (DECISIONS D-26): the physician, the
+    site, the glossary's term set and terms, the calculators."""
+    return frag in GLOBAL_ENTITY_FRAGMENTS or frag == '#termset' or frag.startswith(('#term-', '#tool-'))
+
+
+ZH_LANG_RE = re.compile(r'("inLanguage"\s*:\s*)"zh-(?:Hant-TW|Hant|TW)"')
+
+
+def chinese_objects(data) -> list[bool]:
+    """For each zh inLanguage, in source order: whether its object's url still
+    leads to a Chinese page (a page with no Korean version yet), so it stays zh."""
+    out: list[bool] = []
+
+    def walk(node) -> None:
+        if isinstance(node, list):
+            for item in node:
+                walk(item)
+        elif isinstance(node, dict):
+            url = node.get('url')
+            route = url[len(DOMAIN):].split('#')[0] if isinstance(url, str) and url.startswith(DOMAIN) else None
+            for key, value in node.items():
+                if key == 'inLanguage' and isinstance(value, str) and ZH_LANG_RE.fullmatch(f'"inLanguage":"{value}"'):
+                    out.append(route not in (None, '', '/') and not (route == '/ko' or route.startswith('/ko/')))
+                walk(value)
+
+    walk(data)
+    return out
+
+
 def rewrite_jsonld_urls(src: str) -> str:
     """Point published page URLs at their Korean route; the site root and the
-    global entity ids (/about#physician, /#website …) stay shared."""
+    shared entity ids (/about#physician, /#website, /tools#tool-… …) stay.
+    inLanguage becomes ko except on an object whose url is a Chinese page."""
 
     def url_patch(m: re.Match[str]) -> str:
         url = m.group(1)
         path, frag = (url.split('#', 1) + [''])[:2]
         frag = '#' + frag if frag else ''
         route = path[len(DOMAIN):] or '/'
-        if route == '/' or '?' in route or frag in GLOBAL_ENTITY_FRAGMENTS:
+        if route == '/' or '?' in route or shared_entity(frag):
             return m.group(0)
         if not has_ko_page(route):
             return m.group(0)
@@ -83,7 +114,11 @@ def rewrite_jsonld_urls(src: str) -> str:
 
     def block(m: re.Match[str]) -> str:
         body = re.sub(r'"(' + re.escape(DOMAIN) + r'[^"]*)"', url_patch, m.group(2))
-        body = re.sub(r'("inLanguage"\s*:\s*)"zh-(?:Hant-TW|Hant|TW)"', r'\1"ko"', body)
+        try:
+            keep = iter(chinese_objects(json.loads(body)))
+        except ValueError:
+            keep = iter(())
+        body = ZH_LANG_RE.sub(lambda lm: lm.group(0) if next(keep, False) else lm.group(1) + '"ko"', body)
         return m.group(1) + body + m.group(3)
 
     return re.sub(r'(<script\b[^>]*application/ld\+json[^>]*>)([\s\S]*?)(</script\s*>)', block, src, flags=re.I)

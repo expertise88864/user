@@ -152,6 +152,31 @@ class GeneratorTests(unittest.TestCase):
         self.assertIn('href="/ko/exam/fitz-1"', out)
         self.assertIn('lang="ko">中', out)
 
+    def test_jsonld_shared_entities_and_language_per_object(self):
+        """D-26: glossary terms and calculators keep one @id in every language;
+        an entry whose url is still a Chinese page keeps its zh inLanguage."""
+        page = ('<script type="application/ld+json">{"@graph":['
+                '{"@id":"https://chendermatologist.com/tools#webpage","url":"https://chendermatologist.com/tools",'
+                '"inLanguage":"zh-Hant-TW"},'
+                '{"@type":"WebApplication","@id":"https://chendermatologist.com/tools#tool-pasi",'
+                '"url":"https://chendermatologist.com/blog/b#dn-pasi","inLanguage":"zh-Hant-TW",'
+                '"author":{"@id":"https://chendermatologist.com/about#physician"}},'
+                '{"@type":"WebApplication","inLanguage":"zh-Hant-TW","@id":"https://chendermatologist.com/tools#tool-scorad",'
+                '"url":"https://chendermatologist.com/blog/a#dn-scorad"},'
+                '{"@id":"https://chendermatologist.com/glossary#termset","hasDefinedTerm":['
+                '{"@id":"https://chendermatologist.com/glossary#term-pasi"}]}]}</script>')
+        published = frozenset({'/blog/a', '/tools', '/glossary'})
+        with mock.patch.object(gen, 'has_ko_page', lambda r: ko.clean_route(r) in published):
+            out = gen.rewrite_jsonld_urls(page)
+        self.assertIn('"@id":"https://chendermatologist.com/ko/tools#webpage"', out)  # the page itself
+        for shared in ('/tools#tool-pasi', '/tools#tool-scorad', '/glossary#termset', '/glossary#term-pasi',
+                       '/about#physician'):
+            self.assertIn('"@id":"https://chendermatologist.com' + shared + '"', out)
+        self.assertIn('"url":"https://chendermatologist.com/blog/b#dn-pasi","inLanguage":"zh-Hant-TW"', out)
+        self.assertIn('"inLanguage":"ko","@id":"https://chendermatologist.com/tools#tool-scorad",'
+                      '"url":"https://chendermatologist.com/ko/blog/a#dn-scorad"', out)
+        self.assertIn('"url":"https://chendermatologist.com/ko/tools","inLanguage":"ko"', out)
+
     def test_punctuation_and_build_notes(self):
         out = gen.normalize_text('<!-- build 拔 CDN --><!-- keep --><p>(a)（Differin）、PA+++：<b>x</b>。</p>'
                                  '<script>var a = "、";</script><img alt="（甲）">')
