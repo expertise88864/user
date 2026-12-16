@@ -219,8 +219,6 @@ class GeneratorTests(unittest.TestCase):
 
     def test_runtime_strings_leave_out_the_simplified_labels(self):
         for lang in ko.LANGS:
-            if not ko.published_routes(lang=lang):
-                continue
             table = ko.runtime_table(lang=lang)
             self.assertEqual([s for s in ko.runtime_strings() if s not in table], [], lang)
 

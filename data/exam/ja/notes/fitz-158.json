@@ -56,7 +56,7 @@
   "_src": "3d0edb74c12a",
   "1": "4. Actinomycosis: Differential Diagnosis &amp; Management（鑑別診断と治療）",
   "46": "Treatment of choice：<strong>penicillin G 18–24 million units IV</strong> を <strong class=\"ex-n\">2–6 weeks</strong>、続いて経口 penicillin または amoxicillin を <strong class=\"ex-n\">6–12 months</strong>。penicillin 耐性を生じる危険は低い。<span class=\"ex-ref\">p.2880</span>",
-  "48": "この長い療程がすべての患者に必要とは限らない：cervicofacial や限局性の疾患ではより短くてよい。原則は臨床病変が完全に消失するまで治療することである。早期で限局性の場合は、cervicofacial で <strong class=\"ex-n\">30 days</strong>、pelvic または thoracic で <strong class=\"ex-n\">3 months</strong> と短くできる（綿密な経過観察が必要）。periapical actinomycosis は curettage に <strong class=\"ex-n\">10 days</strong> の抗菌薬を加えればよい。<span class=\"ex-ref\">p.2880</span>",
+  "48": "この長期の治療がすべての患者に必要とは限らない：cervicofacial や限局性の疾患ではより短くてよい。原則は臨床病変が完全に消失するまで治療することである。早期で限局性の場合は、cervicofacial で <strong class=\"ex-n\">30 days</strong>、pelvic または thoracic で <strong class=\"ex-n\">3 months</strong> と短くできる（綿密な経過観察が必要）。periapical actinomycosis は curettage に <strong class=\"ex-n\">10 days</strong> の抗菌薬を加えればよい。<span class=\"ex-ref\">p.2880</span>",
   "50": "一部の著者は、<em>S. aureus</em> や Gram-negative anaerobes などの β-lactamase 産生菌の可能性もあわせてカバーするため、初期から β-lactam に β-lactamase inhibitor（clavulanate または tazobactam）を加えることを勧めている（原文では β-lactam inhibitor／β-lactam producers と誤記されている）。<span class=\"ex-ref\">p.2880</span>",
   "52": "Penicillin アレルギーの代替：tetracycline、doxycycline、erythromycin、clindamycin。imipenem は短期治療として成功した例がある。<strong>CNS 侵襲では penicillin の代わりに chloramphenicol を用いる</strong>。一部の研究では、多くの菌種が linezolid、tigecycline に感受性を示す。<span class=\"ex-ref\">p.2880</span>",
   "54": "再発または死亡の危険因子：経過が <strong class=\"ex-n\">2 months</strong> を超える、抗菌薬も手術も受けていない、開放ドレナージや切除でなく針吸引で処置された。<span class=\"ex-ref\">p.2880</span>",
@@ -175,7 +175,7 @@
  "actinomycetoma-tx": {
   "_src": "5c0a600bfe3f",
   "1": "11. Actinomycetoma: Management（治療）",
-  "4": "治療は個別化する必要があり、経済的要因が選択に影響しうる。治癒の定義：臨床的な活動性なし、grains なし、培養陰性。<mark data-q=\"105-02\">治癒率は <strong class=\"ex-n\">60%–90%</strong></mark>。骨や内臓の侵襲がある場合は予後不良で、療程を延長すべきである。<span class=\"ex-ref\">p.2889</span>",
+  "4": "治療は個別化する必要があり、経済的要因が選択に影響しうる。治癒の定義：臨床的な活動性なし、grains なし、培養陰性。<mark data-q=\"105-02\">治癒率は <strong class=\"ex-n\">60%–90%</strong></mark>。骨や内臓の侵襲がある場合は予後不良で、治療期間を延長すべきである。<span class=\"ex-ref\">p.2889</span>",
   "6": "抗菌薬で治療し、単剤または<strong>併用が望ましい</strong>（部位、播種、重症度による）。併用治療は耐性を防ぎ、残存感染を除去しうる。<span class=\"ex-ref\">p.2889</span>",
   "12": "<mark data-q=\"101-16,105-30\"><em>N. brasiliensis</em> actinomycetoma の第一選択：<strong>dapsone（diaminodiphenylsulfone）100–200 mg/day（3–5 mg/kg）+ TMP-SMX 160/800 mg twice a day</strong>。初期症例では数か月治療し、最長 <strong class=\"ex-n\">2 years</strong> 継続すべきである</mark>。<span class=\"ex-ref\">p.2889</span>",
   "14": "Dapsone は次の薬剤とも併用できる：streptomycin 1 g/day、clofazimine 100 mg/day、rifampin 300 mg twice/day、tetracycline 1 g/day、isoniazid 300–600 mg/day。一部の耐性例では amoxicillin 500 mg + clavulanic acid 125 mg/day を <strong class=\"ex-n\">5 months</strong> 用い、特に妊娠中に使われる。Clindamycin、ciprofloxacin、moxifloxacin が <em>Nocardia</em> 感染に提案されている。<span class=\"ex-ref\">p.2889</span>",

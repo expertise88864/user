@@ -76,7 +76,7 @@ class StringsTest(unittest.TestCase):
         with JaLang():
             self.assertEqual(g.ep("/exam/fitz-1"), "/ja/exam/fitz-1")
             self.assertEqual(g.ep("/blog"), "/blog")
-            self.assertEqual(g.site_link("/"), "/")  # no Japanese site pages yet
+            self.assertEqual(g.site_link("/"), "/ja")
             self.assertEqual(g.site_link("/dashboard"), "/dashboard")  # no Japanese page
             self.assertEqual(g.pending_note(), g.JA_PENDING_NOTE)
         self.assertTrue(g.JA_PENDING_NOTE.startswith(g.PENDING_MARK))

@@ -3028,7 +3028,7 @@
   "expl.items.2.label": "誤り",
   "expl.items.2.text": "教科書は、妊娠も授乳も multidrug therapy の使用禁忌ではないと述べている。",
   "expl.items.3.label": "正しい（本問の正答）",
-  "expl.items.3.text": "Reversal reaction は prednisone 1–2 mg/kg/d で開始し、15日ごとに 10%–15% ずつ漸減して、全療程は最長約 3か月である。病状が悪化した場合は直前のより高い用量に戻し、30–45日維持してから再度減量する。"
+  "expl.items.3.text": "Reversal reaction は prednisone 1–2 mg/kg/d で開始し、15日ごとに 10%–15% ずつ漸減して、全治療期間は最長約 3か月である。病状が悪化した場合は直前のより高い用量に戻し、30–45日維持してから再度減量する。"
  },
  "M-180": {
   "_src": "6ced69f61a9c",
@@ -5963,7 +5963,7 @@
   "statements.3.text": "Natural daylight PDT の疼痛は conventional PDT より明らかに強い。",
   "expl.summary": "①②③が正しい。正答 C。",
   "expl.items.0.label": "正しい（本問の正答）",
-  "expl.items.0.text": "3% diclofenac in 2.5% hyaluronic acid gel は、多発する AK や field cancerization に広く用いられる有効な治療である。推奨される療程は1日2回、計90日間で、療程が比較的長く、患者の adherence に不利となりうる。",
+  "expl.items.0.text": "3% diclofenac in 2.5% hyaluronic acid gel は、多発する AK や field cancerization に広く用いられる有効な治療である。推奨される治療期間は1日2回、計90日間で、治療期間が比較的長く、患者の adherence に不利となりうる。",
   "expl.items.1.label": "正しい（本問の正答）",
   "expl.items.1.text": "0.5% 5-FU に10% salicylic acid を加えた製剤は1日1回、最長12週間用いる。salicylic acid の keratolytic effect と 5-FU の浸透促進により、5-FU 単独より hypertrophic lesions に適している可能性がある。",
   "expl.items.2.label": "正しい（本問の正答）",
@@ -6188,7 +6188,7 @@
   "expl.items.1.label": "正しい",
   "expl.items.1.text": "肺病変は小児より成人に多く、喫煙が主な危険因子である。LCH は上・中肺野に cystic および／または nodular な肺組織の破壊を来し、spontaneous pneumothorax、tachypnea、dyspnea を引き起こしうる。",
   "expl.items.2.label": "誤り（本問の正答）",
-  "expl.items.2.text": "LCH-III trial によれば、全身治療は12か月継続すべきである。6か月のみ治療した患者のほうが早期再発の頻度が高いためである。療程はまず vinblastine と prednisolone による6週間の induction から始める。",
+  "expl.items.2.text": "LCH-III trial によれば、全身治療は12か月継続すべきである。6か月のみ治療した患者のほうが早期再発の頻度が高いためである。治療はまず vinblastine と prednisolone による6週間の induction から始める。",
   "expl.items.3.label": "正しい",
   "expl.items.3.text": "Cholestasis と sclerosing cholangitis は LCH の最も重篤な合併症である。sclerosing cholangitis は多くの場合 chemotherapy に反応せず、liver transplantation が依然として唯一可能な治療選択肢である。"
  },

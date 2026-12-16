@@ -117,7 +117,7 @@
   "_src": "e3240e268fa7",
   "1": "6. Latent Syphilis（潜伏梅毒）",
   "4": "臨床症状がなく、seroreactivity のみがある。<strong>diagnosis of exclusion</strong> である（まず primary、secondary、tertiary、neurosyphilis を除外する）。<span class=\"ex-ref\">p.3154</span>",
-  "6": "<strong>Early latent</strong>：過去 <strong class=\"ex-n\">1 year</strong> 以内に感染。<strong>late latent</strong>：<strong class=\"ex-n\">&gt;1 year</strong>。区別する理由は 2 つ：early latent は最大 <strong class=\"ex-n\">25%</strong> が secondary に relapse しうる（性行為で感染しうる可能性がある）。治療が異なる（early latent は primary/secondary と同じで、あわせて early syphilis という。late はより長い療程が必要）。<span class=\"ex-ref\">p.3154</span>",
+  "6": "<strong>Early latent</strong>：過去 <strong class=\"ex-n\">1 year</strong> 以内に感染。<strong>late latent</strong>：<strong class=\"ex-n\">&gt;1 year</strong>。区別する理由は 2 つ：early latent は最大 <strong class=\"ex-n\">25%</strong> が secondary に relapse しうる（性行為で感染しうる可能性がある）。治療が異なる（early latent は primary/secondary と同じで、あわせて early syphilis という。late はより長い治療期間が必要）。<span class=\"ex-ref\">p.3154</span>",
   "8": "Early latent の判定（陽性が判明する前の 1 年以内に次のいずれかを満たす）：<span class=\"ex-ref\">p.3154</span>\n",
   "10": "Documented seroconversion、または nontreponemal titer が持続的に（<strong class=\"ex-n\">&gt;2 weeks</strong>）<strong class=\"ex-n\">≥4 倍</strong>に上昇。",
   "12": "明確な primary または secondary の症状。",
@@ -299,7 +299,7 @@
  "treatment": {
   "_src": "c9866333c804",
   "1": "17. Treatment &amp; Follow-up（治療とフォローアップ）",
-  "4": "どの病期でも <strong>penicillin</strong> が推奨治療であり、剤形、用量、療程は臨床症状、病期、年齢により決まる。<strong>Benzathine penicillin G</strong> は half-life が長く、<em>T. pallidum</em> の分裂が遅いという特性に合致する。<span class=\"ex-ref\">p.3166</span>",
+  "4": "どの病期でも <strong>penicillin</strong> が推奨治療であり、剤形、用量、治療期間は臨床症状、病期、年齢により決まる。<strong>Benzathine penicillin G</strong> は half-life が長く、<em>T. pallidum</em> の分裂が遅いという特性に合致する。<span class=\"ex-ref\">p.3166</span>",
   "6": "米国で primary、secondary、latent の治療に適した唯一の製剤は <strong>Bicillin L-A</strong>（benzathine penicillin G のみを含む）である。<strong>Bicillin C-R</strong>（procaine penicillin G も含む）は<strong>適さない</strong>。両者の混同や誤用は多数報告されている。<span class=\"ex-ref\">p.3166</span>",
   "8": "Penicillin allergy：妊娠しておらず neurosyphilis でない場合は <strong>doxycycline</strong> を使用できる。<strong>妊婦には doxycycline は禁忌</strong>であり、penicillin アレルギーの妊婦は <strong>desensitization</strong> を行ったうえで penicillin を使用しなければならない（母子感染を予防し胎児感染を治療できることが知られている薬剤は現在のところ penicillin のみである）。<span class=\"ex-ref\">p.3160、p.3166</span>",
   "10": "Macrolides（azithromycin を含む）は、治療失敗と耐性のため、米国と世界の大部分の地域では使用されなくなっている（一部の地域では慎重に使用されている）。<span class=\"ex-ref\">p.3166</span>",

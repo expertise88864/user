@@ -655,6 +655,39 @@ module.exports = async function checkHansChoice(browser) {
     rows.push('Japanese exam page: menu, toolbar and search dialog');
   });
 
+  // 14c. A Japanese site page (D-30): reached from the menu, its runtime text and
+  //      links are Japanese, diagram labels stay in their boxes, and search shows
+  //      the translated title of a catalog entry, also with a highlighted word.
+  await withContext(browser, { viewport: { width: 1000, height: 800 } }, null, async page => {
+    await page.route(/\/pagefind\//, route => route.abort());
+    await page.goto(ORIGIN + '/blog/psoriasis-overview', { waitUntil: 'load' });
+    await langReady(page);
+    assert.equal(await page.locator('#langToggle option[value="ja"]').textContent(), '日本語');
+    await page.locator('#langToggle').selectOption('ja');
+    await page.waitForURL(u => u.pathname === '/ja/blog/psoriasis-overview');
+    await langReady(page);
+    assert.equal(await page.evaluate(() => document.documentElement.lang), 'ja');
+    const hrefs = await page.locator('header a[href^="/"]').evaluateAll(links => links.map(a => a.getAttribute('href')));
+    assert.ok(hrefs.includes('/ja/blog') && hrefs.includes('/ja/about') && hrefs.includes(jaExam ? '/ja/exam' : '/exam'), hrefs.join(' '));
+    const outside = await page.evaluate(() => [...document.querySelectorAll('main svg')].flatMap(svg => {
+      const view = svg.getBoundingClientRect();
+      if (view.width < 120) return [];
+      return [...svg.querySelectorAll('text')].filter(t => {
+        const r = t.getBoundingClientRect();
+        return r.width && (r.left < view.left - 1 || r.right > view.right + 1);
+      }).map(t => t.textContent);
+    }));
+    assert.deepEqual(outside, [], 'labels outside their diagram');
+    assert.ok(await page.locator('main svg text[data-fit]').count() > 0, 'the longer labels were fitted');
+    await page.evaluate(() => { window.DN.initCmdK(); window.DN.openSearch(); });
+    await page.waitForFunction(() => typeof window.DN.searchRender === 'function');
+    await page.locator('#dn-cmdk-input').fill('乾癬');
+    await page.waitForFunction(() => document.querySelector('#dn-cmdk-results a[href="/ja/blog/psoriasis-overview"] mark'));
+    const titles = await page.locator('#dn-cmdk-results .t').allTextContents();
+    assert.ok(titles.length && titles.every(t => /[\u3040-\u30ff]/.test(t)), titles.join(' | '));
+    rows.push('Japanese site page: menu, links, diagram labels and search titles');
+  });
+
   // 15. A Korean site page (D-29): text the page scripts render after load
   //     (reading tools, the generated cover) is Korean, and internal links
   //     lead to the Korean pages that exist. A page's other text may still
