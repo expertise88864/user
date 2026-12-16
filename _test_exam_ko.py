@@ -202,6 +202,8 @@ class PagesTest(unittest.TestCase):
             r = route(path.name)
             want = [("x-default", DOMAIN + r), ("zh-Hant", DOMAIN + r), ("zh-Hant-TW", DOMAIN + r),
                     ("en", DOMAIN + "/en" + r), ("ko", DOMAIN + "/ko" + r)]
+            if (ZH.parent / "ja/exam" / path.name).exists():      # published Japanese twin (D-30)
+                want.append(("ja", DOMAIN + "/ja" + r))
             for page in (path, ZH / path.name, EN / path.name):
                 got = [(lang, href) for lang, href in HREFLANG.findall(read(page)) if lang != "zh-Hans"]
                 self.assertEqual(got, want, page)
