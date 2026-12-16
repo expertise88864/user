@@ -2615,8 +2615,11 @@
     }
     tools.hidden = false;
     apply();
-    window.addEventListener('dn-hans-ready', function () { if (input.value.trim()) apply(); });
     revealConcept();
+    // The converter arrived: filter again only if it changes the keyword, and keep a linked concept open.
+    window.addEventListener('dn-hans-ready', function () {
+      if (keywords(norm(input.value.trim())).length > 1) { apply(); revealConcept(); }
+    });
     window.addEventListener('hashchange', revealConcept);
   }
 

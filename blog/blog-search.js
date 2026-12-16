@@ -140,6 +140,11 @@
     if (!(DN.isHansMirror && DN.isHansMirror() && window.DNHans)) return q;
     return fold(S.norm(window.DNHans.convert(q)));
   }
+  // The converter arrived after the query was searched: search again if it changes the query.
+  window.addEventListener && window.addEventListener('dn-hans-ready', function () {
+    var l = lastSearch;
+    if (l && l.S.fresh(l.q, l.epoch) && hansQuery(l.S, fold(l.q)) !== fold(l.q)) l.S.rerender();
+  });
 
   function localHits(S, q, words) {
     var hits = [];

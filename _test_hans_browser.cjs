@@ -197,6 +197,46 @@ module.exports = async function checkHansChoice(browser) {
     assert.equal(await page.locator('.cx-q').inputValue(), '鋅缺乏');
     rows.push('exam concept filter keeps a Traditional keyword');
   });
+  // The converter arrives late, after the page has searched or opened a linked concept.
+  const lateConverter = async page => {
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    await page.route(/\/assets\/hans\/hans\.bundle\.js/, async route => { await gate; await route.fallback(); });
+    await page.addInitScript(() => window.addEventListener('dn-hans-ready', () => { window.hansReady = true; }));
+    return async () => { release(); await page.waitForFunction(() => window.hansReady); };
+  };
+  await withContext(browser, {}, null, async page => {
+    const release = await lateConverter(page);
+    await page.route(/\/pagefind\//, route => route.abort());
+    await page.goto(ORIGIN + '/zh-hans/exam/fitz-1', { waitUntil: 'load' });
+    await page.evaluate(() => { window.DN.initCmdK(); window.DN.openSearch(); });
+    await page.waitForFunction(() => typeof window.DN.searchRender === 'function');
+    const hit = () => page.evaluate(() => [...document.querySelectorAll('#dn-cmdk-results a[href]')]
+      .some(a => a.getAttribute('href').startsWith('/zh-hans/exam/fitz-28')));
+    await page.locator('#dn-cmdk-input').fill('银屑病');  // the exam index has settled
+    await page.waitForFunction(() => [...document.querySelectorAll('#dn-cmdk-results a[href]')]
+      .some(a => a.getAttribute('href').startsWith('/zh-hans/exam/fitz-28')));
+    await page.locator('#dn-cmdk-input').fill('定義與流行病學');
+    assert.equal(await hit(), false, 'not found before the converter arrives');
+    await release();
+    await page.waitForFunction(() => [...document.querySelectorAll('#dn-cmdk-results a[href]')]
+      .some(a => a.getAttribute('href').startsWith('/zh-hans/exam/fitz-')));
+    rows.push('late converter: the header search runs again');
+  });
+  await withContext(browser, {}, null, async page => {
+    const last = await (async () => {
+      await page.goto(ORIGIN + '/zh-hans/exam/concepts-p21', { waitUntil: 'load' });
+      return page.evaluate(() => { const items = [...document.querySelectorAll('[data-cx-page] > li')]; return items.filter(li => li.hidden).pop().id; });
+    })();
+    await page.goto('about:blank');
+    const release = await lateConverter(page);
+    await page.goto(ORIGIN + '/zh-hans/exam/concepts-p21?kw=Ch.#' + last, { waitUntil: 'load' });
+    const open = () => page.evaluate(id => { const li = document.getElementById(id); return !li.hidden && li.querySelector('details').open; }, last);
+    assert.equal(await open(), true, 'the linked concept is open');
+    await release();
+    assert.equal(await open(), true, 'and stays open when the converter arrives');
+    rows.push('late converter: a linked concept stays open');
+  });
 
   // 6. Mirror pages: the generated text is never converted again, and text a
   //    page script inserts is converted once, without feeding back into the
