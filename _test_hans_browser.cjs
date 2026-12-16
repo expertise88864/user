@@ -22,7 +22,7 @@ function serve(context, root) {
     else if (['zh-hans', 'blog', 'zh-hans/blog', 'zh-hans/exam', 'exam', 'en', 'en/blog', 'en/exam', 'ko', 'ko/blog', 'ko/exam', 'ja', 'ja/blog', 'ja/exam'].includes(name)) name += '/index.html';
     else if (!path.extname(name)) name += '.html';
     if (name.includes('\\') || name.split('/').some(part => part.startsWith('.')) ||
-        !/^(?:zh-hans\/|blog\/|exam\/|en\/|ko\/|assets\/|data\/|(?:index|support|about|glossary)\.html$)/.test(name) ||
+        !/^(?:zh-hans\/|blog\/|exam\/|en\/|ko\/|ja\/|assets\/|data\/|(?:index|support|about|glossary)\.html$)/.test(name) ||
         name === 'assets/inline/analytics-loader.js') return route.abort();
     const file = path.resolve(root, name);
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
