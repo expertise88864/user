@@ -7,6 +7,7 @@ import ast
 import re
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import _gen_exam as g
 import _ja_ui
@@ -102,6 +103,34 @@ class HanTest(unittest.TestCase):
             self.assertEqual(g.toc_label("3. Scabies（かいせん）")[0], "3. Scabies")
             self.assertIn('aria-label="2. Lichen Planus（扁平苔癬）"', g.toc_item("lp", "2. Lichen Planus（扁平苔癬）"))
             self.assertNotIn("aria-label", g.toc_item("lp", "2. Lichen Planus（扁平苔癬）", pending=True))
+
+    def test_rendered_outline_marks_only_pending_headings_as_chinese(self):
+        """Japanese labels hold Han too: only a section that is still Chinese gets lang="zh-Hant"."""
+        note = ('<section class="ex-note" id="a"><h2>1. 定義</h2></section>'
+                '<section class="ex-note" id="b"><h2>2. 中文標題</h2></section>')
+        self.assertEqual(len(g.SECTION.findall(note)), 2)
+        with JaLang():
+            done = g.toc_html(note, 10, concepts=3)
+            part = g.toc_html(note, 10, concepts=3, pending={"b"})
+        self.assertNotIn("zh-Hant", done)
+        self.assertIn("この章の目次", done)
+        self.assertIn("過去問（10問）", done)
+        self.assertEqual(part.count('lang="zh-Hant"'), 1)
+        self.assertIn('<span lang="zh-Hant">2. 中文標題</span>', part)
+
+    def test_a_pending_record_keeps_japanese_labels_japanese(self):
+        with JaLang():
+            self.assertEqual(g.zh_spans("<b>ひっかけ2回</b><span>中文原文</span>"),
+                             '<b>ひっかけ2回</b><span><span lang="zh-Hant">中文原文</span></span>')
+
+    def test_exam_years_carry_the_western_year(self):
+        """D-30: 民国115年（2026年）. The practice form's check boxes, their names and the year links."""
+        self.assertEqual(g.ja_year(115), "民国115年（2026年）")
+        with JaLang(), mock.patch.object(g, "page", lambda shell, **kw: kw["body"]):
+            body = g.practice_page(None, {"mock": [], "chapters": {}}, {114: [], 115: []}, {}, 0, None)
+        self.assertIn('value="115" checked aria-label="民国115年（2026年）"> 民国115年（2026年）</label>', body)
+        self.assertIn('/ja/exam/year-114">民国114年（2025年）</a>', body)
+        self.assertEqual(re.findall(r"民国11\d年(?!（20\d\d年）)", body), [])
 
     def test_untranslated_runs_get_japanese_punctuation(self):
         self.assertEqual(g.ja_punct({"a": ["Garlic，NSAIDs", "AD；AR"], "n": 3}), {"a": ["Garlic、NSAIDs", "AD、AR"], "n": 3})

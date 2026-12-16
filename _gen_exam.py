@@ -94,8 +94,19 @@ def pending_note() -> str:
 ZH_RUN = re.compile(r"(?:(?<=>)|^)([^<>]*[㐀-鿿豈-﫿][^<>]*)(?=<|$)")
 
 
+KANA = re.compile(r"[\u3041-\u309f\u30a1-\u30fa\u30fc-\u30ff]")
+
+
 def zh_spans(html: str) -> str:
-    return ZH_RUN.sub(lambda m: f'<span lang="zh-Hant">{m.group(1)}</span>', html)
+    """For HTML that shows a pending (Chinese) record only. Japanese labels around the record are
+    written with Han too: a run with kana is Japanese and keeps the page language."""
+    return ZH_RUN.sub(lambda m: m.group(0) if is_ja() and KANA.search(m.group(1))
+                      else f'<span lang="zh-Hant">{m.group(1)}</span>', html)
+
+
+def ja_year(year: int) -> str:
+    """Japanese name of an exam year: the ROC year with the Western one (DECISIONS D-30)."""
+    return f"民国{year}年（{year + 1911}年）"
 
 
 EN_FREE_NOTE = {"官方公告此題送分": "Voided by the society: every answer scores"}
@@ -1165,6 +1176,8 @@ def toc_item(sid: str, title: str, *, pending: bool = False) -> str:
     # itself shows the full text, language-tagged.
     extra = (f' title="{full}" aria-label="{full}"'
              if name != full and not pending else "")
+    if pending:
+        label = zh_spans(label)
     return f'<li><a href="#{sid}"{extra}>{label}</a></li>'
 
 
@@ -1697,7 +1710,7 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
         notes_html = (f'<section class="ex-notes"><h2 class="ex-h2">{TR("Study notes", "핵심 정리", "章の要点")}</h2>'
                       f'<p class="ex-pending">{TR("Notes for this chapter have not been written yet.", "이 챕터의 핵심 정리는 아직 준비 중임.", "この章の要点はまだ準備中です。")}'
                       '</p></section>')
-    year_text = TR(" · ", " · ", " · ").join(TR(f"year {y}: {c}", f"{y}년: {c}문항", f"民国{y}年：{c}問") for y, c in sorted(years.items()))
+    year_text = TR(" · ", " · ", " · ").join(TR(f"year {y}: {c}", f"{y}년: {c}문항", f"{ja_year(y)}：{c}問") for y, c in sorted(years.items()))
     concepts_html, n_concepts = chapter_concepts_html(data, n, on_page)
     # Pending concepts it shows: its own, and (by name) those of other chapters its questions tested.
     concepts_pending = bool(n_concepts) and (
@@ -1710,9 +1723,9 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
         f'<p class="ex-meta">{TR("Textbook pp.", "교재", "教科書")} {chapter["pageStart"]}–{chapter["pageEnd"]}{TR("", "쪽", "ページ")} · '
         + (TR(f'{len(qs)} questions ({explained} with explanations)', f'기출 {len(qs)}문항 (해설 {explained}문항)', f'過去問{len(qs)}問（解説あり{explained}問）')
            + f'</p><p class="ex-meta">{esc(year_text)}</p>' if qs
-           else TR("not tested in ROC years 101–115", "민국 101–115년 기출 없음", "民国101–115年の出題なし") + "</p>")
+           else TR("not tested in ROC years 101–115", "민국 101–115년 기출 없음", "民国101–115年（2012–2026年）の出題なし") + "</p>")
         + f'{NOTICE}{links_html(data["links"].get(n))}'
-        + (zh_spans(toc_html(note_en, len(qs), mobile=True, concepts=n_concepts, pending=pending)) if note_en else "")
+        + (toc_html(note_en, len(qs), mobile=True, concepts=n_concepts, pending=pending) if note_en else "")
         + notes_html + concepts_html
         + (f'<section aria-labelledby="qs-h"><h2 id="qs-h" class="ex-h2">{TR("Questions", "기출문제", "過去問")}</h2>{mode_bar()}'
            + "".join(question_html(q, data, current_chapter=n) for q in qs) + "</section>" if qs else "")
@@ -1736,7 +1749,7 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
     card = (f"fitz-{n}", {})
     return page(shell, path=zh_path, title=fit_title(title), description=desc, og_title=title,
                 crumbs=[(f"Ch.{n}", zh_path)], jsonld_type="WebPage", body=body, page_kind="chapter",
-                toc=zh_spans(toc_html(note_en, len(qs), concepts=n_concepts, pending=pending)) if note_en else "", card=card,
+                toc=toc_html(note_en, len(qs), concepts=n_concepts, pending=pending) if note_en else "", card=card,
                 noindex=bool(pending) or concepts_pending)
 
 
@@ -1776,7 +1789,7 @@ def year_page(shell, data, year: int, qs: list[dict]) -> str:
                              "subtitle": "皮膚科專科醫師甄審筆試選擇題",
                              "foot": f"選擇題 {len(qs)} 題 · 計時作答"})
     return page(shell, path=f"/exam/year-{year}", title=suffixed(title),
-                description=desc, og_title=title, crumbs=[(T(f"{year} 年", f"Year {year}", f"{year}년", f"民国{year}年"), f"/exam/year-{year}")],
+                description=desc, og_title=title, crumbs=[(T(f"{year} 年", f"Year {year}", f"{year}년", ja_year(year)), f"/exam/year-{year}")],
                 jsonld_type="WebPage", body=body, page_kind="year", card=card)
 
 
@@ -1870,7 +1883,7 @@ def practice_chapters(data, by_chapter) -> str:
                  '여러 챕터를 고를 수 있음. 한 문제가 여러 챕터에 속할 수 있으며, 그중 하나만 골라도 포함됨. '
                  '문항 수는 민국 101–115년 기출문제 기준.',
                  '章はいくつでも選択できます。1つの問題が複数の章に属することがあり、そのうち1つでも選択すれば出題対象に含まれます。'
-                 '問題数は民国101–115年の過去問の件数です。')
+                 '問題数は民国101–115年（2012–2026年）の過去問の件数です。')
             + '</p><div class="ex-toolbar"><button type="button" class="ex-chap-none">'
             + TR("Clear chapter choice", "챕터 선택 해제", "章の選択を解除") + '</button>'
             '<span class="ex-chap-count" aria-live="polite"></span></div>'
@@ -1966,10 +1979,10 @@ def practice_page_en(shell, data, by_year, by_chapter, n_mock: int, card) -> str
     ) if n_mock else ""
     years = "".join(
         f'<label class="ex-check"><input type="checkbox" name="ex-year" value="{y}" checked '
-        f'aria-label="{TR(f"Year {y}", f"{y}년", f"民国{y}年")}"> {TR(str(y), f"{y}년", f"民国{y}年")}</label>'
+        f'aria-label="{TR(f"Year {y}", f"{y}년", ja_year(y))}"> {TR(str(y), f"{y}년", ja_year(y))}</label>'
         for y in sorted(by_year)
     )
-    year_links = "".join(f'<li><a href="{ep(f"/exam/year-{y}")}">{TR(f"Year {y}", f"{y}년", f"民国{y}年")}</a></li>'
+    year_links = "".join(f'<li><a href="{ep(f"/exam/year-{y}")}">{TR(f"Year {y}", f"{y}년", ja_year(y))}</a></li>'
                          for y in sorted(by_year))
     radio = lambda name, value, label, checked="": (  # noqa: E731
         f'<label class="ex-check"><input type="radio" name="{name}" value="{value}" aria-label="{label}"{checked}> {label}</label>')
@@ -2340,7 +2353,7 @@ def info_page_en(shell, card) -> str:
              f'문항마다 해설을 붙임: {years}년. <a href="{ep("/exam/practice")}">연도를 골라 풀거나 무작위로 출제</a>할 수도 있음.',
              '学会は'
              f'{_ext("https://www.derma.org.tw/specialist/download.php?id=9", "過去問の公告")}で、'
-             '過去の多肢選択式問題、実物試験および公式解答を公開しています。当サイトは民国101–115年の多肢選択式問題を、'
+             '過去の多肢選択式問題、実物試験および公式解答を公開しています。当サイトは民国101–115年（2012–2026年）の多肢選択式問題を、'
              f'解答できる過去問として整理し、各問に解説を付けています（対象：{years}年）。'
              f'<a href="{ep("/exam/practice")}">年度を選んで解く、またはランダムに出題</a>することもできます。')
         + '</p>'
@@ -3513,7 +3526,7 @@ def slides_page_en(shell, slides: dict, card, cards: dict[str, dict] | None = No
              '출처: 대만피부과학회 민국 101–115년 전문의 필기시험 실물 시험 문제와 공식 정답, '
              f'{_ext("https://www.derma.org.tw/specialist/index.php?id=8", "필기시험 출제 참고 범위")} (중국어). '
              '116년부터 참고서는 McKee 6판으로 바뀌며, 목록의 챕터는 학회가 공고한 목록을 기준으로 함.',
-             '出典：台湾皮膚科医学会の専門医試験（民国101–115年）の実物試験問題と公式解答、'
+             '出典：台湾皮膚科医学会の専門医試験（民国101–115年、2012–2026年）の実物試験問題と公式解答、'
              f'{_ext("https://www.derma.org.tw/specialist/index.php?id=8", "筆記試験の出題参考範囲")}（中国語）。'
              '民国116年（2027年）以降の参考書は McKee 第6版となり、リストの章は学会が公表しているリストに従っています。')
         + '</p>'
@@ -3809,7 +3822,7 @@ def hub_page_en(shell, data, by_chapter, by_year, by_book, card) -> str:
         + '<span class="ex-h1-zh">'
         + TR("Past questions from ROC years 101–115 with explanations, by Fitzpatrick chapter",
              "Fitzpatrick 챕터별 핵심 정리 + 민국 101–115년 기출문제 해설",
-             "Fitzpatrick の章別要点と、民国101–115年の過去問の解説")
+             "Fitzpatrick の章別要点と、民国101–115年（2012–2026年）の過去問の解説")
         + '</span></h1>'
         '<p class="ex-meta">'
         + TR(f"{total} past questions, ROC years 101–115 (2012–2026) · chapter notes in Chinese",
@@ -3859,7 +3872,7 @@ def hub_page_en(shell, data, by_chapter, by_year, by_book, card) -> str:
                '101–115, organised as the diagnoses tested as slides and the years, matched chapter by chapter to the 626-item slide list.',
                f'민국 101–115년 실물 시험 {len(data["slides"]["questions"])}문항의 공식 정답을 슬라이드 문제로 출제된 '
                '진단과 연도로 정리하고, 626항목 슬라이드 출제 범위와 챕터별로 대조함.',
-               f'民国101–115年の実物試験{len(data["slides"]["questions"])}問の公式解答を、スライド問題で出題された'
+               f'民国101–115年（2012–2026年）の実物試験{len(data["slides"]["questions"])}問の公式解答を、スライド問題で出題された'
                '診断と年度として整理し、626項目スライドリストと章ごとに照合しています。')
           + f'</p><p class="ex-meta"><a class="ex-cta" href="{ep("/exam/slides")}">'
           + TR("See the practical exam tables", "실물 시험 총정리 보기", "実物試験の総まとめを見る") + '</a></p></section>')
@@ -3917,7 +3930,7 @@ def hub_page_en(shell, data, by_chapter, by_year, by_book, card) -> str:
     )
     title = TR("Taiwan Dermatology Board Exam Review: Past Questions with Explanations",
                "피부과 전문의 시험 핵심 정리와 기출문제: Fitzpatrick 챕터별 노트·민국 101–115년 해설",
-               "皮膚科専門医試験（台湾）の要点整理：Fitzpatrick の章別要点と民国101–115年の過去問解説")
+               "皮膚科専門医試験（台湾）の要点整理：Fitzpatrick の章別要点と民国101–115年（2012–2026年）の過去問解説")
     desc = TR(f"Taiwan dermatology board exam review: {total} past multiple-choice questions from ROC years 101–115 "
               "(2012–2026) with explanations citing Fitzpatrick 9e, pathology (McKee) and dermatologic surgery (Kantor) "
               "questions, chapter frequency, a mock exam and a wrong-answer list.",
