@@ -1,25 +1,31 @@
-// Korean runtime text (DECISIONS D-29): source of assets/ko/ko-runtime.js,
-// which _gen_ko_pages.py writes with DATA filled in. Do not edit the output.
+// Korean and Japanese runtime text (DECISIONS D-29, D-30): source of
+// assets/ko/ko-runtime.js and assets/ja/ja-runtime.js, which _gen_ko_pages.py
+// writes with LANG and DATA filled in. Do not edit the output.
 //
-// Korean pages (/ko, /ko/about, /ko/blog/<slug> …) are translated at build time,
+// Translated pages (/ko, /ko/about, /ja/blog/<slug> …) are done at build time,
 // but page scripts render more text after load (article cards, reading tools,
 // diagrams, calculators) from Chinese string literals. This script replaces a
-// text node or attribute whose whole (trimmed) value has a Korean entry, or is
+// text node or attribute whose whole (trimmed) value has an entry, or is
 // joined from entries and non-Chinese values, and points internal links at the
-// Korean page when there is one. It only reads a fixed table: text it cannot
+// translated page when there is one. It only reads a fixed table: text it cannot
 // fully cover stays as rendered.
 //
-// DATA.t  {zh: ko}   runtime strings (data/ko/site/runtime.json + page tables)
-// DATA.p  [route]    zh routes with a published Korean page
+// DATA.t  {zh: text}  runtime strings (data/<lang>/site/runtime.json + page tables)
+// DATA.p  [route]     zh routes with a published page in LANG
+// DATA.x  boolean     the exam section (/<lang>/exam) is published
 (function () {
   'use strict';
-  var DATA = /*KO_RUNTIME_DATA*/{ t: {}, p: [] };
+  var LANG = /*RUNTIME_LANG*/'ko';
+  var DATA = /*KO_RUNTIME_DATA*/{ t: {}, p: [], x: false };
   var root = document.documentElement;
-  if (root.lang !== 'ko') return;
+  if (root.lang !== LANG) return;
+  var JA = LANG === 'ja', PREFIX = '/' + LANG;
   var T = DATA.t;
   var CJK = /[㐀-鿿]/;
   var ATTRS = ['title', 'aria-label', 'placeholder', 'alt'];
   var published = {};
+  // Header search (blog-search.js) has no exam notes to list in this language yet.
+  if (!DATA.x) (window.DN = window.DN || {}).noExamNotes = true;
   DATA.p.forEach(function (route) { published[route] = true; });
 
   function has(key) { return Object.prototype.hasOwnProperty.call(T, key); }
@@ -30,9 +36,11 @@
   // fragments ('…</strong>。') or in text without Chinese ('30-50、PA+++').
   var PUNCT = { '\uff08': '(', '\uff09': ')', '\uff1a': ':', '\uff1b': ';', '\u3001': ',',
                 '\uff0c': ',', '\u3002': '.', '\uff01': '!', '\uff1f': '?' };
-  var PUNCT_RE = /[\uff08\uff09\uff1a\uff1b\u3001\uff0c\u3002\uff01\uff1f]/;
+  var PUNCT_RE = JA ? /[\uff0c\uff1b]/ : /[\uff08\uff09\uff1a\uff1b\u3001\uff0c\u3002\uff01\uff1f]/;
 
   function ascii(text) {
+    // Japanese keeps the full-width marks except the Chinese comma and semicolon.
+    if (JA) return text.replace(/[\uff0c\uff1b]/g, '\u3001');
     var out = '';
     for (var i = 0; i < text.length; i++) {
       var c = text.charAt(i), mark = PUNCT[c];
@@ -82,7 +90,7 @@
       if (found) {
         var ko = T[found];
         // A Korean counter follows its number without a space (5개, 3일).
-        if (COUNTER.test(ko) && /\d $/.test(out)) out = out.slice(0, -1);
+        if (!JA && COUNTER.test(ko) && /\d $/.test(out)) out = out.slice(0, -1);
         out += ko;
         i += found.length;
         used = true;
@@ -110,17 +118,17 @@
     return ko.length > head.length + 4 ? ko.slice(0, head.length + 4).replace(/\s+$/, '') + '\u22ef' : ko;
   }
 
-  // The Korean path for an internal zh link, or null to keep it.
+  // The translated path for an internal zh link, or null to keep it.
   function koPath(href) {
     if (!href || href.charAt(0) !== '/' || href.charAt(1) === '/') return null;
     var cut = href.search(/[?#]/);
     var path = cut < 0 ? href : href.slice(0, cut);
     var tail = cut < 0 ? '' : href.slice(cut);
     var clean = path.replace(/\.html$/, '').replace(/\/index$/, '').replace(/(.)\/$/, '$1') || '/';
-    if (/^\/(?:ko|en|zh-hans)(?:\/|$)/.test(clean)) return null;
-    if (clean === '/exam' || clean.indexOf('/exam/') === 0) return '/ko' + clean + tail;
+    if (/^\/(?:ko|ja|en|zh-hans)(?:\/|$)/.test(clean)) return null;
+    if (clean === '/exam' || clean.indexOf('/exam/') === 0) return DATA.x ? PREFIX + clean + tail : null;
     if (!published[clean]) return null;
-    return (clean === '/' ? '/ko' : '/ko' + clean) + tail;
+    return (clean === '/' ? PREFIX : PREFIX + clean) + tail;
   }
 
   // Text marked as another language stays (the language menu's 繁體 / 简体,
@@ -128,28 +136,37 @@
   function foreign(node) {
     var el = node.nodeType === 1 ? node : node.parentElement;
     var tagged = el && el.closest('[lang]');
-    return !!tagged && tagged !== root && !/^ko\b/i.test(tagged.getAttribute('lang'));
+    return !!tagged && tagged !== root && tagged.getAttribute('lang').toLowerCase().split('-')[0] !== LANG;
   }
 
+  // Japanese is written with Han too, so a translated text can look like an
+  // entry again: what this script wrote is remembered and left alone.
+  var written = new WeakMap();
+
   function fixText(node) {
-    if (foreign(node)) return;
+    if (foreign(node) || written.get(node) === node.nodeValue) return;
     var next = translate(node.nodeValue);
     if (next === null || next === node.nodeValue) return;
     // Chinese needs no space before inline markup ('通常以<strong>…'); Korean
     // does when a word or a clause mark meets the next word (which may still
     // be Chinese here: it is translated after this node).
     var after = node.nextSibling;
-    if (after && after.nodeType === 1 && /[\uac00-\ud7a3;:,)]$/.test(next) &&
+    if (!JA && after && after.nodeType === 1 && /[\uac00-\ud7a3;:,)]$/.test(next) &&
         /^[\uac00-\ud7a3\u3400-\u9fffA-Za-z0-9]/.test(after.textContent)) next += ' ';
+    written.set(node, next);
     node.nodeValue = next;
   }
 
   function fixElement(el) {
     if (foreign(el)) return;
     for (var i = 0; i < ATTRS.length; i++) {
-      var value = el.getAttribute(ATTRS[i]);
-      var next = value && translate(value);
-      if (next) el.setAttribute(ATTRS[i], next);
+      var value = el.getAttribute(ATTRS[i]), done = written.get(el) || {};
+      if (!value || done[ATTRS[i]] === value) continue;
+      var next = translate(value);
+      if (!next || next === value) continue;
+      done[ATTRS[i]] = next;
+      written.set(el, done);
+      el.setAttribute(ATTRS[i], next);
     }
     if (el.tagName === 'A') {
       var href = koPath(el.getAttribute('href'));
@@ -175,18 +192,18 @@
   }
 
   // Search dialog (blog-shared.js): Enter opens the active result by its own
-  // URL, not the rendered link, so it would leave a published Korean page for
+  // URL, not the rendered link, so it would leave a published translated page for
   // the Chinese one. Open the rewritten link instead, like a click (the shared
   // runtime has no room left in its size budget for this).
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' || !e.target || e.target.id !== 'dn-cmdk-input') return;
-    // Enter that confirms a Hangul composition: let the IME finish it, but
+    // Enter that confirms an IME composition (Hangul, kana): let the IME finish it, but
     // keep the shared handler from opening a result.
     if (e.isComposing || e.keyCode === 229) { e.stopImmediatePropagation(); return; }
     var row = document.querySelector('#dn-cmdk-results .row.active');
     var link = row && (row.tagName === 'A' ? row : row.querySelector('a[href]'));
     var href = link && link.getAttribute('href');
-    if (!href || !/^\/ko(?:\/|$)/.test(href)) return;
+    if (!href || (href !== PREFIX && href.indexOf(PREFIX + '/') !== 0)) return;
     e.preventDefault();
     e.stopImmediatePropagation();
     try {
@@ -201,7 +218,48 @@
   window.DN.koPath = koPath;
   window.DN.koText = translate;
 
+  // Diagrams are drawn for the Chinese labels. A longer translation is set smaller so that it
+  // stays inside its box (the smallest <rect> behind it) or inside the picture: down to 80% of
+  // the font size, then narrower glyphs. What does not fit in 70% needs a shorter translation.
+  function fitLabels() {
+    var jobs = [];
+    document.querySelectorAll('main svg').forEach(function (svg) {
+      var view = svg.getBoundingClientRect();
+      if (view.width < 120) return;  // an icon, or not shown yet (closed <details>)
+      var boxes = Array.prototype.map.call(svg.querySelectorAll('rect'), function (r) { return r.getBoundingClientRect(); })
+        .filter(function (r) { return r.width > 20 && r.width < view.width * 0.97; });
+      svg.querySelectorAll('text').forEach(function (text) {
+        if (text.hasAttribute('data-fit') || text.closest('[transform*="rotate"]')) return;
+        var spans = text.querySelectorAll('tspan');
+        Array.prototype.forEach.call(spans.length ? spans : [text], function (line) {
+          var r = line.getBoundingClientRect(), x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2, box = view;
+          if (!r.width) return;
+          boxes.forEach(function (b) {
+            if (b.left <= x && b.right >= x && b.top <= y && b.bottom >= y && b.width * b.height < box.width * box.height) box = b;
+          });
+          if (r.left >= box.left - 1 && r.right <= box.right + 1) return;
+          var style = getComputedStyle(line), anchor = style.textAnchor, pad = box.width * 0.02;
+          var room = anchor === 'middle' ? 2 * Math.min(x - box.left, box.right - x) - 2 * pad
+            : anchor === 'end' ? r.right - box.left - pad : box.right - r.left - pad;
+          jobs.push([text, line, Math.max(0.7, room / r.width), parseFloat(style.fontSize)]);
+        });
+      });
+    });
+    jobs.forEach(function (job) {
+      var text = job[0], line = job[1], scale = job[2], font = Math.max(scale, 0.8);
+      text.setAttribute('data-fit', '');
+      line.style.fontSize = (job[3] * font).toFixed(2) + 'px';
+      if (scale < font) {
+        line.setAttribute('textLength', (line.getComputedTextLength() * scale / font).toFixed(1));
+        line.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+      }
+    });
+  }
+
   sweep(document.body || root);
+  fitLabels();
+  window.addEventListener('load', fitLabels);
+  document.addEventListener('toggle', fitLabels, true);
   new MutationObserver(function (records) {
     for (var i = 0; i < records.length; i++) {
       var r = records[i];

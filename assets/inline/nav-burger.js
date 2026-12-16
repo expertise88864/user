@@ -13,9 +13,10 @@ nav.classList.remove('dn-nav-open');
 if (header) header.classList.toggle('dn-nav-expanded', open);
 burger.setAttribute('aria-expanded', String(open));
 var lang = document.documentElement.lang;
-// Korean pages keep the Korean label in data-zh-*, as their generated HTML
+// Korean and Japanese pages keep their label in data-zh-*, as their generated HTML
 // does, so blog-shared.js's zh/en label pass does not write Chinese back.
-var zh = lang.indexOf('ko') === 0 ? (open ? '메뉴 닫기' : '메뉴 열기') : open ? '關閉選單' : '開啟選單';
+var zh = lang.indexOf('ko') === 0 ? (open ? '메뉴 닫기' : '메뉴 열기')
+: lang.indexOf('ja') === 0 ? (open ? 'メニューを閉じる' : 'メニューを開く') : open ? '關閉選單' : '開啟選單';
 var en = open ? 'Close menu' : 'Open menu';
 burger.setAttribute('data-zh-aria-label', zh);
 burger.setAttribute('data-en-aria-label', en);

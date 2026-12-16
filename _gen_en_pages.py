@@ -891,7 +891,10 @@ def hreflang_cluster(zh_canonical_path: str, en_canonical_path: str | None, *,
         ko_canonical_path = ko_route_if_published(zh_canonical_path)
     if ko_canonical_path:
         links.append(f'<link rel="alternate" hreflang="ko" href="{DOMAIN}{ko_canonical_path}" />')
-    # The Japanese version: /ja/exam/** when the exam generator passes its path (D-30).
+    # The Japanese version, by the same rule (D-30).
+    if ja_canonical_path is None:
+        from _ko_site import ko_route_if_published
+        ja_canonical_path = ko_route_if_published(zh_canonical_path, lang='ja')
     if ja_canonical_path:
         links.append(f'<link rel="alternate" hreflang="ja" href="{DOMAIN}{ja_canonical_path}" />')
     if has_hans_mirror(zh_canonical_path):
@@ -909,13 +912,13 @@ def hreflang_cluster(zh_canonical_path: str, en_canonical_path: str | None, *,
 # declares. Crawlers carry no stored choice, so they are never redirected; no
 # user-agent or Accept-Language sniffing is involved. English is never an
 # automatic target (D-24: English is only suggested, never switched to);
-# Korean is, like zh-Hans (D-28, D-26(2)).
+# Korean (D-28) and Japanese (D-30) are, like zh-Hans (D-26(2)).
 LANG_PREF_SCRIPT = (
     "<script id=\"dn-lang-pref\">(function(){try{var c=localStorage.getItem('dn_lang_choice'),"
-    "d=document.documentElement.lang,h=d==='zh-Hans'?'hans':/^zh/i.test(d)?'zh':d==='ko'?'ko':'';"
-    "if((c!=='zh'&&c!=='hans'&&c!=='ko')||!h||c===h)return;var r=document.referrer;"
+    "d=document.documentElement.lang,h=d==='zh-Hans'?'hans':/^zh/i.test(d)?'zh':/^(ko|ja)$/.test(d)?d:'';"
+    "if(!/^(zh|hans|ko|ja)$/.test(c)||!h||c===h)return;var r=document.referrer;"
     "if(r&&new URL(r).host===location.host)return;"
-    "var a=document.querySelector('link[rel=\"alternate\"][hreflang=\"'+(c==='hans'?'zh-Hans':c==='ko'?'ko':'zh-Hant')+'\"]');"
+    "var a=document.querySelector('link[rel=\"alternate\"][hreflang=\"'+(c==='hans'?'zh-Hans':c==='zh'?'zh-Hant':c)+'\"]');"
     "if(!a)return;var u=new URL(a.href);"
     "if(u.host!==location.host&&u.host!=='chendermatologist.com')return;"
     "if(u.pathname!==location.pathname)location.replace(u.pathname+location.search+location.hash)"

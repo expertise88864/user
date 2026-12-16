@@ -77,6 +77,7 @@ class StringsTest(unittest.TestCase):
             self.assertEqual(g.ep("/exam/fitz-1"), "/ja/exam/fitz-1")
             self.assertEqual(g.ep("/blog"), "/blog")
             self.assertEqual(g.site_link("/"), "/")  # no Japanese site pages yet
+            self.assertEqual(g.site_link("/dashboard"), "/dashboard")  # no Japanese page
             self.assertEqual(g.pending_note(), g.JA_PENDING_NOTE)
         self.assertTrue(g.JA_PENDING_NOTE.startswith(g.PENDING_MARK))
 
@@ -225,6 +226,19 @@ class ChromeTest(unittest.TestCase):
             head, mid, tail = g.tr_shell(g.EXAM_STYLE + head, mid, tail, noindex=False)
         self.assertIn('<html lang="ja"', head)
         self.assertIn("皮膚科専門医試験", mid + tail)
+
+    def test_chinese_font_families_show_japanese_glyphs_on_japanese_pages_only(self):
+        template = g.split_template()[0]
+        with JaLang():
+            head = g.tr_shell(g.EXAM_STYLE + template, "", "", noindex=False)[0]
+        for family in ("Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Noto Serif TC"):
+            for weight in (400, 700):
+                self.assertIn(f"@font-face{{font-family:'{family}';font-weight:{weight};src:local(", head)
+        g.LANG[0] = "ko"
+        try:
+            self.assertNotIn("@font-face{font-family:'Noto Sans TC'", g.tr_shell(g.EXAM_STYLE + template, "", "", noindex=False)[0])
+        finally:
+            g.LANG[0] = "zh"
 
 
 class HreflangTest(unittest.TestCase):

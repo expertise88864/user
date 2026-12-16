@@ -18,7 +18,8 @@
   var MAX_EXAM = 8;
   var GENERIC_SUBS = { '重點整理': 1, '考題': 1, '本章考點': 1, '圖片與延伸閱讀': 1, '本章目錄': 1,
     'Study notes': 1, 'Questions': 1, 'Key concepts': 1, 'Images and further reading': 1, 'Chapter outline': 1,
-    '핵심 정리': 1, '기출문제': 1, '이 챕터의 출제 포인트': 1, '사진 및 추가 자료': 1, '이 챕터 목차': 1 };
+    '핵심 정리': 1, '기출문제': 1, '이 챕터의 출제 포인트': 1, '사진 및 추가 자료': 1, '이 챕터 목차': 1,
+    '章の要点': 1, '過去問': 1, 'この章の出題ポイント': 1, '画像と参考資料': 1, 'この章の目次': 1 };
   // The exam notes of each site language: its exam pages, the two hub pages listed
   // with the chapters, and the label of the exam group of results.
   // /zh-hans pages search the Simplified index (_gen_hans_pages.py, D-31).
@@ -26,9 +27,17 @@
     zh: { base: '/exam', hub: '皮膚科專科醫師考試重點整理', concepts: '考點總覽', label: '考試重點' },
     hans: { base: '/zh-hans/exam', hub: '皮肤科专科医师考试重点整理', concepts: '考点总览', label: '考试重点' },
     en: { base: '/en/exam', hub: 'Taiwan Dermatology Board Exam Review', concepts: 'Key Concepts Overview', label: 'Board exam notes' },
-    ko: { base: '/ko/exam', hub: '대만 피부과 전문의 시험 핵심 정리', concepts: '출제 포인트 총정리', label: '전문의 시험 노트' }
+    ko: { base: '/ko/exam', hub: '대만 피부과 전문의 시험 핵심 정리', concepts: '출제 포인트 총정리', label: '전문의 시험 노트' },
+    ja: { base: '/ja/exam', hub: '皮膚科専門医試験（台湾）の要点整理', concepts: '出題ポイント総覧', label: '専門医試験ノート' }
   };
-  // The page's language: /ko pages are Korean (D-28), /en pages English.
+  // Labels of the result list in the page's language.
+  var LABEL = {
+    zh: { article: '衛教文章', pending: '全文搜尋中…', none: '找不到符合的內容' },
+    en: { article: 'Articles', pending: 'Searching full text…', none: 'No matching content found' },
+    ko: { article: '건강 정보 글', pending: '전문 검색 중…', none: '일치하는 내용이 없습니다' },
+    ja: { article: '健康情報の記事', pending: '全文検索中…', none: '一致する内容が見つかりません' }
+  };
+  // The page's language: /ko pages are Korean (D-28), /ja Japanese (D-30), /en English.
   function pageLang(S) { return S.lang || (DN.detectLang ? DN.detectLang() : (S.isEn ? 'en' : 'zh')); }
   function examLang(S) { return (DN.isHansMirror && DN.isHansMirror() && EXAM_LANG.hans) || EXAM_LANG[pageLang(S)] || EXAM_LANG.zh; }
   var EXAM = null;
@@ -61,14 +70,14 @@
     return url + hash;
   }
 
-  // A published Korean site page (/ko/blog/x) is the same result as the
-  // catalog's /blog/x, which ko-runtime.js shows as /ko/blog/x (D-29); so is
+  // A published Korean or Japanese site page (/ko/blog/x) is the same result as the
+  // catalog's /blog/x, which ko-runtime.js shows as /ko/blog/x (D-29, D-30); so is
   // a Simplified page, whose links blog-lang.js rewrites.
   function pageKey(url) {
-    return cleanUrl(url).split('#')[0].replace(/^\/(?:ko|zh-hans)(?=\/(?!exam(?:\/|$))|$)/, '') || '/';
+    return cleanUrl(url).split('#')[0].replace(/^\/(?:ko|ja|zh-hans)(?=\/(?!exam(?:\/|$))|$)/, '') || '/';
   }
 
-  // /exam and the same section in another language (/en/exam, /zh-hans/exam).
+  // /exam and the same section in another language (/en/exam, /ko/exam, /ja/exam, /zh-hans/exam).
   function kindOf(url) {
     return /^\/(?:[a-z]{2}\/|zh-hans\/)?exam(?:\/|$)/.test(url) ? 'exam' : 'article';
   }
@@ -92,7 +101,7 @@
   }
 
   function loadExam(S) {
-    if (EXAM || examLoading) return;
+    if (EXAM || examLoading || DN.noExamNotes) return;
     var lang = examLang(S);
     examLoading = fetch(lang.base + '/nav-search.json', { credentials: 'omit' })
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -146,14 +155,29 @@
     if (l && l.S.fresh(l.q, l.epoch) && hansQuery(l.S, fold(l.q)) !== fold(l.q)) l.S.rerender();
   });
 
+  // Korean and Japanese pages: the shared catalog is Chinese. Its titles and tags are
+  // translated (ko-runtime.js / ja-runtime.js) before they are searched and highlighted: a
+  // title split by <mark> is no longer one known text. The Chinese snippet is left out.
+  function localize(S, it) {
+    if (!DN.koText || it.local) return;
+    it.local = true;
+    var cut = String(it.meta || '').split(' \u2014 ')[0];
+    it.title = DN.koText(it.title) || it.title;
+    it.lmeta = DN.koText(cut) || cut;
+    it.url = (DN.koPath && DN.koPath(it.url)) || it.url;
+    it.lsearch = ' ' + S.norm(it.title + ' ' + it.lmeta);
+  }
+
   function localHits(S, q, words) {
     var hits = [];
     var hq = hansQuery(S, q), hwords = hq === q ? words : hq.split(' ').filter(Boolean);
     function found(text) { return hasAll(text, words) || (hwords !== words && hasAll(text, hwords)); }
     (S.index() || []).forEach(function (it) {
-      if (!it || !it.search || !hasAll(fold(it.search), words)) return;
+      if (!it || !it.search) return;
+      localize(S, it);
+      if (!hasAll(fold(it.search + (it.lsearch || '')), words)) return;
       var title = fold(S.norm(it.title));
-      hits.push({ url: it.url, title: it.title, meta: it.meta || '', subs: [],
+      hits.push({ url: it.url, title: it.title, meta: it.lmeta || it.meta || '', subs: [],
         score: title.indexOf(q) >= 0 ? 100 : hasAll(title, words) ? 80 : 50 });
     });
     (EXAM || []).forEach(function (ch) {
@@ -212,10 +236,10 @@
       }).slice(0, 2).map(function (s) { return { url: cleanUrl(s.url), title: s.title }; });
       var row = byKey[key];
       if (row) {
-        // The Korean page's own URL wins over the catalog's zh one (Korean
-        // exam pages have no ko-runtime.js to rewrite the link).
+        // The translated page's own URL wins over the catalog's zh one (exam
+        // pages have no ko-runtime.js or ja-runtime.js to rewrite the link).
         var own = cleanUrl(d.url).split('#')[0];
-        if (/^\/ko\//.test(own) && !/^\/ko\//.test(row.url)) row.url = own;
+        if (/^\/(?:ko|ja)\//.test(own) && !/^\/(?:ko|ja)\//.test(row.url)) row.url = own;
         if (!row.excerpt) row.excerpt = d.excerpt;
         if (!row.subs.length) row.subs = subs;
         return;
@@ -258,8 +282,9 @@
 
   function paint(S, q, words, local, datas, pending) {
     var groups = merge(S, q, local, datas);
+    var text = LABEL[pageLang(S)] || LABEL.zh;
     var order = [
-      { rows: groups.article, label: pageLang(S) === 'ko' ? '건강 정보 글' : (S.isEn ? 'Articles' : '衛教文章') },
+      { rows: groups.article, label: text.article },
       { rows: groups.exam, label: examLang(S).label }
     ];
     // Patient articles lead unless only the exam notes match well.
@@ -275,12 +300,11 @@
         matches.push({ url: row.url, title: row.title });
       });
     });
-    var ko = pageLang(S) === 'ko';
-    if (pending) html += '<div class="dn-sp">' + (ko ? '전문 검색 중…' : (S.isEn ? 'Searching full text…' : '全文搜尋中…')) + '</div>';
-    else if (!matches.length) html = '<div id="dn-cmdk-empty">' + (ko ? '일치하는 내용이 없습니다' : (S.isEn ? 'No matching content found' : '找不到符合的內容')) + '</div>';
+    if (pending) html += '<div class="dn-sp">' + text.pending + '</div>';
+    else if (!matches.length) html = '<div id="dn-cmdk-empty">' + text.none + '</div>';
     S.results.innerHTML = html;
     // Repainting the same query (Pagefind arriving, exam index loaded) keeps
-    // the row picked with the arrow keys. A row that now carries its Korean
+    // the row picked with the arrow keys. A row that now carries its translated
     // page's URL is still the same page: the shared runtime matches the
     // selection by URL, so the rows it holds take the new URL first.
     var keep = q === lastPainted;

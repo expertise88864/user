@@ -97,13 +97,16 @@ class SearchScopeTest(unittest.TestCase):
                   'en/exam/index.html', 'en/exam/fitz-45.html', 'en/exam/concepts.html', 'en/exam/concepts-p20.html',
                   'ko/exam/index.html', 'ko/exam/fitz-45.html', 'ko/exam/concepts.html',
                   # Korean site pages (D-29).
-                  'ko/index.html', 'ko/about.html', 'ko/blog/article.html']
+                  'ko/index.html', 'ko/about.html', 'ko/blog/article.html',
+                  # Japanese exam pages (D-30).
+                  'ja/exam/index.html', 'ja/exam/fitz-45.html']
         # Year pages repeat chapter questions; practice/review are interactive shells.
         private = ['.git/retired-workspaces/blog/private.html', '.codex-review/evidence.html',
                    'node_modules/example/index.html', 'backup/blog/article.html',
                    'exam/year-115.html', 'exam/practice.html', 'exam/review.html', 'exam/concepts-px.html',
                    'en/exam/year-115.html', 'en/exam/practice.html', 'en/exam/review.html',
-                   'ko/exam/year-115.html', 'ko/exam/practice.html', 'ko/blog/draft-x/index.html']
+                   'ko/exam/year-115.html', 'ko/exam/practice.html', 'ko/blog/draft-x/index.html',
+                   'ja/exam/year-115.html', 'ja/exam/practice.html']
         with tempfile.TemporaryDirectory(prefix='pagefind-scope-') as folder:
             root = Path(folder)
             self.write_catalog(root)
@@ -131,7 +134,8 @@ class SearchScopeTest(unittest.TestCase):
                                     '/exam/concepts-p20.html', '/en/exam/', '/en/exam/fitz-45.html',
                                     '/en/exam/concepts.html', '/en/exam/concepts-p20.html',
                                     '/ko/exam/', '/ko/exam/fitz-45.html', '/ko/exam/concepts.html',
-                                    '/ko/', '/ko/about.html', '/ko/blog/article.html'})
+                                    '/ko/', '/ko/about.html', '/ko/blog/article.html',
+                                    '/ja/exam/', '/ja/exam/fitz-45.html'})
 
     def test_author_visibility_and_robots_apply_to_both_languages(self):
         import _run_pagefind as builder

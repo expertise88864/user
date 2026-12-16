@@ -107,8 +107,10 @@ class PreparationTests(unittest.TestCase):
                                               capture_output=True).returncode,0)
             # Fetch the exact author request separately, as required by the
             # report. The draft code is present only as objects, never executed.
-            subprocess.run(['git','fetch','--no-write-fetch-head','--',str(self.root),self.fixture.head],
-                           cwd=imported,check=True,capture_output=True)
+            # Failed once on the main CI (run 49758546127) with the reason hidden: show it.
+            fetched = subprocess.run(['git','fetch','--no-write-fetch-head','--',str(self.root),self.fixture.head],
+                                     cwd=imported,capture_output=True)
+            self.assertEqual(fetched.returncode,0,fetched.stderr.decode('utf8','replace'))
             result = patient.verify(imported, archive, now=self.fixture.now)
             self.assertEqual(result['files'],report['trackedFiles']+report['pagefindFiles'])
             self.assertFalse(result['contentApproved'])

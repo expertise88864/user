@@ -1,8 +1,8 @@
 /* ChenDermatologist service worker — offline-first for static, network-first for HTML
  * v4: + new articles, offline.html, LRU runtime cache, fetch retry, broken cache cleanup
  */
-const CACHE = 'cd-v295';
-const RUNTIME = 'cd-runtime-v293';
+const CACHE = 'cd-v296';
+const RUNTIME = 'cd-runtime-v294';
 // 2026-05-17 — bumped 60 → 150 after deep audit showed 48 articles × ≥3
 // lazy bundles each + cache-bust HTMLs were thrashing the previous cap.
 // Popular articles getting evicted after ~5 navigations caused repeat-
@@ -234,7 +234,7 @@ self.addEventListener('fetch', (e) => {
   // cache is only an offline fallback.
   if (url.pathname === '/assets/search-index.json' || url.pathname === '/exam/nav-search.json' ||
       url.pathname === '/en/exam/nav-search.json' || url.pathname === '/ko/exam/nav-search.json' ||
-      url.pathname === '/zh-hans/exam/nav-search.json') {
+      url.pathname === '/ja/exam/nav-search.json' || url.pathname === '/zh-hans/exam/nav-search.json') {
     e.respondWith(
       fetchWithRetry(req)
         .then((resp) => {
@@ -303,6 +303,7 @@ self.addEventListener('message', (e) => {
           p === '/zh-hans' ||
           p.startsWith('/ko/') ||
           p === '/ko' ||
+          p.startsWith('/ja/') ||
           p.startsWith('/assets/') ||
           p === '/offline' ||
           p === '/manifest.json' ||

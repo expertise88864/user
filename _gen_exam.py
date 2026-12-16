@@ -127,7 +127,8 @@ JA_FREE_NOTE = {"官方公告此題送分": "学会の告知により全員正�
 # byte-identical whatever this module does for the translations. ep() maps /exam paths
 # only; site_link() maps the others to their Korean page once it is published (D-29).
 LANG = ["zh"]
-# The translated builds main() writes, in order. The Japanese one is added with its pages.
+# The translated builds main() writes, in order. Japanese ("ja") is complete but not
+# published: add it here and every link, menu, search and sitemap entry follows.
 TRANSLATIONS = ("en", "ko")
 # Copy a Korean or Japanese build asked for without a text in that language (the zh text
 # of a T() call, the English of a TR() call); main() fails the build while any is left.
@@ -338,7 +339,7 @@ def validate_timemachine(tm, qids: set[str]) -> list[str]:
 MOCK_LABEL = "模擬題，非官方考題"
 MOCK_LABEL_EN = "practice questions, not official exam questions"
 MOCK_LABEL_KO = "모의 문제, 공식 기출 문제 아님"
-MOCK_LABEL_JA = "模擬問題、公式の過去問ではない"
+MOCK_LABEL_JA = "模擬問題、公式の過去問ではありません"
 MOCK_ID = re.compile(r"M-\d{2,3}")
 SINGLE_KEYS = ["A", "B", "C", "D"]
 COMBO_OPTIONS = {"A": "①③", "B": "②④", "C": "①②③", "D": "④", "E": "①②③④"}
@@ -645,11 +646,11 @@ def page(shell, *, path, title, description, og_title, crumbs, jsonld_type, body
     else:
         inner = f'<div class="max-w-3xl mx-auto px-5 sm:px-8 pt-12 sm:pt-14 pb-16">{content}</div>'
     mock_attr = f' data-mock-data="{ep("/exam/mock-data.json")}?v={MOCK_VERSION[0]}"' if mock_data else ""
-    if is_ko():
-        # Published Korean site pages (D-29): exam.js points header-search links
+    if is_ko() or is_ja():
+        # Published site pages of this language (D-29, D-30): exam.js points header-search links
         # to them at once, before any search code or data has loaded.
         from _ko_site import published_routes
-        mock_attr += f' data-ko-site="{html.escape(" ".join(sorted(published_routes())))}"'
+        mock_attr += f' data-site-routes="{html.escape(" ".join(sorted(published_routes(lang=LANG[0]))))}"'
     main = (f'<main id="main-content" class="ex-main" data-exam-page="{page_kind}" '
             f'data-exam-data="{ep("/exam/exam-data.json")}?v={DATA_VERSION[0]}"{mock_attr}>{inner}</main>')
     tail = tail.replace("</body>", f'<script src="/exam/exam.js?v={script_version()}" defer></script>\n</body>', 1)
@@ -679,6 +680,7 @@ def tr_shell(head: str, mid: str, tail: str, *, noindex: bool) -> tuple[str, str
     into the English mirror, Korean and Japanese the _ko_ui / _ja_ui chrome (site_chrome)."""
     from _gen_en_pages import (EN_LANG_BOOTSTRAP, apply_data_en, rewrite_en_internal_links, set_noindex,
                                strip_zh_only, translate_aria_labels)
+    from _ko_site import ja_fonts
 
     lang, locale = LANG[0], by_lang("en_US", "ko_KR", "ja_JP")
     head = re.sub(r'<html\s+lang="[^"]*"', f'<html lang="{lang}"', head, count=1)
@@ -686,7 +688,8 @@ def tr_shell(head: str, mid: str, tail: str, *, noindex: bool) -> tuple[str, str
                   f'<meta property="og:locale" content="{locale}" />', head, count=1)
     if EXAM_STYLE not in head:
         raise SystemExit("the page head lost EXAM_STYLE")
-    head = head.replace(EXAM_STYLE, EXAM_STYLE.removesuffix("</style>\n") + EN_CSS + "</style>\n")
+    head = head.replace(EXAM_STYLE, EXAM_STYLE.removesuffix("</style>\n") + EN_CSS
+                        + (ja_fonts() if is_ja() else "") + "</style>\n")
     for zh, text in by_lang(EN_STYLE_TEXT, KO_STYLE_TEXT, JA_STYLE_TEXT):
         if zh not in head:
             raise SystemExit(f"EXAM_STYLE no longer has {zh}")
@@ -752,11 +755,12 @@ CHROME_KEEP = re.compile(r'\sdata-(?:zh|en)(?:-[a-z-]+)?="[^"]*"|<!--.*?-->|<opt
 
 
 def site_link(path: str) -> str:
-    """The Korean site page for a zh path when it is published (D-29), else the path."""
-    if not is_ko():
+    """The Korean or Japanese site page for a zh path when it is published (D-29, D-30),
+    else the path."""
+    if not (is_ko() or is_ja()):
         return path
     from _ko_site import ko_route_if_published
-    return ko_route_if_published(path) or path
+    return ko_route_if_published(path, lang=LANG[0]) or path
 
 
 SITE_LINK = re.compile(r'(<a\b[^>]*?\bhref=")(/(?!(?:exam|ko|ja|en)(?:[/?#"]|$)|zh-hans)[^"]*)(")')
@@ -3856,7 +3860,7 @@ def hub_page_en(shell, data, by_chapter, by_year, by_book, card) -> str:
              "年度を選んで試験問題を作成、または全年度の過去問からランダムに出題")
         + (TR(f'; or take a mock exam ({len(data["mock"])} {MOCK_LABEL_EN})',
               f'. 모의고사({len(data["mock"])}문항, {MOCK_LABEL_KO})도 풀 수 있음',
-              f'。模擬問題（{len(data["mock"])}問）にも取り組めます（{MOCK_LABEL_JA}）') if data["mock"] else "") + '.</p>'
+              f'。模擬問題（{len(data["mock"])}問）にも取り組めます（{MOCK_LABEL_JA}）') if data["mock"] else "") + by_lang(".", ".", "。") + '</p>'
         f'<p class="ex-meta"><a class="ex-cta" href="{ep("/exam/practice")}">'
         + TR("Choose years / random questions", "연도 선택 / 무작위 출제", "年を選択・ランダム出題") + '</a></p></section>'
         + (('<section class="ex-hub-card" aria-labelledby="hub-concepts-h"><h2 class="ex-h2" id="hub-concepts-h">'

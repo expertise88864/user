@@ -463,6 +463,10 @@ class PagesTest(unittest.TestCase):
                     cluster["ko"] = f"{DOMAIN}/ko{zh_path}"
                 # D-31: every exam page has a Simplified mirror (_test_hans_pages.py checks the mirror itself).
                 cluster["zh-Hans"] = f"{DOMAIN}/zh-hans{zh_path}"
+                # D-30: so does an indexable Japanese page (_test_exam_ja.py checks it).
+                ja_page = ROOT / "ja" / "exam" / page.name
+                if ja_page.exists() and 'content="noindex' not in ja_page.read_text(encoding="utf-8"):
+                    cluster["ja"] = f"{DOMAIN}/ja{zh_path}"
                 if 'content="noindex' in html:
                     self.assertEqual(alt.findall(html), [])
                     self.assertNotIn('hreflang="en"', zh_html)

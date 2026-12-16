@@ -40,7 +40,7 @@
       var path = url.pathname;
       if (DN.isLocalStaticHost && DN.isLocalStaticHost() && path !== '/' && !/\.html$/.test(path)) {
         // Directory indexes (/zh-hans, /en/blog, /blog ...) are index.html files.
-        path = /^(?:\/(?:zh-hans|en|ko))?(?:\/blog|\/exam)?$/.test(path) ? path + '/index.html' : path + '.html';
+        path = /^(?:\/(?:zh-hans|en|ko|ja))?(?:\/blog|\/exam)?$/.test(path) ? path + '/index.html' : path + '.html';
       }
       return path;
     } catch (e) { return null; }
@@ -182,6 +182,10 @@
     });
   };
 
+  // Languages reached only through a page's declared alternates (no page-for-page
+  // mirror rule), with their own name for the language menu.
+  var OWN_LANG = { ko: '한국어', ja: '日本語' };
+
   // First-visit language suggestion (DECISIONS D-24). Never redirects: it
   // only offers a switch, and only after the reader interacts with the page,
   // so crawlers rendering the page do not see it. Answering it (switch or
@@ -194,6 +198,7 @@
       if (/^zh(?:$|-)/.test(tag)) return 'zh';
       if (/^en(?:$|-)/.test(tag)) return 'en';
       if (/^ko(?:$|-)/.test(tag)) return 'ko';
+      if (/^ja(?:$|-)/.test(tag)) return 'ja';
     }
     return null;
   };
@@ -208,11 +213,12 @@
     // Offered whenever the page in the preferred language exists; /en/exam
     // mirrors every exam page.
     var target = null, exam = isExam();
-    if (want === 'ko') {
-      // Korean (D-28) only where this page declares an indexable Korean version.
-      target = DN.alternatePath('ko');
-    } else if (current === 'ko') {
-      // From a Korean page: its declared alternates, else the same route.
+    if (OWN_LANG[want]) {
+      // Korean (D-28) and Japanese (D-30) only where this page declares an
+      // indexable version in that language.
+      target = DN.alternatePath(want);
+    } else if (OWN_LANG[current]) {
+      // From a Korean or Japanese page: its declared alternates, else the same route.
       target = want === 'en' ? (DN.alternatePath('en') || enPath())
         : (want === 'hans' ? DN.alternatePath('zh-Hans') : null) || zhPath();
     } else if (want === 'hans') {
@@ -228,11 +234,12 @@
       hans: ['检测到您的浏览器使用简体中文。', '切换到简体中文'],
       zh: ['偵測到您的瀏覽器使用繁體中文。', '切換到繁體中文'],
       en: ['Your browser prefers English. A courtesy English translation of this page is available.', 'Read in English'],
-      ko: ['브라우저 언어가 한국어입니다. 이 페이지의 한국어판이 있습니다.', '한국어로 보기']
+      ko: ['브라우저 언어가 한국어입니다. 이 페이지의 한국어판이 있습니다.', '한국어로 보기'],
+      ja: ['ブラウザの言語が日本語に設定されています。このページには日本語版があります。', '日本語で読む']
     }[want];
     // "Stay" keeps the current page language, so it is labelled in it.
-    var stayLabel = {zh: '繼續使用繁體中文', hans: '继续使用简体中文', en: 'Stay in English', ko: '한국어로 계속 보기'}[current];
-    var tagFor = {hans: 'zh-Hans', zh: 'zh-Hant', en: 'en', ko: 'ko'};
+    var stayLabel = {zh: '繼續使用繁體中文', hans: '继续使用简体中文', en: 'Stay in English', ko: '한국어로 계속 보기', ja: '日本語のまま読む'}[current];
+    var tagFor = {hans: 'zh-Hans', zh: 'zh-Hant', en: 'en', ko: 'ko', ja: 'ja'};
     var shown = false;
     function show() {
       if (shown) return;
@@ -241,7 +248,7 @@
       var bar = document.createElement('div');
       bar.id = 'dn-lang-suggest';
       bar.setAttribute('role', 'region');
-      bar.setAttribute('aria-label', {en: 'Language suggestion', hans: '语言建议', zh: '語言建議', ko: '언어 제안'}[want]);
+      bar.setAttribute('aria-label', {en: 'Language suggestion', hans: '语言建议', zh: '語言建議', ko: '언어 제안', ja: '言語の提案'}[want]);
       bar.setAttribute('lang', tagFor[want]);
       // Each label is already in its own script: the zh-Hans converter must
       // not touch it.
@@ -260,7 +267,7 @@
       var go = button(copy[1], true), stay = button(stayLabel, false), close = button('×', false);
       go.setAttribute('lang', tagFor[want]);
       stay.setAttribute('lang', tagFor[current]);
-      close.setAttribute('aria-label', {zh: '關閉', hans: '关闭', en: 'Close', ko: '닫기'}[current]);
+      close.setAttribute('aria-label', {zh: '關閉', hans: '关闭', en: 'Close', ko: '닫기', ja: '閉じる'}[current]);
       close.style.minWidth = '40px';
       go.addEventListener('click', function () {
         DN.setLangChoice(want);
@@ -304,19 +311,18 @@
     } catch (e) { /* keep the fragment */ }
     return hash;
   }
-  // The /en page for the current zh-Hant, zh-Hans or Korean page.
+  // The /en page for the current zh-Hant, zh-Hans, Korean or Japanese page.
   function enPath() {
     var p = DN.isHansMirror() ? location.pathname.slice(DN.HANS_PREFIX.length) || '/'
-      : location.pathname.replace(/^\/ko(?=\/|$)/, '') || '/';
+      : location.pathname.replace(/^\/(?:ko|ja)(?=\/|$)/, '') || '/';
     return p === '/' || p === '/index.html' ? '/en' : '/en' + p;
   }
-  // The zh-Hant page for an /en or /ko page; the reader's choice of 简体 then
+  // The zh-Hant page for an /en, /ko or /ja page; the reader's choice of 简体 then
   // opens it in the Simplified view when it has no mirror (DN.langInit).
   function zhPath() {
-    return DN.alternatePath('zh-Hant') || location.pathname.replace(/^\/(?:en|ko)(?=\/|$)/, '') || '/';
+    return DN.alternatePath('zh-Hant') || location.pathname.replace(/^\/(?:en|ko|ja)(?=\/|$)/, '') || '/';
   }
-  function isExam() { return /^(?:\/(?:en|ko))?\/exam(?:\/|$)/.test(location.pathname); }
-  function isKo() { return DN.detectLang() === 'ko'; }
+  function isExam() { return /^(?:\/(?:en|ko|ja))?\/exam(?:\/|$)/.test(location.pathname); }
   function go(path, lang) { if (path) location.href = path + location.search + hashFor(lang); }
   DN.enhanceLangSelect = function () {
     var toggle = select();
@@ -324,15 +330,16 @@
     toggle.dataset.dnHans = '1';
     // Mirror pages ship the menu disabled until this handler is bound.
     toggle.disabled = false;
-    // 한국어 (D-28): on Korean pages and on pages that declare an indexable
-    // Korean version; the label is in its own script and language.
-    if ((isKo() || DN.alternatePath('ko')) && !toggle.querySelector('option[value="ko"]')) {
-      var koOpt = document.createElement('option');
-      koOpt.value = 'ko';
-      koOpt.textContent = '한국어';
-      koOpt.setAttribute('lang', 'ko');
-      toggle.appendChild(koOpt);
-    }
+    // 한국어 (D-28) and 日本語 (D-30): on pages in that language and on pages that
+    // declare an indexable version in it; the label is in its own script and language.
+    Object.keys(OWN_LANG).forEach(function (code) {
+      if ((DN.detectLang() !== code && !DN.alternatePath(code)) || toggle.querySelector('option[value="' + code + '"]')) return;
+      var opt = document.createElement('option');
+      opt.value = code;
+      opt.textContent = OWN_LANG[code];
+      opt.setAttribute('lang', code);
+      toggle.appendChild(opt);
+    });
     // zh-Hans mirror pages already carry the option (_gen_hans_pages.py).
     if (!toggle.querySelector('option[value="hans"]')) {
       var zhOpt = toggle.querySelector('option[value="zh"]');
@@ -348,10 +355,10 @@
       var lang = toggle.value, mirror = DN.isHansMirror();
       DN.setLangChoice(lang);
       var handled = true;
-      if (lang === 'ko') {
-        go(DN.alternatePath('ko'), 'ko');
-      } else if (isKo()) {
-        // Leaving a Korean page: its declared alternates, else the same route.
+      if (OWN_LANG[lang]) {
+        go(DN.alternatePath(lang), lang);
+      } else if (OWN_LANG[DN.detectLang()]) {
+        // Leaving a Korean or Japanese page: its declared alternates, else the same route.
         go(lang === 'en' ? DN.alternatePath('en') || enPath()
           : (lang === 'hans' && DN.alternatePath('zh-Hans')) || zhPath(), lang);
       } else if (lang === 'hans') {
@@ -375,115 +382,130 @@
     syncSelect();
   };
 
-  // Korean labels for the search dialog and the mobile toolbar (D-28).
+  // Korean and Japanese labels for the search dialog and the mobile toolbar (D-28, D-30).
   // blog-shared.js builds both in zh/en only to stay within its 75KB budget;
-  // this bundle loads on every page, so Korean pages relabel them here,
+  // this bundle loads on every page, so those pages relabel them here,
   // whichever of the two scripts runs first.
-  var KO_UI = {
-    '搜尋': '검색', '移動': '이동', '開啟': '열기', '關閉': '닫기',
-    '搜尋中…': '검색 중…', '找不到符合的內容': '일치하는 내용이 없습니다',
-    '首頁': '홈', '關於我': '소개', '快速操作工具列': '빠른 메뉴', '最新文章': '최신 글',
-    '回到頂端': '맨 위로'
+  var PAGE_UI = {
+    ko: {
+      '搜尋': '검색', '移動': '이동', '開啟': '열기', '關閉': '닫기',
+      '搜尋中…': '검색 중…', '找不到符合的內容': '일치하는 내용이 없습니다',
+      '首頁': '홈', '關於我': '소개', '快速操作工具列': '빠른 메뉴', '最新文章': '최신 글',
+      '回到頂端': '맨 위로', exam: '전문의 시험', search: '글 · 주제 · 계산기 검색… (Esc로 닫기)'
+    },
+    ja: {
+      '搜尋': '検索', '移動': '移動', '開啟': '開く', '關閉': '閉じる',
+      '搜尋中…': '検索中…', '找不到符合的內容': '一致する内容が見つかりません',
+      '首頁': 'ホーム', '關於我': 'プロフィール', '快速操作工具列': 'クイックメニュー', '最新文章': '最新記事',
+      '回到頂端': 'ページの先頭へ', exam: '専門医試験', search: '記事・テーマ・計算ツールを検索…（Esc で閉じる）'
+    }
   };
-  var KO_EXAM_ICON = '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>';
-  // Korean text for an element; dropping data-zh/data-en keeps a later
+  var EXAM_ICON = '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>';
+  var UI = null;
+  // The page language's text for an element; dropping data-zh/data-en keeps a later
   // zh/en text pass from writing Chinese back.
-  function koLabel(el, text) {
+  function label(el, text) {
     if (!el || !text) return;
     el.textContent = text;
     el.removeAttribute('data-zh');
     el.removeAttribute('data-en');
   }
-  function koSearch() {
+  function labelSearch() {
     var dialog = document.getElementById('dn-cmdk-overlay');
-    if (!dialog || dialog.getAttribute('data-ko')) return;
-    dialog.setAttribute('data-ko', '1');
-    dialog.setAttribute('aria-label', '검색');
+    if (!dialog || dialog.getAttribute('data-dn-ui')) return;
+    dialog.setAttribute('data-dn-ui', '1');
+    dialog.setAttribute('aria-label', UI['搜尋']);
     var input = dialog.querySelector('#dn-cmdk-input');
     if (input) {
-      input.setAttribute('aria-label', '검색');
-      input.setAttribute('placeholder', '글 · 주제 · 계산기 검색… (Esc로 닫기)');
+      input.setAttribute('aria-label', UI['搜尋']);
+      input.setAttribute('placeholder', UI.search);
       input.removeAttribute('data-zh-placeholder');
       input.removeAttribute('data-en-placeholder');
     }
     [].forEach.call(dialog.querySelectorAll('#dn-cmdk-foot span[data-zh], #dn-cmdk-close'), function (el) {
-      koLabel(el, KO_UI[el.textContent]);
+      label(el, UI[el.textContent]);
     });
     // Loading and no-result messages the shared runtime writes in Chinese.
     var results = dialog.querySelector('#dn-cmdk-results');
     function relabelEmpty() {
       var empty = results.querySelector('#dn-cmdk-empty');
-      if (empty) koLabel(empty, KO_UI[empty.textContent]);
+      if (empty) label(empty, UI[empty.textContent]);
     }
     if (results && window.MutationObserver) {
       new MutationObserver(relabelEmpty).observe(results, { childList: true });
       relabelEmpty();
     }
   }
-  function koToolbar() {
+  function hasSitePage(route) {
+    var main = document.querySelector('main[data-exam-page]');
+    return !main || (' ' + (main.getAttribute('data-site-routes') || '') + ' ').indexOf(' ' + route + ' ') >= 0;
+  }
+  function labelToolbar() {
     var bar = document.getElementById('dn-sticky-cta');
-    if (!bar || bar.getAttribute('data-ko')) return;
-    bar.setAttribute('data-ko', '1');
-    bar.setAttribute('aria-label', KO_UI['快速操作工具列']);
-    // Korean exam pages: the middle entry leads to the Korean exam hub; Korean
-    // site pages keep the Korean article list (D-29).
-    var examPage = /^\/ko\/exam(?:\/|\.html$|$)/.test(location.pathname);
+    if (!bar || bar.getAttribute('data-dn-ui')) return;
+    bar.setAttribute('data-dn-ui', '1');
+    bar.setAttribute('aria-label', UI['快速操作工具列']);
+    // Exam pages: the middle entry leads to the exam hub of the page's language;
+    // site pages keep that language's article list (D-29, D-30).
+    var base = '/' + DN.detectLang(), examPage = isExam();
     [].forEach.call(bar.querySelectorAll('a'), function (a) {
-      var span = a.querySelector('span'), label, cta = a.getAttribute('data-cta');
+      var span = a.querySelector('span'), text, cta = a.getAttribute('data-cta');
       if (cta === 'latest' && !examPage) {
-        a.setAttribute('href', '/ko/blog');
-        label = KO_UI['最新文章'];
+        a.setAttribute('href', base + '/blog');
+        text = UI['最新文章'];
       } else if (cta === 'latest' || cta === 'exam') {
-        a.setAttribute('href', '/ko/exam');
+        a.setAttribute('href', base + '/exam');
         a.setAttribute('data-cta', 'exam');
         var icon = a.querySelector('svg');
-        if (icon) icon.innerHTML = KO_EXAM_ICON;
-        label = '전문의 시험';
+        if (icon) icon.innerHTML = EXAM_ICON;
+        text = UI.exam;
       } else {
-        label = span && KO_UI[span.textContent];
-        // Home and About lead to the Korean pages (D-29).
+        text = span && UI[span.textContent];
+        // Home and About lead to the pages in the same language once published
+        // (exam pages list those routes; a site page exists only among them).
         var href = a.getAttribute('href');
-        if (href === '/' || href === '/about') a.setAttribute('href', href === '/' ? '/ko' : '/ko/about');
+        if ((href === '/' || href === '/about') && hasSitePage(href)) a.setAttribute('href', href === '/' ? base : base + href);
       }
-      if (!label) return;
-      a.setAttribute('aria-label', label);
-      koLabel(span, label);
+      if (!text) return;
+      a.setAttribute('aria-label', text);
+      label(span, text);
     });
   }
-  // The back-to-top button: its Korean label also goes into data-zh-*, so a
+  // The back-to-top button: its label also goes into data-zh-*, so a
   // later zh/en label pass keeps it.
-  function koTotop() {
+  function labelTotop() {
     var btn = document.getElementById('dn-totop');
     if (!btn) return;
     ['aria-label', 'title'].forEach(function (attr) {
-      btn.setAttribute('data-zh-' + attr, KO_UI['回到頂端']);
-      btn.setAttribute(attr, KO_UI['回到頂端']);
+      btn.setAttribute('data-zh-' + attr, UI['回到頂端']);
+      btn.setAttribute(attr, UI['回到頂端']);
     });
   }
   // Runs fn after DN[name] each time it is called (the builders are idempotent).
   function after(name, fn) {
     var original = DN[name];
-    if (typeof original !== 'function' || original.dnKo) return;
+    if (typeof original !== 'function' || original.dnUI) return;
     var wrapped = function () {
       var result = original.apply(this, arguments);
       fn();
       return result;
     };
-    wrapped.dnKo = true;
+    wrapped.dnUI = true;
     DN[name] = wrapped;
   }
-  DN.initKoUI = function () {
-    if (DN.detectLang() !== 'ko') return;
-    after('initCmdK', koSearch);
-    after('addStickyCTA', koToolbar);
-    after('addScrollToTop', koTotop);
-    koSearch();
-    koToolbar();
-    koTotop();
+  DN.initPageUI = function () {
+    UI = PAGE_UI[DN.detectLang()];
+    if (!UI) return;
+    after('initCmdK', labelSearch);
+    after('addStickyCTA', labelToolbar);
+    after('addScrollToTop', labelTotop);
+    labelSearch();
+    labelToolbar();
+    labelTotop();
   };
 
   DN.langInit = function () {
-    DN.initKoUI();
+    DN.initPageUI();
     DN.enhanceLangSelect();
     // A reader who chose 简体 sees pages without a mirror converted in place.
     if (DN.getLangChoice() === 'hans' && !DN.isHansMirror() && DN.detectLang() === 'zh' &&

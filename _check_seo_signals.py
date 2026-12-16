@@ -429,21 +429,21 @@ def _url_for_file(fp: Path) -> str:
     return DOMAIN + "/" + rel[:-len(".html")]
 
 
-# Translated trees: English (D-26), Korean (D-28) and the zh-Hans mirror (D-24).
-TRANSLATED_DIRS = ("en", "ko", "zh-hans")
+# Translated trees: English (D-26), Korean (D-28), Japanese (D-30) and the zh-Hans mirror (D-24).
+TRANSLATED_DIRS = ("en", "ko", "ja", "zh-hans")
 
 
 def check_hreflang_clusters() -> None:
     """DECISIONS D-26 (supersedes D-17): every language version is indexed on
     its own. Google drops one-way or inconsistent hreflang annotations, so:
 
-    * an indexable page under en/, ko/ or zh-hans/ has a self-referencing canonical;
+    * an indexable page under en/, ko/, ja/ or zh-hans/ has a self-referencing canonical;
     * every page that carries hreflang links is itself in its cluster;
     * every member of a cluster exists, is indexable, canonicals to the URL the
       cluster names, and carries the identical cluster (reciprocity);
     * zh-Hant (or zh-Hant-TW) and x-default are present and name the same
       zh-Hant page, which on a zh-Hant page is the page itself;
-    * every indexable en/, ko/ and zh-hans/ page is listed in another page's
+    * every indexable en/, ko/, ja/ and zh-hans/ page is listed in another page's
       cluster (its original's), not only in its own.
     """
     pages = 0

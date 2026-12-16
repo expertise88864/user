@@ -286,7 +286,7 @@
       ]
     },
     {
-      "source": "/assets/ko/(.*)",
+      "source": "/assets/(ko|ja)/(.*)",
       "headers": [
         {
           "key": "Content-Type",

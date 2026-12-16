@@ -10,11 +10,11 @@ const EXAM = [
   [12, 'Soluble Mediators', [['ps', '16. Psoriasis（乾癬的 cytokines）'], ['bad"id', 'x 乾癬']], []],
 ];
 
-function setup({ pagefind = null, index = [], exam = EXAM, en = false } = {}) {
-  const window = { DN: {} };
+function setup({ pagefind = null, index = [], exam = EXAM, en = false, lang = null } = {}) {
+  const window = { DN: lang ? { detectLang: () => lang } : {} };
   const head = { appendChild() {} };
   const document = { getElementById() { return null; }, createElement() { return {}; }, head };
-  const fetch = url => Promise.resolve({ ok: url === '/exam/nav-search.json', json: async () => exam });
+  const fetch = url => Promise.resolve({ ok: url === (lang ? '/' + lang : '') + '/exam/nav-search.json', json: async () => exam });
   vm.runInNewContext(source, { window, document, fetch, Promise, Object, Math, Array, String, RegExp, Error });
   let epoch = 1;
   const S = {
@@ -42,6 +42,32 @@ test('exam chapters match Chinese headings and aliases before Pagefind loads', a
   assert.match(html, /href="\/exam\/fitz-28#pustular"/);
   assert.doesNotMatch(html, /bad"id|bad&quot;id/, 'unsafe section ids are dropped');
   assert.equal(JSON.stringify(x.S.matches.map(m => m.url)), JSON.stringify(['/exam/fitz-28', '/exam/fitz-12']));
+});
+
+test('Korean and Japanese pages search and show the translated catalog entry', async () => {
+  const x = setup({ exam: [], lang: 'ja', index: [{ title: '圓禿完整衛教', url: '/blog/alopecia-areata', search: '圓禿完整衛教 alopecia areata jak',
+    meta: '圓禿 · 2026-05-04 \u2014 圓禿是自體免疫造成的禿髮' }] });
+  const T = { '圓禿完整衛教': '円形脱毛症と JAK 阻害薬', '圓禿 · 2026-05-04': '円形脱毛症 · 2026-05-04' };
+  x.DN.koText = v => T[v] || null;
+  x.DN.koPath = u => '/ja' + u;
+  for (const q of ['jak', '円形']) {
+    x.run(q);
+    const html = x.S.results.innerHTML;
+    assert.match(html, /href="\/ja\/blog\/alopecia-areata"/, q);
+    assert.match(html.replace(/<\/?mark>/g, ''), /円形脱毛症と JAK 阻害薬/);
+    assert.doesNotMatch(html, /圓|禿/, 'no Chinese title or snippet');
+  }
+});
+
+test('a language without published exam notes never asks for their index', async () => {
+  const asked = [];
+  const window = { DN: { detectLang: () => 'ja', noExamNotes: true } };
+  vm.runInNewContext(source, { window, document: { getElementById() { return null; }, createElement() { return {}; }, head: { appendChild() {} } },
+    fetch: url => { asked.push(url); return Promise.resolve({ ok: false }); }, Promise, Object, Math, Array, String, RegExp, Error });
+  const S = { results: { innerHTML: '', addEventListener() {} }, norm, index: () => [], pagefind: () => null, set() {}, fresh: () => true, rerender() {} };
+  window.DN.searchRender(S, '乾癬', 1);
+  await tick();
+  assert.deepEqual(asked, []);
 });
 
 test('results escape titles and excerpts but keep Pagefind highlights', async () => {
@@ -145,6 +171,17 @@ test('a query equal to a chapter name ranks that chapter above titles that merel
   x.run('pemphigus'); // the shared runtime passes the query already lower-cased
   for (let i = 0; i < 4; i += 1) await tick();
   assert.equal(JSON.stringify(x.S.matches.map(m => m.url)), JSON.stringify(['/exam/fitz-52', '/exam/fitz-57']));
+});
+
+test('a Japanese page searches the Japanese exam index and labels its results in Japanese (D-30)', async () => {
+  const x = setup({ lang: 'ja', exam: [[28, 'Psoriasis', [], ['乾癬'], '乾癬']] });
+  x.run('乾癬');
+  for (let i = 0; i < 4; i += 1) await tick();
+  assert.equal(JSON.stringify(x.S.matches.map(m => m.url)), JSON.stringify(['/ja/exam/fitz-28']));
+  assert.match(x.S.results.innerHTML, /専門医試験ノート/);
+  x.run('zzqqxx');
+  for (let i = 0; i < 4; i += 1) await tick();
+  assert.match(x.S.results.innerHTML, /一致する内容が見つかりません/);
 });
 
 test('a published Korean page and its catalog entry are one result (D-29)', async () => {

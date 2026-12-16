@@ -457,6 +457,13 @@ test('URL language stays stable across browser language and saved preferences', 
   for (const path of ['/korea', '/kotlin/exam', '/exam/ko']) {
     assert.equal(runtime('dn_lang=ko', path, 'ko-KR').detectLang(), 'zh');
   }
+  // The Japanese exam section (D-30); /japan or /jazz paths stay zh.
+  for (const path of ['/ja', '/ja/', '/ja/exam', '/ja/exam/fitz-17']) {
+    assert.equal(runtime('dn_lang=zh', path, 'zh-TW').detectLang(), 'ja');
+  }
+  for (const path of ['/japan', '/jazz/exam', '/exam/ja']) {
+    assert.equal(runtime('dn_lang=ja', path, 'ja-JP').detectLang(), 'zh');
+  }
 });
 
 // Exercise the exact server path resolver on both platforms, without opening

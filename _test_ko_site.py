@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""Tests of the Korean site pages (DECISIONS D-29): _ko_site.py, _gen_ko_pages.py."""
+"""Tests of the Korean and Japanese site pages (DECISIONS D-29, D-30): _ko_site.py, _gen_ko_pages.py."""
 
 from __future__ import annotations
 
@@ -136,7 +136,7 @@ class GeneratorTests(unittest.TestCase):
 
     def test_finish_page(self):
         published = frozenset({'/blog/a', '/about'})
-        with mock.patch.object(gen, 'has_ko_page', lambda r: ko.clean_route(r) in published):
+        with mock.patch.object(gen, 'has_ko_page', lambda r, **kw: ko.clean_route(r) in published):
             out = gen.finish_page(self.PAGE, '/blog/a')
         self.assertIn('<html lang="ko">', out)
         self.assertIn('<link rel="canonical" href="https://chendermatologist.com/ko/blog/a" />', out)
@@ -152,7 +152,7 @@ class GeneratorTests(unittest.TestCase):
         self.assertIn('href="/ko/exam/fitz-1"', out)
         self.assertIn('lang="ko">中', out)
         self.assertTrue(out.endswith('</html>\n'))
-        with mock.patch.object(gen, 'has_ko_page', lambda r: ko.clean_route(r) in published):
+        with mock.patch.object(gen, 'has_ko_page', lambda r, **kw: ko.clean_route(r) in published):
             self.assertTrue(gen.finish_page(self.PAGE + '\n\n\n', '/blog/a').endswith('</html>\n'))
 
     def test_jsonld_shared_entities_and_language_per_object(self):
@@ -169,7 +169,7 @@ class GeneratorTests(unittest.TestCase):
                 '{"@id":"https://chendermatologist.com/glossary#termset","hasDefinedTerm":['
                 '{"@id":"https://chendermatologist.com/glossary#term-pasi"}]}]}</script>')
         published = frozenset({'/blog/a', '/tools', '/glossary'})
-        with mock.patch.object(gen, 'has_ko_page', lambda r: ko.clean_route(r) in published):
+        with mock.patch.object(gen, 'has_ko_page', lambda r, **kw: ko.clean_route(r) in published):
             out = gen.rewrite_jsonld_urls(page)
         self.assertIn('"@id":"https://chendermatologist.com/ko/tools#webpage"', out)  # the page itself
         for shared in ('/tools#tool-pasi', '/tools#tool-scorad', '/glossary#termset', '/glossary#term-pasi',
@@ -186,18 +186,47 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(out, '<!-- keep --><p>(a)(Differin), PA+++: <b>x</b>.</p>'
                               '<script>var a = "、";</script><img alt="（甲）">')
 
+    def test_japanese_pages_use_japanese_fonts(self):
+        """A Traditional Chinese font draws 、 and 。 in the middle of the line (D-30)."""
+        page = '<html lang="zh-Hant"><head><title>x</title></head><body><p>x</p></body></html>'
+        for family in ('Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', 'Noto Serif TC'):
+            self.assertIn(f"@font-face{{font-family:'{family}'", gen.finish_page(page, '/about', 'ja').split('</head>')[0])
+        self.assertNotIn('@font-face', gen.finish_page(page, '/about', 'ko'))
+
     def test_runtime_script_first_and_versioned(self):
         out = gen.add_runtime_script(self.PAGE, gen.runtime_tag('x'))
         self.assertLess(out.index('ko-runtime.js?v='), out.index('/x.js'))
 
     def test_runtime_data_is_script_safe(self):
-        with mock.patch.object(gen, 'runtime_table', lambda root: {'甲': '</script>\u2028'}), \
-                mock.patch.object(gen, 'published_routes', lambda root: frozenset({'/'})):
+        with mock.patch.object(gen, 'runtime_table', lambda root, lang: {'甲': '</script>\u2028'}), \
+                mock.patch.object(gen, 'published_routes', lambda root, lang: frozenset({'/'})):
             script = gen.runtime_script()
         self.assertNotIn('</script>', script)
         self.assertIn('<\\/script>', script)
         self.assertNotIn('\u2028', script)
         self.assertIn('"p":["/"]', script)
+
+    def test_runtime_knows_whether_the_exam_section_is_published(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / gen.RUNTIME_SOURCE).write_text((gen.ROOT / gen.RUNTIME_SOURCE).read_text(encoding='utf-8'), encoding='utf-8')
+            with mock.patch.object(gen, 'runtime_table', lambda root, lang: {}), \
+                    mock.patch.object(gen, 'published_routes', lambda root, lang: frozenset()):
+                self.assertIn('"x":false', gen.runtime_script(root, 'ja'))
+                (root / 'ja' / 'exam').mkdir(parents=True)
+                (root / 'ja' / 'exam' / 'index.html').write_text('x', encoding='utf-8')
+                self.assertIn('"x":true', gen.runtime_script(root, 'ja'))
+
+    def test_runtime_strings_leave_out_the_simplified_labels(self):
+        for lang in ko.LANGS:
+            if not ko.published_routes(lang=lang):
+                continue
+            table = ko.runtime_table(lang=lang)
+            self.assertEqual([s for s in ko.runtime_strings() if s not in table], [], lang)
+
+    def test_exam_pages_are_not_site_pages(self):
+        """The zh-Hans mirror covers /exam (D-31); here that section has its own build."""
+        self.assertFalse([r for r in ko.source_pages() if r == '/exam' or r.startswith('/exam/')])
 
 
 def article_list(root: Path) -> None:
@@ -212,7 +241,8 @@ class RuntimeTests(unittest.TestCase):
               "var b = '\" data-kind=\"W\" aria-label=\"第 ' + i + ' 天風團 / Day ' + i;\n"
               "var c = '<input placeholder=\"搜尋文章\" />';\n"
               "var d = '輕度(PASI &lt; 5) — 通常以<strong>外用</strong>';\n"
-              "var e = '陳翊嘉醫師 · ';\n")
+              "var e = '陳翊嘉醫師 · ';\n"
+              "var f = { ja: ['過去問', 'メニューを閉じる', '章の要点'] };\n")
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             article_list(root)
@@ -245,14 +275,65 @@ class RuntimeTests(unittest.TestCase):
         cases = ['字型大小 小', '第 3 天風團 / Day 3 wheals', '5 篇文章', '陳翊嘉醫師 · 皮膚科迷思破解',
                  '皮膚科常用藥物健保規範完整整⋯', '共 5 篇文章', '。', 'abc', 'SPF 30-50、PA+++']
         source = Path(gen.RUNTIME_SOURCE).read_text(encoding='utf-8')
-        body = source[source.index('  function has('):source.index('  // The Korean path')]
-        script = ('var T = %s, CJK = /[\u3400-\u9fff]/;\n%s\n'
+        body = source[source.index('  function has('):source.index('  // The translated path')]
+        script = ('var JA = false, T = %s, CJK = /[\u3400-\u9fff]/;\n%s\n'
                   'console.log(JSON.stringify(%s.map(translate)));'
                   % (json.dumps(table, ensure_ascii=False), body, json.dumps(cases, ensure_ascii=False)))
         out = subprocess.run(['node', '-e', script], capture_output=True, text=True, encoding='utf-8', check=True)
         self.assertEqual(json.loads(out.stdout), [
             '글꼴 크기 작게', '제 3일 팽진 / Day 3 wheals', '5개의 글', 'Dr. Yi-Jia Chen · 피부과 속설',
             '피부과 상용 약물 건강보험 규정⋯', None, '.', None, 'SPF 30-50, PA+++'])
+
+
+class JapaneseTests(unittest.TestCase):
+    """D-30: the same tool and generator with lang='ja'."""
+
+    def test_routes_store_and_chrome(self):
+        self.assertEqual(ko.ko_route_for('/', 'ja'), '/ja')
+        self.assertEqual(ko.ko_route_for('/blog/a', 'ja'), '/ja/blog/a')
+        self.assertEqual(ko.ko_file_for('/blog', Path('r'), 'ja'), Path('r/ja/blog/index.html'))
+        self.assertEqual(ko.store_path('common', Path('r'), 'ja'), Path('r/data/ja/site/common.json'))
+        self.assertEqual(ko.chrome_table('ja')['衛教文章'], '健康情報の記事')
+
+    def test_unit_checks(self):
+        def problems(zh, ja, kinds=('html',)):
+            return ko.unit_problems('k', zh, ja, set(kinds), 'ja')
+        self.assertEqual(problems('約佔成人 <strong>5%</strong>，不會傳染。', '成人の約<strong>5%</strong>にみられ、うつりません。'), [])
+        self.assertTrue(problems('約佔成人 5%，不會傳染。', '成人の約5%，うつりません。'))
+        self.assertTrue(problems('每天使用 2 次的藥膏', '1日2回使う藥膏'))
+        self.assertTrue(any('markup' in p for p in problems('<b>甲</b>的乙', '甲の乙')))
+
+    def test_finish_page(self):
+        published = frozenset({'/blog/a', '/about'})
+        with mock.patch.object(gen, 'has_ko_page', lambda r, lang: lang == 'ja' and ko.clean_route(r) in published):
+            out = gen.finish_page(GeneratorTests.PAGE, '/blog/a', 'ja')
+        self.assertIn('<html lang="ja">', out)
+        self.assertIn('<link rel="canonical" href="https://chendermatologist.com/ja/blog/a" />', out)
+        self.assertIn('og:locale" content="ja_JP"', out)
+        self.assertIn('"inLanguage":"ja"', out)
+        self.assertIn('href="/ja/blog/a#faq"', out)
+        self.assertIn('href="/blog/b"', out)
+        self.assertNotIn('/ko', out)
+
+    def test_punctuation_keeps_japanese_marks(self):
+        self.assertEqual(gen.normalize_text('<p>（Differin）、PA+++；<b>x</b>。</p>', 'ja'),
+                         '<p>（Differin）、PA+++、<b>x</b>。</p>')
+
+    def test_no_output_without_a_published_page(self):
+        with mock.patch.object(gen, 'published_routes', lambda root, lang: frozenset()):
+            self.assertEqual(gen.build(lang='ja'), ({}, {}))
+
+    @unittest.skipUnless(shutil.which('node'), 'node is not installed')
+    def test_engine_in_japanese(self):
+        table = {'字型大小': '文字サイズ', '小': '小', '篇文章': '件の記事', '關閉': '閉じる'}
+        cases = ['字型大小 小', '5 篇文章', 'SPF 30，PA+++；x。', '記事', 'abc']
+        source = Path(gen.RUNTIME_SOURCE).read_text(encoding='utf-8')
+        body = source[source.index('  function has('):source.index('  // The translated path')]
+        script = ('var JA = true, T = %s, CJK = /[\u3400-\u9fff]/;\n%s\n'
+                  'console.log(JSON.stringify(%s.map(translate)));'
+                  % (json.dumps(table, ensure_ascii=False), body, json.dumps(cases, ensure_ascii=False)))
+        out = subprocess.run(['node', '-e', script], capture_output=True, text=True, encoding='utf-8', check=True)
+        self.assertEqual(json.loads(out.stdout), ['文字サイズ 小', '5 件の記事', 'SPF 30、PA+++、x。', None, None])
 
 
 class PruneTests(unittest.TestCase):
@@ -277,10 +358,10 @@ class ExtractTests(unittest.TestCase):
         units = {'/a': [('html', '甲'), ('html', '乙')], '/b': [('html', '丙')]}
         with tempfile.TemporaryDirectory() as tmp, \
                 mock.patch.object(ko, 'page_units', lambda: units), \
-                mock.patch.object(ko, 'load_table', lambda name: {}), \
-                mock.patch.object(ko, 'page_status', lambda route, found, common: (None, [t for _, t in found])):
+                mock.patch.object(ko, 'load_table', lambda name, **kw: {}), \
+                mock.patch.object(ko, 'page_status', lambda route, found, common, lang: (None, [t for _, t in found])):
             out = Path(tmp) / 'batch.json'
-            args = mock.Mock(routes='/a,/b', out=str(out), limit=1, only_common=False, skip_common=False)
+            args = mock.Mock(routes='/a,/b', out=str(out), limit=1, only_common=False, skip_common=False, lang='ko')
             ko.cmd_extract(args)
             self.assertEqual(len(json.loads(out.read_text(encoding='utf-8'))), 1)
 
@@ -291,19 +372,21 @@ class SiteTests(unittest.TestCase):
         # the sitemap on the first build, and an unpublished one is not.
         import _gen_feeds
         with mock.patch.object(ko, 'ko_route_if_published',
-                               lambda route: '/ko/blog/acne-overview' if route == '/blog/acne-overview' else None):
+                               lambda route, lang='ko': f'/{lang}/blog/acne-overview' if route == '/blog/acne-overview' else None):
             self.assertEqual(_gen_feeds.ko_route_for('/blog/acne-overview'), '/ko/blog/acne-overview')
-            self.assertIsNone(_gen_feeds.ko_route_for('/blog/rosacea-myths'))
-
-    def test_exam_pages_are_not_site_pages(self):
-        """The zh-Hans mirror covers /exam (D-31); here that section has its own build."""
-        self.assertFalse([r for r in ko.source_pages() if r == '/exam' or r.startswith('/exam/')])
+            self.assertEqual(_gen_feeds.ja_route_for('/blog/acne-overview'), '/ja/blog/acne-overview')
+            for route_for in (_gen_feeds.ko_route_for, _gen_feeds.ja_route_for):
+                self.assertIsNone(route_for('/blog/rosacea-myths'))
 
     def test_published_pages_are_complete_or_reported(self):
         # Every published page exists as a source page; the manifest is sorted.
-        manifest = json.loads(ko.MANIFEST.read_text(encoding='utf-8'))['published']
-        self.assertEqual(manifest, sorted(manifest))
-        self.assertTrue(set(manifest) <= set(ko.source_pages()))
+        for lang in ko.LANGS:
+            path = ko.manifest_path(lang=lang)
+            if not path.exists():
+                continue
+            manifest = json.loads(path.read_text(encoding='utf-8'))['published']
+            self.assertEqual(manifest, sorted(manifest))
+            self.assertTrue(set(manifest) <= set(ko.source_pages()))
 
 
 if __name__ == '__main__':

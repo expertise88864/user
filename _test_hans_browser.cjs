@@ -19,7 +19,7 @@ function serve(context, root) {
     if ((url.origin !== ORIGIN && url.origin !== LOCAL) || request.method() !== 'GET') return route.abort();
     let name = decodeURIComponent(url.pathname).slice(1);
     if (!name) name = 'index.html';
-    else if (['zh-hans', 'blog', 'zh-hans/blog', 'zh-hans/exam', 'exam', 'en', 'en/blog', 'en/exam', 'ko', 'ko/blog', 'ko/exam'].includes(name)) name += '/index.html';
+    else if (['zh-hans', 'blog', 'zh-hans/blog', 'zh-hans/exam', 'exam', 'en', 'en/blog', 'en/exam', 'ko', 'ko/blog', 'ko/exam', 'ja', 'ja/blog', 'ja/exam'].includes(name)) name += '/index.html';
     else if (!path.extname(name)) name += '.html';
     if (name.includes('\\') || name.split('/').some(part => part.startsWith('.')) ||
         !/^(?:zh-hans\/|blog\/|exam\/|en\/|ko\/|assets\/|data\/|(?:index|support|about|glossary)\.html$)/.test(name) ||
@@ -588,7 +588,7 @@ module.exports = async function checkHansChoice(browser) {
     await langReady(page);
     await page.waitForFunction(() => {
       const bar = document.getElementById('dn-sticky-cta');
-      return bar && bar.getAttribute('data-ko') === '1';
+      return bar && bar.getAttribute('data-dn-ui') === '1';
     });
     const bar = page.locator('#dn-sticky-cta');
     assert.equal(await bar.getAttribute('aria-label'), '빠른 메뉴');
@@ -599,7 +599,7 @@ module.exports = async function checkHansChoice(browser) {
     const dialog = page.locator('#dn-cmdk-overlay');
     await page.waitForFunction(() => {
       const el = document.getElementById('dn-cmdk-overlay');
-      return el && el.getAttribute('data-ko') === '1';
+      return el && el.getAttribute('data-dn-ui') === '1';
     });
     assert.equal(await dialog.getAttribute('aria-label'), '검색');
     assert.equal(await page.locator('#dn-cmdk-input').getAttribute('aria-label'), '검색');
@@ -612,6 +612,47 @@ module.exports = async function checkHansChoice(browser) {
       return empty && empty.textContent === '일치하는 내용이 없습니다';
     });
     rows.push('Korean search dialog and toolbar');
+  });
+
+  // 14b. Japanese exam pages (D-30): the same relabelling, with links to the
+  //      Japanese pages. The menu offers 日本語 on pages that declare a Japanese
+  //      version and leads both ways.
+  //      Only once that section is published (TRANSLATIONS in _gen_exam.py).
+  const jaExam = fs.existsSync(path.join(process.cwd(), 'ja/exam/fitz-28.html'));
+  if (jaExam) await withContext(browser, { viewport: { width: 390, height: 800 } }, null, async page => {
+    await page.goto(ORIGIN + '/exam/fitz-28', { waitUntil: 'load' });
+    await langReady(page);
+    assert.equal(await page.locator('#langToggle option[value="ja"]').textContent(), '日本語');
+    const choose = lang => page.evaluate(code => {
+      const toggle = document.getElementById('langToggle');
+      toggle.value = code;
+      toggle.dispatchEvent(new Event('change', { bubbles: true }));
+    }, lang);
+    await choose('ja');
+    await page.waitForURL(u => u.pathname === '/ja/exam/fitz-28');
+    await langReady(page);
+    assert.equal(await page.evaluate(() => document.documentElement.lang), 'ja');
+    assert.equal(await page.locator('#langToggle').inputValue(), 'ja');
+    await page.waitForFunction(() => {
+      const bar = document.getElementById('dn-sticky-cta');
+      return bar && bar.getAttribute('data-dn-ui') === '1';
+    });
+    const bar = page.locator('#dn-sticky-cta');
+    assert.equal(await bar.getAttribute('aria-label'), 'クイックメニュー');
+    assert.deepEqual(await bar.locator('a').evaluateAll(links => links.map(a =>
+      [a.getAttribute('href'), a.getAttribute('aria-label'), a.textContent.trim()])),
+    [['/ja', 'ホーム', 'ホーム'], ['/ja/exam', '専門医試験', '専門医試験'], ['/ja/about', 'プロフィール', 'プロフィール']]);
+    await page.evaluate(() => { window.DN.initCmdK(); window.DN.openSearch(); });
+    await page.waitForFunction(() => {
+      const el = document.getElementById('dn-cmdk-overlay');
+      return el && el.getAttribute('data-dn-ui') === '1';
+    });
+    assert.equal(await page.locator('#dn-cmdk-overlay').getAttribute('aria-label'), '検索');
+    assert.deepEqual(await page.locator('#dn-cmdk-foot > span > span, #dn-cmdk-close')
+      .allTextContents(), ['移動', '開く', '閉じる', '閉じる']);
+    await choose('zh');
+    await page.waitForURL(u => u.pathname === '/exam/fitz-28');
+    rows.push('Japanese exam page: menu, toolbar and search dialog');
   });
 
   // 15. A Korean site page (D-29): text the page scripts render after load
@@ -641,7 +682,7 @@ module.exports = async function checkHansChoice(browser) {
     // The mobile toolbar keeps the Korean article list on site pages.
     await page.waitForFunction(() => {
       const bar = document.getElementById('dn-sticky-cta');
-      return bar && bar.getAttribute('data-ko') === '1';
+      return bar && bar.getAttribute('data-dn-ui') === '1';
     });
     assert.deepEqual(await page.locator('#dn-sticky-cta a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
       ['/ko', '/ko/blog', '/ko/about']);
@@ -660,6 +701,31 @@ module.exports = async function checkHansChoice(browser) {
     rows.push('Korean site page runtime text, toolbar and Cmd-K Enter');
   });
 
+  // 15b. Longer translated diagram labels are fitted into the picture, and a catalog
+  //      title with a highlighted word stays Korean in the search results.
+  await withContext(browser, { viewport: { width: 1000, height: 800 } }, null, async page => {
+    await page.route(/\/pagefind\//, route => route.abort());
+    await page.goto(ORIGIN + '/ko/blog/acne-overview', { waitUntil: 'load' });
+    await langReady(page);
+    const labels = await page.evaluate(() => [...document.querySelectorAll('main svg')].flatMap(svg => {
+      const view = svg.getBoundingClientRect();
+      if (view.width < 120) return [];
+      return [...svg.querySelectorAll('text')].map(t => {
+        const r = t.getBoundingClientRect();
+        return { text: t.textContent, fitted: t.hasAttribute('data-fit'), outside: r.width > 0 && (r.left < view.left - 1 || r.right > view.right + 1) };
+      });
+    }));
+    assert.ok(labels.some(l => l.fitted), 'no label was fitted');
+    assert.deepEqual(labels.filter(l => l.outside).map(l => l.text), []);
+    await page.evaluate(() => { window.DN.initCmdK(); window.DN.openSearch(); });
+    await page.waitForFunction(() => typeof window.DN.searchRender === 'function');
+    await page.locator('#dn-cmdk-input').fill('JAK');
+    await page.waitForFunction(() => document.querySelector('#dn-cmdk-results .t mark'));
+    const titles = await page.locator('#dn-cmdk-results .t').allTextContents();
+    assert.deepEqual(titles.filter(t => /[\u3400-\u9fff]/.test(t)), []);
+    rows.push('Korean diagram labels and highlighted search titles');
+  });
+
   // 16. A Korean exam page (D-29): header search leads to the published
   //     Korean site pages in every way results are drawn — the title list
   //     before the search bundle arrives (here it never does), the empty
@@ -667,7 +733,7 @@ module.exports = async function checkHansChoice(browser) {
   //     menu and back-to-top buttons keep Korean labels.
   const exam = '/ko/exam/fitz-28';
   const published = fs.readFileSync(path.join(process.cwd(), 'ko/exam/fitz-28.html'), 'utf8')
-    .match(/data-ko-site="([^"]*)"/)[1].split(' ');
+    .match(/data-site-routes="([^"]*)"/)[1].split(' ');
   assert.ok(published.includes('/about') && published.includes('/blog/sunscreen-myths'), published.join(' '));
   const zhPublished = hrefs => hrefs.filter(h => published.includes(h.split(/[?#]/)[0]));
   for (const bundle of [false, true]) {

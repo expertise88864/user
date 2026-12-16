@@ -13,6 +13,8 @@ ENGLISH_ROOTS = (('en',), ('en', 'blog'), ('en', 'exam'))
 # the site pages (D-29, _gen_ko_pages.py); with the translated trees, they are
 # included whenever the English mirror is.
 KOREAN_ROOTS = (('ko',), ('ko', 'blog'), ('ko', 'exam'))
+# Generated Japanese pages, from the same two generators (DECISIONS D-30).
+JAPANESE_ROOTS = (('ja',), ('ja', 'blog'), ('ja', 'exam'))
 # Generated zh-Hans mirror (DECISIONS D-24, _gen_hans_pages.py).
 HANS_ROOTS = (('zh-hans',), ('zh-hans', 'blog'), ('zh-hans', 'exam'))
 
@@ -27,7 +29,7 @@ def site_html_files(root: str | Path, *, include_en: bool = True, include_hans: 
     if not root.is_dir():
         raise ValueError('Site source root is not a directory')
     files = []
-    for parts in SOURCE_ROOTS + (ENGLISH_ROOTS + KOREAN_ROOTS if include_en else ()) + (HANS_ROOTS if include_hans else ()):
+    for parts in SOURCE_ROOTS + (ENGLISH_ROOTS + KOREAN_ROOTS + JAPANESE_ROOTS if include_en else ()) + (HANS_ROOTS if include_hans else ()):
         directory = root
         for part in parts:
             directory = directory / part

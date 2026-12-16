@@ -17,12 +17,10 @@
   // identity first; keep both labels for older headers without that ID.
   const NAV_SEARCH_SELECTOR = 'button#dn-nav-search,button[aria-label="搜尋"],button[aria-label="Search"]';
 
-  DN.LANGS = [
-    { code: 'zh', label: '中文',    htmlLang: 'zh-TW' },
-    { code: 'en', label: 'English', htmlLang: 'en'    },
-    { code: 'ko', label: '한국어', htmlLang: 'ko'    }
-  ];
-  DN.LANG_KEY = { 'zh': 'zh', 'en': 'en', 'hans': 'hans', 'ko': 'ko' };
+  // Page language codes and their <html lang>; LANG_KEY also holds 简体, a
+  // choice without a page language of its own.
+  DN.LANGS = { zh: 'zh-TW', en: 'en', ko: 'ko', ja: 'ja' };
+  DN.LANG_KEY = { zh: 1, en: 1, hans: 1, ko: 1, ja: 1 };
 
   DN.cookieGet = function (name) {
     try {
@@ -43,9 +41,9 @@
   // is ZH. Saved preferences and browser language must not silently replace
   // already-painted ZH content with a partial EN translation. The language
   // toggle navigates to the complete pre-rendered mirror.
-  // /ko/* pages are the Korean section (DECISIONS D-28).
+  // /ko/* pages are Korean (DECISIONS D-28), /ja/* Japanese (D-30).
   DN.detectLang = function () {
-    var m = /^\/(en|ko)(?:\/|$)/.exec(location.pathname);
+    var m = /^\/(en|ko|ja)(?:\/|$)/.exec(location.pathname);
     return m ? m[1] : 'zh';
   };
 
@@ -88,10 +86,10 @@
 
   DN.applyTextOnly = function (lang, root) {
     root = root || document;
-    const meta = DN.LANGS.find(function (l) { return l.code === lang; }) || DN.LANGS[0];
+    const htmlLang = DN.LANGS[lang] || DN.LANGS.zh;
     // Repeated enhancement passes must not invalidate an already-correct page language.
     // zh-Hans pages (mirror or client view) keep their zh-Hans page language.
-    if (root === document && !DN.isHans() && document.documentElement.lang !== meta.htmlLang) document.documentElement.lang = meta.htmlLang;
+    if (root === document && !DN.isHans() && document.documentElement.lang !== htmlLang) document.documentElement.lang = htmlLang;
     const otherLang = lang === 'en' ? 'zh' : 'en';
     function plain(s) { return String(s || '').replace(/<[^>]+>/g, ''); }
     // Detached enhancements can be translated before insertion. Include an

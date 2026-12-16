@@ -83,13 +83,13 @@ _normalize_robots.py 的         _normalize_robots.py      ──►  robots.txt
   ALLOW_UAS/BLOCK_UAS           _gen_search_index/_run_pagefind ► search index + pagefind/
 vercel.json(手改,要審)       _minify.py                ──►  blog/*.min.js(由同名 .js 生成)
 assets/inline/*.js(手改)      _gen_site_graph.py        ──►  站內連結圖 SVG
-data/exam/**(考試題庫/標註/    _gen_exam.py              ──►  exam/**(考試區頁面＋exam-data.json；exam.js 手改)＋en/exam/**(英文版，D-25)
+data/exam/**(考試題庫/標註/    _gen_exam.py              ──►  exam/**(考試區頁面＋exam-data.json；exam.js 手改)＋en/exam/**(英文版，D-25)＋ko/exam/**(韓文版，D-28)＋ja/exam/**(日文版，D-30；TRANSLATIONS 加入 "ja" 才產生，目前未公開)
   詳解/notes *.frag)
 繁中頁(上面全部正規化後)＋      _gen_hans_pages.py        ──►  zh-hans/**(簡體鏡像，含考試區，D-24／D-31；在最後一次 _gen_exam.py 之後跑)
   data/zh-hans/terms.json      _build_hans.mjs           ──►  assets/hans/hans.bundle.js(動態文字的瀏覽器端轉換)
   (醫師核可的術語表)
-繁中頁＋data/ko/site/*.json     _gen_ko_pages.py          ──►  ko/**(考試區以外的韓文頁，D-29；只產生 pages.json 登記的頁)
-  (韓文譯文，_ko_site.py 收)                              ──►  assets/ko/ko-runtime.js(韓文頁的瀏覽器端文字，源頭 _ko_runtime.js)
+繁中頁＋data/{ko,ja}/site/*.json _gen_ko_pages.py        ──►  ko/**、ja/**(考試區以外的韓文、日文頁，D-29／D-30；只產生各自 pages.json 登記的頁)
+  (譯文，_ko_site.py [--lang ja] 收)                      ──►  assets/ko/ko-runtime.js、assets/ja/ja-runtime.js(瀏覽器端文字，源頭都是 _ko_runtime.js)
 ```
 \* `llms.txt` 手維護,但其中的文章數/大小由 `_normalize_llms_counts.py` 自動校正。
 
@@ -108,13 +108,13 @@ zh 文章 HTML 同時是「源頭」也是「被管線就地改寫的對象」:�
 | zh 文章內文(段落/表格/FAQ 文字) | `python _run_quality.py build`(會重生 en/feeds/llms) | gate exit 0 |
 | DN.ARTICLES(新文章/改標題/日期) | `python _run_quality.py build` | `_check_articles.py`, gate |
 | `data/zh-hans/terms.json`（簡體術語表，需醫師核可）或 `assets/hans/*.mjs` | `python _run_quality.py build`（重生 zh-hans/** 與 hans.bundle.js） | `_gen_hans_pages.py --check`、`node _build_hans.mjs --check` |
-| `data/ko/site/*.json`（韓文譯文，用 `_ko_site.py merge` 收）、`_ko_runtime.js` | `python _run_quality.py build`（重生 ko/** 與 ko-runtime.js） | `_gen_ko_pages.py --check`、`_test_ko_site.py` |
+| `data/ko/site/*.json`、`data/ja/site/*.json`（韓文、日文譯文，用 `_ko_site.py [--lang ja] merge` 收）、`_ko_runtime.js` | `python _run_quality.py build`（重生 ko/**、ja/** 與 ko-runtime.js、ja-runtime.js） | `_gen_ko_pages.py --check`、`_test_ko_site.py` |
 | 某個 `_normalize_*`/`_gen_*` 腳本 | `python _run_quality.py build`(跑兩次確認冪等) | 第二次 git diff 為空 |
 | `_normalize_robots.py` 的 UA 清單 | `python _normalize_robots.py` + **同步三檔**(見下) | `_check_robots.py` |
 | `vercel.json`(redirect/header) | 不用 regen | `_check_deployment.py` + codex review |
 | `assets/inline/*.js` | 不用 regen(非 min 化對象);跑 `_check_js_syntax.py` | `_check_runtime_smoke.py` |
-| `data/exam/**`（詳解、標註、章節重點、模擬題 `mock.json`）或 `exam/exam.js` | `python _gen_exam.py`（建置流程會在開頭與結尾各跑一次；同時生成 `admin/exam-preview.css`，後台考試重點預覽專用；也產生英文版 `en/exam/**`，見下一列） | `_gen_exam.py --check`、`_check_static_a11y.py` |
-| 考試區英文翻譯 `data/exam/en/*.json`（D-25；只存英文字串＋中文原文雜湊） | 翻譯：`python _exam_en.py extract <unit> --out 檔`（列出缺譯／過期的中文字串）→ 翻成英文 → `python _exam_en.py merge <unit> 檔` → `python _gen_exam.py`。中文改了而沒重譯的題目在英文頁顯示中文並標待譯，不擋 CI；`python _exam_en.py report --list` 列出待譯 | `_test_exam_en.py`（含 `_exam_en.py check`）、`_gen_exam.py --check` |
+| `data/exam/**`（詳解、標註、章節重點、模擬題 `mock.json`）或 `exam/exam.js` | `python _gen_exam.py`（建置流程會在開頭與結尾各跑一次；同時生成 `admin/exam-preview.css`，後台考試重點預覽專用；也產生英文、韓文、日文版 `en/exam/**`、`ko/exam/**`、`ja/exam/**`，見下一列） | `_gen_exam.py --check`、`_check_static_a11y.py` |
+| 考試區翻譯 `data/exam/{en,ko,ja}/*.json`（D-25、D-28、D-30；只存譯文＋中文原文雜湊；韓文、日文的指令加 `--lang ko`／`--lang ja`） | 翻譯：`python _exam_en.py extract <unit> --out 檔`（列出缺譯／過期的中文字串）→ 翻成英文 → `python _exam_en.py merge <unit> 檔` → `python _gen_exam.py`。中文改了而沒重譯的題目在英文頁顯示中文並標待譯，不擋 CI；`python _exam_en.py report --list` 列出待譯 | `_test_exam_en.py`（含 `_exam_en.py check`）、`_exam_en.py --lang ko／ja check`、`_test_exam_ko.py`、`_test_exam_ja.py`、`_gen_exam.py --check` |
 | 考試區頁面日期與分享圖（隨上一列自動產生） | `_gen_exam.py` 同時寫 `data/exam/page_dates.json`（每頁可見內容雜湊＋首次出現／最後修改日期；內容不變日期不動，改了才用當天或 `--content-date`；`sitemap.xml` 的 lastmod 取自它）與 `data/exam/og_cards.json`（每頁分享圖文字）；`python _gen_exam_og.py` 在本機把缺的或過期的分享圖畫到 `assets/og/exam/`（需 Pillow，建置會自動執行，CI 只驗證不重畫），記錄於 `data/exam/og_rendered.json` | `_gen_exam.py --check`、`_gen_exam_og.py --check`、`_test_exam_seo.py`、`_check_seo_signals.py`（exam 日期／分享圖／中文章名） |
 | 後台「考試重點／題目詳解」雲端草稿（分支 `cms-exam/drafts`） | `python _pull_exam_drafts.py`（把草稿來源檔套到目前工作區，不 commit）→ `python _gen_exam.py` | 走一般 `codex/*` 候選、CI、PR review；詳見 CMS_EDITING_GUIDE.md |
 | `blog/blog-shared.js` 或 `blog-hub.js` | `python _minify.py`(重生 .min.js) | `_check_min_balance.py`, smoke;忘了重生也沒關係 —— `_check_min_sync.py` 已在 gate 裡擋(TD-28) |

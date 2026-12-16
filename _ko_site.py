@@ -1,9 +1,12 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""Korean site pages: the root pages and the blog (DECISIONS D-29).
+"""Korean and Japanese site pages: the root pages and the blog (DECISIONS D-29, D-30).
 
-The board-exam section has its own Korean build (/ko/exam/**, _gen_exam.py,
-D-28). This module covers everything else the zh-Hans mirror covers: the
+Every function takes the target language (lang='ko' unless given); what is said of
+Korean below holds for Japanese with /ja, data/ja/site/ and `--lang ja`.
+
+The board-exam section has its own build (/ko/exam/**, /ja/exam/**, _gen_exam.py,
+D-28, D-30). This module covers everything else the zh-Hans mirror covers: the
 public root pages and every published blog/*.html page.
 
 zh route            Korean route        output file
@@ -37,6 +40,7 @@ Translation units:
     python _ko_site.py extract --routes /,/about --out batch.json [--limit N]
     python _ko_site.py merge batch.json out.json [--dry-run] [--partial]
     python _ko_site.py publish / /about ...
+    python _ko_site.py --lang ja report ...      the same for Japanese
 """
 
 from __future__ import annotations
@@ -56,10 +60,7 @@ if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 
 DOMAIN = 'https://chendermatologist.com'
-KO_DIR = 'ko'
-KO_PREFIX = '/' + KO_DIR
-STORE = ROOT / 'data' / 'ko' / 'site'
-MANIFEST = STORE / 'pages.json'
+LANGS = ('ko', 'ja')
 COMMON = 'common'
 
 CJK_RE = re.compile(r'[㐀-鿿豈-﫿]')
@@ -113,16 +114,16 @@ def page_key(zh_route: str) -> str:
     return zh_route.strip('/').replace('/', '__') or 'index'
 
 
-def ko_route_for(zh_route: str) -> str:
-    return KO_PREFIX if zh_route == '/' else KO_PREFIX + zh_route
+def ko_route_for(zh_route: str, lang: str = 'ko') -> str:
+    return f'/{lang}' if zh_route == '/' else f'/{lang}{zh_route}'
 
 
-def ko_file_for(zh_route: str, root: Path = ROOT) -> Path:
+def ko_file_for(zh_route: str, root: Path = ROOT, lang: str = 'ko') -> Path:
     if zh_route == '/':
-        return root / KO_DIR / 'index.html'
+        return root / lang / 'index.html'
     if zh_route == '/blog':
-        return root / KO_DIR / 'blog' / 'index.html'
-    return root / KO_DIR / (zh_route.strip('/') + '.html')
+        return root / lang / 'blog' / 'index.html'
+    return root / lang / (zh_route.strip('/') + '.html')
 
 
 def clean_route(path: str) -> str:
@@ -138,33 +139,58 @@ def clean_route(path: str) -> str:
     return clean or '/'
 
 
+def ja_fonts() -> str:
+    """@font-face rules for Japanese pages: the Traditional Chinese families every stylesheet and
+    script names show kanji and kana with the reader's Japanese system fonts instead (a TC font
+    draws 、 and 。 in the middle of the line). Latin text keeps the next family in each stack."""
+    sans = {400: ("Hiragino Sans W3", "HiraginoSans-W3", "Yu Gothic Medium", "Meiryo", "Noto Sans CJK JP", "Noto Sans JP"),
+            700: ("Hiragino Sans W6", "HiraginoSans-W6", "Yu Gothic Bold", "Meiryo Bold", "Noto Sans CJK JP Bold",
+                  "Noto Sans JP Bold")}
+    serif = {400: ("Hiragino Mincho ProN W3", "HiraMinProN-W3", "Yu Mincho Regular", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP",
+                   "Yu Gothic Medium", "Meiryo"),
+             700: ("Hiragino Mincho ProN W6", "HiraMinProN-W6", "Yu Mincho Demibold", "Noto Serif CJK JP Bold",
+                   "Noto Serif JP Bold", "Yu Gothic Bold")}
+    rules = []
+    for families, faces in ((("Microsoft JhengHei", "PingFang TC", "Noto Sans TC"), sans), (("Noto Serif TC",), serif)):
+        for family in families:
+            for weight, names in faces.items():
+                src = ",".join(f"local('{n}')" for n in names)
+                rules.append(f"@font-face{{font-family:'{family}';font-weight:{weight};src:{src};"
+                             "unicode-range:U+3000-30FF,U+3400-9FFF,U+F900-FAFF,U+FF00-FFEF}")
+    return "\n".join(rules) + "\n"
+
+
 def source_pages(root: Path = ROOT) -> dict[str, Path]:
     """The site pages: the zh-Hans mirror's pages without the exam section, which _gen_exam.py translates."""
     pages = {zh_route_for_file(p, root): p for p in source_files(root)}
     return {route: p for route, p in pages.items() if route != '/exam' and not route.startswith('/exam/')}
 
 
-_PUBLISHED: dict[Path, frozenset[str]] = {}
+_PUBLISHED: dict[tuple[Path, str], frozenset[str]] = {}
 
 
-def published_routes(root: Path = ROOT) -> frozenset[str]:
-    if root not in _PUBLISHED:
-        manifest = root / 'data' / 'ko' / 'site' / 'pages.json'
+def manifest_path(root: Path = ROOT, lang: str = 'ko') -> Path:
+    return store_path('pages', root, lang)
+
+
+def published_routes(root: Path = ROOT, lang: str = 'ko') -> frozenset[str]:
+    if (root, lang) not in _PUBLISHED:
+        manifest = manifest_path(root, lang)
         routes: list[str] = []
         if manifest.exists():
             routes = json.loads(manifest.read_text(encoding='utf-8')).get('published', [])
         available = set(source_pages(root))
-        _PUBLISHED[root] = frozenset(r for r in routes if r in available)
-    return _PUBLISHED[root]
+        _PUBLISHED[root, lang] = frozenset(r for r in routes if r in available)
+    return _PUBLISHED[root, lang]
 
 
-def has_ko_page(zh_route: str, root: Path = ROOT) -> bool:
-    return clean_route(zh_route) in published_routes(root)
+def has_ko_page(zh_route: str, root: Path = ROOT, lang: str = 'ko') -> bool:
+    return clean_route(zh_route) in published_routes(root, lang)
 
 
-def ko_route_if_published(zh_route: str, root: Path = ROOT) -> str | None:
+def ko_route_if_published(zh_route: str, root: Path = ROOT, lang: str = 'ko') -> str | None:
     route = clean_route(zh_route)
-    return ko_route_for(route) if route in published_routes(root) else None
+    return ko_route_for(route, lang) if route in published_routes(root, lang) else None
 
 
 # ── Preparing a zh page ───────────────────────────────────────────────────
@@ -189,7 +215,7 @@ def remove_element(src: str, open_marker: str, name: str = 'div') -> str:
 
 
 def prepare(src: str) -> str:
-    """The zh page as the Korean page starts from: no English prose block and
+    """The zh page as a translated page starts from: no English prose block and
     no zh/en attribute pairs (outside scripts and styles)."""
     src = remove_element(src, '<div id="proseEn"')
     if 'id="proseEn"' in src:
@@ -417,19 +443,19 @@ def units(src: str) -> list[tuple[str, str]]:
 # ── Store ─────────────────────────────────────────────────────────────────
 
 
-def store_path(name: str, root: Path = ROOT) -> Path:
-    return root / 'data' / 'ko' / 'site' / f'{name}.json'
+def store_path(name: str, root: Path = ROOT, lang: str = 'ko') -> Path:
+    return root / 'data' / lang / 'site' / f'{name}.json'
 
 
-def load_table(name: str, root: Path = ROOT) -> dict[str, str]:
-    path = store_path(name, root)
+def load_table(name: str, root: Path = ROOT, lang: str = 'ko') -> dict[str, str]:
+    path = store_path(name, root, lang)
     if not path.exists():
         return {}
     return json.loads(path.read_text(encoding='utf-8'))
 
 
-def save_table(name: str, table: dict[str, str], root: Path = ROOT) -> None:
-    path = store_path(name, root)
+def save_table(name: str, table: dict[str, str], root: Path = ROOT, lang: str = 'ko') -> None:
+    path = store_path(name, root, lang)
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(dict(sorted(table.items())), ensure_ascii=False, indent=1) + '\n'
     path.write_text(text, encoding='utf-8', newline='\n')
@@ -445,26 +471,30 @@ def common_texts(all_units: dict[str, list[tuple[str, str]]]) -> set[str]:
     return {text for text, n in counts.items() if n >= 2}
 
 
-# Personal names in Latin script, as on the English and Korean exam pages.
+# Personal names in Latin script, as on the translated exam pages.
 # Not sent to translators.
 NAMES = {'陳': 'Chen', '翊嘉': 'Yi-Jia', '陳翊嘉': 'Yi-Jia Chen', '陳翊嘉醫師': 'Dr. Yi-Jia Chen',
          '陳翊嘉 醫師': 'Dr. Yi-Jia Chen'}
 
 
-def chrome_table() -> dict[str, str]:
-    """The site chrome's Korean (header, footer), shared with /ko/exam (_ko_ui.UI)."""
-    from _ko_ui import UI
+def chrome_table(lang: str = 'ko') -> dict[str, str]:
+    """The site chrome's text (header, footer), shared with the exam pages (_ko_ui.UI, _ja_ui.UI)."""
+    if lang == 'ja':
+        from _ja_ui import UI
+    else:
+        from _ko_ui import UI
     return UI
 
 
 class Lookup:
-    """Korean for a zh unit: the page's own table, then common.json, then the
-    site chrome table the Korean exam pages use (_ko_ui.UI)."""
+    """The translation of a zh unit: the page's own table, then common.json, then
+    the site chrome table the exam pages use (chrome_table)."""
 
-    def __init__(self, route: str, root: Path = ROOT, common: dict[str, str] | None = None) -> None:
-        self.own = load_table(page_key(route), root)
-        self.common = load_table(COMMON, root) if common is None else common
-        self.chrome = chrome_table()
+    def __init__(self, route: str, root: Path = ROOT, common: dict[str, str] | None = None,
+                 lang: str = 'ko') -> None:
+        self.own = load_table(page_key(route), root, lang)
+        self.common = load_table(COMMON, root, lang) if common is None else common
+        self.chrome = chrome_table(lang)
         self.missing: list[str] = []
 
     def __call__(self, kind: str, text: str) -> str:
@@ -484,8 +514,8 @@ class Lookup:
 
 
 def page_status(route: str, found: list[tuple[str, str]], root: Path = ROOT,
-                common: dict[str, str] | None = None) -> tuple[int, list[str]]:
-    lookup = Lookup(route, root, common)
+                common: dict[str, str] | None = None, lang: str = 'ko') -> tuple[int, list[str]]:
+    lookup = Lookup(route, root, common, lang)
     for kind, text in found:
         lookup(kind, text)
     return len({t for _, t in found}), list(dict.fromkeys(lookup.missing))
@@ -501,10 +531,14 @@ RUNTIME_SOURCES = ('blog/blog-shared.js', 'blog/blog-hub.js', 'blog/blog-article
                    'blog/blog-article-visuals.js', 'blog/blog-search.js', 'blog/blog-calculators.js',
                    'assets/inline/nav-burger.js')
 RUNTIME = 'runtime'
-# Script data that is never shown: the search's character-variant map.
-RUNTIME_SKIP_RE = r'(?m)^\s*var VARIANT\s*=.*$'
+# Never shown on these pages: the search's character-variant map and its labels for the zh-Hans mirror.
+RUNTIME_SKIP_RE = r'(?m)^\s*(?:var VARIANT\s*=|hans:\s*\{).*$'
 # Language names stay in their own language wherever they appear (menu, bars).
-RUNTIME_KEEP = {'中文', '繁體', '简体', '繁體中文', '简体中文', '한국어', 'English'}
+RUNTIME_KEEP = {'中文', '繁體', '简体', '繁體中文', '简体中文', '한국어', '日本語', 'English',
+                # The scripts' own Japanese interface words written without kana.
+                '過去問', '全文検索中…'}
+# Kana: the scripts' own Japanese interface text (exam.js, blog-search.js), not Chinese to translate.
+KANA_RE = re.compile(r'[\u3041-\u309f\u30a1-\u30fa\u30fc-\u30ff]')
 JS_LITERAL_RE = re.compile(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"")
 
 
@@ -568,23 +602,24 @@ def runtime_strings(root: Path = ROOT) -> list[str]:
             for part in pieces:
                 part = html_lib.unescape(part).strip()
                 if has_cjk(part) and not re.search(r'<[A-Za-z/!]|[<>]\s*$|^\s*[<>]|\[(?:data|aria)-', part) \
-                        and part not in RUNTIME_KEEP and has_cjk(strip_names(part)):
+                        and part not in RUNTIME_KEEP and not KANA_RE.search(part) \
+                        and has_cjk(strip_names(part)):
                     found.setdefault(part, None)
     return list(found)
 
 
-def runtime_table(root: Path = ROOT) -> dict[str, str]:
-    """{zh: ko} for every runtime string with a Korean text: runtime.json first,
+def runtime_table(root: Path = ROOT, lang: str = 'ko') -> dict[str, str]:
+    """{zh: translation} for every translated runtime string: runtime.json first,
     then the page tables (a full article title is already translated there)."""
-    own = load_table(RUNTIME, root)
+    own = load_table(RUNTIME, root, lang)
     pages: dict[str, str] = {}
-    for path in sorted((root / 'data' / 'ko' / 'site').glob('*.json')):
+    for path in sorted(store_path(RUNTIME, root, lang).parent.glob('*.json')):
         if path.stem in ('pages', RUNTIME):
             continue
-        for zh, ko in load_table(path.stem, root).items():
+        for zh, ko in load_table(path.stem, root, lang).items():
             if '<' not in zh and '&' not in zh:
                 pages.setdefault(zh, ko)
-    chrome = chrome_table()
+    chrome = chrome_table(lang)
     table: dict[str, str] = dict(NAMES)
     for zh in runtime_strings(root):
         ko = own.get(zh) or pages.get(zh) or chrome.get(zh) or NAMES.get(zh)
@@ -594,7 +629,7 @@ def runtime_table(root: Path = ROOT) -> dict[str, str]:
 
 
 def cmd_extract_runtime(args) -> int:
-    table = runtime_table()
+    table = runtime_table(lang=args.lang)
     batch = {}
     for zh in runtime_strings():
         if zh in table:
@@ -612,11 +647,11 @@ def cmd_extract_runtime(args) -> int:
 
 def cmd_report(args) -> int:
     all_units = page_units()
-    common = load_table(COMMON)
-    published = published_routes()
+    common = load_table(COMMON, lang=args.lang)
+    published = published_routes(lang=args.lang)
     total_missing = 0
     for route, found in all_units.items():
-        n, missing = page_status(route, found, common=common)
+        n, missing = page_status(route, found, common=common, lang=args.lang)
         total_missing += len(missing)
         han = sum(len(CJK_RE.findall(t)) for t in missing)
         flag = 'published' if route in published else ''
@@ -631,13 +666,13 @@ def cmd_report(args) -> int:
 def cmd_extract(args) -> int:
     all_units = page_units()
     shared = common_texts(all_units)
-    common = load_table(COMMON)
+    common = load_table(COMMON, lang=args.lang)
     routes = [r for r in args.routes.split(',') if r] if args.routes else list(all_units)
     batch: dict[str, dict[str, str]] = {}
     for route in routes:
         if route not in all_units:
             raise SystemExit(f'unknown route {route}')
-        _, missing = page_status(route, all_units[route], common=common)
+        _, missing = page_status(route, all_units[route], common=common, lang=args.lang)
         kinds = {t: k for k, t in all_units[route]}
         for text in missing:
             if args.only_common and text not in shared:
@@ -668,13 +703,13 @@ def text_kinds(all_units: dict[str, list[tuple[str, str]]]) -> dict[str, set[str
     return kinds
 
 
-def unit_problems(key: str, zh: str, ko: str, kinds: set[str]) -> list[str]:
-    """Why a Korean unit cannot be stored (D-29; the exam checks of D-28 plus markup)."""
-    from _exam_en import TAG, ko_problems
+def unit_problems(key: str, zh: str, ko: str, kinds: set[str], lang: str = 'ko') -> list[str]:
+    """Why a translated unit cannot be stored (D-29; the exam checks of D-28 and D-30 plus markup)."""
+    from _exam_en import TAG, ja_problems, ko_problems
     if not isinstance(ko, str) or not ko.strip():
         return [f'{key}: empty translation']
     from _check_text_integrity import MOJIBAKE_RE
-    out = ko_problems(key, '/'.join(sorted(kinds)), zh, ko)
+    out = (ja_problems if lang == 'ja' else ko_problems)(key, '/'.join(sorted(kinds)), zh, ko)
     # A unit that is only a name (`Dupilumab（杜避炎）` -> `Dupilumab`) needs no Hangul
     # when the Korean keeps nothing but Latin words of the source.
     plain = re.sub(r'<[^>]*>', ' ', ko)
@@ -687,8 +722,8 @@ def unit_problems(key: str, zh: str, ko: str, kinds: set[str]) -> list[str]:
     if not CJK_RE.search(TAG.sub('', ko)) and all(t in zh_tags for t in TAG.findall(ko) if CJK_RE.search(t)):
         out = [o for o in out if 'Han characters left' not in o]
     if MOJIBAKE_RE.search(ko):
-        out.append(f'{key}: accented letter directly before Hangul reads as mojibake '
-                   f'({MOJIBAKE_RE.search(ko).group(0)!r}); add a Korean noun or a space')
+        out.append(f'{key}: accented letter directly before {"Japanese" if lang == "ja" else "Hangul"} reads as mojibake '
+                   f'({MOJIBAKE_RE.search(ko).group(0)!r}); add a noun or a space')
     if sorted(TAG.findall(zh)) != sorted(TAG.findall(ko)):
         out.append(f'{key}: markup differs (keep every tag exactly as in the source)')
     rest = TAG.sub('', ko)
@@ -717,7 +752,7 @@ def cmd_merge(args) -> int:
             problems.append(f'{key}: no translation')
             continue
         if isinstance(ko, dict):
-            ko = ko.get('ko')
+            ko = ko.get(args.lang)
         if rec.get('kind') == 'runtime':
             if rec['zh'] not in runtime:
                 problems.append(f'{key}: the runtime string is gone from the scripts; extract again')
@@ -728,7 +763,7 @@ def cmd_merge(args) -> int:
             continue
         else:
             unit_kinds = kinds[rec['zh']]
-        found = unit_problems(key, rec['zh'], ko, unit_kinds)
+        found = unit_problems(key, rec['zh'], ko, unit_kinds, args.lang)
         if found:
             problems += found
             continue
@@ -745,30 +780,31 @@ def cmd_merge(args) -> int:
         print(f'{len(problems)} problems; nothing merged (use --partial to merge the good units)')
         return 1
     for rec, ko in ready:
-        table = tables.setdefault(rec['page'], load_table(rec['page']))
+        table = tables.setdefault(rec['page'], load_table(rec['page'], lang=args.lang))
         table[rec['zh']] = ko
     for name, table in tables.items():
-        save_table(name, table)
+        save_table(name, table, lang=args.lang)
     print(f'merged {len(ready)} of {len(batch)} units into {len(tables)} tables')
     return 1 if problems else 0
 
 
 def cmd_publish(args) -> int:
     all_units = page_units()
-    common = load_table(COMMON)
-    current = json.loads(MANIFEST.read_text(encoding='utf-8')).get('published', []) if MANIFEST.exists() else []
+    common = load_table(COMMON, lang=args.lang)
+    manifest = manifest_path(lang=args.lang)
+    current = json.loads(manifest.read_text(encoding='utf-8')).get('published', []) if manifest.exists() else []
     routes = set(current)
     for route in args.routes:
         if route not in all_units:
             raise SystemExit(f'unknown route {route}')
-        _, missing = page_status(route, all_units[route], common=common)
+        _, missing = page_status(route, all_units[route], common=common, lang=args.lang)
         if missing:
             raise SystemExit(f'{route}: {len(missing)} units not translated yet')
         routes.add(route)
-    MANIFEST.parent.mkdir(parents=True, exist_ok=True)
-    MANIFEST.write_text(json.dumps({'published': sorted(routes)}, ensure_ascii=False, indent=1) + '\n',
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    manifest.write_text(json.dumps({'published': sorted(routes)}, ensure_ascii=False, indent=1) + '\n',
                         encoding='utf-8', newline='\n')
-    print(f'{len(routes)} published Korean pages')
+    print(f'{len(routes)} published /{args.lang} pages')
     return 0
 
 
@@ -790,27 +826,28 @@ def cmd_prune(args) -> int:
     for route, found in all_units.items():
         used.setdefault(page_key(route), set()).update(t for _, t in found)
     removed = 0
-    for path in sorted(STORE.glob('*.json')):
+    for path in sorted(manifest_path(lang=args.lang).parent.glob('*.json')):
         if path.name == 'pages.json' or path.name.startswith('runtime'):
             continue
         name = path.stem
-        table = load_table(name)
+        table = load_table(name, lang=args.lang)
         keep = kept_entries(name, table, used)
         if len(keep) != len(table):
             removed += len(table) - len(keep)
-            save_table(name, keep)
-    runtime = load_table(RUNTIME)
+            save_table(name, keep, lang=args.lang)
+    runtime = load_table(RUNTIME, lang=args.lang)
     current = set(runtime_strings())
     keep = {k: v for k, v in runtime.items() if k in current}
     if len(keep) != len(runtime):
         removed += len(runtime) - len(keep)
-        save_table(RUNTIME, keep)
+        save_table(RUNTIME, keep, lang=args.lang)
     print(f'removed {removed} unused entries')
     return 0
 
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--lang', choices=LANGS, default='ko', help='target language')
     sub = parser.add_subparsers(dest='cmd', required=True)
     p = sub.add_parser('report')
     p.add_argument('--list', action='store_true')
