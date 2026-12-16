@@ -83,7 +83,7 @@ _normalize_robots.py 的         _normalize_robots.py      ──►  robots.txt
   ALLOW_UAS/BLOCK_UAS           _gen_search_index/_run_pagefind ► search index + pagefind/
 vercel.json(手改,要審)       _minify.py                ──►  blog/*.min.js(由同名 .js 生成)
 assets/inline/*.js(手改)      _gen_site_graph.py        ──►  站內連結圖 SVG
-data/exam/**(考試題庫/標註/    _gen_exam.py              ──►  exam/**(考試區頁面＋exam-data.json；exam.js 手改)＋en/exam/**(英文版，D-25)＋ko/exam/**(韓文版，D-28)＋ja/exam/**(日文版，D-30；TRANSLATIONS 加入 "ja" 才產生，目前未公開)
+data/exam/**(考試題庫/標註/    _gen_exam.py              ──►  exam/**(考試區頁面＋exam-data.json；exam.js 手改)＋en/exam/**(英文版，D-25)＋ko/exam/**(韓文版，D-28)＋ja/exam/**(日文版，D-30)
   詳解/notes *.frag)
 繁中頁(上面全部正規化後)＋      _gen_hans_pages.py        ──►  zh-hans/**(簡體鏡像，含考試區，D-24／D-31；在最後一次 _gen_exam.py 之後跑)
   data/zh-hans/terms.json      _build_hans.mjs           ──►  assets/hans/hans.bundle.js(動態文字的瀏覽器端轉換)
