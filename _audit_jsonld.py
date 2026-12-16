@@ -83,7 +83,7 @@ def type_list(value) -> list[str]:
 
 
 def jsonld_blocks(src: str):
-    for i, m in enumerate(re.finditer(r'<script type="application/ld\+json">([\s\S]*?)</script>', src, re.I)):
+    for i, m in enumerate(re.finditer(r'<script type="application/ld\+json"(?: data-faq-auto)?>([\s\S]*?)</script>', src, re.I)):
         yield i, m.group(1).strip()
 
 

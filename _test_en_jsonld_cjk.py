@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import unittest
 
+import _audit_jsonld as audit
 import _check_en_jsonld_cjk as check
 import _localize_en_jsonld as loc
 
@@ -73,6 +74,26 @@ class LocalizerTests(unittest.TestCase):
     def test_keywords_drop_chinese_synonyms(self):
         out = loc.localize({"keywords": "Acne, 尋常性痤瘡, 皮膚科, 衛教, dermatology"}, {}, {})
         self.assertEqual(out["keywords"], "Acne, dermatology, patient education")
+
+
+
+class FaqMarkupTests(unittest.TestCase):
+    def errors(self, tag: str, answer: str) -> list[str]:
+        block = ld({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": "Q", "acceptedAnswer": {"@type": "Answer", "text": answer}}]})
+        src = block.replace('<script type="application/ld+json">', tag)
+        found: list[str] = []
+        blocks = list(audit.jsonld_blocks(src))
+        self.assertEqual(len(blocks), 1)
+        for _, raw in blocks:
+            audit.audit_object("blog/x.html", "", json.loads(raw), found, {})
+        return [e for e in found if "page markup" in e]
+
+    def test_page_markup_in_an_answer_fails_for_hand_written_and_generated_blocks(self):
+        for tag in ('<script type="application/ld+json">', '<script type="application/ld+json" data-faq-auto>'):
+            with self.subTest(tag=tag):
+                self.assertEqual(len(self.errors(tag, 'A" data-en="B">A')), 1)
+                self.assertEqual(self.errors(tag, "A"), [])
 
 
 if __name__ == "__main__":
