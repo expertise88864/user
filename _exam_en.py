@@ -329,6 +329,10 @@ JA_CUT_AFTER = {
 }
 JA_CUT_BEFORE = {"le": r"≤|≦|最大|最長|最高|多くても|せいぜい", "lt": r"<|&lt;|＜",
                  "ge": r"≥|≧|少なくとも|最低|最少", "gt": r">|&gt;|＞"}
+# 超えてはならない, 超えるべきでない: the comparison itself is negated. A negative later in the
+# sentence (2週を超える患者には使わない, 4週を超えて治癒しない) may belong to another verb, so there both senses stand.
+JA_NEGATED = re.compile(r"[るっ]?(?:ては(?:なら[なず]|いけな|だめ)|べきで(?:は)?な|こと(?:は|が|の)?な"
+                        r"|に(?:は)?し(?:ない|ては)|ず)")
 JA_NEGATION = re.compile(r"ない|なく|なけれ|ず|べから|避け|禁|不可|控え")
 JA_CUT_WORD = {"le": "以下", "lt": "未満", "ge": "以上", "gt": "超（を超える）"}
 
@@ -346,7 +350,7 @@ def zh_cutoffs(t: str) -> list[tuple[str, set[str]]]:
                 if ZH_NEGATED.search(before):
                     senses = {CUT_OPPOSITE[q], q + "!"}
                 elif ZH_NEGATIVE_NEAR.search(before):
-                    senses = {q, CUT_OPPOSITE[q]}
+                    senses = {q, CUT_OPPOSITE[q], q + "!"}
             out.append((m.group(1), senses))
     return [(n.replace(",", ""), qs) for n, qs in out]
 
@@ -377,6 +381,9 @@ def ja_cutoffs(t: str, num: str) -> set[str]:
     out = {q for q, pat in JA_CUT_BEFORE.items() if re.search("(?:" + pat + r")[^\d、。]{0,4}" + n, t)}
     for q, pat in JA_CUT_AFTER.items():
         for m in re.finditer(n + JA_CUT_TAIL + "(?:" + pat + ")", t):
+            if JA_NEGATED.match(t, m.end()):
+                out.add(q + "!")
+                continue
             out.add(q)
             if JA_NEGATION.search(t[m.end():m.end() + 40].split("。")[0]):
                 out.add(q + "!")
@@ -390,20 +397,23 @@ JA_SCALE = {"萬": 10 ** 4, "万": 10 ** 4, "億": 10 ** 8, "千萬": 10 ** 7, "
 QUANTITY = re.compile(r"(?<![\d.])(?<!\d,)(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
                       r"\s*([千百十][萬万]|[萬万億])?")
 
-BARE_SCALE = re.compile(r"(?<![\d\s.一二三四五六七八九十百千数數幾兩])([千百十][萬万])")
+# 每百萬人, 十萬分之一, 每萬人: a magnitude with no digits (數百萬 = 数百万 counts the same way).
+BARE_SCALE = re.compile(r"(?<![一二三四五六七八九兩])([千百十][萬万])|(?<=每)\s*([萬億])")
 
 
 def quantities(t: str) -> tuple[list[float], list[float]]:
     """(values written with 萬/億, all values) of a text, occurrences kept."""
-    scaled, every = [], []
+    scaled, every, spans = [], [], []
     for m in QUANTITY.finditer(t):
         v = round(float(m.group(1).replace(",", "")) * JA_SCALE.get(m.group(2) or "", 1), 6)
         every.append(v)
         if m.group(2):
             scaled.append(v)
-    for w in BARE_SCALE.findall(t):  # 每百萬人 -> 100万人あたり: the population is part of the rate
-        scaled.append(JA_SCALE[w])
-        every.append(JA_SCALE[w])
+            spans.append(m.span(2))
+    for m in BARE_SCALE.finditer(t):  # 每百萬人 -> 100万人あたり: the population is part of the rate
+        if not any(a < m.end() and m.start() < b for a, b in spans):  # 5 百萬 is already counted
+            scaled.append(JA_SCALE[m.group(1) or m.group(2)])
+            every.append(scaled[-1])
     return scaled, every
 
 
