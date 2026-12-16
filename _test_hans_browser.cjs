@@ -726,6 +726,23 @@ module.exports = async function checkHansChoice(browser) {
     rows.push('Korean diagram labels and highlighted search titles');
   });
 
+  // 15c. Pages are published one by one (D-29, D-30): where the home page, the article
+  //      list and About are not translated yet, the toolbar keeps the Chinese pages.
+  await withContext(browser, { viewport: { width: 390, height: 844 } }, null, async page => {
+    const runtime = fs.readFileSync(require('node:path').join(__dirname, 'assets/ko/ko-runtime.js'), 'utf8');
+    const partial = runtime.replace(/"p":\[[^\]]*\]/, '"p":["/blog/acne-overview"]');
+    assert.notEqual(partial, runtime);
+    await page.route(/\/assets\/ko\/ko-runtime\.js/, route => route.fulfill({ contentType: 'text/javascript', body: partial }));
+    await page.goto(ORIGIN + '/ko/blog/acne-overview', { waitUntil: 'load' });
+    await page.waitForFunction(() => {
+      const bar = document.getElementById('dn-sticky-cta');
+      return bar && bar.getAttribute('data-dn-ui') === '1';
+    });
+    assert.deepEqual(await page.locator('#dn-sticky-cta a').evaluateAll(links => links.map(a => a.getAttribute('href'))),
+      ['/', '/blog', '/about']);
+    rows.push('toolbar keeps Chinese pages that are not translated yet');
+  });
+
   // 16. A Korean exam page (D-29): header search leads to the published
   //     Korean site pages in every way results are drawn — the title list
   //     before the search bundle arrives (here it never does), the empty

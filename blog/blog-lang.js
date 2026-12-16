@@ -436,9 +436,14 @@
       relabelEmpty();
     }
   }
-  function hasSitePage(route) {
+  // A site page in the page's language once published, else the Chinese one: exam pages
+  // list those routes, site pages ask their runtime (ko-runtime.js / ja-runtime.js).
+  function sitePath(route) {
     var main = document.querySelector('main[data-exam-page]');
-    return !main || (' ' + (main.getAttribute('data-site-routes') || '') + ' ').indexOf(' ' + route + ' ') >= 0;
+    if (!main) return (DN.koPath && DN.koPath(route)) || route;
+    var base = '/' + DN.detectLang();
+    return (' ' + (main.getAttribute('data-site-routes') || '') + ' ').indexOf(' ' + route + ' ') < 0 ? route :
+      route === '/' ? base : base + route;
   }
   function labelToolbar() {
     var bar = document.getElementById('dn-sticky-cta');
@@ -451,7 +456,7 @@
     [].forEach.call(bar.querySelectorAll('a'), function (a) {
       var span = a.querySelector('span'), text, cta = a.getAttribute('data-cta');
       if (cta === 'latest' && !examPage) {
-        a.setAttribute('href', base + '/blog');
+        a.setAttribute('href', sitePath('/blog'));
         text = UI['最新文章'];
       } else if (cta === 'latest' || cta === 'exam') {
         a.setAttribute('href', base + '/exam');
@@ -461,10 +466,8 @@
         text = UI.exam;
       } else {
         text = span && UI[span.textContent];
-        // Home and About lead to the pages in the same language once published
-        // (exam pages list those routes; a site page exists only among them).
         var href = a.getAttribute('href');
-        if ((href === '/' || href === '/about') && hasSitePage(href)) a.setAttribute('href', href === '/' ? base : base + href);
+        if (href === '/' || href === '/about') a.setAttribute('href', sitePath(href));
       }
       if (!text) return;
       a.setAttribute('aria-label', text);
