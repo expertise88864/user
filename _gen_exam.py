@@ -129,7 +129,7 @@ JA_FREE_NOTE = {"官方公告此題送分": "学会の告知により全員正�
 LANG = ["zh"]
 # The translated builds main() writes, in order. Japanese ("ja") is complete but not
 # published: add it here and every link, menu, search and sitemap entry follows.
-TRANSLATIONS = ("en", "ko")
+TRANSLATIONS = ("en", "ko", "ja")
 # Copy a Korean or Japanese build asked for without a text in that language (the zh text
 # of a T() call, the English of a TR() call); main() fails the build while any is left.
 TR_MISSING: set[str] = set()
