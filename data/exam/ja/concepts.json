@@ -4762,7 +4762,7 @@
  "corneodesmosin-hss": {
   "_src": "d117f528b44c",
   "name": "Corneodesmosin 変異：hypotrichosis simplex of the scalp",
-  "how.0.t": "corneodesmosome の毛包内毛根鞘での発現と、その欠損によって生じる疾患（hypotrichosis simplex of the scalp）を問う"
+  "how.0.t": "corneodesmosome の毛包の内毛根鞘での発現と、その欠損によって生じる疾患（hypotrichosis simplex of the scalp）を問う"
  },
  "dej-collagen-components": {
   "_src": "a489099c5969",
@@ -11172,7 +11172,7 @@
  },
  "granuloma-inguinale-donovan-bodies": {
   "_src": "5ab97824ab04",
-  "name": "Granuloma inguinale は組織中の Donovan bodies で確診する",
+  "name": "Granuloma inguinale は組織中の Donovan bodies で確定診断する",
   "how.0.t": "granuloma inguinale の診断根拠（組織中の細胞内 Donovan bodies）を問う"
  },
  "granuloma-inguinale-treatment": {

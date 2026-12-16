@@ -167,7 +167,7 @@
   "32": "Mousing callus（反復外傷）、computer palms（長時間の圧迫）",
   "38": "<mark data-q=\"101-17,105-47,106-11\">繊維が皮膚に刺入すると機械的刺激となり、<strong>scabies</strong> に似ることがある（may resemble）そう痒性の発疹をしばしば起こす</mark>",
   "44": "細毛（trichomes）または鉤状の毛（glochids）。oxalate crystal の機械的作用に加え、植物毒素や酵素が刺入する",
-  "48": "Housewives、獣皮を剥ぐ slaughterhouse workers",
+  "48": "Housewives、牛の皮を剥ぐ slaughterhouse workers",
   "50": "報告例あり（has been reported）：反復する圧迫により指先が全体または部分的に anoxia となる → <strong>onycholysis</strong>",
   "58": "ch25 の補足：fiberglass は irritant contact を起こすほか、<mark data-q=\"101-17\">airborne irritant dermatitis（眼瞼やその他の皺襞部の曝露皮膚に生じる）</mark>を起こしうる。<span class=\"ex-ref\">ch25 p.417</span>",
   "64": "振動工具の使用は、手指・手の疼痛を伴う血管攣縮を誘発しうる（can induce）。これは <strong>secondary Raynaud phenomenon</strong> である。<span class=\"ex-ref\">p.447</span>",
@@ -267,7 +267,7 @@
   "57": "Other diagnostic testing（その他の検査）",
   "60": "<mark data-q=\"105-47\">KOH preparation、skin biopsy などの一般的な検査は、職業上の場面でも同様に用いることができる</mark>。<span class=\"ex-ref\">p.451</span>",
   "62": "<strong>Arsenic</strong>：blood、hair、nails、urine で測定できるが、<strong>urine が最も信頼できる</strong>。organic と inorganic を区別するため <strong>speciation</strong> を依頼する。Inorganic arsenic、elemental arsenic、arsine gas は有毒で、organic arsenic（arsenobetaine など）は比較的無害で海産物に含まれ、海産物の摂取後 <strong class=\"ex-n\">72 hours</strong> 以内は総 arsenic が著明に上昇しうる。",
-  "64": "<strong>Beryllium</strong>：感作は patch test で検出でき、職場では血液の <strong>Be-LPT（beryllium lymphocyte proliferation test）</strong>もよく用いられる。&gt;12,000 人の研究で sensitivity <strong class=\"ex-n\">68.3%</strong>、specificity <strong class=\"ex-n\">96.9%</strong>。感作された者は chronic beryllium disease（CBD。永続的で進行しうる granulomatous restrictive lung disease）を発症しうる。observational studies は、臨床的に明らかな（clinically apparent）CBD を早期に治療することが、肺機能、画像、呼吸器症状、機能状態の改善と関連することを示唆している（suggest）。感作が初めて疑われたときは、さらなる検査と、一時的または恒久的な就業制限の併用が勧められることがある（may be recommended）。"
+  "64": "<strong>Beryllium</strong>：感作は patch test で検出でき、職場では血液の <strong>Be-LPT（beryllium lymphocyte proliferation test）</strong>もよく用いられる。&gt;12,000 人の研究で sensitivity <strong class=\"ex-n\">68.3%</strong>、specificity <strong class=\"ex-n\">96.9%</strong>。感作された者は chronic beryllium disease（CBD。永続的で進行しうる granulomatous restrictive lung disease）を発症しうる。observational studies は、臨床的に明らかな（clinically apparent）CBD を早期に治療することが、肺機能、画像、呼吸器症状、機能状態の改善と関連することを示唆している（suggest）。感作が初期段階で疑われたときは、さらなる検査と、一時的または恒久的な就業制限の併用が勧められることがある（may be recommended）。"
  },
  "histopathology": {
   "_src": "7c8f230e0780",

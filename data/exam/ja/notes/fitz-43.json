@@ -100,7 +100,7 @@
  "diagnosis": {
   "_src": "4265ff4577c2",
   "1": "6. Diagnosis &amp; Laboratory（診断と検査）",
-  "4": "EM は通常、臨床的に診断する。診断が不確実なときは skin biopsy と laboratory investigations が有用である。確診後は入院の要否を評価し、underlying cause を探す。<span class=\"ex-ref\">p.728</span>",
+  "4": "EM は通常、臨床的に診断する。診断が不確実なときは skin biopsy と laboratory investigations が有用である。確定診断後は入院の要否を評価し、underlying cause を探す。<span class=\"ex-ref\">p.728</span>",
   "6": "入院が勧められる場合：EMM で口腔病変が重く水分摂取や食事に支障がある、SJS が疑われる、または重度の constitutional symptoms がある。",
   "8": "EM に特異的な検査はない。重症例では ESR 上昇、moderate leukocytosis、acute-phase proteins 上昇、mildly elevated liver aminotransferases がみられることがある。<strong>antidesmoplakin antibodies は見つからない</strong>。<span class=\"ex-ref\">p.728</span>",
   "10": "呼吸器症状があれば chest radiograph で pneumonia を評価し、PCR または血清学が <em>M. pneumoniae</em> の検出に役立つ。<span class=\"ex-ref\">p.729</span>",
@@ -134,7 +134,7 @@
   "3": "最も重要な鑑別診断は <strong>SJS</strong> で、次の3つの理由から可能な限り早く認識する必要がある：(1) life-threatening complications がありうる、(2) TEN に進展するリスクがある、(3) 原因が疑われる薬剤を緊急に中止する必要がある（ch44 参照）。警戒すべき特徴：疼痛、constitutional symptoms、重度の粘膜びらん、急速な進行、そして dusky または violaceous でしばしば融合する macules と blisters。<span class=\"ex-ref\">p.730</span>",
   "151": "Table 43-3、p.731（原ページの図と照合）。",
   "153": "<strong>間違えやすい点</strong>Table 43-3 の lupus erythematosus（\"Rowell syndrome\"）の行には Antinuclear antibodies present と記載されている。同じ行に large targetlike lesions、annular plaques、positive DIF（\"lupus band\"）も記載されている。<span class=\"ex-ref\">p.731</span>",
-  "156": "粘膜のみを侵す EM のまれな症例（rare cases）は診断が特に難しく、その後の発作で少数の皮膚病変が出現して初めて確診されることが多い。病歴（感染と再発）がきわめて重要である。pemphigus、cicatricial pemphigoid、allergic または toxic contact stomatitis、toxic erosive stomatitis、aphthae、lichen planus を考慮する。<span class=\"ex-ref\">p.730</span>",
+  "156": "粘膜のみを侵す EM のまれな症例（rare cases）は診断が特に難しく、その後の発作で少数の皮膚病変が出現して初めて確定診断されることが多い。病歴（感染と再発）がきわめて重要である。pemphigus、cicatricial pemphigoid、allergic または toxic contact stomatitis、toxic erosive stomatitis、aphthae、lichen planus を考慮する。<span class=\"ex-ref\">p.730</span>",
   "158": "EM と誤診される疾患には annular urticaria、serum sickness–like eruption、polymorphous maculopapular eruptions、SCLE も含まれる。<span class=\"ex-ref\">p.724</span>"
  },
  "course": {

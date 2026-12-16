@@ -968,10 +968,10 @@
  "103-45": {
   "_src": "e6ad50aef398",
   "stem": "菌状息肉症（mycosis fungoides）に関する次の記述のうち、正しいのはどれか。",
-  "statements.0.text": "早期病変は、境界明瞭な紅色の局面（patch）が主体である。",
+  "statements.0.text": "早期病変は、境界明瞭な紅斑（patch）が主体である。",
   "statements.1.text": "早期病変は非露光部に好発する。",
-  "statements.2.text": "局面期（patch stage）には皮膚炎との鑑別が難しく、しばしば繰り返しの生検が必要である。",
-  "statements.3.text": "臨床的に、色素減少を示す局面（patch）がみられることがある。"
+  "statements.2.text": "斑状期（patch stage）には皮膚炎との鑑別が難しく、しばしば繰り返しの生検が必要である。",
+  "statements.3.text": "臨床的に、色素減少を示す斑（patch）がみられることがある。"
  },
  "103-46": {
   "_src": "16532ef9586d",
@@ -1547,7 +1547,7 @@
   "stem": "環境温度の変化によって生じる皮膚反応および皮膚の問題に関する次の記述のうち、誤っているのはどれか。",
   "options.A": "寒冷時の皮膚血管収縮反応は、core temperature の保持に有利である。",
   "options.B": "hunting reaction は生理的反射で、cold-induced transient cyclic vasodilation を起こし、寒冷時に皮膚がすぐには壊死しないようにする。",
-  "options.C": "凍瘡（frostbites）の治療では、ゆっくり復温すべきであり、急速な復温は組織により大きな障害を与える。",
+  "options.C": "凍傷（frostbites）の治療では、ゆっくり復温すべきであり、急速な復温は組織により大きな障害を与える。",
   "options.D": "高地では空気中の酸素が薄いため、寒冷環境による皮膚障害が増悪する。"
  },
  "105-23": {
@@ -1853,7 +1853,7 @@
  "106-15": {
   "_src": "76468929b238",
   "stem": "川崎病（Kawasaki disease）は小児で最も多い後天性心疾患である。川崎病（Kawasaki disease）に関する記述として、正しいのはどれか。",
-  "statements.0.text": "5歳未満の幼児に好発する",
+  "statements.0.text": "5歳以下の幼児に好発する",
   "statements.1.text": "患者は通常、5日以上高熱が持続する",
   "statements.2.text": "手足の指先の浮腫や皮膚の落屑がみられる患者もいる",
   "statements.3.text": "冠動脈病変の検査に最適な時期は、発熱後1週間以内である"
@@ -2187,7 +2187,7 @@
   "stem": "多形紅斑（Erythema multiforme）について、正しい記述はどれか。",
   "statements.0.text": "大部分の患者では、皮疹の出現前の1週間に、発熱や上気道症状などの前駆症状がみられる。",
   "statements.1.text": "再発を繰り返す erythema multiforme の7割超が herpes simplex virus (HSV) infection に関連し、なかでも HSV-2 との関連が最も高い。",
-  "statements.2.text": "systemic corticosteroids は病期と入院日数を短縮でき、低用量の経口ステロイドの長期使用により erythema multiforme の再発を予防できる。",
+  "statements.2.text": "systemic corticosteroids は罹病期間と入院日数を短縮でき、低用量の経口ステロイドの長期使用により erythema multiforme の再発を予防できる。",
   "statements.3.text": "levamisole も、再発を繰り返す erythema multiforme の治療に検討できるが、agranulocytosis の副作用に注意が必要である。"
  },
  "107-09": {
@@ -2553,7 +2553,7 @@
   "options.A": "ドレナージ（drainage）は community-acquired methicillin-resistant Staphylococcus aureus abscess の重要な治療法である。",
   "options.B": "スポーツに関連するアレルギー性接触皮膚炎で最も多いアレルゲンはゴムである。",
   "options.C": "鶏眼／胼胝（corn/callus）は表皮層にのみ影響するものではなく、糖尿病患者の鶏眼／胼胝の内部に出血がみられる場合は、その後の潰瘍（ulcer）形成に注意が必要である。",
-  "options.D": "長時間にわたる極度の寒冷曝露では frostbite（凍瘡）が生じうる。治療ではゆっくり再加温する。急速に再加温すると ice crystal（氷結晶）が大きくなり、より破壊的になるためである。"
+  "options.D": "長時間にわたる極度の寒冷曝露では frostbite（凍傷）が生じうる。治療ではゆっくり再加温する。急速に再加温すると ice crystal（氷結晶）が大きくなり、より破壊的になるためである。"
  },
  "108-12": {
   "_src": "c5e694a4a684",
@@ -2920,7 +2920,7 @@
  "109-08": {
   "_src": "c3d426746dd6",
   "stem": "肥満細胞症（mastocytosis）に関する記述のうち、正しいのはどれか。",
-  "statements.0.text": "全身性肥満細胞症（systemic mastocytosis）は通常成人に発生し、その中では無痛性全身性肥満細胞症（indolent systemic mastocytosis）が最も多い病型である",
+  "statements.0.text": "全身性肥満細胞症（systemic mastocytosis）は通常成人に発生し、その中では緩徐進行型全身性肥満細胞症（indolent systemic mastocytosis）が最も多い病型である",
   "statements.1.text": "侵襲性全身性肥満細胞症（aggressive systemic mastocytosis）では、肝機能異常、脾機能亢進（hypersplenism）、吸収不良、および特異的な血液疾患または肥満細胞白血病（mast cell leukemia）を合併することが多い",
   "statements.2.text": "肥満細胞症（mastocytosis）は c-kit 変異と関連する",
   "statements.3.text": "omalizumab は mast cell の増殖を減らすことで肥満細胞症を治療する効果を発揮する"
@@ -3863,7 +3863,7 @@
   "statements.0.text": "線状苔癬の患者の多くに、アトピー素因に関連する本人または家族の既往歴がある。",
   "statements.1.text": "成人でも線状苔癬を発症することがあり、小児に比べて多くは軽症である。",
   "statements.2.text": "扁平苔癬の患者は一般人と比べて dyslipidemia を合併する確率が高く、予防的に lipid panel 検査を手配すべきである。",
-  "statements.3.text": "口腔粘膜の扁平苔癬は B 型肝炎感染を合併する確率が高く、皮膚の扁平苔癬に比べて有棘細胞癌に移行する確率が高い。"
+  "statements.3.text": "口腔粘膜の扁平苔癬は B 型肝炎感染を合併する確率が高く、皮膚の扁平苔癬に比べて扁平上皮癌に移行する確率が高い。"
  },
  "111-34": {
   "_src": "6e13c985a40e",
@@ -4435,7 +4435,7 @@
   "stem": "Bowen disease と Bowenoid papulosis の鑑別診断について、誤っているのはどれか。",
   "options.A": "Digital/Periungual Bowen disease は HPV5 感染との関連が強く、Bowenoid papulosis は HPV16,18,33 感染との関連が強い。",
   "options.B": "Bowen disease は主に60歳以上の高齢者に好発し、Bowenoid papulosis は若年者および中年者に好発する。",
-  "options.C": "病理組織像では、Bowen disease は basement membrane に浸潤しないが、真皮内の付属器構造の一部に浸潤することがある。Bowenoid papulosis の特徴は cellular atypia、disordered maturation、mitotic figures である。",
+  "options.C": "病理組織像では、Bowen disease は basement membrane に浸潤しないが、皮膚内の付属器構造の一部に浸潤することがある。Bowenoid papulosis の特徴は cellular atypia、disordered maturation、mitotic figures である。",
   "options.D": "性器周囲に生じた Bowen disease は cervical or anal cancer を合併する確率が高く、Bowenoid papulosis は cervical or vulvar SCC のリスクを高める。"
  },
  "113-09": {
@@ -5119,7 +5119,7 @@
  },
  "114-46": {
   "_src": "6df2e651b57a",
-  "stem": "68歳の男性が、肛門周囲に9か月間持続する赤色のそう痒性局面を主訴に皮膚科外来を受診した。病変の皮膚生検の結果は extramammary Paget's disease (EMPD) であった。大腸内視鏡や骨盤画像検査などの精査により、肛門縁から約6cmの部位に中分化の直腸 adenocarcinoma が認められ、最終診断は肛門直腸腺癌に続発する secondary EMPD となった。次の公告のうち、正しいのはどれか。",
+  "stem": "68歳の男性が、肛門周囲に9か月間持続する赤色のそう痒性局面を主訴に皮膚科外来を受診した。病変の皮膚生検の結果は extramammary Paget's disease (EMPD) であった。大腸内視鏡や骨盤画像検査などの精査により、肛門縁から約6cmの部位に中分化の直腸 adenocarcinoma が認められ、最終診断は肛門直腸腺癌に続発する secondary EMPD となった。次の記述のうち、正しいのはどれか。",
   "statements.0.text": "この病変で最も可能性の高い組織免疫染色の結果は、CK7(+) CK20(+) GCDFP-15(-) MUC2(+) である。",
   "statements.1.text": "nodal micrometastasis の有無を調べるため、PET-CT の使用が推奨される。",
   "statements.2.text": "CEA を疾患の経過観察の指標として用いることができる。",

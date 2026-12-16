@@ -3407,7 +3407,7 @@
   "_src": "e6009b2ea614",
   "summary": "A が正しい、正答 A。",
   "items.0.label": "本問の正答",
-  "items.0.text": "PR は通常、支持療法と患者教育のみでよい。high-dose acyclovir（800 mg を 1日 5回、1週間）は消退を早めうるほか、UVB phototherapy にも病期を短縮したとの報告がある。",
+  "items.0.text": "PR は通常、支持療法と患者教育のみでよい。high-dose acyclovir（800 mg を 1日 5回、1週間）は消退を早めうるほか、UVB phototherapy にも罹病期間を短縮したとの報告がある。",
   "items.1.label": "誤り",
   "items.1.text": "Erythema migrans は Lyme disease（[i]Borrelia burgdorferi[/i]、[i]Ixodes[/i] マダニが媒介）の第一期に特徴的な皮疹である。レンサ球菌感染後の rheumatic fever に関連するのは erythema marginatum である。",
   "items.2.label": "誤り",
@@ -3950,7 +3950,7 @@
   "items.0.label": "正しい",
   "items.0.text": "Hyperglucagonemia は肝臓の gluconeogenesis を刺激して血糖を上昇させ、同時にアミノ酸を消費して hypoaminoacidemia をもたらす。表皮の蛋白質（histidine、tryptophan）の不足が表皮壊死を引き起こしうる。病変は通常、疼痛とそう痒を伴う。",
   "items.1.label": "正しい",
-  "items.1.text": "Somatostatin は glucagon の分泌を抑制する。教科書は、somatostatin analog（octreotide、pasireotide、lanreotide）が皮膚症状を改善し、腫瘍の進行を遅らせる可能性があるとしている。薬剤で glucagon を正常化しても皮疹は消退する。",
+  "items.1.text": "Somatostatin は glucagon の分泌を抑制する。教科書は、somatostatin analog（octreotide、pasireotide、lanreotide）が皮膚症状を改善し、腫瘍の進行を遅らせる可能性があるとしている。薬剤で glucagon を正常化すれば、皮疹も消退する。",
   "items.2.label": "正しい",
   "items.2.text": "Pseudoglucagonoma syndrome は同じ症状を呈するが α-cell tumor がない。関連する疾患には liver disease、pancreatitis、celiac sprue、inflammatory bowel disease、acrodermatitis enteropathica、pellagra、膵臓以外の悪性腫瘍がある。",
   "items.3.label": "誤り",
@@ -4226,7 +4226,7 @@
   "items.1.label": "誤り",
   "items.1.text": "Kasabach-Merritt phenomenon は IH には生じず、ほぼ tufted angioma と kaposiform hemangioendothelioma にのみみられる。McKee も、KHE の半数超に Kasabach-Merritt syndrome を合併すると述べている。",
   "items.2.label": "誤り",
-  "items.2.text": "皮膚の IH が 5個を超える場合は、肝臓と腹部の超音波検査で内臓（特に肝臓）の IH をスクリーニングする。泌尿生殖器の異常を合併するのは、下半身・腰仙部の segmental IH（LUMBAR syndrome）であり、数とは無関係である。",
+  "items.2.text": "皮膚の IH が 5個以上の場合は、肝臓と腹部の超音波検査で内臓（特に肝臓）の IH をスクリーニングする。泌尿生殖器の異常を合併するのは、下半身・腰仙部の segmental IH（LUMBAR syndrome）であり、数とは無関係である。",
   "items.3.label": "正しい（本問の正答）",
   "items.3.text": "Propranolol は複雑な IH の治療薬として FDA が唯一承認している薬剤であり、中等症から重症の IH に対する第一選択の全身治療でもある。IH を安定させるだけでなく退縮させる。全身性ステロイドは以前は第一選択だったが、現在はあまり用いられない。"
  },
@@ -5681,7 +5681,7 @@
   "items.2.label": "正しい",
   "items.2.text": "CSU 患者では thyroglobulin、TPO などに対する IgG または IgE 自己抗体が検出されうるが、大多数は甲状腺機能異常とは関連しない（mostly not related to abnormalities of thyroid function）。",
   "items.3.label": "誤り",
-  "items.3.text": "逆である。ASST 陽性の患者はコントロールしにくく症状が重く、病期が遷延する予後因子の一つであり、omalizumab への反応も遅い。"
+  "items.3.text": "逆である。ASST 陽性の患者はコントロールしにくく症状が重く、罹病期間が遷延する予後因子の一つであり、omalizumab への反応も遅い。"
  },
  "110-11": {
   "_src": "a9e3df952053",
@@ -6097,7 +6097,7 @@
   "items.1.label": "誤り",
   "items.1.text": "測定するのは、感染者の白血球が TB 抗原に接触した後に放出する interferon-γ（IFN-γ）であり、IFN-α ではない。",
   "items.2.label": "正しい",
-  "items.2.text": "QFT-G は結核菌皮膚試験より感度が高いものの、早期の活動性結核では陰性となりうる。免疫不全者や幼児では不確定（indeterminate）の結果が出やすく、結果が信頼できないことがある。",
+  "items.2.text": "QFT-G はツベルクリン皮膚試験より感度が高いものの、早期の活動性結核では陰性となりうる。免疫不全者や幼児では不確定（indeterminate）の結果が出やすく、結果が信頼できないことがある。",
   "items.3.label": "誤り",
   "items.3.text": "血液を抗原とともに 16–24 時間培養してから IFN-γ を測定するため、1 時間以内に完了することはありえない。",
   "flags.0": "①の抗原名の誤植（ESAT-6、CFP-10）は、出題意図に従って正しいと扱った。③について、教科書は幼児で indeterminate の結果が出やすいと記しており、「偽陰性」という表現とはやや食い違う。"
@@ -8803,7 +8803,7 @@
   "items.2.label": "正しい（本問の正答）",
   "items.2.text": "Gammopathy-associated scleredema はより慢性で、多くの治療に反応しにくい。extracorporeal photopheresis と intravenous immunoglobulin に反応した症例報告がある。",
   "items.3.label": "誤り",
-  "items.3.text": "糖尿病関連型は成人発症（adult-onset）の糖尿病に生じ、経過は遷延する。血糖コントロールの改善で軽快する患者もいる。若年でやせ型の1型糖尿病に多く、自然軽快し、血糖と無関係というわけではない。"
+  "items.3.text": "糖尿病関連型は成人発症（adult-onset）の糖尿病に生じ、経過は遷延する。血糖コントロールの改善で軽快する患者もいる。若年でやせ型の1型糖尿病に生じ、自然軽快し、血糖と無関係であるというものではない。"
  },
  "115-18": {
   "_src": "ad4c961cd619",

@@ -140,7 +140,7 @@
   "5": "Transcriptional regulators（転写因子）",
   "8": "<strong>p63</strong>：epidermal specification を制御し、basal cell fate/proliferation を維持するとともに分化を誘導する。直接の標的には構造タンパク質やほかの転写因子があり、epigenetic status を介しても作用する。<span class=\"ex-ref\">p.66</span>",
   "10": "p63 → <strong>ZNF750</strong> → <strong>Klf4</strong>：p63 の direct targets には構造タンパク質と、分化を調節するほかの転写因子が含まれ、ZNF750 はその 1 つで、さらに別の転写因子 Klf4 の発現に必要（required）である。Klf4 は granular genes の発現で主要な役割を果たし、lipid-modifying enzymes と cornified envelope の構造タンパク質を上方制御する。<span class=\"ex-ref\">p.66</span>",
-  "12": "<strong>Notch</strong>：basal → spinous の commitment factor。basal cells では存在せず、spinous cells で活性化される。Notch を抑制すると spinous cell fate の多くの特徴が阻止され。basal cells で活性化すると部分的な spinous 分化を起こすのに十分である。<strong>Hes1</strong> などが既知の直接の標的である。<span class=\"ex-ref\">p.66</span>",
+  "12": "<strong>Notch</strong>：basal → spinous の commitment factor。basal cells では存在せず、spinous cells で活性化される。Notch を抑制すると spinous cell fate の多くの特徴が阻止され、basal cells で活性化すると部分的な spinous 分化を起こすのに十分である。<strong>Hes1</strong> などが既知の直接の標的である。<span class=\"ex-ref\">p.66</span>",
   "14": "ある状況では（in some contexts）、Notch は AP-2 family の転写因子と協調する：例えば Notch は spinous cells に <strong>C/EBP</strong> を発現させ、C/EBP は AP-2 とともに <strong>keratin 10</strong> の promoter に結合してその発現を調節する。<span class=\"ex-ref\">p.66</span>",
   "16": "<strong>Grainyhead-like（GRHL）</strong>：GRHL3 は効果的な barrier の形成に必要で、その一部は <strong>transglutaminase-1</strong> の発現の調節による。<span class=\"ex-ref\">p.66</span>",
   "19": "Epigenetic regulators（エピジェネティック因子）",

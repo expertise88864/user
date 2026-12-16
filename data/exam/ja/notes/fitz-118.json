@@ -8,7 +8,7 @@
   "14": "Benign（良性）",
   "16": "Locally aggressive／borderline（局所侵襲性／境界）",
   "18": "Malignant（悪性）",
-  "75": "<strong>間違えやすい</strong>Table 118-1（abbreviated ISSVA classification）では Kaposi sarcoma と KHE が locally aggressive の欄に挙げられており、malignant の欄には angiosarcoma と epithelioid hemangioendothelioma が挙げられている（p.2043）。"
+  "75": "<strong>間違えやすい点</strong>Table 118-1（abbreviated ISSVA classification）では Kaposi sarcoma と KHE が locally aggressive の欄に挙げられており、malignant の欄には angiosarcoma と epithelioid hemangioendothelioma が挙げられている（p.2043）。"
  },
  "ih-epi": {
   "_src": "71c27b98b882",
@@ -20,7 +20,7 @@
   "12": "<mark data-q=\"101-07\"><strong>Low birth weight が最も重要な危険因子とみられる</strong>（appears to be the most significant）</mark>。prematurity そのものよりリスクが大きく、出生体重が <strong class=\"ex-n\">500 g</strong> 減るごとにリスクが <strong class=\"ex-n\">40%</strong> 増加し、出生体重 &lt;<strong class=\"ex-n\">1000 g</strong> の児では約 <strong class=\"ex-n\">1/4</strong> に IH が発生する。<span class=\"ex-ref\">p.2042</span>",
   "14": "Prenatal risk factors：advanced maternal age（<strong class=\"ex-n\">&gt;30 歳</strong>）、preeclampsia、placenta previa、その他の placental anomalies。<span class=\"ex-ref\">p.2042</span>",
   "16": "Preterm infants では multiple IHs が多い。早産に関連する IH では女性優位がそれほど目立たない。complicated IH は女児に多い（原因不明）。Chorionic villus sampling は重要な危険因子とはもはや考えられていない。<span class=\"ex-ref\">p.2042</span>",
-  "19": "<strong>間違えやすい</strong>IH は女児、white non-Hispanic、低出生体重児に多く、早産児では最大 30% に発生する。低出生体重が最も重要な危険因子とみられ、早産そのものよりリスクが大きい（p.2042）。"
+  "19": "<strong>間違えやすい点</strong>IH は女児、white non-Hispanic、低出生体重児に多く、早産児では最大 30% に発生する。低出生体重が最も重要な危険因子とみられ、早産そのものよりリスクが大きい（p.2042）。"
  },
  "ih-clinical": {
   "_src": "aa217bff017c",
@@ -47,7 +47,7 @@
   "68": "<strong>Indeterminate</strong>：localized か segmental かを明確に分類できないもの（subsegmental と呼ぶ人もいる）。<span class=\"ex-ref\">p.2045</span>",
   "70": "<strong>Multifocal</strong>：まれで、乳児の <strong class=\"ex-n\">&lt;3%</strong> が <strong class=\"ex-n\">≥6</strong> 個の IH をもつ。<span class=\"ex-ref\">p.2045</span>",
   "72": "1000 人を超える小児の前向き研究：segmental IH は localized IH に比べて合併症を起こす可能性が <strong class=\"ex-n\">11 倍</strong>、治療を受ける可能性が <strong class=\"ex-n\">8 倍</strong>であった（大きさを補正しても同様）。<span class=\"ex-ref\">p.2045</span>",
-  "75": "<strong>間違えやすい</strong>IH の形態は、深さ（superficial／deep／combined）と分布（localized／segmental／indeterminate／multifocal）で分類できる（p.2043）。前向き研究では、segmental IH は大きさを補正しても localized IH より合併症を起こす可能性と治療を受ける可能性が高かった（p.2045）。"
+  "75": "<strong>間違えやすい点</strong>IH の形態は、深さ（superficial／deep／combined）と分布（localized／segmental／indeterminate／multifocal）で分類できる（p.2043）。前向き研究では、segmental IH は大きさを補正しても localized IH より合併症を起こす可能性と治療を受ける可能性が高かった（p.2045）。"
  },
  "ih-highrisk": {
   "_src": "61a572a1add2",
@@ -90,13 +90,13 @@
   "122": "Criteria（条件）",
   "130": "Head（scalp を含む）の IH <strong class=\"ex-n\">&gt;5 cm</strong> + 1 major または 2 minor。または neck／upper trunk／trunk and proximal upper extremity の IH + 2 major",
   "136": "Head の IH <strong class=\"ex-n\">&gt;5 cm</strong> + 1 minor。または neck／upper trunk／trunk and proximal upper extremity の IH + 1 major または 2 minor。または <strong>no IH + 2 major</strong>",
-  "143": "<strong>間違えやすい</strong>Table 118-4 の頭部 IH の条件は直径 &gt;5 cm である（p.2047）。≥22 cm² は顔面 segmental IH の表面積であり、報告では最大 1/3 が PHACE criteria を満たす（p.2047）。No IH plus 2 major criteria は表中で possible PHACE に挙げられている（p.2047）。",
+  "143": "<strong>間違えやすい点</strong>Table 118-4 の頭部 IH の条件は直径 &gt;5 cm である（p.2047）。≥22 cm² は顔面 segmental IH の表面積であり、報告では最大 1/3 が PHACE criteria を満たす（p.2047）。No IH plus 2 major criteria は表中で possible PHACE に挙げられている（p.2047）。",
   "148": "<mark data-q=\"107-42\">下半身で perineum または lumbosacral を侵す <strong>segmental IH</strong> は、spinal、bony、genitourinary anomalies の危険因子である</mark>。<span class=\"ex-ref\">p.2048</span>",
   "150": "LUMBAR = <strong>L</strong>ower body hemangioma and other cutaneous defects、<strong>U</strong>rogenital anomalies／<strong>U</strong>lceration、<strong>M</strong>yelopathy、<strong>B</strong>ony deformities、<strong>A</strong>norectal malformations／<strong>A</strong>rterial anomalies、<strong>R</strong>enal anomalies。同様の集団には、ほかに PELVIS と SACRAL という略称もある。<span class=\"ex-ref\">p.2045、p.2048</span>",
   "152": "<strong>Myelopathy</strong> は最も多い関連皮膚外異常である（tethered cord、lipomyelo(meningo)cele）。<span class=\"ex-ref\">p.2048</span>",
   "154": "<strong>MRI</strong> を強く推奨する。lumbosacral ultrasound は sensitivity が低く、false-negative となりうる。<span class=\"ex-ref\">p.2048</span>",
   "156": "LUMBAR の IH は minimal／abortive growth の形態であることが多く、潰瘍のリスクが顕著である。arterial anomalies と limb hypotrophy を伴うことがある。<span class=\"ex-ref\">p.2048</span>",
-  "159": "<strong>間違えやすい</strong>下半身の lumbosacral／perineal の segmental IH（LUMBAR）は spinal、bony、genitourinary anomalies の危険因子である（p.2048）。皮膚の IH が ≥5 個ある場合に推奨されるのは hepatic and abdominal ultrasound によるスクリーニングである（p.2049）。"
+  "159": "<strong>間違えやすい点</strong>下半身の lumbosacral／perineal の segmental IH（LUMBAR）は spinal、bony、genitourinary anomalies の危険因子である（p.2048）。皮膚の IH が ≥5 個ある場合に推奨されるのは hepatic and abdominal ultrasound によるスクリーニングである（p.2049）。"
  },
  "ih-sites": {
   "_src": "3c9bcad1a08b",
@@ -154,7 +154,7 @@
   "47": "Laboratory（検査）",
   "50": "<strong>Thyroid function</strong>：diffuse infantile hepatic hemangioma ではまれに hypothyroidism を合併する（type III iodothyronine deiodinase が甲状腺ホルモンの分解を促進する）。著明な hepatic IH では <strong>T3</strong>（消費されるホルモン）と <strong>TSH</strong> を測定する。T4 は初期には正常のことがあるためである。<span class=\"ex-ref\">p.2053</span>",
   "52": "逆に、原因不明の hypothyroidism のある乳児では、皮膚の IH がなくても hepatic ultrasound を行う。PHACE でも hypothyroidism などの内分泌異常が報告されている。<span class=\"ex-ref\">p.2053</span>",
-  "55": "<strong>間違えやすい</strong>著明な hepatic hemangioma の甲状腺機能検査には、T3（消費されるホルモン）と TSH を含めるべきである。T4 は初期にはまだ正常のことがあるためである（p.2053）。",
+  "55": "<strong>間違えやすい点</strong>著明な hepatic hemangioma の甲状腺機能検査には、T3（消費されるホルモン）と TSH を含めるべきである。T4 は初期にはまだ正常のことがあるためである（p.2053）。",
   "57": "Histopathology（病理）",
   "60": "病理像はライフサイクルに伴って変化し、最早期と involution の最終末期を除くと、増殖と消退の特徴が混在する。<span class=\"ex-ref\">p.2053</span>",
   "62": "<strong>Proliferative</strong>：被膜はないが境界明瞭な capillaries の塊で、細い隔壁により lobules に分けられる。血管の内側は plump endothelial cells（核が大きく、細胞質が豊富）で覆われ、その外周を同様に plump な pericytes が囲み、<strong>smooth muscle cells はない</strong>。外観はやや若い pyogenic granuloma に似る。Ki-67 で増殖が示され、正常な形態の mitoses が多い。壁の厚い draining veins がみられることがある。<span class=\"ex-ref\">p.2053</span>",
@@ -197,10 +197,10 @@
   "100": "Low flow。deep IH と誤認されうる",
   "108": "徐々に角化する。lymphatic malformation の亜型に属する（書中の表の記載による）",
   "116": "網状の大理石様 ± 潰瘍 ± 肢の発育不全",
-  "122": "Myofibroma：congenital から infancy。fibrosarcoma：congenital から 2 歳未満",
+  "122": "Myofibroma：congenital から infancy。fibrosarcoma：congenital から 2 歳以内",
   "124": "Myofibroma は潰瘍化して ulcerated IH に似ることがある。fibrosarcoma は赤から青色で、硬く下層の組織に固定され、mixed IH と誤認されることもあるが、KHE／TA や RICH／NICH と誤認されることのほうが多い",
   "132": "Embryonic fusion の部位。正中の濃い青色の結節では encephalocele（透光性があることがある）を考える",
-  "138": "Rhabdomyosarcoma：congenital から 1 歳未満（大多数）。neuroblastoma：congenital から early infancy。leukemia cutis：congenital から neonatal",
+  "138": "Rhabdomyosarcoma：congenital から 1 歳以内（大多数）。neuroblastoma：congenital から early infancy。leukemia cutis：congenital から neonatal",
   "140": "Neuroblastoma では尿中 HVA ± VMA ↑。leukemia cutis は multifocal IH に似ることがある",
   "146": "Spitz：infancy ではまれ、childhood では多い。JXG：congenital から infancy。LCH：congenital、infancy またはそれ以降",
   "148": "JXG は時間とともに黄色くなる。congenital LCH は予後が比較的良好"

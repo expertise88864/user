@@ -96,7 +96,7 @@
   "52": "McKee：主に young women に影響するが、older adults と children（toddlers を含む）にもみられる。著者の経験では大多数の患者が抜毛を強く否定し、通常は詳細な精神科的病歴が必要である。<span class=\"ex-ref ex-ref-mckee\">McKee p.1077–1078</span>",
   "54": "McKee：OCD と同程度に多い可能性があり、米国人口の最大 <strong class=\"ex-n\">3%</strong> に影響する。最重症例では trichophagia と trichobezoar（Rapunzel syndrome）を伴うことがある。<span class=\"ex-ref ex-ref-mckee\">McKee p.1078</span>",
   "56": "脱毛のパターンは多様である（孤立した一領域の「friar Tuck sign」から複数の幾何学的な領域まで）。alopecia areata とは異なり、脱毛は通常不完全で、拡大鏡で短く切れた毛髪が残っているのが見える。hair-pull／pluck test では通常毛髪が抜けない。",
-  "58": "<strong>Hair-growth window</strong>：<strong class=\"ex-n\">2.0 cm²</strong> を剃って患者が抜けないようにし、<strong class=\"ex-n\">1 week</strong> 後に毛髪が正常に伸びれば確診できる。<span class=\"ex-ref ex-ref-mckee\">McKee p.1078</span>",
+  "58": "<strong>Hair-growth window</strong>：<strong class=\"ex-n\">2.0 cm²</strong> を剃って患者が抜けないようにし、<strong class=\"ex-n\">1 week</strong> 後に毛髪が正常に伸びれば確定診断できる。<span class=\"ex-ref ex-ref-mckee\">McKee p.1078</span>",
   "60": "terminal follicles のみを侵す。最も重要な変化は <strong>catagen follicles、pigmented casts、traumatized and distorted hair follicles</strong> である。切片は抜毛後 <strong class=\"ex-n\">2 months</strong> 以内に採取するのがよく、複数の切片を見る必要がある。<span class=\"ex-ref ex-ref-mckee\">McKee p.1079</span>",
   "62": "Pigment casts は毛包管の各層にみられ、主に infundibulum と ostium にある。alopecia areata、chemotherapy-induced および pressure-induced alopecia でもまれにみられる、淡い色の毛髪では見えにくいことがある。",
   "64": "毛幹が縦に裂け、内部に蛋白様物質と赤血球を含む → <strong>hamburger sign</strong>。",
@@ -125,7 +125,7 @@
   "21": "Other obsessive-compulsive and related disorders（その他）",
   "24": "DSM-5 で新たに加わった <strong>body-focused repetitive behavior disorders</strong>：反復的で有害、一見無機能に見える習慣（hair pulling、skin picking、nail biting）で、著しい苦痛と機能障害をもたらす。neurotic excoriations、hair pulling disorder のほか、<strong>onychophagia</strong>（爪噛み）、<strong>onychotillomania</strong>（爪いじり）を含む。治療は似ており、背景の精神病理に重点を置く。<span class=\"ex-ref\">p.1701</span>",
   "26": "Hypochondriacal syndrome（まれ）：患者は自分が病気である、感染している、または汚染されていると信じる。汚染や接触による罹患への恐怖が強迫的な手洗いにつながることがあり、irritant hand dermatitis のように現れうる。",
-  "28": "<strong>AIDS phobia</strong>：AIDS への非合理的な恐怖で、Kaposi sarcoma を除外するためにあらゆる小さな傷について複数回の切片を求めることが多い。"
+  "28": "<strong>AIDS phobia</strong>：AIDS への非合理的な恐怖で、Kaposi sarcoma を除外するためにあらゆる小さな傷について複数回の生検を求めることが多い。"
  },
  "dermatitis-artefacta": {
   "_src": "2c1ff361d324",
@@ -153,7 +153,7 @@
   "54": "supportive therapy（身体面と情緒面）が中心：wound care（irrigation、debridement、必要なら外用または経口の抗菌薬）。occlusive dressings は患者がさらに自傷することを思いとどまらせる（discouraging）助けになりうる。<span class=\"ex-ref\">p.1702</span>",
   "56": "情緒面の支持：病変をつくることにおける患者の役割に<strong>直接対決しない</strong>こと。重点は背景の精神病理を理解することである。",
   "58": "High-dose SSRIs は原発性または続発性の depression に有益なことがあり、強迫傾向も下げうる。dopaminergic dysfunction が自傷に関与すると考えられており、pimozide、risperidone は自傷を減らす可能性がある。olanzapine、aripiprazole が有益だった症例も少数ある。<span class=\"ex-ref\">p.1703</span>",
-  "60": "より重症な例や BPD を合併する例では intensive psychotherapy の恩恵を受けうる。BPD が確診または疑われる場合は、<strong>dialectical behavioral therapy（DBT）</strong>を支持する十分な根拠がある。",
+  "60": "より重症な例や BPD を合併する例では intensive psychotherapy の恩恵を受けうる。BPD が確定診断または疑われる場合は、<strong>dialectical behavioral therapy（DBT）</strong>を支持する十分な根拠がある。",
   "62": "多くの患者は chronic, waxing-and-waning course をたどる。病変の有無にかかわらず定期的に受診してもらい、患者が気にかけてもらえていると感じられるようにして、自傷による「助けを求める行為」を減らす。コントロールできた後も定期的に経過観察する。<span class=\"ex-ref\">p.1703</span>",
   "65": "<strong>間違えやすい点</strong>Dermatitis artefacta の患者は通常、自傷を否認する（deny self-inflicted nature）。neurotic excoriations と trichotillomania の患者は認めることがあり、insight が比較的高い <span class=\"ex-ref\">p.1695</span>。dermatitis artefacta の対応では直接対決を避けるべきである <span class=\"ex-ref\">p.1702</span>。"
  },
