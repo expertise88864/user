@@ -162,9 +162,14 @@ class ExamMirrorTests(unittest.TestCase):
         source = json.loads((ROOT / 'exam' / 'nav-search.json').read_text(encoding='utf-8'))
         mirror = json.loads((ROOT / HANS_DIR / 'exam' / 'nav-search.json').read_text(encoding='utf-8'))
         self.assertEqual([row[0] for row in mirror], [row[0] for row in source])
-        text = json.dumps(mirror, ensure_ascii=False)
+        text = json.dumps([[*row[:3], *row[4:]] for row in mirror], ensure_ascii=False)
         self.assertIn('银屑病', text)
         self.assertNotIn('乾癬', text)
+        # Aliases are matched, never shown: both scripts, so a Traditional query still finds the chapter.
+        for old, new in zip(source, mirror):
+            self.assertLessEqual(set(old[3]) | set(filter(None, old[4:5])), set(new[3]), old[0])
+        psoriasis = next(row for row in mirror if row[0] == 28)
+        self.assertLessEqual({'乾癬', '牛皮癬', '银屑病'}, set(psoriasis[3]))
 
     def test_search_labels_match_the_converted_hub(self) -> None:
         script = (ROOT / 'blog' / 'blog-search.js').read_text(encoding='utf-8')

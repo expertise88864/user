@@ -134,8 +134,17 @@
     return words.every(function (w) { return text.indexOf(w) >= 0; });
   }
 
+  // On the zh-Hans mirror a Traditional query (kept across a language switch) is also
+  // tried in Simplified, once the page's converter is there.
+  function hansQuery(S, q) {
+    if (!(DN.isHansMirror && DN.isHansMirror() && window.DNHans)) return q;
+    return fold(S.norm(window.DNHans.convert(q)));
+  }
+
   function localHits(S, q, words) {
     var hits = [];
+    var hq = hansQuery(S, q), hwords = hq === q ? words : hq.split(' ').filter(Boolean);
+    function found(text) { return hasAll(text, words) || (hwords !== words && hasAll(text, hwords)); }
     (S.index() || []).forEach(function (it) {
       if (!it || !it.search || !hasAll(fold(it.search), words)) return;
       var title = fold(S.norm(it.title));
@@ -143,10 +152,10 @@
         score: title.indexOf(q) >= 0 ? 100 : hasAll(title, words) ? 80 : 50 });
     });
     (EXAM || []).forEach(function (ch) {
-      var heads = ch.heads.filter(function (h) { return hasAll(h.norm, words); });
-      var inTitle = hasAll(ch.norm, words);
+      var heads = ch.heads.filter(function (h) { return found(h.norm); });
+      var inTitle = found(ch.norm);
       // The query is exactly the chapter's name (「pemphigus」, 「天疱瘡」).
-      var exact = (ch.exact || []).indexOf(q) >= 0;
+      var exact = (ch.exact || []).indexOf(q) >= 0 || (ch.exact || []).indexOf(hq) >= 0;
       if (!inTitle && !heads.length) return;
       hits.push({
         url: ch.url, title: ch.title, meta: '', score: exact ? 99 : inTitle ? 95 : 70 + Math.min(heads.length, 9),

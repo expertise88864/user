@@ -233,7 +233,8 @@ self.addEventListener('fetch', (e) => {
   // Search results should reflect newly published/edited articles quickly;
   // cache is only an offline fallback.
   if (url.pathname === '/assets/search-index.json' || url.pathname === '/exam/nav-search.json' ||
-      url.pathname === '/en/exam/nav-search.json' || url.pathname === '/ko/exam/nav-search.json') {
+      url.pathname === '/en/exam/nav-search.json' || url.pathname === '/ko/exam/nav-search.json' ||
+      url.pathname === '/zh-hans/exam/nav-search.json') {
     e.respondWith(
       fetchWithRetry(req)
         .then((resp) => {

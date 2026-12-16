@@ -139,7 +139,9 @@ def clean_route(path: str) -> str:
 
 
 def source_pages(root: Path = ROOT) -> dict[str, Path]:
-    return {zh_route_for_file(p, root): p for p in source_files(root)}
+    """The site pages: the zh-Hans mirror's pages without the exam section, which _gen_exam.py translates."""
+    pages = {zh_route_for_file(p, root): p for p in source_files(root)}
+    return {route: p for route, p in pages.items() if route != '/exam' and not route.startswith('/exam/')}
 
 
 _PUBLISHED: dict[Path, frozenset[str]] = {}

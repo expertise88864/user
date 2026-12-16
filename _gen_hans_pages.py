@@ -410,6 +410,20 @@ def convert_json(node: object, conv: Collector) -> object:
     return node
 
 
+def convert_nav(nav: list, conv: Collector) -> list:
+    """nav-search.json rows [chapter, title, headings, aliases, zh name]: the Traditional names
+    stay as aliases (matched, never shown), so a Traditional query finds the chapter too."""
+    rows = []
+    for row in nav:
+        new = convert_json(row, conv)
+        if len(row) > 3:
+            for name in [*row[3], *(n for n in row[4:5] if n)]:
+                if name not in new[3]:
+                    new[3].append(name)
+        rows.append(new)
+    return rows
+
+
 def build() -> dict[Path, str]:
     pages = [(p, zh_route_for_file(p), p.read_text(encoding='utf-8')) for p in source_files()]
     nav = json.loads((ROOT / NAV_SEARCH).read_text(encoding='utf-8'))
@@ -422,7 +436,7 @@ def build() -> dict[Path, str]:
     for _, route, src in pages:
         outputs[hans_file_for(route)] = finish_page(convert_document(src, conv), route)
     outputs[ROOT / HANS_DIR / NAV_SEARCH] = json.dumps(
-        convert_json(nav, conv), ensure_ascii=False, separators=(',', ':')) + '\n'
+        convert_nav(nav, conv), ensure_ascii=False, separators=(',', ':')) + '\n'
     return outputs
 
 

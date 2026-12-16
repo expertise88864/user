@@ -295,6 +295,10 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(_gen_feeds.ko_route_for('/blog/acne-overview'), '/ko/blog/acne-overview')
             self.assertIsNone(_gen_feeds.ko_route_for('/blog/rosacea-myths'))
 
+    def test_exam_pages_are_not_site_pages(self):
+        """The zh-Hans mirror covers /exam (D-31); here that section has its own build."""
+        self.assertFalse([r for r in ko.source_pages() if r == '/exam' or r.startswith('/exam/')])
+
     def test_published_pages_are_complete_or_reported(self):
         # Every published page exists as a source page; the manifest is sorted.
         manifest = json.loads(ko.MANIFEST.read_text(encoding='utf-8'))['published']

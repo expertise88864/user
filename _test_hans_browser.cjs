@@ -175,7 +175,27 @@ module.exports = async function checkHansChoice(browser) {
     await page.locator('#dn-cmdk-input').fill('银屑病');
     await page.waitForFunction(() => [...document.querySelectorAll('#dn-cmdk-results a[href]')]
       .some(a => a.getAttribute('href').startsWith('/zh-hans/exam/fitz-')));
+    // A Traditional name, and a Traditional heading only (no alias), find the chapter too.
+    for (const query of ['乾癬', '定義與流行病學']) {
+      await page.locator('#dn-cmdk-input').fill('');
+      await page.locator('#dn-cmdk-input').fill(query);
+      await page.waitForFunction(() => [...document.querySelectorAll('#dn-cmdk-results a[href]')]
+        .some(a => a.getAttribute('href').startsWith('/zh-hans/exam/fitz-28')));
+    }
     rows.push('exam mirror header search');
+  });
+  // A Traditional keyword in the address survives the switch to the mirror, also when the
+  // filter first ran before the converter arrived.
+  await withContext(browser, {}, null, async page => {
+    const count = () => page.evaluate(() => [...document.querySelectorAll('[data-cx-page] > li')].filter(li => !li.hidden).length);
+    await page.goto(ORIGIN + '/exam/concepts-p21?kw=' + encodeURIComponent('鋅缺乏'), { waitUntil: 'load' });
+    const source = await count();
+    assert.ok(source > 0, 'the zh page has the concept');
+    await page.goto(ORIGIN + '/zh-hans/exam/concepts-p21?kw=' + encodeURIComponent('鋅缺乏'), { waitUntil: 'load' });
+    await page.waitForFunction(() => [...document.querySelectorAll('[data-cx-page] > li')].some(li => !li.hidden), null, { timeout: 15000 });
+    assert.equal(await count(), source);
+    assert.equal(await page.locator('.cx-q').inputValue(), '鋅缺乏');
+    rows.push('exam concept filter keeps a Traditional keyword');
   });
 
   // 6. Mirror pages: the generated text is never converted again, and text a

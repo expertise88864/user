@@ -2525,8 +2525,17 @@
           '더 보기 (' + (shown + 1) + '–' + Math.min(shown + page, matches.length) + ', 총 ' + matches.length + '개)');
       }
     }
+    // A Traditional keyword on the Simplified mirror (the address keeps ?kw= across a
+    // language switch) matches the converted text too.
+    function keywords(q) {
+      var hans = q && window.DN && DN.isHans && DN.isHans() && window.DNHans;
+      var other = hans ? norm(hans.convert(q)) : q;
+      return other === q ? [q] : [q, other];
+    }
     function apply() {
       var q = norm(input.value.trim());
+      var keys = keywords(q);
+      function has(s) { return keys.some(function (k) { return s.indexOf(k) >= 0; }); }
       var ch = chapter.value;
       var named = [];
       var other = [];
@@ -2535,8 +2544,8 @@
         if (!q) { other.push(li); return; }
         var t = texts(li);
         // Concepts whose own name matches come first, then those matched in a 考法 sentence.
-        if (t.name.indexOf(q) >= 0) named.push(li);
-        else if (t.all.indexOf(q) >= 0) other.push(li);
+        if (has(t.name)) named.push(li);
+        else if (has(t.all)) other.push(li);
       });
       matches = named.concat(other);
       var frag = document.createDocumentFragment();
@@ -2606,6 +2615,7 @@
     }
     tools.hidden = false;
     apply();
+    window.addEventListener('dn-hans-ready', function () { if (input.value.trim()) apply(); });
     revealConcept();
     window.addEventListener('hashchange', revealConcept);
   }

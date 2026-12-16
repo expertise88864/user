@@ -17,7 +17,7 @@
     "blog/blog-diagrams.min.js": "c8811221e63c1b10c994e6c5cba34cb77b7ec908409bff6e0059a861d3f08294",
     "blog/blog-hub.min.js": "38faae4d19f2425eaa9f4db4be7b37ab7e261d0b265a4e918bb84a484008cfe2",
     "blog/blog-lang.min.js": "32677c7b67d5d585c05191e5cd459e5b0f74f2c071b904695a5815cfb6044631",
-    "blog/blog-search.min.js": "e33de7befda8f7d24195ccb653396c6075798fc7532ed4c834444fd1a22eed81",
+    "blog/blog-search.min.js": "e0c6946c76335742a57e741bd31d8f932a08b8fee68d8f03fda8922acc7400af",
     "blog/blog-shared.min.js": "eec45ca2f3071b65d7b6df7008033778a013f86e8a50379acfeca6a577e08a04",
     "blog/blog-support.min.js": "4f30ca6fb09ad2648c7b4c0b97328ee128effd62ffba8cbcdb753ed69a6c054b"
   },
@@ -27,5 +27,5 @@
   },
   "hash_format": "sha256-utf8-lf",
   "version": "202612161500",
-  "worker_sha256": "128944ebd91c808cff513bd0a446a60974658dca2f9b459f7a08467a27a27d3d"
+  "worker_sha256": "8407dbf86e278aee7163af19d20cce94f2535b98b099830dbc11e419d1048a52"
 }
