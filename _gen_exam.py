@@ -94,14 +94,19 @@ def pending_note() -> str:
 ZH_RUN = re.compile(r"(?:(?<=>)|^)([^<>]*[㐀-鿿豈-﫿][^<>]*)(?=<|$)")
 
 
-KANA = re.compile(r"[\u3041-\u309f\u30a1-\u30fa\u30fc-\u30ff]")
-
-
 def zh_spans(html: str) -> str:
-    """For HTML that shows a pending (Chinese) record only. Japanese labels around the record are
-    written with Han too: a run with kana is Japanese and keeps the page language."""
-    return ZH_RUN.sub(lambda m: m.group(0) if is_ja() and KANA.search(m.group(1))
-                      else f'<span lang="zh-Hant">{m.group(1)}</span>', html)
+    """Only for the fields of a pending record, never for HTML with the generator's own labels:
+    Japanese labels are written with Han too (選択肢, 公式解答) and must keep the page language."""
+    return ZH_RUN.sub(lambda m: f'<span lang="zh-Hant">{m.group(1)}</span>', html)
+
+
+def as_is(html: str) -> str:
+    return html
+
+
+def zh_if(pending: bool):
+    """What a renderer applies to each field of a record: zh_spans while it is still Chinese."""
+    return zh_spans if pending else as_is
 
 
 def ja_year(year: int) -> str:
@@ -894,17 +899,18 @@ def question_html(q: dict, data: dict, *, current_chapter: int | None = None, sh
                   else T(f'第 {q["number"]} 題', f'Q{q["number"]}', f'{q["number"]}번', f'第{q["number"]}問'))
     q_pending = qid in EN_PENDING["questions"]
     e_pending = qid in EN_PENDING["explanations"]
+    zq, ze = zh_if(q_pending), zh_if(e_pending)
     statements = ""
     if q.get("statements"):
         statements = '<ul class="ex-stmts">' + "".join(
-            f'<li><span class="ex-stmt-id">{esc(s["id"])}</span>{esc_lines(s["text"])}</li>' for s in q["statements"]
+            f'<li><span class="ex-stmt-id">{esc(s["id"])}</span>{zq(esc_lines(s["text"]))}</li>' for s in q["statements"]
         ) + "</ul>"
     answer = set(q["answer"])
     opts = "".join(
         f'<label class="ex-opt" data-key="{k}"{" data-correct" if k in answer else ""}>'
         f'<input type="radio" name="ans-{qid}" value="{k}" aria-labelledby="o-{qid}-{k} t-{qid}-{k}">'
         f'<span class="ex-opt-key" id="o-{qid}-{k}">{k}</span>'
-        f'<span class="ex-opt-text" id="t-{qid}-{k}">{esc_lines(v)}</span></label>'
+        f'<span class="ex-opt-text" id="t-{qid}-{k}">{zq(esc_lines(v))}</span></label>'
         for k, v in q["options"].items()
     )
     note = (f'<span class="ex-flag">{esc(T(q["note"], EN_FREE_NOTE.get(q["note"], q["note"]), KO_FREE_NOTE.get(q["note"], q["note"]), JA_FREE_NOTE.get(q["note"], q["note"])))}</span>'
@@ -914,15 +920,15 @@ def question_html(q: dict, data: dict, *, current_chapter: int | None = None, sh
     if expl:
         items = "".join(
             f'<li class="{"ex-ok" if it["ok"] else "ex-no"}"><span class="ex-item-key">{esc(it["key"])}</span>'
-            f'<span class="ex-item-label">{esc(it["label"])}</span>'
-            f'<span class="ex-item-text">{rich(it["text"])}</span>'
+            f'<span class="ex-item-label">{ze(esc(it["label"]))}</span>'
+            f'<span class="ex-item-text">{ze(rich(it["text"]))}</span>'
             f'<span class="ex-item-refs">{T("；", "; ", "; ", "、").join(ref_html(r, current_chapter, chapters) for r in it["refs"])}</span></li>'
             for it in expl["items"]
         )
-        flags = "".join(f'<p class="ex-flag-note"><span class="ex-flag-tag">{T("附註", "Note", "참고", "注記")}</span>{rich(f)}</p>'
+        flags = "".join(f'<p class="ex-flag-note"><span class="ex-flag-tag">{T("附註", "Note", "참고", "注記")}</span>{ze(rich(f))}</p>'
                         for f in expl.get("flags", []))
-        expl_html = (f'<p class="ex-summary">{rich(expl["summary"])}</p><ul class="ex-items">{items}</ul>'
-                     f'{flags}{dispute_html(expl.get("dispute"))}')
+        expl_html = (f'<p class="ex-summary">{ze(rich(expl["summary"]))}</p><ul class="ex-items">{items}</ul>'
+                     f'{flags}{dispute_html(expl.get("dispute"), pending=e_pending)}')
         if e_pending:
             expl_html = pending_note() + expl_html
     else:
@@ -935,12 +941,12 @@ def question_html(q: dict, data: dict, *, current_chapter: int | None = None, sh
     tm = data["timemachine"].get(qid)
     t_pending = bool(tm) and qid in EN_PENDING["timemachine"]
     tm_html = timemachine_html(tm, pending=t_pending)
-    if t_pending:
-        tm_html = pending_note() + tm_html
+    if t_pending:  # its labels are Chinese too
+        tm_html = pending_note() + zh_spans(tm_html)
     expl_html += tm_html
-    quote = (f'<div class="ex-quote" data-ymyl="quoted-exam"><p class="ex-stem">{esc_lines(q["stem"])}</p>{statements}'
+    quote = (f'<div class="ex-quote" data-ymyl="quoted-exam"><p class="ex-stem">{zq(esc_lines(q["stem"]))}</p>{statements}'
              f'<fieldset class="ex-opts"><legend class="ex-sr">{T("選項", "Options", "선택지", "選択肢")}</legend>{opts}</fieldset></div>')
-    html = (
+    return (
         f'<article class="ex-q" id="q-{qid}" data-qid="{qid}" data-answer="{"".join(sorted(answer))}"'
         f'{" data-free" if q.get("free") else ""}>'
         f'<header class="ex-q-head"><span class="ex-q-no">{year_label}</span>'
@@ -954,9 +960,6 @@ def question_html(q: dict, data: dict, *, current_chapter: int | None = None, sh
         f'<div class="ex-reveal">{answer_html}<div class="ex-expl">{expl_html}</div></div>'
         "</article>"
     )
-    # English page, part of the record pending: every Chinese text run in the card
-    # (whichever field it is in) gets lang="zh-Hant"; the English text keeps the page's.
-    return zh_spans(html) if q_pending or e_pending or t_pending else html
 
 
 DISPUTE_KINDS = {
@@ -992,25 +995,26 @@ def labelled(text: str) -> str:
     return rich(text)
 
 
-def source_html(src: dict) -> str:
+def source_html(src: dict, *, pending: bool = False) -> str:
     year = T(f"（{src['year']}）", f" ({src['year']})", f" ({src['year']})", f"（{src['year']}）") if src.get("year") else ""
     pmid = f" PMID {esc(str(src['pmid']))}" if src.get("pmid") else ""
-    return (f'<li><a href="{esc(src["url"])}" target="_blank" rel="noopener noreferrer">{rich(src["title"])}</a>'
+    return (f'<li><a href="{esc(src["url"])}" target="_blank" rel="noopener noreferrer">{zh_if(pending)(rich(src["title"]))}</a>'
             f'{esc(year)}{pmid}</li>')
 
 
-def dispute_html(dispute: dict | None) -> str:
+def dispute_html(dispute: dict | None, *, pending: bool = False) -> str:
     if not dispute:
         return ""
+    zh = zh_if(pending)
     kinds, other = (by_lang((DISPUTE_KINDS_EN, "disputed"), (DISPUTE_KINDS_KO, "이의"), (DISPUTE_KINDS_JA, "疑義"))
                     if is_tr() else (DISPUTE_KINDS, "疑義"))
     kind = kinds.get(dispute.get("kind"), other)
     parts = [f'<p class="ex-dispute-h">⚠ {T("疑義題", "Disputed question", "이의 제기 문항", "疑義のある問題")} · {esc(kind)}</p>',
-             f'<p>{labelled(dispute["exam"])}</p>']
+             f'<p>{zh(labelled(dispute["exam"]))}</p>']
     if dispute.get("current"):
-        parts.append(f'<p>{labelled(dispute["current"])}</p>')
+        parts.append(f'<p>{zh(labelled(dispute["current"]))}</p>')
     if dispute.get("sources"):
-        parts.append('<ul class="ex-sources">' + "".join(source_html(s) for s in dispute["sources"]) + "</ul>")
+        parts.append('<ul class="ex-sources">' + "".join(source_html(s, pending=pending) for s in dispute["sources"]) + "</ul>")
     return f'<div class="ex-dispute">{"".join(parts)}</div>'
 
 
@@ -1280,6 +1284,7 @@ def concept_item(c: dict, data: dict, *, on_page: set[str], current_chapter: int
     so the markup is terse: inside .cx-meta / .cx-how / .cx-traps, <b> <i> <em>
     are styled chips (see EXAM_STYLE), not emphasis."""
     qs = data["qmap"]
+    zh = zh_if(concept_pending(c))
     n_traps = sum(t["n"] for t in c["traps"])
     meta = f'<b>{n_questions(len(c["how"]))}</b>'
     if overview:
@@ -1298,10 +1303,10 @@ def concept_item(c: dict, data: dict, *, on_page: set[str], current_chapter: int
                   f'{q["year"]}년 {q["number"]}번',
                   f'民国{q["year"]}年 第{q["number"]}問')
         how.append(f'<li><a href="{qid_href(h["q"], on_page)}">{label}</a>'
-                   f'<b>{esc("".join(h["k"]))}</b>{tag}{flags}<span>{esc(h["t"])}</span></li>')
+                   f'<b>{esc("".join(h["k"]))}</b>{tag}{flags}<span>{zh(esc(h["t"]))}</span></li>')
     parts = f'<ul class="cx-how" aria-label="{T("考法", "How it was tested", "출제 방식", "出題のされ方")}">{"".join(how)}</ul>'
     if c["traps"]:
-        traps = "".join(f'<li>{esc(t["desc"])}<b>{trap_count(t)}</b></li>' for t in c["traps"])
+        traps = "".join(f'<li>{zh(esc(t["desc"]))}<b>{trap_count(t)}</b></li>' for t in c["traps"])
         parts += (f'<p class="cx-h">{T("常被當成陷阱的錯誤觀念", "Misconceptions used as traps", "함정으로 자주 쓰인 잘못된 개념", "ひっかけによく使われる誤った理解")}</p>'
                   f'<ul class="cx-traps">{traps}</ul>')
     chips = []
@@ -1318,8 +1323,6 @@ def concept_item(c: dict, data: dict, *, on_page: set[str], current_chapter: int
     # data-ch: every chapter involved, the concept's own chapter first.
     chs = [c["ch"]] + [ch for ch in c["chs"] if ch != c["ch"]]
     attrs = f' data-ch="{" ".join(map(str, chs))}"' if overview else ""
-    if concept_pending(c):
-        parts = zh_spans(parts)
     return (f'<li id="c-{c["id"]}"{attrs}><details><summary>{concept_name(c)}'
             f'<span class="cx-meta">{meta}</span></summary><div>{parts}</div></details></li>')
 
@@ -2644,11 +2647,12 @@ def slide_card_html(c: dict, targets: dict[str, str] | None = None,
     rows = []
     # Translated page, card translation pending: its Chinese bullets, marked.
     pending = is_tr() and c["name"] in EN_PENDING["slide_cards"]
+    zh_text = zh_if(pending)
     if pending:
         rows.append(pending_note())
     for field, label in CARD_FIELDS:
         if c.get(field):
-            lis = "".join(f"<li>{link_ddx(card_text(b['t'])) if field == 'ddx' else card_text(b['t'])}"
+            lis = "".join(f"<li>{zh_text(link_ddx(card_text(b['t'])) if field == 'ddx' else card_text(b['t']))}"
                           f"{refs(b['refs'])}</li>" for b in c[field])
             extra = ""
             if field == "ddx" and (backrefs or {}).get(c["name"]):
@@ -2660,7 +2664,7 @@ def slide_card_html(c: dict, targets: dict[str, str] | None = None,
                         f'<ul>{lis}</ul>{extra}</div>')
     if c.get("mcq"):
         lis = "".join(f'<li><a href="{ep("/exam/year-" + m["id"].split("-")[0])}#q-{m["id"]}">{m["id"]}</a> '
-                      f'{esc(m["topic"])}</li>' for m in sorted(c["mcq"], key=lambda m: m["id"]))
+                      f'{zh_text(esc(m["topic"]))}</li>' for m in sorted(c["mcq"], key=lambda m: m["id"]))
         rows.append(f'<div class="sl-card-f"><h4>{T("選擇題也考過", "Also asked in multiple-choice questions", "객관식에서도 출제됨", "選択式問題でも出題")}</h4>'
                     f'<ul>{lis}</ul></div>')
     pages = sorted({int(p) for field, _ in CARD_FIELDS for b in c.get(field, []) for _, p in b["refs"]})
@@ -2669,13 +2673,11 @@ def slide_card_html(c: dict, targets: dict[str, str] | None = None,
                           else TR(" (sign-in required)", " (로그인 필요)", "（ログインが必要）") if link["site"] in CARD_LINK_NOTE else "")
                        for link in c.get("links", []))
     zh = "" if is_tr() else f' <span>{esc(c["zh"])}</span>'
-    html = (f'<div class="sl-card"><p class="sl-card-h">{esc(c["name"])}{zh}</p>'
+    return (f'<div class="sl-card"><p class="sl-card-h">{esc(c["name"])}{zh}</p>'
             f'{"".join(rows)}<p class="sl-card-foot">'
             + (f'<span>{T("看圖：", "Images: ", "사진 보기: ", "画像を見る：")}{links}</span>' if links else "")
             + f'<span class="sl-card-src">{T("依 McKee 5e 整理：p.", "From McKee 5e: p.", "McKee 5e 기준 정리: p.", "McKee 5e に基づく整理：p.")}'
             f'{", ".join(map(str, pages))}</span></p></div>')
-    # Pending card: every Chinese text run (bullets, MCQ topics) gets lang="zh-Hant".
-    return zh_spans(html) if pending else html
 
 
 # 自我測驗 on /exam/slides shows a card's 低倍/高倍 (and, as a hint, 特殊染色／IHC) with the
@@ -3104,11 +3106,11 @@ def load_slide_patterns(cards: dict[str, dict]) -> dict:
     return {"patterns": data.get("patterns", []), "tables": data.get("tables", [])}
 
 
-def stmt_html(s: dict) -> str:
+def stmt_html(s: dict, *, pending: bool = False) -> str:
     if is_card_none(s["t"]):
         return f'<span class="sl-none">{T(CARD_NONE, CARD_NONE_EN, CARD_NONE_KO, CARD_NONE_JA)}</span>'
     pages = ", ".join(dict.fromkeys(p for _, p in s["refs"]))
-    return f'{card_text(s["t"])} <span class="sl-ref">McKee 5e p.{pages}</span>'
+    return f'{zh_if(pending)(card_text(s["t"]))} <span class="sl-ref">McKee 5e p.{pages}</span>'
 
 
 def slide_patterns_section(patterns: list[dict], cards: dict[str, dict]) -> str:
@@ -3125,13 +3127,13 @@ def slide_patterns_section(patterns: list[dict], cards: dict[str, dict]) -> str:
         rows = "".join(
             f'<tr><th scope="row">{card_link(m["name"], esc(m["name"]), "dx")}'
             + ("" if is_tr() else f'<span class="sl-zh">{esc(cards[m["name"]]["zh"])}</span>')
-            + f'</th><td>{stmt_html(m["why"])}</td><td>{stmt_html(m["tell"])}</td></tr>'
+            + f'</th><td>{stmt_html(m["why"], pending=pending)}</td><td>{stmt_html(m["tell"], pending=pending)}</td></tr>'
             for m in p["members"])
-        head = (f'<h3 class="sl-pat-h3" id="pat-{p["id"]}">{esc(p["name"])}'
+        head = (f'<h3 class="sl-pat-h3" id="pat-{p["id"]}">{zh_if(pending)(esc(p["name"]))}'
                 f'<span class="ex-count">{T(str(len(p["members"])) + " 個", str(len(p["members"])), str(len(p["members"])) + "개", str(len(p["members"])) + "件")}</span></h3>')
-        def_html = f'<p class="sl-pat-def">{stmt_html(p["def"])}</p>'
+        def_html = f'<p class="sl-pat-def">{stmt_html(p["def"], pending=pending)}</p>'
         if pending:
-            head, def_html, rows = zh_spans(head) + pending_note(), zh_spans(def_html), zh_spans(rows)
+            head += pending_note()
         blocks.append(
             head + def_html +
             '<div class="ex-table-wrap"><table class="ex-table sl-pat">'
@@ -3178,11 +3180,11 @@ def slide_compare_section(tables: list[dict]) -> str:
         head = "".join(f'<th scope="col">{card_link(c, esc(c), "dx")}</th>' for c in t["cols"])
         rows = "".join(f'<tr><th scope="row">{esc(T(r["label"], CMP_ROWS_EN.get(r["label"], r["label"]), CMP_ROWS_KO.get(r["label"], r["label"]),
                                                               CMP_ROWS_JA.get(r["label"], r["label"])))}</th>'
-                       + "".join(f"<td>{stmt_html(cell)}</td>" for cell in r["cells"]) + "</tr>"
+                       + "".join(f"<td>{stmt_html(cell, pending=pending(t))}</td>" for cell in r["cells"]) + "</tr>"
                        for r in t["rows"])
-        title = f'<h3 class="sl-pat-h3" id="cmp-{t["id"]}">{esc(t["title"])}</h3>'
+        title = f'<h3 class="sl-pat-h3" id="cmp-{t["id"]}">{zh_if(pending(t))(esc(t["title"]))}</h3>'
         if pending(t):
-            title, rows = zh_spans(title) + pending_note(), zh_spans(rows)
+            title += pending_note()
         blocks.append(
             title
             + f'<div class="ex-table-wrap sl-cmp-wrap"><table class="ex-table sl-cmp" data-cols="{len(t["cols"])}">'

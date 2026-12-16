@@ -118,10 +118,57 @@ class HanTest(unittest.TestCase):
         self.assertEqual(part.count('lang="zh-Hant"'), 1)
         self.assertIn('<span lang="zh-Hant">2. 中文標題</span>', part)
 
-    def test_a_pending_record_keeps_japanese_labels_japanese(self):
-        with JaLang():
-            self.assertEqual(g.zh_spans("<b>ひっかけ2回</b><span>中文原文</span>"),
-                             '<b>ひっかけ2回</b><span><span lang="zh-Hant">中文原文</span></span>')
+    def assert_only_source_marked(self, html, labels, source):
+        marked = re.findall(r'<span lang="zh-Hant">([^<]*)</span>', html)
+        for text in source:
+            self.assertTrue(any(text in run for run in marked), text)
+        for label in labels:
+            self.assertIn(label, html)
+            self.assertFalse([run for run in marked if label in run], label)
+
+    def test_a_pending_question_card_marks_its_fields_not_the_labels(self):
+        """Labels written with kanji only (選択肢, 公式解答) look like Chinese to a regex."""
+        q = {"id": "115-1", "year": 115, "number": 1, "stem": "下列何者正確", "answer": ["A"],
+             "options": {"A": "甲選項", "B": "乙選項"}, "statements": [{"id": "①", "text": "敘述一"}]}
+        expl = {"summary": "詳解重點", "flags": ["附帶說明"], "dispute": {"kind": "x", "exam": "考試答案：甲", "sources": []},
+                "items": [{"ok": True, "key": "A", "label": "正確", "text": "理由說明", "refs": []}]}
+        tm = {"then": "當年觀念", "now": "目前觀念", "changed": "改變時間", "sources": [],
+              "answer_impact": {"level": g.TM_LEVELS[0], "note": "影響說明"}}
+        data = {"chapters": {}, "tags": {"115-1": {"fitz": []}}, "explanations": {"115-1": expl},
+                "timemachine": {"115-1": tm}}
+        labels = ["選択肢", "公式解答：", "民国115年 第1問", "注記"]
+        stem, why, then = ["下列何者正確", "甲選項", "敘述一"], ["詳解重點", "附帶說明", "理由說明"], ["當年觀念", "考試當年"]
+        for kind, source, other in (("questions", stem, why), ("explanations", why, stem), ("timemachine", then, stem + why)):
+            with self.subTest(kind), JaLang(), mock.patch.dict(g.EN_PENDING, {kind: {"115-1"}}):
+                html = g.question_html(q, data)
+                self.assert_only_source_marked(html, labels, source)
+                self.assertFalse([t for t in other if f'<span lang="zh-Hant">{t}' in html])
+                self.assertEqual(html.count(g.pending_note()), 1)
+
+    def test_a_pending_slide_card_and_pattern_mark_their_fields_not_the_labels(self):
+        refs = [["M", "10"]]
+        card = {"name": "Psoriasis", "zh": "乾癬", "links": [], "low": [{"t": "表皮增生", "refs": refs}],
+                "mcq": [{"id": "115-1", "topic": "考題主題"}]}
+        field, label = g.CARD_FIELDS[0]
+        card[field] = [{"t": "表皮增生", "refs": refs}]
+        with JaLang(), mock.patch.dict(g.EN_PENDING, {"slide_cards": {"Psoriasis"}, "slide_patterns": {"pattern:p1", "table:t1"}}):
+            self.assert_only_source_marked(g.slide_card_html(card), [g.CARD_FIELDS_JA[field]], ["表皮增生", "考題主題"])
+            patterns = [{"id": "p1", "name": "型態名稱", "def": {"t": "型態定義", "refs": refs},
+                         "members": [{"name": "Psoriasis", "why": {"t": "符合理由", "refs": refs}, "tell": {"t": "區分方法", "refs": refs}}]}]
+            self.assert_only_source_marked(g.slide_patterns_section(patterns, {"Psoriasis": card}), ["1件", "診断"],
+                                           ["型態名稱", "型態定義", "符合理由", "區分方法"])
+            row = next(iter(g.CMP_ROWS_JA))
+            tables = [{"id": "t1", "title": "表格標題", "cols": ["Psoriasis"],
+                       "rows": [{"label": row, "cells": [{"t": "格子內容", "refs": refs}]}]}]
+            self.assert_only_source_marked(g.slide_compare_section(tables), [g.CMP_ROWS_JA[row], "比較項目"], ["表格標題", "格子內容"])
+
+    def test_a_pending_concept_marks_its_fields_not_the_labels(self):
+        c = {"id": "x1", "zh": "考點名稱", "en": "", "ch": 1, "chs": [1], "years": [115],
+             "how": [{"q": "115-1", "k": ["A"], "t": "考法說明", "trap": True}], "traps": [{"desc": "錯誤觀念", "n": 2, "nq": 1}]}
+        data = {"qmap": {"115-1": {"year": 115, "number": 1}}, "chapters": {1: {"title": "Skin"}}}
+        with JaLang(), mock.patch.object(g, "concept_pending", lambda c: True):
+            html = g.concept_item(c, data, on_page=set(), current_chapter=1, overview=False)
+        self.assert_only_source_marked(html, ["誤答肢", "民国115年 第1問", "2回（1問）"], ["考點名稱", "考法說明", "錯誤觀念"])
 
     def test_exam_years_carry_the_western_year(self):
         """D-30: 民国115年（2026年）. The practice form's check boxes, their names and the year links."""
