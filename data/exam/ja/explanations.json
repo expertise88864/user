@@ -3370,7 +3370,7 @@
   "items.1.label": "正しい",
   "items.1.text": "従来の NPUAP 分類では褥瘡を 4 期に分け、第 2 期は表皮と真皮の一部の欠損（partial-thickness loss）である。教科書は、創傷の深さと瘢痕の残り方を partial／full-thickness で記述している。",
   "items.2.label": "誤り（本問の正答）",
-  "items.2.text": "ガーゼが hydrocolloid より優れることを示した系統的研究はない。hydrocolloid は長時間使用でき、湿潤環境を提供して自己融解性デブリードマンを行う。従来のメタアナリシスはむしろ、hydrocolloid のほうがガーゼより完全治癒率が高いことを示した。",
+  "items.2.text": "ガーゼが hydrocolloid より優れることを示した系統的研究はない。hydrocolloid は長時間使用でき、湿潤環境を提供して自己融解性デブリードマンを行う。従来のメタアナリシスはむしろ、hydrocolloid のほうがガーゼより創傷が完全に治癒する割合が高いことを示した。",
   "items.3.label": "正しい",
   "items.3.text": "デブリードマンの方法には、外科的（鋭的）、機械的（wet-to-dry、水治療）、酵素的（collagenase など。papain も酵素製剤に属する）、自己融解性、および無菌ウジによる生物学的デブリードマン（larval therapy）がある。",
   "dispute.exam": "試験の正答：教科書に基づく出題の本意に従い、元の正答 C を維持する。Fitzpatrick 9e には褥瘡の独立した章がなく、McKee 5e にも論じられていない。褥瘡の原因、NPUAP 分類、「ガーゼ vs. hydrocolloid」の比較はいずれの書にも記載がなく、デブリードマンの方法（D）のみ Fitzpatrick Table 149-3 に記載がある。出題当時の考え方では hydrocolloid の治癒効果がガーゼより優れるため、C は誤った記述となる。",

@@ -10324,8 +10324,8 @@
  },
  "hydrocolloid-vs-gauze-evidence": {
   "_src": "b853e19a56ff",
-  "name": "Hydrocolloid とガーゼの比較：hydrocolloid のほうが完全治癒率が高く、ガーゼは hydrocolloid より優れない",
-  "how.0.t": "褥瘡の治療におけるガーゼと hydrocolloid ドレッシングのエビデンスによる比較を問う（罠：ガーゼのほうが有益とするが、実際は hydrocolloid のほうが完全治癒率が高い）"
+  "name": "Hydrocolloid とガーゼの比較：hydrocolloid のほうが創傷が完全に治癒する割合が高く、ガーゼは hydrocolloid より優れない",
+  "how.0.t": "褥瘡の治療におけるガーゼと hydrocolloid ドレッシングのエビデンスによる比較を問う（罠：ガーゼのほうが有益とするが、実際は hydrocolloid のほうが創傷が完全に治癒する割合が高い）"
  },
  "pressure-ulcer-osteomyelitis-mri": {
   "_src": "9dde39c33040",
