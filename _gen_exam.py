@@ -1677,14 +1677,17 @@ def en_notes(n: int, note: str) -> tuple[str, set[str], int]:
 EN_REF_GAP = re.compile(r'(<span class="ex-ref[^"]*">[^<]*</span>)(?=[A-Za-z0-9(가-힯]|<(?:mark|strong|em)\b)')
 
 
-def mark_pending_sections(rendered: str, pending: set[str]) -> str:
-    """Pending note sections: Chinese runs tagged lang="zh-Hant", a pending note under the heading."""
+def mark_pending_sections(note: str, pending: set[str]) -> str:
+    """Pending note sections: Chinese runs tagged lang="zh-Hant", a pending note under the heading.
+    Runs on the note source: a {{hit:…}} placeholder stays outside the tags, because expand_hits()
+    puts a label in the page language there."""
     def repl(m: re.Match) -> str:
         if m.group(1) not in pending:
             return m.group(0)
-        sec = zh_spans(m.group(0))
+        sec = "".join(part if part.startswith("{{hit:") else zh_spans(part)
+                      for part in re.split(r"(\{\{hit:[^{}]*\}\})", m.group(0)))
         return re.sub(r"(</h2>)", lambda h: h.group(1) + pending_note(), sec, count=1)
-    return re.sub(r'<section class="ex-note" id="([a-z0-9-]+)"[^>]*>.*?</section>', repl, rendered, flags=re.S)
+    return re.sub(r'<section class="ex-note" id="([a-z0-9-]+)"[^>]*>.*?</section>', repl, note, flags=re.S)
 
 
 def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
@@ -1703,12 +1706,13 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
     note_en = None
     if note:
         note_en, pending, _done = en_notes(n, note)
-        rendered = add_note_weights(wrap_tables(expand_marks(expand_hits(note_en, n, on_page), on_page)),
+        marked = mark_pending_sections(note_en, pending)
+        rendered = add_note_weights(wrap_tables(expand_marks(expand_hits(marked, n, on_page), on_page)),
                                     zh_note_weights(note, n, on_page))
         notes_html = (f'<section class="ex-notes" aria-labelledby="notes-h"><h2 id="notes-h" class="ex-h2">'
                       f'{TR("Study notes", "핵심 정리", "章の要点")}</h2>'
                       f'{by_lang(NOTES_TOOLS_EN, NOTES_TOOLS_KO, NOTES_TOOLS_JA)}{READING_STATUS}'
-                      f'{mark_pending_sections(rendered, pending)}</section>')
+                      f'{rendered}</section>')
     else:
         notes_html = (f'<section class="ex-notes"><h2 class="ex-h2">{TR("Study notes", "핵심 정리", "章の要点")}</h2>'
                       f'<p class="ex-pending">{TR("Notes for this chapter have not been written yet.", "이 챕터의 핵심 정리는 아직 준비 중임.", "この章の要点はまだ準備中です。")}'

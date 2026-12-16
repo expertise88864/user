@@ -162,6 +162,19 @@ class HanTest(unittest.TestCase):
                        "rows": [{"label": row, "cells": [{"t": "格子內容", "refs": refs}]}]}]
             self.assert_only_source_marked(g.slide_compare_section(tables), [g.CMP_ROWS_JA[row], "比較項目"], ["表格標題", "格子內容"])
 
+    def test_a_pending_note_section_marks_its_text_not_the_hit_label(self):
+        """The label {{hit:…}} expands to is Japanese, also in the middle of a Chinese sentence."""
+        note = ('<section class="ex-note" id="a"><h2>1. 中文標題</h2><p>前文{{hit:101-01, 102-02}}後文 <mark data-q="101-01">重點句</mark></p>'
+                '<table><tr><td>表格內容</td></tr></table></section>'
+                '<section class="ex-note" id="b"><h2>2. 概要</h2><p>翻訳済み{{hit:101-01}}</p></section>')
+        with JaLang():
+            marked = g.mark_pending_sections(note, {"a"})
+            html = g.add_note_weights(g.wrap_tables(g.expand_marks(g.expand_hits(marked, 1, {"101-01"}), {"101-01"})), {"a": 1, "b": 1})
+        self.assert_only_source_marked(html, ["2問に出題：", "1問に出題：", "2. 概要", "翻訳済み"],
+                                       ["1. 中文標題", "前文", "後文", "重點句", "表格內容"])
+        self.assertEqual(html.count(g.JA_PENDING_NOTE), 1)
+        self.assertIn('data-w="1"', html)
+
     def test_a_pending_concept_marks_its_fields_not_the_labels(self):
         c = {"id": "x1", "zh": "考點名稱", "en": "", "ch": 1, "chs": [1], "years": [115],
              "how": [{"q": "115-1", "k": ["A"], "t": "考法說明", "trap": True}], "traps": [{"desc": "錯誤觀念", "n": 2, "nq": 1}]}
