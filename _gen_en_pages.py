@@ -867,7 +867,7 @@ def is_noindex(src: str) -> bool:
 
 
 def hreflang_cluster(zh_canonical_path: str, en_canonical_path: str | None, *,
-                     ko_canonical_path: str | None = None) -> str:
+                     ko_canonical_path: str | None = None, ja_canonical_path: str | None = None) -> str:
     # DECISIONS D-26 (2026-12-13, supersedes D-17): every language version is
     # indexed on its own. The cluster lists each version that exists and is
     # indexable -- zh-Hant (also x-default and zh-Hant-TW), the English mirror
@@ -891,9 +891,12 @@ def hreflang_cluster(zh_canonical_path: str, en_canonical_path: str | None, *,
         ko_canonical_path = ko_route_if_published(zh_canonical_path)
     if ko_canonical_path:
         links.append(f'<link rel="alternate" hreflang="ko" href="{DOMAIN}{ko_canonical_path}" />')
+    # The Japanese version: /ja/exam/** when the exam generator passes its path (D-30).
+    if ja_canonical_path:
+        links.append(f'<link rel="alternate" hreflang="ja" href="{DOMAIN}{ja_canonical_path}" />')
     if has_hans_mirror(zh_canonical_path):
         links.append(f'<link rel="alternate" hreflang="zh-Hans" href="{DOMAIN}{hans_route_for(zh_canonical_path)}" />')
-    if has_hans_mirror(zh_canonical_path) or ko_canonical_path:
+    if has_hans_mirror(zh_canonical_path) or ko_canonical_path or ja_canonical_path:
         links.append(LANG_PREF_SCRIPT)
     return '\n'.join(links)
 

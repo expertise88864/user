@@ -40,7 +40,7 @@ class KoLang:
 
     def __enter__(self):
         g.LANG[0] = "ko"
-        g.KO_MISSING.clear()
+        g.TR_MISSING.clear()
         return self
 
     def __exit__(self, *exc):
@@ -49,8 +49,8 @@ class KoLang:
 
 class StringsTest(unittest.TestCase):
     def test_every_T_and_TR_call_has_korean(self):
-        # T(zh, en, ko) and TR(en, ko): a call without the Korean text falls back to English
-        # and fails the build (KO_MISSING); catch it here before a build is run.
+        # T(zh, en, ko, ja) and TR(en, ko, ja): a call without the Korean text falls back to English
+        # and fails the build (TR_MISSING); catch it here before a build is run.
         tree = ast.parse((ROOT / "_gen_exam.py").read_text(encoding="utf-8"))
         missing = []
         for node in ast.walk(tree):
@@ -63,7 +63,7 @@ class StringsTest(unittest.TestCase):
         self.assertEqual(missing, [])
 
     def test_label_tables_have_korean(self):
-        self.assertTrue(all(len(v) == 3 and v[2] for v in g.FLAG_LABELS.values()))
+        self.assertTrue(all(len(v) == 4 and v[2] for v in g.FLAG_LABELS.values()))
 
     def test_lookup_tables_have_the_same_keys_as_english(self):
         # These tables fall back to the source text on a miss instead of failing the build.
@@ -81,7 +81,7 @@ class StringsTest(unittest.TestCase):
             self.assertEqual(g.T("考題", "Questions", "기출문제"), "기출문제")
             self.assertEqual(g.T("考題", "Questions"), "Questions")
             self.assertEqual(g.TR("Questions"), "Questions")
-            self.assertEqual(g.KO_MISSING, {"考題", "Questions"})
+            self.assertEqual(g.TR_MISSING, {"考題", "Questions"})
         self.assertEqual(g.T("考題", "Questions", "기출문제"), "考題")
 
     def test_paths_and_pending_note(self):
@@ -102,7 +102,7 @@ class ChromeTest(unittest.TestCase):
                 '<a href="/blog" aria-label="衛教文章">x</a><option value="zh">中文</option>'
                 "<style>.x::after{content:'搜尋'}</style><!-- 註解 -->")
         with KoLang():
-            out = g.ko_chrome(part)
+            out = g.site_chrome(part)
         self.assertIn('href="/ko/exam"', out)
         self.assertIn(">피부과 전문의 시험</a>", out)
         self.assertIn('aria-label="건강 정보 글"', out)
@@ -111,9 +111,9 @@ class ChromeTest(unittest.TestCase):
 
     def test_untranslated_chrome_fails_the_build(self):
         with KoLang(), self.assertRaises(SystemExit):
-            g.ko_chrome('<span title="沒有翻譯的字串">x</span>')
+            g.site_chrome('<span title="沒有翻譯的字串">x</span>')
         with KoLang(), self.assertRaises(SystemExit):
-            g.ko_chrome("<p>沒有標記的中文</p>")
+            g.site_chrome("<p>沒有標記的中文</p>")
 
 
 class HreflangTest(unittest.TestCase):
@@ -141,7 +141,7 @@ class HreflangTest(unittest.TestCase):
         files = {"a.html": page("index,follow"), "b.html": page("index,follow")}
         en = {"a.html": page("index,follow"), "b.html": page("index,follow")}
         ko = {"a.html": page("index,follow"), "b.html": page("noindex,follow")}
-        g.add_hreflang(files, en, ko)
+        g.add_hreflang(files, {"en": en, "ko": ko})
         self.assertIn(f'hreflang="ko" href="{DOMAIN}/ko/exam/a"', files["a.html"])
         self.assertIn(f'hreflang="ko" href="{DOMAIN}/ko/exam/a"', en["a.html"])
         self.assertIn(f'hreflang="ko" href="{DOMAIN}/ko/exam/a"', ko["a.html"])
@@ -153,8 +153,8 @@ class HreflangTest(unittest.TestCase):
     def test_without_korean_files_add_hreflang_is_unchanged(self):
         html = '<head><meta name="robots" content="index" /><link rel="canonical" href="x" /></head>'
         one, two = {"a.html": html}, {"a.html": html}
-        g.add_hreflang(one, {"a.html": html})
-        g.add_hreflang(two, {"a.html": html}, {})
+        g.add_hreflang(one, {"en": {"a.html": html}})
+        g.add_hreflang(two, {"en": {"a.html": html}, "ko": {}})
         self.assertEqual(one, two)
         self.assertNotIn('hreflang="ko"', one["a.html"])
 

@@ -262,6 +262,8 @@ CHECK_STEPS: list[list[str]] = [
     [PY, "_exam_en.py", "--lang", "ja", "check"],
     # Korean exam section (D-28): every T() string has Korean, ko/exam page contract, hreflang.
     [PY, "-m", "unittest", "_test_exam_ko"],
+    # Japanese exam build (D-30): every T() string and label table has Japanese.
+    [PY, "-m", "unittest", "_test_exam_ja"],
     # exam.js progress: per-chapter statistics vs. site-wide records, on the
     # real generated pages (parse5 DOM + in-memory localStorage).
     ["node", "--test", "_test_exam_progress.mjs"],

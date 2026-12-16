@@ -328,7 +328,7 @@ class NotesTest(unittest.TestCase):
 
     def test_pending_outline_names_are_the_visible_english(self):
         g = self.g
-        item = g.toc_item("def", "1. Definition &amp; Overview（定義與總覽）")
+        item = g.toc_item("def", "1. Definition &amp; Overview（定義與總覽）", pending=True)
         self.assertNotIn("aria-label", item)
         self.assertNotIn("定義", item)
         self.assertIn(">1. Definition &amp; Overview</a>", item)
