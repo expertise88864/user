@@ -200,6 +200,8 @@ def audit_object(rel: str, canonical: str, obj: dict, errors: list[str], type_co
         entities = obj.get("mainEntity")
         if not isinstance(entities, list) or not entities:
             errors.append(f"{rel}: FAQPage mainEntity should be a non-empty list")
+        elif "data-en=" in json.dumps(entities, ensure_ascii=False):
+            errors.append(f"{rel}: FAQPage text contains page markup (data-en=)")
 
 
 def dangling_same_page_refs(rel: str, canonical: str,
