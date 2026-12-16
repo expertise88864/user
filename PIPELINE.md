@@ -85,8 +85,8 @@ vercel.json(手改,要審)       _minify.py                ──►  blog/*.min
 assets/inline/*.js(手改)      _gen_site_graph.py        ──►  站內連結圖 SVG
 data/exam/**(考試題庫/標註/    _gen_exam.py              ──►  exam/**(考試區頁面＋exam-data.json；exam.js 手改)＋en/exam/**(英文版，D-25)
   詳解/notes *.frag)
-繁中頁(上面全部正規化後)＋      _gen_hans_pages.py        ──►  zh-hans/**(簡體鏡像，D-24；建置後段才跑)
-  data/zh-hans/terms.json      _build_hans.mjs           ──►  assets/hans/hans.bundle.js(考試區與動態文字的瀏覽器端轉換)
+繁中頁(上面全部正規化後)＋      _gen_hans_pages.py        ──►  zh-hans/**(簡體鏡像，含考試區，D-24／D-31；在最後一次 _gen_exam.py 之後跑)
+  data/zh-hans/terms.json      _build_hans.mjs           ──►  assets/hans/hans.bundle.js(動態文字的瀏覽器端轉換)
   (醫師核可的術語表)
 繁中頁＋data/ko/site/*.json     _gen_ko_pages.py          ──►  ko/**(考試區以外的韓文頁，D-29；只產生 pages.json 登記的頁)
   (韓文譯文，_ko_site.py 收)                              ──►  assets/ko/ko-runtime.js(韓文頁的瀏覽器端文字，源頭 _ko_runtime.js)

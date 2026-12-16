@@ -46,7 +46,10 @@
   function L(zh, en, ko) { return KO ? ko : (EN ? en : zh); }
   // For text the Chinese source never needs: English or Korean only.
   function EK(en, ko) { return KO ? ko : en; }
-  var EXAM_BASE = KO ? '/ko/exam/' : (EN ? '/en/exam/' : '/exam/');
+  // The zh-Hans mirror (/zh-hans/exam/**, D-31) runs the Chinese copy, which the browser
+  // converter turns into Simplified; its links stay on the mirror.
+  var HANS = /^\/zh-hans\//.test(location.pathname);
+  var EXAM_BASE = KO ? '/ko/exam/' : (EN ? '/en/exam/' : (HANS ? '/zh-hans/exam/' : '/exam/'));
   // English page, a record still pending translation: each run of Chinese text inside
   // `root` gets lang="zh-Hant", so English labels and terms keep the page language.
   function markZh(root) {
@@ -853,6 +856,7 @@
   }
   function sourceList(sources) {
     var ul = el('ul', 'ex-sources');
+    ul.setAttribute('data-hans-script', 'late');  // zh-Hans: titles of cited documents, characters only (D-24)
     sources.forEach(function (src) {
       var li = el('li');
       var a = richText('a', null, src.title);

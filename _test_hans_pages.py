@@ -1,6 +1,7 @@
 """Tests for the zh-Hans mirror generator and routes (DECISIONS D-24)."""
 from __future__ import annotations
 
+import json
 import re
 import unittest
 
@@ -15,6 +16,8 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(hans_route_for('/blog/psoriasis-overview'), '/zh-hans/blog/psoriasis-overview')
         self.assertEqual(hans_file_for('/'), ROOT / HANS_DIR / 'index.html')
         self.assertEqual(hans_file_for('/blog'), ROOT / HANS_DIR / 'blog' / 'index.html')
+        self.assertEqual(hans_file_for('/exam'), ROOT / HANS_DIR / 'exam' / 'index.html')
+        self.assertEqual(hans_file_for('/exam/fitz-28'), ROOT / HANS_DIR / 'exam' / 'fitz-28.html')
 
     def test_mirror_excludes_private_and_unpublished_pages(self) -> None:
         routes = mirrored_routes()
@@ -22,7 +25,10 @@ class RouteTests(unittest.TestCase):
             self.assertNotIn(private, routes)
         for slug in unpublished_slugs():
             self.assertNotIn('/blog/' + slug, routes)
-        self.assertFalse(any(route.startswith(('/exam', '/en')) for route in routes))
+        self.assertFalse(any(route.startswith(('/en', '/ko', '/ja')) for route in routes))
+        # The whole board-exam section is mirrored (D-31).
+        for route in ('/exam', '/exam/practice', '/exam/fitz-28', '/exam/concepts'):
+            self.assertIn(route, routes)
         self.assertTrue(has_hans_mirror('/'))
 
     def test_every_source_has_a_generated_page(self) -> None:
@@ -121,7 +127,7 @@ class RuntimeRouteTests(unittest.TestCase):
             self.assertTrue(self.pattern.match(route), route)
 
     def test_unmirrored_sections_are_not_rewritten(self) -> None:
-        for route in ('/exam', '/exam/ch1', '/notes', '/dashboard', '/admin', '/en', '/en/blog/acne-overview', '/404'):
+        for route in ('/exam/exam-data.json', '/notes', '/dashboard', '/admin', '/en', '/en/blog/acne-overview', '/404'):
             self.assertIsNone(self.pattern.match(route), route)
 
 
@@ -138,6 +144,32 @@ class CitationScriptOnlyTests(unittest.TestCase):
         self.assertEqual(out, '<p>F1</p><ol data-hans-script class="references"><li>S1<ol><li>S2</li></ol></li></ol><p>F2</p>'
                               '<script type="application/ld+json">{"@graph":[{"@type":"ScholarlyArticle","name":"S1"},'
                               '{"@type":"MedicalCondition","name":"F2"}]}</script>')
+
+
+    def test_exam_sources_are_cited_titles_and_row_filters_hold_both_scripts(self) -> None:
+        conv = gen.Collector()
+        src = '<ul class="ex-sources"><li>乾癬</li></ul><ul><li>乾癬</li></ul><table><tr data-s="psoriasis 乾癬"></tr></table>'
+        gen.convert_document(src, conv)
+        self.assertEqual(conv.pending, {'full': {'乾癬', 'psoriasis 乾癬'}, 'script': {'乾癬'}})
+        conv.table = {'full': {'乾癬': 'F', 'psoriasis 乾癬': 'psoriasis 银屑病'}, 'script': {'乾癬': 'S'}}
+        self.assertEqual(gen.convert_document(src, conv),
+                         '<ul data-hans-script class="ex-sources"><li>S</li></ul><ul><li>F</li></ul>'
+                         '<table><tr data-s="psoriasis 乾癬 psoriasis 银屑病"></tr></table>')
+
+
+class ExamMirrorTests(unittest.TestCase):
+    def test_header_search_index_is_simplified(self) -> None:
+        source = json.loads((ROOT / 'exam' / 'nav-search.json').read_text(encoding='utf-8'))
+        mirror = json.loads((ROOT / HANS_DIR / 'exam' / 'nav-search.json').read_text(encoding='utf-8'))
+        self.assertEqual([row[0] for row in mirror], [row[0] for row in source])
+        text = json.dumps(mirror, ensure_ascii=False)
+        self.assertIn('银屑病', text)
+        self.assertNotIn('乾癬', text)
+
+    def test_search_labels_match_the_converted_hub(self) -> None:
+        script = (ROOT / 'blog' / 'blog-search.js').read_text(encoding='utf-8')
+        hub = re.search(r"hans: \{ base: '/zh-hans/exam', hub: '([^']+)'", script).group(1)
+        self.assertIn(hub, (ROOT / HANS_DIR / 'exam' / 'index.html').read_text(encoding='utf-8'))
 
 
 class SharedEntityTests(unittest.TestCase):
@@ -158,7 +190,7 @@ class SharedEntityTests(unittest.TestCase):
 
 class ClientNoticeTests(unittest.TestCase):
     def test_client_view_notice_matches_generated_notice(self):
-        # The exam section's Simplified view inserts the same notice (D-24).
+        # The in-place Simplified view of a page without a mirror inserts the same notice (D-24).
         text = re.search(r'">([^<]+)<a id="dn-hans-notice-hant"', gen.NOTICE).group(1)
         source = (ROOT / 'blog' / 'blog-lang.js').read_text(encoding='utf-8')
         self.assertIn("var HANS_NOTICE = '" + text + "';", source)

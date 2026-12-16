@@ -19,7 +19,7 @@ function serve(context, root) {
     if ((url.origin !== ORIGIN && url.origin !== LOCAL) || request.method() !== 'GET') return route.abort();
     let name = decodeURIComponent(url.pathname).slice(1);
     if (!name) name = 'index.html';
-    else if (['zh-hans', 'blog', 'zh-hans/blog', 'exam', 'en', 'en/blog', 'en/exam', 'ko', 'ko/blog', 'ko/exam'].includes(name)) name += '/index.html';
+    else if (['zh-hans', 'blog', 'zh-hans/blog', 'zh-hans/exam', 'exam', 'en', 'en/blog', 'en/exam', 'ko', 'ko/blog', 'ko/exam'].includes(name)) name += '/index.html';
     else if (!path.extname(name)) name += '.html';
     if (name.includes('\\') || name.split('/').some(part => part.startsWith('.')) ||
         !/^(?:zh-hans\/|blog\/|exam\/|en\/|ko\/|assets\/|data\/|(?:index|support|about|glossary)\.html$)/.test(name) ||
@@ -122,66 +122,60 @@ module.exports = async function checkHansChoice(browser) {
     rows.push('menu back to zh');
   });
 
-  // 5. The exam section has no mirror: a 简体 choice converts it in place.
+  // 5. The exam section is mirrored too (D-31): a stored 简体 choice opens the
+  //    mirror, whose text is Simplified in the HTML.
   await withContext(browser, {}, seedChoice('hans'), async page => {
     await page.goto(ORIGIN + '/exam', { waitUntil: 'load' });
-    assert.equal(new URL(page.url()).pathname, '/exam');
-    await page.waitForFunction(() => document.documentElement.lang === 'zh-Hans' && !!window.DNHans);
+    await page.waitForURL(u => u.pathname === '/zh-hans/exam');
     const title = await page.title();
     assert.ok(/皮肤科/.test(title) && !/皮膚/.test(title), 'exam title is converted: ' + title);
     await langReady(page);
     assert.equal(await page.locator('#langToggle').inputValue(), 'hans');
-    // The exam search finds a chapter by the Simplified name the view shows.
+    // The exam search finds a chapter by the Simplified name the page shows,
+    // and its links stay on the mirror.
     await page.locator('#ex-search-input').fill('银屑病');
     await page.waitForFunction(() => /银屑病/.test(document.getElementById('ex-search-results').textContent));
-    // Every Simplified page names its source (D-24), the client view too.
+    const links = await page.locator('#ex-search-results a[href]').evaluateAll(as => as.map(a => a.getAttribute('href')));
+    assert.ok(links.length && links.every(h => h.startsWith('/zh-hans/exam/')), links.join(' '));
     const notice = page.locator('#dn-hans-notice');
     assert.equal(await notice.count(), 1);
     assert.ok((await notice.textContent()).startsWith('本页由繁体中文版自动转换'));
-    assert.equal(await page.locator('#dn-hans-notice-hant').textContent(), '閱讀繁體中文原文');
-    rows.push('exam client view');
+    rows.push('exam mirror');
   });
-  // The notice's link on an exam chapter section reopens it in zh-Hant there.
-  await withContext(browser, {}, seedChoice('hans'), async page => {
-    await page.goto(ORIGIN + '/exam/fitz-15#bm-structure', { waitUntil: 'load' });
-    await page.waitForFunction(() => document.documentElement.lang === 'zh-Hans' && window.DN && window.DN.langReady === true);
-    await page.locator('#dn-hans-notice-hant').waitFor();
-    await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.locator('#dn-hans-notice-hant').click()]);
+  // The notice's link on an exam chapter section opens it in zh-Hant there.
+  await withContext(browser, {}, null, async page => {
+    await page.goto(ORIGIN + '/zh-hans/exam/fitz-15#bm-structure', { waitUntil: 'load' });
     await langReady(page);
-    assert.notEqual(await page.locator('html').getAttribute('lang'), 'zh-Hans');
-    const url = new URL(page.url());
-    assert.equal(url.pathname + url.hash, '/exam/fitz-15#bm-structure');
-    assert.equal(await page.locator('#dn-hans-notice').count(), 0);
+    await page.locator('#dn-hans-notice-hant').click();
+    await page.waitForURL(u => u.pathname === '/exam/fitz-15');
+    assert.equal(new URL(page.url()).hash, '#bm-structure');
     assert.equal(await page.evaluate(() => localStorage.getItem('dn_lang_choice')), 'zh');
     rows.push('exam notice link keeps the section');
   });
-  // A modified click on that link opens the original in a new tab and leaves
-  // this tab's Simplified view alone.
-  await withContext(browser, {}, seedChoice('hans'), async page => {
-    await page.goto(ORIGIN + '/exam/fitz-15#bm-structure', { waitUntil: 'load' });
-    await page.waitForFunction(() => document.documentElement.lang === 'zh-Hans' && window.DN && window.DN.langReady === true);
-    // The reader moves to another section first; the new tab follows.
-    await page.evaluate(() => { location.hash = '#bmz-targets'; });
-    const [popup] = await Promise.all([
-      page.context().waitForEvent('page'),
-      page.locator('#dn-hans-notice-hant').click({ modifiers: [process.platform === 'darwin' ? 'Meta' : 'Control'] }),
-    ]);
-    // The new page starts as about:blank; wait for its navigation.
-    await popup.waitForURL(u => u.pathname === '/exam/fitz-15');
-    const url = new URL(popup.url());
-    assert.equal(url.pathname + url.hash, '/exam/fitz-15#bmz-targets');
-    await page.waitForTimeout(300);
-    assert.equal(new URL(page.url()).pathname, '/exam/fitz-15');
-    assert.equal(await page.locator('html').getAttribute('lang'), 'zh-Hans');
-    assert.equal(await page.locator('#dn-hans-notice').count(), 1);
-    rows.push('modified click on the exam notice opens a new tab');
-  });
   // The concept index matches the converted names, also for a query in the URL
-  // that ran before the converter arrived.
-  await withContext(browser, {}, seedChoice('hans'), async page => {
-    await page.goto(ORIGIN + '/exam/concepts?kw=' + encodeURIComponent('银屑病'), { waitUntil: 'load' });
+  // that ran before the converter arrived; an old #c-… link stays on the mirror.
+  await withContext(browser, {}, null, async page => {
+    await page.goto(ORIGIN + '/zh-hans/exam/concepts?kw=' + encodeURIComponent('银屑病'), { waitUntil: 'load' });
     await page.waitForFunction(() => document.querySelectorAll('#cx-results li').length > 0, null, { timeout: 15000 });
+    const href = await page.locator('#cx-results a[href]').first().getAttribute('href');
+    assert.ok(href.startsWith('/zh-hans/exam/concepts-p'), href);
+    await page.goto('about:blank');
+    await page.goto(ORIGIN + '/zh-hans/exam/concepts' + href.slice(href.indexOf('#')), { waitUntil: 'load' });
+    await page.waitForURL(u => u.pathname === href.slice(0, href.indexOf('#')));
     rows.push('exam concept search in Simplified');
+  });
+  // Header search on the mirror reads the Simplified exam index, and what the
+  // exam script renders is Simplified once the converter runs.
+  await withContext(browser, {}, null, async page => {
+    await page.route(/\/pagefind\//, route => route.abort());
+    await page.goto(ORIGIN + '/zh-hans/exam/fitz-28', { waitUntil: 'load' });
+    await langReady(page);
+    await page.evaluate(() => { window.DN.initCmdK(); window.DN.openSearch(); });
+    await page.waitForFunction(() => typeof window.DN.searchRender === 'function');
+    await page.locator('#dn-cmdk-input').fill('银屑病');
+    await page.waitForFunction(() => [...document.querySelectorAll('#dn-cmdk-results a[href]')]
+      .some(a => a.getAttribute('href').startsWith('/zh-hans/exam/fitz-')));
+    rows.push('exam mirror header search');
   });
 
   // 6. Mirror pages: the generated text is never converted again, and text a
@@ -483,15 +477,13 @@ module.exports = async function checkHansChoice(browser) {
     rows.push('local blog index paths');
   });
 
-  // 12. The exam section has an English mirror but no zh-Hans one: 简体 on
-  //     /en/exam opens the zh-Hant exam page in the Simplified view, and the
-  //     first-visit suggestion offers each existing page.
+  // 12. 简体 on /en/exam opens the Simplified exam page, from the menu and from
+  //     the first-visit suggestion.
   await withContext(browser, {}, null, async page => {
     await page.goto(ORIGIN + '/en/exam', { waitUntil: 'load' });
     await langReady(page);
     await page.locator('#langToggle').selectOption('hans');
-    await page.waitForURL(u => u.pathname === '/exam');
-    await page.waitForFunction(() => document.documentElement.lang === 'zh-Hans' && !!window.DNHans);
+    await page.waitForURL(u => u.pathname === '/zh-hans/exam');
     rows.push('exam 简体 from English');
   });
   await withContext(browser, { locale: 'zh-CN' }, null, async page => {
@@ -501,8 +493,7 @@ module.exports = async function checkHansChoice(browser) {
     const bar = page.locator('#dn-lang-suggest');
     await bar.waitFor({ state: 'visible' });
     await bar.locator('button').first().click();
-    await page.waitForURL(u => u.pathname === '/exam');
-    await page.waitForFunction(() => document.documentElement.lang === 'zh-Hans' && !!window.DNHans);
+    await page.waitForURL(u => u.pathname === '/zh-hans/exam');
     rows.push('exam suggestion 简体 from English');
   });
   await withContext(browser, { locale: 'en-US' }, null, async page => {

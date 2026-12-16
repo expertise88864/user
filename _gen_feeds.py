@@ -386,6 +386,11 @@ def build_sitemap() -> str:
         lastmod = _parse_date_safe(lastmod_src, a.get('slug', '')).strftime('%Y-%m-%d')
         emit_url(out, hans, lastmod, 'monthly', '0.7', alternates_for(zh, en_route_for(zh)))
 
+    for exam_file in exam_pages():
+        route = '/exam' if exam_file.name == 'index.html' else f'/exam/{exam_file.stem}'
+        emit_url(out, hans_route_for(route), exam_dates[route], 'monthly', '0.5' if route == '/exam' else '0.3',
+                 alternates_for(route, en_route_for(route)))
+
     # English URLs (DECISIONS D-26): same lastmod as the zh page they are
     # generated from, one step lower priority, same alternate set.
     for p in STATIC_PAGES:

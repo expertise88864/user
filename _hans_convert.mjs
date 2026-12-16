@@ -7,7 +7,7 @@
 //
 // Uses the lockfile-pinned opencc-js package and data/zh-hans/terms.json via
 // the same core the browser bundle uses (_hans_core.mjs), so the
-// static mirror and the client-side exam view convert identically.
+// static mirror and the browser runtime convert identically.
 import {readFile, writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';

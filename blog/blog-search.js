@@ -21,14 +21,16 @@
     '핵심 정리': 1, '기출문제': 1, '이 챕터의 출제 포인트': 1, '사진 및 추가 자료': 1, '이 챕터 목차': 1 };
   // The exam notes of each site language: its exam pages, the two hub pages listed
   // with the chapters, and the label of the exam group of results.
+  // /zh-hans pages search the Simplified index (_gen_hans_pages.py, D-31).
   var EXAM_LANG = {
     zh: { base: '/exam', hub: '皮膚科專科醫師考試重點整理', concepts: '考點總覽', label: '考試重點' },
+    hans: { base: '/zh-hans/exam', hub: '皮肤科专科医师考试重点整理', concepts: '考点总览', label: '考试重点' },
     en: { base: '/en/exam', hub: 'Taiwan Dermatology Board Exam Review', concepts: 'Key Concepts Overview', label: 'Board exam notes' },
     ko: { base: '/ko/exam', hub: '대만 피부과 전문의 시험 핵심 정리', concepts: '출제 포인트 총정리', label: '전문의 시험 노트' }
   };
   // The page's language: /ko pages are Korean (D-28), /en pages English.
   function pageLang(S) { return S.lang || (DN.detectLang ? DN.detectLang() : (S.isEn ? 'en' : 'zh')); }
-  function examLang(S) { return EXAM_LANG[pageLang(S)] || EXAM_LANG.zh; }
+  function examLang(S) { return (DN.isHansMirror && DN.isHansMirror() && EXAM_LANG.hans) || EXAM_LANG[pageLang(S)] || EXAM_LANG.zh; }
   var EXAM = null;
   var examLoading = null;
   var lastSearch = null;
@@ -60,14 +62,15 @@
   }
 
   // A published Korean site page (/ko/blog/x) is the same result as the
-  // catalog's /blog/x, which ko-runtime.js shows as /ko/blog/x (D-29).
+  // catalog's /blog/x, which ko-runtime.js shows as /ko/blog/x (D-29); so is
+  // a Simplified page, whose links blog-lang.js rewrites.
   function pageKey(url) {
-    return cleanUrl(url).split('#')[0].replace(/^\/ko(?=\/(?!exam(?:\/|$))|$)/, '') || '/';
+    return cleanUrl(url).split('#')[0].replace(/^\/(?:ko|zh-hans)(?=\/(?!exam(?:\/|$))|$)/, '') || '/';
   }
 
-  // /exam, /en/exam (and later /ko/exam, /ja/exam).
+  // /exam and the same section in another language (/en/exam, /zh-hans/exam).
   function kindOf(url) {
-    return /^\/(?:[a-z]{2}\/)?exam(?:\/|$)/.test(url) ? 'exam' : 'article';
+    return /^\/(?:[a-z]{2}\/|zh-hans\/)?exam(?:\/|$)/.test(url) ? 'exam' : 'article';
   }
 
   // Escaped text with every query word wrapped in <mark> (case-insensitive).

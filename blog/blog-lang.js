@@ -40,21 +40,22 @@
       var path = url.pathname;
       if (DN.isLocalStaticHost && DN.isLocalStaticHost() && path !== '/' && !/\.html$/.test(path)) {
         // Directory indexes (/zh-hans, /en/blog, /blog ...) are index.html files.
-        path = /^(?:\/(?:zh-hans|en|ko))?(?:\/blog)?$|^(?:\/(?:en|ko))?\/exam$/.test(path) ? path + '/index.html' : path + '.html';
+        path = /^(?:\/(?:zh-hans|en|ko))?(?:\/blog|\/exam)?$/.test(path) ? path + '/index.html' : path + '.html';
       }
       return path;
     } catch (e) { return null; }
   };
   // zh-Hant routes that have a zh-Hans mirror (_hans_routes.py): the public
-  // root pages, /blog and /blog/<slug> except unpublished articles.
+  // root pages, /blog and /blog/<slug> except unpublished articles, and the
+  // board-exam section.
   DN.hansPathFor = function (path) {
     var clean = String(path || '').replace(/\.html$/, '').replace(/\/index$/, '') || '/';
-    if (!/^\/(?:(?:about|glossary|privacy|support|tools)|blog(?:\/[a-z0-9-]+)?)?$/.test(clean)) return null;
+    if (!/^\/(?:(?:about|glossary|privacy|support|tools)|(?:blog|exam)(?:\/[a-z0-9-]+)?)?$/.test(clean)) return null;
     var slug = clean.indexOf('/blog/') === 0 ? clean.slice(6) : '';
     if (slug && (DN.ARTICLES || []).some(function (a) { return a.slug === slug && a.unpublished; })) return null;
     var html = /\.html$/.test(path) ? '.html' : '';
     if (clean === '/') return DN.HANS_PREFIX + (html ? '/index.html' : '');
-    if (clean === '/blog' && html) return DN.HANS_PREFIX + '/blog/index.html';
+    if ((clean === '/blog' || clean === '/exam') && html) return DN.HANS_PREFIX + clean + '/index.html';
     return DN.HANS_PREFIX + clean + html;
   };
   // A same-site href ("/path?query#hash") on the mirror, or the href itself.
@@ -173,7 +174,12 @@
     var idle = window.requestIdleCallback || function (cb) { return setTimeout(cb, 200); };
     // The mirror's own HTML is converted already; loading the converter
     // converts only what page scripts render (DN.loadHans -> watch()).
-    idle(function () { DN.loadHans().catch(function () {}); });
+    idle(function () {
+      DN.loadHans().then(function () {
+        // Page scripts that searched before the converter arrived search again.
+        window.dispatchEvent(new Event('dn-hans-ready'));
+      }, function () {});
+    });
   };
 
   // First-visit language suggestion (DECISIONS D-24). Never redirects: it
@@ -199,10 +205,9 @@
     var current = DN.detectLang() !== 'zh' ? DN.detectLang() : (DN.isHans() ? 'hans' : 'zh');
     var want = DN.preferredLangFromBrowser();
     if (!want || want === current) return;
-    // Offered whenever the page in the preferred language exists. The exam
-    // section has no zh-Hans mirror: its Simplified view is the zh-Hant page
-    // converted in place, and /en/exam mirrors every exam page.
-    var target = null, client = false, exam = isExam();
+    // Offered whenever the page in the preferred language exists; /en/exam
+    // mirrors every exam page.
+    var target = null, exam = isExam();
     if (want === 'ko') {
       // Korean (D-28) only where this page declares an indexable Korean version.
       target = DN.alternatePath('ko');
@@ -212,14 +217,13 @@
         : (want === 'hans' ? DN.alternatePath('zh-Hans') : null) || zhPath();
     } else if (want === 'hans') {
       target = DN.alternatePath('zh-Hans');
-      if (!target && exam) { if (current === 'zh') client = true; else target = zhPath(); }
     } else if (want === 'zh') {
       target = DN.alternatePath('zh-Hant') || (exam && current === 'en' ? zhPath() : null);
     } else if (DN.isHansMirror() || DN.alternatePath('zh-Hans') || exam) {
       // The /en mirror covers the same pages as the zh-Hans mirror.
       target = enPath();
     }
-    if (!target && !client) return;
+    if (!target) return;
     var copy = {
       hans: ['检测到您的浏览器使用简体中文。', '切换到简体中文'],
       zh: ['偵測到您的瀏覽器使用繁體中文。', '切換到繁體中文'],
@@ -262,7 +266,7 @@
         DN.setLangChoice(want);
         DN.setLang(want);
         bar.remove();
-        if (client) DN.startHansClient(); else location.href = target + location.search + hashFor(want);
+        location.href = target + location.search + hashFor(want);
       });
       stay.addEventListener('click', function () { DN.setLangChoice(current); bar.remove(); });
       close.addEventListener('click', function () {

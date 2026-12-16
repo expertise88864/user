@@ -31,6 +31,7 @@ FIXED = {
     ".well-known/ai.txt": 4, "ai/summary.json": 4, "ai/faq.json": 4, "ai/service.json": 4,
     "robots.txt": 5, "admin/exam-preview.css": 0,
     "assets/hans/hans.bundle.js": 8, "assets/hans/hans.LICENSE.txt": 8,
+    "zh-hans/exam/nav-search.json": 7,
     "assets/ko/ko-runtime.js": 9,
 }
 # (name, generator and its tracked sources)

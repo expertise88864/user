@@ -14,7 +14,7 @@ ENGLISH_ROOTS = (('en',), ('en', 'blog'), ('en', 'exam'))
 # included whenever the English mirror is.
 KOREAN_ROOTS = (('ko',), ('ko', 'blog'), ('ko', 'exam'))
 # Generated zh-Hans mirror (DECISIONS D-24, _gen_hans_pages.py).
-HANS_ROOTS = (('zh-hans',), ('zh-hans', 'blog'))
+HANS_ROOTS = (('zh-hans',), ('zh-hans', 'blog'), ('zh-hans', 'exam'))
 
 
 def _linked(path: Path) -> bool:

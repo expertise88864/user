@@ -211,15 +211,15 @@ REGEN_STEPS: list[list[str]] = [
     # (article/EN-mirror counts, corpus entry count, corpus KB) from on-disk
     # truth. Runs after _gen_llms_full.py so the size/entries are current.
     [PY, "_normalize_llms_counts.py"],
-    # zh-Hans mirror (DECISIONS D-24) from the finished zh-Hant pages, so it
-    # inherits every normalization above; before search, Pagefind, minify, CSP.
-    [PY, "_gen_hans_pages.py"],
     # Korean site pages (D-29): published pages of data/ko/site/pages.json.
     [PY, "_gen_ko_pages.py"],
     # Board-exam section, final pass: exam/** copies the notes.html shell, so
     # it must run after every step above that edits notes.html (e.g. the
     # ASSET_VERSION ?v= rewrite) or a version bump needs two builds to settle.
     [PY, "_gen_exam.py"],
+    # zh-Hans mirror (DECISIONS D-24) from the finished zh-Hant pages, exam/**
+    # included (D-31), so it inherits every step above; before search, Pagefind, minify, CSP.
+    [PY, "_gen_hans_pages.py"],
 ]
 
 BUILD_GENERATED_STEPS: list[list[str]] = [

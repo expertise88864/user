@@ -2,8 +2,8 @@
 // Bundled by _build_hans.mjs into assets/hans/hans.bundle.js (window.DNHans).
 //
 // Two uses, both started by blog-shared.js:
-//   * /exam/** has no zh-Hans mirror; a reader who chose 简体 sees the exam
-//     pages converted in place. Not indexed: the URL and the served HTML stay
+//   * a page without a zh-Hans mirror: a reader who chose 简体 sees it
+//     converted in place. Not indexed: the URL and the served HTML stay
 //     zh-Hant.
 //   * /zh-hans/** pages are converted at build time, but strings that page
 //     scripts render later (search results, calculators, menus) come from
@@ -14,10 +14,11 @@ import {ConverterFactory} from 'opencc-js/core';
 import fromTw from 'opencc-js/from/tw';
 import toCn from 'opencc-js/to/cn';
 import table from './data/zh-hans/terms.json';
-import {makeConverter, WATCH_ATTRS as ATTRS} from './_hans_core.mjs';
+import {makeConverter, makeScriptConverter, WATCH_ATTRS as ATTRS} from './_hans_core.mjs';
 
 const OpenCC = {ConverterFactory, Locale: {from: {tw: fromTw}, to: {cn: toCn}}};
 const convert = makeConverter(OpenCC, table.terms);
+const convertScript = makeScriptConverter(OpenCC);
 const CJK = /[\u3400-\u9fff\uf900-\ufaff]/;
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'TEXTAREA', 'CODE', 'PRE', 'KBD', 'SAMP']);
 
@@ -26,13 +27,16 @@ function skipped(el) {
     if (SKIP_TAGS.has(node.tagName) || node.isContentEditable) return true;
     if (node.getAttribute('translate') === 'no') return true;
     // Cited titles: the generator already converted them script-only (D-24).
-    if (node.hasAttribute('data-hans-script')) return true;
+    // A list a page script renders says 'late': converted here, script only.
+    if (node.hasAttribute('data-hans-script') && node.getAttribute('data-hans-script') !== 'late') return true;
     // Text marked as Traditional on purpose (e.g. the "read the original" link).
     const lang = node !== document.documentElement && node.getAttribute('lang');
     if (lang && /^zh-(?:Hant|TW|HK|MO)/i.test(lang)) return true;
   }
   return false;
 }
+
+const converterFor = (el) => (el && el.closest('[data-hans-script="late"]') ? convertScript : convert);
 
 // Nodes whose text and attributes are already Simplified: the static nodes of
 // a zh-Hans mirror page (recorded by assets/hans/hans-watch.js before any page
@@ -59,7 +63,7 @@ function convertText(node, changed) {
   done.add(node);
   const value = node.nodeValue;
   if (!value || !CJK.test(value) || skipped(node.parentElement)) return;
-  const next = convert(value);
+  const next = converterFor(node.parentElement)(value);
   if (next !== value) node.nodeValue = next;
 }
 
@@ -72,7 +76,7 @@ function convertAttr(el, name) {
   }
   const value = el.getAttribute(name);
   if (value && CJK.test(value)) {
-    const next = convert(value);
+    const next = converterFor(el)(value);
     if (next !== value) el.setAttribute(name, next);
   }
 }

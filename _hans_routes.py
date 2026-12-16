@@ -2,15 +2,16 @@
 # -*- coding: utf-8 -*-
 """Shared route rules for the generated zh-Hans mirror (DECISIONS D-24).
 
-The mirror covers the same pages as the /en mirror: the public root pages and
-every blog/*.html page. The board-exam section (/exam/**) is not mirrored; it
-gets a client-side Simplified view instead (assets/hans/hans.bundle.js).
+The mirror covers the same pages as the /en mirror: the public root pages,
+every blog/*.html page and, since 2026-12-16 (D-31), the board-exam section.
 
 zh route            zh-Hans route          output file
 /                   /zh-hans               zh-hans/index.html
 /about              /zh-hans/about         zh-hans/about.html
 /blog               /zh-hans/blog          zh-hans/blog/index.html
 /blog/<slug>        /zh-hans/blog/<slug>   zh-hans/blog/<slug>.html
+/exam               /zh-hans/exam          zh-hans/exam/index.html
+/exam/<page>        /zh-hans/exam/<page>   zh-hans/exam/<page>.html
 """
 
 from __future__ import annotations
@@ -37,6 +38,7 @@ def source_files(root: Path = ROOT) -> list[Path]:
     files = [p for p in sorted(root.glob('*.html')) if p.name not in SKIP_ROOT]
     hidden = unpublished_slugs(root)
     files += [p for p in sorted((root / 'blog').glob('*.html')) if p.stem not in hidden]
+    files += sorted((root / 'exam').glob('*.html'))
     return files
 
 
@@ -56,8 +58,8 @@ def hans_route_for(zh_route: str) -> str:
 def hans_file_for(zh_route: str, root: Path = ROOT) -> Path:
     if zh_route == '/':
         return root / HANS_DIR / 'index.html'
-    if zh_route == '/blog':
-        return root / HANS_DIR / 'blog' / 'index.html'
+    if zh_route in ('/blog', '/exam'):
+        return root / HANS_DIR / zh_route[1:] / 'index.html'
     return root / HANS_DIR / (zh_route.strip('/') + '.html')
 
 

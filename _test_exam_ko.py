@@ -118,16 +118,24 @@ class ChromeTest(unittest.TestCase):
 
 class HreflangTest(unittest.TestCase):
     def test_cluster_without_korean_is_unchanged(self):
-        en = hreflang_cluster("/exam/year-101", "/en/exam/year-101")
-        self.assertEqual(en, hreflang_cluster("/exam/year-101", "/en/exam/year-101", ko_canonical_path=None))
+        en = hreflang_cluster("/exam/year-999", "/en/exam/year-999")
+        self.assertEqual(en, hreflang_cluster("/exam/year-999", "/en/exam/year-999", ko_canonical_path=None))
         self.assertNotIn('hreflang="ko"', en)
         self.assertEqual([m[0] for m in HREFLANG.findall(en)], ["x-default", "zh-Hant", "zh-Hant-TW", "en"])
 
+    def test_exam_pages_list_their_simplified_mirror(self):
+        # D-31: /zh-hans/exam mirrors every exam page (year-999 above does not exist, so it has none).
+        out = hreflang_cluster("/exam/year-101", "/en/exam/year-101", ko_canonical_path="/ko/exam/year-101")
+        self.assertEqual([m[0] for m in HREFLANG.findall(out)],
+                         ["x-default", "zh-Hant", "zh-Hant-TW", "en", "ko", "zh-Hans"])
+        self.assertIn(f'href="{DOMAIN}/zh-hans/exam/year-101"', out)
+        self.assertEqual(out.count("dn-lang-pref"), 1)
+
     def test_korean_link_follows_the_english_one(self):
-        ko = hreflang_cluster("/exam/year-101", "/en/exam/year-101", ko_canonical_path="/ko/exam/year-101")
-        en = hreflang_cluster("/exam/year-101", "/en/exam/year-101")
-        line = f'<link rel="alternate" hreflang="ko" href="{DOMAIN}/ko/exam/year-101" />'
-        en_line = f'<link rel="alternate" hreflang="en" href="{DOMAIN}/en/exam/year-101" />'
+        ko = hreflang_cluster("/exam/year-999", "/en/exam/year-999", ko_canonical_path="/ko/exam/year-999")
+        en = hreflang_cluster("/exam/year-999", "/en/exam/year-999")
+        line = f'<link rel="alternate" hreflang="ko" href="{DOMAIN}/ko/exam/year-999" />'
+        en_line = f'<link rel="alternate" hreflang="en" href="{DOMAIN}/en/exam/year-999" />'
         # A cluster with a Korean version also carries the remembered-choice redirect
         # (D-28: Korean is an automatic target like zh-Hans).
         from _gen_en_pages import LANG_PREF_SCRIPT

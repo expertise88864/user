@@ -23,6 +23,10 @@ Strings that executable scripts render at runtime are converted in the
 browser by assets/hans/hans.bundle.js (blog-shared.js loads it on zh-Hans
 pages).
 
+The board-exam section (D-31) is mirrored like every other page, from the
+finished exam/*.html, so this runs after _gen_exam.py; its header-search index
+is zh-hans/exam/nav-search.json.
+
     python _gen_hans_pages.py          # write zh-hans/**
     python _gen_hans_pages.py --check  # exit 1 if zh-hans/** is stale
 """
@@ -56,6 +60,7 @@ ATTR_RE = re.compile(r'''([^\s=/>"']+)(\s*=\s*)("([^"]*)"|'([^']*)')''')
 JSON_STRING_RE = re.compile(r'"((?:[^"\\]|\\.)*)"')
 CONVERT_ATTRS = {'alt', 'title', 'aria-label', 'aria-description', 'aria-roledescription',
                  'placeholder', 'label', 'content', 'data-zh'}
+SEARCH_ATTR = 'data-s'  # exam tables (exam.js row filter)
 # Site-wide entity identifiers stay shared between language versions.
 GLOBAL_ENTITY_FRAGMENTS = ('#physician', '#person', '#organization', '#website', '#logo')
 FONT_SWAPS = (
@@ -91,8 +96,8 @@ class Collector:
     """First pass records every string to convert; second pass applies.
 
     mode 'full' applies the approved term table; mode 'script' converts
-    characters only. Titles of cited documents (the visible reference list and
-    ScholarlyArticle JSON-LD) are proper names, so they use 'script'
+    characters only. Titles of cited documents (the visible reference list, the
+    sources on exam pages and ScholarlyArticle JSON-LD) are proper names, so they use 'script'
     (physician decision 2026-12-07, D-24).
     """
 
@@ -115,12 +120,15 @@ def convert_attrs(tag: str, conv: Collector, mode: str = 'full') -> str:
 
     def patch(m: re.Match[str]) -> str:
         name = m.group(1).lower()
-        if not (name in CONVERT_ATTRS or name.startswith('data-zh-')):
+        if not (name in CONVERT_ATTRS or name == SEARCH_ATTR or name.startswith('data-zh-')):
             return m.group(0)
         value = m.group(4) if m.group(4) is not None else m.group(5)
         if not CJK_RE.search(value) or is_url_like(value):
             return m.group(0)
         quote = '"' if m.group(4) is not None else "'"
+        if name == SEARCH_ATTR:
+            # Text a table filter matches, not shown: found by either script.
+            return m.group(1) + m.group(2) + quote + value + ' ' + conv(value, mode) + quote
         return m.group(1) + m.group(2) + quote + conv(value, mode) + quote
 
     return ATTR_RE.sub(patch, tag)
@@ -198,7 +206,8 @@ def convert_jsonld(body: str, conv: Collector) -> str:
     return JSON_STRING_RE.sub(patch, body)
 
 
-REFERENCES_OPEN_RE = re.compile(r'<ol\b[^>]*\bclass\s*=\s*["\'][^"\']*\breferences\b', re.I)
+# <ol class="references"> of articles; <ul class="ex-sources"> of exam pages.
+REFERENCES_OPEN_RE = re.compile(r'<(?:ol|ul)\b[^>]*\bclass\s*=\s*["\'][^"\']*\b(?:references|ex-sources)\b', re.I)
 
 
 def swap_fonts(text: str) -> str:
@@ -210,16 +219,16 @@ def swap_fonts(text: str) -> str:
 def convert_document(src: str, conv: Collector) -> str:
     out: list[str] = []
     pos = 0
-    refs_depth = 0  # >0 while inside <ol class="references"> (cited titles)
+    refs_depth = 0  # >0 while inside a list of cited titles
     for m in TOKEN_RE.finditer(src):
         mode = 'script' if refs_depth else 'full'
         if m.start() > pos:
             out.append(conv(src[pos:m.start()], mode))
         token = m.group(0)
         low = token[:8].lower()
-        if refs_depth and low.startswith('<ol'):
+        if refs_depth and low.startswith(('<ol', '<ul')):
             refs_depth += 1
-        elif refs_depth and low.startswith('</ol'):
+        elif refs_depth and low.startswith(('</ol', '</ul')):
             refs_depth -= 1
         elif REFERENCES_OPEN_RE.match(token):
             refs_depth = 1
@@ -335,6 +344,9 @@ def add_lang_script(s: str) -> str:
     return s
 
 
+MAIN_RE = re.compile(r'<main id="main-content"[^>]*>')
+
+
 def finish_page(src: str, zh_route: str) -> str:
     hans_route = hans_route_for(zh_route)
     hans_url = DOMAIN + hans_route
@@ -360,8 +372,9 @@ def finish_page(src: str, zh_route: str) -> str:
     s = add_watch_script(s)
     s = add_lang_script(s)
     notice = NOTICE.replace('{zh}', html_lib.escape(zh_route, quote=True))
-    if '<main id="main-content">' in s:
-        s = s.replace('<main id="main-content">', '<main id="main-content">' + notice, 1)
+    main = MAIN_RE.search(s)
+    if main:
+        s = s[:main.end()] + notice + s[main.end():]
     else:
         s = re.sub(r'(<body\b[^>]*>)', lambda m: m.group(1) + notice, s, count=1)
     return s
@@ -384,15 +397,32 @@ def run_converter(strings: dict[str, list[str]]) -> dict[str, dict[str, str]]:
     return table
 
 
+NAV_SEARCH = 'exam/nav-search.json'
+
+
+def convert_json(node: object, conv: Collector) -> object:
+    if isinstance(node, str):
+        return conv(node)
+    if isinstance(node, list):
+        return [convert_json(item, conv) for item in node]
+    if isinstance(node, dict):
+        return {key: convert_json(value, conv) for key, value in node.items()}
+    return node
+
+
 def build() -> dict[Path, str]:
     pages = [(p, zh_route_for_file(p), p.read_text(encoding='utf-8')) for p in source_files()]
+    nav = json.loads((ROOT / NAV_SEARCH).read_text(encoding='utf-8'))
     conv = Collector()
     for _, _, src in pages:
         convert_document(src, conv)
+    convert_json(nav, conv)
     conv.table = run_converter({mode: sorted(texts) for mode, texts in conv.pending.items()})
     outputs: dict[Path, str] = {}
     for _, route, src in pages:
         outputs[hans_file_for(route)] = finish_page(convert_document(src, conv), route)
+    outputs[ROOT / HANS_DIR / NAV_SEARCH] = json.dumps(
+        convert_json(nav, conv), ensure_ascii=False, separators=(',', ':')) + '\n'
     return outputs
 
 
@@ -413,7 +443,7 @@ def main(argv: list[str]) -> int:
         if stale or orphans:
             print('Run: python _gen_hans_pages.py')
             return 1
-        print(f'zh-Hans mirror is current ({len(outputs)} pages)')
+        print(f'zh-Hans mirror is current ({len(outputs)} files)')
         return 0
     for p in stale:
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -421,7 +451,7 @@ def main(argv: list[str]) -> int:
             fh.write(outputs[p])
     for p in orphans:
         p.unlink()
-    print(f'zh-Hans mirror: {len(outputs)} pages, {len(stale)} written, {len(orphans)} removed')
+    print(f'zh-Hans mirror: {len(outputs)} files, {len(stale)} written, {len(orphans)} removed')
     return 0
 
 

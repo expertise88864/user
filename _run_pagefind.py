@@ -139,16 +139,17 @@ def indexable_glob(root: Path) -> str:
     unpublished = {item['slug'] for item in load_catalog(root) if item.get('unpublished')}
     paths = []
     for folder in (root, root / 'blog', root / 'en', root / 'en/blog', root / 'exam', root / 'en/exam',
-                   root / 'ko', root / 'ko/blog', root / 'ko/exam', root / 'zh-hans', root / 'zh-hans/blog'):
+                   root / 'ko', root / 'ko/blog', root / 'ko/exam', root / 'zh-hans', root / 'zh-hans/blog',
+                   root / 'zh-hans/exam'):
         for target in sorted(folder.glob('*.html')):
             relative = target.relative_to(root).as_posix()
             if target.is_symlink() or not target.resolve().is_relative_to(root.resolve()):
                 raise ValueError('Refuse indexing an HTML source outside the site root')
-            if not re.fullmatch(r'(?:en/|ko/|zh-hans/)?(?:blog/)?[a-z0-9-]+\.html|(?:en/|ko/)?exam/[a-z0-9-]+\.html', relative):
+            if not re.fullmatch(r'(?:en/|ko/|zh-hans/)?(?:blog/)?[a-z0-9-]+\.html|(?:en/|ko/|zh-hans/)?exam/[a-z0-9-]+\.html', relative):
                 raise ValueError('Unsupported public HTML path: ' + relative)
             if target.parent.name == 'blog' and target.stem in unpublished:
                 continue
-            # Exam notes (zh, English and Korean, D-28) are searchable. Year pages repeat every chapter's
+            # Exam notes (zh-Hant, zh-Hans, English and Korean) are searchable. Year pages repeat every chapter's
             # questions, and practice/review are interactive shells, so
             # indexing them would only duplicate or add empty hits.
             if target.parent.name == 'exam' and not EXAM_SEARCHABLE.fullmatch(target.stem):
