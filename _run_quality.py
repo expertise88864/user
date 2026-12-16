@@ -258,6 +258,8 @@ CHECK_STEPS: list[list[str]] = [
     [PY, "-m", "unittest", "_test_exam_en"],
     # Korean exam overlays (D-28): no Han left, Hangul present, numbers/terms/markup kept.
     [PY, "_exam_en.py", "--lang", "ko", "check"],
+    # Japanese exam overlays (D-30): Japanese forms only, kana present, numbers/terms/markup kept.
+    [PY, "_exam_en.py", "--lang", "ja", "check"],
     # Korean exam section (D-28): every T() string has Korean, ko/exam page contract, hreflang.
     [PY, "-m", "unittest", "_test_exam_ko"],
     # exam.js progress: per-chapter statistics vs. site-wide records, on the

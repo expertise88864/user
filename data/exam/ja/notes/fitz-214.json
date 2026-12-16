@@ -1,0 +1,124 @@
+{
+ "overview": {
+  "_src": "f29149062287",
+  "1": "1. Overview（概要）",
+  "4": "Liposuction は皮膚外科医が最も多く行う美容手術の 1 つである（one of the most commonly performed cosmetic procedures）。<span class=\"ex-ref\">p.3906</span>",
+  "6": "<strong>Tumescent technique of local anesthesia</strong> は liposuction における最も重要な革新の 1 つである。<span class=\"ex-ref\">p.3906</span>（原著文献：Klein JA, 1987 <span class=\"ex-ref\">p.3910</span>）",
+  "8": "tumescent local anesthesia を用いることで、大量の脂肪を安全かつ効果的に除去できる。特徴は unparalleled safety、rapid patient recovery、low postoperative morbidity である。<span class=\"ex-ref\">p.3906</span>",
+  "10": "診療所（office setting）で行うときわめて安全であり、皮膚外科医が行う場合は診療所が好ましい場（preferred venue）である。<span class=\"ex-ref\">p.3906</span>"
+ },
+ "patient-selection": {
+  "_src": "0e8cbc83f691",
+  "1": "2. Patient Selection（患者選択）",
+  "4": "Liposuction は <strong>body-contouring procedure</strong> であり、減量法とみなしてはならず、食事や運動の代わりにもならない。<span class=\"ex-ref\">p.3906</span>",
+  "6": "Ideal candidate（理想的な対象）：健康で理想体重に近く、不釣り合いで局所的、かつ食事や運動に反応しない（resistant to diet and exercise）脂肪蓄積がある人。<span class=\"ex-ref\">p.3906</span>",
+  "8": "避けるべき対象：治療目標が非現実的な人、および情緒面や心理面が不安定な人（例えば eating disorder や body dysmorphic disorder）。<span class=\"ex-ref\">p.3906</span>",
+  "10": "術前のカウンセリングには screening questionnaire を含め、リスク、目標、予想される結果、術後経過を話し合う。<span class=\"ex-ref\">p.3906</span>"
+ },
+ "preoperative-evaluation": {
+  "_src": "a45b206b6018",
+  "1": "3. Preoperative Evaluation（術前評価）",
+  "4": "詳細な病歴聴取により、手術に適さない可能性のある患者を選別できる。合併症のリスクがある患者では、術前に medical clearance を得る。<span class=\"ex-ref\">p.3906</span>",
+  "6": "すべての anticoagulant medications（vitamins や herbal supplements を含む）は術前 <strong class=\"ex-n\">2 weeks</strong> に中止する。<strong>medically-necessary anticoagulant therapy は tumescent liposuction の contraindication である</strong>。<span class=\"ex-ref\">p.3906</span>",
+  "8": "肝臓の <strong>cytochrome P450 3A4</strong> で代謝される薬剤を洗い出す：lidocaine の肝代謝を妨げて中毒を起こしうる。処方医が同意すれば、術前 <strong class=\"ex-n\">2 weeks</strong> に中止または漸減中止する。<span class=\"ex-ref\">p.3906</span>",
+  "10": "こうした薬剤を中断できない患者では、lidocaine の最大用量をより低く（<strong class=\"ex-n\">&lt;35 mg/kg</strong>）することがある（may）。<span class=\"ex-ref\">p.3906</span>",
+  "12": "年齢 <strong class=\"ex-n\">&gt;60 歳</strong>、または病歴や review of systems から必要な場合は、electrocardiogram を検討してもよい（may be considered）。<span class=\"ex-ref\">p.3906</span>",
+  "18": "Item（項目）",
+  "20": "Content（内容）",
+  "26": "Drug intake review（服薬の確認）",
+  "28": "すべての anticoagulant medications と、出血を増やしうる nonprescription supplements を中止（術前少なくとも <strong class=\"ex-n\">2 weeks</strong>）<br>lidocaine の代謝を妨げうる薬剤（cytochrome P450 3A4 で代謝されるもの）をすべて中止（術前少なくとも <strong class=\"ex-n\">2 weeks</strong>）",
+  "32": "Preoperative laboratory testing（術前検査）",
+  "34": "Complete blood count with differential and platelet count<br>Prothrombin time<br>Partial thromboplastin time<br>Chemistry panel with liver function tests<br>Serologic testing for HIV, hepatitides B and C<br>Serum pregnancy test for females（女性では妊娠検査）<br>Electrocardiogram if <strong class=\"ex-n\">&gt;60 years</strong> of age, or otherwise indicated"
+ },
+ "risks-precautions": {
+  "_src": "f2ad4325f428",
+  "1": "4. Risks and Precautions（リスクと注意事項）",
+  "6": "Category（分類）",
+  "8": "Items（項目）",
+  "14": "Contraindications to liposuction（禁忌）",
+  "16": "Severe cardiovascular disease<br>Severe coagulation disorders, including hemophilia<br>Pregnancy（妊娠）",
+  "20": "Conditions that put patients at risk for complications（合併症のリスクを高める状態）",
+  "29": "<strong>間違えやすい点</strong>Table 214-2 は anticoagulant の使用を「合併症のリスクを高める状態」に挙げているが<span class=\"ex-ref\">p.3907</span>、本文では medically-necessary anticoagulant therapy は tumescent liposuction の contraindication であると別に明記している<span class=\"ex-ref\">p.3906</span>。表中の禁忌 3 項目は severe cardiovascular disease、severe coagulation disorders（including hemophilia）、pregnancy である。<span class=\"ex-ref\">p.3907</span>"
+ },
+ "positioning-equipment": {
+  "_src": "0494d2739430",
+  "1": "5. Patient Positioning &amp; Equipment（体位と器材）",
+  "4": "正しい体位は、脂肪を安全かつ効果的に除去するための鍵である。体位は部位により異なり、重要な解剖学的構造を避け、cannula が脂肪の蓄積部位に最も到達しやすいようにする。<span class=\"ex-ref\">p.3906</span>",
+  "6": "必要な器材（Figs. 214-1、214-2）：<span class=\"ex-ref\">p.3906</span>"
+ },
+ "anesthesia": {
+  "_src": "6ff5b868508c",
+  "1": "6. Anesthesia（麻酔）",
+  "4": "<strong>Lidocaine</strong> は tumescent liposuction で第一選択の麻酔薬であり、安全な最大用量として報告されているのは <strong class=\"ex-n\">55 mg/kg</strong> である。<span class=\"ex-ref\">p.3907</span>",
+  "6": "Vehicle は通常 normal saline（0.9% sodium chloride）。<strong>sodium bicarbonate</strong> は溶液の buffer に、<strong>epinephrine</strong> は止血の強化と lidocaine の吸収の遅延に用いる。<span class=\"ex-ref\">p.3907</span>",
+  "8": "<strong class=\"ex-n\">0.1%</strong> lidocaine（最高濃度）は鎮痛効果が高く、狭い範囲や敏感な部位に適する。<strong class=\"ex-n\">0.075%</strong> と <strong class=\"ex-n\">0.05%</strong> は十分な麻酔が得られ、広い範囲や複数部位に用いる。<span class=\"ex-ref\">p.3907</span>",
+  "10": "tumescent 溶液の調製と投与量を正確に記録することが、lidocaine toxicity を避けるための鍵である。<span class=\"ex-ref\">p.3907</span>",
+  "16": "Component（成分）",
+  "69": "Table 214-3 Tumescent Liposuction Solutions、p.3908（原ページの図と照合済み）。",
+  "71": "<strong>間違えやすい点</strong>55 mg/kg は安全な最大用量として報告されている値である<span class=\"ex-ref\">p.3907</span>。中断できない CYP3A4 代謝薬を併用している場合は &lt;35 mg/kg にすることがある<span class=\"ex-ref\">p.3906</span>。"
+ },
+ "technique": {
+  "_src": "34627eff11dc",
+  "1": "7. Technique（手術手技）",
+  "4": "患者が<strong>立位</strong>のときに、永久性のマーカーで治療範囲と cannula の刺入部位を印し、その後に手術台で sterile preparation を行う。<span class=\"ex-ref\">p.3907</span>",
+  "6": "Entry sites は <strong>1% lidocaine with 1:100,000 epinephrine</strong> で局所麻酔し、<strong>No. 11 blade</strong> で切開する。<span class=\"ex-ref\">p.3907</span>",
+  "8": "blunt-tipped infiltration cannula または <strong class=\"ex-n\">21-gauge</strong> needle で tumescent 麻酔液を subcutaneous space に注入する。注入速度と量は治療部位と患者の耐容性によって異なる。<span class=\"ex-ref\">p.3907</span>",
+  "10": "Aspiration cannulas は直径、tip style、tip configuration がそれぞれ異なる。革新の 1 つは motorized cannula を用いる <strong>powered liposuction</strong> である。<span class=\"ex-ref\">p.3907</span>",
+  "12": "一般に、より大きく、tapered tips で、distal apertures が多い cannula のほうが脂肪を除去しやすいが、組織傷害も増える。cannula の選択は部位と術者の好み・経験による。<span class=\"ex-ref\">p.3907–3908</span>",
+  "14": "Cannula の挿入時は、tip apertures を<strong>下向き、dermis から遠ざける向き</strong>にする。<span class=\"ex-ref\">p.3908</span>",
+  "16": "Dominant hand で直線的かつ均一な動きで tunneling を行い、nondominant hand（<strong>“smart hand”</strong>）は常に cannula tip の位置を制御する。<span class=\"ex-ref\">p.3908</span>",
+  "18": "吸引の大部分は <strong>lymphatic drainage の軸に平行</strong>に行い、組織外傷を減らす。不均一または過度に積極的な吸引は contour irregularities の原因となる。<span class=\"ex-ref\">p.3908</span>",
+  "20": "End points：その部位に費やした時間、吸引した脂肪量、患者の不快感、触診による評価。もう 1 つの終点は、吸引物が黄色で脂肪細胞に富むものから、脂肪の少ない serosanguineous tumescent fluid に変わることである。<span class=\"ex-ref\">p.3908</span>",
+  "22": "術中を通して、比較用の吸引量（comparative suctioned aspirate volumes）と vital signs を記録する。<span class=\"ex-ref\">p.3908</span>"
+ },
+ "outcomes": {
+  "_src": "25a7dddd5bcd",
+  "1": "8. Outcomes Assessment（成績と安全性）",
+  "6": "Study（研究）",
+  "8": "Population（対象）",
+  "10": "Findings（結果）",
+  "20": "No fatalities or serious complications。入院を要する adverse events はなかった",
+  "36": "Major complication rate <strong class=\"ex-n\">0.14%</strong>、minor complication rate <strong class=\"ex-n\">0.57%</strong>。<strong class=\"ex-n\">84%</strong> が高い満足度を報告した"
+ },
+ "complications": {
+  "_src": "d6cea8b3b85d",
+  "1": "9. Complications（合併症）",
+  "4": "Medical and surgical complications（bleeding、hematoma、infection、lidocaine toxicity など）の多くは、十分な perioperative evaluation と発表済みの guidelines of care の遵守により回避できる。<span class=\"ex-ref\">p.3908</span>",
+  "6": "Aesthetic complications（surface irregularities、persistent edema、suboptimal target area fat reduction など）は、適切な患者選択、患者教育、優れた手技により最小限にできる。<span class=\"ex-ref\">p.3908</span>",
+  "8": "liposuction を行う皮膚外科医は、術中および術後のあらゆる合併症の予防と処置に精通しているべきである。<span class=\"ex-ref\">p.3908</span>",
+  "11": "McKee による補足（感染）",
+  "14": "Necrotizing fasciitis は、まれで急速に進行し、致死的となりうる皮下軟部組織の細菌感染で、手術後に生じることがあり（may）、esthetic liposuction がその例に挙げられる。<span class=\"ex-ref ex-ref-mckee\">McKee p.864</span>",
+  "16": "<em>Mycobacterium fortuitum</em> complex（<em>M. fortuitum</em>、<em>M. chelonae</em>、<em>M. abscessus</em>）は rapid-growing organisms である。病変は多くなく、通常は皮膚の創が汚染された後 <strong class=\"ex-n\">3–4 weeks</strong> で現れる。創の由来には手術切開、注射（cosmetic fillers など）、liposuction、liposculpture などがある。<span class=\"ex-ref ex-ref-mckee\">McKee p.891</span>"
+ },
+ "postoperative": {
+  "_src": "e7a8bc357258",
+  "1": "10. Patient Instructions, Monitoring &amp; Followup（術後の患者指導と経過観察）",
+  "4": "予想される術後の反応（anticipated sequelae）：cannula 刺入部からの大量の浸出液（copious drainage）、ecchymoses、edema、soreness、postural dizziness、temporary dysesthesia。<span class=\"ex-ref\">p.3908</span>",
+  "6": "食事、活動、<strong>compression garments</strong> の使用について指導する。<span class=\"ex-ref\">p.3908</span>",
+  "8": "退院時は家族または友人の付き添いが必要。歩行を促し、immobilization を避ける。激しい運動と、熱い風呂やシャワーを避ける。<span class=\"ex-ref\">p.3908</span>",
+  "10": "術後の治癒の特徴：edema が消退するまでの期間が長く、その後に皮膚収縮（skin contracture）が起こるため、最終結果は遅れて現れる。<span class=\"ex-ref\">p.3908–3909</span>",
+  "12": "術前・術後の写真と体重測定が重要である。<span class=\"ex-ref\">p.3909</span>",
+  "14": "最終的な美容上の結果の判断は、少なくとも <strong class=\"ex-n\">6 months</strong> 待つよう患者に勧める。同一部位の touchup は少なくとも <strong class=\"ex-n\">1 year</strong> 先に延ばす。<span class=\"ex-ref\">p.3909</span>"
+ },
+ "other-uses": {
+  "_src": "6e52e2313a98",
+  "1": "11. Other Uses（その他の用途）",
+  "3": "美容以外にも、tumescent local anesthesia は symptomatic breast reduction や lipedema に用いられる。<span class=\"ex-ref\">p.3909</span>",
+  "5": "Breast reduction in women（女性の乳房縮小）",
+  "8": "乳房が大きく重い女性にはしばしば（often）慢性の頸部・背部および／または肩の痛みやブラジャーの肩ひもによる不快感があり、運動、衣服、情緒・心理面にも影響しうる。<span class=\"ex-ref\">p.3909</span>",
+  "10": "Excision は最も一般的な乳房縮小法の 1 つで、通常は general anesthesia 下に行う。よくみられる合併症：postoperative pain、scarring、necrosis of the nipple–areolar complex、prolonged healing。<span class=\"ex-ref\">p.3909</span>",
+  "14": "片側あたり平均 <strong class=\"ex-n\">415 mL</strong> 減少（術前容積の <strong class=\"ex-n\">41%</strong>）。",
+  "16": "Breast ptosis は明らかに改善：術前平均 <strong class=\"ex-n\">6.5 cm</strong>、術後 6 weeks で平均 <strong class=\"ex-n\">3.6 cm</strong>。",
+  "18": "1 人（<strong class=\"ex-n\">0.7%</strong>）を除き、全員が mostly（<strong class=\"ex-n\">21.8%</strong>）または very（<strong class=\"ex-n\">77.5%</strong>）satisfied だった。secondary touchup を希望または必要とした人はいなかった。",
+  "20": "多くの人で、慢性の肩・頸・背部痛が改善または完全に消失した。結論は effective、safe、minimally invasive。",
+  "25": "Gynecomastia（男性の女性化乳房）",
+  "28": "脂肪の過剰（<strong>pseudogynecomastia</strong>）および／または ductal と stromal tissue の肥大（<strong>gynecomastia</strong>）により乳房が大きくなっている男性は、tumescent liposuction のよい適応である。<span class=\"ex-ref\">p.3909</span>",
+  "30": "研究：男性 <strong class=\"ex-n\">38</strong> 人（<strong class=\"ex-n\">23–64</strong> 歳）。両側とも <strong>axillary fossa</strong> の 1 か所の刺入部から microcannula を挿入した。<span class=\"ex-ref\">p.3909</span>",
+  "32": "脂肪に加えて、余分な ductal と stromal tissue も効果的に除去できた。早期の術後合併症（infection、hematoma、seroma）はなく、治療による非対称や輪郭の変形もなかった。open excision や skin-reduction procedures を要した人はいなかった。<span class=\"ex-ref\">p.3909</span>",
+  "35": "Lipedema（脂肪浮腫）",
+  "38": "Definition：皮下脂肪組織とリンパの chronic、painful disorder。<span class=\"ex-ref\">p.3909</span>",
+  "40": "Clinical：両側の waist、hips、legs に対称性の脂肪の腫脹がある。Fig. 214-5 では下肢の腫脹が ankles で終わっている。<span class=\"ex-ref\">p.3909</span>",
+  "42": "肥満の「正常」な脂肪と異なり、lipedema の脂肪は<strong>食事や運動では減らせない</strong>ため、lipedema の管理に tumescent liposuction が用いられている（is being used in the management）。<span class=\"ex-ref\">p.3909–3910</span>",
+  "44": "Rapprich et al.（ドイツ、患者 <strong class=\"ex-n\">25</strong> 人、下肢の tumescent liposuction）：脚の容積は平均 <strong class=\"ex-n\">6.9%</strong> 減少。leg pain の平均スコアは <strong class=\"ex-n\">7.2 → 2.1</strong>。quality of life は明らかに改善した（<strong class=\"ex-n\">8.7 → 3.6</strong>）。<span class=\"ex-ref\">p.3910</span>"
+ }
+}
