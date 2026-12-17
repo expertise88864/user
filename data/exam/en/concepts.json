@@ -6689,9 +6689,9 @@
   "traps.0.desc": "Believing that autoantibody titer always parallels disease severity"
  },
  "pemphigus-vegetans-oral": {
-  "_src": "d36fa40467b5",
+  "_src": "286331381bf3",
   "name": "Oral involvement is common in pemphigus vegetans",
-  "how.0.t": "Asks about oral involvement in pemphigus vegetans (trap: oral involvement is common)",
+  "how.0.t": "Asks about oral involvement in pemphigus vegetans (trap: the option says the oral cavity is rarely involved; in fact involvement is common)",
   "traps.0.desc": "Believing that pemphigus vegetans rarely involves the oral mucosa"
  },
  "pv-autoantigen": {

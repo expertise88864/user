@@ -6689,9 +6689,9 @@
   "traps.0.desc": "自己抗体 titer は必ず疾患重症度と並行すると誤解"
  },
  "pemphigus-vegetans-oral": {
-  "_src": "d36fa40467b5",
+  "_src": "286331381bf3",
   "name": "Pemphigus vegetans は口腔侵襲が多い",
-  "how.0.t": "増殖性天疱瘡（pemphigus vegetans）の口腔侵襲を問う（罠：口腔侵襲は多い）",
+  "how.0.t": "増殖性天疱瘡（pemphigus vegetans）の口腔侵襲を問う（罠：口腔をほとんど侵さないとするもの。実際には多い）",
   "traps.0.desc": "増殖性天疱瘡（pemphigus vegetans）は口腔粘膜をほとんど侵さないと誤解"
  },
  "pv-autoantigen": {

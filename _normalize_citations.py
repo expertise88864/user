@@ -69,6 +69,22 @@ def strip_tags(s: str) -> str:
     return re.sub(r'\s+', ' ', s).strip()
 
 
+def citation_name(text: str, limit: int = 500) -> str:
+    """The citation text; a longer one ends after a complete list item, never inside a word."""
+    if len(text) <= limit:
+        return text
+    depth = 0
+    end = 0
+    for at, char in enumerate(text[:limit]):
+        if char in '（(':
+            depth += 1
+        elif char in '）)':
+            depth = max(0, depth - 1)
+        elif not depth and (char in '、；;。' or (char in ',.' and text[at + 1] == ' ')):
+            end = at
+    return text[:end].rstrip() if end else text[:limit]
+
+
 def parse_citation(li_html: str) -> dict | None:
     """Parse a single <li>...</li> body into a ScholarlyArticle dict.
 
@@ -85,7 +101,7 @@ def parse_citation(li_html: str) -> dict | None:
 
     citation: dict = {
         "@type": "ScholarlyArticle",
-        "name": text[:500],
+        "name": citation_name(text),
     }
 
     em = EM_RE.search(li_html)

@@ -1,0 +1,1132 @@
+{
+ "refs": {
+  "357213": {
+   "author": "Fredriksson",
+   "years": [
+    "1978"
+   ],
+   "title": "Severe psoriasis--oral therapy with a new retinoid."
+  },
+  "921894": {
+   "author": "Ludwig",
+   "years": [
+    "1977"
+   ],
+   "title": "Classification of the types of androgenetic alopecia (common baldness) occurring in the female sex."
+  },
+  "1188424": {
+   "author": "Norwood",
+   "years": [
+    "1975"
+   ],
+   "title": "Male pattern baldness: classification and incidence."
+  },
+  "1806320": {
+   "author": "Long",
+   "years": [
+    "1991"
+   ],
+   "title": "The finger-tip unit--a new practical measure."
+  },
+  "2180995": {
+   "author": "Olsen",
+   "years": [
+    "1990"
+   ],
+   "title": "Five-year follow-up of men with androgenetic alopecia treated with topical minoxidil."
+  },
+  "3377516": {
+   "author": "Fitzpatrick",
+   "years": [
+    "1988"
+   ],
+   "title": "The validity and practicality of sun-reactive skin types I through VI."
+  },
+  "6836297": {
+   "author": "Anderson",
+   "years": [
+    "1983"
+   ],
+   "title": "Selective photothermolysis: precise microsurgery by selective absorption of pulsed radiation."
+  },
+  "7694515": {
+   "author": "Abenoza",
+   "years": [
+    "1993"
+   ],
+   "title": "CD34 and factor XIIIa in the differential diagnosis of dermatofibroma and dermatofibrosarcoma protuberans."
+  },
+  "7892270": {
+   "author": "Drobetsky",
+   "years": [
+    "1995"
+   ],
+   "title": "A role for ultraviolet A in solar mutagenesis."
+  },
+  "8002643": {
+   "author": "Roger",
+   "years": [
+    "1994"
+   ],
+   "title": "Specific pruritic diseases of pregnancy. A prospective study of 3192 pregnant women."
+  },
+  "8033378": {
+   "author": "Finlay",
+   "years": [
+    "1994"
+   ],
+   "title": "Dermatology Life Quality Index (DLQI)--a simple practical measure for routine clinical use."
+  },
+  "8352605": {
+   "author": "Anderson",
+   "years": [
+    "1993"
+   ],
+   "title": "Cosmetic tattoo ink darkening. A complication of Q-switched and pulsed-laser treatment."
+  },
+  "8435513": {
+   "author": "",
+   "years": [
+    "1993"
+   ],
+   "title": "Severity scoring of atopic dermatitis: the SCORAD index. Consensus Report of the European Task Force on Atopic Dermatitis."
+  },
+  "9129699": {
+   "author": "Goldblum",
+   "years": [
+    "1997"
+   ],
+   "title": "CD34 and factor-XIIIa immunoreactivity in dermatofibrosarcoma protuberans and dermatofibroma."
+  },
+  "9248884": {
+   "author": "Doshi",
+   "years": [
+    "1997"
+   ],
+   "title": "A comparison of current acne grading systems and proposal of a novel system."
+  },
+  "11996426": {
+   "author": "Zuber",
+   "years": [
+    "2002"
+   ],
+   "title": "Minimal excision technique for epidermoid (sebaceous) cysts."
+  },
+  "12046779": {
+   "author": "Weinstein",
+   "years": [
+    "2002"
+   ],
+   "title": "Topical treatment of common superficial tinea infections."
+  },
+  "12100180": {
+   "author": "Hakozaki",
+   "years": [
+    "2002"
+   ],
+   "title": "The effect of niacinamide on reducing cutaneous pigmentation and suppression of melanosome transfer."
+  },
+  "12522365": {
+   "author": "Pinnell",
+   "years": [
+    "2003"
+   ],
+   "title": "Cutaneous photodamage, oxidative stress, and topical antioxidant protection."
+  },
+  "15041750": {
+   "author": "Agar",
+   "years": [
+    "2004"
+   ],
+   "title": "The basal layer in human squamous tumors harbors more UVA than UVB fingerprint mutations: a role for UVA in human skin carcinogenesis."
+  },
+  "15337988": {
+   "author": "Olsen",
+   "years": [
+    "2004"
+   ],
+   "title": "Alopecia areata investigational assessment guidelines--Part II. National Alopecia Areata Foundation."
+  },
+  "16310068": {
+   "author": "Pimpinelli",
+   "years": [
+    "2005"
+   ],
+   "title": "Defining early mycosis fungoides."
+  },
+  "16954188": {
+   "author": "Mouret",
+   "years": [
+    "2006"
+   ],
+   "title": "Cyclobutane pyrimidine dimers are predominant DNA lesions in whole human skin exposed to UVA radiation."
+  },
+  "17199653": {
+   "author": "Goodman",
+   "years": [
+    "2006"
+   ],
+   "title": "Postacne scarring: a qualitative global scarring grading system."
+  },
+  "17540844": {
+   "author": "Olsen",
+   "years": [
+    "2007"
+   ],
+   "title": "Revisions to the staging and classification of mycosis fungoides and Sezary syndrome: a proposal of the International Society for Cutaneous Lymphomas (ISCL) and the cutaneous lymphoma task force of the European Organization of Research and Treatment of Cancer (EORTC)."
+  },
+  "17636672": {
+   "author": "Crawford",
+   "years": [
+    "2007"
+   ],
+   "title": "Topical treatments for fungal infections of the skin and nails of the foot."
+  },
+  "18046911": {
+   "author": "Mukherjee",
+   "years": [
+    "2006"
+   ],
+   "title": "Retinoids in the treatment of skin aging: an overview of clinical efficacy and safety."
+  },
+  "18089850": {
+   "author": "Gadner",
+   "years": [
+    "2008",
+    "2007"
+   ],
+   "title": "Improved outcome in multisystem Langerhans cell histiocytosis is associated with therapy intensification."
+  },
+  "18217555": {
+   "author": "Cohen",
+   "years": [
+    "2007"
+   ],
+   "title": "Methamphetamine use and methicillin-resistant Staphylococcus aureus skin infections."
+  },
+  "18356809": {
+   "author": "Ikehata",
+   "years": [
+    "2008"
+   ],
+   "title": "UVA1 genotoxicity is mediated not by oxidative damage but by cyclobutane pyrimidine dimers in normal mouse skin."
+  },
+  "18592619": {
+   "author": "Wollenberg",
+   "years": [
+    "2008"
+   ],
+   "title": "Proactive treatment of atopic dermatitis in adults with 0.1% tacrolimus ointment."
+  },
+  "20142600": {
+   "author": "Lacouture",
+   "years": [
+    "2010"
+   ],
+   "title": "Skin toxicity evaluation protocol with panitumumab (STEPP), a phase II, open-label, randomized trial evaluating the impact of a pre-Emptive Skin treatment regimen on skin toxicities and quality of life in patients with metastatic colorectal cancer."
+  },
+  "21630130": {
+   "author": "Lacouture",
+   "years": [
+    "2011"
+   ],
+   "title": "Clinical practice guidelines for the prevention and treatment of EGFR inhibitor-associated dermatologic toxicities."
+  },
+  "22017468": {
+   "author": "Forton",
+   "years": [
+    "2012",
+    "2011"
+   ],
+   "title": "Papulopustular rosacea, skin immunity and Demodex: pityriasis folliculorum as a missing link."
+  },
+  "22889502": {
+   "author": "Avon",
+   "years": [
+    "2012"
+   ],
+   "title": "Oral soft-tissue biopsy: an overview."
+  },
+  "22986584": {
+   "author": "Bencini",
+   "years": [
+    "2012"
+   ],
+   "title": "Removal of tattoos by q-switched laser: variables influencing outcome and sequelae in a large cohort of treated patients."
+  },
+  "23109216": {
+   "author": "Haupt",
+   "years": [
+    "2013",
+    "2012"
+   ],
+   "title": "Langerhans cell histiocytosis (LCH): guidelines for diagnosis, clinical work-up, and treatment for patients till the age of 18 years."
+  },
+  "23432142": {
+   "author": "Maurer",
+   "years": [
+    "2013"
+   ],
+   "title": "Omalizumab for the treatment of chronic idiopathic or spontaneous urticaria."
+  },
+  "23657863": {
+   "author": "Siegel",
+   "years": [
+    "2013"
+   ],
+   "title": "Aquagenic pruritus in polycythemia vera: characteristics and influence on quality of life in 441 patients."
+  },
+  "23917901": {
+   "author": "Kuhar",
+   "years": [
+    "2013"
+   ],
+   "title": "Updated US Public Health Service guidelines for the management of occupational exposures to human immunodeficiency virus and recommendations for postexposure prophylaxis."
+  },
+  "23947590": {
+   "author": "Liu",
+   "years": [
+    "2013"
+   ],
+   "title": "A practical guide to the monitoring and management of the complications of systemic corticosteroid therapy."
+  },
+  "24290431": {
+   "author": "Eichenfield",
+   "years": [
+    "2014",
+    "2013"
+   ],
+   "title": "Guidelines of care for the management of atopic dermatitis: section 1. Diagnosis and assessment of atopic dermatitis."
+  },
+  "24313929": {
+   "author": "Li",
+   "years": [
+    "2014",
+    "2013"
+   ],
+   "title": "Design, synthesis and biological evaluation for docetaxel-loaded brain targeting liposome with \"lock-in\" function."
+  },
+  "24533779": {
+   "author": "Nenoff",
+   "years": [
+    "2014"
+   ],
+   "title": "Mycology - an update. Part 1: Dermatomycoses: causative agents, epidemiology and pathogenesis."
+  },
+  "24595578": {
+   "author": "Stein",
+   "years": [
+    "2014"
+   ],
+   "title": "Efficacy and safety of ivermectin 1% cream in treatment of papulopustular rosacea: results of two randomized, double-blind, vehicle-controlled pivotal studies."
+  },
+  "25006719": {
+   "author": "Beck",
+   "years": [
+    "2014"
+   ],
+   "title": "Dupilumab treatment in adults with moderate-to-severe atopic dermatitis."
+  },
+  "25251767": {
+   "author": "Mansouri",
+   "years": [
+    "2015"
+   ],
+   "title": "Evaluation of the efficacy of cysteamine 5% cream in the treatment of epidermal melasma: a randomized double-blind placebo-controlled trial."
+  },
+  "25284856": {
+   "author": "Majid",
+   "years": [
+    "2014"
+   ],
+   "title": "Efficacy of targeted narrowband ultraviolet B therapy in vitiligo."
+  },
+  "25409158": {
+   "author": "Brauer",
+   "years": [
+    "2015"
+   ],
+   "title": "Use of a picosecond pulse duration laser with specialized optic for treatment of facial acne scarring."
+  },
+  "25409999": {
+   "author": "Ameen",
+   "years": [
+    "2014"
+   ],
+   "title": "British Association of Dermatologists' guidelines for the management of onychomycosis 2014."
+  },
+  "25592622": {
+   "author": "Hajar",
+   "years": [
+    "2015"
+   ],
+   "title": "A systematic review of topical corticosteroid withdrawal (\"steroid addiction\") in patients with atopic dermatitis and other dermatoses."
+  },
+  "25596811": {
+   "author": "Ezzedine",
+   "years": [
+    "2015"
+   ],
+   "title": "Vitiligo."
+  },
+  "25640693": {
+   "author": "Zouboulis",
+   "years": [
+    "2015"
+   ],
+   "title": "European S1 guideline for the treatment of hidradenitis suppurativa/acne inversa."
+  },
+  "25710794": {
+   "author": "Whitton",
+   "years": [
+    "2015"
+   ],
+   "title": "Interventions for vitiligo."
+  },
+  "25761256": {
+   "author": "Schalka",
+   "years": [
+    "2014"
+   ],
+   "title": "Brazilian consensus on photoprotection."
+  },
+  "26029333": {
+   "author": "Gozali",
+   "years": [
+    "2015"
+   ],
+   "title": "Effective treatments of atrophic acne scars."
+  },
+  "26206146": {
+   "author": "Henderson",
+   "years": [
+    "2015"
+   ],
+   "title": "Adjuvant lymph-node field radiotherapy versus observation only in patients with melanoma at high risk of further lymph-node field relapse after lymphadenectomy (ANZMTG 01.02/TROG 02.01): 6-year follow-up of a phase 3, randomised controlled trial."
+  },
+  "26355614": {
+   "author": "Schulte",
+   "years": [
+    "2015"
+   ],
+   "title": "Azelaic Acid: Evidence-based Update on Mechanism of Action and Clinical Application."
+  },
+  "26551772": {
+   "author": "Knackstedt",
+   "years": [
+    "2015"
+   ],
+   "title": "Squamous Cell Carcinoma Arising in Hypertrophic Lichen Planus: A Review and Analysis of 38 Cases."
+  },
+  "26897386": {
+   "author": "Zaenglein",
+   "years": [
+    "2016"
+   ],
+   "title": "Guidelines of care for the management of acne vulgaris."
+  },
+  "26924401": {
+   "author": "Mysore",
+   "years": [
+    "2016"
+   ],
+   "title": "Guidelines on the use of finasteride in androgenetic alopecia."
+  },
+  "27449521": {
+   "author": "Hofheinz",
+   "years": [
+    "2016"
+   ],
+   "title": "Recommendations for the Prophylactic Management of Skin Reactions Induced by Epidermal Growth Factor Receptor Inhibitors in Patients With Solid Tumors."
+  },
+  "27518661": {
+   "author": "Kimball",
+   "years": [
+    "2016"
+   ],
+   "title": "Two Phase 3 Trials of Adalimumab for Hidradenitis Suppurativa."
+  },
+  "27542971": {
+   "author": "Bentley",
+   "years": [
+    "2016"
+   ],
+   "title": "Factors Associated with Recurrent Infant Feeding Practices in Subsequent Births."
+  },
+  "27749790": {
+   "author": "Edsberg",
+   "years": [
+    "2016"
+   ],
+   "title": "Revised National Pressure Ulcer Advisory Panel Pressure Injury Staging System: Revised Pressure Injury Staging System."
+  },
+  "28038884": {
+   "author": "Cestari",
+   "years": [
+    "2017",
+    "2016"
+   ],
+   "title": "Photoprotection in specific populations: Children and people of color."
+  },
+  "28291553": {
+   "author": "Huang",
+   "years": [
+    "2017"
+   ],
+   "title": "Isotretinoin treatment for acne and risk of depression: A systematic review and meta-analysis."
+  },
+  "28317524": {
+   "author": "van Geel",
+   "years": [
+    "2017"
+   ],
+   "title": "Segmental Vitiligo."
+  },
+  "28450066": {
+   "author": "O'Brien",
+   "years": [
+    "2017"
+   ],
+   "title": "Transcriptional and Cytokine Profiles Identify CXCL9 as a Biomarker of Disease Activity in Morphea."
+  },
+  "28495497": {
+   "author": "Snast",
+   "years": [
+    "2017"
+   ],
+   "title": "Risk for hepatitis B and C virus reactivation in patients with psoriasis on biologic therapies: A retrospective cohort study and systematic review of the literature."
+  },
+  "28529415": {
+   "author": "Mohammadi",
+   "years": [
+    "2017"
+   ],
+   "title": "Using Amniotic Membrane as a Novel Method to Reduce Post-burn Hypertrophic Scar Formation: A Prospective Follow-up Study."
+  },
+  "28600132": {
+   "author": "Prince",
+   "years": [
+    "2017"
+   ],
+   "title": "Brentuximab vedotin or physician's choice in CD30-positive cutaneous T-cell lymphoma (ALCANZA): an international, open-label, randomised, phase 3, multicentre trial."
+  },
+  "28639707": {
+   "author": "Westby",
+   "years": [
+    "2017"
+   ],
+   "title": "Dressings and topical agents for treating pressure ulcers."
+  },
+  "28658462": {
+   "author": "Spring",
+   "years": [
+    "2017"
+   ],
+   "title": "Isotretinoin and Timing of Procedural Interventions: A Systematic Review With Consensus Recommendations."
+  },
+  "28726212": {
+   "author": "Ogbechie-Godec",
+   "years": [
+    "2017"
+   ],
+   "title": "Melasma: an Up-to-Date Comprehensive Review."
+  },
+  "28741274": {
+   "author": "Kwapisz",
+   "years": [
+    "2017"
+   ],
+   "title": "Cyclin-dependent kinase 4/6 inhibitors in breast cancer: palbociclib, ribociclib, and abemaciclib."
+  },
+  "28857299": {
+   "author": "Pereira",
+   "years": [
+    "2018",
+    "2017"
+   ],
+   "title": "European academy of dermatology and venereology European prurigo project: expert consensus on the definition, classification and terminology of chronic prurigo."
+  },
+  "29183082": {
+   "author": "Saunte",
+   "years": [
+    "2017"
+   ],
+   "title": "Hidradenitis Suppurativa: Advances in Diagnosis and Treatment."
+  },
+  "29241773": {
+   "author": "Strazzulla",
+   "years": [
+    "2018"
+   ],
+   "title": "Alopecia areata: An appraisal of new treatment approaches and overview of current therapies."
+  },
+  "29344322": {
+   "author": "Connolly",
+   "years": [
+    "2017"
+   ],
+   "title": "Acne Scarring-Pathogenesis, Evaluation, and Treatment Options."
+  },
+  "29413107": {
+   "author": "Koury",
+   "years": [
+    "2018",
+    "2017"
+   ],
+   "title": "Bioimpedance parameters in adolescent athletes in relation to bone maturity and biochemical zinc indices."
+  },
+  "29511065": {
+   "author": "Baranska",
+   "years": [
+    "2018"
+   ],
+   "title": "Unveiling skin macrophage dynamics explains both tattoo persistence and strenuous removal."
+  },
+  "29577672": {
+   "author": "Chen",
+   "years": [
+    "2018"
+   ],
+   "title": "Cancer risk in patients with alopecia areata: a nationwide population-based matched cohort study."
+  },
+  "29642579": {
+   "author": "Tang",
+   "years": [
+    "2018"
+   ],
+   "title": "Dual Effects of Alpha-Hydroxy Acids on the Skin."
+  },
+  "29659409": {
+   "author": "Sato",
+   "years": [
+    "2018"
+   ],
+   "title": "Liposarcoma Preoperatively Diagnosed as Lipoma: 10-Year Experience at a Single Institution."
+  },
+  "29677015": {
+   "author": "Bala",
+   "years": [
+    "2018"
+   ],
+   "title": "Oral Tranexamic Acid for the Treatment of Melasma: A Review."
+  },
+  "30100375": {
+   "author": "Kim",
+   "years": [
+    "2018"
+   ],
+   "title": "Mogamulizumab versus vorinostat in previously treated cutaneous T-cell lymphoma (MAVORIC): an international, open-label, randomised, controlled phase 3 trial."
+  },
+  "30276034": {
+   "author": "Kaur",
+   "years": [
+    "2018"
+   ],
+   "title": "Infusion-rate-dependent Acute Neuropathic Pain with Duopa in a Patient with Parkinson's Disease and Pre-existing Neuropathy."
+  },
+  "30635287": {
+   "author": "Willemze",
+   "years": [
+    "2019"
+   ],
+   "title": "The 2018 update of the WHO-EORTC classification for primary cutaneous lymphomas."
+  },
+  "30772097": {
+   "author": "Elmets",
+   "years": [
+    "2019"
+   ],
+   "title": "Joint AAD-NPF guidelines of care for the management and treatment of psoriasis with awareness and attention to comorbidities."
+  },
+  "30802558": {
+   "author": "Tan",
+   "years": [
+    "2019"
+   ],
+   "title": "Randomized phase 3 evaluation of trifarotene 50 μg/g cream treatment of moderate facial and truncal acne."
+  },
+  "30856634": {
+   "author": "Boen",
+   "years": [
+    "2019"
+   ],
+   "title": "A Review and Update of Treatment Options Using the Acne Scar Classification System."
+  },
+  "30892749": {
+   "author": "Stockmann",
+   "years": [
+    "2019"
+   ],
+   "title": "New Bio-Polyamides from Terpenes: α-Pinene and (+)-3-Carene as Valuable Resources for Lactam Production."
+  },
+  "30919314": {
+   "author": "Snast",
+   "years": [
+    "2019"
+   ],
+   "title": "Active Tuberculosis in Patients with Psoriasis Receiving Biologic Therapy: A Systematic Review."
+  },
+  "31267570": {
+   "author": "Korzenik",
+   "years": [
+    "2019"
+   ],
+   "title": "Increased risk of developing Crohn's disease or ulcerative colitis in 17 018 patients while under treatment with anti-TNFα agents, particularly etanercept, for autoimmune diseases other than inflammatory bowel disease."
+  },
+  "31392722": {
+   "author": "Schaller",
+   "years": [
+    "2020",
+    "2019"
+   ],
+   "title": "Recommendations for rosacea diagnosis, classification and management: update from the global ROSacea COnsensus 2019 panel."
+  },
+  "31402114": {
+   "author": "Reich",
+   "years": [
+    "2019"
+   ],
+   "title": "Guselkumab versus secukinumab for the treatment of moderate-to-severe psoriasis (ECLIPSE): results from a phase 3, randomised controlled trial."
+  },
+  "31516916": {
+   "author": "Hoang",
+   "years": [
+    "2019"
+   ],
+   "title": "Overview of epidermoid cyst."
+  },
+  "31541463": {
+   "author": "Gai",
+   "years": [
+    "2020",
+    "2019"
+   ],
+   "title": "Acetaminophen sensitizing erastin-induced ferroptosis via modulation of Nrf2/heme oxygenase-1 signaling pathway in non-small-cell lung cancer."
+  },
+  "31736195": {
+   "author": "Gad",
+   "years": [
+    "2020",
+    "2019"
+   ],
+   "title": "Global transcriptome analysis of porcine oocytes in correlation with follicle size."
+  },
+  "31793491": {
+   "author": "Taneja",
+   "years": [
+    "2020"
+   ],
+   "title": "A cross-sectional study of spontaneous repigmentation in vitiligo."
+  },
+  "31821860": {
+   "author": "Chiu",
+   "years": [
+    "2021",
+    "2019"
+   ],
+   "title": "Predictors of hepatitis B and C virus reactivation in patients with psoriasis treated with biologic agents: a 9-year multicenter cohort study."
+  },
+  "31961417": {
+   "author": "Matta",
+   "years": [
+    "2020"
+   ],
+   "title": "Effect of Sunscreen Application on Plasma Concentration of Sunscreen Active Ingredients: A Randomized Clinical Trial."
+  },
+  "31978269": {
+   "author": "Foley",
+   "years": [
+    "2020"
+   ],
+   "title": "Topical and device-based treatments for fungal infections of the toenails."
+  },
+  "32147274": {
+   "author": "Deng",
+   "years": [
+    "2020"
+   ],
+   "title": "Overexpression of IL-8 promotes cell migration via PI3K-Akt signaling pathway and EMT in triple-negative breast cancer."
+  },
+  "32239567": {
+   "author": "Gupta",
+   "years": [
+    "2020"
+   ],
+   "title": "Onychomycosis: a review."
+  },
+  "32289401": {
+   "author": "Wright",
+   "years": [
+    "2020"
+   ],
+   "title": "Real-world risk of new-onset inflammatory bowel disease among patients with psoriasis exposed to interleukin 17 inhibitors."
+  },
+  "32320027": {
+   "author": "Hebert",
+   "years": [
+    "2020"
+   ],
+   "title": "Efficacy and Safety of Topical Clascoterone Cream, 1%, for Treatment in Patients With Facial Acne: Two Phase 3 Randomized Clinical Trials."
+  },
+  "32335182": {
+   "author": "Lyons",
+   "years": [
+    "2021",
+    "2020"
+   ],
+   "title": "Photoprotection beyond ultraviolet radiation: A review of tinted sunscreens."
+  },
+  "32454098": {
+   "author": "Huang",
+   "years": [
+    "2020"
+   ],
+   "title": "Prurigo nodularis: Epidemiology and clinical features."
+  },
+  "32663203": {
+   "author": "Wright",
+   "years": [
+    "2020"
+   ],
+   "title": "Prevalence and severity of abscesses and cellulitis, and their associations with other health outcomes, in a community-based study of people who inject drugs in London, UK."
+  },
+  "32699843": {
+   "author": "Hong",
+   "years": [
+    "2020"
+   ],
+   "title": "An Agonistic Anti-CD137 Antibody Disrupts Lymphoid Follicle Structure and T-Cell-Dependent Antibody Responses."
+  },
+  "32864760": {
+   "author": "Lima",
+   "years": [
+    "2020"
+   ],
+   "title": "A comparative study of topical 5% cysteamine versus 4% hydroquinone in the treatment of facial melasma in women."
+  },
+  "32905114": {
+   "author": "Sirbu",
+   "years": [
+    "2020"
+   ],
+   "title": "Multiple sclerosis, human herpesvirus 4 and thyroid collision tumor: A case report."
+  },
+  "33085576": {
+   "author": "Ladhani",
+   "years": [
+    "2021",
+    "2020"
+   ],
+   "title": "Burn Wound Colonization, Infection, and Sepsis."
+  },
+  "33152405": {
+   "author": "Müller",
+   "years": [
+    "2021",
+    "2020"
+   ],
+   "title": "Comment on \"Mobile phone-based alerting of CPR-trained volunteers simultaneously with the ambulance can reduce the resuscitation-free interval and improve outcome after out-of-hospital cardiac arrest: A German, population-based cohort study\"."
+  },
+  "33205485": {
+   "author": "Wollenberg",
+   "years": [
+    "2020"
+   ],
+   "title": "ETFAD/EADV Eczema task force 2020 position paper on diagnosis and treatment of atopic dermatitis in adults and children."
+  },
+  "33891380": {
+   "author": "Reich",
+   "years": [
+    "2021"
+   ],
+   "title": "Bimekizumab versus Secukinumab in Plaque Psoriasis."
+  },
+  "34132660": {
+   "author": "Sokumbi",
+   "years": [
+    "2021"
+   ],
+   "title": "Evolution of Dupilumab-Associated Cutaneous Atypical Lymphoid Infiltrates."
+  },
+  "34536239": {
+   "author": "Zuberbier",
+   "years": [
+    "2022",
+    "2021"
+   ],
+   "title": "The international EAACI/GA²LEN/EuroGuiDerm/APAAACI guideline for the definition, classification, diagnosis, and management of urticaria."
+  },
+  "35334197": {
+   "author": "King",
+   "years": [
+    "2022"
+   ],
+   "title": "Two Phase 3 Trials of Baricitinib for Alopecia Areata."
+  },
+  "35820547": {
+   "author": "Armstrong",
+   "years": [
+    "2023",
+    "2022"
+   ],
+   "title": "Deucravacitinib versus placebo and apremilast in moderate to severe plaque psoriasis: Efficacy and safety results from the 52-week, randomized, double-blinded, placebo-controlled phase 3 POETYK PSO-1 trial."
+  },
+  "35929658": {
+   "author": "Clanner-Engelshofen",
+   "years": [
+    "2022"
+   ],
+   "title": "S2k guideline: Rosacea."
+  },
+  "36098675": {
+   "author": "Paasch",
+   "years": [
+    "2022"
+   ],
+   "title": "S2k guideline: Laser therapy of the skin."
+  },
+  "36260792": {
+   "author": "Rosmarin",
+   "years": [
+    "2022"
+   ],
+   "title": "Two Phase 3, Randomized, Controlled Trials of Ruxolitinib Cream for Vitiligo."
+  },
+  "36481378": {
+   "author": "Jfri",
+   "years": [
+    "2023",
+    "2022"
+   ],
+   "title": "Diagnosis of mycosis fungoides or Sézary syndrome after dupilumab use: A systematic review."
+  },
+  "36574529": {
+   "author": "Lee",
+   "years": [
+    "2023",
+    "2022"
+   ],
+   "title": "Comorbidities in Patients with Vitiligo: A Systematic Review and Meta-Analysis."
+  },
+  "36641009": {
+   "author": "Sidbury",
+   "years": [
+    "2023"
+   ],
+   "title": "Guidelines of care for the management of atopic dermatitis in adults with topical therapies."
+  },
+  "36699578": {
+   "author": "Ke",
+   "years": [
+    "2023",
+    "2022"
+   ],
+   "title": "The clinical characteristics and microbiological investigation of pediatric burn patients with wound infections in a tertiary hospital in Ningbo, China: A ten-year retrospective study."
+  },
+  "36746171": {
+   "author": "Kimball",
+   "years": [
+    "2023"
+   ],
+   "title": "Secukinumab in moderate-to-severe hidradenitis suppurativa (SUNSHINE and SUNRISE): week 16 and week 52 results of two identical, multicentre, randomised, placebo-controlled, double-blind phase 3 trials."
+  },
+  "36787702": {
+   "author": "Kröger",
+   "years": [
+    "2023"
+   ],
+   "title": "Tattoo Pigments Are Localized Intracellularly in the Epidermis and Dermis of Fresh and Old Tattoos: In vivo Study Using Two-Photon Excited Fluorescence Lifetime Imaging."
+  },
+  "37062298": {
+   "author": "King",
+   "years": [
+    "2023"
+   ],
+   "title": "Efficacy and safety of ritlecitinib in adults and adolescents with alopecia areata: a randomised, double-blind, multicentre, phase 2b-3 trial."
+  },
+  "37142763": {
+   "author": "Yosipovitch",
+   "years": [
+    "2023"
+   ],
+   "title": "Dupilumab in patients with prurigo nodularis: two randomized, double-blind, placebo-controlled phase 3 trials."
+  },
+  "37711204": {
+   "author": "Rahouma",
+   "years": [
+    "2023"
+   ],
+   "title": "Editorial: Editor's challenge: Mohamed Rahouma - how can we optimize the management and treatment of cardiac tumors and cardiac complications of cancer?"
+  },
+  "37888917": {
+   "author": "Kwatra",
+   "years": [
+    "2023"
+   ],
+   "title": "Phase 3 Trial of Nemolizumab in Patients with Prurigo Nodularis."
+  },
+  "37950894": {
+   "author": "Gordon",
+   "years": [
+    "2024"
+   ],
+   "title": "Bimekizumab safety in patients with moderate-to-severe plaque psoriasis: pooled data from up to 3 years of treatment in randomized phase III trials."
+  },
+  "38051831": {
+   "author": "Gutierrez",
+   "years": [
+    "2023"
+   ],
+   "title": "Perceptions of United States Dermatology Resident Program Directors Regarding Oral Mucosal Dermatology Training."
+  },
+  "38161245": {
+   "author": "Werfel",
+   "years": [
+    "2024",
+    "2023"
+   ],
+   "title": "S3 guideline Atopic dermatitis: Part 2 - Systemic treatment."
+  },
+  "38169088": {
+   "author": "Rudnicka",
+   "years": [
+    "2024"
+   ],
+   "title": "European expert consensus statement on the systemic treatment of alopecia areata."
+  },
+  "38171719": {
+   "author": "Werfel",
+   "years": [
+    "2024"
+   ],
+   "title": "S3 Guideline Atopic dermatitis: Part 1 - General aspects, topical and non-drug therapies, special patient groups."
+  },
+  "38265746": {
+   "author": "Torres",
+   "years": [
+    "2024"
+   ],
+   "title": "Treatment of Psoriasis Patients with Latent Tuberculosis Using IL-17 and IL-23 Inhibitors: A Retrospective, Multinational, Multicentre Study."
+  },
+  "38300170": {
+   "author": "Reynolds",
+   "years": [
+    "2024"
+   ],
+   "title": "Guidelines of care for the management of acne vulgaris."
+  },
+  "38828931": {
+   "author": "Demay",
+   "years": [
+    "2024"
+   ],
+   "title": "Vitamin D for the Prevention of Disease: An Endocrine Society Clinical Practice Guideline."
+  },
+  "39028396": {
+   "author": "Muñoz",
+   "years": [
+    "2024"
+   ],
+   "title": "New insights into chronic inducible urticaria."
+  },
+  "39320923": {
+   "author": "Ding",
+   "years": [
+    "2024"
+   ],
+   "title": "Superconductivity in Diamond-Like BC(15)."
+  },
+  "39325444": {
+   "author": "Kolkhir",
+   "years": [
+    "2024"
+   ],
+   "title": "Chronic Spontaneous Urticaria: A Review."
+  },
+  "39335097": {
+   "author": "Jozwik",
+   "years": [
+    "2024"
+   ],
+   "title": "Dermatofibrosarcoma Protuberans: An Updated Review of the Literature."
+  },
+  "39889854": {
+   "author": "Zakhem",
+   "years": [
+    "2025"
+   ],
+   "title": "Prevalence of poor outcomes in cutaneous squamous cell carcinoma by AJCC and BWH tumor stages: A systematic review and meta-analysis."
+  },
+  "40090466": {
+   "author": "Cherrier",
+   "years": [
+    "2025"
+   ],
+   "title": "Hematopoietic MyD88 orchestrates the control of gut colonization by segmented filamentous bacteria."
+  },
+  "40160341": {
+   "author": "Wheeler",
+   "years": [
+    "2025"
+   ],
+   "title": "Prevalence of Injection-Related Bacterial and Fungal Infection Among People Who Inject Drugs: A Systematic Review and Meta-analysis."
+  },
+  "40216195": {
+   "author": "Olsen",
+   "years": [
+    "2025"
+   ],
+   "title": "Summation and recommendations for the safe and effective use of topical and oral minoxidil."
+  },
+  "40586485": {
+   "author": "Bettolini",
+   "years": [
+    "2025"
+   ],
+   "title": "Management Strategies for Generalised Granuloma Annulare: A Systematic Review of Current and Emerging Therapies."
+  },
+  "41569270": {
+   "author": "Kofman",
+   "years": [
+    "2025"
+   ],
+   "title": "2025 US Public Health Service Guidelines for the Management of Occupational Exposures to Human Immunodeficiency Virus and Recommendations for Post-exposure Prophylaxis in Healthcare Settings."
+  },
+  "41849116": {
+   "author": "Piquero-Casals",
+   "years": [
+    "2026"
+   ],
+   "title": "Exposome Risk Factors for Vitiligo: A Systematic Evidence Review."
+  }
+ },
+ "known_wrong": {
+  "blog/acne-scar-treatment.html 26551772": "no matching article found yet",
+  "blog/acne-scar-treatment.html 32905114": "no matching article found yet",
+  "blog/epidermoid-cyst.html 30276034": "no matching article found yet",
+  "blog/isotretinoin-clinical.html 28529415": "no matching article found yet",
+  "blog/isotretinoin-clinical.html 32147274": "no matching article found yet",
+  "blog/isotretinoin-clinical.html 33152405": "no matching article found yet",
+  "blog/laser-dermatology.html 29659409": "no matching article found yet",
+  "blog/melasma-myths.html 24313929": "probably 24313385 (found 2026-12-17)",
+  "blog/melasma-myths.html 25284856": "no matching article found yet",
+  "blog/melasma-myths.html 27542971": "no matching article found yet",
+  "blog/melasma-myths.html 31736195": "no matching article found yet",
+  "blog/prurigo-nodularis.html 32699843": "no matching article found yet",
+  "blog/psoriasis-biologic-monitoring.html 30772097": "authors, volume and pages to be decided: the linked article is Elmets 2019 (found 2026-12-17)",
+  "blog/rosacea-myths.html 30892749": "no matching article found yet",
+  "blog/rosacea-myths.html 31541463": "no matching article found yet",
+  "blog/skin-whitening-agents.html 25284856": "no matching article found yet",
+  "blog/skin-whitening-agents.html 27542971": "no matching article found yet",
+  "blog/sunscreen-myths.html 24313929": "probably 24313385 (found 2026-12-17)",
+  "blog/sunscreen-myths.html 28038884": "no matching article found yet",
+  "blog/sunscreen-myths.html 29413107": "no matching article found yet",
+  "blog/sunscreen-myths.html 31736195": "no matching article found yet",
+  "blog/tinea-myths.html 28741274": "no matching article found yet",
+  "blog/tinea-myths.html 37711204": "no matching article found yet",
+  "tools.html 31736195": "no matching article found yet",
+  "tools.html 39320923": "probably 39325444 (found 2026-12-17)",
+  "tools.html 40090466": "probably 40216195 (found 2026-12-17)",
+  "tools.html 8002643": "probably 8002642 (found 2026-12-17)"
+ }
+}

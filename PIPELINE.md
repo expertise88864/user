@@ -110,6 +110,7 @@ zh 文章 HTML 同時是「源頭」也是「被管線就地改寫的對象」:�
 | `data/zh-hans/terms.json`（簡體術語表，需醫師核可）或 `assets/hans/*.mjs` | `python _run_quality.py build`（重生 zh-hans/** 與 hans.bundle.js） | `_gen_hans_pages.py --check`、`node _build_hans.mjs --check` |
 | `data/ko/site/*.json`、`data/ja/site/*.json`（韓文、日文譯文，用 `_ko_site.py [--lang ja] merge` 收）、`_ko_runtime.js` | `python _run_quality.py build`（重生 ko/**、ja/** 與 ko-runtime.js、ja-runtime.js） | `_gen_ko_pages.py --check`、`_test_ko_site.py` |
 | 某個 `_normalize_*`/`_gen_*` 腳本 | `python _run_quality.py build`(跑兩次確認冪等) | 第二次 git diff 為空 |
+| 文章、工具頁或考試詳解的 PubMed 連結 | `python _check_pubmed_refs.py --update`（連 PubMed 取新 PMID 的作者、年份、篇名，寫入 `data/pubmed_refs.json`；檢查本身不連網） | `_test_pubmed_refs.py` |
 | `_normalize_robots.py` 的 UA 清單 | `python _normalize_robots.py` + **同步三檔**(見下) | `_check_robots.py` |
 | `vercel.json`(redirect/header) | 不用 regen | `_check_deployment.py` + codex review |
 | `assets/inline/*.js` | 不用 regen(非 min 化對象);跑 `_check_js_syntax.py` | `_check_runtime_smoke.py` |

@@ -66,5 +66,21 @@ class CitationMembership(unittest.TestCase):
         self.assertIsNone(nc.parse_citation('<em>見上</em>'))
 
 
+class CitationNameTests(unittest.TestCase):
+    def test_short_name_is_kept(self):
+        self.assertEqual(nc.citation_name('Smith A. Title. 2024.'), 'Smith A. Title. 2024.')
+
+    def test_long_name_ends_after_a_complete_item(self):
+        text = '藥品許可證：' + '、'.join(f'drug{i:03d}（第 {i:06d}、{i:06d} 號）' for i in range(60))
+        name = nc.citation_name(text)
+        self.assertLessEqual(len(name), 500)
+        self.assertTrue(name.endswith(' 號）'))
+        self.assertTrue(text.startswith(name + '、'))
+
+    def test_long_name_keeps_decimals_and_parentheses_whole(self):
+        text = 'Trial ' + 'odds 1.51 for drug (1.2, 3.4), ' * 30
+        self.assertTrue(nc.citation_name(text).endswith('(1.2, 3.4)'))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -6689,9 +6689,9 @@
   "traps.0.desc": "자가항체 titer가 항상 질병 중증도와 평행하다고 오인함"
  },
  "pemphigus-vegetans-oral": {
-  "_src": "d36fa40467b5",
+  "_src": "286331381bf3",
   "name": "Pemphigus vegetans는 구강 침범이 흔함",
-  "how.0.t": "증식성 천포창(pemphigus vegetans)의 구강 침범을 묻는 문항(함정: 구강 침범이 흔함)",
+  "how.0.t": "증식성 천포창(pemphigus vegetans)의 구강 침범을 묻는 문항(함정: 구강 침범이 드물다고 함, 실제로는 흔함)",
   "traps.0.desc": "증식성 천포창(pemphigus vegetans)은 구강 점막을 거의 침범하지 않는다고 오인함"
  },
  "pv-autoantigen": {

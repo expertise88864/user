@@ -704,7 +704,7 @@
         '<text x="70" y="240" text-anchor="middle" font-family="Inter" font-size="13" fill="#5e574e">+ PDL / 5-FU</text>' +
         '</g>' +
         '<text x="360" y="295" text-anchor="middle" font-family="Inter" font-size="13" fill="#8b8378">Source: Jacob ICAS 2001 classification · Boen Dermatol Surg 2019 review · Goodman & Baron 2006 grading</text>' +
-        '</svg><figcaption>圖. 凹陷疤切面對比 — 用形態決定治療，單一文章/雷射難搞定混合型疤痕</figcaption></figure>';
+        '</svg><figcaption>圖. 凹陷疤切面對比 — 用形態決定治療，單一療法或單一雷射難搞定混合型疤痕</figcaption></figure>';
     },
 
     // JAK kinase tree

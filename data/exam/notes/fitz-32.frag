@@ -115,7 +115,7 @@
 <tr><td>Pigmentosus inversus</td><td>Intertriginous and flexural areas</td></tr>
 <tr><td>Nail</td><td>Fingernails &gt; toenails</td></tr>
 <tr><td>Palmoplantar</td><td>Malleoli, palms, soles</td></tr>
-<tr><td>Lichen planopilaris</td><td>Classic: vertex scalp；另有 frontal fibrosing alopecia、Graham-Little-Piccardi-Lasseur syndrome</td></tr>
+<tr><td>Lichen planopilaris</td><td>Classic: vertex scalp；另有 frontal fibrosing alopecia、Graham-Little-Piccardi-Lassueur syndrome</td></tr>
 <tr><td>Oral：Reticular</td><td>Buccal mucosa and mucobuccal folds</td></tr>
 <tr><td>Oral：Atrophic</td><td>Attached gingiva</td></tr>
 <tr><td>Oral：Hypertrophic</td><td>Buccal mucosa</td></tr>

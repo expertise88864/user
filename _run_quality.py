@@ -289,6 +289,8 @@ CHECK_STEPS: list[list[str]] = [
     [PY, "_gen_hans_pages.py", "--check"],
     [PY, "_gen_ko_pages.py", "--check"],
     [PY, "-m", "unittest", "_test_ko_site"],
+    # Every PubMed link opens the article its citation names (offline table).
+    [PY, "-m", "unittest", "_test_pubmed_refs"],
     ["node", "--test", "_test_hans_core.mjs"],
     [PY, "-m", "unittest", "_test_hans_pages"],
     ["node", "--test", "_test_word_editor_source.mjs"],
