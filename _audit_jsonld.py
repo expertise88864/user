@@ -104,6 +104,35 @@ def require_ref_object(rel: str, typ: str, field: str, value, errors: list[str])
         errors.append(f"{rel}: {typ}.{field} missing @id or name")
 
 
+# Korean and Japanese pages are translations the physician has not reviewed
+# (DECISIONS D-33); only the Chinese original carries the review claim.
+UNREVIEWED_TRANSLATIONS = ("ko/", "ja/")
+REVIEW_FIELDS = ("reviewedBy", "lastReviewed")
+
+
+def is_unreviewed_translation(rel: str) -> bool:
+    return rel.startswith(UNREVIEWED_TRANSLATIONS)
+
+
+def check_review_claims(rel: str, nodes: list[dict]) -> list[str]:
+    """A translation nobody medical has read must not say it was reviewed."""
+    if not is_unreviewed_translation(rel):
+        return []
+    found: list[str] = []
+
+    def walk(value) -> None:
+        if isinstance(value, dict):
+            found.extend(f for f in REVIEW_FIELDS if f in value)
+            for item in value.values():
+                walk(item)
+        elif isinstance(value, list):
+            for item in value:
+                walk(item)
+
+    walk(nodes)
+    return [f"{rel}: {f} claims a review the translation did not have (D-33)" for f in found]
+
+
 def check_physician_identity(rel: str, nodes: list[dict]) -> list[str]:
     """Anything claiming to BE the physician must spell his name correctly.
 
@@ -148,6 +177,8 @@ def audit_object(rel: str, canonical: str, obj: dict, errors: list[str], type_co
     for typ in types:
         type_counts[typ] = type_counts.get(typ, 0) + 1
         for field in REQUIRED_FIELDS.get(typ, []):
+            if field in REVIEW_FIELDS and is_unreviewed_translation(rel):
+                continue
             if field not in obj:
                 errors.append(f'{rel}: {typ} missing required field "{field}"')
 
@@ -175,6 +206,8 @@ def audit_object(rel: str, canonical: str, obj: dict, errors: list[str], type_co
                     f"{rel}: MedicalScholarlyArticle image object needs "
                     f'@type "ImageObject" and a url')
         for field in ("author", "reviewedBy", "publisher"):
+            if field in REVIEW_FIELDS and is_unreviewed_translation(rel):
+                continue
             require_ref_object(rel, "MedicalScholarlyArticle", field, obj.get(field), errors)
 
     if "MedicalWebPage" in types:
@@ -194,6 +227,8 @@ def audit_object(rel: str, canonical: str, obj: dict, errors: list[str], type_co
         if isinstance(main, dict) and main.get("@id") == obj.get("@id"):
             errors.append(f"{rel}: MedicalWebPage mainEntity points at itself")
         for field in ("author", "reviewedBy"):
+            if field in REVIEW_FIELDS and is_unreviewed_translation(rel):
+                continue
             require_ref_object(rel, "MedicalWebPage", field, obj.get(field), errors)
 
     if "FAQPage" in types:
@@ -299,6 +334,7 @@ def main() -> int:
 
         errors.extend(dangling_same_page_refs(rel, canonical, page_nodes))
         errors.extend(check_physician_identity(rel, page_nodes))
+        errors.extend(check_review_claims(rel, page_nodes))
 
         if rel.startswith("blog/") and rel not in {"blog/index.html", "blog/topics.html"} and not is_noindex(src):
             # Schema type expectation depends on article category:

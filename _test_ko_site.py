@@ -81,6 +81,42 @@ class UnitTests(unittest.TestCase):
         self.assertIn(('attr', '回到頂端'), collect(out))
 
 
+class ReviewClaimTests(unittest.TestCase):
+    """D-33: the physician reviewed the Chinese page, not the translation."""
+
+    LD = ('<script type="application/ld+json">{"@type":"MedicalWebPage","mainEntityOfPage":"https://x/a",'
+          '"reviewedBy":{"@type":"Physician","@id":"https://x/about#physician","name":"陳翊嘉 醫師"},'
+          '"keywords":"k","lastReviewed":"2026-05-04","audience":{"@type":"MedicalAudience"}}</script>')
+
+    def test_prepare_removes_the_claim_and_keeps_valid_json(self):
+        out = ko.prepare(self.LD)
+        data = json.loads(out[out.index('{'):out.rindex('}') + 1])
+        self.assertEqual(sorted(data), ['@type', 'audience', 'keywords', 'mainEntityOfPage'])
+
+    def test_a_claim_in_an_unknown_shape_stops_the_build(self):
+        for body in ('{"reviewedBy":[{"name":"x"}]}', '{"lastReviewed":"2026-05-04","a":1}'):
+            with self.assertRaises(ValueError):
+                ko.prepare(f'<script type="application/ld+json">{body}</script>')
+
+    def test_audit_rejects_the_claim_on_translations_only(self):
+        import _audit_jsonld as audit
+        nodes = [{'@graph': [{'reviewedBy': {'@id': 'x'}, 'lastReviewed': '2026-05-04'}]}]
+        for rel in ('ko/blog/vitiligo.html', 'ja/tools.html'):
+            self.assertEqual(len(audit.check_review_claims(rel, nodes)), 2)
+        for rel in ('blog/vitiligo.html', 'en/blog/vitiligo.html', 'zh-hans/blog/vitiligo.html'):
+            self.assertEqual(audit.check_review_claims(rel, nodes), [])
+
+    def test_visible_label_names_the_chinese_original(self):
+        for lang, label in (('ko', '중국어 원문 의사 검토 '), ('ja', '中国語原文の医師校閲 ')):
+            seen = 0
+            for path in sorted((ko.ROOT / f'data/{lang}/site').glob('*.json')):
+                for zh, text in json.loads(path.read_text(encoding='utf-8')).items():
+                    if isinstance(text, str) and zh.startswith('醫師審閱 2'):
+                        self.assertEqual(text, label + zh.split()[-1], path.name)
+                        seen += 1
+            self.assertGreater(seen, 0)
+
+
 class LookupTests(unittest.TestCase):
     def test_page_table_then_common_then_chrome_then_names(self):
         with tempfile.TemporaryDirectory() as tmp:

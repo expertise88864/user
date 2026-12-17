@@ -214,9 +214,23 @@ def remove_element(src: str, open_marker: str, name: str = 'div') -> str:
     raise ValueError(f'unbalanced <{name}> after {open_marker!r}')
 
 
+# The physician reviewed the Chinese page, not its translation (D-33): the
+# structured data of a translated page must not claim a review.
+JSONLD_SCRIPT_RE = re.compile(r'<script\b[^>]*application/ld\+json', re.I)
+REVIEW_CLAIM_RE = re.compile(r',\s*"(?:reviewedBy"\s*:\s*\{[^{}]*\}|lastReviewed"\s*:\s*"[^"]*")')
+
+
+def drop_review_claims(script: str) -> str:
+    script = REVIEW_CLAIM_RE.sub('', script)
+    if '"reviewedBy"' in script or '"lastReviewed"' in script:
+        raise ValueError('a review claim survived in the structured data')
+    return script
+
+
 def prepare(src: str) -> str:
-    """The zh page as a translated page starts from: no English prose block and
-    no zh/en attribute pairs (outside scripts and styles)."""
+    """The zh page as a translated page starts from: no English prose block, no
+    zh/en attribute pairs (outside scripts and styles), no review claim in the
+    structured data."""
     src = remove_element(src, '<div id="proseEn"')
     if 'id="proseEn"' in src:
         raise ValueError('an English prose block survived; its opening tag must start with <div id="proseEn"')
@@ -228,6 +242,8 @@ def prepare(src: str) -> str:
         if token.startswith('<') and not token.startswith(('<!--', '</')) and \
                 tag_name(token) not in ('script', 'style'):
             token = strip_lang_pairs(token)
+        elif JSONLD_SCRIPT_RE.match(token):
+            token = drop_review_claims(token)
         out.append(token)
         pos = m.end()
     out.append(src[pos:])

@@ -36,7 +36,7 @@
 </section>
 
 <section class="ex-note" id="caps">
-<h2>2. Cryopyrin-Associated Periodic Syndromes, CAPS（冷凝素相關週期性症候群）</h2>
+<h2>2. Cryopyrin-Associated Periodic Syndromes, CAPS（cryopyrin 相關週期性症候群）</h2>
 <h3>Epidemiology &amp; Pathogenesis（流行病學與致病機轉）</h3>
 <ul>
 <li>CAPS（cryopyrinopathies）由 <strong><em>NLRP3</em>（cryopyrin）的 autosomal dominant gain-of-function mutations</strong> 造成。<span class="ex-ref">p.623</span></li>
