@@ -19,7 +19,9 @@
 
   // Page language codes and their <html lang>; LANG_KEY also holds 简体, a
   // choice without a page language of its own.
-  DN.LANGS = { zh: 'zh-TW', en: 'en', ko: 'ko', ja: 'ja' };
+  // The language tags the pages are published with. Pagefind picks its index by the page's
+  // tag; a tag it has no index for gets whichever language has the most pages.
+  DN.LANGS = { zh: 'zh-Hant-TW', en: 'en', ko: 'ko', ja: 'ja' };
   DN.LANG_KEY = { zh: 1, en: 1, hans: 1, ko: 1, ja: 1 };
 
   DN.cookieGet = function (name) {

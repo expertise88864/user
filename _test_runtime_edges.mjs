@@ -84,7 +84,7 @@ test('article numbering keeps ISO-date order without initializing locale collati
   assert.equal(dn.compareDates(null,''), 0);
 });
 test('language refresh avoids redundant mutations but translates new content and repairs labels', () => {
-  let lang = 'zh-TW', langWrites = 0, attrWrites = 0;
+  let lang = 'zh-Hant-TW', langWrites = 0, attrWrites = 0;
   const attrs = new Map([['aria-label', '搜尋'], ['data-zh-aria-label', '搜尋'], ['data-en-aria-label', 'Search']]);
   const label = { getAttribute: name => attrs.get(name) ?? null,
     setAttribute: (name, value) => { attrWrites++; attrs.set(name, value); } };
@@ -131,6 +131,14 @@ test('language refresh avoids redundant mutations but translates new content and
   assert.equal(plainText.textContent,'Custom visible text');
 });
 
+test('the runtime keeps the language tag each page is published and indexed with', () => {
+  const window = {DN:{}};
+  vm.runInNewContext(readFileSync(new URL('./blog/blog-shared.js', import.meta.url), 'utf8'), {window, document:{}});
+  for (const [code, page] of [['zh','index.html'], ['en','en/index.html'], ['ko','ko/index.html'], ['ja','ja/index.html']]) {
+    const tag = readFileSync(new URL('./' + page, import.meta.url), 'utf8').match(/<html lang="([^"]+)"/)[1];
+    assert.equal(window.DN.LANGS[code], tag, page);
+  }
+});
 test('reading metadata adds no information bar and initializes once (author decision 2026-11-20)', () => {
   const appended = [];
   const prose = {textContent:'皮'.repeat(3500) + ' ' + Array(800).fill('word').join(' ')};
