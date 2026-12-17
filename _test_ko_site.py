@@ -94,6 +94,13 @@ class DashboardTests(unittest.TestCase):
             for phrase in self.GONE:
                 self.assertNotIn(phrase, text, rel)
 
+    def test_the_longer_labels_of_chart_1_are_smaller(self):
+        rule = 'html:is([lang="en"],[lang="ja"]) svg[aria-labelledby="chart1-title"] text[y="335"]{font-size:10px}'
+        for rel in self.PAGES:
+            text = (ko.ROOT / rel).read_text(encoding='utf-8')
+            self.assertIn(rule, text, rel)
+            self.assertEqual(len(re.findall(r'<text[^>]* y="335"', text)), 8, rel)
+
     def test_the_reading_record_is_described_as_it_works(self):
         tracker = (ko.ROOT / 'blog' / 'blog-article-reading.js').read_text(encoding='utf-8')
         self.assertIn('THRESHOLD_PCT = 0.70;', tracker)
