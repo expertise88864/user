@@ -1089,8 +1089,8 @@ ARIA_LABEL_TRANSLATIONS: dict[str, str] = {
         'Bar chart comparing hepatitis B reactivation risk in psoriasis patients with chronic hepatitis B on biologics: about 26% without antiviral prophylaxis and about 7.7% with prophylaxis (entecavir or tenofovir); no reactivation in the available data with secukinumab or ustekinumab plus prophylaxis; a few cases still occurred with TNF-α inhibitors.',
     'Spironolactone 治療 ≥45 歲女性的高血鉀風險矩陣：以年齡（45-64 vs ≥65）與共病（無 vs ≥1 項）分為 4 格，最低風險 6.3% 在「45-64 + 無共病」格，最高風險 28.1% 在「≥65 + ≥1 共病」格。':
         'Hyperkalemia risk matrix for spironolactone in women aged ≥45: four cells by age (45–64 vs ≥65) and comorbidity (none vs ≥1); lowest risk 6.3% in "45–64, no comorbidity", highest 28.1% in "≥65, ≥1 comorbidity".',
-    'Spironolactone 高血鉀時序圖：起始後 1-4 週（研究分析窗，與仿單建議的 1 週內首次追蹤相近）實際只抓到 0.8% 個案；平均高血鉀在 20.5 個月才出現；可能誘因為脫水、新增共病、新增藥物。':
-        "Timeline of hyperkalemia on spironolactone: weeks 1–4 after starting (the study's analysis window, close to the label's advice to check within the first week) caught only 0.8% of cases; on average hyperkalemia appeared at 20.5 months; possible triggers were dehydration, a new comorbidity or a new drug.",
+    'Spironolactone 高血鉀時序圖：起始後 1-4 週（研究分析窗，與仿單建議的 1 週內首次追蹤相近）398 人中實際只有 3 人（0.8%）出現高血鉀；平均高血鉀在 20.5 個月才出現；可能誘因為脫水、新增共病、新增藥物。':
+        "Timeline of hyperkalemia on spironolactone: weeks 1–4 after starting (the study's analysis window, close to the label's advice to check within the first week) saw hyperkalemia in only 3 of 398 patients (0.8%); on average hyperkalemia appeared at 20.5 months; possible triggers were dehydration, a new comorbidity or a new drug.",
     'Spironolactone 合併 LDOM 副作用頻率長條圖：多毛 12.3%、姿態性低血壓 12.0%、月經異常 7.4%、水腫 4.6%、頭痛 4.2%、乳房脹痛 4.2%、起疹 3.5%、心悸 3.0%。':
         'Bar chart of side-effect frequency with spironolactone plus low-dose oral minoxidil: hypertrichosis 12.3%, orthostatic hypotension 12.0%, menstrual irregularity 7.4%, edema 4.6%, headache 4.2%, breast tenderness 4.2%, rash 3.5%, palpitations 3.0%.',
     # Glossary search box (2026-12-13).

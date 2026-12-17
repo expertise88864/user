@@ -1,6 +1,6 @@
 # ChenDermatologist · 陳翊嘉醫師 · 皮膚科衛教筆記
 
-Last updated 2026-12-01 · 50 articles · by Dr. Chen Yi-Jia (R3 Dermatology Resident, Taiwan)
+Last updated 2026-12-17 · 50 articles · by Dr. Chen Yi-Jia (R3 Dermatology Resident, Taiwan)
 
 Bilingual zh-Hant / en. ZH source is authoritative; EN mirror is machine-translated and provided for accessibility only.
 
@@ -2189,7 +2189,7 @@ Tazarotene 外用、Calcitriol（如 Silkis，限 < 35% 體表面積）：同屬
 ---
 ## Spironolactone 在皮膚科安全嗎？2026 JAAD 兩篇研究：≥45 歲女性高血鉀風險與合併 minoxidil 開立指南
 URL: https://chendermatologist.com/blog/spironolactone-dermatology-safety
-Updated: 2026-10-16
+Updated: 2026-12-17
 Section: Research Summary
 Reading time: PT31M
 Tags: Spironolactone 安全性, Spironolactone safety
@@ -2276,7 +2276,7 @@ Spironolactone 劑量
 
 整體 398 名 ≥45 歲女性中，10.1%（40 人）出現高血鉀。但拆成年齡與共病分層後差距很大：
 
-圖一、年齡 × 共病 高血鉀風險矩陣。最低風險組（45-64 歲、無共病）為 6.3%；最高風險組（≥65 歲、≥1 共病）為 28.1%（NNS=5，意即每篩 5 名高風險女性可抓到 1 例高血鉀）。但即使在最高風險組，因高血鉀而真正調整治療的比例也只有 15.6%。
+圖一、年齡 × 共病 高血鉀風險矩陣。最低風險組（45-64 歲、無共病）為 6.3%；最高風險組（≥65 歲、≥1 共病）為 28.1%（NNS=5，意即以 45-64 歲、無共病的女性為參考，每篩 5 名高風險女性可多找到 1 例高血鉀）。但即使在最高風險組，因高血鉀而真正調整治療的比例也只有 15.6%。
 
 獨立風險因子（多變量邏輯式迴歸（multivariable logistic regression）調整 spironolactone 劑量、年齡、共病、併用藥、基線鉀 / 肌酸酐後）：
 
@@ -2292,9 +2292,9 @@ Spironolactone 劑量：OR 1.01（95% CI 0.99-1.02，P=.349）。每增加 1 mg 
 
 這篇研究最大的臨床啟示之一：FDA 仿單建議在 spironolactone 起始或調整劑量後 1 週內驗血鉀；但實際上 398 名 ≥45 歲女性中，只有 3 名（0.8%）在「初始後 1-4 週」這個時間窗發生高血鉀，平均出現高血鉀的時間是用藥後 20.5 ± 21.2 個月（中位 12.5 個月，IQR 3.6-32.5）。
 
-圖二、高血鉀時序：仿單建議 vs 真實世界。FDA 仿單聚焦起始或調整劑量後 1 週內的監測，但研究中起始後 1-4 週（黃框）只抓到 0.8% 個案；真實平均出現時間是用藥後 20.5 個月，反映的多半是後續事件（脫水、新增共病、加入新藥）而非起始期的本身影響。
+圖二、高血鉀時序：仿單建議 vs 真實世界。FDA 仿單聚焦起始或調整劑量後 1 週內的監測，但研究中398 人中只有 3 人（0.8%）在起始後 1-4 週（黃框）出現高血鉀；真實平均出現時間是用藥後 20.5 個月，反映的多半是後續事件（脫水、新增共病、加入新藥）而非起始期的本身影響。
 
-這個發現翻轉了過去常見的監測邏輯。如果 99% 以上的高血鉀都不會在初始 4 週內出現，那「初始期密集監測」這件事的檢出率可能很低。研究團隊也指出：高血鉀更可能反映「治療進行中出現的新事件」——例如夏天脫水、新發高血壓加 ACEi、肌酸酐慢慢上升的早期 CKD。所以監測重點不應該只在初始期、而應該在「臨床狀況有變動」的時候。
+這個發現翻轉了過去常見的監測邏輯。既然約 92.5% 的高血鉀不在第 1–4 週出現，那「初始期密集監測」這件事的檢出率可能很低。研究團隊也指出：高血鉀更可能反映「治療進行中出現的新事件」——例如夏天脫水、新發高血壓加 ACEi、肌酸酐慢慢上升的早期 CKD。所以監測重點不應該只在初始期、而應該在「臨床狀況有變動」的時候。
 
 反直覺發現二：發生了高血鉀，多半不影響處置
 
