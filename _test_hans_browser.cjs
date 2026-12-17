@@ -683,7 +683,8 @@ module.exports = async function checkHansChoice(browser) {
     await page.waitForFunction(() => typeof window.DN.searchRender === 'function');
     await page.locator('#dn-cmdk-input').fill('乾癬');
     await page.waitForFunction(() => document.querySelector('#dn-cmdk-results a[href="/ja/blog/psoriasis-overview"] mark'));
-    const titles = await page.locator('#dn-cmdk-results .t').allTextContents();
+    // Articles only: exam chapters join the list when their index has loaded, and their titles are English.
+    const titles = await page.locator('#dn-cmdk-results a[href^="/ja/blog/"] .t').allTextContents();
     assert.ok(titles.length && titles.every(t => /[\u3040-\u30ff]/.test(t)), titles.join(' | '));
     rows.push('Japanese site page: menu, links, diagram labels and search titles');
   });
