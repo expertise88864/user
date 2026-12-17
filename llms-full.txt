@@ -10,7 +10,7 @@ For citation rules and structural metadata, see https://chendermatologist.com/ll
 ---
 ## 病毒疣完整介紹：類型、傳染、冷凍與水楊酸、足底疣與雞眼、何時看醫師
 URL: https://chendermatologist.com/blog/warts-overview
-Updated: 2026-12-01
+Updated: 2026-12-17
 Section: Treatment & Therapy
 Reading time: PT66M
 Tags: 病毒疣, Warts
@@ -2206,7 +2206,7 @@ Key Points
 
 最高風險組：≥65 歲 + ≥1 共病 28.1%（NNS=5）；最低風險組：45-64 歲健康女性 6.3%；劑量無關（OR 1.01，P=.349），25 mg 跟 200 mg 風險差不多。
 
-時序大反轉：仿單建議起始或調整劑量後 1 週內抽血、之後定期追蹤，但實際只有 0.8%（3/398）在起始後 1-4 週發生高血鉀；平均出現是用藥後 20.5 個月。表示真實風險不是「初始期」，而是長期治療中的慢性風險。
+時序大反轉：仿單建議起始或調整劑量後 1 週內抽血、之後定期追蹤，但實際只有 0.8%（3/398）在起始後 1-4 週發生高血鉀；平均出現是用藥後 20.5 個月。表示真實風險不是「初始期」，而是長期治療中的慢性風險。但要注意：398 人中只有 30.9% 在起始後 4 週內抽過血；後來出現高血鉀的 40 人中，也只有 15 人（37.5%）在這段時間驗過鉀，所以早期的高血鉀可能被低估。
 
 Spironolactone + LDOM 合併：總副作用率 37.7%，多毛（hypertrichosis）12.3%、姿態性低血壓相關（頭暈 / 起身昏 / 姿態性低血壓）12.0%、水腫 <5%。46% 不需任何處置，94.3% 純門診管理。
 
@@ -2338,9 +2338,6 @@ Spironolactone 劑量：OR 1.01（95% CI 0.99-1.02，P=.349）。每增加 1 mg 
 59.5% 無相關共病；高血壓 19.0%、肥胖 17.8%、心律不整 6.25%、低血壓 2.08%、CKD 1.85%、姿態性低血壓 0.23%
 
 併用藥
-77.8% 沒有併用其他血壓影響藥；最常見 β-blocker 9.5%、ACE inhibitor 5.1%、ARB 3.7%、CCB 3.2%、thiazide 3.2%
-
-Spironolactone 劑量
 
 [... truncated; fetch canonical URL for full text ...]
 
@@ -2627,7 +2624,7 @@ Mahajan 等人（Brigham & Women's Hospital, Harvard）2026 年 6 月發表的�
 ---
 ## 白斑停藥後會復發嗎？維持治療與復發風險評估
 URL: https://chendermatologist.com/blog/vitiligo-maintenance-clinical
-Updated: 2026-10-18
+Updated: 2026-12-17
 Section: Research Summary
 Reading time: PT20M
 Tags: 白斑復發, Vitiligo relapse
@@ -2672,7 +2669,7 @@ Tags: 白斑復發, Vitiligo relapse
 
 這是這篇研究最有臨床價值的發現。研究團隊把患者分成四組(無手腳/無甲狀腺、僅手腳、僅甲狀腺、兩者皆有)、結果顯示：
 
-圖 1 ⸺ Joint exposure model：把患者分成四組後、單獨「僅手腳」或「僅甲狀腺」其實在校正後並未達到統計顯著（臨界值 1.35、1.07）。但「兩者同時存在」風險飆到 2.44 倍、達到強顯著(p < 0.001)。這顯示兩個因子有疊加效應、應視為一個高風險族群、而非各自獨立累加。資料來源：Shih HY, Ng CY et al. Br J Dermatol 2026;194:854–861, Table 2.
+圖 1 ⸺ Joint exposure model：把患者分成四組後、單獨「僅手腳」或「僅甲狀腺」其實在校正後並未達到統計顯著（僅手腳 aHR 1.35，p = 0.051，接近臨界；僅甲狀腺 aHR 1.07，p = 0.755，差異不明顯）。但「兩者同時存在」風險飆到 2.44 倍、達到強顯著(p < 0.001)。這顯示兩個因子有疊加效應、應視為一個高風險族群、而非各自獨立累加。資料來源：Shih HY, Ng CY et al. Br J Dermatol 2026;194:854–861, Table 2.
 
 ✦ 患者自我評估的簡單問題：
 
@@ -2799,8 +2796,6 @@ BSA < 5% / 5–10% / > 10%
 4 組 joint-exposure 模型： 以「皆無」為參考、僅手腳 aHR 1.35(0.99–1.83、p = 0.051)；僅甲狀腺 aHR 1.07(0.69–1.62、p = 0.755)；兩者皆有 aHR 2.44(1.64–3.59、p < 0.001) — 強烈的加成（additive）效應。
 
 這個模式在統計上頗有意義：個別因子校正後不顯著、但同時存在時顯著、暗示「兩個因子各自只是微弱訊號、但同時存在時代表更深層的全身性免疫失調」。臨床上、應將「手腳 + 甲狀腺」族群獨立分層、不能只看個別因子。
-
-未達顯著的相關因子 — anti-TPO、ANA、家族史與病灶範圍
 
 
 [... truncated; fetch canonical URL for full text ...]
@@ -4824,9 +4819,9 @@ Wilkinson M, Orton D, et al. ESCD/BSCA position statement on patch testing — r
 ---
 ## 日光性角化症 AK + 鱗狀細胞癌 SCC 完整衛教
 URL: https://chendermatologist.com/blog/actinic-keratosis-scc
-Updated: 2026-10-16
+Updated: 2026-12-17
 Section: Treatment & Therapy
-Reading time: PT10M
+Reading time: PT11M
 Tags: 皮膚癌, AK / SCC
 
 什麼是日光性角化症（actinic keratosis, AK）？
@@ -4842,8 +4837,8 @@ Olsen 分級（I / II / III）
 觸診感覺
 
 第 I 級（輕度）
-平坦、淡紅、易見、薄鱗屑
-難看、易摸到
+平坦、淡紅、薄鱗屑，不易看見
+粗糙有砂礫感，摸得到比看得到明顯
 
 第 II 級（中度）
 粉紅 / 紅、明顯鱗屑、稍隆起
@@ -4980,7 +4975,7 @@ Diclofenac 3% gel
 每天 2 次 × 60-90 天
 效果較溫和、療程長
 
-台灣健保給付情況：液態氮冷凍治療屬健保醫療服務給付項目（51017C，適應症含日光性角化症、波文氏症）；5-FU、imiquimod、tirbanibulin 等外用藥在健保藥品給付規定中沒有額外限制條文（其中 5-FU 乳膏目前台灣無供貨），是否給付以醫師處方當下的健保收載品項為準；光動力療法（PDT）為自費（健保不給付）。Ingenol mebutate (Picato) 因 2020 年 EMA 因可能促進腫瘤的安全疑慮而下市、目前不再使用 (de Berker 2017, BJD updated note)。
+台灣健保給付情況：液態氮冷凍治療屬健保醫療服務給付項目（51017C，適應症含日光性角化症、波文氏症）；5-FU、imiquimod、tirbanibulin 等外用藥在健保藥品給付規定中沒有額外限制條文（其中 5-FU 乳膏目前台灣無供貨），是否給付以醫師處方當下的健保收載品項為準；光動力療法（PDT）為自費（健保不給付）。Ingenol mebutate (Picato)：2020 年歐洲藥品管理局因皮膚癌風險疑慮先暫停使用，廠商隨後撤銷歐盟許可，目前不再使用 (de Berker 2017, BJD updated note)。
 
 波文氏症（原位鱗狀細胞癌）治療
 
@@ -5471,7 +5466,7 @@ UpToDate: Treatment of acne scars. Accessed 2026. 「來源」
 ---
 ## 白斑（Vitiligo）完整衛教
 URL: https://chendermatologist.com/blog/vitiligo
-Updated: 2026-10-18
+Updated: 2026-12-17
 Section: Treatment & Therapy
 Reading time: PT11M
 Tags: 白斑, Vitiligo
@@ -5545,10 +5540,11 @@ SV + NSV 同時存在
 客觀評估：使用 VASI（Vitiligo Area Scoring Index）、VES、面部 VES 評估病變程度與活動度
 心理社會壓力篩檢：白斑對外觀影響大，焦慮、自卑、社交退縮普遍。需要時轉介心理支持
 共病篩檢：白斑常合併其他自體免疫疾病，必須篩檢甲狀腺功能與抗甲狀腺抗體（TSH、anti-TPO；BAD 2021 R2，GPP，包含兒童）。其他可能合併：第 1 型糖尿病、惡性貧血、愛迪生氏病（Addison's disease）、紅斑性狼瘡Eleftheriadou 2021, BJD
-BAD 2021 一般處置 4 條（R5–R9）生活品質與心理評估：DLQI、PHQ-9、GAD-7、VIPs、VitiQoL — 有中重度心理困擾應轉介認知行為治療（CBT）（R5/R27，↑↑）
+BAD 2021 一般處置 5 條（R5–R9）生活品質與心理評估：DLQI、PHQ-9、GAD-7、VIPs、VitiQoL — 有中重度心理困擾應轉介認知行為治療（CBT）（R5/R27，↑↑）
+提供衛教單張（R6，GPP）
 醫療攝影或 BSA 紀錄：每 3-6 個月追蹤反應（R8）；可使用 www.vitiligo-calculator.com
 維他命 D：完全避光者建議測 25(OH)D，必要時補充 D3 10-25 μg/day(R7，GPP)；無證據支持外用維他命 D 類似物（Θ）
-防曬：白斑與周圍正常皮膚應使用 UVA 4-5 星 + SPF 50 防曬（R9，↑↑） — 兼顧避免曬傷誘發科伯納現象（Koebner phenomenon）、與正常皮膚色差控制Eleftheriadou 2021, BJD
+防曬：白斑與周圍正常皮膚應使用 UVA 4-5 星 + SPF 50 防曬（R9，GPP） — 兼顧避免曬傷誘發科伯納現象（Koebner phenomenon）、與正常皮膚色差控制Eleftheriadou 2021, BJD
 治療階梯（依 TDA 2024 共識）
 第一線治療（局限性病灶 ≤ 10% 體表）
 方式
@@ -6076,7 +6072,7 @@ Omalizumab 給付條文（§6.2.6）僅列「重度持續性氣喘」（12 歲�
 ---
 ## 結節性癢疹是什麼？Prurigo nodularis 中文、症狀與治療
 URL: https://chendermatologist.com/blog/prurigo-nodularis
-Updated: 2026-11-30
+Updated: 2026-12-17
 Section: Treatment & Therapy
 Reading time: PT10M
 Tags: 結節性癢疹, Prurigo Nodularis
@@ -6254,10 +6250,9 @@ Meggitt SJ, Anstey AV, Mohd Mustapa MF, Reynolds NJ, Wakelin S. British Associat
 Warren RB, Weatherhead SC, Smith CH, et al. British Association of Dermatologists' guidelines for the safe and effective prescribing of methotrexate for skin disease 2016. Br J Dermatol. 2016;175(1):23-44. 「來源」
 Berth-Jones J, Exton LS, Ladoyanni E, et al. British Association of Dermatologists guidelines for the safe and effective prescribing of oral ciclosporin in dermatology 2018. Br J Dermatol. 2019;180(6):1312-1338. 「來源」
 臺灣皮膚科醫學會。 結節性癢疹診斷與管理共識(TDA Consensus for Diagnosis and Management of Prurigo Nodularis). 2024 年 9 月。
-Pereira MP, et al. EADV recommendations for the diagnosis and treatment of chronic prurigo.J Eur Acad Dermatol Venereol. 2018;32(7):1059-1065. 「來源」
+Pereira MP, et al. European Academy of Dermatology and Venereology European Prurigo Project: expert consensus on the definition, classification and terminology of chronic prurigo.J Eur Acad Dermatol Venereol. 2018;32(7):1059-1065. 「來源」
 Yosipovitch G, et al. Efficacy and safety of dupilumab in adults with prurigo nodularis (LIBERTY-PN PRIME / PRIME 2).Nat Med. 2023;29(5):1180-1190. 「來源」
 Kwatra SG, et al. Phase 3 trial of nemolizumab in patients with prurigo nodularis (OLYMPIA 2).N Engl J Med. 2023;389(17):1579-1589. 「來源」
-Galderma. U.S. FDA approval for Nemluvio® (nemolizumab) for adult patients living with prurigo nodularis. 2024-08-13. [Galderma]
 
 [... truncated; fetch canonical URL for full text ...]
 
@@ -7314,7 +7309,7 @@ Fitzpatrick V-VI 型膚色：1064 nm Nd:YAG 為較安全選擇；532 / 694 / 755
 ---
 ## 圓禿（鬼剃頭）完整衛教
 URL: https://chendermatologist.com/blog/alopecia-areata
-Updated: 2026-11-18
+Updated: 2026-12-17
 Section: Treatment & Therapy
 Reading time: PT21M
 Tags: 圓禿, Alopecia areata
@@ -8016,7 +8011,7 @@ UpToDate: Acneiform eruption secondary to epidermal growth factor receptor (EGFR
 ---
 ## 外用類固醇完整指南
 URL: https://chendermatologist.com/blog/topical-steroids-guide
-Updated: 2026-11-19
+Updated: 2026-12-17
 Section: Treatment & Therapy
 Reading time: PT11M
 Tags: 外用類固醇, Topical steroids
@@ -8589,7 +8584,7 @@ F-VASI 75 第 24 週約 30%、第 52 週約 50%(TRuE-V1/V2)
 ---
 ## 美白成分完整解析
 URL: https://chendermatologist.com/blog/skin-whitening-agents
-Updated: 2026-10-18
+Updated: 2026-12-17
 Section: Products & Drugs
 Reading time: PT8M
 Tags: 美白, Whitening agents
@@ -8872,14 +8867,14 @@ OTC 弱：熊果素、麴酸 — 輔助使用
 延伸閱讀：肝斑專題看 肝斑 7 大迷思；外用酸類詳細看 外用酸類完整衛教；防曬要點看 防曬 8 大迷思。
 
 參考資料
-Bala HR, et al. Oral Tranexamic Acid for the Treatment of Melasma: A Review. Br J Dermatol. 2018. 「來源」
+Bala HR, et al. Oral Tranexamic Acid for the Treatment of Melasma: A Review. Dermatol Surg. 2018;44(6):814-825. 「來源」
 Schulte BC, et al. Azelaic acid: evidence-based update. J Drugs Dermatol. 2015;14(9):964-968. 「來源」
 Hakozaki T, et al. The effect of niacinamide on reducing cutaneous pigmentation. Br J Dermatol. 2002;147(1):20-31. 「來源」
 Kang HY, et al. Tranexamic acid in melasma: systematic review. Br J Dermatol. 2017;177(4):1030-1041. 「來源」
 Pinnell SR. Cutaneous photodamage, oxidative stress, and topical antioxidant protection. J Am Acad Dermatol. 2003;48(1):1-19. 「來源」
 Sarkar R, et al. Melasma update. Indian J Dermatol. 2014;59(5):488. 「來源」
-Mansouri P, et al. Cysteamine in melasma. Br J Dermatol. 2015;173(1):209-217. 「來源」
-Lima PB, et al. Topical 5% cysteamine vs 4% hydroquinone in melasma — randomized trial.Int J Dermatol. 2020;59(12):1531-1536. 「來源」
+Mansouri P, et al. Evaluation of the efficacy of cysteamine 5% cream in the treatment of epidermal melasma: a randomized double-blind placebo-controlled trial. Br J Dermatol. 2015;173(1):209-217. 「來源」
+Lima PB, et al. A comparative study of topical 5% cysteamine versus 4% hydroquinone in the treatment of facial melasma in women.Int J Dermatol. 2020;59(12):1531-1536. 「來源」
 FDA. CARES Act 2020 — removal of hydroquinone from OTC monograph; only 4% hydroquinone by Rx. 2020. [FDA]
 UpToDate: Melasma — Management. Accessed 2026.
 衛福部食藥署 — 美白成分管理規範與不法添加抽查資料。
@@ -8887,7 +8882,7 @@ UpToDate: Melasma — Management. Accessed 2026.
 ---
 ## 防曬 8 大迷思
 URL: https://chendermatologist.com/blog/sunscreen-myths
-Updated: 2026-11-19
+Updated: 2026-12-17
 Section: Myths & Facts
 Reading time: PT7M
 Tags: 防曬, Sunscreen
@@ -8943,7 +8938,7 @@ A6 個月以下嬰兒避免擦防曬，以遮蔽和避光為主。6 個月以上
 Lim HW, et al. AAD position statement on sun protection.J Am Acad Dermatol. 2018;78(2):e25-e26. 「來源」
 Matta MK, et al. Effect of sunscreen application on plasma concentration of sunscreen active ingredients (FDA MUsT study).JAMA. 2020;323(3):256-267. 「來源」
 FDA. Final Rule on Sunscreen Drug Products for OTC Human Use (Deemed Final Order, 2021).[FDA]
-Lyons AB, et al. Photoprotection beyond UV — visible light and infrared.J Am Acad Dermatol. 2021;84(5):1393-1397. 「來源」
+Lyons AB, et al. Photoprotection beyond ultraviolet radiation: A review of tinted sunscreens.J Am Acad Dermatol. 2021;84(5):1393-1397. 「來源」
 Schalka S, Steiner D. Brazilian consensus on photoprotection. An Bras Dermatol. 2014;89(6 Suppl 1):1-74. 「來源」
 Lim HW, et al. Adverse effects of ultraviolet radiation. J Am Acad Dermatol. 2017;76(5):866-875. 「來源」
 Castanedo-Cazares JP, et al. Iron oxide-containing sunscreens for melasma. Photodermatol Photoimmunol Photomed. 2014;30(1):35-42. 「來源」
@@ -8953,7 +8948,7 @@ UpToDate: Selection of sunscreen and sun-protective measures. 「來源」
 ---
 ## 肝斑 7 大迷思
 URL: https://chendermatologist.com/blog/melasma-myths
-Updated: 2026-11-19
+Updated: 2026-12-17
 Section: Myths & Facts
 Reading time: PT8M
 Tags: 肝斑, Melasma
@@ -9033,7 +9028,7 @@ BB / CC 霜
 挑有 SPF + 帶有色素粉體者
 
 迷思 6：男生不會有肝斑
-「肝斑都是女生的問題，男生不會吧。」男性也會，只是比例較低（約佔肝斑病人 10%)。男性肝斑成因更偏重「陽光暴露 + 慢性發炎」，荷爾蒙影響較小。男性肝斑常見特徵：
+「肝斑都是女生的問題，男生不會吧。」男性也會，只是比例較低：約佔肝斑病人 10–20%，各研究差異大（波多黎各約 10%，印度兩篇約 20–26%）。男性肝斑成因更偏重「陽光暴露 + 慢性發炎」，荷爾蒙影響較小。男性肝斑常見特徵：
 戶外工作者（漁夫、工地、業務、外送）
 長期未防曬
 位置：臉頰、下顎線、額頭
@@ -9058,13 +9053,13 @@ Q肝斑 PTT 推薦的雷射 / 藥膏值得買嗎？
 APTT/Dcard 高討論的：三合一藥膏（Tri-Luma）需處方、限期 8-12 週，自行長期使用會皮膚萎縮反黑。傳明酸 Lumius、純氫醌 4%、Skinoren 雅若都是有實證的處方/醫美選項。雷射要選對：低能量皮秒 toning（蜂巢皮秒）6-10 次有效，傳統強脈衝雷射會誘發肝斑反黑。Q肝斑多久能消？
 A肝斑是慢性疾病無法根治，可控制不可斷根。完整治療 6-12 個月可顯著淡化（改善 50-70%），貿然停藥或停止防曬就容易復發。要把它當「血壓糖尿病」 — 終身管理。Q懷孕生完肝斑會自己消嗎？
 A部分產後肝斑會在 6-12 個月內自然淡化（若哺乳結束、停止口服避孕藥）。但已存在多年的肝斑、有家族史的、停經期再起的，通常不會自然消退。哺乳期可使用「物理性防曬+杜鵑花酸」溫和方案，生完哺乳結束再考慮三合一藥膏或雷射。Q男生會不會有肝斑？
-A會。男性肝斑約占 10-20%，亞洲（尤其印度、東南亞）男性比例更高。臨床表現相同，治療相同。男性肝斑常被誤認為曬斑而錯誤雷射造成反黑加重。Q肝斑健保有給付嗎？
+A會。男性約佔肝斑病人 10–20%，各研究差異大（波多黎各約 10%，印度兩篇約 20–26%）；亞洲（尤其印度、東南亞）男性比例更高。臨床表現相同，治療相同。男性肝斑常被誤認為曬斑而錯誤雷射造成反黑加重。Q肝斑健保有給付嗎？
 A肝斑雷射 toning 以改善外觀為目的，屬自費項目，健保不給付。三合一藥膏（如 Tri-Luma）在健保藥品給付規定中沒有相關條文，是否為健保收載品項以處方當下為準；口服傳明酸用於肝斑屬仿單適應症以外的使用，而健保處方原則上須符合藥品許可證登載之適應症（藥品給付規定通則七），是否給付請依醫師說明。自費費用依醫療院所而定。少數合併嚴重接觸性皮膚炎可能用健保藥處理發炎。參考資料
 Sarkar R, et al. Melasma update. Indian J Dermatol. 2014;59(5):488. 「來源」
 Kang HY, et al. Tranexamic acid in melasma: systematic review. Br J Dermatol. 2017;177(4):1030-1041. 「來源」
 Bala HR, et al. Oral tranexamic acid for the treatment of melasma: a review.Dermatol Surg. 2018;44(6):814-825. 「來源」
 Pasquali P, et al. Iron oxide-containing sunscreens are effective for melasma in real-world conditions.J Cosmet Dermatol. 2020;19(3):671-675. 「來源」
-Lima PB, et al. A comparative study of topical 5% cysteamine versus 4% hydroquinone in melasma.Int J Dermatol. 2020;59(12):1531-1536. 「來源」
+Lima PB, et al. A comparative study of topical 5% cysteamine versus 4% hydroquinone in the treatment of facial melasma in women.Int J Dermatol. 2020;59(12):1531-1536. 「來源」
 Ogbechie-Godec OA, Elbuluk N. Melasma: an Up-to-Date Comprehensive Review. Dermatol Ther (Heidelb). 2017;7(3):305-318. 「來源」
 Castanedo-Cazares JP, et al. Iron oxide-containing sunscreens for melasma. Photodermatol Photoimmunol Photomed. 2014;30(1):35-42. 「來源」
 Paasch U, et al. S2k guideline: Laser therapy of the skin (German guideline) — melasma section.J Dtsch Dermatol Ges. 2022;20(9):1248-1267. 「來源」
@@ -9073,9 +9068,9 @@ UpToDate: Melasma: Management. Accessed 2026.
 ---
 ## 玫瑰痤瘡 6 大迷思
 URL: https://chendermatologist.com/blog/rosacea-myths
-Updated: 2026-11-19
+Updated: 2026-12-17
 Section: Myths & Facts
-Reading time: PT21M
+Reading time: PT22M
 Tags: 酒糟肌, Rosacea
 
 什麼是玫瑰痤瘡（酒糟肌）？
@@ -9162,7 +9157,7 @@ BAD 2021 指引將蠕形蟎視為「促成因子（contributor）」而非單一
 口服一線（R13，↑↑）：亞抗生素劑量 doxycycline 40 mg 調控釋放劑型（modified-release）每日 1 次（純抗發炎，不易產生抗藥性），或 doxycycline 100 mg 每日 1 次。
 避免使用 minocycline（BAD 2021 R14，↑↑ 反向強推薦）：副作用風險（藥物性紅斑性狼瘡、DRESS 症候群、皮膚 / 牙齒色素沉著）顯著高於其他四環黴素，效益 / 風險比劣於 doxycycline。（註：美國 FDA 於 2024 年核准低劑量 minocycline 40 mg 延長釋放劑型用於玫瑰斑，與 BAD 指引所指的一般劑量 minocycline 不同。）
 抗生素管理（antimicrobial stewardship）（R5，GPP）：避免長期使用口服抗生素，療程通常 8-16 週後評估減量或停藥。
-頑固個案（R15，↑）：間歇低劑量口服 Isotretinoin 0.25-0.30 mg/kg/day（指引建議 10-20 mg/day, 3-6 個月）。
+頑固個案（R15，↑）：低劑量口服 Isotretinoin（德國 S2k 2022 建議 0.1–0.3 mg/kg/day；BAD 2021 R15 以 0.25 mg/kg 為例、採間歇使用）（指引建議 10-20 mg/day, 3-6 個月）。
 頑固性潮紅（R16，↑）：口服 propranolol 或 carvedilol（仿單外使用，off-label）；TDA 2022 也納入肉毒桿菌素稀釋皮內注射（microbotox）。
 酒糟鼻 / 鼻部增厚（R18）：雷射 / 手術修整（汽化型 CO₂ 雷射、Er:YAG 雷射、電燒）；早期可試 Isotretinoin。
 眼部酒糟（R19-R23，↑↑）：避開誘發因子、溫熱敷眼瞼、眼瞼清潔（lid hygiene）、人工淚液 / 眼用潤滑劑；R20 提醒檢視可能惡化眼表的全身用藥（如 isotretinoin、抗組織胺）；R23 必要時轉介眼科。
@@ -9190,16 +9185,13 @@ BAD 2021 指引將蠕形蟎視為「促成因子（contributor）」而非單一
 
 持續性紅斑（含潮紅）
 Brimonidine 0.33% gel（R11 ↑、德國 S2k ↑↑）、Oxymetazoline 1% cream（R12 ↑、2017 FDA 核准）+ 防曬 + 神經醯胺保濕；頑固性潮紅可考慮口服 Propranolol（R16 ↑）或 microbotox（TDA 2022 新增）(Hampton 2021, BJD)
-血管雷射：脈衝染料雷射（PDL）／KTP 雷射／強脈衝光（IPL）× 6-10 次，可改善毛細血管擴張
-
-丘疹膿皰型（PPR）
 
 [... truncated; fetch canonical URL for full text ...]
 
 ---
 ## 落髮 / 雄性禿 7 大迷思
 URL: https://chendermatologist.com/blog/hairloss-myths
-Updated: 2026-11-19
+Updated: 2026-12-17
 Section: Myths & Facts
 Reading time: PT9M
 Tags: 落髮, Hair loss
@@ -9315,7 +9307,7 @@ A輕度（<25%）約 50% 在 1 年內自然恢復。重度或全頭（alopecia t
 Olsen EA, et al. Summation and recommendations for the safe and effective use of topical and oral minoxidil.J Am Acad Dermatol. 2025;93(2):457-465. 「來源」
 Rudnicka L, et al. European expert consensus statement on the systemic treatment of alopecia areata.J Eur Acad Dermatol Venereol. 2024;38(4):687-694. 「來源」
 Mysore V, Shashikumar BM. Guidelines on the use of finasteride in androgenetic alopecia. Indian J Dermatol Venereol Leprol. 2016;82(2):128-134. 「來源」
-Olsen EA, et al. Topical minoxidil in male pattern baldness. J Am Acad Dermatol. 1990;22(4):643-646. 「來源」
+Olsen EA, et al. Five-year follow-up of men with androgenetic alopecia treated with topical minoxidil. J Am Acad Dermatol. 1990;22(4):643-646. 「來源」
 King B, et al. Two phase 3 trials of baricitinib for alopecia areata. N Engl J Med. 2022;386(18):1687-1699. 「來源」
 UpToDate: Treatment of androgenetic alopecia in men. Accessed 2026. 「來源」
 臺灣皮膚科醫學會。 圓禿診斷及治療共識. 2024.

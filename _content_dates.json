@@ -8,16 +8,16 @@
     "hash": "fc5fcd1d2638f7e2a4cf2980f571530a1a566c1108a9cbf2c11fc706da0e12e8"
   },
   "actinic-keratosis-scc": {
-    "date": "2026-10-16",
-    "hash": "cc0f1c71572e8d639a759123234000af0aa8149ff65db092b4158e1ab7113ce5"
+    "date": "2026-12-17",
+    "hash": "8db16ddcd9c0f97b962f565faa363ffc98f2c21d1c18fff902a2b5b4a86cad08"
   },
   "ai-dermatology-roles": {
     "date": "2026-10-16",
     "hash": "51afa86bce228f00e0a1c2817e9257e49c19705d4b7bd219f45e9e84b59f6ba2"
   },
   "alopecia-areata": {
-    "date": "2026-11-18",
-    "hash": "d18e2258c496c78f571c905e5aa365fcfc2c5e93a5a5382df68fdaef21ee7e58"
+    "date": "2026-12-17",
+    "hash": "93d8f5adca96497b3c0ba4aa180f426de4c38a172523308d2a80a96a15606e6a"
   },
   "atopic-dermatitis-child-growth": {
     "date": "2026-11-18",
@@ -68,8 +68,8 @@
     "hash": "03ac82b50b2d8a04d81a4b5cdee820b0d4e10f5a3afd32c0c3d88ef6674dc369"
   },
   "hairloss-myths": {
-    "date": "2026-11-19",
-    "hash": "671292614b87ae6ab25de41014893c61f53bb2bb2652f3667ebf19c9d1ec7ff5"
+    "date": "2026-12-17",
+    "hash": "2214536cffec379a1c37be71a083118af8454dd6cb22d96b96dc70e4e04a9adb"
   },
   "hand-eczema-overview": {
     "date": "2026-11-21",
@@ -84,8 +84,8 @@
     "hash": "ce5015e68e64858f233cc8d5910f491b73d347706e35f04ef46039272ce0b158"
   },
   "isotretinoin-clinical": {
-    "date": "2026-11-19",
-    "hash": "6430a8d28406cb25a28e42239085fedf69ec8df5ae9dd52235577c875df78fad"
+    "date": "2026-12-17",
+    "hash": "4d178b015892db1206b5faea1371baa8be8a2f3adbfa341021d3a5cf44c3592d"
   },
   "iud-hair-loss": {
     "date": "2026-11-18",
@@ -104,8 +104,8 @@
     "hash": "dcad2d64a8e37d53d59a2855cf55d5c080fcc20f36a91d8ad341ba2f6f65d9cf"
   },
   "melasma-myths": {
-    "date": "2026-11-19",
-    "hash": "6ccdb5e72e9d3e545862986324040783aae59b004ffbb6176178a1c9ea13fd49"
+    "date": "2026-12-17",
+    "hash": "8cb17f31eb389e0b0ddefb89ed2b007bf8c361a1b673b4bcf829353d41a3d0b2"
   },
   "mpox-care": {
     "date": "2026-11-25",
@@ -132,12 +132,12 @@
     "hash": "696dacc8955c540063b6521bf52d0b9c068f986a15206f3f15f1085dde0e332c"
   },
   "prurigo-nodularis": {
-    "date": "2026-11-30",
-    "hash": "6c3b269fb9df0a230d5d0a505ea62773f89dcb8722901e117854ae23ced4263e"
+    "date": "2026-12-17",
+    "hash": "50355f75f09587380021695ccc9245d0a056f09eb0e129c76640ea5dec2b6b7c"
   },
   "psoriasis-biologic-monitoring": {
     "date": "2026-12-17",
-    "hash": "c25547397e0e3a23689be951ea7bf5ace1bfc767652d2f37ee6d41cb0f6469e6"
+    "hash": "5e17f7ef09de1dea2965fdfee541e3cd9adda9a9f10598a4ab77be53ba1f8ad1"
   },
   "psoriasis-overview": {
     "date": "2026-11-21",
@@ -148,8 +148,8 @@
     "hash": "26c4fbb725eeec79cd5205d33c0da581e47f50604a1102b7860c46c18e37b40b"
   },
   "rosacea-myths": {
-    "date": "2026-11-19",
-    "hash": "b776055b065bcc4510a0f72243fe16b97b1e25deb93d87eb37e3c1fcaa0376d6"
+    "date": "2026-12-17",
+    "hash": "924613c2c4d2328686582e457f991b9e08ef4fa9de9bc249c64ed6d887265cab"
   },
   "semaglutide-hair-loss": {
     "date": "2026-11-18",
@@ -164,16 +164,16 @@
     "hash": "3d90b776fbc985f5f4c60f0fd7e789e17cb30e752ec869b4d27647f08f5b402d"
   },
   "skin-whitening-agents": {
-    "date": "2026-10-18",
-    "hash": "2443326f871725340b8c7cf6fc3d7e2fecff7514372d074ec6c119464076bd27"
+    "date": "2026-12-17",
+    "hash": "3ba3a9b347ade4ffeb1c40b6eb4a311170bfb0310aae5d1f580ccab35da0cbdc"
   },
   "spironolactone-dermatology-safety": {
     "date": "2026-12-17",
-    "hash": "db58de57bcf9bc79b473dc94597bddaa9170789f71f615838fe702319f2ea678"
+    "hash": "e2b2bcd1606db843cf9c92d54847803a925b09b06b06446d99ab5922ae32c05e"
   },
   "sunscreen-myths": {
-    "date": "2026-11-19",
-    "hash": "34238bdffbe853ed0ae032b4f89d03fe6dec45b3777d73f5c1aa589cd308d38e"
+    "date": "2026-12-17",
+    "hash": "2bed9aa44c32df0e7953f2e299a11c3a53775f8e704439ee67ef3d2d45ae7198"
   },
   "targeted-therapy-skin": {
     "date": "2026-11-19",
@@ -185,34 +185,34 @@
   },
   "toenail-mechanical-disorders": {
     "date": "2026-12-17",
-    "hash": "0890811bb4b105cb0f03fae1a71dfbcb4e3ea20b60520bff4c40c30b3a7ac8bf"
+    "hash": "553c69330083565fb6638d40ac8f7ae3ec5059b0c497cc83b40c0aec6ed6300b"
   },
   "topical-acids-clinical": {
-    "date": "2026-10-17",
-    "hash": "a2a96c759fd3e9498de0a197417bb75663d5497791cd2908bbc32437dacc9931"
+    "date": "2026-12-17",
+    "hash": "fc9c76af548abfe01e871ebcd9fb87d4e8b741a16abcfc7eff9e9492b3e5954d"
   },
   "topical-acids-patient": {
     "date": "2026-10-16",
     "hash": "351734d0ffdc08db75880b04dbc378508f9b19bd3bb1afe9fb33e815ef765595"
   },
   "topical-steroids-guide": {
-    "date": "2026-11-19",
-    "hash": "07048ef02ce8e87fd3da2e3790f9a7f308379021bbb121f321b08512f040548a"
+    "date": "2026-12-17",
+    "hash": "5e5b1451b14f7bb9301e7674674d0fe2477e5cd1052f7d53e929e16d3f1a6f41"
   },
   "urticaria-overview": {
     "date": "2026-11-21",
     "hash": "b70b43e81dac56f45cdf8112237591473ef2ecf362c0549628fd2c1f0a4c4896"
   },
   "vitiligo": {
-    "date": "2026-10-18",
-    "hash": "3e65383b69f543b8d7079eabbb83f3fa1985148e6969010c7ca86fa67cec7254"
+    "date": "2026-12-17",
+    "hash": "38c8c6ad513f9d7380b96d7164284602269bd7ba9ce515989be3e21b896f0d7a"
   },
   "vitiligo-maintenance-clinical": {
-    "date": "2026-10-18",
-    "hash": "52a35f77de26922a5733306dc85a6a192a80de85d956ba701ec49f43665162ba"
+    "date": "2026-12-17",
+    "hash": "d916935469651ec22958acf12e2f7f94bd9da8a408f900854b6e7c74b748e91a"
   },
   "warts-overview": {
-    "date": "2026-12-01",
-    "hash": "d1566f665b90f12624ee88c25f555f7f46e6706e436874ab748ef1c77a8f304e"
+    "date": "2026-12-17",
+    "hash": "704c35ba73ae85c98b50f18658ca26e87f4effa13bd18706518f2db2072b50de"
   }
 }
