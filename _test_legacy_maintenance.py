@@ -140,6 +140,19 @@ class AutomaticHTMLScopeTests(unittest.TestCase):
         self.assertEqual({n:(self.root/n).read_bytes() for n in excluded},{n:originals[n] for n in excluded})
         self.assertEqual({n:(self.root/n).read_bytes() for n in public+english},once)
 
+    def test_schema_batch_leaves_the_translated_site_pages_alone(self):
+        # Their JSON-LD comes normalized from the Chinese page, without the review claim (D-33).
+        body = '<head><title>Nonmedical UI fixture</title><script type="application/ld+json">{"@type":"MedicalWebPage","name":"Old fixture"}</script></head>'
+        kept = ['ko/index.html', 'ja/tools.html', 'ja/blog/new.html']
+        for name in kept + ['ja/exam/index.html', 'en/index.html']:
+            self.write(name, body)
+        with patch.object(self.schema, 'ROOT', self.root), patch.object(sys, 'argv', ['_normalize_schema.py', '--include-en']), redirect_stdout(io.StringIO()):
+            self.schema.main()
+        for name in kept:
+            self.assertEqual((self.root / name).read_bytes(), body.encode(), name)
+        for name in ['ja/exam/index.html', 'en/index.html']:
+            self.assertNotEqual((self.root / name).read_bytes(), body.encode(), name)
+
     def test_schema_batch_accepts_a_lexical_root_with_parent_segments(self):
         (self.root / 'alias').mkdir()
         body = '<head><script type="application/ld+json">{"@type":"MedicalWebPage","name":"Old fixture"}</script></head>'

@@ -602,12 +602,21 @@ def normalize_file(path: Path) -> bool:
     return changed
 
 
+def translated_site_page(path: Path) -> bool:
+    """A Korean or Japanese page that _gen_ko_pages.py makes from the Chinese page, whose
+    JSON-LD is normalized already. Normalizing it here would put back the review claim
+    that page must not carry (D-33). The exam pages are written by _gen_exam.py instead."""
+    parts = path.relative_to(ROOT.resolve()).parts
+    return parts[0] in {"ko", "ja"} and parts[1] != "exam"
+
+
 def main() -> None:
     include_en = "--include-en" in sys.argv
     targets = [
         path
         for path in site_html_files(ROOT, include_en=include_en)
         if path.name not in {"404.html", "offline.html", "admin.html", "reset-sw.html"}
+        and not translated_site_page(path)
     ]
     n = 0
     for path in targets:
