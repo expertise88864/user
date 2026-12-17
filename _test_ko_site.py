@@ -387,5 +387,21 @@ class SiteTests(unittest.TestCase):
             self.assertTrue(set(manifest) <= set(ko.source_pages()))
 
 
+class DatedLabelTests(unittest.TestCase):
+    """An edit moves the date of the "content updated" label; the label must not fall back to Chinese."""
+
+    def test_a_date_no_table_lists_is_translated(self):
+        for lang, label in (('ko', '내용 업데이트'), ('ja', '内容更新')):
+            lookup = ko.Lookup('/about', common={}, lang=lang)
+            self.assertEqual(lookup('html', '內容更新 2099-01-31'), f'{label} 2099-01-31')
+            self.assertEqual(lookup.missing, [])
+
+    def test_only_the_whole_label_matches(self):
+        lookup = ko.Lookup('/about', common={}, lang='ja')
+        for text in ('內容更新 2099-01-31 起', '內容更新'):
+            self.assertEqual(lookup('html', text), text)
+        self.assertEqual(len(lookup.missing), 2)
+
+
 if __name__ == '__main__':
     unittest.main()

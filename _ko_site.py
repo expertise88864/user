@@ -486,6 +486,16 @@ def chrome_table(lang: str = 'ko') -> dict[str, str]:
     return UI
 
 
+# The date of this label moves with every edit of an article, so no table can list every date.
+DATED_LABELS = {'內容更新': {'ko': '내용 업데이트', 'ja': '内容更新'}}
+DATED_LABEL_RE = re.compile(r'(' + '|'.join(DATED_LABELS) + r') (\d{4}-\d{2}-\d{2})')
+
+
+def dated_label(text: str, lang: str) -> str | None:
+    m = DATED_LABEL_RE.fullmatch(text)
+    return f'{DATED_LABELS[m.group(1)][lang]} {m.group(2)}' if m else None
+
+
 class Lookup:
     """The translation of a zh unit: the page's own table, then common.json, then
     the site chrome table the exam pages use (chrome_table)."""
@@ -495,6 +505,7 @@ class Lookup:
         self.own = load_table(page_key(route), root, lang)
         self.common = load_table(COMMON, root, lang) if common is None else common
         self.chrome = chrome_table(lang)
+        self.lang = lang
         self.missing: list[str] = []
 
     def __call__(self, kind: str, text: str) -> str:
@@ -507,6 +518,8 @@ class Lookup:
                 ko = html_lib.escape(ko, quote=kind == 'attr')
         if ko is None:
             ko = NAMES.get(text)
+        if ko is None:
+            ko = dated_label(text, self.lang)
         if ko is None:
             self.missing.append(text)
             return text
