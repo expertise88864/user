@@ -42,8 +42,8 @@ def fold(text: str) -> str:
 
 def citations(src: str) -> list[tuple[str, str]]:
     """(PMID, text of its citation). A citation is the list item, cell or line around
-    the link; when that holds several links, the text after the previous link. A link
-    with no year of its own ("[Part 1][Part 2]") belongs to the citation before it."""
+    the link; when that holds several links, the text after the previous link. Only a
+    bare "[Part 2]" belongs to the citation before it."""
     src = re.sub(r"<script[\s\S]*?</script>", lambda m: " " * len(m[0]), src)
     links = list(LINK_RE.finditer(src))
     found: list[tuple[str, str]] = []
@@ -56,7 +56,7 @@ def citations(src: str) -> list[tuple[str, str]]:
             end = src.find("</a>", m.end(), end) if "</a>" in src[m.end():end] else end
         shares = previous is not None and previous > start
         own = plain_text(src[previous if shares else start:end])
-        if shares and not re.search(r"(?:19|20)\d\d", own.replace(m[1], "")):
+        if shares and re.fullmatch(r"\W*Part \d\W*", own):
             own = f"{found[-1][1]} {own}"
         found.append((m[1], own))
         previous = end

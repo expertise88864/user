@@ -36,6 +36,9 @@ class PubmedRefsTest(unittest.TestCase):
         first, second = refs.citations(page)
         self.assertEqual(first, ("222", "Ständer S. IMMvent. 2024. PMID 222"))
         self.assertIn("first author", refs.page_problem(second[1], TABLE["refs"]["111"]))
+        undated = refs.citations(page.replace("BE READY. 2024.", "BE READY."))[1]
+        self.assertNotIn("Ständer", undated[1])
+        self.assertIsNotNone(refs.page_problem(undated[1], TABLE["refs"]["111"]))
 
     def test_part_links_share_the_citation_and_open_their_own_part(self):
         link = '<a href="https://pubmed.ncbi.nlm.nih.gov/%d/">[Part %d]</a>'
