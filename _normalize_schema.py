@@ -318,6 +318,12 @@ def webpage_id(meta: dict[str, str]) -> str:
     return meta["canonical"] + "#webpage"
 
 
+def carries_review_claim(meta: dict[str, str]) -> bool:
+    """The physician reviewed the Chinese page; the English, Korean and Japanese
+    translations must not claim a review (DECISIONS D-33, D-35)."""
+    return not re.match(r"(?:en|ko|ja)\b", meta.get("lang") or "", re.I)
+
+
 def _apply_article_fields(obj: dict, path: Path, meta: dict[str, str],
                           metrics: dict[str, int] | None,
                           is_blog_article: bool, primary: bool) -> None:
@@ -340,7 +346,11 @@ def _apply_article_fields(obj: dict, path: Path, meta: dict[str, str],
     that identify it as such.
     """
     obj["author"] = PHYSICIAN_REF
-    obj["reviewedBy"] = PHYSICIAN_REF
+    if carries_review_claim(meta):
+        obj["reviewedBy"] = PHYSICIAN_REF
+    else:
+        obj.pop("reviewedBy", None)
+        obj.pop("lastReviewed", None)
     if meta.get("title"):
         # MedicalWebPage uses `name`; Article uses `headline`. Set both so the
         # field is correct regardless of @type.
@@ -532,7 +542,7 @@ def build_medical_webpage(src: str, path: Path,
         "description": meta["description"],
         "audience": {"@type": "MedicalAudience", "audienceType": "Patient"},
         "author": PHYSICIAN_REF,
-        "reviewedBy": PHYSICIAN_REF,
+        **({"reviewedBy": PHYSICIAN_REF} if carries_review_claim(meta) else {}),
         "isPartOf": {"@type": "WebSite", "name": "ChenDermatologist", "url": DOMAIN + "/"},
     }
     if meta.get("canonical"):

@@ -104,9 +104,9 @@ def require_ref_object(rel: str, typ: str, field: str, value, errors: list[str])
         errors.append(f"{rel}: {typ}.{field} missing @id or name")
 
 
-# Korean and Japanese pages are translations the physician has not reviewed
-# (DECISIONS D-33); only the Chinese original carries the review claim.
-UNREVIEWED_TRANSLATIONS = ("ko/", "ja/")
+# English, Korean and Japanese pages are translations the physician has not
+# reviewed (DECISIONS D-33, D-35); only the Chinese original carries the review claim.
+UNREVIEWED_TRANSLATIONS = ("en/", "ko/", "ja/")
 REVIEW_FIELDS = ("reviewedBy", "lastReviewed")
 
 

@@ -139,9 +139,9 @@ class ReviewClaimTests(unittest.TestCase):
     def test_audit_rejects_the_claim_on_translations_only(self):
         import _audit_jsonld as audit
         nodes = [{'@graph': [{'reviewedBy': {'@id': 'x'}, 'lastReviewed': '2026-05-04'}]}]
-        for rel in ('ko/blog/vitiligo.html', 'ja/tools.html'):
+        for rel in ('ko/blog/vitiligo.html', 'ja/tools.html', 'en/blog/vitiligo.html'):
             self.assertEqual(len(audit.check_review_claims(rel, nodes)), 2)
-        for rel in ('blog/vitiligo.html', 'en/blog/vitiligo.html', 'zh-hans/blog/vitiligo.html'):
+        for rel in ('blog/vitiligo.html', 'zh-hans/blog/vitiligo.html'):
             self.assertEqual(audit.check_review_claims(rel, nodes), [])
 
     def test_visible_label_names_the_chinese_original(self):

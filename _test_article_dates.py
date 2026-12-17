@@ -20,7 +20,7 @@ from _normalize_date_modified import prose_hash
 PILL = ('<span class="ml-3 inline-block px-2 py-0.5 rounded-full bg-mint-100 text-teal-700 '
         'text-[10.5px] font-semibold normal-case tracking-normal"')
 ZH = "內容更新 2026-10-16 · 醫師審閱 2026-05-05"
-EN = "Content updated 2026-10-16 · Physician reviewed 2026-05-05"
+EN = "Content updated 2026-10-16 · Chinese original physician-reviewed 2026-05-05"
 BODY = "<p>" + "皮膚衛教內容。" * 80 + "</p>"
 
 

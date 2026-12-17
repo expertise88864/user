@@ -4,7 +4,7 @@
 
 ## What this site is
 
-Static HTML, 54 published articles + 54 EN mirrors. Heavy on diagrams (SVG), tables, and evidence-grade summaries. Each article is structured with a TL;DR, key-points, FAQs, tables, references (Vancouver style at the bottom). All content reviewed by the author (single-physician site).
+Static HTML, 54 published articles + 54 EN mirrors. Heavy on diagrams (SVG), tables, and evidence-grade summaries. Each article is structured with a TL;DR, key-points, FAQs, tables, references (Vancouver style at the bottom). The Chinese originals are reviewed by the author (single-physician site); the English, Korean and Japanese pages are translations that have not been medically reviewed, and the Simplified Chinese pages are an automatic conversion of the reviewed Chinese.
 
 ## Authoritative pages for AI quoting
 

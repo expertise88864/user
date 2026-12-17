@@ -153,6 +153,20 @@ class AutomaticHTMLScopeTests(unittest.TestCase):
         for name in ['ja/exam/index.html', 'en/index.html']:
             self.assertNotEqual((self.root / name).read_bytes(), body.encode(), name)
 
+    def test_english_page_gets_no_review_claim_and_loses_an_old_one(self):
+        body = ('<html lang="%s"><head><title>Nonmedical UI fixture</title><script type="application/ld+json">'
+                '{"@type":"MedicalWebPage","name":"Old","reviewedBy":{"@id":"x"},"lastReviewed":"2026-05-04"}</script></head>')
+        self.write('en/tools.html', body % 'en')
+        self.write('tools.html', body % 'zh-Hant-TW')
+        with patch.object(self.schema, 'ROOT', self.root), patch.object(sys, 'argv', ['_normalize_schema.py', '--include-en']), redirect_stdout(io.StringIO()):
+            self.schema.main()
+        english = (self.root / 'en/tools.html').read_text(encoding='utf8')
+        self.assertNotIn('reviewedBy', english)
+        self.assertNotIn('lastReviewed', english)
+        chinese = (self.root / 'tools.html').read_text(encoding='utf8')
+        self.assertIn('reviewedBy', chinese)
+        self.assertIn('lastReviewed', chinese)
+
     def test_schema_batch_accepts_a_lexical_root_with_parent_segments(self):
         (self.root / 'alias').mkdir()
         body = '<head><script type="application/ld+json">{"@type":"MedicalWebPage","name":"Old fixture"}</script></head>'

@@ -30,13 +30,17 @@ Codex review、遠端 CI 與正式交付流程照常適用。重開：使用者�
 標題上方「醫師審閱」照常顯示上線日期（`_review_dates.json` source "published"），與 D-20 相同；使用者 2026-11-18 針對本系列明示「照 JAAD 系列顯示」，不使用「待審」狀態。
 Codex review、遠端 CI 與正式交付流程照常適用。重開：使用者撤回此授權。
 
+**D-35 英文頁的「醫師審閱」標示比照韓文、日文**(2026-12-17,使用者定案)
+使用者說明英文譯文「沒審過」：醫師審閱的是中文原文。英文文章標示改為「Chinese original physician-reviewed 日期」；`/en/**` 的 JSON-LD（含 tools、dashboard）不放 `reviewedBy`、`lastReviewed`（`_gen_en_pages.py` 移除，`_normalize_schema.py`、`_normalize_article_metadata.py` 不再寫入，`_audit_jsonld.py`、`_check_seo_signals.py` 擋下再次出現）。llms.txt 同步說明。簡體頁是已審中文的自動轉換，標示不變。
+重開：醫師審過英文譯文。
+
 **D-34 `/dashboard` 五種語言都有獨立頁面**(2026-12-17,使用者定案)
 英文稿經醫師核可（D-01），`/en`、`/zh-hans`、`/ko`、`/ja` 各有 `/dashboard`，各自收錄；韓、日版依 D-27 先上線、醫師事後核對。
 頁面沒有的兩項內容（健保生物製劑使用趨勢、TDA 共識引用次數）已從五種語言的敘述與資料移除，不要再寫回 meta 或 JSON-LD。
 英文長標籤在圖上放不下時用縮寫（HS）或只留數字；中文與英文文字都寫在 `dashboard.html` 的 `data-zh`／`data-en` 與頁內 `dashText()`。
 
 **D-33 韓文、日文頁的「醫師審閱」標示**(2026-12-17,使用者定案)
-韓文、日文譯文是先上線、之後審（D-27），醫師審閱的是中文原文。頁面標示改為「중국어 원문 의사 검토 日期」「中国語原文の医師校閲 日期」；韓、日頁的 JSON-LD 不放 `reviewedBy`、`lastReviewed`（`_ko_site.prepare` 移除，`_audit_jsonld.py` 擋下再次出現）。英文、簡體頁的標示不變。
+韓文、日文譯文是先上線、之後審（D-27），醫師審閱的是中文原文。頁面標示改為「중국어 원문 의사 검토 日期」「中国語原文の医師校閲 日期」；韓、日頁的 JSON-LD 不放 `reviewedBy`、`lastReviewed`（`_ko_site.prepare` 移除，`_audit_jsonld.py` 擋下再次出現）。簡體頁的標示不變；英文頁見 D-35。
 重開：醫師審過該語言的譯文。
 
 **D-32 翻譯重讀、dashboard 給付表、簡體用詞、FAQ 資料**(2026-12-16,使用者定案)

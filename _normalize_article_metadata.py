@@ -294,8 +294,12 @@ def process_article(fp: Path, homepage_tags: dict[str, dict[str, str]],
         # A stale review date is a much smaller fault than one the site
         # manufactures on its own, so an unknown slug keeps whatever the page
         # already had and says so, rather than inventing a date.
-        reviewed = REVIEW_DATES.get(slug, "")
-        if not re.match(r"^\d{4}-\d{2}-\d{2}$", reviewed):
+        # The date belongs to the Chinese page: the English translation has not
+        # been reviewed and must not carry it (DECISIONS D-35).
+        reviewed = "" if is_en else REVIEW_DATES.get(slug, "")
+        if is_en:
+            obj.pop("lastReviewed", None)
+        elif not re.match(r"^\d{4}-\d{2}-\d{2}$", reviewed):
             reviewed = str(obj.get("lastReviewed") or "")[:10]
             if re.match(r"^\d{4}-\d{2}-\d{2}$", reviewed):
                 _unledgered.add(slug)

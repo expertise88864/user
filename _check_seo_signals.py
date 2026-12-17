@@ -1248,7 +1248,7 @@ CONTENT_DATES_FILE = ROOT / "_content_dates.json"
 _ISO = r"(\d{4}-\d{2}-\d{2})"
 VISIBLE_DATES = {
     "zh": re.compile(rf"^內容更新 {_ISO} · 醫師審閱 {_ISO}$"),
-    "en": re.compile(rf"^Content updated {_ISO} · Physician reviewed {_ISO}$"),
+    "en": re.compile(rf"^Content updated {_ISO} · Chinese original physician-reviewed {_ISO}$"),
 }
 DATES_PILL_RE = re.compile(
     r'<span\b[^>]*\bdata-dn-article-dates=""[^>]*>'
@@ -1297,7 +1297,7 @@ def check_visible_article_dates() -> None:
 
     Owner's decision 2026-10-17: every article header shows
     "內容更新 <dateModified> · 醫師審閱 <lastReviewed>" (English mirror:
-    "Content updated … · Physician reviewed …"). The single hand-typed
+    "Content updated … · Chinese original physician-reviewed …"). The single hand-typed
     "更新 YYYY-MM-DD" it replaces was maintained by nobody: nhi-derm-drugs
     still said 2026-05-05 after its 2026-10 NHI rewrite, and readers took that
     to mean the NHI rules were never updated.
@@ -1305,7 +1305,7 @@ def check_visible_article_dates() -> None:
     Each visible date is compared with BOTH its JSON-LD field and its ledger,
     so neither a stale page nor a page normalized from the wrong ledger passes:
       content date == dateModified == _content_dates.json
-      review date  == lastReviewed == _review_dates.json (TD-74: declared by
+      review date  == lastReviewed (Chinese page) == _review_dates.json (TD-74: declared by
                       the physician, never derived)
     """
     content_ledger = _content_dates()
@@ -1388,7 +1388,12 @@ def check_visible_article_dates() -> None:
                 err(rel, f"header shows content update {content} but "
                          f"dateModified is {modified!r}")
                 bad += 1
-            if reviewed != last_reviewed:
+            # The English page is a translation nobody medical has reviewed: its
+            # JSON-LD carries no review date (D-35), so only the ledger applies.
+            if lang == "en" and last_reviewed:
+                err(rel, "English page claims a physician review in its JSON-LD")
+                bad += 1
+            elif lang == "zh" and reviewed != last_reviewed:
                 err(rel, f"header shows physician review {reviewed} but "
                          f"lastReviewed is {last_reviewed!r}")
                 bad += 1

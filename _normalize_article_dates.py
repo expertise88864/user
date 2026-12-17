@@ -4,7 +4,7 @@
 
 Owner's decision (2026-10-17): the header reads
   內容更新 <content date> · 醫師審閱 <review date>
-  Content updated <content date> · Physician reviewed <review date>
+  Content updated <content date> · Chinese original physician-reviewed <review date>
 
 The two dates are different claims and come from different ledgers:
 - content date = _content_dates.json, which _normalize_date_modified.py keeps
@@ -81,7 +81,7 @@ def dates_pill(content: str, reviewed: str) -> str:
     inside a date ("2026-05-" / "04"). Each half carries its own data-zh /
     data-en; the outer pill carries none, so data-en rendering keeps both."""
     halves = ((f"內容更新 {content}", f"Content updated {content}"),
-              (f"醫師審閱 {reviewed}", f"Physician reviewed {reviewed}"))
+              (f"醫師審閱 {reviewed}", f"Chinese original physician-reviewed {reviewed}"))
     inner = " · ".join(f'<span style="white-space:nowrap" data-zh="{zh}" '
                        f'data-en="{en}">{zh}</span>' for zh, en in halves)
     return f'<span class="{PILL_CLASS}" {MARKER}="">{inner}</span>'

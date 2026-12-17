@@ -20,6 +20,7 @@ from pathlib import Path
 from _html_scan import attributes, blank_script_style, iter_tags, mask_inert_regions, tag_name
 from _json_html import script_json
 from _hans_routes import has_hans_mirror, hans_route_for
+from _ko_site import drop_review_claims
 
 # CODE_REVIEW — Windows cp950 console crashes on print() with CJK
 # unless stdout is reconfigured to UTF-8. Guard with hasattr because
@@ -1236,6 +1237,8 @@ def transform(src: str, zh_canonical_path: str, en_canonical_path: str, source_r
     )
     s = set_meta(s, en_title, en_desc)
     s = localize_jsonld(s, en_title, en_desc)
+    # The physician reviewed the Chinese page, not this translation (D-35).
+    s = LD_BLOCK_RE.sub(lambda m: m.group(1) + drop_review_claims(m.group(2)) + m.group(3), s)
     # 2026-05-17 — user opted in to EN indexing. Default is now INDEXABLE;
     # we only force noindex when the EN page fails a quality guard:
     #   - generic meta (title/desc still has zh fallback)
