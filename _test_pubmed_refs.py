@@ -29,6 +29,23 @@ class PubmedRefsTest(unittest.TestCase):
                 '<a href="https://pubmed.ncbi.nlm.nih.gov/111/">Source</a></li></ol>')
         self.assertEqual(refs.citations(page), [("111", "Other A. 2024. Source")])
 
+    def test_citations_on_one_line_do_not_lend_their_author(self):
+        link = '<a href="https://pubmed.ncbi.nlm.nih.gov/%s/">PMID %s</a>'
+        page = (f"<div><br/>Ständer S. IMMvent. 2024. {link % ('222', '222')} · "
+                f"Blauvelt A. BE READY. 2024. {link % ('111', '111')}</div>")
+        first, second = refs.citations(page)
+        self.assertEqual(first, ("222", "Ständer S. IMMvent. 2024. PMID 222"))
+        self.assertIn("first author", refs.page_problem(second[1], TABLE["refs"]["111"]))
+
+    def test_part_links_share_the_citation_and_open_their_own_part(self):
+        link = '<a href="https://pubmed.ncbi.nlm.nih.gov/%d/">[Part %d]</a>'
+        ref = [{"author": "Werfel", "years": ["2024"], "title": f"Guideline: Part\xa0{n} - X."} for n in (1, 2)]
+        for order, ok in (((1, 2), True), ((2, 1), False)):
+            page = "<li>Werfel T. Guideline Part 1 + Part 2. 2024. " + "".join(
+                link % (pmid, label) for label, pmid in zip((1, 2), order)) + "</li>"
+            for pmid, text in refs.citations(page):
+                self.assertEqual(refs.page_problem(text, ref[int(pmid) - 1]) is None, ok, text)
+
     def test_known_wrong_is_exact_and_must_stay_needed(self):
         table = {**TABLE, "known_wrong": {"blog/a.html 111": "asked"}}
         self.assertEqual(refs.problems(found("Olsen EA. 2024."), table), [])

@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Every PubMed link must open the article its citation names.
 
-2026-12-17: 52 of the site's PubMed links opened an unrelated article (a right
+2026-12-17: more than 50 of the site's PubMed links opened an unrelated article (a right
 citation with a wrong PMID). `data/pubmed_refs.json` holds what PubMed says about
 each linked PMID (first author, year, title), so this check needs no network:
 
@@ -41,15 +41,30 @@ def fold(text: str) -> str:
 
 
 def citations(src: str) -> list[tuple[str, str]]:
-    """(PMID, text of the list item, cell or line around the link)."""
+    """(PMID, text of its citation). A citation is the list item, cell or line around
+    the link; when that holds several links, the text after the previous link. A link
+    with no year of its own ("[Part 1][Part 2]") belongs to the citation before it."""
     src = re.sub(r"<script[\s\S]*?</script>", lambda m: " " * len(m[0]), src)
-    found = []
-    for m in LINK_RE.finditer(src):
-        start = max(src.rfind(tag, 0, m.start()) for tag in OPENERS)
+    links = list(LINK_RE.finditer(src))
+    found: list[tuple[str, str]] = []
+    previous = None
+    for at, m in enumerate(links):
+        start = max(0, max(src.rfind(tag, 0, m.start()) for tag in OPENERS))
         ends = [pos for pos in (src.find(tag, m.end()) for tag in CLOSERS) if pos > 0]
-        text = re.sub(r"<[^>]*>", "", src[max(start, 0):min(ends, default=len(src))])
-        found.append((m[1], re.sub(r"\s+", " ", html.unescape(text)).strip()))
+        end = min(ends, default=len(src))
+        if at + 1 < len(links) and links[at + 1].start() < end:
+            end = src.find("</a>", m.end(), end) if "</a>" in src[m.end():end] else end
+        shares = previous is not None and previous > start
+        own = plain_text(src[previous if shares else start:end])
+        if shares and not re.search(r"(?:19|20)\d\d", own.replace(m[1], "")):
+            own = f"{found[-1][1]} {own}"
+        found.append((m[1], own))
+        previous = end
     return found
+
+
+def plain_text(markup: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", "", markup))).strip()
 
 
 def records(value) -> list[dict]:
@@ -67,6 +82,9 @@ def page_problem(text: str, ref: dict) -> str | None:
         return f"the citation does not name the first author {ref['author']}"
     if not any(year in text for year in ref["years"]):
         return f"the citation does not give the year {' / '.join(ref['years'])}"
+    part = re.findall(r"\[Part (\d)", text)
+    if part and not re.search(rf"\bpart\s+{part[-1]}\b", fold(ref["title"])):
+        return f"the link says Part {part[-1]}"
     return None
 
 
