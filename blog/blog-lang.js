@@ -50,7 +50,7 @@
   // board-exam section.
   DN.hansPathFor = function (path) {
     var clean = String(path || '').replace(/\.html$/, '').replace(/\/index$/, '') || '/';
-    if (!/^\/(?:(?:about|glossary|privacy|support|tools)|(?:blog|exam)(?:\/[a-z0-9-]+)?)?$/.test(clean)) return null;
+    if (!/^\/(?:(?:about|dashboard|glossary|privacy|support|tools)|(?:blog|exam)(?:\/[a-z0-9-]+)?)?$/.test(clean)) return null;
     var slug = clean.indexOf('/blog/') === 0 ? clean.slice(6) : '';
     if (slug && (DN.ARTICLES || []).some(function (a) { return a.slug === slug && a.unpublished; })) return null;
     var html = /\.html$/.test(path) ? '.html' : '';

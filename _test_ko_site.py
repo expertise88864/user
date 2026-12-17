@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -79,6 +80,26 @@ class UnitTests(unittest.TestCase):
         self.assertIn('data-zh="保留"', out)
         # data-zh-* values are translated (the runtime copies them into the attribute).
         self.assertIn(('attr', '回到頂端'), collect(out))
+
+
+class DashboardTests(unittest.TestCase):
+    """D-34: /dashboard exists in five languages and lists only what it shows."""
+
+    PAGES = ('dashboard.html', 'en/dashboard.html', 'zh-hans/dashboard.html', 'ko/dashboard.html', 'ja/dashboard.html')
+    GONE = ('使用趨勢', '使用趋势', '引用次數', '引用次数', 'citation count', 'use of biologics', '化膿汗')
+
+    def test_every_language_has_the_page_without_the_absent_items(self):
+        for rel in self.PAGES:
+            text = (ko.ROOT / rel).read_text(encoding='utf-8')
+            for phrase in self.GONE:
+                self.assertNotIn(phrase, text, rel)
+
+    def test_english_text_of_the_page_script(self):
+        # Every Chinese string the page's own script writes has an English twin.
+        src = (ko.ROOT / 'dashboard.html').read_text(encoding='utf-8')
+        script = max(ko.INLINE_SCRIPT_RE.findall(src), key=len)
+        script = re.sub(r"dashText\('[^']*', '[^']*'\)", '', re.sub(r'(?m)^\s*//.*$', '', script))
+        self.assertEqual([line for line in script.splitlines() if ko.has_cjk(line) and 'dashEn ?' not in line], [])
 
 
 class ReviewClaimTests(unittest.TestCase):
@@ -431,6 +452,15 @@ class DatedLabelTests(unittest.TestCase):
             lookup = ko.Lookup('/about', common={}, lang=lang)
             self.assertEqual(lookup('html', '內容更新 2099-01-31'), f'{label} 2099-01-31')
             self.assertEqual(lookup.missing, [])
+
+    def test_the_review_label_names_the_chinese_original(self):
+        # D-33: neither the pattern nor a table may claim that the translation was reviewed.
+        for lang, label in (('ko', '중국어 원문 의사 검토'), ('ja', '中国語原文の医師校閲')):
+            self.assertEqual(ko.Lookup('/about', common={}, lang=lang)('html', '醫師審閱 2099-01-31'), f'{label} 2099-01-31')
+            for path in sorted((ko.ROOT / 'data' / lang / 'site').glob('*.json')):
+                for zh, text in ko.load_table(path.stem, lang=lang).items():
+                    if ko.DATED_LABEL_RE.fullmatch(zh) and zh.startswith('醫師審閱'):
+                        self.assertEqual(text, f'{label} {zh[-10:]}', path.name)
 
     def test_only_the_whole_label_matches(self):
         lookup = ko.Lookup('/about', common={}, lang='ja')

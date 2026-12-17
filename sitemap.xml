@@ -99,6 +99,10 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/dashboard"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/dashboard"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chendermatologist.com/en/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chendermatologist.com/ko/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chendermatologist.com/ja/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/dashboard"/>
   </url>
   <url>
     <loc>https://chendermatologist.com/privacy</loc>
@@ -2494,7 +2498,7 @@
   </url>
   <url>
     <loc>https://chendermatologist.com/exam/fitz-39</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/exam/fitz-39"/>
@@ -3980,7 +3984,7 @@
   </url>
   <url>
     <loc>https://chendermatologist.com/blog/psoriasis-biologic-monitoring</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/blog/psoriasis-biologic-monitoring"/>
@@ -4052,7 +4056,7 @@
   </url>
   <url>
     <loc>https://chendermatologist.com/blog/toenail-mechanical-disorders</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/blog/toenail-mechanical-disorders"/>
@@ -4173,7 +4177,7 @@
     <image:image>
       <image:loc>https://chendermatologist.com/assets/og/cutaneous-t-cell-lymphoma.png</image:loc>
       <image:title>皮膚 T 細胞淋巴瘤(CTCL/MF)完整衛教</image:title>
-      <image:caption>皮膚 T 細胞淋巴瘤（CTCL）75% 為蕈狀肉芽腫（mycosis fungoides，MF）。本文整理 TDA 2024 共識的診斷、TNMB 分期、外用 / NB-UVB / PUVA、Bexarotene、Methotrexate、生物製劑與鑑別診斷重點。皮膚科醫師整理。</image:caption>
+      <image:caption>皮膚 T 細胞淋巴瘤（CTCL）約 60% 為蕈狀肉芽腫（mycosis fungoides，MF）。本文整理 TDA 2024 共識的診斷、TNMB 分期、外用 / NB-UVB / PUVA、Bexarotene、Methotrexate、生物製劑與鑑別診斷重點。皮膚科醫師整理。</image:caption>
     </image:image>
   </url>
   <url>
@@ -4664,6 +4668,19 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/support"/>
   </url>
   <url>
+    <loc>https://chendermatologist.com/zh-hans/dashboard</loc>
+    <lastmod>2026-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chendermatologist.com/en/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chendermatologist.com/ko/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chendermatologist.com/ja/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/dashboard"/>
+  </url>
+  <url>
     <loc>https://chendermatologist.com/zh-hans/privacy</loc>
     <lastmod>2026-05-31</lastmod>
     <changefreq>yearly</changefreq>
@@ -4925,7 +4942,7 @@
   </url>
   <url>
     <loc>https://chendermatologist.com/zh-hans/blog/psoriasis-biologic-monitoring</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/blog/psoriasis-biologic-monitoring"/>
@@ -4977,7 +4994,7 @@
   </url>
   <url>
     <loc>https://chendermatologist.com/zh-hans/blog/toenail-mechanical-disorders</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/blog/toenail-mechanical-disorders"/>
@@ -7733,7 +7750,7 @@
   </url>
   <url>
     <loc>https://chendermatologist.com/zh-hans/exam/fitz-39</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/exam/fitz-39"/>
@@ -8965,6 +8982,19 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://chendermatologist.com/ko/support"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://chendermatologist.com/ja/support"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/support"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/en/dashboard</loc>
+    <lastmod>2026-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chendermatologist.com/en/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chendermatologist.com/ko/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chendermatologist.com/ja/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/dashboard"/>
   </url>
   <url>
     <loc>https://chendermatologist.com/en/privacy</loc>
@@ -11360,7 +11390,7 @@
   </url>
   <url>
     <loc>https://chendermatologist.com/en/exam/fitz-39</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/exam/fitz-39"/>
@@ -12751,7 +12781,7 @@
   </url>
   <url>
     <loc>https://chendermatologist.com/en/blog/psoriasis-biologic-monitoring</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/blog/psoriasis-biologic-monitoring"/>
@@ -12803,7 +12833,7 @@
   </url>
   <url>
     <loc>https://chendermatologist.com/en/blog/toenail-mechanical-disorders</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/blog/toenail-mechanical-disorders"/>
@@ -13268,6 +13298,19 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://chendermatologist.com/ko/support"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://chendermatologist.com/ja/support"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/support"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/ko/dashboard</loc>
+    <lastmod>2026-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chendermatologist.com/en/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chendermatologist.com/ko/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chendermatologist.com/ja/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/dashboard"/>
   </url>
   <url>
     <loc>https://chendermatologist.com/ko/privacy</loc>
@@ -15663,7 +15706,7 @@
   </url>
   <url>
     <loc>https://chendermatologist.com/ko/exam/fitz-39</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/exam/fitz-39"/>
@@ -17054,7 +17097,7 @@
   </url>
   <url>
     <loc>https://chendermatologist.com/ko/blog/psoriasis-biologic-monitoring</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/blog/psoriasis-biologic-monitoring"/>
@@ -17106,7 +17149,7 @@
   </url>
   <url>
     <loc>https://chendermatologist.com/ko/blog/toenail-mechanical-disorders</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/blog/toenail-mechanical-disorders"/>
@@ -17571,6 +17614,19 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://chendermatologist.com/ko/support"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://chendermatologist.com/ja/support"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/support"/>
+  </url>
+  <url>
+    <loc>https://chendermatologist.com/ja/dashboard</loc>
+    <lastmod>2026-05-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chendermatologist.com/en/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chendermatologist.com/ko/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://chendermatologist.com/ja/dashboard"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/dashboard"/>
   </url>
   <url>
     <loc>https://chendermatologist.com/ja/privacy</loc>
@@ -19966,7 +20022,7 @@
   </url>
   <url>
     <loc>https://chendermatologist.com/ja/exam/fitz-39</loc>
-    <lastmod>2026-10-28</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/exam/fitz-39"/>
@@ -21357,7 +21413,7 @@
   </url>
   <url>
     <loc>https://chendermatologist.com/ja/blog/psoriasis-biologic-monitoring</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/blog/psoriasis-biologic-monitoring"/>
@@ -21409,7 +21465,7 @@
   </url>
   <url>
     <loc>https://chendermatologist.com/ja/blog/toenail-mechanical-disorders</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/blog/toenail-mechanical-disorders"/>

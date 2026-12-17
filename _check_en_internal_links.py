@@ -12,7 +12,7 @@ from _html_scan import blank_script_style, mask_inert_regions
 
 ROOT = Path(__file__).resolve().parent
 EN_ROOT = ROOT / "en"
-SKIP = {"404.html", "offline.html", "admin.html", "dashboard.html", "notes.html", "reset-sw.html"}
+SKIP = {"404.html", "offline.html", "admin.html", "notes.html", "reset-sw.html"}
 
 
 class PageLinks(HTMLParser):

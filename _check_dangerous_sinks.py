@@ -82,6 +82,8 @@ INNERHTML_ALLOWLIST = frozenset({
     "dashboard.html",
     "index.html",
     "en/index.html",
+    # Generated from dashboard.html; its script is the audited one above.
+    "en/dashboard.html",
     # CODE_REVIEW TD-36 — `en/reset-sw.html` used to be exempted here because it
     # built its result lines with innerHTML. It now uses the same
     # textContent-based setResult() helper as the zh reset-sw.html, so the

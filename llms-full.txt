@@ -3154,7 +3154,7 @@ Type I 反應（次要）：PS 直接與受質分子反應、產生超氧自由�
 ---
 ## 打乾癬生物製劑要不要每年抽血？2026 JAAD 證據評級重新看這件事
 URL: https://chendermatologist.com/blog/psoriasis-biologic-monitoring
-Updated: 2026-10-18
+Updated: 2026-12-17
 Section: Research Summary
 Reading time: PT20M
 Tags: 生物製劑安全, Biologic safety
@@ -3199,7 +3199,7 @@ Q3：我打 IL-17 抑制劑（例如可善挺），醫師為什麼會問我嘴�
 
 Q4：我打 IL-17 抑制劑，醫師為什麼問我會不會拉肚子？
 
-IL-17 抑制劑與發炎性腸道疾病（IBD：克隆氏症、潰瘍性結腸炎）之間有較弱但可疑的關聯。樞紐性試驗（pivotal trial）與長期觀察研究中，IL-17 治療組的 IBD 發生率比安慰劑略高（但仍很低，常 ≤ 0.2/100 人年）。Bimekizumab 也有少數可能與治療相關的 IBD 個案。這也是為什麼門診會問「有沒有新出現的腹痛、慢性腹瀉、血便、體重下降？」如果有，會請消化科進一步檢查；同樣不需要為了預防而做大便檢驗或大腸鏡。TNF-α 抑制劑與 IL-23 抑制劑沒看到這個訊號。
+IL-17 抑制劑與發炎性腸道疾病（IBD：克隆氏症、潰瘍性結腸炎）之間有較弱但可疑的關聯。樞紐性試驗（pivotal trial）與長期觀察研究中，IL-17 治療組的 IBD 發生率比安慰劑略高（但仍很低，常 ≤ 0.2/100 人年）。Bimekizumab 也有少數可能與治療相關的 IBD 個案。這也是為什麼門診會問「有沒有新出現的腹痛、慢性腹瀉、血便、體重下降？」如果有，會請消化科進一步檢查；同樣不需要為了預防而做大便檢驗或大腸鏡。IL-23 抑制劑沒看到這個訊號；TNF-α 抑制劑整體也沒有，但 etanercept 例外，與新發克隆氏症、潰瘍性結腸炎有顯著相關（Korzenik 2019）。
 
 Q5：我有 B 型肝炎帶原，可以打生物製劑嗎？
 
@@ -3272,7 +3272,6 @@ HBV 狀態
 與肝膽科會診後可開始；治療中定期追蹤
 
 慢性帶原（HBsAg+、HBcAb+）
-未預防約 26%；有預防約 7.7%（entecavir / tenofovir）；TNF-α 抑制劑風險最高
 
 [... truncated; fetch canonical URL for full text ...]
 
@@ -3679,7 +3678,7 @@ JAAD 綜論列為相關的物理性因素；但國外文獻指出與光照的關
 ---
 ## 腳趾甲變形 12 種型態完整圖鑑 — 從鞋子、腳型、關節到糖尿病
 URL: https://chendermatologist.com/blog/toenail-mechanical-disorders
-Updated: 2026-10-16
+Updated: 2026-12-17
 Section: Treatment & Therapy
 Reading time: PT19M
 Tags: 趾甲與足部, Toenail disorders

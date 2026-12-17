@@ -503,7 +503,9 @@ def chrome_table(lang: str = 'ko') -> dict[str, str]:
 
 
 # The date of this label moves with every edit of an article, so no table can list every date.
-DATED_LABELS = {'內容更新': {'ko': '내용 업데이트', 'ja': '内容更新'}}
+DATED_LABELS = {'內容更新': {'ko': '내용 업데이트', 'ja': '内容更新'},
+                # The physician reviewed the Chinese original (D-33).
+                '醫師審閱': {'ko': '중국어 원문 의사 검토', 'ja': '中国語原文の医師校閲'}}
 DATED_LABEL_RE = re.compile(r'(' + '|'.join(DATED_LABELS) + r') (\d{4}-\d{2}-\d{2})')
 
 

@@ -21,7 +21,7 @@ class RouteTests(unittest.TestCase):
 
     def test_mirror_excludes_private_and_unpublished_pages(self) -> None:
         routes = mirrored_routes()
-        for private in ('/admin', '/dashboard', '/notes', '/404', '/offline', '/reset-sw'):
+        for private in ('/admin', '/notes', '/404', '/offline', '/reset-sw'):
             self.assertNotIn(private, routes)
         for slug in unpublished_slugs():
             self.assertNotIn('/blog/' + slug, routes)
@@ -127,7 +127,7 @@ class RuntimeRouteTests(unittest.TestCase):
             self.assertTrue(self.pattern.match(route), route)
 
     def test_unmirrored_sections_are_not_rewritten(self) -> None:
-        for route in ('/exam/exam-data.json', '/notes', '/dashboard', '/admin', '/en', '/en/blog/acne-overview', '/404'):
+        for route in ('/exam/exam-data.json', '/notes', '/admin', '/en', '/en/blog/acne-overview', '/404'):
             self.assertIsNone(self.pattern.match(route), route)
 
 

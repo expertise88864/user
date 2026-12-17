@@ -23,7 +23,7 @@ HANS_DIR = 'zh-hans'
 HANS_PREFIX = '/' + HANS_DIR
 # Root pages that are application shells, drafts or utilities, not content.
 # Same exclusions as _gen_en_pages.SKIP.
-SKIP_ROOT = {'404.html', 'offline.html', 'admin.html', 'dashboard.html', 'notes.html', 'reset-sw.html'}
+SKIP_ROOT = {'404.html', 'offline.html', 'admin.html', 'notes.html', 'reset-sw.html'}
 
 
 def unpublished_slugs(root: Path = ROOT) -> set[str]:

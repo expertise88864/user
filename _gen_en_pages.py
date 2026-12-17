@@ -31,7 +31,7 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = 'https://chendermatologist.com'
 
-SKIP = {'404.html', 'offline.html', 'admin.html', 'dashboard.html', 'notes.html', 'reset-sw.html'}
+SKIP = {'404.html', 'offline.html', 'admin.html', 'notes.html', 'reset-sw.html'}
 # The board-exam section has its own English pages (en/exam/, written by
 # _gen_exam.py, DECISIONS D-25): every exam page, chapter notes and concepts
 # included, so links from other English pages go to the English exam pages.
@@ -67,6 +67,10 @@ EN_OG_OVERRIDES = {
         # checked the width of this string instead of the emitted description.
         'desc': 'Ten dermatology scoring calculators: SCORAD, PASI, DLQI, SALT, UAS7, GAGS, '
                 'MASI, Hurley, Norwood and Fitzpatrick — instant scoring with score interpretation.',
+    },
+    'dashboard.html': {
+        'title': 'Skin Disease Data Dashboard: Prevalence, Age, NHI Coverage',
+        'desc': 'Skin disease data for Taiwan in charts: prevalence and age distribution of psoriasis, atopic dermatitis, alopecia areata, urticaria, acne and rosacea, and NHI coverage.',
     },
     'glossary.html': {
         'title': 'Dermatology Glossary in Plain Mandarin and English',
@@ -984,6 +988,8 @@ def localize_jsonld(src: str, title: str, desc: str) -> str:
                     item_url = item.get('item', '')
                     if item.get('position') == 1:
                         item['name'] = 'Home'
+                    elif item_url.endswith('/dashboard'):
+                        item['name'] = 'Disease Data Dashboard'
                     elif item_url.endswith('/blog/') or item.get('position') == 2:
                         item['name'] = 'Articles'
                     else:

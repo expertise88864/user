@@ -11,21 +11,21 @@
     "assets/tw-mini.css": "5f73a8b170a63497c418e0d0667905139b7a330dab9333eb1c7cdaed872c3d31",
     "assets/web-vitals.iife.js": "77b2dfc9e065286d780c87f72b5cad08761346ff564ddd3f79102f4d4027e9a6",
     "blog/blog-article-footer.min.js": "f48fe98e4fe855918a0624ce350aabd830cccf116d21d5f9198a905683c252b4",
-    "blog/blog-article-reading.min.js": "09b6aa2c0810494ac3d63b9e8e0a84b306b03825435207dcbdde2d9112b2fbeb",
+    "blog/blog-article-reading.min.js": "b5928b31bcc40e600dc2ebb4f24a859f4982feff4c94f7bdac30572fbe5b075b",
     "blog/blog-article-visuals.min.js": "f558332b7c8c6d7a8418dc72e177c1982a0dcce455c1366bf8daf3cbb238d7f2",
     "blog/blog-calculators.min.js": "8ea09fd4c3f65c67d55016f002d7a9f7e98b2eb8e5d7bfb39824a7573c280f7c",
     "blog/blog-diagrams.min.js": "c8811221e63c1b10c994e6c5cba34cb77b7ec908409bff6e0059a861d3f08294",
-    "blog/blog-hub.min.js": "38faae4d19f2425eaa9f4db4be7b37ab7e261d0b265a4e918bb84a484008cfe2",
-    "blog/blog-lang.min.js": "82050a4c02d83cff01e219b5c4024fa96cffe940d45c9c9429b531ea61404566",
+    "blog/blog-hub.min.js": "9f8ea7e0a98e08033bad836e3a233e170f0a5ad3ed187d026d81f5aa8986e6c5",
+    "blog/blog-lang.min.js": "6385dbbca7911cf95d35ad1d33232ec5a78994beb08dceddf429e005301b5e85",
     "blog/blog-search.min.js": "fd86cfb404f20224bd0aaa63b03c561224c175af8260139dcbd511eee60b7fbd",
-    "blog/blog-shared.min.js": "58145320646c8bf865aa39520e811183453dd0076a56b144779f366dbae54dc9",
+    "blog/blog-shared.min.js": "a5906499039798d00af4ae653c970465f46d8eafdb607668cb3c29e9cc9ace23",
     "blog/blog-support.min.js": "4f30ca6fb09ad2648c7b4c0b97328ee128effd62ffba8cbcdb753ed69a6c054b"
   },
   "caches": {
-    "CACHE": "cd-v296",
-    "RUNTIME": "cd-runtime-v294"
+    "CACHE": "cd-v297",
+    "RUNTIME": "cd-runtime-v295"
   },
   "hash_format": "sha256-utf8-lf",
-  "version": "202612161900",
-  "worker_sha256": "c8b89f0f56c4bf6be446144d9d31624f2a4560ce973f88f26a3a07229b4507dc"
+  "version": "202612171200",
+  "worker_sha256": "d95aca45cf427b668e8a85846076419bf3af0c87ea4d8dbe303eb772a9d6294a"
 }
