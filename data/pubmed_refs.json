@@ -63,12 +63,12 @@
    ],
    "title": "A role for ultraviolet A in solar mutagenesis."
   },
-  "8002643": {
-   "author": "Roger",
+  "8002642": {
+   "author": "Kimbrough-Green",
    "years": [
     "1994"
    ],
-   "title": "Specific pruritic diseases of pregnancy. A prospective study of 3192 pregnant women."
+   "title": "Topical retinoic acid (tretinoin) for melasma in black patients. A vehicle-controlled clinical trial."
   },
   "8033378": {
    "author": "Finlay",
@@ -298,13 +298,13 @@
    ],
    "title": "Guidelines of care for the management of atopic dermatitis: section 1. Diagnosis and assessment of atopic dermatitis."
   },
-  "24313929": {
-   "author": "Li",
+  "24313385": {
+   "author": "Castanedo-Cazares",
    "years": [
     "2014",
     "2013"
    ],
-   "title": "Design, synthesis and biological evaluation for docetaxel-loaded brain targeting liposome with \"lock-in\" function."
+   "title": "Near-visible light and UV photoprotection in the treatment of melasma: a double-blind randomized trial."
   },
   "24533779": {
    "author": "Nenoff",
@@ -631,12 +631,12 @@
    ],
    "title": "The 2018 update of the WHO-EORTC classification for primary cutaneous lymphomas."
   },
-  "30772097": {
-   "author": "Elmets",
+  "30772098": {
+   "author": "Menter",
    "years": [
     "2019"
    ],
-   "title": "Joint AAD-NPF guidelines of care for the management and treatment of psoriasis with awareness and attention to comorbidities."
+   "title": "Joint AAD-NPF guidelines of care for the management and treatment of psoriasis with biologics."
   },
   "30802558": {
    "author": "Tan",
@@ -834,6 +834,13 @@
    ],
    "title": "ETFAD/EADV Eczema task force 2020 position paper on diagnosis and treatment of atopic dermatitis in adults and children."
   },
+  "33549192": {
+   "author": "Gordon",
+   "years": [
+    "2021"
+   ],
+   "title": "Bimekizumab efficacy and safety in moderate to severe plaque psoriasis (BE READY): a multicentre, double-blind, placebo-controlled, randomised withdrawal phase 3 trial."
+  },
   "33891380": {
    "author": "Reich",
    "years": [
@@ -1029,13 +1036,6 @@
    ],
    "title": "New insights into chronic inducible urticaria."
   },
-  "39320923": {
-   "author": "Ding",
-   "years": [
-    "2024"
-   ],
-   "title": "Superconductivity in Diamond-Like BC(15)."
-  },
   "39325444": {
    "author": "Kolkhir",
    "years": [
@@ -1056,13 +1056,6 @@
     "2025"
    ],
    "title": "Prevalence of poor outcomes in cutaneous squamous cell carcinoma by AJCC and BWH tumor stages: A systematic review and meta-analysis."
-  },
-  "40090466": {
-   "author": "Cherrier",
-   "years": [
-    "2025"
-   ],
-   "title": "Hematopoietic MyD88 orchestrates the control of gut colonization by segmented filamentous bacteria."
   },
   "40160341": {
    "author": "Wheeler",
@@ -1108,26 +1101,19 @@
   "blog/isotretinoin-clinical.html 32147274": "no matching article found yet",
   "blog/isotretinoin-clinical.html 33152405": "no matching article found yet",
   "blog/laser-dermatology.html 29659409": "no matching article found yet",
-  "blog/melasma-myths.html 24313929": "probably 24313385 (found 2026-12-17)",
   "blog/melasma-myths.html 25284856": "no matching article found yet",
   "blog/melasma-myths.html 27542971": "no matching article found yet",
   "blog/melasma-myths.html 31736195": "no matching article found yet",
   "blog/prurigo-nodularis.html 32699843": "no matching article found yet",
-  "blog/psoriasis-biologic-monitoring.html 30772097": "authors, volume and pages to be decided: the linked article is Elmets 2019 (found 2026-12-17)",
   "blog/rosacea-myths.html 30892749": "no matching article found yet",
   "blog/rosacea-myths.html 31541463": "no matching article found yet",
   "blog/skin-whitening-agents.html 25284856": "no matching article found yet",
   "blog/skin-whitening-agents.html 27542971": "no matching article found yet",
-  "blog/sunscreen-myths.html 24313929": "probably 24313385 (found 2026-12-17)",
   "blog/sunscreen-myths.html 28038884": "no matching article found yet",
   "blog/sunscreen-myths.html 29413107": "no matching article found yet",
   "blog/sunscreen-myths.html 31736195": "no matching article found yet",
   "blog/tinea-myths.html 28741274": "no matching article found yet",
   "blog/tinea-myths.html 37711204": "no matching article found yet",
-  "tools.html 31736195": "no matching article found yet",
-  "tools.html 33891380": "BE READY is probably Gordon 2021, Lancet 397:475-486, PMID 33549192 (found 2026-12-17)",
-  "tools.html 39320923": "probably 39325444 (found 2026-12-17)",
-  "tools.html 40090466": "probably 40216195 (found 2026-12-17)",
-  "tools.html 8002643": "probably 8002642 (found 2026-12-17)"
+  "tools.html 31736195": "no matching article found yet"
  }
 }
