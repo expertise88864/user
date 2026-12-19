@@ -422,6 +422,11 @@ def resume_prompt(passno: int, tip: str) -> str:
                  f"{prev}..{tip} (git log/diff {prev}..{tip}), not only corrections: any other commit "
                  "pushed since then gets the same full review contract, severities and limits as the "
                  "first pass. Also confirm the previous CONFIRMED findings are resolved.")
+    ver = os.environ.get("CODEX_REVIEW_VERIFICATION")
+    if ver:   # `pr_review.py --resume --verification` 的本機驗證摘要也要送到續審(外審 user PR #235)
+        if DIFF_MARKER.search(ver):
+            raise Fail(64, "CODEX_REVIEW_VERIFICATION looks like a diff")
+        text += "\n\nLOCAL VERIFICATION (this pass):\n" + ver
     rebuttal = os.environ.get("CODEX_REVIEW_REBUTTAL_FILE")
     if rebuttal:
         body = Path(rebuttal).read_text(encoding="utf-8")

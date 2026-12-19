@@ -238,6 +238,20 @@ class CommandRuleAndPromptTests(unittest.TestCase):
         self.assertIn("same full review contract, severities and limits as the first pass", text)
         self.assertTrue(text.count("APPROVE or REQUEST_CHANGES") >= 1)
 
+    def test_resume_prompt_carries_the_local_verification_and_rejects_diffs(self):
+        """外審 PR #235:`pr_review.py --resume --verification` 的摘要不可在續審時被默默丟掉。"""
+        with patch.dict(os.environ, {"CODEX_REVIEW_VERIFICATION": "python -m unittest: 146 OK"}):
+            for key in ("CODEX_REVIEW_BASE", "CODEX_REVIEW_PREV_TIP", "CODEX_REVIEW_REBUTTAL_FILE"):
+                os.environ.pop(key, None)
+            text = g.resume_prompt(2, "b" * 40)
+        self.assertIn("LOCAL VERIFICATION (this pass):\npython -m unittest: 146 OK", text)
+        with patch.dict(os.environ, {"CODEX_REVIEW_VERIFICATION": "diff --git a/x b/x\n@@ -1 +1 @@\n"}):
+            with self.assertRaises(g.Fail):
+                g.resume_prompt(2, "b" * 40)
+        with patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("CODEX_REVIEW_VERIFICATION", None)
+            self.assertNotIn("LOCAL VERIFICATION", g.resume_prompt(2, "b" * 40))
+
     def test_pr_review_uses_the_gemini_wrapper_and_context(self):
         spec = importlib.util.spec_from_file_location("pr_review_1219", ROOT / "tools" / "pr_review.py")
         pr = importlib.util.module_from_spec(spec)
