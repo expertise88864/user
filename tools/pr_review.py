@@ -2,11 +2,12 @@
 """One review per pull request (user decision 2026-10-15).
 
 Reviews the whole PR range merge-base(main, head)..head with the repository's
-read-only Codex wrapper (gpt-6.3-astra / medium since 2026-12-12, identity verified by the wrapper),
+read-only Gemini wrapper tools/gemini_review.py (Gemini 4 Neon / xhigh since 2026-12-19,
+model and read-only run verified by the wrapper),
 then records the outcome on GitHub instead of in commits:
 
 * a PR comment with the verdict, exact base/head SHAs, session and findings;
-* a commit status ``codex-review/gpt-6.3-astra`` on the exact head SHA, which
+* a commit status ``gemini-review/gemini-4-neon-xhigh`` on the exact head SHA, which
   ``_delivery.py`` checks before promoting that SHA to main.
 
 Usage (clean checkout of the exact, already pushed codex/* head):
@@ -52,15 +53,16 @@ CHECKOUT: Path | None = None
 
 def target() -> Path:
     return CHECKOUT or ROOT
-CONTEXT = "codex-review/gpt-6.3-astra"
-MODEL = "gpt-6.3-astra"
-EFFORT = "medium"
-# Status contexts of earlier review profiles (user decision 2026-12-12 replaced
-# gpt-6.2-astra / medium, which 2026-11-18 had put in place of gpt-6.1-sol / xhigh).
+CONTEXT = "gemini-review/gemini-4-neon-xhigh"   # 使用者 2026-12-19:改 Gemini 4 Neon / xhigh
+MODEL = "gemini-4-neon"
+EFFORT = "xhigh"
+# Status contexts of earlier review profiles, newest first (user decision 2026-12-19
+# replaced gpt-6.3-astra / medium; 2026-12-12 had replaced gpt-6.2-astra / medium, which
+# 2026-11-18 had put in place of gpt-6.1-sol / xhigh).
 # Read only to recover a recorded review range and to tell a historical approval
 # from a never-reviewed PR in --pending; never written, and never approval for
 # promotion (_delivery.py checks CONTEXT only).
-LEGACY_CONTEXTS = ("codex-review/gpt-6.2-astra", "codex-review/gpt-6.1-sol")
+LEGACY_CONTEXTS = ("codex-review/gpt-6.3-astra", "codex-review/gpt-6.2-astra", "codex-review/gpt-6.1-sol")
 MARKER = "<!-- codex-pr-review -->"
 SHA = re.compile(r"^[0-9a-f]{40}$")
 QUOTA = re.compile(r"usage limit|rate limit|try again at|quota", re.I)
@@ -148,10 +150,10 @@ def bash() -> str:
 
 
 def wrapper() -> str:
-    for rel in ("tools/codex_review.sh", "scripts/codex_review.sh"):
+    for rel in ("tools/gemini_review.py", "scripts/gemini_review.py"):
         if (ROOT / rel).is_file():
             return rel if CHECKOUT is None else (ROOT / rel).as_posix()
-    raise Blocked("No Codex review wrapper (tools/ or scripts/codex_review.sh) in this repository")
+    raise Blocked("No Gemini review wrapper (tools/ or scripts/gemini_review.py) in this repository")
 
 
 def find_pr(api: API, branch: str, number: int | None) -> dict | None:
@@ -186,7 +188,7 @@ def provider_quota_error(raw: str) -> bool:
     error stating the plan is exhausted (usage limit / try again at); anything
     still retrying, or a bare transient rate-limit error, is not."""
     lines = [line.strip() for line in raw.splitlines()]
-    lines = [line for line in lines if line and not line.startswith("[codex-review]")]
+    lines = [line for line in lines if line and not line.startswith(("[codex-review]", "[gemini-review]"))]
     if not lines:
         return False
     text = lines[-1]
@@ -214,22 +216,27 @@ def run_review(mode: str, base: str, head: str, ctx: str | None,
                rebuttal: str | None = None, scope: str = "incremental") -> tuple[str, str, str]:
     """Return (verdict, session_id, last_message)."""
     env = {**os.environ, "CODEX_REVIEW_TIP": head, "CODEX_REVIEW_BASE": base}
-    for name in ("CODEX_REVIEW_PREV_TIP", "CODEX_REVIEW_FULL_RESUME", "CODEX_REVIEW_REBUTTAL_FILE"):
+    for name in ("CODEX_REVIEW_PREV_TIP", "CODEX_REVIEW_FULL_RESUME", "CODEX_REVIEW_REBUTTAL_FILE",
+                 "CODEX_REVIEW_REPO", "CODEX_REVIEW_TARGET"):
         env.pop(name, None)
     if resume_session and previous_head:
-        # Incremental: every change since the last verdict, not only fixes. Full: that
-        # verdict's head left the history (rebase), so the whole PR is reviewed again.
-        env["CODEX_REVIEW_FULL_RESUME" if scope in ("full", "legacy") else "CODEX_REVIEW_PREV_TIP"] = previous_head
+        # Incremental: every change since the last verdict (previous..head), not only fixes.
+        # Full/legacy: that verdict's head left the history (rebase) or has no chain, so the
+        # whole PR is reviewed again. tools/gemini_review.py has no separate whole-range
+        # resume; it reviews EVERY change in PREV_TIP..TIP under the first-pass contract,
+        # so the whole range is asked for by naming the PR base as PREV_TIP.
+        env["CODEX_REVIEW_PREV_TIP"] = base if scope in ("full", "legacy") else previous_head
     if resume_session and rebuttal:
         # Evidence for findings Claude Code REJECTED; the reviewer re-checks it itself.
         env["CODEX_REVIEW_REBUTTAL_FILE"] = rebuttal
     if CHECKOUT is not None:
-        env["CODEX_REVIEW_REPO"] = str(CHECKOUT)
-    else:
-        env.pop("CODEX_REVIEW_REPO", None)
-    args = [bash(), wrapper()]
+        # Backfill: the wrapper of this (current) checkout reviews the other worktree.
+        env["CODEX_REVIEW_TARGET"] = str(CHECKOUT)
+    args = [sys.executable, "-X", "utf8", wrapper()]
     args += ["resume", resume_session] if resume_session else [mode, base] + ([ctx] if ctx else [])
-    state = target() / ".codex-review"
+    # The wrapper keeps its state in its own checkout (tools/gemini_review.py: ROOT/.codex-review),
+    # also for a backfill of another worktree.
+    state = ROOT / ".codex-review"
     # A wrapper that refuses before calling the CLI leaves the previous round's
     # files behind; they must never be read as this head's verdict or quota error.
     for stale in ("last_message.txt", "last_raw.log"):
@@ -245,9 +252,11 @@ def run_review(mode: str, base: str, head: str, ctx: str | None,
         return "APPROVE", session, message
     if rc == 2:
         return "REQUEST_CHANGES", session, message
-    # Exit 4 is the wrapper's "Codex ran but the result is untrusted" code; a
-    # wrapper that refused before running Codex (exit 64) is never quota.
-    if rc == 4 and not message.strip() and provider_quota_error(raw):
+    # Exit 4 is tools/gemini_review.py's quota code: it is returned only when the CLI
+    # produced no result and its own last stderr line is a terminal quota error
+    # (gemini_review.quota_error). Any other exit (64 refused, 5 no verdict, 6 not
+    # proven) is never quota, whatever the log says.
+    if rc == 4 and not message.strip():
         return "QUOTA_PENDING", session, raw[-2000:]
     return "ERROR", session, message or raw[-2000:]
 
@@ -294,10 +303,10 @@ def record(api: API, pr: dict, verdict: str, base: str, head: str, session: str,
     findings = message.strip() or "(no review message)"
     if len(findings) > MAX_COMMENT:
         findings = findings[:MAX_COMMENT] + "\n\n…(truncated)"
-    note = {"QUOTA_PENDING": "Codex quota exhausted. **Pending is not approval**; rerun "
+    note = {"QUOTA_PENDING": "Gemini quota exhausted. **Pending is not approval**; rerun "
                              "`python tools/pr_review.py` on this head when quota returns.",
             "ERROR": "Review did not produce a verified verdict; this round does not count."}.get(verdict, "")
-    body = (f"{MARKER}\n### Codex PR review: **{verdict}**\n\n"
+    body = (f"{MARKER}\n### Gemini PR review: **{verdict}**\n\n"
             f"| | |\n|---|---|\n| model / effort | `{MODEL}` / `{EFFORT}` (read-only, identity verified) |\n"
             f"| range | `{base}..{head}` |\n| round | {round_label(entry)} |\n"
             f"| session | `{session}` |\n\n"
@@ -415,7 +424,8 @@ def finish(api: API, pr: dict, entry: dict, binding: Path, unrecorded: Path) -> 
                                        "session": entry["bound_session"], "head": head,
                                        "verdict": verdict, "base": entry["base"],
                                        "prev": entry.get("prev", ""),
-                                       "rebutted_head": head if entry.get("same_head_rebuttal") else ""}),
+                                       "rebutted_head": head if entry.get("same_head_rebuttal") else "",
+                                       "model": MODEL, "effort": EFFORT}),
                            encoding="utf-8")
     unrecorded.unlink(missing_ok=True)
     print(f"[pr-review] {verdict} recorded on PR #{pr['number']} and status {CONTEXT}@{head[:12]}")
@@ -524,8 +534,12 @@ def main() -> int:
         print(f"[pr-review] PR #{pr['number']} range {base[:12]}..{head[:12]} model={MODEL}/{EFFORT}")
         # The wrapper resumes the session recorded in this checkout; make sure that
         # session belongs to this PR, never to another PR reviewed here earlier.
-        binding = target() / ".codex-review" / "pr_review.json"
-        unrecorded = target() / ".codex-review" / "pr_review_unrecorded.json"
+        # Kept beside the wrapper's own state (tools/gemini_review.py writes ROOT/.codex-review,
+        # also when it reviews a backfill worktree).
+        state_dir = ROOT / ".codex-review"
+        state_dir.mkdir(exist_ok=True)
+        binding = state_dir / "pr_review.json"
+        unrecorded = state_dir / "pr_review_unrecorded.json"
         if args.retry_record:
             return retry_record(api, pr, head, binding, unrecorded)
         pending_entry = json.loads(unrecorded.read_text(encoding="utf-8")) if unrecorded.is_file() else {}
@@ -550,12 +564,17 @@ def main() -> int:
                 raise Blocked("The rebuttal must be non-empty evidence text (<= 20000 chars), never a diff")
         if args.resume:
             saved = json.loads(binding.read_text(encoding="utf-8")) if binding.is_file() else {}
-            recorded = target() / ".codex-review" / "last_session_id"
+            recorded = state_dir / "last_session_id"
             current = recorded.read_text(encoding="utf-8").strip().lower() if recorded.is_file() else ""
             resume_session = str(saved.get("session", "")).lower()
             if saved.get("pr") != pr["number"] or saved.get("repo") != api.repo \
                     or not resume_session or resume_session != current:
                 raise Blocked("The recorded review session is not this PR's; run a first round")
+            if not current_profile(saved):
+                # A session of an earlier review profile (e.g. a Codex gpt-6.3-astra session
+                # before 2026-12-19) cannot be continued by the current reviewer.
+                raise Blocked(f"The recorded review session is not a {MODEL}/{EFFORT} session; "
+                              "run a first round")
             scope, previous_head = resume_plan(saved, head, bool(rebuttal))
             if scope == "incremental":
                 prev_link = previous_head

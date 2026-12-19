@@ -1,6 +1,6 @@
 """tools/pr_review.py: whole-PR review bookkeeping (user decision 2026-10-15).
 
-Offline; no GitHub or Codex calls. Run by the Delivery contract job."""
+Offline; no GitHub, Codex or Gemini calls. Run by the Delivery contract job."""
 import importlib.util
 import json
 from pathlib import Path
@@ -69,8 +69,9 @@ class StaleRoundTests(unittest.TestCase):
 
 
 class RunReviewEvidenceTests(unittest.TestCase):
-    """Quota-pending only for a run the wrapper reports as untrusted (exit 4)
-    whose own, fresh output ends on a quota error."""
+    """Quota-pending only for this run's exit 4 (2026-12-19: tools/gemini_review.py returns 4
+    only after it saw the CLI end on its own terminal quota error), never for another exit
+    code and never for a stale log of an earlier attempt."""
     QUOTA = json.dumps({"type": "error", "message": "You've hit your usage limit."})
 
     def run_attempt(self, rc, fresh_raw=None):
@@ -97,12 +98,17 @@ class RunReviewEvidenceTests(unittest.TestCase):
     def test_wrapper_stopping_early_never_reuses_stale_quota_log(self):
         self.assertEqual(self.run_attempt(64), "ERROR")
 
-    def test_untrusted_run_without_fresh_quota_evidence_is_error(self):
-        self.assertEqual(self.run_attempt(4), "ERROR")
-        self.assertEqual(self.run_attempt(5, fresh_raw=self.QUOTA), "ERROR")
-        self.assertEqual(self.run_attempt(64, fresh_raw=self.QUOTA), "ERROR")
+    def test_other_exit_codes_are_never_quota_even_with_a_quota_log(self):
+        for rc in (1, 5, 6, 64):
+            with self.subTest(rc=rc):
+                self.assertEqual(self.run_attempt(rc, fresh_raw=self.QUOTA), "ERROR")
 
     def test_current_quota_failure_is_pending(self):
+        # The Gemini wrapper's exit 4 is itself the evidence: its log ends on "[exit N]",
+        # not on a Codex-style JSON quota event.
+        self.assertEqual(self.run_attempt(4), "QUOTA_PENDING")
+        self.assertEqual(self.run_attempt(4, fresh_raw="[stderr]\nRESOURCE_EXHAUSTED\n[exit 1]\n"),
+                         "QUOTA_PENDING")
         self.assertEqual(self.run_attempt(4, fresh_raw=self.QUOTA), "QUOTA_PENDING")
 
 
@@ -197,6 +203,8 @@ class ResumeScopeTests(unittest.TestCase):
         self.assertNotIn("CODEX_REVIEW_FULL_RESUME", envs[1])
 
     def test_rebase_fallback_asks_the_wrapper_for_the_whole_range(self):
+        """tools/gemini_review.py reviews EVERY change in PREV_TIP..TIP under the first-pass
+        contract; a whole-range resume names the PR base there (no FULL_RESUME variable)."""
         import os
         import subprocess
         import tempfile
@@ -213,10 +221,19 @@ class ResumeScopeTests(unittest.TestCase):
              patch.object(pr.subprocess, "run", side_effect=fake_run):
             pr.run_review("targeted", "b" * 40, SHA, None, None)
             pr.run_review("targeted", "b" * 40, SHA, None, SESSION_ID, "d" * 40, scope="full")
+            pr.run_review("targeted", "b" * 40, SHA, None, SESSION_ID, "d" * 40, scope="legacy")
         for name in ("CODEX_REVIEW_FULL_RESUME", "CODEX_REVIEW_PREV_TIP"):
             self.assertNotIn(name, envs[0])
-        self.assertEqual(envs[1]["CODEX_REVIEW_FULL_RESUME"], "d" * 40)
-        self.assertNotIn("CODEX_REVIEW_PREV_TIP", envs[1])
+        for env in envs[1:]:
+            self.assertEqual(env["CODEX_REVIEW_PREV_TIP"], "b" * 40)
+            self.assertEqual(env["CODEX_REVIEW_BASE"], "b" * 40)
+            self.assertNotIn("CODEX_REVIEW_FULL_RESUME", env)
+
+    def test_gemini_wrapper_reviews_every_change_after_prev_tip(self):
+        text = (ROOT / "tools" / "gemini_review.py").read_text(encoding="utf-8")
+        assert 'os.environ.get("CODEX_REVIEW_PREV_TIP")' in text
+        assert '["git", "merge-base", "--is-ancestor", prev, tip]' in text
+        assert "Review EVERY change in" in text and "same full review contract" in text
 
     def test_wrapper_widens_the_resume_scope_to_every_new_commit(self):
         text = (ROOT / "tools" / "codex_review.sh").read_text(encoding="utf-8")
@@ -287,15 +304,17 @@ class RecordRetryTests(unittest.TestCase):
 
 
 class ProfileSwitchTests(unittest.TestCase):
-    """PR #164 round 1: the 2026-11-18 switch to gpt-6.2-astra / medium (and 2026-12-12 to gpt-6.3-astra)."""
+    """PR #164 round 1: the 2026-11-18 switch to gpt-6.2-astra / medium (2026-12-12 gpt-6.3-astra,
+    2026-12-19 Gemini 4 Neon / xhigh)."""
 
     def test_retry_refuses_a_verdict_from_another_profile(self):
         import tempfile
         from unittest.mock import patch
         base = {"repo": "owner/repo", "pr": 7, "verdict": "APPROVE", "base": "c" * 40, "head": SHA,
                 "session": "s", "bound_session": "s", "message": "APPROVE", "resume": False}
-        for profile in ({}, {"model": "gpt-6.1-sol", "effort": "xhigh"}, {"model": pr.MODEL, "effort": "xhigh"},
-                        {"model": "gpt-6.2-astra", "effort": "medium"}):
+        for profile in ({}, {"model": "gpt-6.1-sol", "effort": "xhigh"}, {"model": pr.MODEL, "effort": "medium"},
+                        {"model": "gpt-6.2-astra", "effort": "medium"}, {"model": "gpt-6.3-astra", "effort": "medium"},
+                        {"model": "gpt-6.3-astra", "effort": "xhigh"}):
             with self.subTest(profile=profile), tempfile.TemporaryDirectory() as tmp:
                 unrecorded = Path(tmp) / "u.json"
                 unrecorded.write_text(json.dumps({**base, **profile}), encoding="utf-8")
@@ -305,11 +324,12 @@ class ProfileSwitchTests(unittest.TestCase):
                 record.assert_not_called()
                 self.assertTrue(unrecorded.is_file())
 
-    def test_current_profile_is_gpt_6_3_astra_and_6_2_is_legacy(self):
-        # User decision 2026-12-12.
+    def test_current_profile_is_gemini_4_neon_xhigh_and_gpt_contexts_are_legacy(self):
+        # User decision 2026-12-19.
         self.assertEqual((pr.MODEL, pr.EFFORT, pr.CONTEXT),
-                         ("gpt-6.3-astra", "medium", "codex-review/gpt-6.3-astra"))
-        self.assertEqual(pr.LEGACY_CONTEXTS, ("codex-review/gpt-6.2-astra", "codex-review/gpt-6.1-sol"))
+                         ("gemini-4-neon", "xhigh", "gemini-review/gemini-4-neon-xhigh"))
+        self.assertEqual(pr.LEGACY_CONTEXTS, ("codex-review/gpt-6.3-astra", "codex-review/gpt-6.2-astra",
+                                              "codex-review/gpt-6.1-sol"))
 
     def test_backfill_recovers_the_range_from_a_legacy_status(self):
         legacy = pr.LEGACY_CONTEXTS[0]
@@ -390,30 +410,44 @@ class ProfileSwitchTests(unittest.TestCase):
     def test_backfill_passes_the_checkout_to_the_current_wrapper(self):
         import os
         import subprocess
+        import sys
         import tempfile
         from unittest.mock import patch
         calls = []
-
-        def fake_run(args, **kwargs):
-            calls.append((args, kwargs))
-            return subprocess.CompletedProcess(args, 64)
         self.addCleanup(setattr, pr, "CHECKOUT", None)
         with tempfile.TemporaryDirectory() as tmp:
             tool, checkout = Path(tmp) / "tool", Path(tmp) / "wt"
             (tool / "tools").mkdir(parents=True)
-            (tool / "tools" / "codex_review.sh").write_text("", encoding="utf-8")
-            checkout.mkdir()
-            with patch.dict(os.environ, {"CODEX_REVIEW_REPO": "stale"}), patch.object(pr, "ROOT", tool),                  patch.object(pr, "bash", return_value="bash"),                  patch.object(pr.subprocess, "run", side_effect=fake_run):
-                pr.run_review("targeted", "b" * 40, SHA, None, None)
+            (tool / "tools" / "gemini_review.py").write_text("", encoding="utf-8")
+            (checkout / ".codex-review").mkdir(parents=True)
+            (checkout / ".codex-review" / "last_message.txt").write_text("stale\nAPPROVE", encoding="utf-8")
+
+            def fake_run(args, **kwargs):
+                calls.append((args, kwargs))
+                # 2026-12-19: tools/gemini_review.py keeps its state in its own checkout
+                # (the tooling ROOT), also when it reviews a backfill worktree.
+                state = tool / ".codex-review"
+                state.mkdir(exist_ok=True)
+                (state / "last_message.txt").write_text(f"round {len(calls)}\nREQUEST_CHANGES", encoding="utf-8")
+                return subprocess.CompletedProcess(args, 2)
+            with patch.dict(os.environ, {"CODEX_REVIEW_REPO": "stale", "CODEX_REVIEW_TARGET": "stale"}), \
+                 patch.object(pr, "ROOT", tool), patch.object(pr.subprocess, "run", side_effect=fake_run):
+                first = pr.run_review("targeted", "b" * 40, SHA, None, None)
                 pr.CHECKOUT = checkout
-                pr.run_review("targeted", "b" * 40, SHA, None, None)
+                second = pr.run_review("targeted", "b" * 40, SHA, None, None)
         (args0, kw0), (args1, kw1) = calls
-        self.assertEqual(args0[1], "tools/codex_review.sh")
-        self.assertNotIn("CODEX_REVIEW_REPO", kw0["env"])
+        self.assertEqual(args0[:3], [sys.executable, "-X", "utf8"])
+        self.assertEqual(args0[3], "tools/gemini_review.py")
+        for name in ("CODEX_REVIEW_REPO", "CODEX_REVIEW_TARGET"):
+            self.assertNotIn(name, kw0["env"])
         self.assertEqual(kw0["cwd"], tool)
-        self.assertEqual(args1[1], (tool / "tools" / "codex_review.sh").as_posix())
-        self.assertEqual(kw1["env"]["CODEX_REVIEW_REPO"], str(checkout))
+        self.assertEqual(args1[3], (tool / "tools" / "gemini_review.py").as_posix())
+        self.assertEqual(kw1["env"]["CODEX_REVIEW_TARGET"], str(checkout))
+        self.assertNotIn("CODEX_REVIEW_REPO", kw1["env"])
         self.assertEqual(kw1["cwd"], checkout)
+        self.assertEqual((first[0], first[2]), ("REQUEST_CHANGES", "round 1\nREQUEST_CHANGES"))
+        # The verdict is read from the wrapper's state, never from the reviewed worktree.
+        self.assertEqual((second[0], second[2]), ("REQUEST_CHANGES", "round 2\nREQUEST_CHANGES"))
 
 
 class RebuttalTests(unittest.TestCase):
@@ -782,6 +816,21 @@ class IncrementalChainEndToEndTests(unittest.TestCase):
         self.assertEqual(self.statuses[self.H1][-1]["description"],
                          f"APPROVE base={self.BASE} prev={self.H0} s=0123abcd")
         self.assertEqual(self.gate(self.H1)["chain"], [self.H1, self.H0])
+
+    def test_session_of_an_earlier_review_profile_cannot_be_resumed(self):
+        """2026-12-19: a Codex session recorded before the Gemini switch needs a new first round."""
+        self.assertEqual(self.round("REQUEST_CHANGES"), 2)
+        binding = self.root / ".codex-review" / "pr_review.json"
+        saved = json.loads(binding.read_text(encoding="utf-8"))
+        self.assertEqual((saved["model"], saved["effort"]), (pr.MODEL, pr.EFFORT))
+        self.head = self.H1
+        for profile in ({}, {"model": "gpt-6.3-astra", "effort": "medium"}):
+            with self.subTest(profile=profile):
+                old = {k: v for k, v in saved.items() if k not in ("model", "effort")}
+                binding.write_text(json.dumps({**old, **profile}), encoding="utf-8")
+                reviews = len(self.reviews)
+                self.assertEqual(self.round("REQUEST_CHANGES", "--resume"), 1)
+                self.assertEqual(len(self.reviews), reviews)
 
     def test_session_started_by_older_tooling_is_reviewed_whole_then_chains(self):
         """PR review round 1 (P2): an older binding has no base/prev and its statuses no s=."""
