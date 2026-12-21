@@ -14,6 +14,7 @@ test('one lazy ad after a public article, never on private or non-reading routes
     ['/admin/edit', false], ['/privacy', false], ['/blog/noindex', false],
   ]) {
     const f = fixture({search: ''});
+    f.document.prerendering = path === '/ko/blog/example';
     f.context.location = new URL(path, f.context.location);
     let position, observe;
     const article = {after(node) { position = node; }};
@@ -31,9 +32,17 @@ test('one lazy ad after a public article, never on private or non-reading routes
     };
     vm.runInContext(articleAd, f.context);
     f.idle.at(-1)();
+    if (f.document.prerendering) {
+      assert.equal(position, undefined);
+      assert.equal(f.scripts.length, 0);
+      f.document.prerendering = false;
+      assert.equal(f.handlers.prerenderingchange?.length, 1);
+      f.handlers.prerenderingchange[0]();
+    }
     assert.equal(Boolean(position), allowed, path);
     assert.equal(f.scripts.length, 0);
     if (!allowed) continue;
+    assert.match(position.className, /\bdn-ad-unit\b/);
     observe([{isIntersecting: false}]);
     assert.equal(f.scripts.length, 0);
     observe([{isIntersecting: true}]);

@@ -483,6 +483,27 @@ def main() -> int:
             ],
             "frame-src": ["https://www.google.com", "https://googleads.g.doubleclick.net", "https://www.youtube.com"],
         }
+        # Manual AdSense runtime, ad frames and traffic-quality checks (public policy only).
+        required_sources["script-src"].extend([
+            "https://ep2.adtrafficquality.google",
+            "https://tpc.googlesyndication.com",
+            "https://googleads.g.doubleclick.net",
+        ])
+        required_sources["connect-src"].extend([
+            "https://pagead2.googlesyndication.com",
+            "https://googleads.g.doubleclick.net",
+            "https://ep1.adtrafficquality.google",
+            "https://csi.gstatic.com",
+        ])
+        required_sources["img-src"].extend([
+            "https://ep1.adtrafficquality.google",
+            "https://tpc.googlesyndication.com",
+        ])
+        required_sources["frame-src"].extend([
+            "https://pagead2.googlesyndication.com",
+            "https://ep2.adtrafficquality.google",
+            "https://tpc.googlesyndication.com",
+        ])
         for name, sources in required_sources.items():
             for source in sources:
                 require_csp_source(errors, directives, name, source)

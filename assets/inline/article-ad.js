@@ -12,7 +12,11 @@ function isProductionOrigin(){
 
 function load() {
   if (isBot() || isLocalStaticHost()) return;
-  if (!isProductionOrigin() || location.search || location.hash || document.prerendering) return;
+  if (!isProductionOrigin() || location.search || location.hash) return;
+  if (document.prerendering) {
+    document.addEventListener('prerenderingchange', load, {once: true});
+    return;
+  }
   if (!/^\/(?:(?:en|zh-hans|ja|ko)\/)?blog\/[a-z0-9-]+\/?$/.test(location.pathname)) return;
   const article = document.querySelector('main article.max-w-3xl');
   if (!article || !window.IntersectionObserver || document.getElementById('dn-article-ad')) return;
@@ -26,7 +30,7 @@ function load() {
   const labels = {en: 'Advertisement', ko: '광고', ja: '広告', 'zh-hans': '广告'};
   position.setAttribute('aria-label', labels[document.documentElement.lang.toLowerCase()] || '廣告');
   position.setAttribute('data-pagefind-ignore', '');
-  position.className = 'max-w-3xl mx-auto px-5 sm:px-8';
+  position.className = 'dn-ad-unit max-w-3xl mx-auto px-5 sm:px-8';
   article.after(position);
 
   const observer = new IntersectionObserver(entries => {
