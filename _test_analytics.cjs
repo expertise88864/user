@@ -5,6 +5,46 @@ const vm = require('node:vm');
 
 const loader = fs.readFileSync('assets/inline/analytics-loader.js', 'utf8');
 const shared = fs.readFileSync('blog/blog-shared.js', 'utf8');
+const articleAd = fs.readFileSync('assets/inline/article-ad.js', 'utf8');
+
+test('one lazy ad after a public article, never on private or non-reading routes', () => {
+  for (const [path, allowed] of [
+    ['/blog/example', true], ['/ko/blog/example', true], ['/blog/example?q=private', false],
+    ['/blog/example#private', false], ['/exam/example', false], ['/tools', false],
+    ['/admin/edit', false], ['/privacy', false], ['/blog/noindex', false],
+  ]) {
+    const f = fixture({search: ''});
+    f.context.location = new URL(path, f.context.location);
+    let position, observe;
+    const article = {after(node) { position = node; }};
+    f.document.documentElement = {lang: 'en'};
+    f.document.querySelector = selector => selector.startsWith('meta')
+      ? path.endsWith('noindex') : article;
+    f.document.createElement = tag => ({
+      tagName: tag.toUpperCase(), style: {}, dataset: {}, setAttribute() {},
+      clientWidth: 360, isConnected: true, appendChild(child) { this.child = child; },
+    });
+    f.context.IntersectionObserver = class {
+      constructor(callback) { observe = callback; }
+      observe(node) { assert.equal(node, position); }
+      disconnect() { observe = null; }
+    };
+    vm.runInContext(articleAd, f.context);
+    f.idle.at(-1)();
+    assert.equal(Boolean(position), allowed, path);
+    assert.equal(f.scripts.length, 0);
+    if (!allowed) continue;
+    observe([{isIntersecting: false}]);
+    assert.equal(f.scripts.length, 0);
+    observe([{isIntersecting: true}]);
+    assert.equal(observe, null);
+    assert.equal(f.scripts.length, 1);
+    assert.equal(position.child.dataset.adFormat, 'horizontal');
+    assert.equal(position.child.dataset.fullWidthResponsive, 'false');
+    assert.equal(f.context.adsbygoogle.length, 1);
+    assert.equal(f.context.adsbygoogle.requestNonPersonalizedAds, 1);
+  }
+});
 
 // No browser or network collector: only the documented dataLayer command queue.
 function fixture({hostname = 'chendermatologist.com', protocol = 'https:', userAgent = 'Firefox', referrer = '', search = '?q=private#medical', storedInternal = false} = {}) {

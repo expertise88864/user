@@ -415,7 +415,7 @@ def prefer_static_english_blocks(src: str) -> str:
 
 
 EN_PRIVACY_ARTICLE = '''<main id="main-content">
-<section class="pt-12 sm:pt-16 pb-6"><div class="max-w-3xl mx-auto px-5 sm:px-8"><div class="text-[11px] uppercase tracking-[.24em] text-teal-700 font-semibold">Site Policy</div><h1 class="font-display font-bold text-[34px] sm:text-[42px] mt-3 leading-tight">Privacy Policy</h1><p class="mt-4 text-[13px] text-ink-500">Last updated: October 5, 2026</p></div></section>
+<section class="pt-12 sm:pt-16 pb-6"><div class="max-w-3xl mx-auto px-5 sm:px-8"><div class="text-[11px] uppercase tracking-[.24em] text-teal-700 font-semibold">Site Policy</div><h1 class="font-display font-bold text-[34px] sm:text-[42px] mt-3 leading-tight">Privacy Policy</h1><p class="mt-4 text-[13px] text-ink-500">Last updated: December 21, 2026</p></div></section>
 <article class="max-w-3xl mx-auto px-5 sm:px-8 mb-16"><div id="proseEn" class="prose">
 <p>Welcome to ChenDermatologist. This policy explains what information may be collected when you use this website, how it is used, and what choices you have.</p>
 <h2>1. Information and Browser Storage</h2>
@@ -438,7 +438,7 @@ EN_PRIVACY_ARTICLE = '''<main id="main-content">
 <h3>2-5 Vercel Speed Insights</h3>
 <p>This website uses Speed Insights for loading, interaction and layout-stability measurements. Vercel describes data points such as page paths, device and browser types, country and Web Vitals, without reconstructing browsing sessions across pages. This differs from general hosting logs. See the <a href="https://vercel.com/docs/speed-insights/privacy-policy" target="_blank" rel="noopener noreferrer">Speed Insights privacy documentation</a>.</p>
 <h3>2-6 Advertising Status</h3>
-<p>AdSense is currently disabled. This policy will be updated if advertising is enabled.</p>
+<p>Public patient education articles may show one Google AdSense ad at the end. As you approach the end, your browser may send the page URL, IP address and device information to Google and its advertising partners. We request non-personalized ads. Google and its partners may still use cookies or other identifiers to limit ad frequency, measure performance and prevent fraud. Ads do not imply endorsement. <a href="https://policies.google.com/technologies/partner-sites">How Google uses data</a> · <a href="https://myadcenter.google.com/">Manage ad personalization</a></p>
 <h2>3. How We Handle Information</h2>
 <ul><li>We do not sell, rent or trade your personal data.</li><li>Reading public articles does not require medical records, symptom descriptions or photographs.</li><li>If you email us, we may reply by email. Reading articles alone does not provide us with your email address.</li></ul>
 <h2>4. Your Choices</h2>

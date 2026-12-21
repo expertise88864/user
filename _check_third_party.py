@@ -90,7 +90,7 @@ SCRIPT_SRC_RE = re.compile(r"""<script\b[^>]*\bsrc=(["'])([^"']*)\1""", re.I)
 # trackers live in the canonical loader, and the canonical loader is included
 # directly from HTML. Both halves are asserted below, so moving either fails
 # the gate with an explanation instead of quietly reopening the blind spot.
-CANONICAL_TRACKER_FILES = {"assets/inline/analytics-loader.js"}
+CANONICAL_TRACKER_FILES = {"assets/inline/analytics-loader.js", "assets/inline/article-ad.js"}
 
 # Pages that are internal tooling — trackers must never load there at all.
 # PREFIX match, mirroring the runtime contract in analytics-loader.js
@@ -287,8 +287,7 @@ def match_brace(flat: str, open_at: int) -> int:
 def strip_js_comments(src: str) -> str:
     """Comment-stripped JS, so commented-out code does not read as 'loaded'.
 
-    AdSense is currently disabled by commenting the block out inside
-    analytics-loader.js — a raw substring scan would report it as live.
+    Ignore inactive examples when resolving the separate analytics and ad loaders.
     """
     if _js_minify is None:
         return src

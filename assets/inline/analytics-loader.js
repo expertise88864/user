@@ -1,7 +1,7 @@
 (function(){
 if (window.dnAnalyticsInstalled) return;
 window.dnAnalyticsInstalled = true;
-// 2026-05-09 — Bot-aware analytics loader. Skip GA/Clarity/AdSense when:
+// 2026-05-09 — Bot-aware analytics loader. Skip GA/Clarity when:
 //   (a) UA matches known bots/crawlers (incl. AI training & SEO scrapers)
 //   (b) hostname is localhost / 127.0.0.1 / [::1] (local static tests)
 //   (c) origin differs from the canonical HTTPS production site. Preview and
@@ -92,16 +92,6 @@ function load() {
   if (!isProductionOrigin()) return;
   if (started) return;
   started = true;
-  // AdSense — DISABLED until AdSense approval (audit period).
-  // Re-enable by uncommenting the block below. Visible placeholders
-  // are also hidden via .ad-slot{display:none!important} in tw-mini.css.
-  /* AdSense disabled:
-  var ad = document.createElement("script");
-  ad.async = true;
-  ad.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8223268344248663";
-  ad.crossOrigin = "anonymous";
-  document.head.appendChild(ad);
-  */
   // Session replay is disabled under the search/PII exclusion policy.
   // DOM masking does not protect all page/referrer/clicked URL values.
   // Public content performance remains measured by sanitized GA events below.
