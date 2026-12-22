@@ -164,6 +164,10 @@ async function checkDelayedHubFocus(browser, root) {
         await search.fill('zzzzzz-no-result');
         assert.equal(await search.evaluate(el=>el===document.activeElement),true,'Filtering must retain input focus');
         assert.equal(await article.isVisible(),false,'The no-result filter actually hides cards');
+        // An everyday name the article itself never uses (blog-search.js WORDS) finds it here too.
+        await search.fill('\u767d\u765c\u98a8');
+        await page.locator('.article-list-item[href="'+prefix+'/blog/vitiligo"]').waitFor({state:'visible',timeout:10000});
+        assert.equal(await search.evaluate(el=>el===document.activeElement),true,'The late result keeps input focus');
       }
       assert.deepEqual(errors,[]);
       results.push({locale,focusTarget,delayedActualHub:true,focusPreserved:true,nativeNavigation:focusTarget==='article'});

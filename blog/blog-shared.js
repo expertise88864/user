@@ -71,7 +71,7 @@
   DN.ensureLangBundle = function () {
     return DN._langLoad || (DN._langLoad = new Promise(function (ok, fail) {
       var s = document.createElement('script');
-      s.src = '/blog/blog-lang.min.js?v=202612221800';
+      s.src = '/blog/blog-lang.min.js?v=202612230800';
       s.onload = ok;
       // The zh-Hans recorder (hans-watch.js) is drained by this bundle's
       // converter: release it when the bundle fails.
@@ -246,7 +246,7 @@
     if (!DN._articleVisualBundleLoading) {
       DN._articleVisualBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-visuals.min.js?v=202612221800';
+        s.src = '/blog/blog-article-visuals.min.js?v=202612230800';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -512,14 +512,7 @@
       loadPagefind();
       loadFulltextIndex().then(refreshOpenResults);
       // Grouped article + exam results (blog-search.js); the title search below stays the fallback.
-      if (!DN.searchRender && !DN._searchBundle) {
-        DN._searchBundle = 1;
-        var s = document.createElement('script');
-        s.src = '/blog/blog-search.min.js?v=202612221800';
-        s.onload = SEARCH.rerender;
-        s.onerror = function () { DN._searchBundle = 0; };
-        document.head.appendChild(s);
-      }
+      if (!DN.searchRender) DN.loadSearch().then(SEARCH.rerender, function () {});
     }
     var searchEpoch = 0;
     function close() {
@@ -720,6 +713,17 @@
       var btn = e.target.closest(NAV_SEARCH_SELECTOR);
       if (btn) { e.preventDefault(); open(); }
     });
+  };
+
+  // One request for blog-search.js, shared with the article finder (blog-hub.js).
+  DN.loadSearch = function () {
+    return DN._searchBundle || (DN._searchBundle = new Promise(function (done, fail) {
+      var s = document.createElement('script');
+      s.src = '/blog/blog-search.min.js?v=202612230800';
+      s.onload = done;
+      s.onerror = function () { DN._searchBundle = 0; fail(); };
+      document.head.appendChild(s);
+    }));
   };
 
   // -----------------------------------------------------------------------
@@ -1200,7 +1204,7 @@
       // CODE_REVIEW — reset promise cache on failure (see ensureArticleVisualBundle).
       DN._articleReadingBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-reading.min.js?v=202612221800';
+        s.src = '/blog/blog-article-reading.min.js?v=202612230800';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1236,7 +1240,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._articleFooterBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-footer.min.js?v=202612221800';
+        s.src = '/blog/blog-article-footer.min.js?v=202612230800';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1266,7 +1270,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._calculatorBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-calculators.min.js?v=202612221800';
+        s.src = '/blog/blog-calculators.min.js?v=202612230800';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1405,7 +1409,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._hubBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-hub.min.js?v=202612221800';
+        s.src = '/blog/blog-hub.min.js?v=202612230800';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1437,7 +1441,7 @@
     if (!DN._supportBundleLoading) {
       DN._supportBundleLoading = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = '/blog/blog-support.min.js?v=202612221800';
+        script.src = '/blog/blog-support.min.js?v=202612230800';
         script.onload = function () {
           if (typeof DN.injectSupportUI === 'function') resolve();
           else reject(new Error('Support bundle unavailable'));

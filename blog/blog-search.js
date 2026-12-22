@@ -211,6 +211,12 @@
     return best;
   }
 
+  // The article finder on the home and article pages (blog-hub.js) uses the same everyday words.
+  DN.articleWordScore = function (slug, query) {
+    var S = { norm: DN.normalizeSearchText };
+    return wordScore(S, '/blog/' + slug, fold(S.norm(query)));
+  };
+
   // On the zh-Hans mirror a Traditional query (kept across a language switch) is also
   // tried in Simplified, once the page's converter is there.
   function hansQuery(S, q) {

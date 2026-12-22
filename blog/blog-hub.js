@@ -552,14 +552,22 @@
       clearTimeout(searchTimer);
       if (!q) { applyFilter('__all__'); return; }
       setActive('__search__');
+      function again() {
+        if (DN.normalizeSearchText(searchInput.value).slice(0, 120) === q) search(searchInput.value);
+      }
       if (DN.isHans && DN.isHans() && !window.DNHans && DN.ensureLangBundle) {
         // Search again once the converter is here (see searchArticleCatalog);
         // the language bundle that loads it may still be on its way.
-        DN.ensureLangBundle().then(function () { return DN.loadHans(); }).then(function () {
-          if (DN.normalizeSearchText(searchInput.value).slice(0, 120) === q) search(searchInput.value);
-        }).catch(function () {});
+        DN.ensureLangBundle().then(function () { return DN.loadHans(); }).then(again).catch(function () {});
       }
       var matched = DN.searchArticleCatalog(articles, q, DN.ARTICLES_DESC).map(function (a) { return a.slug; });
+      if (DN.articleWordScore) {
+        // Everyday words (羅可坦, 白癜風) put their article first, as in the header search.
+        var scores = {}, named = articles.filter(function (a) {
+          return !a.unpublished && (scores[a.slug] = DN.articleWordScore(a.slug, q)) > 0;
+        }).map(function (a) { return a.slug; }).sort(function (a, b) { return scores[b] - scores[a]; });
+        matched = named.concat(matched.filter(function (slug) { return named.indexOf(slug) < 0; }));
+      } else if (DN.loadSearch) DN.loadSearch().then(again, function () {});
       var shown = showBySlugs(matched);
       setStatus('找到 ' + shown + ' 篇文章', shown + ' result' + (shown === 1 ? '' : 's'));
       document.getElementById('dn-search-help').hidden = shown > 0;
@@ -576,6 +584,8 @@
       searchInput.placeholder = 'Search symptoms, conditions or medicines…';
       searchInput.setAttribute('aria-label', 'Search articles');
     }
+    // The everyday words arrive while the reader is still typing.
+    searchInput.addEventListener('focus', function () { if (DN.loadSearch) DN.loadSearch().catch(function () {}); }, { once: true });
     searchInput.addEventListener('input', function (e) {
       if (!e.isComposing) search(e.target.value);
     });
