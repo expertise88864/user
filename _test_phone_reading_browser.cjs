@@ -56,8 +56,12 @@ module.exports = async function checkPhoneReading(browser) {
       // Text size opens from the toolbar and closes outside.
       const sizer = page.locator('#dn-font-sizer'), size = page.locator('#dn-sticky-cta [data-cta="size"]');
       await sizer.waitFor({ state: 'attached' });
-      // The toolbar hides while reading down and returns on the way up.
-      await page.waitForFunction(() => { window.scrollBy(0, -40); return document.getElementById('dn-sticky-cta').style.transform === 'translateY(0px)' || document.getElementById('dn-sticky-cta').style.transform === 'translateY(0)'; });
+      // The toolbar hides while reading down and returns on the way up. Wait for the
+      // hiding first: until the jump's scroll event runs, it still has its shown style.
+      const moved = y => page.waitForFunction(value => document.getElementById('dn-sticky-cta').style.transform === value, 'translateY(' + y + ')');
+      await moved('110%');
+      await page.evaluate(() => window.scrollBy({ top: -40, behavior: 'instant' }));
+      await moved('0px');
       assert.equal(await sizer.locator('button[data-size="L"]').isVisible(), false);
       await size.click();
       await sizer.locator('button[data-size="L"]').click();
