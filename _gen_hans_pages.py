@@ -41,6 +41,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from _inject_heading_font import inject as heading_font
 from _hans_routes import (HANS_DIR, ROOT, has_hans_mirror, hans_file_for,
                           hans_route_for, source_files, zh_route_for_file)
 
@@ -80,11 +81,11 @@ HANS_FONT_STYLE = (
 )
 NOTICE = (
     '<div id="dn-hans-notice" role="note" style="background:linear-gradient(180deg,#fffbeb,#fef3c7);'
-    'border-bottom:1px solid #fcd34d;padding:9px 18px;text-align:center;font-size:12.5px;color:#713f12;'
+    'border-bottom:1px solid #fcd34d;padding:9px 18px;text-align:center;font-size:12px;color:#713f12;'
     'line-height:1.6;font-weight:600">'
     '本页由繁体中文版自动转换，内容依台湾医疗环境与健保规定撰写；药品核准、给付与商品名以当地规定为准。'
     '<a id="dn-hans-notice-hant" href="{zh}" lang="zh-Hant" '
-    'style="margin-left:6px;color:#0e7490;text-decoration:underline">閱讀繁體中文原文</a></div>'
+    'style="margin-left:6px;color:#46607a;text-decoration:underline">閱讀繁體中文原文</a></div>'
 )
 
 
@@ -434,7 +435,7 @@ def build() -> dict[Path, str]:
     conv.table = run_converter({mode: sorted(texts) for mode, texts in conv.pending.items()})
     outputs: dict[Path, str] = {}
     for _, route, src in pages:
-        outputs[hans_file_for(route)] = finish_page(convert_document(src, conv), route)
+        outputs[hans_file_for(route)] = heading_font(finish_page(convert_document(src, conv), route))
     outputs[ROOT / HANS_DIR / NAV_SEARCH] = json.dumps(
         convert_nav(nav, conv), ensure_ascii=False, separators=(',', ':')) + '\n'
     return outputs

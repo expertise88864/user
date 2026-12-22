@@ -40,6 +40,54 @@
   // The page's language: /ko pages are Korean (D-28), /ja Japanese (D-30), /en English.
   function pageLang(S) { return S.lang || (DN.detectLang ? DN.detectLang() : (S.isEn ? 'en' : 'zh')); }
   function examLang(S) { return (DN.isHansMirror && DN.isHansMirror() && EXAM_LANG.hans) || EXAM_LANG[pageLang(S)] || EXAM_LANG.zh; }
+  // Everyday words for an article (2026-12-22, from the site's Search Console queries). A query
+  // that is, holds or begins one of them lists that article first. Only names of the same
+  // condition, drug or procedure: these are search words, never text shown on the site.
+  var WORDS = {
+    'acne-overview': '痘痘,青春痘,痤瘡,粉刺,閉鎖性粉刺,acne,口服 A 酸,羅可坦,isotretinoin,accutane',
+    'acne-scar-treatment': '痘疤,凹疤,acne scar',
+    'actinic-keratosis-scc': '日光性角化,日光角化,光化性角化,波文氏症,波文氏病,鱗狀細胞癌,皮膚癌,actinic keratosis',
+    'alopecia-areata': '圓禿,圓形禿,鬼剃頭,斑禿,alopecia areata',
+    'atopic-dermatitis-overview': '異位性皮膚炎,異位性濕疹,atopic dermatitis',
+    'bimekizumab-hidradenitis-suppurativa': 'bimekizumab',
+    'biologics-overview': '生物製劑,標靶藥,JAK 抑制劑,JAK抑制劑,小分子標靶,biologics',
+    'bullous-pemphigoid': '類天疱瘡,bullous pemphigoid,pemphigoid',
+    'contact-dermatitis': '接觸性皮膚炎,過敏性接觸性皮膚炎,貼膚試驗,貼布試驗,染髮過敏,contact dermatitis',
+    'cutaneous-t-cell-lymphoma': '皮膚淋巴瘤,蕈狀肉芽腫,mycosis fungoides,ctcl',
+    'dermatologic-oral-examination': '嘴破,口腔切片,舌頭切片,口腔白斑,口腔黏膜,oral mucosa',
+    'dupilumab-long-term-maintenance': '杜避炎,杜必炎,dupilumab,dupixent',
+    'epidermoid-cyst': '粉瘤,表皮囊腫,epidermoid cyst',
+    'filler-vascular-occlusion': '玻尿酸,填充物,血管栓塞',
+    'hairloss-myths': '落髮,掉髮,掉頭髮,雄性禿,禿頭,hair loss',
+    'hand-eczema-overview': '手部濕疹,手濕疹,手指濕疹,富貴手,汗皰疹,汗疱疹,hand eczema',
+    'herpes-zoster-overview': '帶狀疱疹,皮蛇,疱疹後神經痛,herpes zoster,shingles',
+    'hidradenitis-suppurativa': '化膿性汗腺炎,hidradenitis suppurativa,hidradenitis,hs',
+    'isotretinoin-clinical': '口服 A 酸,羅可坦,isotretinoin,accutane',
+    'laser-dermatology': '雷射,激光,脈衝光,皮秒,laser',
+    'melasma-myths': '肝斑,三合一藥膏,melasma',
+    'mpox-care': '猴痘,M 痘,mpox',
+    'nail-psoriasis-topical-intralesional': '指甲乾癬,乾癬指甲,nail psoriasis',
+    'nhi-derm-drugs': '健保,健保給付',
+    'perioral-dermatitis-guide': '口周皮膚炎,口周炎,口周皮炎,口周圍皮膚炎,嘴周皮膚炎,嘴周,口周,嘴巴周圍,perioral dermatitis,perioral,periorificial dermatitis',
+    'photodynamic-therapy-overview': '光動力,pdt',
+    'prurigo-nodularis': '結節性癢疹,結節癢疹,癢疹,prurigo nodularis,prurigo',
+    'psoriasis-overview': '乾癬,牛皮癬,銀屑病,psoriasis',
+    'rosacea-myths': '酒糟,玫瑰痤瘡,rosacea',
+    'skin-biopsy-excision': '皮膚切片,切除手術,biopsy,excision',
+    'skin-whitening-agents': '美白,氫醌,對苯二酚,傳明酸,hydroquinone',
+    'spironolactone-dermatology-safety': 'spironolactone,aldactone',
+    'sunscreen-myths': '防曬,SPF,sunscreen',
+    'targeted-therapy-skin': 'TKI,EGFR,targeted therapy',
+    'tinea-myths': '香港腳,灰指甲,足癬,甲癬,股癬,tinea',
+    'toenail-mechanical-disorders': '腳趾甲,腳指甲,趾甲變形,甲溝炎,凍甲,嵌甲,toenail',
+    'topical-acids-patient': 'A 醇,杜鵑花酸,壬二酸,A 酸,果酸,水楊酸,azelaic acid',
+    'topical-steroids-guide': '類固醇,類固醇藥膏,topical steroid,topical corticosteroid',
+    'urticaria-overview': '蕁麻疹,風疹塊,urticaria',
+    'vitiligo': '白斑,白癜風,vitiligo',
+    'warts-overview': '病毒疣,菜花,雞眼,尋常疣,足底疣,扁平疣,wart'
+  };
+  // Lists of articles match almost any query: after the pages that answer it.
+  var LISTS = /^(?:\/en)?\/(?:blog(?:\/topics)?|glossary|dashboard)?$/;
   var EXAM = null;
   var examLoading = null;
   var lastSearch = null;
@@ -134,13 +182,33 @@
   }
 
   // The site writes both 疱/皰 and 麻/痲 (帶狀疱疹, 帶狀皰疹); match either.
-  var VARIANT = { '皰': '疱', '痲': '麻' };
+  var VARIANT = { '皰': '疱', '痲': '麻', '週': '周', '痒': '癢' };
   function fold(text) {
-    return String(text || '').replace(/[皰痲]/g, function (c) { return VARIANT[c]; });
+    return String(text || '').replace(/[皰痲週痒]/g, function (c) { return VARIANT[c]; })
+      .replace(/([\u3400-\u9fff]) +(?=[a-z0-9])|([a-z0-9]) +(?=[\u3400-\u9fff])/g, '$1$2');
   }
 
   function hasAll(text, words) {
     return words.every(function (w) { return text.indexOf(w) >= 0; });
+  }
+
+  // How well an article's everyday words answer the query: 0, or above any title match (100).
+  function wordScore(S, url, q) {
+    var slug = (/\/blog\/([a-z0-9-]+)$/.exec(url) || [])[1];
+    if (!slug || !Object.prototype.hasOwnProperty.call(WORDS, slug)) return 0;
+    var hans = DN.isHansMirror && DN.isHansMirror() && window.DNHans, best = 0;
+    WORDS[slug].split(',').forEach(function (raw) {
+      [raw].concat(hans ? window.DNHans.convert(raw) : []).forEach(function (w) {
+        w = fold(S.norm(w));
+        var at = q.indexOf(w), latin = !CJK.test(w), size = latin ? w.length / 4 : w.length;
+        // A Latin word counts only as a whole word (「hs」 is not in 「months」).
+        if (at >= 0 && latin && (/[a-z0-9]/.test(q.charAt(at - 1)) || /[a-z0-9]/.test(q.charAt(at + w.length)))) at = -1;
+        if (q === w) best = Math.max(best, 140);
+        else if (at >= 0) best = Math.max(best, 110 + Math.min(size, 12));
+        else if (q.length > 1 && w.indexOf(q) === 0) best = Math.max(best, 104);
+      });
+    });
+    return best;
   }
 
   // On the zh-Hans mirror a Traditional query (kept across a language switch) is also
@@ -175,10 +243,11 @@
     (S.index() || []).forEach(function (it) {
       if (!it || !it.search) return;
       localize(S, it);
-      if (!hasAll(fold(it.search + (it.lsearch || '')), words)) return;
+      var word = wordScore(S, it.url, q);
+      if (!word && !hasAll(fold(it.search + (it.lsearch || '')), words)) return;
       var title = fold(S.norm(it.title));
       hits.push({ url: it.url, title: it.title, meta: it.lmeta || it.meta || '', subs: [],
-        score: title.indexOf(q) >= 0 ? 100 : hasAll(title, words) ? 80 : 50 });
+        score: word || (title.indexOf(q) >= 0 ? 100 : hasAll(title, words) ? 80 : 50) });
     });
     (EXAM || []).forEach(function (ch) {
       var heads = ch.heads.filter(function (h) { return found(h.norm); });
@@ -248,7 +317,9 @@
       // chapter titled only in English, e.g. Ch.52 Pemphigus for 天疱瘡).
       row = { url: cleanUrl(d.url), title: (EXAM_BY_URL[key] && EXAM_BY_URL[key].title) || (d.meta && d.meta.title) || key,
         excerpt: d.excerpt, subs: subs,
-        score: d.rank && whole(S, q, d.excerpt) ? 60 + Math.min(d.rank, 12) : 0 };
+        score: !d.rank || !whole(S, q, d.excerpt) ? 0 : LISTS.test(key) ? 20 : 60 + Math.min(d.rank, 12) };
+      // A page outside the shared catalog has no local row: its everyday words count here.
+      if (d.rank) row.score = Math.max(row.score, wordScore(S, key, fold(S.norm(q))));
       byKey[key] = row;
       rows.push(row);
     });
@@ -321,17 +392,17 @@
     var st = document.createElement('style');
     st.id = 'dn-search-style';
     st.textContent =
-      '#dn-cmdk-results .dn-sg{display:flex;align-items:center;gap:8px;padding:12px 20px 4px;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--teal-deep,#4d6358)}' +
-      '#dn-cmdk-results .dn-sg span{font-weight:600;font-size:10.5px;color:var(--muted,#8b8378);background:var(--paper-deep,#ede7da);border-radius:999px;padding:0 7px;letter-spacing:0}' +
+      '#dn-cmdk-results .dn-sg{display:flex;align-items:center;gap:8px;padding:12px 20px 4px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--teal-deep,#46607a)}' +
+      '#dn-cmdk-results .dn-sg span{font-weight:600;font-size:12px;color:var(--muted,#6b675f);background:var(--paper-deep,#f5f2ec);border-radius:999px;padding:0 7px;letter-spacing:0}' +
       '#dn-cmdk-results .dn-sr{gap:4px;padding:9px 20px 10px}' +
       '#dn-cmdk-results .dn-sr .ra{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:inherit}' +
-      '#dn-cmdk-results .dn-sr .x{font-size:12.5px;line-height:1.65;color:var(--ink-2,#5e574e);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
+      '#dn-cmdk-results .dn-sr .x{font-size:12px;line-height:1.65;color:var(--ink-2,#4d4a45);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
       '#dn-cmdk-results .dn-sr .subs{display:flex;flex-direction:column;margin-top:1px}' +
-      '#dn-cmdk-results .dn-sr .sub{font-size:12.5px;line-height:1.5;color:var(--teal-deep,#4d6358);text-decoration:none;display:block;min-height:0;padding:4px 0 4px 14px;position:relative;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+      '#dn-cmdk-results .dn-sr .sub{font-size:12px;line-height:1.5;color:var(--teal-deep,#46607a);text-decoration:none;display:block;min-height:0;padding:4px 0 4px 14px;position:relative;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
       '#dn-cmdk-results .dn-sr .sub::before{content:"↳";position:absolute;left:0;top:4px;opacity:.6}' +
       '#dn-cmdk-results .dn-sr .sub:hover,#dn-cmdk-results .dn-sr .ra:hover .t{text-decoration:underline}' +
       '#dn-cmdk-results .dn-sr mark{background:#fde9a8;color:inherit;border-radius:2px;padding:0 1px}' +
-      '#dn-cmdk-results .dn-sp{padding:10px 20px;font-size:12px;color:var(--muted,#8b8378)}' +
+      '#dn-cmdk-results .dn-sp{padding:10px 20px;font-size:12px;color:var(--muted,#6b675f)}' +
       ':root[data-theme="dark"] #dn-cmdk-results .dn-sr mark{background:rgba(234,179,8,.32)}';
     document.head.appendChild(st);
   }
@@ -351,7 +422,8 @@
         if (e.target && e.target.closest && e.target.closest('a[href]') && DN.closeSearch) DN.closeSearch();
       });
     }
-    var local = localHits(S, fold(q), words.map(fold));
+    var fq = fold(q);
+    var local = localHits(S, fq, fq.split(' ').filter(Boolean));
     var pf = S.pagefind();
     paint(S, q, words, local, null, !!pf);
     if (!pf) return true;

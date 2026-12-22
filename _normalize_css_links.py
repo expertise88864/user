@@ -14,7 +14,7 @@ from _regen_fixed_points import FixedPoints
 
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-ASSET_VERSION = "202612220200"
+ASSET_VERSION = "202612221800"
 
 
 def normalize_text_color_utilities(src: str) -> str:
@@ -42,6 +42,9 @@ def normalize_font_loading(src: str) -> str:
             continue
         url = html.unescape(attrs.get('href', ''))
         if not url.startswith('https://fonts.googleapis.com/css2?'):
+            continue
+        # One file with only this page's heading characters (_inject_heading_font.py).
+        if 'data-dn-serif' in attrs:
             continue
         # CJK unicode-range webfont shards caused dozens of downloads and
         # repeated whole-page layout. Keep the existing system CJK fallbacks;

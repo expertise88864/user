@@ -617,7 +617,7 @@ test('font controls defer geometry, restore visibility and preserve size selecti
   xl.handlers.click();
   assert.equal(storage.get('dn-font-size'),'XL');
   assert.equal(xl.attrs['aria-pressed'],'true');
-  assert.match(nodes.get('dn-font-size-style').textContent,/20px/);
+  assert.match(nodes.get('dn-font-size-style').textContent,/22px/);
   const medium = controls.children.find(b=>b.dataset.size==='M');
   medium.handlers.click();
   assert.equal(nodes.has('dn-font-size-style'),false,'returning to M removes the custom heading and body overrides');
@@ -673,29 +673,26 @@ test('toolbar links and accessible labels stay in the rendered language',()=>{
     const bar=toolbarHarness(path).nodes.get('dn-sticky-cta');
     assert.equal(bar.attrs['aria-label'],'Quick navigation');
     assert.match(bar.innerHTML,/href="\/en"/);assert.match(bar.innerHTML,/href="\/en\/blog"/);
-    assert.match(bar.innerHTML,/href="\/en\/about"/);assert.match(bar.innerHTML,/aria-label="Latest articles"/);
-    assert.match(bar.innerHTML,/>Home<\/span>/);
+    assert.match(bar.innerHTML,/href="\/en\/exam"/);assert.doesNotMatch(bar.innerHTML,/about/);
+    assert.match(bar.innerHTML,/>Home<\/span>/);assert.match(bar.innerHTML,/>Articles<\/span>/);
   }
   const bar=toolbarHarness('/blog/acne-myths').nodes.get('dn-sticky-cta');
-  assert.match(bar.innerHTML,/href="\/blog"/);assert.match(bar.innerHTML,/aria-label="最新文章"/);
+  assert.match(bar.innerHTML,/href="\/blog"/);assert.match(bar.innerHTML,/>文章<\/span>/);
 });
-test('exam pages link to the exam hub and the toolbar follows the dark theme',()=>{
-  for(const path of ['/exam','/exam/','/exam/fitz-52','/exam/practice.html']){
-    const bar=toolbarHarness(path).nodes.get('dn-sticky-cta');
-    assert.match(bar.innerHTML,/href="\/exam"/,path);assert.match(bar.innerHTML,/aria-label="專科考試"/);
-    assert.doesNotMatch(bar.innerHTML,/href="\/blog"/);
-    assert.equal(bar.innerHTML.match(/<a /g).length,3);assert.equal(bar.innerHTML.match(/<\/a>/g).length,3);
-  }
-  for(const path of ['/','/blog/acne-myths','/examples']){
-    const bar=toolbarHarness(path).nodes.get('dn-sticky-cta');
-    assert.doesNotMatch(bar.innerHTML,/href="\/exam"/,path);assert.match(bar.innerHTML,/href="\/blog"/);
+test('the toolbar keeps the same three destinations, marks the current one and follows the dark theme',()=>{
+  const current=html=>[...html.matchAll(/data-cta="(\w+)" aria-current="page"/g)].map(m=>m[1]).join();
+  for(const [path,here] of [['/','home'],['/blog','latest'],['/blog/','latest'],['/exam','exam'],['/exam/','exam'],
+      ['/exam/fitz-52',''],['/blog/acne-myths',''],['/about',''],['/examples','']]){
+    const html=toolbarHarness(path).nodes.get('dn-sticky-cta').innerHTML;
+    assert.deepEqual([...html.matchAll(/data-cta="(\w+)"/g)].map(m=>m[1]),['home','latest','exam'],path);
+    assert.equal(current(html),here,path);
   }
   const h=toolbarHarness('/');const css=h.nodes.get('dn-sticky-cta-css').textContent;
-  assert.match(css,/:root\[data-theme="dark"\] #dn-sticky-cta\{ --dn-cta-bg:rgba\(31,28,23/);
+  assert.match(css,/:root\[data-theme="dark"\] #dn-sticky-cta\{ --dn-cta-bg:rgba\(26,24,22/);
   assert.match(h.nodes.get('dn-sticky-cta').style.cssText,/background:var\(--dn-cta-bg\)/);
 });
-test('toolbar consistently excludes about and admin routes in both languages',()=>{
-  for(const path of ['/about','/about/','/about.html','/en/about','/en/about/','/en/about.html','/admin.html','/en/admin']){
+test('toolbar consistently excludes admin routes in both languages',()=>{
+  for(const path of ['/admin','/admin.html','/en/admin']){
     const h=toolbarHarness(path);assert.equal(h.nodes.size,0,path);assert.equal(h.reads(),0);assert.equal(h.frames.length,0);
   }
 });

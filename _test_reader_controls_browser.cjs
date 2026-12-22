@@ -24,7 +24,7 @@ module.exports = async function checkReaderControls(browser, { readingSource } =
       await page.evaluate(() => { DN.currentSlug=()=> 'reader-fixture'; DN.addFontSizer(); DN.addFontSizer(); });
       await page.locator('#dn-reading-settings summary').click();
       const referenceSize = () => page.locator('#ref-1').evaluate(el => getComputedStyle(el).fontSize);
-      assert.equal(await referenceSize(),'12.5px','reference lists are compact at the default size');
+      assert.equal(await referenceSize(),'12px','reference lists are compact at the default size');
       const large = page.locator('#dn-font-sizer button[data-size="XL"]');
       assert.equal(await page.locator('#dn-font-sizer').count(),1);
       assert.equal(await large.isVisible(),true);
@@ -32,12 +32,12 @@ module.exports = async function checkReaderControls(browser, { readingSource } =
       assert.equal(await large.evaluate(el => getComputedStyle(el.parentElement).pointerEvents),'auto');
       await large.focus(); await large.press('Enter');
       assert.equal(await large.getAttribute('aria-pressed'),'true');
-      assert.equal(await page.locator('#proseZh').evaluate(el => getComputedStyle(el).fontSize),'20px');
-      assert.equal(await referenceSize(),'16.5px','the text-size control also enlarges references');
+      assert.equal(await page.locator('#proseZh').evaluate(el => getComputedStyle(el).fontSize),'22px');
+      assert.equal(await referenceSize(),'16px','the text-size control also enlarges references');
       assert.equal(await page.evaluate(()=>localStorage.getItem('dn-font-size')),'XL');
       await page.locator('#dn-font-sizer button[data-size="M"]').click();
       assert.equal(await page.locator('#dn-font-size-style').count(),0);
-      assert.equal(await referenceSize(),'12.5px');
+      assert.equal(await referenceSize(),'12px');
       await context.addInitScript(() => {
         localStorage.setItem('dn:scroll:reader-fixture', JSON.stringify({y:600,pct:'<img src=x onerror="window.RESTORE_INJECTED=1">',ts:Date.now(),h2:'Fixture'}));
       });

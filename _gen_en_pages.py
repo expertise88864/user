@@ -185,9 +185,9 @@ EN_OG_OVERRIDES = {
     },
 }
 
-EN_BANNER = '''<div id="dn-en-banner" style="background:linear-gradient(180deg,#ecfeff,#cffafe);border-bottom:1px solid #67e8f9;padding:9px 18px;text-align:center;font-size:12.5px;color:#0c5159;font-family:Inter,system-ui,sans-serif;line-height:1.5;font-weight:600">
+EN_BANNER = '''<div id="dn-en-banner" style="background:var(--ac-soft);border-bottom:1px solid var(--border);padding:9px 18px;text-align:center;font-size:12px;color:var(--ink-2);font-family:Inter,system-ui,sans-serif;line-height:1.5;font-weight:600">
   English version. Prefer Traditional Chinese?
-  <a href="#" id="dn-en-banner-zh" style="margin-left:8px;color:#083a40;font-weight:800;text-decoration:underline">Switch to Chinese</a>
+  <a href="#" id="dn-en-banner-zh" style="margin-left:8px;color:var(--ac);font-weight:700;text-decoration:underline">Switch to Chinese</a>
 </div>'''
 
 EN_LANG_BOOTSTRAP = '<script defer src="/assets/inline/en-locale-banner.js"></script>'

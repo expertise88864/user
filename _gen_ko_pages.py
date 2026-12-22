@@ -22,6 +22,7 @@ import sys
 from pathlib import Path
 
 from _gen_hans_pages import GLOBAL_ENTITY_FRAGMENTS
+from _inject_heading_font import inject as heading_font
 import hashlib
 import json
 
@@ -240,7 +241,7 @@ def build(root: Path = ROOT, lang: str = 'ko') -> tuple[dict[Path, str], dict[st
             drift[route] = list(dict.fromkeys(lookup.missing))
         page = add_runtime_script(finish_page(body, route, lang), tag)
         # New files: no trailing spaces (git diff --check in the delivery gate).
-        outputs[ko_file_for(route, root, lang)] = re.sub(r'[ \t]+(?=\r?\n)', '', page)
+        outputs[ko_file_for(route, root, lang)] = heading_font(re.sub(r'[ \t]+(?=\r?\n)', '', page))
     outputs[root / runtime_file(lang)] = script
     return outputs, drift
 

@@ -135,7 +135,7 @@
       if (!DN._diagramBundleLoading) {
         DN._diagramBundleLoading = new Promise(function (resolve, reject) {
           var s = document.createElement('script');
-          s.src = '/blog/blog-diagrams.min.js?v=202612220200';
+          s.src = '/blog/blog-diagrams.min.js?v=202612221800';
           s.defer = true;
           s.onload = resolve;
           s.onerror = reject;
@@ -157,14 +157,14 @@
       var st = document.createElement('style');
       st.id = 'dn-med-fig-css';
       st.textContent =
-        '.dn-med-fig{margin:28px 0;background:#fff;border:1px solid var(--border,#dcd5c8);border-radius:14px;padding:18px;box-shadow:0 4px 14px -8px rgba(15,23,42,.12);min-height:120px;display:flex;flex-direction:column;justify-content:center}' +
+        '.dn-med-fig{margin:28px 0;background:#fff;border:1px solid var(--border,#e0dbd1);border-radius:14px;padding:18px;box-shadow:0 4px 14px -8px rgba(15,23,42,.12);min-height:120px;display:flex;flex-direction:column;justify-content:center}' +
         '.dn-med-fig svg{display:block;width:100%;height:auto;max-width:100%}' +
-        '.dn-med-fig figcaption{margin-top:10px;font-family:"Noto Sans TC",sans-serif;font-size:12.5px;color:var(--ink-2,#5e574e);line-height:1.6;text-align:center;font-style:italic}' +
-        '.dn-med-fig-placeholder{min-height:240px;display:flex;align-items:center;justify-content:center;color:var(--muted,#8b8378);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-family:Inter,sans-serif}' +
-        '.dn-med-enlarge,.dn-med-close{font:inherit;font-size:14px;line-height:1.5;padding:10px 14px;min-height:44px;border:1px solid #4d6358;border-radius:8px;background:#fff;color:#0c5159;cursor:pointer}' +
+        '.dn-med-fig figcaption{margin-top:10px;font-family:"Noto Sans TC",sans-serif;font-size:12px;color:var(--ink-2,#4d4a45);line-height:1.6;text-align:center;font-style:italic}' +
+        '.dn-med-fig-placeholder{min-height:240px;display:flex;align-items:center;justify-content:center;color:var(--muted,#6b675f);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-family:Inter,sans-serif}' +
+        '.dn-med-enlarge,.dn-med-close{font:inherit;font-size:14px;line-height:1.5;padding:10px 14px;min-height:44px;border:1px solid #46607a;border-radius:8px;background:#fff;color:#46607a;cursor:pointer}' +
         '.dn-med-enlarge{align-self:flex-start;position:sticky;left:0;margin-top:12px}' +
-        '.dn-med-fig:focus-visible,.dn-med-enlarge:focus-visible,.dn-med-close:focus-visible,.dn-med-viewer-scroll:focus-visible{outline:3px solid #0c5159;outline-offset:3px}' +
-        '.dn-med-viewer{box-sizing:border-box;width:1000px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);padding:16px;border:1px solid #dcd5c8;border-radius:14px;background:#fff;color:#0f172a}' +
+        '.dn-med-fig:focus-visible,.dn-med-enlarge:focus-visible,.dn-med-close:focus-visible,.dn-med-viewer-scroll:focus-visible{outline:3px solid #46607a;outline-offset:3px}' +
+        '.dn-med-viewer{box-sizing:border-box;width:1000px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);padding:16px;border:1px solid #e0dbd1;border-radius:14px;background:#fff;color:#262523}' +
         '.dn-med-viewer::backdrop{background:rgba(15,23,42,.65)}' +
         '.dn-med-viewer-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}' +
         '.dn-med-viewer-header h2{margin:0;font-size:18px;line-height:1.5}' +
@@ -370,10 +370,10 @@
     // delegated static-outline listener too.
     details.dataset.dnBound = 'true';
     details.open = !window.matchMedia('(max-width: 767px)').matches;
-    details.style.cssText = 'margin:18px 0 24px;background:linear-gradient(135deg,#f5fbfa 0%,#ecfeff 100%);border:1px solid #a5f3fc;border-radius:14px;padding:0;overflow:hidden';
+    details.style.cssText = 'margin:18px 0 24px;background:linear-gradient(135deg,#f6f7f8 0%,#eef1f4 100%);border:1px solid #b9cbdb;border-radius:14px;padding:0;overflow:hidden';
 
     var summary = document.createElement('summary');
-    summary.style.cssText = 'cursor:pointer;list-style:none;padding:14px 18px;font-size:13px;font-weight:700;color:#0c5159;display:flex;align-items:center;justify-content:space-between;gap:8px;user-select:none';
+    summary.style.cssText = 'cursor:pointer;list-style:none;padding:14px 18px;font-size:14px;font-weight:700;color:#46607a;display:flex;align-items:center;justify-content:space-between;gap:8px;user-select:none';
     summary.innerHTML =
       '<span style="display:inline-flex;align-items:center;gap:8px">' +
         '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -382,10 +382,10 @@
         '</svg>' +
         '<span data-zh="本篇大綱" data-en="In this article">' +
         (document.documentElement.lang.startsWith('en') ? 'In this article' : '本篇大綱') + '</span>' +
-        '<span data-zh="· ' + h2s.length + ' 段" data-en="· ' + h2s.length + ' sections" style="font-size:11px;font-weight:600;color:#4d6358;opacity:.7">· ' +
+        '<span data-zh="· ' + h2s.length + ' 段" data-en="· ' + h2s.length + ' sections" style="font-size:12px;font-weight:600;color:#46607a;opacity:.7">· ' +
         h2s.length + (document.documentElement.lang.startsWith('en') ? ' sections' : ' 段') + '</span>' +
       '</span>' +
-      '<span data-toc-state style="font-size:11px;color:#4d6358">' +
+      '<span data-toc-state style="font-size:12px;color:#46607a">' +
       (details.open ? '收合' : '展開') + '</span>';
     details.appendChild(summary);
     function updateTOCState() {
@@ -405,8 +405,8 @@
       var li = document.createElement('li');
       li.style.cssText = 'counter-increment:toc;position:relative;padding:5px 4px 5px 32px';
       li.innerHTML =
-        '<span style="position:absolute;left:0;top:5px;width:24px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:#0e7c86;background:#fff;border:1px solid #a5f3fc;border-radius:6px">' + (i + 1) + '</span>' +
-        '<a href="#' + esc(h.id) + '" data-toc-inline="' + esc(h.id) + '" style="display:block;color:var(--ink-2);text-decoration:none;font-size:13.5px;line-height:1.6;font-weight:500">' + esc(h.textContent || ('Section ' + (i + 1))) + '</a>';
+        '<span style="position:absolute;left:0;top:5px;width:24px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#46607a;background:#fff;border:1px solid #b9cbdb;border-radius:6px">' + (i + 1) + '</span>' +
+        '<a href="#' + esc(h.id) + '" data-toc-inline="' + esc(h.id) + '" style="display:block;color:var(--ink-2);text-decoration:none;font-size:14px;line-height:1.6;font-weight:500">' + esc(h.textContent || ('Section ' + (i + 1))) + '</a>';
       ol.appendChild(li);
     });
     details.appendChild(ol);
@@ -516,25 +516,25 @@
       toast.id = 'dn-resume-toast';
       toast.style.cssText =
         'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;' +
-        'background:#fff;border:1px solid #a5f3fc;border-radius:14px;' +
-        'box-shadow:0 18px 40px -16px rgba(12,81,89,.35),0 4px 10px rgba(15,23,42,.08);' +
+        'background:#fff;border:1px solid #b9cbdb;border-radius:14px;' +
+        'box-shadow:0 18px 40px -16px rgba(70,96,122,.35),0 4px 10px rgba(15,23,42,.08);' +
         'padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;' +
-        'max-width:calc(100vw - 32px);font-size:13.5px;color:var(--ink);' +
+        'max-width:calc(100vw - 32px);font-size:14px;color:var(--ink);' +
         'animation:dn-toast-in .35s cubic-bezier(.2,.7,.3,1)';
       var label = data.h2 ? '「' + esc(data.h2) + '」' : '';  // CODE_REVIEW Phase 6 — escape stored H2 text
       toast.innerHTML =
         '<div style="display:flex;align-items:center;gap:10px;flex:1;min-width:200px">' +
-          '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#46607a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
             '<path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.5 2.6L21 8"/><path d="M21 3v5h-5"/>' +
           '</svg>' +
           '<div style="line-height:1.5">' +
-            '<div style="font-weight:700;color:#0c5159">上次讀到 ' + data.pct + '%</div>' +
+            '<div style="font-weight:700;color:#46607a">上次讀到 ' + data.pct + '%</div>' +
             (label ? '<div style="font-size:12px;color:var(--ink-2);margin-top:2px">' + label + '</div>' : '') +
           '</div>' +
         '</div>' +
         '<div style="display:flex;gap:8px;flex-shrink:0">' +
-          '<button type="button" data-resume-yes style="padding:7px 14px;border-radius:9999px;background:#0e7c86;color:#fff;border:0;font-weight:700;font-size:12.5px;cursor:pointer">繼續閱讀</button>' +
-          '<button type="button" data-resume-no style="padding:7px 12px;border-radius:9999px;background:#fff;color:var(--ink-2);border:1px solid var(--border);font-weight:600;font-size:12.5px;cursor:pointer">從頭開始</button>' +
+          '<button type="button" data-resume-yes style="padding:7px 14px;border-radius:9999px;background:#46607a;color:#fff;border:0;font-weight:700;font-size:12px;cursor:pointer">繼續閱讀</button>' +
+          '<button type="button" data-resume-no style="padding:7px 12px;border-radius:9999px;background:#fff;color:var(--ink-2);border:1px solid var(--border);font-weight:600;font-size:12px;cursor:pointer">從頭開始</button>' +
         '</div>';
       // Inject keyframes once
       if (!document.getElementById('dn-resume-style')) {
@@ -590,29 +590,21 @@
     aside.id = 'dn-toc-float';
     aside.style.cssText = [
       'position:fixed',
-      'left:max(8px, calc(50% - 384px - clamp(160px, 14vw, 220px) - 30px))',
+      'left:max(8px, calc(50% - 360px - clamp(160px, 16vw, 230px) - 24px))',
       'top:clamp(96px, 12vh, 140px)',
-      'width:clamp(150px, 14vw, 210px)',
+      'width:clamp(160px, 16vw, 230px)',
       'max-height:calc(100vh - 160px)',
       'overflow-y:auto',
-      'padding:clamp(10px, 1vw, 14px) clamp(11px, 1.1vw, 16px)',
-      'background:rgba(255,255,255,.92)',
-      'backdrop-filter:blur(8px)',
-      '-webkit-backdrop-filter:blur(8px)',
-      'border:1px solid var(--border)',
-      'border-radius:12px',
-      'box-shadow:0 12px 28px -14px rgba(77,99,88,.22)',
-      'font-size:clamp(11px, 0.95vw, 12.5px)',
+      'padding:0 14px 0 0',
+      'border-right:1px solid var(--border)',
+      'font-size:14px',
       'line-height:1.6',
       'z-index:30'
     ].join(';');
-    let html = '<div style="font-size:clamp(9.5px, 0.78vw, 10.5px);text-transform:uppercase;letter-spacing:.18em;color:var(--teal-deep);font-weight:700;margin-bottom:8px" data-zh="本篇大綱" data-en="In this article">本篇大綱</div><ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:3px" id="dn-toc-list">';
+    let html = '<div style="font-size:12px;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:8px" data-zh="本篇大綱" data-en="In this article">本篇大綱</div><ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:3px" id="dn-toc-list">';
     h2s.forEach(function (h, i) {
-      // Truncate based on TOC width — narrower TOC needs shorter text
-      const maxChars = window.innerWidth >= 1400 ? 26 : (window.innerWidth >= 1280 ? 22 : 18);
       const txt = (h.textContent || ('Section ' + (i + 1))).trim();
-      const shown = txt.length > maxChars ? txt.slice(0, maxChars - 1) + '…' : txt;
-      html += '<li><a href="#' + esc(h.id) + '" data-toc="' + esc(h.id) + '" title="' + esc(txt) + '" style="display:block;padding:4px 8px;border-radius:6px;color:var(--ink-2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(shown) + '</a></li>';
+      html += '<li><a href="#' + esc(h.id) + '" data-toc="' + esc(h.id) + '" style="display:block;padding:5px 0;color:var(--muted);text-decoration:none">' + esc(txt) + '</a></li>';
     });
     html += '</ul>';
     aside.innerHTML = html;
@@ -623,10 +615,9 @@
     function setActive(id) {
       links.forEach(function (l) {
         const active = l.dataset.toc === id;
-        l.style.color = active ? 'var(--teal-deep)' : 'var(--ink-2)';
-        l.style.background = active ? 'var(--mint-soft)' : 'transparent';
-        l.style.borderLeftColor = active ? 'var(--teal)' : 'transparent';
-        l.style.fontWeight = active ? '700' : '500';
+        l.style.color = active ? 'var(--ac)' : 'var(--muted)';
+        l.style.fontWeight = active ? '700' : '';
+        if (active) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
       });
     }
     const hasIO = typeof window.IntersectionObserver === 'function';
@@ -751,12 +742,12 @@
     var savedSize = 'M';
     try { savedSize = localStorage.getItem('dn-font-size') || 'M'; } catch (e) {}
     // H8 — added XL (大型字體模式) for elderly / low-vision users.
-    var sizeMap = { 'S': '14px', 'M': '15px', 'L': '17px', 'XL': '20px' };
+    var sizeMap = { 'S': '14px', 'M': '16px', 'L': '18px', 'XL': '22px' };
     if (!Object.prototype.hasOwnProperty.call(sizeMap, savedSize)) savedSize = 'M';
-    var lineHeightMap = { 'S': '1.7', 'M': '1.8', 'L': '1.9', 'XL': '2.0' };
-    // Reference lists are compact on screen (12.5px at M, assets/tw-mini.css);
+    var lineHeightMap = { 'S': '1.8', 'M': '1.85', 'L': '1.9', 'XL': '1.9' };
+    // Reference lists are compact on screen (12px at M, assets/tw-mini.css);
     // scale them with the chosen size, never below 12px.
-    var referenceSizeMap = { 'S': '12px', 'M': '12.5px', 'L': '14px', 'XL': '16.5px' };
+    var referenceSizeMap = { 'S': '12px', 'M': '12px', 'L': '14px', 'XL': '16px' };
     function applyFontSize(s) {
       var styleEl = document.getElementById('dn-font-size-style');
       // The default already ships in CSS before first paint. Re-injecting it
@@ -791,14 +782,12 @@
     var english = document.documentElement.lang.startsWith('en');
     wrap.setAttribute('aria-label', english ? 'Text size' : '字型大小調整');
     // Sits at the bottom-right edge; back-to-top stacks above (bottom:182px).
-    // On mobile (<768px) the sticky-CTA bar (~64px) sits at bottom:0 — push
-    // font-sizer up to bottom:88px to avoid overlapping the 「關於我」 button.
-    var isMobile = (typeof window !== 'undefined') && window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
-    var fsBottom = isMobile ? '88px' : '24px';
+    // Phones open it from the toolbar (DN.addSizeButton in blog-lang.js); its place
+    // there comes from dn-below-fold.css.
     wrap.style.cssText =
-      'position:fixed;right:18px;bottom:' + fsBottom + ';z-index:49;display:flex;flex-direction:column;' +
-      'background:#fff;border:1px solid var(--border, #dcd5c8);border-radius:22px;' +
-      'box-shadow:0 6px 18px -8px rgba(77,99,88,.45);overflow:hidden;opacity:0;' +
+      'position:fixed;right:18px;bottom:24px;z-index:49;display:flex;flex-direction:column;' +
+      'background:#fff;border:1px solid var(--border, #e0dbd1);border-radius:22px;' +
+      'overflow:hidden;opacity:0;' +
       'pointer-events:none;transition:opacity .25s;';
 
     ['S', 'M', 'L', 'XL'].forEach(function (s) {
@@ -806,10 +795,10 @@
       b.type = 'button';
       b.dataset.size = s;
       b.style.cssText =
-        'width:38px;height:32px;border:0;cursor:pointer;font-weight:700;color:#4d6358;' +
-        'background:' + (s === savedSize ? 'linear-gradient(180deg,#a4b5a8,#4d6358)' : 'transparent') + ';' +
-        'color:' + (s === savedSize ? '#fff' : '#4d6358') + ';';
-      var labels = { 'S': { px: '11px', txt: '小' }, 'M': { px: '13px', txt: '中' }, 'L': { px: '15px', txt: '大' }, 'XL': { px: '17px', txt: '特大' } };
+        'width:38px;height:32px;border:0;cursor:pointer;font-weight:700;' +
+        'background:' + (s === savedSize ? 'var(--ac-fill)' : 'transparent') + ';' +
+        'color:' + (s === savedSize ? 'var(--on-ac)' : 'var(--ac)') + ';';
+      var labels = { 'S': { px: '12px', txt: '小' }, 'M': { px: '14px', txt: '中' }, 'L': { px: '16px', txt: '大' }, 'XL': { px: '18px', txt: '特大' } };
       b.style.fontSize = labels[s].px;
       b.setAttribute('data-zh', labels[s].txt);
       b.setAttribute('data-en', s);
@@ -821,11 +810,11 @@
         applyFontSize(s);
         wrap.querySelectorAll('button[data-size]').forEach(function (x) {
           x.style.background = 'transparent';
-          x.style.color = '#4d6358';
+          x.style.color = 'var(--ac)';
           x.setAttribute('aria-pressed', 'false');
         });
-        b.style.background = 'linear-gradient(180deg,#a4b5a8,#4d6358)';
-        b.style.color = '#fff';
+        b.style.background = 'var(--ac-fill)';
+        b.style.color = 'var(--on-ac)';
         b.setAttribute('aria-pressed', 'true');
         if (typeof gtag === 'function') {
           try { gtag('event', 'font_size_change', { size: s, page_path: location.pathname }); } catch (e) {}
@@ -860,13 +849,17 @@
     function fold(open) {
       wrap.classList.toggle('dn-fs-open', open);
       toggle.setAttribute('aria-expanded', String(open));
+      var bar = document.querySelector('#dn-sticky-cta [data-cta="size"]');
+      if (bar) bar.setAttribute('aria-expanded', String(open));
     }
+    DN.foldFontSizer = fold;
     toggle.addEventListener('click', function () { fold(!wrap.classList.contains('dn-fs-open')); });
     document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) fold(false); });
     wrap.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fold(false); toggle.focus(); } });
     wrap.classList.add('dn-fs-fold');
     wrap.appendChild(toggle);
     document.body.appendChild(wrap);
+    if (DN.addSizeButton) DN.addSizeButton();
 
     // Show after scroll > 400 (similar trigger to back-to-top)
     var ticking = false;

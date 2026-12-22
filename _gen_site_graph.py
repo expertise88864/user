@@ -35,13 +35,13 @@ ROOT = Path(__file__).resolve().parent
 
 # Distinct hues per category — match the site palette where possible.
 CAT_COLOR = {
-    "rx":       "#7a9285",   # sage green
+    "rx":       "#7c93a8",   # sage green
     "myth":     "#d4a574",   # warm tan
-    "research": "#4d6358",   # deep teal
-    "product":  "#a4b5a8",   # light sage
-    "note":     "#8b8378",   # muted brown
+    "research": "#46607a",   # deep teal
+    "product":  "#a9bccd",   # light sage
+    "note":     "#6b675f",   # muted brown
 }
-DEFAULT_COLOR = "#a4b5a8"
+DEFAULT_COLOR = "#a9bccd"
 
 
 def parse_articles() -> list[dict]:
@@ -149,17 +149,17 @@ def render_svg(articles: list[dict], edges: list[tuple[str, str]],
         f'<svg xmlns="http://www.w3.org/2000/svg" '
         f'viewBox="0 0 {width:.0f} {height:.0f}" '
         f'role="img" aria-label="DermNotes internal-link graph">',
-        f'<rect width="100%" height="100%" fill="#faf7f2"/>',
+        f'<rect width="100%" height="100%" fill="#fdfcfa"/>',
         # Title
         f'<text x="{width/2:.0f}" y="36" text-anchor="middle" '
         f'font-family="\'Noto Serif TC\',Georgia,serif" font-size="20" '
-        f'font-weight="700" fill="#2a2620">'
+        f'font-weight="700" fill="#262523">'
         f'ChenDermatologist · internal-link cluster map ({len(articles)} articles)'
         f'</text>',
     ]
 
     # Edges first (drawn under nodes)
-    parts.append('<g stroke="#8b8378" stroke-opacity="0.30" stroke-width="0.8" fill="none">')
+    parts.append('<g stroke="#6b675f" stroke-opacity="0.30" stroke-width="0.8" fill="none">')
     for a, b in edges:
         if a in pos and b in pos:
             x1, y1 = pos[a]
@@ -189,7 +189,7 @@ def render_svg(articles: list[dict], edges: list[tuple[str, str]],
             parts.append(
                 f'<text x="{x:.1f}" y="{y - r - 4:.1f}" text-anchor="middle" '
                 f'font-family="Inter,system-ui,sans-serif" font-size="9.5" '
-                f'fill="#4d6358" font-weight="600">'
+                f'fill="#46607a" font-weight="600">'
                 f'{label[:24]}</text>'
             )
     parts.append('</g>')
@@ -199,7 +199,7 @@ def render_svg(articles: list[dict], edges: list[tuple[str, str]],
     legend_y = 60
     parts.append(f'<g transform="translate({legend_x},{legend_y})" '
                  f'font-family="Inter,system-ui,sans-serif" font-size="11" '
-                 f'fill="#2a2620">')
+                 f'fill="#262523">')
     parts.append('<text x="0" y="0" font-weight="700">Category</text>')
     legend_items = [
         ("rx",       "Treatment & Therapy"),
@@ -217,7 +217,7 @@ def render_svg(articles: list[dict], edges: list[tuple[str, str]],
         )
     # Size hint
     parts.append(f'<text x="0" y="{len(legend_items) * 18 + 30}" '
-                 f'font-size="10.5" fill="#5e574e" font-style="italic">'
+                 f'font-size="10.5" fill="#4d4a45" font-style="italic">'
                  f'larger circle = more incoming internal links</text>')
     parts.append('</g>')
 

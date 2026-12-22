@@ -539,14 +539,14 @@ def check_diagram_calc_slug_lists():
 def check_articles_have_root_palette():
     """Every blog article must define the canonical CSS variable palette
     in :root so body{ background:var(--bg) } resolves to the warm beige
-    #faf7f2 instead of falling back to browser default white.
+    #fdfcfa instead of falling back to browser default white.
 
     Caught 2026-05-18 when ai-dermatology-roles.html shipped without
     the :root block — the article rendered on stark white and looked
     nothing like its peers.
     """
     REQUIRED = ['--bg', '--ink', '--teal', '--teal-deep', '--border']
-    CANONICAL_BG = '#faf7f2'
+    CANONICAL_BG = '#fdfcfa'
     for d in ['blog', 'en/blog']:
         dpath = ROOT / d
         if not dpath.exists():

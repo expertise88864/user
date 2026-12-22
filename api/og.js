@@ -90,13 +90,13 @@ function buildSvg(title, tag, date, subtitle) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
 <defs>
 <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-  <stop offset="0%" stop-color="#0c5159"/>
-  <stop offset="55%" stop-color="#4d6358"/>
-  <stop offset="100%" stop-color="#7a9285"/>
+  <stop offset="0%" stop-color="#46607a"/>
+  <stop offset="55%" stop-color="#46607a"/>
+  <stop offset="100%" stop-color="#7c93a8"/>
 </linearGradient>
 <radialGradient id="glow" cx="80%" cy="20%" r="60%">
-  <stop offset="0%" stop-color="#a4b5a8" stop-opacity="0.45"/>
-  <stop offset="100%" stop-color="#a4b5a8" stop-opacity="0"/>
+  <stop offset="0%" stop-color="#a9bccd" stop-opacity="0.45"/>
+  <stop offset="100%" stop-color="#a9bccd" stop-opacity="0"/>
 </radialGradient>
 <linearGradient id="line" x1="0%" y1="0%" x2="100%" y2="0%">
   <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
@@ -108,24 +108,24 @@ function buildSvg(title, tag, date, subtitle) {
 <rect width="${W}" height="${H}" fill="url(#glow)"/>
 <g font-family="-apple-system, BlinkMacSystemFont, 'Noto Sans TC', sans-serif" fill="#fff">
   <!-- top eyebrow / tag -->
-  <text x="80" y="120" font-size="22" font-weight="700" letter-spacing="0.2em" fill="#a4b5a8" text-transform="uppercase">${tagSafe}</text>
+  <text x="80" y="120" font-size="22" font-weight="700" letter-spacing="0.2em" fill="#a9bccd" text-transform="uppercase">${tagSafe}</text>
   <line x1="80" y1="146" x2="240" y2="146" stroke="url(#line)" stroke-width="2"/>
 
   <!-- title (up to 3 lines) -->
   ${titleLines.map((line, i) =>
-    `<text x="80" y="${titleY0 + i * 76}" font-size="62" font-weight="700" font-family="'Noto Serif TC', Georgia, serif">${escapeXml(line)}</text>`
+    `<text x="80" y="${titleY0 + i * 76}" font-size="62" font-weight="700" font-family="'Noto Sans TC', sans-serif">${escapeXml(line)}</text>`
   ).join('')}
 
-  ${subtitleSafe ? `<text x="80" y="${titleY0 + titleLines.length * 76 + 20}" font-size="26" fill="#dcd9d1" font-weight="500">${subtitleSafe}</text>` : ''}
+  ${subtitleSafe ? `<text x="80" y="${titleY0 + titleLines.length * 76 + 20}" font-size="26" fill="#ece7de" font-weight="500">${subtitleSafe}</text>` : ''}
 
   <!-- bottom row: brand + date -->
   <g transform="translate(80, 540)">
-    <circle cx="22" cy="22" r="22" fill="#a4b5a8" opacity="0.95"/>
-    <text x="20" y="29" font-size="22" font-weight="800" fill="#0c5159" text-anchor="middle">陳</text>
+    <circle cx="22" cy="22" r="22" fill="#a9bccd" opacity="0.95"/>
+    <text x="20" y="29" font-size="22" font-weight="800" fill="#46607a" text-anchor="middle">陳</text>
     <text x="62" y="22" font-size="22" font-weight="700" fill="#fff">陳翊嘉醫師 · ChenDermatologist</text>
-    <text x="62" y="46" font-size="16" fill="#dcd9d1">chendermatologist.com</text>
+    <text x="62" y="46" font-size="16" fill="#ece7de">chendermatologist.com</text>
   </g>
-  ${dateSafe ? `<text x="${W - 80}" y="568" font-size="18" fill="#dcd9d1" text-anchor="end">${dateSafe}</text>` : ''}
+  ${dateSafe ? `<text x="${W - 80}" y="568" font-size="18" fill="#ece7de" text-anchor="end">${dateSafe}</text>` : ''}
 </g>
 </svg>`;
 }

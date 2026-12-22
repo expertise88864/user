@@ -563,7 +563,7 @@ RUNTIME_SOURCES = ('blog/blog-shared.js', 'blog/blog-hub.js', 'blog/blog-article
                    'assets/inline/nav-burger.js')
 RUNTIME = 'runtime'
 # Never shown on these pages: the search's character-variant map and its labels for the zh-Hans mirror.
-RUNTIME_SKIP_RE = r'(?m)^\s*(?:var VARIANT\s*=|hans:\s*\{).*$'
+RUNTIME_SKIP_RE = r'(?m)^\s*(?:var VARIANT\s*=|hans:\s*\{).*$|^  var WORDS = \{[\s\S]*?^  \};'
 # Language names stay in their own language wherever they appear (menu, bars).
 RUNTIME_KEEP = {'中文', '繁體', '简体', '繁體中文', '简体中文', '한국어', '日本語', 'English',
                 # The scripts' own Japanese interface words written without kana.

@@ -219,3 +219,28 @@ test('a selected article keeps its selection when Pagefind gives it the Korean U
   for (let i = 0; i < 10; i += 1) await tick();
   assert.equal(current[active].url, '/ko/blog/nhi-derm-drugs', JSON.stringify(current.map(m => m.url)) + ' active=' + active);
 });
+
+test('everyday words, spacing and variant characters find the article that answers them', async () => {
+  const A = (slug, title, search) => ({ title, url: '/blog/' + slug, search: norm(title + ' ' + (search || '')), meta: '' });
+  const index = [A('dermatology-faq', '皮膚科 25 個最常見問題', '青春痘 圓形禿 酒糟 A 酸 口周炎'), A('acne-overview', '痘痘（痤瘡）完整介紹', 'acne'),
+    A('alopecia-areata', '圓禿（鬼剃頭）完整衛教'), A('rosacea-myths', '玫瑰痤瘡 6 大迷思'), A('psoriasis-overview', '乾癬完整介紹'),
+    A('perioral-dermatitis-guide', '口周皮膚炎完整介紹'), A('prurigo-nodularis', '結節性癢疹是什麼'), A('hidradenitis-suppurativa', '化膿性汗腺炎（HS）完整衛教'),
+    A('nail-psoriasis-topical-intralesional', '指甲乾癬怎麼治')];
+  const x = setup({ exam: [], index });
+  for (const [q, slug] of [['青春痘', 'acne-overview'], ['口服a酸', 'acne-overview'], ['口服 A 酸', 'acne-overview'], ['圓形禿', 'alopecia-areata'],
+    ['酒糟', 'rosacea-myths'], ['牛皮癬藥膏', 'psoriasis-overview'], ['口週皮膚炎會自己好嗎', 'perioral-dermatitis-guide'], ['結節性痒疹', 'prurigo-nodularis'],
+    ['hs 是什麼', 'hidradenitis-suppurativa'], ['乾癬', 'psoriasis-overview'], ['指甲乾癬', 'nail-psoriasis-topical-intralesional']]) {
+    x.run(norm(q));
+    assert.equal((x.S.matches[0] || {}).url, '/blog/' + slug, q);
+  }
+  x.run('3 months');
+  assert.equal(x.S.matches.length, 0, 'a short Latin word counts only as a whole word');
+});
+
+test('pages that only list articles come after the pages that answer the query', async () => {
+  const x = setup({ exam: [], pagefind: pf([{ url: '/blog/index.html', meta: { title: '文章' }, excerpt: '<mark>汗管瘤</mark>' },
+    { url: '/blog/some-guide.html', meta: { title: '指南' }, excerpt: '<mark>汗管瘤</mark>' }]) });
+  x.run('汗管瘤');
+  for (let i = 0; i < 6; i += 1) await tick();
+  assert.equal(JSON.stringify(x.S.matches.map(m => m.url)), JSON.stringify(['/blog/some-guide', '/blog']));
+});

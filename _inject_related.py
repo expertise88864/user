@@ -163,7 +163,7 @@ def build_related_html(cur_slug: str, related: list[dict]) -> str:
     for i, a in enumerate(related):
         badge = (
             '<span style="display:inline-block;padding:2px 7px;border-radius:9999px;'
-            'background:#fef3c7;color:#854d0e;font-size:10px;font-weight:700;margin-left:auto" '
+            'background:#fef3c7;color:#854d0e;font-size:12px;font-weight:700;margin-left:auto" '
             'data-zh="最相關" data-en="Top match">最相關</span>'
         ) if i == 0 else ""
         title_escaped = html_lib.escape(a["title"], quote=True)
@@ -176,14 +176,14 @@ def build_related_html(cur_slug: str, related: list[dict]) -> str:
             f'border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--ink);'
             f'transition:all .15s;box-shadow:0 1px 2px rgba(15,23,42,.04)">'
             f'<div style="display:flex;align-items:center;gap:6px">'
-            f'<span style="font-size:10.5px;font-weight:700;letter-spacing:.18em;color:var(--teal-deep);'
+            f'<span style="font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--teal-deep);'
             f'text-transform:uppercase" data-zh="{tag_zh}" data-en="{tag_en}" data-dn-text-only>{tag_zh}</span>{badge}</div>'
             f'<span data-zh="{title_escaped}" data-en="{title_en_escaped}" data-dn-text-only '
-            f'style="font-size:14.5px;font-weight:700;line-height:1.4;'
-            f'font-family:Noto Serif TC,Georgia,serif;color:var(--ink);'
+            f'style="font-size:14px;font-weight:700;line-height:1.4;'
+            f'font-family:Noto Sans TC,sans-serif;color:var(--ink);'
             f'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">'
             f'{html_lib.escape(a["title"])}</span>'
-            f'<span style="font-size:11.5px;color:var(--muted);margin-top:auto">'
+            f'<span style="font-size:12px;color:var(--muted);margin-top:auto">'
             f'<span data-zh="{tag_zh}" data-en="{tag_en}" data-dn-text-only>{tag_zh}</span> · {html_lib.escape(a["date"])}</span>'
             f'</a>'
         )
@@ -223,10 +223,10 @@ def build_related_html(cur_slug: str, related: list[dict]) -> str:
         '</style>'
         '<div style="border-top:1px solid var(--line);padding-top:28px">'
         '<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px">'
-        '<div style="font-size:11px;text-transform:uppercase;letter-spacing:.22em;'
+        '<div style="font-size:12px;text-transform:uppercase;letter-spacing:.22em;'
         'color:var(--teal-deep);font-weight:700" data-zh="你可能也會想看" '
         'data-en="You might also like">你可能也會想看</div>'
-        '<a href="/blog" style="font-size:11.5px;color:var(--teal-deep);text-decoration:none;'
+        '<a href="/blog" style="font-size:12px;color:var(--teal-deep);text-decoration:none;'
         'font-weight:600" data-zh="瀏覽全部文章 →" data-en="Browse all →">瀏覽全部文章 →</a>'
         '</div>'
         '<div class="dn-related-grid">'

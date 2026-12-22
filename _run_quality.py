@@ -220,6 +220,8 @@ REGEN_STEPS: list[list[str]] = [
     # zh-Hans mirror (DECISIONS D-24) from the finished zh-Hant pages, exam/**
     # included (D-31), so it inherits every step above; before search, Pagefind, minify, CSP.
     [PY, "_gen_hans_pages.py"],
+    # Heading font cut to each page's own headings: after every step that writes a heading.
+    [PY, "_inject_heading_font.py"],
 ]
 
 BUILD_GENERATED_STEPS: list[list[str]] = [
@@ -288,6 +290,7 @@ CHECK_STEPS: list[list[str]] = [
     ["node", "_build_hans.mjs", "--check"],
     [PY, "_gen_hans_pages.py", "--check"],
     [PY, "_gen_ko_pages.py", "--check"],
+    [PY, "_inject_heading_font.py", "--check"],
     [PY, "-m", "unittest", "_test_ko_site"],
     # Every PubMed link opens the article its citation names (offline table).
     [PY, "-m", "unittest", "_test_pubmed_refs"],
@@ -305,6 +308,7 @@ CHECK_STEPS: list[list[str]] = [
     [PY, "_test_release.py"],
     [PY, "_test_translation_failures.py"],
     [PY, "_test_link_fragments.py"],
+    [PY, "_test_heading_font.py"],
     [PY, "_test_hreflang_clusters.py"],
     [PY, "_test_article_candidate.py"],
     [PY, "_test_article_request.py"],

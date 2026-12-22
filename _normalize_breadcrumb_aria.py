@@ -10,7 +10,7 @@ tell them apart in the landmarks list. Article pages have TWO <nav>s:
 This labels the breadcrumb to match the existing English-label convention.
 
 Target is the exact breadcrumb opening tag used across all articles:
-  <nav style="font-size:12.5px; color:var(--muted); margin-bottom:18px;">
+  <nav style="font-size:12px; color:var(--muted); margin-bottom:18px;">
 Idempotent (skips a nav that already has aria-label). Additive only — no
 text/layout/behavior change. Runs on blog/*.html + en/blog/*.html and root
 pages that carry the same breadcrumb tag.
@@ -28,8 +28,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
-OLD = '<nav style="font-size:12.5px; color:var(--muted); margin-bottom:18px;">'
-NEW = '<nav aria-label="Breadcrumb" style="font-size:12.5px; color:var(--muted); margin-bottom:18px;">'
+OLD = '<nav style="font-size:12px; color:var(--muted); margin-bottom:18px;">'
+NEW = '<nav aria-label="Breadcrumb" style="font-size:12px; color:var(--muted); margin-bottom:18px;">'
 
 
 def process(fp: Path) -> int:

@@ -147,9 +147,9 @@ module.exports = async function checkExamToc(browser) {
       assert.equal(await link.getAttribute('aria-label'), '9. Drug-Induced Lichenoid Eruptions（苔蘚樣藥疹）');
       const texts = await page.locator(SIDE + ' li:not(.ex-toc-cx):not(.ex-toc-qs) a').allInnerTexts();
       assert.ok(texts.length >= 10 && texts.every(t => !new RegExp('[' + CJK + ']').test(t)), 'no Chinese in chapter 45 outline labels');
-      // Compact type: 13px / 1.45, and most entries on one or two lines.
+      // Compact type: 14px / 1.45, and most entries on one or two lines.
       const type = await page.locator(SIDE + ' a').first().evaluate(a => { const s = getComputedStyle(a); return [s.fontSize, parseFloat(s.lineHeight) / parseFloat(s.fontSize)]; });
-      assert.equal(type[0], '13px');
+      assert.equal(type[0], '14px');
       assert.ok(Math.abs(type[1] - 1.45) < 0.01, 'line-height 1.45');
       const lines = await page.locator(SIDE + ' li:not(.ex-toc-cx):not(.ex-toc-qs) a').evaluateAll(list =>
         list.map(a => Math.round(a.getBoundingClientRect().height / parseFloat(getComputedStyle(a).lineHeight))));
@@ -185,8 +185,8 @@ module.exports = async function checkExamToc(browser) {
       await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
       const dark = await page.locator(SIDE + ' a[aria-current]').evaluate(a => [getComputedStyle(a).backgroundColor, getComputedStyle(a).color]);
       assert.notDeepEqual(dark, light, 'dark highlight differs from light');
-      assert.equal(dark[0], 'rgba(164, 181, 168, 0.2)');
-      assert.equal(dark[1], 'rgb(238, 243, 239)');
+      assert.equal(dark[0], 'rgba(169, 188, 205, 0.2)');
+      assert.equal(dark[1], 'rgb(245, 242, 236)');
       await page.evaluate(() => document.documentElement.removeAttribute('data-theme'));
       await page.close();
       results.push('desktop labels, typography, scrollspy, dark mode');

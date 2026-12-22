@@ -238,7 +238,7 @@ def run_smoke(base_url: str) -> list[str]:
         (f"/blog/blog-article-reading.min.js?v={version}", "article-reading", ["DN.addReadingMeta", "DN.injectMedDiagrams"]),
         (f"/blog/blog-diagrams.min.js?v={version}", "diagrams", ["DN.medDiagrams", "DN.MED_DIAGRAM_MAP"]),
         (f"/blog/blog-calculators.min.js?v={version}", "calculators", ["DN.injectSCORAD", "DN.injectGAGS"]),
-        (f"/blog/blog-article-visuals.min.js?v={version}", "article-visuals", ["DN.injectArticleHero", "DN.enhanceArticleImages"]),
+        (f"/blog/blog-article-visuals.min.js?v={version}", "article-visuals", ["DN.enhanceArticleImages"]),
         (f"/blog/blog-article-footer.min.js?v={version}", "article-footer", ["DN.addRelatedArticles", "DN.addAuthorBio"]),
         (f"/blog/blog-search.min.js?v={version}", "search", ["DN.searchRender"]),
         (f"/blog/blog-lang.min.js?v={version}", "lang", ["DN.langInit", "DN.startHansClient"]),

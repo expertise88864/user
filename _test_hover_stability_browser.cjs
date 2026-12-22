@@ -2,7 +2,8 @@
 // moves away from must keep the card still. Lifting the hover area out from under
 // the pointer used to end the hover, drop the card back and lift it again, so the
 // card shook for as long as the pointer stayed there (seen by readers and as
-// "element is not stable" in the Preview browser check).
+// "element is not stable" in the Preview browser check). Since the 2026-12-22 design
+// hover changes colour only, so the box must also stay exactly where it rests.
 'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -12,7 +13,7 @@ const ORIGIN = 'https://hover.test';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon',
   '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain' };
-// Each case names the edge the lift uncovers: a translateY(-n) lift uncovers the
+// Each case names the edge a lift would uncover: a translateY(-n) lift uncovers the
 // bottom edge, a translateX(+n) slide uncovers the left edge.
 const CASES = [
   { width: 1440, js: true, selector: '#dn-hub .dn-tag-card', pick: 'first', edge: 'bottom' },
@@ -107,8 +108,7 @@ async function checkCase(browser, read, spec) {
       assert.ok(rows.every(row => row.hover), 'Hover must persist while the pointer rests inside: ' + label);
       const moved = rows.filter(row => row.top !== rows[0].top || row.left !== rows[0].left);
       assert.deepEqual(moved, [], 'Element must stay still for ' + FRAMES + ' frames: ' + label);
-      assert.ok(rows[0].top < rest.top || rows[0].left > rest.left || rows[0].bottom > rest.bottom,
-        'The hover effect must actually apply (otherwise this check proves nothing): ' + label);
+      assert.deepEqual({ ...rows[0], hover: false }, rest, 'Hovering must not move or resize the element: ' + label);
       await page.mouse.move(0, 0);
       await page.waitForTimeout(700);
       const [after] = await samples(page, handle, 1, spec.js);

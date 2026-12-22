@@ -17,8 +17,6 @@ Tags: 病毒疣, Warts
 
 30 秒重點
 
-30 秒重點
-
 病毒疣（viral wart, verruca）是人類乳突病毒（HPV）感染表皮長出來的良性增生，常見於孩童與年輕人的手腳 [1][14]。多數人會在數月到數年內自己消失，但快慢很難預測 [2][14]。
 
 免疫力正常、不痛不影響生活的疣，先觀察是合理的選擇；會痛、影響功能、外觀困擾、一直不消，或免疫低下時，才比較需要治療 [1][14]。
@@ -226,8 +224,6 @@ Tags: 帶狀疱疹, Herpes zoster
 
 30 秒重點
 
-30 秒重點
-
 帶狀疱疹（皮蛇）是以前得過水痘的病毒，從神經節裡「醒來」：先痛、刺或麻幾天，再沿身體單側一條帶狀冒出成群水疱，免疫正常的人約 7–10 天結痂 [9][13]。
 
 越早看醫師越好：抗病毒藥最好在出疹 72 小時內開始 [1][10]。超過 72 小時但還在長新水疱、長在眼周或耳部、年紀大或免疫低下的人，只要還沒全部結痂，仍可能需要治療 [1][10]。年輕人也要早點看，用不用藥由醫師決定。
@@ -367,8 +363,6 @@ Tags: 手部濕疹, Hand eczema
 
 30 秒重點
 
-30 秒重點
-
 手部濕疹是手與手腕的發炎性皮膚病，是一個總稱：原因可能是刺激物、過敏原、異位體質或食物蛋白，外觀可能是厚皮龜裂、反覆小水泡（汗皰疹）、錢幣狀斑塊或指尖乾裂，而且常常混在一起 [1]。持續超過 3 個月，或一年復發 2 次以上，就算慢性 [1]。
 
 很常見：一般族群一年內至少 9.1% 有過手部濕疹 [1]。最大的推手是濕工作（手常泡水、常洗手、長時間戴手套）與清潔劑；有異位性皮膚炎的人風險約高 4 倍 [3]。美髮、醫護、清潔、餐飲、營建與金屬加工是高風險職業 [1][7]。
@@ -489,6 +483,8 @@ Tags: 手部濕疹, Hand eczema
 
 相關因素：大多數找不到原因 [8]。文獻列出的相關因素有：異位性皮膚炎、接觸過敏原或刺激物、吃進鎳或鈷、遠處的黴菌感染（例如香港腳引起的「id 反應」）、靜脈或皮下注射免疫球蛋白、乾癬用藥 secukinumab、多汗、吸菸與紫外線 [8]。新發作或惡化在一年中最熱的月份較常見，部分人和情緒或身體壓力有關 [8]；另一篇描述春夏加重、秋冬緩解 [9]。
 
+好消息：發作通常隨年齡變少，大多數人最後會完全緩解 [8]。
+
 
 [... truncated; fetch canonical URL for full text ...]
 
@@ -499,8 +495,6 @@ Updated: 2026-11-21
 Section: Treatment & Therapy
 Reading time: PT60M
 Tags: 蕁麻疹, Urticaria
-
-30 秒重點
 
 30 秒重點
 
@@ -628,8 +622,6 @@ Updated: 2026-11-21
 Section: Treatment & Therapy
 Reading time: PT61M
 Tags: 痘痘, Acne
-
-30 秒重點
 
 30 秒重點
 
@@ -774,8 +766,6 @@ Tags: 類天疱瘡, Pemphigoid
 
 30 秒重點
 
-30 秒重點
-
 類天疱瘡是免疫系統攻擊皮膚「黏著點」的疾病，不會傳染，多數發生在 60 歲以上的長輩。
 
 常見過程是先很癢、再出現像濕疹或蕁麻疹的紅疹，最後長出緊繃的大水泡；約 2 成病人一開始沒有水泡，其中不少人之後才起水泡。
@@ -914,8 +904,6 @@ Updated: 2026-11-18
 Section: Research Summary
 Reading time: PT16M
 Tags: 填充物併發症, Filler complications
-
-30 秒重點
 
 30 秒重點
 
@@ -1086,8 +1074,6 @@ Updated: 2026-11-18
 Section: Research Summary
 Reading time: PT14M
 Tags: 避孕器與落髮, IUD and hair loss
-
-30 秒重點
 
 30 秒重點
 
@@ -1289,8 +1275,6 @@ Tags: 異位性皮膚炎, Atopic dermatitis
 
 30 秒重點
 
-30 秒重點
-
 大多數異位性皮膚炎的孩子身高正常；研究顯示，身高受影響的情況主要集中在病情嚴重、長期睡不好或飲食被限制較多的孩子[2][3]。
 
 2026 年 JAAD 一篇分析：6 到 11 歲的嚴重異位性皮膚炎兒童，一開始身高就偏向生長曲線的低處；身高低於第 40 百分位的孩子用 dupilumab 16 週後，31.3% 的身高百分位上升至少 5 個，安慰劑組為 15.5%[1]。
@@ -1463,8 +1447,6 @@ Updated: 2026-11-18
 Section: Research Summary
 Reading time: PT19M
 Tags: 異位性皮膚炎, Atopic dermatitis
-
-30 秒重點
 
 30 秒重點
 
@@ -1645,8 +1627,6 @@ Updated: 2026-11-18
 Section: Research Summary
 Reading time: PT17M
 Tags: 類天疱瘡, Pemphigoid
-
-30 秒重點
 
 30 秒重點
 
@@ -1873,8 +1853,6 @@ Updated: 2026-10-16
 Section: Research Summary
 Reading time: PT18M
 Tags: 化膿性汗腺炎生物製劑, HS biologic (bimekizumab)
-
-30 秒重點
 
 30 秒重點
 
@@ -3156,8 +3134,6 @@ Tags: 生物製劑安全, Biologic safety
 
 30 秒重點
 
-30 秒重點
-
 研究：JAAD 2026 系統性回顧（Duong 等人）篩 4,503 篇、納入 73 篇，依 USPSTF 證據評級重新檢視乾癬生物製劑的常規篩檢／監測項目。
 
 TNF-α 抑制劑（adalimumab／infliximab／etanercept／certolizumab）：仍應做初次與每年結核篩檢（B 級）；慢性 B 肝帶原者可考慮做 B 肝病毒量與肝功能監測（C 級）。
@@ -3484,8 +3460,6 @@ Updated: 2026-11-21
 Section: Treatment & Therapy
 Reading time: PT41M
 Tags: 口周皮膚炎, Perioral dermatitis
-
-30 秒重點
 
 30 秒重點
 
@@ -4427,8 +4401,6 @@ Updated: 2026-11-21
 Section: Treatment & Therapy
 Reading time: PT72M
 Tags: 乾癬, Psoriasis
-
-30 秒重點
 
 30 秒重點
 
@@ -9466,8 +9438,6 @@ Updated: 2026-11-21
 Section: Treatment & Therapy
 Reading time: PT71M
 Tags: 異位性皮膚炎, Atopic dermatitis
-
-30 秒重點
 
 30 秒重點
 

@@ -9,7 +9,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="0 0 960 640" xmlns="http://www.w3.org/2000/svg" aria-labelledby="acne-path-title">' +
         '<title id="acne-path-title">痤瘡四大致病機轉</title>' +
         '<rect width="960" height="640" fill="#faf7f2" rx="10"/>' +
-        '<text x="480" y="52" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="40" font-weight="700" fill="#0c5159">痤瘡 4 大致病機轉</text>' +
+        '<text x="480" y="52" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="40" font-weight="700" fill="#0c5159">痤瘡 4 大致病機轉</text>' +
         // Step 1
         '<g transform="translate(30 110)"><circle cx="100" cy="100" r="92" fill="#fef9c3" stroke="#854d0e" stroke-width="3"/>' +
         '<text x="100" y="76" text-anchor="middle" font-family="Inter" font-size="44" font-weight="800" fill="#854d0e">①</text>' +
@@ -63,7 +63,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="0 0 960 640" xmlns="http://www.w3.org/2000/svg" aria-labelledby="bpo-title">' +
         '<title id="bpo-title">過氧化苯醯(BPO)殺菌機轉</title>' +
         '<rect width="960" height="640" fill="#faf7f2" rx="10"/>' +
-        '<text x="480" y="48" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="30" font-weight="700" fill="#0c5159">過氧化苯醯 BPO 為何能殺菌</text>' +
+        '<text x="480" y="48" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="30" font-weight="700" fill="#0c5159">過氧化苯醯 BPO 為何能殺菌</text>' +
         '<text x="480" y="84" text-anchor="middle" font-family="Noto Sans TC" font-size="20" fill="#5e574e">(且不像抗生素產生抗藥性)</text>' +
         // Box 1 — BPO  (taller boxes 150 + arrow labels positioned above arrow line)
         '<g transform="translate(30 140)"><rect x="0" y="0" width="200" height="150" rx="14" fill="#cffafe" stroke="#0c5159" stroke-width="2.5"/>' +
@@ -116,7 +116,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-labelledby="uv-title">' +
         '<title id="uv-title">UV 光波長與皮膚穿透深度</title>' +
         '<rect width="960" height="540" fill="#faf7f2" rx="10"/>' +
-        '<text x="480" y="36" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="22" font-weight="700" fill="#0c5159">UV 光波長與皮膚穿透深度</text>' +
+        '<text x="480" y="36" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="22" font-weight="700" fill="#0c5159">UV 光波長與皮膚穿透深度</text>' +
         // ───── Top row: 3 wavelength info cards ─────
         '<g transform="translate(60 60)">' +
         '<rect x="0" y="0" width="260" height="62" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>' +
@@ -166,7 +166,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" aria-labelledby="spf-title">' +
         '<title id="spf-title">SPF 與 UV 阻擋百分比的非線性關係</title>' +
         '<rect width="720" height="320" fill="#faf7f2" rx="10"/>' +
-        '<text x="360" y="30" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="17" font-weight="700" fill="#0c5159">SPF 越高效益遞減 — 為什麼 SPF 30 vs 50 差不多</text>' +
+        '<text x="360" y="30" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="17" font-weight="700" fill="#0c5159">SPF 越高效益遞減 — 為什麼 SPF 30 vs 50 差不多</text>' +
         // Axes
         '<g transform="translate(80 60)">' +
         '<line x1="0" y1="200" x2="500" y2="200" stroke="#0f172a" stroke-width="1.5"/>' +
@@ -207,7 +207,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" aria-labelledby="barrier-title">' +
         '<title id="barrier-title">皮膚屏障結構與異膚 / 乾癬的差異</title>' +
         '<rect width="720" height="360" fill="#faf7f2" rx="10"/>' +
-        '<text x="360" y="30" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="17" font-weight="700" fill="#0c5159">皮膚屏障 (Stratum Corneum) — 磚牆模型</text>' +
+        '<text x="360" y="30" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="17" font-weight="700" fill="#0c5159">皮膚屏障 (Stratum Corneum) — 磚牆模型</text>' +
         // Brick wall — normal
         '<g transform="translate(40 60)">' +
         '<text x="160" y="0" text-anchor="middle" font-family="Noto Sans TC" font-size="13" font-weight="700" fill="#14532d">正常皮膚</text>' +
@@ -271,7 +271,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" aria-labelledby="hair-title">' +
         '<title id="hair-title">毛髮生長三期</title>' +
         '<rect width="720" height="280" fill="#faf7f2" rx="10"/>' +
-        '<text x="360" y="30" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="17" font-weight="700" fill="#0c5159">毛髮生長 3 期 — 為什麼藥要連續吃 6 個月才有效</text>' +
+        '<text x="360" y="30" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="17" font-weight="700" fill="#0c5159">毛髮生長 3 期 — 為什麼藥要連續吃 6 個月才有效</text>' +
         // Anagen (growth)
         '<g transform="translate(60 65)">' +
         '<rect x="0" y="0" width="180" height="160" fill="#dcfce7" stroke="#14532d" stroke-width="1.5" rx="10"/>' +
@@ -314,7 +314,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="0 0 760 460" xmlns="http://www.w3.org/2000/svg" aria-labelledby="tcs-title">' +
         '<title id="tcs-title">外用類固醇強度階梯</title>' +
         '<rect width="760" height="460" fill="#faf7f2" rx="10"/>' +
-        '<text x="380" y="32" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="18" font-weight="700" fill="#0c5159">外用類固醇 7 級強度階梯(美國分類)</text>' +
+        '<text x="380" y="32" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="18" font-weight="700" fill="#0c5159">外用類固醇 7 級強度階梯(美國分類)</text>' +
         // Side label arrow + 強/弱
         '<text x="42" y="100" font-family="Noto Sans TC" font-size="13" font-weight="700" fill="#7f1d1d">強</text>' +
         '<line x1="48" y1="108" x2="48" y2="288" stroke="#9a3412" stroke-width="1.5" stroke-dasharray="3,3"/>' +
@@ -365,7 +365,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="-16 -16 780 450" xmlns="http://www.w3.org/2000/svg" aria-labelledby="laser-title">' +
         '<title id="laser-title">皮膚科雷射波長與目標</title>' +
         '<rect x="-16" y="-16" width="780" height="450" fill="#faf7f2" rx="10"/>' +
-        '<text x="360" y="30" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="17" font-weight="700" fill="#0c5159">雷射波長 vs 主要吸收目標(chromophore)</text>' +
+        '<text x="360" y="30" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="17" font-weight="700" fill="#0c5159">雷射波長 vs 主要吸收目標(chromophore)</text>' +
         // X axis = wavelength
         '<g transform="translate(60 70)">' +
         '<line x1="0" y1="200" x2="600" y2="200" stroke="#0f172a" stroke-width="1.5"/>' +
@@ -402,7 +402,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" aria-labelledby="vit-title">' +
         '<title id="vit-title">白斑兩大臨床分型</title>' +
         '<rect width="720" height="400" fill="#faf7f2" rx="10"/>' +
-        '<text x="360" y="30" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="17" font-weight="700" fill="#0c5159">白斑兩大分型 — 預後與治療策略不同</text>' +
+        '<text x="360" y="30" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="17" font-weight="700" fill="#0c5159">白斑兩大分型 — 預後與治療策略不同</text>' +
         // Non-segmental
         '<g transform="translate(60 60)">' +
         '<text x="135" y="0" text-anchor="middle" font-family="Noto Sans TC" font-size="13" font-weight="700" fill="#0c5159">非節段型 NSV — 約 90%</text>' +
@@ -434,7 +434,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-labelledby="mast-title">' +
         '<title id="mast-title">蕁麻疹肥大細胞釋放機轉</title>' +
         '<rect width="960" height="540" fill="#faf7f2" rx="10"/>' +
-        '<text x="480" y="46" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="30" font-weight="700" fill="#0c5159">蕁麻疹 — 肥大細胞活化的致病軸</text>' +
+        '<text x="480" y="46" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="30" font-weight="700" fill="#0c5159">蕁麻疹 — 肥大細胞活化的致病軸</text>' +
         // Triggers (left) — bigger box, bigger fonts
         '<g transform="translate(40 100)">' +
         '<rect x="0" y="0" width="220" height="270" rx="14" fill="#fef9c3" stroke="#854d0e" stroke-width="2"/>' +
@@ -483,7 +483,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="0 0 960 500" xmlns="http://www.w3.org/2000/svg" aria-labelledby="rosacea-title">' +
         '<title id="rosacea-title">玫瑰斑 4 大臨床亞型</title>' +
         '<rect width="960" height="500" fill="#faf7f2" rx="10"/>' +
-        '<text x="480" y="44" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="28" font-weight="700" fill="#0c5159">玫瑰斑(酒糟)4 大亞型 — 一張臉可能多型並存</text>' +
+        '<text x="480" y="44" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="28" font-weight="700" fill="#0c5159">玫瑰斑(酒糟)4 大亞型 — 一張臉可能多型並存</text>' +
         // 4 face cards — bigger fonts: subtype 18→24, desc 16→20, en 13→15, treat 15→19
         '<g transform="translate(40 90)">' +
         '<circle cx="100" cy="100" r="72" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>' +
@@ -533,7 +533,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" aria-labelledby="bio-title">' +
         '<title id="bio-title">皮膚科生物製劑作用機轉</title>' +
         '<rect width="720" height="360" fill="#faf7f2" rx="10"/>' +
-        '<text x="360" y="30" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="17" font-weight="700" fill="#0c5159">皮膚科生物製劑 — 不同 T 細胞通路對應不同疾病</text>' +
+        '<text x="360" y="30" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="17" font-weight="700" fill="#0c5159">皮膚科生物製劑 — 不同 T 細胞通路對應不同疾病</text>' +
         // 3 columns: Th2 / Th17 / Th1
         // Th2 / Type 2 inflammation (left)
         '<g transform="translate(40 60)">' +
@@ -589,7 +589,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" aria-labelledby="bsa-title">' +
         '<title id="bsa-title">SCORAD 九分法估算體表面積</title>' +
         '<rect width="720" height="380" fill="#faf7f2" rx="10"/>' +
-        '<text x="360" y="30" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="17" font-weight="700" fill="#0c5159">SCORAD 九分法 — 異膚面積 A 怎麼算</text>' +
+        '<text x="360" y="30" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="17" font-weight="700" fill="#0c5159">SCORAD 九分法 — 異膚面積 A 怎麼算</text>' +
         // Adult body
         '<g transform="translate(140 70)">' +
         '<text x="80" y="-5" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#0c5159">成人</text>' +
@@ -653,7 +653,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" aria-labelledby="scar-title">' +
         '<title id="scar-title">痘疤 4 大形態與治療對應</title>' +
         '<rect width="720" height="320" fill="#faf7f2" rx="10"/>' +
-        '<text x="360" y="30" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="17" font-weight="700" fill="#0c5159">凹陷型痘疤 4 種形態 — 對應不同治療</text>' +
+        '<text x="360" y="30" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="17" font-weight="700" fill="#0c5159">凹陷型痘疤 4 種形態 — 對應不同治療</text>' +
         // 4 cross-sections
         '<g transform="translate(40 65)">' +
         '<text x="70" y="0" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#7f1d1d">冰鑿型</text>' +
@@ -712,7 +712,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" aria-labelledby="jak-title">' +
         '<title id="jak-title">JAK 家族與皮膚科應用</title>' +
         '<rect width="720" height="320" fill="#faf7f2" rx="10"/>' +
-        '<text x="360" y="30" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="17" font-weight="700" fill="#0c5159">JAK 家族 4 種 — 不同 JAK 對應不同 cytokines / 疾病</text>' +
+        '<text x="360" y="30" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="17" font-weight="700" fill="#0c5159">JAK 家族 4 種 — 不同 JAK 對應不同 cytokines / 疾病</text>' +
         // JAK1
         '<g transform="translate(40 70)">' +
         '<rect x="0" y="0" width="155" height="220" rx="10" fill="#cffafe" stroke="#0c5159" stroke-width="2"/>' +
@@ -781,7 +781,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" aria-labelledby="jakstr-title">' +
         '<title id="jakstr-title">JAK 激酶結構與抑制劑作用點</title>' +
         '<rect width="720" height="320" fill="#faf7f2" rx="10"/>' +
-        '<text x="360" y="30" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="17" font-weight="700" fill="#0c5159">JAK 激酶 4 大功能域 — 抑制劑為何選擇性不同</text>' +
+        '<text x="360" y="30" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="17" font-weight="700" fill="#0c5159">JAK 激酶 4 大功能域 — 抑制劑為何選擇性不同</text>' +
         // Linear protein bar with 4 domains (N → C terminus)
         '<g transform="translate(60 80)">' +
         '<text x="0" y="-14" font-family="Inter" font-size="13" fill="#5e574e">N-端</text>' +
@@ -834,7 +834,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" aria-labelledby="abcde-title">' +
         '<title id="abcde-title">皮膚癌警訊 ABCDE</title>' +
         '<rect width="720" height="360" fill="#faf7f2" rx="10"/>' +
-        '<text x="360" y="30" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="17" font-weight="700" fill="#0c5159">皮膚癌（黑色素瘤）5 大警訊 — ABCDE 自我檢查</text>' +
+        '<text x="360" y="30" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="17" font-weight="700" fill="#0c5159">皮膚癌（黑色素瘤）5 大警訊 — ABCDE 自我檢查</text>' +
         // 5 columns: each shows benign vs malignant comparison
         '<g transform="translate(40 65)">' +
         '<text x="65" y="0" text-anchor="middle" font-family="Inter" font-size="32" font-weight="800" fill="#dc2626">A</text>' +
@@ -907,7 +907,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" aria-labelledby="ak-title">' +
         '<title id="ak-title">日光角化症進展</title>' +
         '<rect width="720" height="280" fill="#faf7f2" rx="10"/>' +
-        '<text x="360" y="30" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="17" font-weight="700" fill="#0c5159">UV 累積傷害 → 日光角化症 → 皮膚癌的連續譜</text>' +
+        '<text x="360" y="30" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="17" font-weight="700" fill="#0c5159">UV 累積傷害 → 日光角化症 → 皮膚癌的連續譜</text>' +
         // 4-step progression
         '<g transform="translate(50 65)">' +
         // Stage 1: Photoaging
@@ -980,7 +980,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" aria-labelledby="tinea-title">' +
         '<title id="tinea-title">皮癬菌 KOH 鏡檢下的菌絲</title>' +
         '<rect width="720" height="320" fill="#faf7f2" rx="10"/>' +
-        '<text x="360" y="30" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="17" font-weight="700" fill="#0c5159">KOH 鏡檢 — 皮癬菌的「鐵證」</text>' +
+        '<text x="360" y="30" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="17" font-weight="700" fill="#0c5159">KOH 鏡檢 — 皮癬菌的「鐵證」</text>' +
         // Microscope field circle
         '<g transform="translate(60 65)">' +
         '<circle cx="180" cy="110" r="105" fill="#fef9c3" stroke="#854d0e" stroke-width="2"/>' +
@@ -1048,7 +1048,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" aria-labelledby="cp-title">' +
         '<title id="cp-title">臨床表現示意圖</title>' +
         '<rect width="720" height="280" fill="#faf7f2" rx="10"/>' +
-        '<text x="360" y="30" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="16" font-weight="700" fill="#0c5159">臨床表現示意（無病人實照）</text>' +
+        '<text x="360" y="30" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="16" font-weight="700" fill="#0c5159">臨床表現示意（無病人實照）</text>' +
         // Three slot panels
         '<g transform="translate(60 60)">' +
         '<rect x="0" y="0" width="180" height="180" rx="14" fill="#ebe4d8" stroke="#a4b5a8" stroke-width="2" stroke-dasharray="6 4"/>' +
@@ -1076,7 +1076,7 @@
       return '<figure class="dn-med-fig"><svg viewBox="-16 -16 850 392" xmlns="http://www.w3.org/2000/svg" aria-labelledby="derm-title">' +
         '<title id="derm-title">皮節分布（神經皮節）— 帶狀疱疹定位</title>' +
         '<rect x="-16" y="-16" width="850" height="392" fill="#faf7f2" rx="10"/>' +
-        '<text x="360" y="30" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="17" font-weight="700" fill="#0c5159">皮節分布 Dermatomes — 帶狀疱疹常見位置</text>' +
+        '<text x="360" y="30" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="17" font-weight="700" fill="#0c5159">皮節分布 Dermatomes — 帶狀疱疹常見位置</text>' +
         // Body outline (front)
         '<g transform="translate(120 60)">' +
         '<text x="100" y="-5" text-anchor="middle" font-family="Inter" font-size="13" font-weight="700" fill="#0c5159">前面</text>' +
