@@ -48,6 +48,10 @@ module.exports = async function checkDesign(browser) {
       const cover = await box('.mag-card-cover:visible'), list = await box('#articles .article-list'), hub = await box('#dn-hub');
       assert.ok(cover.width > 330 && cover.height > 220, 'the cover picture fills the phone width');
       assert.ok(cover.top < list.top && list.top < hub.top, 'cover, then articles, then topics');
+      const pinned = await box('#articles [data-dn-pinned]');
+      assert.ok(cover.top < pinned.top && pinned.top + pinned.height <= list.top, 'the pinned card stands above the article list');
+      const pills = await page.locator('#articles .article-list ~ div a:visible').evaluateAll(links => links.map(link => { const r = link.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom) }; }));
+      assert.ok(pills.length === 6 && pills.every(one => pills.every(two => two.top <= one.top || two.top - one.bottom >= 6)), 'wrapped links keep a gap between rows');
       assert.equal(await page.locator('#dn-article-list > .article-list-item:visible').count(), 5);
       assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(253, 252, 250)');
     }),
