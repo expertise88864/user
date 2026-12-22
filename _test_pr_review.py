@@ -305,7 +305,7 @@ class RecordRetryTests(unittest.TestCase):
 
 class ProfileSwitchTests(unittest.TestCase):
     """PR #164 round 1: the 2026-11-18 switch to gpt-6.2-astra / medium (2026-12-12 gpt-6.3-astra,
-    2026-12-19 Gemini 4 Neon / xhigh)."""
+    2026-12-19 Gemini 4 Neon / high)."""
 
     def test_retry_refuses_a_verdict_from_another_profile(self):
         import tempfile
@@ -324,11 +324,11 @@ class ProfileSwitchTests(unittest.TestCase):
                 record.assert_not_called()
                 self.assertTrue(unrecorded.is_file())
 
-    def test_current_profile_is_gemini_4_neon_xhigh_and_gpt_contexts_are_legacy(self):
+    def test_current_profile_is_gemini_4_neon_high_and_gpt_contexts_are_legacy(self):
         # User decision 2026-12-19.
         self.assertEqual((pr.MODEL, pr.EFFORT, pr.CONTEXT),
-                         ("gemini-4-neon", "xhigh", "gemini-review/gemini-4-neon-xhigh"))
-        self.assertEqual(pr.LEGACY_CONTEXTS, ("codex-review/gpt-6.3-astra", "codex-review/gpt-6.2-astra",
+                         ("gemini-4-neon", "high", "gemini-review/gemini-4-neon-high"))
+        self.assertEqual(pr.LEGACY_CONTEXTS, ("gemini-review/gemini-4-neon-xhigh", "codex-review/gpt-6.3-astra", "codex-review/gpt-6.2-astra",
                                               "codex-review/gpt-6.1-sol"))
 
     def test_backfill_recovers_the_range_from_a_legacy_status(self):

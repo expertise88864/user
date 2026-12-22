@@ -317,10 +317,10 @@ def verify_pr_checks(sha: str, cfg: dict, api: API, runs: list, candidate: dict)
     return evidence
 
 
-# User decision 2026-12-19: only Gemini 4 Neon / xhigh approves a promotion; statuses of
+# User decision 2026-12-19: only Gemini 4 Neon / high approves a promotion; statuses of
 # the retired reviewers (codex-review/gpt-6.3-astra, codex-review/gpt-6.2-astra,
 # codex-review/gpt-6.1-sol) never do.
-REVIEW_CONTEXT = "gemini-review/gemini-4-neon-xhigh"
+REVIEW_CONTEXT = "gemini-review/gemini-4-neon-high"
 # tools/pr_review.py: "<verdict> base=<sha> [prev=<sha>] [s=<session prefix>]". A status
 # with prev= reviewed only prev..head and continues an earlier verdict of the same
 # session; one without reviewed base..head whole (also every status older tools wrote).

@@ -1,7 +1,7 @@
-"""使用者 2026-12-19 定案:所有 review 與第二意見一律 Gemini 4 Neon / xhigh(tools/gemini_review.py)。
+"""使用者 2026-12-19 定案(2026-12-23 因額度由 xhigh 改 high):所有 review 與第二意見一律 Gemini 4 Neon / high(tools/gemini_review.py)。
 
 agy 沒有唯讀沙箱,所以 wrapper 自己 fail closed:只認唯讀代理、只認 git 唯讀指令、
-整輪被權限中斷或沒有回應不是裁決、模型要從本機對話紀錄證明是 gemini-4-neon / xhigh。
+整輪被權限中斷或沒有回應不是裁決、模型要從本機對話紀錄證明是 gemini-4-neon / high。
 Ported from the morning-report repo (tests/test_gemini_review_1219.py @ 00bd7fc0) to unittest, which the
 Delivery contract job runs. Offline; never calls agy or any model.
 """
@@ -41,8 +41,8 @@ def _run(*steps: dict, response: str = "ok\n\nREQUEST_CHANGES", denied=None,
                                            "usage": {"total_tokens": 1234}}}]
 
 
-def _gen(served: bytes = b"gemini-4-neon", requested: bytes = b"gemini-4-neon-xhigh",
-         enum: bytes = b"MODEL_PLACEHOLDER_M535", non_gemini: bytes = b"false") -> bytes:
+def _gen(served: bytes = b"gemini-4-neon", requested: bytes = b"gemini-4-neon-high",
+         enum: bytes = b"MODEL_PLACEHOLDER_M532", non_gemini: bytes = b"false") -> bytes:
     catalogue = b"".join(b"\x12" + bytes([len(s)]) + s for s in (
         b"gemini-4-carbon-high", b"gemini-4-hydrogen-high", b"gemini-4-neon-medium"))
     return (catalogue + b"\xe2\x01" + bytes([len(requested)]) + requested + b"\xf2\x01"
@@ -75,7 +75,7 @@ class HomeTestCase(unittest.TestCase):
 
 class ConstantsAndAuditTests(unittest.TestCase):
     def test_constants_follow_the_user_decision(self):
-        self.assertEqual((g.MODEL_SLUG, g.MODEL, g.EFFORT), ("gemini-4-neon-xhigh", "gemini-4-neon", "xhigh"))
+        self.assertEqual((g.MODEL_SLUG, g.MODEL, g.EFFORT), ("gemini-4-neon-high", "gemini-4-neon", "high"))
         settings = json.loads((ROOT / "tools" / "gemini_review_settings.json").read_text(encoding="utf-8"))
         deny = settings["permissions"]["deny"]
         for rule in ("write_file(*)", "read_url(*)", "execute_url(*)", "mcp(*)"):
@@ -99,7 +99,7 @@ class ConstantsAndAuditTests(unittest.TestCase):
             (_run(_step("run_command", command="git diff HEAD --outp=x")), 6),  # git 寫檔(縮寫選項)
             (_run(_step("run_command", command="git -c core.pager=x log")), 6),
             (_run(_step("read_file", cid="00000000-0000-0000-0000-000000000000")), 6),  # 別的對話
-            (_run(model="gemini-4-neon-high"), 6),                            # 不是 xhigh
+            (_run(model="gemini-4-neon-xhigh"), 6),                            # 不是 high
             (_run(denied=[{"action": "command"}]), 5),                        # 整輪被權限中斷
             (_run(response=""), 5),                                           # 沒有回應
             ([{"event": "init", "conversation_id": CID, "init": {"model": g.MODEL_SLUG}}], 5),
@@ -134,15 +134,15 @@ class ConstantsAndAuditTests(unittest.TestCase):
 
 
 class ModelProofTests(HomeTestCase):
-    def test_model_proof_accepts_only_neon_xhigh(self):
+    def test_model_proof_accepts_only_neon_high(self):
         _db(self.home, _gen(), _gen())
         g.prove_model(CID, 0)
 
     def test_model_proof_rejects_any_other_generation(self):
         for row in (
             _gen(served=b"gemini-4-hydrogen"),                       # 伺服器實際用了別的模型
-            _gen(requested=b"gemini-4-neon-high"),                   # 請求的不是 xhigh
-            _gen(enum=b"MODEL_PLACEHOLDER_M532"),                    # effort 代碼不是 xhigh
+            _gen(requested=b"gemini-4-neon-xhigh"),                   # 請求的不是 high
+            _gen(enum=b"MODEL_PLACEHOLDER_M535"),                    # effort 代碼不是 high
             _gen(non_gemini=b"true"),
         ):
             with self.subTest(row=row[-40:]), tempfile.TemporaryDirectory() as tmp, \
@@ -154,13 +154,13 @@ class ModelProofTests(HomeTestCase):
 
     def test_model_proof_reads_the_requested_slug_once_per_turn(self):
         """實測:只有每輪第一筆紀錄帶請求的 slug;回應 hash 開頭的 0 會被省略(15 碼)。"""
-        later = _gen().replace(b"\xe2\x01\x13gemini-4-neon-xhigh", b"").replace(
+        later = _gen().replace(b"\xe2\x01\x12gemini-4-neon-high", b"").replace(
             b'"\x1088f2fd2abe89feb1', b'"\x0f8f2fd2abe89feb1')
         _db(self.home, _gen(), later, later)
         g.prove_model(CID, 0)
 
     def test_model_proof_fails_when_no_record_names_the_request(self):
-        later = _gen().replace(b"\xe2\x01\x13gemini-4-neon-xhigh", b"")
+        later = _gen().replace(b"\xe2\x01\x12gemini-4-neon-high", b"")
         _db(self.home, later)
         with self.assertRaises(g.Fail):
             g.prove_model(CID, 0)
@@ -258,7 +258,7 @@ class CommandRuleAndPromptTests(unittest.TestCase):
         spec.loader.exec_module(pr)
         self.assertEqual(pr.wrapper(), "tools/gemini_review.py")
         self.assertEqual((pr.MODEL, pr.EFFORT), (g.MODEL, g.EFFORT))
-        self.assertEqual(pr.CONTEXT, "gemini-review/gemini-4-neon-xhigh")
+        self.assertEqual(pr.CONTEXT, "gemini-review/gemini-4-neon-high")
         self.assertIn("codex-review/gpt-6.3-astra", pr.LEGACY_CONTEXTS)
         import _delivery
         self.assertEqual(_delivery.REVIEW_CONTEXT, pr.CONTEXT)

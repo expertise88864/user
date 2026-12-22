@@ -2,12 +2,12 @@
 """One review per pull request (user decision 2026-10-15).
 
 Reviews the whole PR range merge-base(main, head)..head with the repository's
-read-only Gemini wrapper tools/gemini_review.py (Gemini 4 Neon / xhigh since 2026-12-19,
+read-only Gemini wrapper tools/gemini_review.py (Gemini 4 Neon since 2026-12-19, high since 2026-12-23,
 model and read-only run verified by the wrapper),
 then records the outcome on GitHub instead of in commits:
 
 * a PR comment with the verdict, exact base/head SHAs, session and findings;
-* a commit status ``gemini-review/gemini-4-neon-xhigh`` on the exact head SHA, which
+* a commit status ``gemini-review/gemini-4-neon-high`` on the exact head SHA, which
   ``_delivery.py`` checks before promoting that SHA to main.
 
 Usage (clean checkout of the exact, already pushed codex/* head):
@@ -53,16 +53,16 @@ CHECKOUT: Path | None = None
 
 def target() -> Path:
     return CHECKOUT or ROOT
-CONTEXT = "gemini-review/gemini-4-neon-xhigh"   # 使用者 2026-12-19:改 Gemini 4 Neon / xhigh
+CONTEXT = "gemini-review/gemini-4-neon-high"   # 使用者 2026-12-23:xhigh 太花額度,改 high
 MODEL = "gemini-4-neon"
-EFFORT = "xhigh"
+EFFORT = "high"
 # Status contexts of earlier review profiles, newest first (user decision 2026-12-19
 # replaced gpt-6.3-astra / medium; 2026-12-12 had replaced gpt-6.2-astra / medium, which
 # 2026-11-18 had put in place of gpt-6.1-sol / xhigh).
 # Read only to recover a recorded review range and to tell a historical approval
 # from a never-reviewed PR in --pending; never written, and never approval for
 # promotion (_delivery.py checks CONTEXT only).
-LEGACY_CONTEXTS = ("codex-review/gpt-6.3-astra", "codex-review/gpt-6.2-astra", "codex-review/gpt-6.1-sol")
+LEGACY_CONTEXTS = ("gemini-review/gemini-4-neon-xhigh", "codex-review/gpt-6.3-astra", "codex-review/gpt-6.2-astra", "codex-review/gpt-6.1-sol")
 MARKER = "<!-- codex-pr-review -->"
 SHA = re.compile(r"^[0-9a-f]{40}$")
 QUOTA = re.compile(r"usage limit|rate limit|try again at|quota", re.I)

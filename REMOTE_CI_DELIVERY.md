@@ -9,7 +9,7 @@ change medical content, visual baselines, credentials, recipients or scoring.
 2. Make task-owned changes; run relevant local regression tests, syntax/lint and
    required generators. Commit the exact source and generated artifacts together.
 3. Commit freely; there is no per-commit review and no review trailer (user decision
-   2026-10-15). Pre-switch pending backfill also uses Gemini 4 Neon/xhigh (2026-12-19; gpt-6.3-astra
+   2026-10-15). Pre-switch pending backfill also uses Gemini 4 Neon/high (2026-12-19; gpt-6.3-astra
    from 2026-12-12, gpt-6.2-astra from 2026-11-18, formerly Claude Opus 5.5/high).
 4. Install the tracked pre-push hook with the documented existing hook mechanism.
 5. Push the exact SHA to codex/* normally. The hook runs the offline delivery tests.
@@ -19,10 +19,10 @@ change medical content, visual baselines, credentials, recipients or scoring.
 7. Run: python _delivery.py verify FULL_SHA --phase candidate --wait 1800
 8. Review the whole PR once: python tools/pr_review.py (opens the PR if needed; the
    same PR serves require_pr, PR CI and Preview).
-   Gemini 4 Neon/xhigh (user decision 2026-12-19; previously gpt-6.3-astra) read-only reviews
+   Gemini 4 Neon/high (user decision 2026-12-23, xhigh from 2026-12-19; previously gpt-6.3-astra) read-only reviews
    merge-base(main, head)..head through tools/gemini_review.py, which audits the run as
    read-only and proves the actual model from the local conversation record. The verdict
-   goes to a PR comment and to the owner's `gemini-review/gemini-4-neon-xhigh` status on the exact head.
+   goes to a PR comment and to the owner's `gemini-review/gemini-4-neon-high` status on the exact head.
    Validate findings, fix only CONFIRMED ones, push, then python tools/pr_review.py --resume
    until APPROVE. A new head needs a new verdict (and new CI/Preview evidence). A finding
    REJECTED with evidence may be rebutted once per head: python tools/pr_review.py --resume
