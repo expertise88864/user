@@ -221,21 +221,33 @@ def git(cwd: Path, *args: str) -> str:
 
 
 # ---------------------------------------------------------------- environment checks
+def agy_env() -> dict[str, str]:
+    """A review must not upgrade the pinned CLI behind our back."""
+    return {**os.environ, "AGY_CLI_DISABLE_AUTO_UPDATE": "true"}
+
+
 def agy_binary() -> str:
-    """The Antigravity CLI pinned to CLI_VERSION; no other version is accepted."""
+    """The installed Antigravity CLI that is exactly CLI_VERSION; no other version is accepted.
+
+    The CLI replaces its own file when it updates itself (2026-12-22: the WinGet link became
+    1.6.2 while the package folder still held 1.6.1), so every installed copy is checked."""
     candidates = [os.environ.get("GEMINI_REVIEW_AGY", ""), shutil.which("agy") or ""]
     local = os.environ.get("LOCALAPPDATA")
     if local:
         candidates.append(str(Path(local) / "Microsoft" / "WinGet" / "Packages"
                               / "Google.AntigravityCLI_Microsoft.Winget.Source_8wekyb3d8bbwe" / "agy.exe"))
+    other: list[str] = []
     for candidate in filter(None, candidates):
         if not Path(candidate).is_file():
             continue
-        r = subprocess.run([candidate, "--version"], capture_output=True, text=True, timeout=60)
+        r = subprocess.run([candidate, "--version"], capture_output=True, text=True, timeout=60,
+                           env=agy_env())
         if r.stdout.strip() == CLI_VERSION:
             return candidate
-        raise Fail(6, f"Antigravity CLI {r.stdout.strip() or '?'} at {candidate}; this wrapper "
-                      f"was verified only with {CLI_VERSION}. Re-verify the model enum before upgrading.")
+        other.append(f"{r.stdout.strip() or '?'} at {candidate}")
+    if other:
+        raise Fail(6, f"Antigravity CLI {'; '.join(other)}; this wrapper was verified only with "
+                      f"{CLI_VERSION}. Re-verify the model enum before upgrading.")
     raise Fail(64, "Antigravity CLI (agy) not found; install Google.AntigravityCLI "
                    f"{CLI_VERSION} with winget and sign in once with `agy login`.")
 
@@ -283,7 +295,7 @@ def run_agy(agy: str, prompt: str, cwd: Path, conversation: str | None) -> tuple
     if conversation:
         cmd += ["--conversation", conversation]
     r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8",
-                       errors="replace", stdin=subprocess.DEVNULL)
+                       errors="replace", stdin=subprocess.DEVNULL, env=agy_env())
     events = []
     for line in r.stdout.splitlines():
         try:
@@ -314,6 +326,10 @@ def audit(events: list[dict]) -> tuple[str, str, dict]:
         # system_message: a CLI-internal note added when a conversation is resumed (no tool,
         # runs nothing; 2026-12-19 實測). Anything that names a tool is checked below.
         if step.get("step_type") == "system_message" and not step.get("tool_name"):
+            continue
+        # error_message: the CLI's own note that the run failed (2026-12-22 實測:額度用完). Such a run has no
+        # verdict and ends at the status check below; every other step is still audited.
+        if step.get("step_type") == "error_message" and not step.get("tool_name") and result.get("status") == "ERROR":
             continue
         if step.get("step_type") not in (None, "user_input", "agent_response") and step.get("state") != "ACTIVE":
             tool = step.get("tool_name")
@@ -375,13 +391,30 @@ _QUOTA = re.compile(r"\bRESOURCE_EXHAUSTED\b|\bquota (?:exceeded|exhausted)\b|"
 _RETRYING = re.compile(r"retry|retrying|will try again|backing off", re.I)
 
 
+#: The account's own quota, as the CLI words it in the result event (2026-12-22 實測), not a passing rate limit.
+_ACCOUNT_QUOTA = re.compile(r"\bquota (?:reached|exceeded|exhausted)\b", re.I)
+
+
 def quota_error(events: list[dict], stderr: str) -> bool:
-    """Quota-pending needs affirmative evidence: the run produced no result event at all,
-    and the last line the CLI itself wrote to stderr is a terminal quota error. Reviewed
-    content, agent messages, IDs or a retried rate limit never qualify (fail closed)."""
-    if any(e.get("event") == "result" for e in events):
-        return False
+    """Quota-pending needs affirmative evidence from the CLI itself: either no result event and a
+    terminal quota error as the last stderr line, or one ERROR result without a response that names
+    the account quota and a last stderr line `AGY_ERROR: {json}` with the 429. Reviewed content,
+    agent messages, IDs or a retried rate limit never qualify (fail closed)."""
+    results = [e.get("result") or {} for e in events if e.get("event") == "result"]
     lines = [line.strip() for line in stderr.splitlines() if line.strip()]
+    if results:
+        if len(results) != 1 or not lines or not lines[-1].startswith("AGY_ERROR:"):
+            return False
+        result = results[0]
+        try:
+            error = json.loads(lines[-1].removeprefix("AGY_ERROR:"))
+        except ValueError:
+            return False
+        return (result.get("status") == "ERROR" and not str(result.get("response") or "").strip()
+                and not result.get("denied_actions")
+                and bool(_ACCOUNT_QUOTA.search(str(result.get("error") or "")))
+                and isinstance(error, dict) and error.get("status") == "RESOURCE_EXHAUSTED"
+                and error.get("error_code") == 429)
     return bool(lines) and bool(_QUOTA.search(lines[-1])) and not _RETRYING.search(lines[-1])
 
 
@@ -405,7 +438,7 @@ def prompt_for(mode: str, base: str, ctx: str | None, tip: str) -> str:
                          extra=extra, limit=limit)
 
 
-def resume_prompt(passno: int, tip: str) -> str:
+def resume_prompt(passno: int, tip: str, ctx: str | None = None) -> str:
     text = (f"Follow-up review pass #{passno}. Inspect only the corrections made for CONFIRMED\n"
             "findings from the previous review. Verify that those defects are resolved and\n"
             "that the corrections introduced no concrete regression. Do not repeat the\n"
@@ -427,6 +460,13 @@ def resume_prompt(passno: int, tip: str) -> str:
         if DIFF_MARKER.search(ver):
             raise Fail(64, "CODEX_REVIEW_VERIFICATION looks like a diff")
         text += "\n\nLOCAL VERIFICATION (this pass):\n" + ver
+    if ctx:   # `pr_review.py --resume --ctx` 的更新任務說明也要送到續審(外審 user-hsiao PR #114)
+        if not Path(ctx).is_file():
+            raise Fail(64, f"task-context file not found: {ctx}")
+        update = Path(ctx).read_text(encoding="utf-8")
+        if DIFF_MARKER.search(update):
+            raise Fail(64, "the task-context file looks like a diff; give a summary, never a diff")
+        text += "\n\nUPDATED TASK CONTEXT:\n" + update
     rebuttal = os.environ.get("CODEX_REVIEW_REBUTTAL_FILE")
     if rebuttal:
         body = Path(rebuttal).read_text(encoding="utf-8")
@@ -485,7 +525,7 @@ def review(argv: list[str]) -> int:
     for stale in (last_msg, raw_log):
         stale.unlink(missing_ok=True)
     if not argv or argv[0] not in (*MODES, "resume"):
-        raise Fail(64, "usage: gemini_review.py <diff|targeted|deep> <base-ref> [ctx] | resume <id>")
+        raise Fail(64, "usage: gemini_review.py <diff|targeted|deep> <base-ref> [ctx] | resume <id> [ctx]")
     cwd = target_root()
     tip = check_range(cwd)
     mode = argv[0]
@@ -499,7 +539,7 @@ def review(argv: list[str]) -> int:
         prev_pass = int(pass_file.read_text().strip()) if pass_file.is_file() and pass_file.read_text().strip().isdigit() else 0
         if prev_pass < 1:
             raise Fail(64, "resume only after a completed first round")
-        passno, prompt, conversation, base_ref = prev_pass + 1, resume_prompt(prev_pass + 1, tip), sid, "resume"
+        passno, prompt, conversation, base_ref = prev_pass + 1, resume_prompt(prev_pass + 1, tip, argv[2] if len(argv) > 2 else None), sid, "resume"
     else:
         # 新的第一輪:先清掉上一次審查的續審狀態,沒有結論時不可讓 resume 接到別的對話(外審 PR #89)
         session_file.unlink(missing_ok=True)

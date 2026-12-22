@@ -2,7 +2,7 @@
 
 agy 沒有唯讀沙箱,所以 wrapper 自己 fail closed:只認唯讀代理、只認 git 唯讀指令、
 整輪被權限中斷或沒有回應不是裁決、模型要從本機對話紀錄證明是 gemini-4-neon / xhigh。
-Ported from the morning-report repo (tests/test_gemini_review_1219.py @ c9abe94d) to unittest, which the
+Ported from the morning-report repo (tests/test_gemini_review_1219.py @ 00bd7fc0) to unittest, which the
 Delivery contract job runs. Offline; never calls agy or any model.
 """
 from __future__ import annotations
@@ -297,6 +297,85 @@ class QuotaTests(unittest.TestCase):
             self.assertEqual(g.main(["ask", "q.txt"]), 0)
             out.flush()
         self.assertIn("–".encode("utf-8"), out.buffer.getvalue())
+
+
+def _quota_run(*steps, error="Individual quota reached. Please upgrade your subscription. Resets in 3h20m14s.",
+               **result) -> list[dict]:
+    """The events the CLI really wrote when the account quota ran out (2026-12-22, PR #238)."""
+    events = _run(*steps, {"event": "step_update", "step_update": {
+        "conversation_id": CID, "step_index": 165, "state": "DONE", "step_type": "error_message"}})
+    events[-1]["result"].update({"status": "ERROR", "response": "", "error": error, **result})
+    return events
+
+
+AGY_429 = ('error: Individual quota reached.\nAGY_ERROR: {"short_error":"RESOURCE_EXHAUSTED (code 429): Individual quota '
+           'reached.","status":"RESOURCE_EXHAUSTED","error_code":429,"retryable":true}')
+
+
+class AccountQuotaTests(unittest.TestCase):
+    def test_an_exhausted_account_quota_is_pending_not_an_error(self):
+        with self.assertRaises(g.Fail) as failed:
+            g.audit(_quota_run(_step("read_file")))
+        self.assertEqual(failed.exception.code, 5)
+        self.assertIs(g.quota_error(_quota_run(), AGY_429), True)
+
+    def test_other_failed_runs_are_never_quota(self):
+        for events, stderr in [
+            (_quota_run(error="internal error"), AGY_429),
+            (_quota_run(status="SUCCESS"), AGY_429),
+            (_quota_run(response="APPROVE"), AGY_429),
+            (_quota_run(denied_actions=[{"action": "command"}]), AGY_429),
+            (_quota_run(), "error: connection reset"),
+            (_quota_run(), AGY_429 + "\nerror: connection reset"),
+            (_quota_run(), AGY_429.replace("429,", "500,")),
+            (_quota_run(), "AGY_ERROR: not json"),
+            (_quota_run() + _quota_run()[-1:], AGY_429),
+        ]:
+            with self.subTest(stderr=stderr, result=events[-1]["result"]):
+                self.assertIs(g.quota_error(events, stderr), False)
+
+    def test_an_error_note_never_hides_a_forbidden_step(self):
+        note = {"event": "step_update", "step_update": {
+            "conversation_id": CID, "state": "DONE", "step_type": "error_message"}}
+        # A run with a verdict that also carries an error note stays blocked, as before.
+        for events in (_quota_run(_step("write_to_file")), _run(note)):
+            with self.subTest(events=len(events)), self.assertRaises(g.Fail) as failed:
+                g.audit(events)
+            self.assertEqual(failed.exception.code, 6)
+
+
+class PinnedCliTests(unittest.TestCase):
+    def find(self, versions: dict[str, str]) -> tuple[str, list[dict]]:
+        """agy_binary() with these fake installed copies, and the environment of each start."""
+        seen: list[dict] = []
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = {"link": Path(tmp) / "agy.exe",
+                     "package": Path(tmp) / "Microsoft" / "WinGet" / "Packages"
+                     / "Google.AntigravityCLI_Microsoft.Winget.Source_8wekyb3d8bbwe" / "agy.exe"}
+            for name in versions:
+                paths[name].parent.mkdir(parents=True, exist_ok=True)
+                paths[name].write_bytes(b"")
+            by_path = {str(paths[name]): version for name, version in versions.items()}
+
+            def run(cmd, **kw):
+                seen.append(kw["env"])
+                return g.subprocess.CompletedProcess(cmd, 0, by_path[cmd[0]] + "\n", "")
+            with patch.dict(os.environ, {"LOCALAPPDATA": tmp, "GEMINI_REVIEW_AGY": ""}), \
+                    patch.object(g.shutil, "which", lambda _: str(paths["link"]) if "link" in versions else None), \
+                    patch.object(g.subprocess, "run", run):
+                return g.agy_binary(), seen
+
+    def test_a_self_updated_link_does_not_hide_the_pinned_cli(self):
+        found, seen = self.find({"link": "1.6.2", "package": g.CLI_VERSION})
+        self.assertTrue(Path(found).parent.name.startswith("Google.AntigravityCLI"))
+        self.assertEqual({env["AGY_CLI_DISABLE_AUTO_UPDATE"] for env in seen}, {"true"})
+
+    def test_only_unverified_versions_installed_still_fails_closed(self):
+        with self.assertRaises(g.Fail) as failed:
+            self.find({"link": "1.6.2", "package": "1.6.3"})
+        self.assertEqual(failed.exception.code, 6)
+        self.assertIn("1.6.2", str(failed.exception))
+        self.assertIn("1.6.3", str(failed.exception))
 
 
 class RoundStateTests(unittest.TestCase):
