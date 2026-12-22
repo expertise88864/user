@@ -2991,6 +2991,29 @@
     }, 12000);
   }
 
+  // ------------------------------------------------------------ wide tables
+  // A note table wider than its box keeps its first column in view and fades at
+  // the right edge until it is scrolled to the end (.ex-wide / .ex-end).
+  function initWideTables() {
+    var wraps = document.querySelectorAll('.ex-notes .ex-table-wrap');
+    function edge(wrap) {
+      wrap.classList.toggle('ex-end', wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 4);
+    }
+    function measure() {
+      wraps.forEach(function (wrap) {
+        // .ex-wide lets the first column wrap, so measure the plain table.
+        wrap.classList.remove('ex-wide');
+        wrap.classList.toggle('ex-wide', wrap.scrollWidth > wrap.clientWidth + 4);
+        edge(wrap);
+      });
+    }
+    wraps.forEach(function (wrap) {
+      wrap.addEventListener('scroll', function () { edge(wrap); }, { passive: true });
+    });
+    window.addEventListener('resize', measure);
+    measure();
+  }
+
   // ------------------------------------------------------------ TOC scrollspy
   // Chapter pages: mark the 本章目錄 entry of the section being read
   // (aria-current="location" plus a highlight) and keep it inside the visible
@@ -3103,7 +3126,11 @@
       initReadingPlace(pageSlug());
       initReading(chapterSlug());
       initTocSpy();
+      initWideTables();
     }
+    // Wider screens show the image links without folding (CSS does it before paint).
+    var links = document.querySelector('.ex-links details');
+    if (links && window.matchMedia && window.matchMedia('(min-width: 768px)').matches) links.open = true;
     var continueBox = document.querySelector('.ex-continue');
     if (continueBox) initContinue(continueBox);
     var list = document.getElementById('ex-review-list');

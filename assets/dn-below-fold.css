@@ -155,6 +155,7 @@ article h2[id]{scroll-margin-top:84px}
   :root[data-theme="dark"] :is([style*="color:#5b21b6"]){color:#ddd6fe!important}
   :root[data-theme="dark"] :is([style*="color:#1e3a8a"]){color:#bfdbfe!important}
   :root[data-theme="dark"] :is(#dn-toc-float,#dn-resume-toast,#dn-en-banner,#dn-inline-toc,#dn-font-sizer){background:var(--surface)!important;border-color:#4a443a!important;color:var(--ink)!important}
+  :root[data-theme="dark"] #dn-en-banner a{color:var(--teal-deep)!important}
 }
 
 /* Keep long scale guides responsive while retaining search and anchor access. */
@@ -353,3 +354,28 @@ article h2[id]{scroll-margin-top:84px}
 .dn-legacy-anchor{display:block;height:0;scroll-margin-top:84px}
 /* The secondary meta panel now carries only the cover (2026-11-20): no frame around it. */
 .dn-article-details.dn-article-meta{border:0;padding:0;margin:8px 0 4px}
+
+/* Phone toolbar: outline button and its sheet (blog-lang.js). */
+#dn-sticky-cta button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:9px 4px;border:0;border-left:1px solid var(--border,#dcd5c8);background:transparent;color:var(--dn-cta-ink);font-family:inherit;font-size:11px;font-weight:700;cursor:pointer}
+#dn-sticky-cta button+a{border-left:1px solid var(--border,#dcd5c8)}
+#dn-sticky-cta button:active{background:var(--dn-cta-active)}
+#dn-sticky-cta :is(a,button) span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dn-outline{position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:75vh;max-height:75dvh;margin:0;padding:0 0 env(safe-area-inset-bottom);border:0;border-radius:18px 18px 0 0;background:var(--bg,#faf7f2);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 -12px 40px -12px rgba(42,38,32,.45)}
+#dn-outline::backdrop{background:rgba(42,38,32,.5)}
+.dn-outline-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 20px;background:var(--bg,#faf7f2);border-bottom:1px solid var(--border,#dcd5c8);font-size:15px}
+.dn-outline-head button{min-height:44px;padding:0 14px;border:0;background:transparent;color:var(--teal-deep);font:inherit;font-weight:700;cursor:pointer}
+#dn-outline ol{list-style:none;margin:0;padding:6px 10px 14px}
+#dn-outline li{margin:0;padding:0;border:0;font-weight:400}
+#dn-outline a{display:flex;align-items:center;min-height:44px;padding:6px 10px;border-radius:10px;color:var(--ink);font-size:15px;line-height:1.5;text-decoration:none}
+#dn-outline a[aria-current]{background:var(--mint-soft,#dcd9d1);font-weight:700}
+#dn-outline li:is(.ex-toc-qs,.ex-toc-cx) a{color:var(--teal-deep);font-weight:700}
+
+/* Text-size control: one button below 1100px, where the full pill covers text. */
+#dn-fs-toggle{display:none}
+@media(max-width:1099px){
+  #dn-font-sizer.dn-fs-fold{flex-direction:row!important}
+  #dn-font-sizer.dn-fs-fold:not(.dn-fs-open) button[data-size]{display:none}
+  #dn-font-sizer.dn-fs-fold button{width:44px!important;height:40px!important}
+  #dn-fs-toggle{display:block;border:0;background:transparent;color:#4d6358;font-size:15px;font-weight:700;cursor:pointer}
+  :root[data-theme="dark"] #dn-fs-toggle{color:var(--teal-deep)}
+}

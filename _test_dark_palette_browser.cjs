@@ -9,7 +9,7 @@ const path = require('node:path');
 const ORIGIN = 'https://dark-palette.test';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
 // Between them these pages use every box family in assets/dn-below-fold.css.
-const PAGES = ['/blog/perioral-dermatitis-guide', '/blog/melasma-myths', '/blog/laser-dermatology', '/blog/topical-acids-patient', '/tools', '/exam/fitz-28'];
+const PAGES = ['/blog/perioral-dermatitis-guide', '/blog/melasma-myths', '/blog/laser-dermatology', '/blog/topical-acids-patient', '/tools', '/exam/fitz-28', '/en/about'];
 
 function unreadable() {
   const parse = c => { const m = c.match(/[\d.]+/g).map(Number); return m.length < 4 ? [...m, 1] : m; };

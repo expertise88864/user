@@ -586,6 +586,40 @@
     var KIND_LABEL = { research: '皮膚科最新研究', myth: '皮膚科迷思破解', rx: '皮膚科治療解析' };
     var kindLabel = isOverview ? '皮膚科疾病完整介紹' : (KIND_LABEL[meta.cat] || '皮膚科衛教筆記');
 
+    // The generic cover prints the article title in the page's language: 440 of the
+    // 720 units are free, so it wraps to two lines, at punctuation when possible.
+    // Korean and Japanese pages carry their title only in the translated heading.
+    var coverName = meta.title, coverLang = DN.detectLang(), pageTitle = document.querySelector('main h1');
+    if (coverLang === 'en') coverName = meta.title_en || meta.title;
+    else if (coverLang !== 'zh' && pageTitle) coverName = pageTitle.innerText.trim().split('\n')[0];
+    function coverTitle(title) {
+      function width(text) {
+        return Array.from(text).reduce(function (sum, ch) { return sum + (/[\u1100-\u11ff\u2e80-\uffef]/.test(ch) ? 1 : /[A-Z0-9%&]/.test(ch) ? .72 : .56); }, 0);
+      }
+      function line(text, y, size) {
+        return '<text x="0" y="' + y + '" font-family="Noto Serif TC,Georgia,serif" font-size="' + size + '" font-weight="700" fill="#0c5159">' + text.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</text>';
+      }
+      if (width(title) <= 13) return line(title, 40, 32);
+      // Break points: after CJK punctuation, at spaces, then between CJK characters.
+      function cut(text, limit) {
+        if (width(text) <= limit) return text.length;
+        var chars = Array.from(text), used = 0, at = 0, pos = 0, soft = 0, strong = 0;
+        for (; at < chars.length; at++) {
+          used += width(chars[at]);
+          if (used > limit) break;
+          pos += chars[at].length;
+          if (/[：，、？！。；）—:,?!;)]/.test(chars[at])) { strong = pos; soft = pos; }
+          else if (chars[at] === ' ') soft = pos;
+          else if (/[\u2e80-\uabff]/.test(chars[at]) && !/[：，、？！。；）]/.test(chars[at + 1] || '')) soft = pos;
+        }
+        return width(text.slice(0, strong)) >= limit * .45 ? strong : (soft || pos);
+      }
+      var first = cut(title, 15.2), rest = title.slice(first).trim();
+      var second = cut(rest, 15.2), tail = rest.length > second ? cut(rest, 14.2) : second;
+      return line(title.slice(0, first).trim(), 12, 28) +
+        line(rest.slice(0, tail).replace(/[：，、—:,\s]+$/, '') + (rest.length > second && !/[？?！!。]$/.test(rest.slice(0, tail)) ? '…' : ''), 48, 28);
+    }
+
     // Each hero is ~720x240, cream/teal palette, hand-drawn feel.
     // Wrapped in a <picture>-like figure that auto-resizes.
     var HEROES = {
@@ -751,7 +785,7 @@
         '<rect width="720" height="240" fill="#faf7f2"/>' +
         '<g transform="translate(80 30)"><circle cx="90" cy="90" r="80" fill="#fff" stroke="#4d6358" stroke-width="2.5"/>' +
         '<text x="90" y="115" text-anchor="middle" font-family="Noto Serif TC,Georgia,serif" font-size="80" font-weight="700" fill="#0c5159">?</text>' +
-        '</g><g transform="translate(280 50)"><text x="0" y="40" font-family="Noto Serif TC,Georgia,serif" font-size="32" font-weight="700" fill="#0c5159">' + (meta.title.length > 14 ? meta.title.slice(0, 14) + '⋯' : meta.title) + '</text>' +
+        '</g><g transform="translate(280 50)">' + coverTitle(coverName) +
         '<text x="0" y="78" font-family="Inter,sans-serif" font-size="14" letter-spacing="3" fill="#7a9285">' + (meta.tag_en || 'DERMATOLOGY') + '</text>' +
         '<line x1="0" y1="100" x2="340" y2="100" stroke="#a4b5a8" stroke-width="2"/>' +
         '<text x="0" y="140" font-family="Noto Sans TC,sans-serif" font-size="13" fill="#5e574e">陳翊嘉醫師 · ' + kindLabel + '</text>' +

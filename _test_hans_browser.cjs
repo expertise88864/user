@@ -594,7 +594,7 @@ module.exports = async function checkHansChoice(browser) {
     assert.equal(await bar.getAttribute('aria-label'), '빠른 메뉴');
     assert.deepEqual(await bar.locator('a').evaluateAll(links => links.map(a =>
       [a.getAttribute('href'), a.getAttribute('aria-label'), a.textContent.trim()])),
-    [['/ko', '홈', '홈'], ['/ko/exam', '전문의 시험', '전문의 시험'], ['/ko/about', '소개', '소개']]);
+    [['/ko', '홈', '홈'], ['/ko/exam', '전문의 시험', '전문의 시험'], ['#qs-h', '기출문제', '기출문제'], ['/ko/about', '소개', '소개']]);
     await page.evaluate(() => { window.DN.initCmdK(); window.DN.openSearch(); });
     const dialog = page.locator('#dn-cmdk-overlay');
     await page.waitForFunction(() => {
@@ -641,7 +641,7 @@ module.exports = async function checkHansChoice(browser) {
     assert.equal(await bar.getAttribute('aria-label'), 'クイックメニュー');
     assert.deepEqual(await bar.locator('a').evaluateAll(links => links.map(a =>
       [a.getAttribute('href'), a.getAttribute('aria-label'), a.textContent.trim()])),
-    [['/ja', 'ホーム', 'ホーム'], ['/ja/exam', '専門医試験', '専門医試験'], ['/ja/about', 'プロフィール', 'プロフィール']]);
+    [['/ja', 'ホーム', 'ホーム'], ['/ja/exam', '専門医試験', '専門医試験'], ['#qs-h', '過去問', '過去問'], ['/ja/about', 'プロフィール', 'プロフィール']]);
     await page.evaluate(() => { window.DN.initCmdK(); window.DN.openSearch(); });
     await page.waitForFunction(() => {
       const el = document.getElementById('dn-cmdk-overlay');

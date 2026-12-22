@@ -591,10 +591,11 @@ test('font controls defer geometry, restore visibility and preserve size selecti
       remove(){nodes.delete(this.id);},
       setAttribute(k,v){this.attrs[k]=v;},
       appendChild(child){this.children.push(child);if(child.id) nodes.set(child.id,child);},
-      addEventListener(k,v){this.handlers[k]=v;},
-      querySelectorAll(){return this.children;}};
+      addEventListener(k,v){this.handlers[k]=v;},contains:()=>false,
+      classList:{add(){},toggle(){},contains:()=>false},
+      querySelectorAll(){return this.children.filter(child=>child.dataset.size);}};
   }
-  const doc = {documentElement:{lang:'zh-Hant'},head:node(),body:node(),
+  const doc = {documentElement:{lang:'zh-Hant'},addEventListener(){},head:node(),body:node(),
     getElementById:id=>nodes.get(id)||null, querySelector:()=>({}),createElement:node};
   const win = {DN:{},get scrollY(){scrollReads++;return y;},
     matchMedia:()=>({matches:true}),addEventListener:(k,v)=>listeners.set(k,v)};

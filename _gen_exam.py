@@ -1067,14 +1067,14 @@ def links_html(links: dict | None) -> str:
             groups.append(f'<div class="ex-links-group"><p class="ex-links-name">{esc(name)}</p><ul>{lis}</ul></div>')
     if not groups:
         return ""
-    return ('<section class="ex-links" aria-labelledby="links-h"><h2 id="links-h" class="ex-h2 ex-h2-sm">'
-            + T("圖片與延伸閱讀", "Images and further reading", "사진 및 추가 자료", "画像と参考資料") + '</h2><p class="ex-meta">'
+    return ('<section class="ex-links" aria-labelledby="links-h"><details><summary><h2 id="links-h" class="ex-h2 ex-h2-sm">'
+            + T("圖片與延伸閱讀", "Images and further reading", "사진 및 추가 자료", "画像と参考資料") + '</h2></summary><p class="ex-meta">'
             + T("課本圖片有版權，請到以下網站看臨床與病理照片（外部網站，另開新分頁）。",
                 "Textbook figures are copyrighted; see clinical and pathology photos on these sites (external, opens in a new tab).",
                 "교재 그림은 저작권이 있으므로 아래 사이트에서 임상 및 병리 사진을 볼 것 (외부 사이트, 새 탭에서 열림).",
                 "教科書の図版には著作権があるため、臨床写真・病理写真は以下のサイトでご覧ください（外部サイト、新しいタブで開きます）。")
             + '</p>'
-            f'{"".join(groups)}</section>')
+            f'{"".join(groups)}</details></section>')
 
 
 NOTE_SECTION = re.compile(r'<section class="ex-note" id="([a-z0-9-]+)">(.*?)</section>', re.S)
@@ -4498,6 +4498,16 @@ EXAM_STYLE = """<style data-exam-style>
 .ex-links ul{margin:4px 0 8px;padding-left:20px;font-size:14px;line-height:1.8}.ex-links a{color:var(--teal-deep);text-decoration:underline;text-underline-offset:2px}.ex-links-name{font-weight:700;font-size:13.5px;margin:8px 0 0}
 .ex-progress-bar{flex-wrap:wrap;gap:10px;align-items:center}
 .ex-table-wrap{overflow-x:auto}
+.ex-links summary{cursor:pointer}.ex-links summary h2{display:inline;margin:0}.ex-links details[open] summary{margin-bottom:6px}
+@media print,(min-width:768px){.ex-links summary{list-style:none;cursor:default;pointer-events:none}.ex-links summary::-webkit-details-marker{display:none}.ex-links details::details-content{content-visibility:visible;block-size:auto}}
+.ex-table-wrap.ex-wide{overscroll-behavior-x:contain}
+.ex-table-wrap.ex-wide tr>:first-child :is(.ex-qref,.ex-ref){white-space:normal}
+#qs-h,#concepts-h{scroll-margin-top:80px}
+.ex-table-wrap.ex-wide:not(.ex-end){-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),rgba(0,0,0,.25));mask-image:linear-gradient(to right,#000 calc(100% - 32px),rgba(0,0,0,.25))}
+.ex-table-wrap.ex-wide tr>:first-child{position:sticky;left:0;z-index:1;max-width:38vw;background:#fff;box-shadow:inset -1px 0 0 var(--border)}
+.ex-table-wrap.ex-wide th:first-child{background:#f1ece4}
+:root[data-theme="dark"] .ex-table-wrap.ex-wide tr>:first-child{background:#24211c;box-shadow:inset -1px 0 0 #3a352c}
+:root[data-theme="dark"] .ex-table-wrap.ex-wide th:first-child{background:#3a352c}
 .ex-progress{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0;background:#fff;min-width:640px}
 .ex-progress th,.ex-progress td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:middle}
 .ex-progress thead th{background:#f1ece4;font-size:12.5px;white-space:nowrap}

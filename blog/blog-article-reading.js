@@ -135,7 +135,7 @@
       if (!DN._diagramBundleLoading) {
         DN._diagramBundleLoading = new Promise(function (resolve, reject) {
           var s = document.createElement('script');
-          s.src = '/blog/blog-diagrams.min.js?v=202612220100';
+          s.src = '/blog/blog-diagrams.min.js?v=202612220200';
           s.defer = true;
           s.onload = resolve;
           s.onerror = reject;
@@ -819,7 +819,7 @@
       b.title = '字型大小 ' + labels[s].txt + (s === 'XL' ? '(高齡友善)' : '');
       b.addEventListener('click', function () {
         applyFontSize(s);
-        wrap.querySelectorAll('button').forEach(function (x) {
+        wrap.querySelectorAll('button[data-size]').forEach(function (x) {
           x.style.background = 'transparent';
           x.style.color = '#4d6358';
           x.setAttribute('aria-pressed', 'false');
@@ -848,6 +848,24 @@
       settings.appendChild(wrap);
       return;
     }
+    // Below 1100px the control would cover the text, so it folds into one button
+    // and opens sideways (styles: #dn-font-sizer.dn-fs-fold in dn-below-fold.css).
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.id = 'dn-fs-toggle';
+    var sizeWord = { ko: '글자 크기', ja: '文字サイズ' }[document.documentElement.lang] || (english ? 'Text size' : '調整字級');
+    toggle.setAttribute('aria-label', sizeWord);
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.textContent = 'Aa';
+    function fold(open) {
+      wrap.classList.toggle('dn-fs-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+    toggle.addEventListener('click', function () { fold(!wrap.classList.contains('dn-fs-open')); });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) fold(false); });
+    wrap.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fold(false); toggle.focus(); } });
+    wrap.classList.add('dn-fs-fold');
+    wrap.appendChild(toggle);
     document.body.appendChild(wrap);
 
     // Show after scroll > 400 (similar trigger to back-to-top)

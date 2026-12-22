@@ -71,7 +71,7 @@
   DN.ensureLangBundle = function () {
     return DN._langLoad || (DN._langLoad = new Promise(function (ok, fail) {
       var s = document.createElement('script');
-      s.src = '/blog/blog-lang.min.js?v=202612220100';
+      s.src = '/blog/blog-lang.min.js?v=202612220200';
       s.onload = ok;
       // The zh-Hans recorder (hans-watch.js) is drained by this bundle's
       // converter: release it when the bundle fails.
@@ -246,7 +246,7 @@
     if (!DN._articleVisualBundleLoading) {
       DN._articleVisualBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-visuals.min.js?v=202612220100';
+        s.src = '/blog/blog-article-visuals.min.js?v=202612220200';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -300,16 +300,15 @@
     // Position adapts:
     //   - desktop article: font-sizer at bottom:24px (~130px tall) → totop at 182px above
     //   - mobile article: font-sizer pushed to bottom:88px (above sticky-CTA bar 64px)
-    //     → totop sits at bottom:240px to clear the font-sizer (88+130+gap)
+    //     and folded to one 40px button → totop sits at bottom:140px
     //   - mobile non-article: no font-sizer, sticky-CTA at bottom — totop at bottom:88px
     //   - desktop non-article: nothing in the way → totop at bottom:24px
     var hasFontSizer = !!document.querySelector('.prose, #proseZh, .prose-zh');
     var isMobile = (typeof window !== 'undefined') && window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
     // 2026-05-08 — bumped clearances so 回到頂端 button doesn't visually overlap
-    // the font-sizer (S/M/L/XL pill, ~132px tall). Was 182/240; now 196/260
-    // to leave a comfortable ~12-16px gap above the font-sizer.
+    // the desktop font-sizer (S/M/L/XL pill, ~132px tall).
     var bottomPos = hasFontSizer
-      ? (isMobile ? '260px' : '200px')
+      ? (isMobile ? '140px' : '200px')
       : (isMobile ? '96px'  : '24px');
     btn.style.cssText = 'position:fixed;right:18px;bottom:' + bottomPos + ';width:42px;height:42px;border-radius:50%;background:linear-gradient(180deg,#a4b5a8,#4d6358);color:#fff;border:1px solid rgba(12,81,89,.5);box-shadow:0 8px 20px -8px rgba(12,81,89,.55);cursor:pointer;display:none;align-items:center;justify-content:center;z-index:50;font-size:18px;line-height:1;transition:transform .2s,opacity .2s';
     btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
@@ -516,7 +515,7 @@
       if (!DN.searchRender && !DN._searchBundle) {
         DN._searchBundle = 1;
         var s = document.createElement('script');
-        s.src = '/blog/blog-search.min.js?v=202612220100';
+        s.src = '/blog/blog-search.min.js?v=202612220200';
         s.onload = SEARCH.rerender;
         s.onerror = function () { DN._searchBundle = 0; };
         document.head.appendChild(s);
@@ -1202,7 +1201,7 @@
       // CODE_REVIEW — reset promise cache on failure (see ensureArticleVisualBundle).
       DN._articleReadingBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-reading.min.js?v=202612220100';
+        s.src = '/blog/blog-article-reading.min.js?v=202612220200';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1238,7 +1237,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._articleFooterBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-footer.min.js?v=202612220100';
+        s.src = '/blog/blog-article-footer.min.js?v=202612220200';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1268,7 +1267,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._calculatorBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-calculators.min.js?v=202612220100';
+        s.src = '/blog/blog-calculators.min.js?v=202612220200';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1407,7 +1406,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._hubBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-hub.min.js?v=202612220100';
+        s.src = '/blog/blog-hub.min.js?v=202612220200';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1439,7 +1438,7 @@
     if (!DN._supportBundleLoading) {
       DN._supportBundleLoading = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = '/blog/blog-support.min.js?v=202612220100';
+        script.src = '/blog/blog-support.min.js?v=202612220200';
         script.onload = function () {
           if (typeof DN.injectSupportUI === 'function') resolve();
           else reject(new Error('Support bundle unavailable'));
