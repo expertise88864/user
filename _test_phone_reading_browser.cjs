@@ -101,7 +101,20 @@ module.exports = async function checkPhoneReading(browser) {
       await top(page, 'qs-h');
     }),
     visit(CHAPTER, 1280, async page => {
-      assert.equal(await page.locator('.ex-links ul').first().isVisible(), true, 'desktop shows the image links');
+      const list = page.locator('.ex-links ul').first(), details = page.locator('.ex-links details'), open = () => details.evaluate(el => el.open);
+      assert.equal(await list.isVisible(), true, 'desktop shows the image links');
+      const summary = page.locator('.ex-links summary');
+      assert.equal(await summary.evaluate(el => el.tabIndex), -1, 'no keyboard stop on desktop');
+      await summary.evaluate(el => el.click());
+      assert.equal(await open(), true, 'desktop cannot fold the list');
+      await page.setViewportSize({ width: 375, height: 760 });
+      await page.waitForFunction(() => !document.querySelector('.ex-links details').open);
+      await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+      assert.equal(await open(), true, 'print shows the list');
+      await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+      assert.equal(await open(), false, 'printing keeps the reader\'s own state');
+      await page.setViewportSize({ width: 1280, height: 760 });
+      await page.waitForFunction(() => document.querySelector('.ex-links details').open);
     }),
     // The home page has no outline, so its toolbar stays as it was.
     visit('/index.html', 375, async page => assert.deepEqual(await labels(page), ['首頁', '最新文章', '關於我'])),

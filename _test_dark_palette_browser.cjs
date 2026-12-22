@@ -9,7 +9,7 @@ const path = require('node:path');
 const ORIGIN = 'https://dark-palette.test';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
 // Between them these pages use every box family in assets/dn-below-fold.css.
-const PAGES = ['/blog/perioral-dermatitis-guide', '/blog/melasma-myths', '/blog/laser-dermatology', '/blog/topical-acids-patient', '/tools', '/exam/fitz-28', '/en/about'];
+const PAGES = ['/blog/perioral-dermatitis-guide', '/blog/melasma-myths', '/blog/laser-dermatology', '/blog/topical-acids-patient', '/tools', '/exam/fitz-28', '/en/about', '/blog/acne-scar-treatment', '/blog/dermatology-faq'];
 
 function unreadable() {
   const parse = c => { const m = c.match(/[\d.]+/g).map(Number); return m.length < 4 ? [...m, 1] : m; };
@@ -34,6 +34,13 @@ function unreadable() {
     // Sage and teal pill buttons keep one gradient in both themes.
     if (ratio < 3 && !el.closest('.tool-launch,.tool-num,.btn-teal,#dn-font-sizer')) bad.push(`${ratio.toFixed(2)} ${el.tagName}.${el.className} ${text.slice(0, 40)}`);
   }
+  // Diagram labels that follow the theme variables sit on white paper.
+  for (const label of document.querySelectorAll('main svg text[fill^="var("]')) {
+    if (!label.getClientRects().length) continue;
+    const bg = ground(label.closest('svg')), a = lum(over(parse(getComputedStyle(label).fill), bg)), b = lum(bg);
+    const ratio = (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+    if (ratio < 3) bad.push(`${ratio.toFixed(2)} svg text ${label.textContent.trim().slice(0, 40)}`);
+  }
   return bad;
 }
 
@@ -57,6 +64,14 @@ module.exports = async function checkDarkPalette(browser) {
         return [count(el.sheet.cssRules), el.textContent.split('{').length - 1];
       });
       assert.equal(parsed, written, `${pathname}: the browser dropped a dark rule with an invalid selector`);
+      const accents = await page.evaluate(() => {
+        const probe = document.body.appendChild(document.createElement('i'));
+        probe.style.color = 'var(--teal-deep)';
+        const accent = getComputedStyle(probe).color;
+        probe.remove();
+        return [...document.querySelectorAll('.scar-card .tx,.faq-cat-pill')].filter(el => getComputedStyle(el).color !== accent).length;
+      });
+      assert.equal(accents, 0, `${pathname}: a more specific rule hides the accent colour`);
       await page.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; }));
       await page.addStyleTag({ content: '*{content-visibility:visible!important;transition:none!important}' });
       assert.deepEqual(await page.evaluate(unreadable), [], `${pathname}: text below 3:1 in the dark theme`);

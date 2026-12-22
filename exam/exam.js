@@ -3014,6 +3014,32 @@
     measure();
   }
 
+  // ------------------------------------------------------------ image links
+  // Folded on phones only. Wider screens and print always show the list (CSS does
+  // it before paint), so there the heading is no control for the keyboard either.
+  function initImageLinks(links) {
+    var wide = window.matchMedia('(min-width: 768px)');
+    var summary = links.querySelector('summary');
+    var reopened = false;
+    function sync() {
+      links.open = wide.matches;
+      summary.tabIndex = wide.matches ? -1 : 0;
+    }
+    summary.addEventListener('click', function (event) {
+      if (wide.matches) event.preventDefault();
+    });
+    if (wide.addEventListener) wide.addEventListener('change', sync);
+    window.addEventListener('beforeprint', function () {
+      reopened = !links.open;
+      links.open = true;
+    });
+    window.addEventListener('afterprint', function () {
+      if (reopened && !wide.matches) links.open = false;
+      reopened = false;
+    });
+    sync();
+  }
+
   // ------------------------------------------------------------ TOC scrollspy
   // Chapter pages: mark the 本章目錄 entry of the section being read
   // (aria-current="location" plus a highlight) and keep it inside the visible
@@ -3128,9 +3154,8 @@
       initTocSpy();
       initWideTables();
     }
-    // Wider screens show the image links without folding (CSS does it before paint).
     var links = document.querySelector('.ex-links details');
-    if (links && window.matchMedia && window.matchMedia('(min-width: 768px)').matches) links.open = true;
+    if (links && window.matchMedia) initImageLinks(links);
     var continueBox = document.querySelector('.ex-continue');
     if (continueBox) initContinue(continueBox);
     var list = document.getElementById('ex-review-list');

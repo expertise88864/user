@@ -104,11 +104,12 @@ article h2[id]{scroll-margin-top:84px}
 
 /* Dark palette for the light boxes that articles, tools and the glossary define in
    their own <style> or style="": one surface, one sunk tone and six tints. Diagrams
-   (.fig/.figure/.dn-med-fig) stay white paper because their SVG text is dark.
+   (.fig/.figure/.dn-med-fig) stay white paper because their SVG text is dark; they
+   take the light ink variables back for labels filled with var(--ink-2).
    Screen only: print keeps the light originals. */
 @media screen{
   :root[data-theme="dark"] :is(.qa,.qa-card,.myth-card,.callout,.toc,.scar-card,.metric,.ham-cell,.wave-card,.ladder-step,.compare-cell,.protocol-card,.trigger-cell,.type-cell,.acid-card,.topic-card,.tool-toc,.tool-block,.tool-table,.gloss-card,.sev-card,.lang-toggle,details.faq,details.hf,.gloss-jump a,.audience-divider .tag){background:var(--surface)}
-  :root[data-theme="dark"] :is(.scar-card .tx,.pc-item,.stat-strip,.tool-toc li a,.tool-formula,.tool-ref,.tool-table th,.references,#references+ol,.key-points,.faq-cat-pill,.gloss-link,.prose-zh code,.prose-en code,.prose code){background:#2e2924;color:var(--ink-2);border-color:#4a443a}
+  :root[data-theme="dark"] :is(.scar-card .tx,.pc-item,.stat-strip,.tool-toc li a,.tool-formula,.tool-ref,.tool-table th,.references,:where(#references+ol),.key-points,.faq-cat-pill,.gloss-link,.prose-zh code,.prose-en code,.prose code){background:#2e2924;color:var(--ink-2);border-color:#4a443a}
   :root[data-theme="dark"] :is(.tldr,.insight,.infographic){background:#332a14;color:var(--ink);border-color:#6b5418}
   :root[data-theme="dark"] :is(.nhi,.sev-card.info){background:#14292b;color:var(--ink);border-color:#2f5458}
   :root[data-theme="dark"] :is(.advanced){background:#2a2238;color:var(--ink);border-color:#4c3f75}
@@ -125,14 +126,14 @@ article h2[id]{scroll-margin-top:84px}
   :root[data-theme="dark"] :is(.advanced .lbl){color:#ddd6fe}
   :root[data-theme="dark"] :is(.key-points .lbl,.key-fact .lbl,.scar-card .tx,.faq-cat-pill){color:var(--teal-deep)}
   :root[data-theme="dark"] :is(.qa-q h4,.qa-a>div){color:var(--ink)}
-  :root[data-theme="dark"] :is(.fig,.figure,.dn-med-fig){background:#fff;color:#2a2620}
+  :root[data-theme="dark"] :is(.fig,.figure,.dn-med-fig){--ink:#2a2620;--ink-2:#5e574e;--muted:#71695e;--teal-deep:#4d6358;background:#fff;color:#2a2620}
   :root[data-theme="dark"] :is(.fig,.figure,.dn-med-fig) :is(figcaption,.figcap) :is(strong,a,.dn-cite){color:inherit}
 :root[data-theme="dark"] :is(.fig,.figure,.dn-med-fig) :is(figcaption,.figcap){color:#5e574e}
   :root[data-theme="dark"] ol.references :is(em,strong){color:var(--ink)!important}
   :root[data-theme="dark"] ol.references a{color:#a5f3fc!important}
   :root[data-theme="dark"] :is(.cite,th .dn-cite){color:var(--ink-2)}
   :root[data-theme="dark"] .jr-num{color:#1f1c17}
-  :root[data-theme="dark"] :is(.infographic,article figure[style],article div[style])>svg:has(text){background:#fff;border-radius:10px}
+  :root[data-theme="dark"] :is(.infographic,article figure[style],article div[style])>svg:has(text){--ink:#2a2620;--ink-2:#5e574e;--muted:#71695e;--teal-deep:#4d6358;background:#fff;border-radius:10px}
   :root[data-theme="dark"] .skin-layer strong{color:inherit}
   :root[data-theme="dark"] #dn-font-sizer button[aria-pressed="false"]{color:var(--ink-2)!important}
   :root[data-theme="dark"] .lang-select{background-color:var(--surface);color:var(--ink);border-color:var(--border)}
