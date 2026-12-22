@@ -42,6 +42,11 @@ async function checkHubStatus(page) {
   await assertStatus(english ? /^\d+ articles?$/ : /^\d+ 篇文章$/);
   assert.equal(await page.locator('#dn-article-list > .article-list-item:visible').count(), total,
     'All topics must reveal the complete catalog despite the initial CSS limit');
+  // Phones show the articles first and fold the topic list; readers open it to pick one.
+  const fold = page.locator('#dn-hub details.dn-tag-more');
+  const phone = page.viewportSize().width < 768;
+  assert.equal(await fold.evaluate(el => el.open), !phone, 'The topic list must start folded on phones only');
+  if (phone) await fold.locator('summary').click();
   const topics = page.locator('.dn-tag-chip:not(.dn-tag-all)');
   for (const topic of await topics.all()) {
     const label = await topic.getAttribute(english ? 'data-en' : 'data-zh');
