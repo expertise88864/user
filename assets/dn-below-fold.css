@@ -102,6 +102,61 @@ article h2[id]{scroll-margin-top:84px}
   :root[data-theme="dark"] .dn-advice>strong[style]{color:#99f6e4!important}
 }
 
+/* Dark palette for the light boxes that articles, tools and the glossary define in
+   their own <style> or style="": one surface, one sunk tone and six tints. Diagrams
+   (.fig/.figure/.dn-med-fig) stay white paper because their SVG text is dark.
+   Screen only: print keeps the light originals. */
+@media screen{
+  :root[data-theme="dark"] :is(.qa,.qa-card,.myth-card,.callout,.toc,.scar-card,.metric,.ham-cell,.wave-card,.ladder-step,.compare-cell,.protocol-card,.trigger-cell,.type-cell,.acid-card,.topic-card,.tool-toc,.tool-block,.tool-table,.gloss-card,.sev-card,.lang-toggle,details.faq,details.hf,.gloss-jump a,.audience-divider .tag){background:var(--surface)}
+  :root[data-theme="dark"] :is(.scar-card .tx,.pc-item,.stat-strip,.tool-toc li a,.tool-formula,.tool-ref,.tool-table th,.references,#references+ol,.key-points,.faq-cat-pill,.gloss-link,.prose-zh code,.prose-en code,.prose code){background:#2e2924;color:var(--ink-2);border-color:#4a443a}
+  :root[data-theme="dark"] :is(.tldr,.insight,.infographic){background:#332a14;color:var(--ink);border-color:#6b5418}
+  :root[data-theme="dark"] :is(.nhi,.sev-card.info){background:#14292b;color:var(--ink);border-color:#2f5458}
+  :root[data-theme="dark"] :is(.advanced){background:#2a2238;color:var(--ink);border-color:#4c3f75}
+  :root[data-theme="dark"] :is(.pearl,.nhi-yes,.g-strong,.badge.otc,.badge.preg-safe,.pc-pros,.compare-cell.good,.sev-card.mild,.tool-meta-chip.range,.tool-table .severity-mild){background:#12301d;color:#bbf7d0;border-color:#2f6b45}
+  :root[data-theme="dark"] :is(.alert,.warn,.nhi-no,.g-against,.badge.rx,.badge.preg-no,.compare-cell.bad,.sev-card.severe,.tool-table .severity-sev){background:#3a1a1a;color:#fecaca;border-color:#7f3030}
+  :root[data-theme="dark"] :is(.nhi-cond,.g-weak,.badge.preg-caution,.sev-card.moderate,.tool-meta-chip.year,.tool-table .severity-mod){background:#332a14;color:#fde68a;border-color:#6b5418}
+  :root[data-theme="dark"] :is(.tool-warn,.pc-limits,.tool-table .severity-modsev){background:#3a2818;color:#fed7aa;border-color:#9a3412}
+  :root[data-theme="dark"] :is(.g-consider){background:#172640;color:#bfdbfe;border-color:#33507d}
+  :root[data-theme="dark"] :is(.tool-meta-chip.scope,.tool-ref a.pmid){background:#14292b;color:#a5f3fc;border-color:#2f5458}
+  :root[data-theme="dark"] :is(.alert strong,.myth-card .myth,.sev-card.severe .lbl,.ham-cell.severe .stage,.compare-cell.bad .compare-title){color:#fca5a5}
+  :root[data-theme="dark"] :is(.myth-card .truth,.sev-card.mild .lbl,.compare-cell.good .compare-title){color:#86efac}
+  :root[data-theme="dark"] :is(.tldr strong,.insight .lbl,.sev-card.moderate .lbl,.infographic .infographic-title){color:#fde68a}
+  :root[data-theme="dark"] :is(.nhi .lbl){color:#a5f3fc}
+  :root[data-theme="dark"] :is(.advanced .lbl){color:#ddd6fe}
+  :root[data-theme="dark"] :is(.key-points .lbl,.key-fact .lbl,.scar-card .tx,.faq-cat-pill){color:var(--teal-deep)}
+  :root[data-theme="dark"] :is(.qa-q h4,.qa-a>div){color:var(--ink)}
+  :root[data-theme="dark"] :is(.fig,.figure,.dn-med-fig){background:#fff;color:#2a2620}
+  :root[data-theme="dark"] :is(.fig,.figure,.dn-med-fig) :is(figcaption,.figcap) :is(strong,a,.dn-cite){color:inherit}
+:root[data-theme="dark"] :is(.fig,.figure,.dn-med-fig) :is(figcaption,.figcap){color:#5e574e}
+  :root[data-theme="dark"] ol.references :is(em,strong){color:var(--ink)!important}
+  :root[data-theme="dark"] ol.references a{color:#a5f3fc!important}
+  :root[data-theme="dark"] :is(.cite,th .dn-cite){color:var(--ink-2)}
+  :root[data-theme="dark"] .jr-num{color:#1f1c17}
+  :root[data-theme="dark"] :is(.infographic,article figure[style],article div[style])>svg:has(text){background:#fff;border-radius:10px}
+  :root[data-theme="dark"] .skin-layer strong{color:inherit}
+  :root[data-theme="dark"] #dn-font-sizer button[aria-pressed="false"]{color:var(--ink-2)!important}
+  :root[data-theme="dark"] .lang-select{background-color:var(--surface);color:var(--ink);border-color:var(--border)}
+  :root[data-theme="dark"] .lang-select option{background:var(--surface);color:var(--ink)}
+  :root[data-theme="dark"] :is([style*="background:#fefce8"],[style*="background:#fffbeb"]){background:#332a14!important;color:var(--ink)!important}
+  :root[data-theme="dark"] :is([style*="background:#ede7da"],[style*="background:#f1ece4"],[style*="background:#f8fafc"]){background:#2e2924!important;color:var(--ink)!important}
+  :root[data-theme="dark"] :is([style*="background:#f0fdfa"],[style*="background:linear-gradient(135deg,#ecfeff"],[style*="background:linear-gradient(180deg,#f5fbfa"]){background:#14292b!important;color:var(--ink)!important}
+  :root[data-theme="dark"] :is([style*="background:#fed7aa"],[style*="background:linear-gradient(180deg,#fff7ed"]){background:#3a2818!important;color:#fed7aa!important}
+  :root[data-theme="dark"] :is([style*="background:linear-gradient(135deg,#fee2e2"],[style*="background:linear-gradient(180deg,#fef2f2"]){background:#3a1a1a!important;color:#fecaca!important}
+  :root[data-theme="dark"] :is([style*="background:linear-gradient(135deg,#fef3c7"],[style*="background:linear-gradient(135deg,#fef9c3"]){background:#332a14!important;color:#fde68a!important}
+  :root[data-theme="dark"] :is([style*="background:#ede9fe"],[style*="background:linear-gradient(135deg,#e0e7ff"]){background:#2a2238!important;color:#ddd6fe!important}
+  :root[data-theme="dark"] :is([style*="background:#dbeafe"]){background:#172640!important;color:#bfdbfe!important}
+  :root[data-theme="dark"] :is([style*="background:#fce7f3"]){background:#3a1a2b!important;color:#fbcfe8!important}
+  :root[data-theme="dark"] :is([style*="color:#334155"],[style*="color:#6b7280"],[style*="color:#5e574e"]){color:var(--ink-2)!important}
+  :root[data-theme="dark"] :is([style*="color:#0c5159"],[style*="color:#0f766e"],[style*="color:#4d6358"]){color:var(--teal-deep)!important}
+  :root[data-theme="dark"] :is([style*="color:#14532d"]){color:#bbf7d0!important}
+  :root[data-theme="dark"] :is([style*="color:#991b1b"],[style*="color:#7f1d1d"],[style*="color:#831843"]){color:#fca5a5!important}
+  :root[data-theme="dark"] :is([style*="color:#854d0e"],[style*="color:#92400e"]){color:#fde68a!important}
+  :root[data-theme="dark"] :is([style*="color:#9a3412"],[style*="color:#7c2d12"]){color:#fed7aa!important}
+  :root[data-theme="dark"] :is([style*="color:#5b21b6"]){color:#ddd6fe!important}
+  :root[data-theme="dark"] :is([style*="color:#1e3a8a"]){color:#bfdbfe!important}
+  :root[data-theme="dark"] :is(#dn-toc-float,#dn-resume-toast,#dn-en-banner,#dn-inline-toc,#dn-font-sizer){background:var(--surface)!important;border-color:#4a443a!important;color:var(--ink)!important}
+}
+
 /* Keep long scale guides responsive while retaining search and anchor access. */
 /* Match the reader's default M size before the optional controls load.
    Author choice 2026-11-18 (option B): 15px / 1.8, darker body ink, Inter for

@@ -71,7 +71,7 @@
   DN.ensureLangBundle = function () {
     return DN._langLoad || (DN._langLoad = new Promise(function (ok, fail) {
       var s = document.createElement('script');
-      s.src = '/blog/blog-lang.min.js?v=202612220008';
+      s.src = '/blog/blog-lang.min.js?v=202612220100';
       s.onload = ok;
       // The zh-Hans recorder (hans-watch.js) is drained by this bundle's
       // converter: release it when the bundle fails.
@@ -246,7 +246,7 @@
     if (!DN._articleVisualBundleLoading) {
       DN._articleVisualBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-visuals.min.js?v=202612220008';
+        s.src = '/blog/blog-article-visuals.min.js?v=202612220100';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -516,7 +516,7 @@
       if (!DN.searchRender && !DN._searchBundle) {
         DN._searchBundle = 1;
         var s = document.createElement('script');
-        s.src = '/blog/blog-search.min.js?v=202612220008';
+        s.src = '/blog/blog-search.min.js?v=202612220100';
         s.onload = SEARCH.rerender;
         s.onerror = function () { DN._searchBundle = 0; };
         document.head.appendChild(s);
@@ -732,7 +732,7 @@
     var st = document.createElement('style');
     st.id = 'dn-dark-style';
     st.textContent =
-      ':root[data-theme="dark"] { --bg:#1f1c17; --surface:#27231d; --ink:#ede7da; --ink-2:#c9c2b3; --muted:#8b8378; --teal:#a4b5a8; --teal-deep:#c9d6cf; --teal-bright:#7a9285; --mint-soft:#3a352c; --border:#3a352c; --line:#2e2924; }' +
+      ':root[data-theme="dark"] { --bg:#1f1c17; --surface:#27231d; --ink:#ede7da; --ink-2:#c9c2b3; --muted:#a39a8d; --teal:#a4b5a8; --teal-deep:#c9d6cf; --teal-bright:#7a9285; --mint-soft:#3a352c; --border:#3a352c; --line:#2e2924; }' +
       ':root[data-theme="dark"] body{ background:var(--bg); color:var(--ink); }' +
       ':root[data-theme="dark"] body::before{ background:radial-gradient(800px 500px at 12% -8%, rgba(164,181,168,.08), transparent 60%), linear-gradient(180deg,#1f1c17 0%, #27231d 40%, #1f1c17 100%) !important; }' +
       ':root[data-theme="dark"] .card, :root[data-theme="dark"] .mag-card, :root[data-theme="dark"] .cv-card{ background:var(--surface); }' +
@@ -744,7 +744,7 @@
       ':root[data-theme="dark"] .bg-mint-50, :root[data-theme="dark"] .bg-mint-100{ background:var(--surface) !important; }' +
       ':root[data-theme="dark"] .bg-white{ background:var(--surface) !important; }' +
       // Inline white-bg cards — match boundary so #fff7ed / #fff3c7 (warning shades) are NOT caught
-      ':root[data-theme="dark"] [style*="background:#fff;"], :root[data-theme="dark"] [style*="background: #fff;"], :root[data-theme="dark"] [style*="background:#fff\""], :root[data-theme="dark"] [style*="background:#FFFFFF;"], :root[data-theme="dark"] [style*="background:white;"], :root[data-theme="dark"] [style*="background: white;"], :root[data-theme="dark"] [style*="background-color:#fff;"], :root[data-theme="dark"] [style*="background-color:#fff\""]{ background:var(--surface) !important; color:var(--ink) !important; }' +
+      ':root[data-theme="dark"] [style*="background:#fff;"], :root[data-theme="dark"] [style*="background: #fff;"], :root[data-theme="dark"] [style$="background:#fff"], :root[data-theme="dark"] [style*="background:#FFFFFF;"], :root[data-theme="dark"] [style*="background:white;"], :root[data-theme="dark"] [style*="background: white;"], :root[data-theme="dark"] [style*="background-color:#fff;"], :root[data-theme="dark"] [style$="background-color:#fff"]{ background:var(--surface) !important; color:var(--ink) !important; }' +
       // Inline color:#0f172a / #1f2937 (slate ink for cards) — flip to light text in dark mode
       ':root[data-theme="dark"] [style*="color:#0f172a"], :root[data-theme="dark"] [style*="color:#1f2937"], :root[data-theme="dark"] [style*="color:#111827"]{ color:var(--ink) !important; }' +
       // Tables with white bg + dark text
@@ -1202,7 +1202,7 @@
       // CODE_REVIEW — reset promise cache on failure (see ensureArticleVisualBundle).
       DN._articleReadingBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-reading.min.js?v=202612220008';
+        s.src = '/blog/blog-article-reading.min.js?v=202612220100';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1238,7 +1238,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._articleFooterBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-footer.min.js?v=202612220008';
+        s.src = '/blog/blog-article-footer.min.js?v=202612220100';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1268,7 +1268,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._calculatorBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-calculators.min.js?v=202612220008';
+        s.src = '/blog/blog-calculators.min.js?v=202612220100';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1407,7 +1407,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._hubBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-hub.min.js?v=202612220008';
+        s.src = '/blog/blog-hub.min.js?v=202612220100';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1439,7 +1439,7 @@
     if (!DN._supportBundleLoading) {
       DN._supportBundleLoading = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = '/blog/blog-support.min.js?v=202612220008';
+        script.src = '/blog/blog-support.min.js?v=202612220100';
         script.onload = function () {
           if (typeof DN.injectSupportUI === 'function') resolve();
           else reject(new Error('Support bundle unavailable'));

@@ -1,6 +1,6 @@
 {
   "assets": {
-    "assets/dn-below-fold.css": "b956ee0d2f72d48bf2de66cf64d317a770ca948948098a194c6df1fb19ed9bc1",
+    "assets/dn-below-fold.css": "56dda3d66a0066c6cc9ee6fa8b6b42f016f02fef744fd42319c4672c6262a8ca",
     "assets/dn-print.css": "f0c197abde8857c9474c07b7417c5344d4f799d4366a48f6eea522536f64c963",
     "assets/inline/analytics-loader.js": "0d2933b086c98b3b9a08e48d3839e5cd8301518a89acfa587daab421c93559b2",
     "assets/inline/article-ad.js": "a94e223c1c27a6200d51fef00848e94ff1d32b0571b87dec045524712831e4c2",
@@ -9,24 +9,24 @@
     "assets/inline/font-loader.js": "f1a44c32f02cf376a7a89fe5ed9d1d60bd226b562ec125173ab95c90ca93445e",
     "assets/inline/gtag-bootstrap.js": "9376670c2c284b25faddae51180506f62b7bdef3786f94592f37ffd3e96168a8",
     "assets/inline/nav-burger.js": "002a66f1ca57cf5622bd55651bb7f97899288fb61550179108f5237b59d5b481",
-    "assets/tw-mini.css": "5f73a8b170a63497c418e0d0667905139b7a330dab9333eb1c7cdaed872c3d31",
+    "assets/tw-mini.css": "a7d0fd67ae4dfc55089996f66c2acdd9ce12a8af05709473d092bd1bdc95ad2d",
     "assets/web-vitals.iife.js": "77b2dfc9e065286d780c87f72b5cad08761346ff564ddd3f79102f4d4027e9a6",
     "blog/blog-article-footer.min.js": "f48fe98e4fe855918a0624ce350aabd830cccf116d21d5f9198a905683c252b4",
-    "blog/blog-article-reading.min.js": "28356a9dfab5cf4ad837ef48bd295216b54ffe5caea1140d08419c4de571c784",
+    "blog/blog-article-reading.min.js": "8d0b12c11f4f125df1ce12995f0d92028c42d92d64ab36a3e9c1347970b646d8",
     "blog/blog-article-visuals.min.js": "f558332b7c8c6d7a8418dc72e177c1982a0dcce455c1366bf8daf3cbb238d7f2",
     "blog/blog-calculators.min.js": "8ea09fd4c3f65c67d55016f002d7a9f7e98b2eb8e5d7bfb39824a7573c280f7c",
     "blog/blog-diagrams.min.js": "461830e48075a812ccefdc5e957d7b5f05609a96698490627884dd1917705ffb",
     "blog/blog-hub.min.js": "cdfe3da11a7f68902a54e79aaa2b8da0bc960ca5ab2f80b3b8ec37359409027d",
     "blog/blog-lang.min.js": "6385dbbca7911cf95d35ad1d33232ec5a78994beb08dceddf429e005301b5e85",
     "blog/blog-search.min.js": "fd86cfb404f20224bd0aaa63b03c561224c175af8260139dcbd511eee60b7fbd",
-    "blog/blog-shared.min.js": "5609c4e864670e6585b4732b073a4d425c896818ba3844b4c362302b79de0bdc",
+    "blog/blog-shared.min.js": "193ba376ea2965ac1ade06de1699f5c02e5c39c13d412396993ce580cc645ef4",
     "blog/blog-support.min.js": "4f30ca6fb09ad2648c7b4c0b97328ee128effd62ffba8cbcdb753ed69a6c054b"
   },
   "caches": {
-    "CACHE": "cd-v300",
-    "RUNTIME": "cd-runtime-v298"
+    "CACHE": "cd-v301",
+    "RUNTIME": "cd-runtime-v299"
   },
   "hash_format": "sha256-utf8-lf",
-  "version": "202612220008",
-  "worker_sha256": "43114c18b0732fc3606ddca2b404986f25b997c20eff4376468f089167db903e"
+  "version": "202612220100",
+  "worker_sha256": "b2f36ca16821479b10c93c0eaf45de4a20498dd7ac070ef1139c09fb7a2750d7"
 }
