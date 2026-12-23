@@ -142,6 +142,8 @@ PR 流程（2026-10-21 實作）：`tools/pr_review.py --resume` 只審上次裁
 作者為住院醫師:schema 與內文不得有 worksFor/affiliation(曾誤掛中國醫藥大學,已全面移除,
 生成器已加防護 `obj.pop("affiliation")`)。全站不得出現掛號/預約/價格/診所名(醫療法 §9)。
 hasCredential 僅「醫師」執照、不放號碼。重開:使用者升主治/受聘且明確指示。
+例外(使用者 2026-12-24 明確指示):關於我頁「經歷」的現職一列寫「中國醫藥大學附設醫院皮膚科住院醫師(R3)」
+(各語言同)。只限這一列可見文字;schema 仍不放 worksFor/affiliation,文章、頁尾、其他頁面仍不提現職醫院。
 
 **D-03 push 前必過 Codex GPT-5.5 review**(2026-06)
 實績:已攔 robots 三檔不一致 ×2、TL;DR 跳脫缺失、isotretinoin「根治」措辭、redirect 檢查等。
