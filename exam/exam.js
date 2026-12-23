@@ -2227,8 +2227,7 @@
       var more = list.slice(1, 4);
       if (more.length) {
         var line = el('p', 'ex-continue-more', L('最近也讀過：', 'Also read recently: ', '최근 읽은 챕터: ', '最近読んだ章：'));
-        more.forEach(function (item, i) {
-          if (i) line.appendChild(el('span', 'ex-continue-sep', '·'));
+        more.forEach(function (item) {
           var a = el('a', null, 'Ch.' + item.n + ' ' + shortTitle(rows[item.n].title));
           a.href = EXAM_BASE + 'fitz-' + item.n;
           line.appendChild(a);

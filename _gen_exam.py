@@ -3756,7 +3756,8 @@ def hub_page(shell, data, by_chapter, by_year, by_book, card) -> str:
         f'<details class="ex-more-info"><summary>目前甄審筆試出題參考範圍（{len(REFERENCE_BOOKS)} 本）</summary>'
         f'<ol class="ex-refs">{refs}</ol></details>{NOTICE}'
         # Filled by exam.js from this device's reading places; hidden without JS or records.
-        '<section class="ex-continue" aria-labelledby="ex-continue-h" hidden></section>'
+        # exam.js writes this same heading again: here it puts its characters in the heading font.
+        '<section class="ex-continue" aria-labelledby="ex-continue-h" hidden><h2 class="ex-h2 ex-h2-sm" id="ex-continue-h">繼續閱讀</h2></section>'
         '<h2 class="ex-h2">依章節瀏覽與讀書進度</h2>'
         '<details class="ex-more-info"><summary>進度怎麼計算</summary>'
         '<p class="ex-meta">已做題數、正確率（以每題最近一次作答計算）與「課本已讀完」只存在這台裝置的瀏覽器，'
@@ -3905,7 +3906,8 @@ def hub_page_en(shell, data, by_chapter, by_year, by_book, card) -> str:
         + TR("Current reference books for the written exam", "현재 필기시험 출제 참고 범위", "筆記試験の現行の出題参考書")
         + f' ({len(REFERENCE_BOOKS)})</summary>'
         f'<ol class="ex-refs">{refs}</ol></details>{NOTICE}'
-        '<section class="ex-continue" aria-labelledby="ex-continue-h" hidden></section>'
+        '<section class="ex-continue" aria-labelledby="ex-continue-h" hidden><h2 class="ex-h2 ex-h2-sm" id="ex-continue-h">'
+        + TR("Continue reading", "이어서 읽기", "続きを読む") + '</h2></section>'
         '<h2 class="ex-h2">' + TR("Chapters and study progress", "챕터별 보기와 공부 진도", "章別の表示と学習の進み具合") + '</h2>'
         '<details class="ex-more-info"><summary>'
         + TR("How progress is counted", "진도 계산 방법", "進み具合の数え方") + '</summary><p class="ex-meta">'
@@ -4585,11 +4587,12 @@ body:not(.ex-quiz) .ex-opt input{display:none}
 .ex-refs{font-size:14px;line-height:1.9;padding-left:22px;margin:0 0 8px}
 .ex-list{font-size:14px;line-height:1.9;padding-left:22px;margin:6px 0;list-style:disc}
 .ex-list li::marker{color:var(--teal-deep)}
-.ex-info-banner{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:14px 0 22px;padding:12px 16px;border-radius:12px;background:var(--ac-soft);text-decoration:none;color:var(--ink)}
+.ex-info-banner{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 14px;margin:14px 0 22px;padding:12px 16px;border-radius:12px;background:var(--ac-soft);text-decoration:none;color:var(--ink)}
 .ex-info-banner:hover{text-decoration:underline;text-underline-offset:3px}
 .ex-info-banner-k{font-weight:700;color:var(--ac);font-size:14px}
-.ex-info-banner-t{font-size:14px;color:var(--ink-2);flex:1 1 220px}
-.ex-info-banner-go{font-weight:700;color:var(--ac)}
+.ex-info-banner-t{font-size:14px;color:var(--ink-2);grid-row:2}
+.ex-info-banner-go{font-weight:700;color:var(--ac);grid-column:2;grid-row:1/3}
+@media(min-width:640px){.ex-info-banner{grid-template-columns:auto 1fr auto}.ex-info-banner-t{grid-row:1}.ex-info-banner-go{grid-column:3;grid-row:1}}
 :root[data-theme="dark"] :is(.ex-info-banner-k,.ex-info-banner-go){color:#a9bccd}
 .ex-main[data-exam-page="info"] :is(.ex-meta,.ex-lead,.ex-list) a{color:var(--teal-deep);text-decoration:underline;text-underline-offset:2px}
 :root[data-theme="dark"] .ex-main[data-exam-page="info"] :is(.ex-meta,.ex-lead,.ex-list) a{color:#a9bccd}
@@ -4677,7 +4680,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-more{flex:none;white-space:nowrap;border:1px solid var(--ac);border-radius:9999px;padding:6px 20px;font-size:14px;font-weight:600;background:#fff;color:var(--ac);cursor:pointer}
 .ex-hub-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 32px;margin:22px 0 6px;border-top:1px solid var(--border)}
 .sl-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 6px}
-.sl-summary p{margin:0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:rgba(70,96,122,.05)}
+.sl-summary p{margin:0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--ac-soft)}
 .sl-summary b{display:block;font-size:22px;color:var(--ac)}
 .sl-summary span{font-size:12px;color:var(--ink-2)}
 .sl-notes{font-size:14px;line-height:1.8}
@@ -4724,12 +4727,12 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .sl-grp-btn:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .sl-dx tr.sl-folded{display:none}
 .sl-sort[hidden]{display:none}
-.sl-grp>th{background:rgba(70,96,122,.07);color:var(--ac);font-size:14px;font-weight:700;padding:7px 10px;text-align:left}
+.sl-grp>th{background:var(--ac-soft);color:var(--ac);font-size:14px;font-weight:700;padding:7px 10px;text-align:left}
 .sl-grp .ex-count{margin-left:8px;font-weight:600}
 .sl-card-btn{display:block;margin:6px 0 0;font:inherit;font-size:12px;font-weight:600;line-height:1.4;padding:3px 12px;border:1px solid var(--ac);border-radius:9999px;background:#fff;color:var(--ac);cursor:pointer}
 .sl-card-btn[aria-expanded="true"]{background:var(--ac-fill);color:var(--on-ac)}
 .sl-card-btn[hidden]{display:none}
-.sl-card-row>td{background:rgba(70,96,122,.05);padding:12px 14px}
+.sl-card-row>td{background:var(--ac-soft);padding:12px 14px}
 .sl-card-h{margin:0 0 4px;font-weight:700;font-size:14px}
 .sl-card-h span{font-weight:600;color:var(--ink-2);margin-left:4px}
 .sl-card-f{display:grid;grid-template-columns:7.5em 1fr;gap:2px 12px;border-top:1px solid var(--line);padding:6px 0}
@@ -4752,7 +4755,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .sl-quiz-start,.sl-quiz-reveal{background:var(--ac-fill);color:var(--on-ac)}
 .sl-quiz-bar button[hidden]{display:none}
 .sl-quiz-status{margin:6px 0;font-size:14px;color:var(--ink-2)}
-.sl-quiz-q{border:1px solid var(--line);border-radius:12px;padding:8px 14px 12px;background:rgba(70,96,122,.05)}
+.sl-quiz-q{border:1px solid var(--line);border-radius:12px;padding:8px 14px 12px;background:var(--ac-soft)}
 .sl-quiz-ans{border-top:2px solid var(--ac);margin-top:6px;padding-top:8px}
 .sl-quiz-ans:focus{outline:none}
 .sl-quiz-name{font-size:18px}
@@ -4764,7 +4767,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .sl-pat-nav .ex-count{margin-left:2px}
 .sl-pat-sec h3.sl-pat-h3{font-family:inherit;font-size:18px;margin:30px 0 6px;scroll-margin-top:80px}
 .sl-pat-h3 .ex-count{margin-left:8px}
-.sl-pat-def{margin:0 0 8px;padding:6px 12px;border-radius:8px;background:rgba(70,96,122,.07);font-size:14px}
+.sl-pat-def{margin:0 0 8px;padding:6px 12px;border-radius:8px;background:var(--ac-soft);font-size:14px}
 .sl-pat,.sl-cmp{font-size:14px}
 .sl-pat th,.sl-pat td,.sl-cmp th,.sl-cmp td{vertical-align:top;text-align:left}
 .sl-pat th[scope="row"]{width:13em}
@@ -4830,18 +4833,17 @@ body.ex-quiz .ex-q.ex-hide{display:none}
 :root[data-theme="dark"] .ex-resume .ex-resume-close{color:#1a1816}
 .ex-resume.ex-resume-up{bottom:72px}
 @media (max-width:767px){body.dn-has-sticky-cta .ex-resume.ex-resume-up{bottom:124px}}
-.ex-continue{border:1px solid var(--line);border-radius:14px;padding:2px 18px 14px;margin:16px 0 0;background:rgba(70,96,122,.05)}
+.ex-continue{border:1px solid var(--line);border-radius:14px;padding:2px 18px 14px;margin:16px 0 0;background:var(--ac-soft)}
 .ex-continue[hidden]{display:none}
 .ex-continue .ex-h2{margin:12px 0 8px}
 .ex-continue-main{margin:0;font-size:16px;line-height:1.6;font-weight:700;overflow-wrap:anywhere}
 .ex-continue-sub{margin:2px 0 0;font-size:14px;line-height:1.7;color:var(--muted)}
 .ex-continue-go{margin:10px 0 0}
 .ex-continue-more{margin:10px 0 0;font-size:14px;line-height:1.8;color:var(--ink-2)}
-.ex-continue-more a{color:var(--teal-deep);text-underline-offset:2px;overflow-wrap:anywhere}
-.ex-continue-sep{margin:0 6px;opacity:.5}
+.ex-continue-more a{display:block;padding:4px 0;color:var(--teal-deep);text-underline-offset:2px;overflow-wrap:anywhere}
 :root[data-theme="dark"] .ex-continue{background:rgba(169,188,205,.07)}
 :root[data-theme="dark"] .ex-continue-more a{color:#a9bccd}
-.ex-reading{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:0 0 10px;padding:6px 12px;border-radius:10px;background:rgba(70,96,122,.07);font-size:14px;line-height:1.7}
+.ex-reading{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:0 0 10px;padding:6px 12px;border-radius:10px;background:var(--ac-soft);font-size:14px;line-height:1.7}
 .ex-reading[hidden]{display:none}
 .ex-reading-reset{border:0;background:transparent;color:var(--teal-deep);font:inherit;font-size:12px;cursor:pointer;padding:2px 4px;text-decoration:underline;text-underline-offset:2px}
 :root[data-theme="dark"] .ex-reading{background:rgba(169,188,205,.09)}

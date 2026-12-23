@@ -57,7 +57,8 @@ module.exports = async function checkDarkPalette(browser) {
       });
       const page = await context.newPage();
       await page.goto(ORIGIN + pathname);
-      await page.waitForFunction(() => document.getElementById('dn-dark-style'));
+      // Measure the finished page: laying it out in steps once changed inline colours on the way.
+      await page.waitForFunction(() => document.getElementById('dn-dark-style') && !document.documentElement.classList.contains('dn-lazy'));
       assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark', pathname);
       const [parsed, written] = await page.evaluate(() => {
         const el = document.getElementById('dn-dark-style'), count = rules => [...rules].reduce((n, r) => n + 1 + (r.cssRules ? count(r.cssRules) : 0), 0);

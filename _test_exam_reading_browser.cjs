@@ -46,7 +46,7 @@ module.exports = async function checkExamReading(browser) {
     assert.ok(!fs.readFileSync('exam/fitz-' + PLAIN_CH + '.html', 'utf8').includes('data-w='), 'no weights without notes');
     assert.ok(!fs.readFileSync('exam/fitz-' + PLAIN_CH + '.html', 'utf8').includes('id="ex-reading"'), 'no status line without notes');
   }
-  assert.match(hubSource, /<section class="ex-continue" aria-labelledby="ex-continue-h" hidden><\/section>/);
+  assert.match(hubSource, /<section class="ex-continue" aria-labelledby="ex-continue-h" hidden><h2 [^>]*>繼續閱讀<\/h2><\/section>/);
   // the card sits between the disease search box and the progress table's heading
   const cardAt = hubSource.indexOf('<section class="ex-continue"');
   assert.ok(hubSource.indexOf('data-exam-search') < cardAt && cardAt < hubSource.indexOf('依章節瀏覽與讀書進度'), 'card sits after the search box and before 依章節瀏覽');
@@ -189,7 +189,8 @@ module.exports = async function checkExamReading(browser) {
       assert.deepEqual(more.map(m => m.href), ['/exam/fitz-' + c1, '/exam/fitz-' + c3, '/exam/fitz-' + c4], 'up to 3 more, newest first');
       assert.ok(more.every(m => /^Ch\.\d+ /.test(m.text) && m.text.length <= 40));
       assert.ok((await text(page, '.ex-continue-more')).startsWith('最近也讀過：'));
-      assert.equal(await page.locator('.ex-continue-sep').count(), 2);
+      // One link per line, so no separator can start a line on a phone.
+      assert.ok(await page.locator('.ex-continue-more a').evaluateAll(links => links.every((a, i) => !i || a.getBoundingClientRect().top >= links[i - 1].getBoundingClientRect().bottom)));
       assert.equal(await page.locator('.ex-continue [href*="#"]').count(), 0);
       await page.close();
 

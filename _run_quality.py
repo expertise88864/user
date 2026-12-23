@@ -44,6 +44,8 @@ REGEN_STEPS: list[list[str]] = [
     # early when it sees #dn-related-static. ~174 internal links added,
     # all crawlable by Googlebot without JS.
     [PY, "_inject_related.py"],
+    # Wide article tables scroll in their own frame; before the mirrors copy the source.
+    [PY, "_normalize_table_scroll.py"],
     # Freeze source-generated heading identities before copying the source to
     # EN. Mirrors derive their own legacy fragments from explicit provenance.
     [PY, "_normalize_reading_shell.py"],
@@ -291,6 +293,7 @@ CHECK_STEPS: list[list[str]] = [
     [PY, "_gen_hans_pages.py", "--check"],
     [PY, "_gen_ko_pages.py", "--check"],
     [PY, "_inject_heading_font.py", "--check"],
+    [PY, "_normalize_table_scroll.py", "--check"],
     [PY, "-m", "unittest", "_test_ko_site"],
     # Every PubMed link opens the article its citation names (offline table).
     [PY, "-m", "unittest", "_test_pubmed_refs"],

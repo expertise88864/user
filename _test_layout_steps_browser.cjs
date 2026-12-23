@@ -34,7 +34,9 @@ module.exports = async function checkLayoutSteps(browser) {
   const settled = page => page.waitForFunction(() => !document.documentElement.classList.contains('dn-lazy'), null, { timeout: 30000 });
   const shape = page => page.evaluate(async selector => {
     await new Promise(done => setTimeout(done, 2500));  // idle enhancements of either page
-    return { skipped: [...document.querySelectorAll(selector)].filter(el => el.style.contentVisibility).length,
+    return { skipped: [...document.querySelectorAll(selector)].filter(el => getComputedStyle(el).contentVisibility !== 'visible').length,
+      // The dark theme matches inline colours by their text, so the steps must not rewrite style="...".
+      styles: [...document.querySelectorAll(selector)].map(el => el.getAttribute('style')),
       tops: [...document.querySelectorAll(selector)].map(el => Math.round(el.getBoundingClientRect().top + scrollY)) };
   }, blocks);
   const top = (page, id) => page.evaluate(async id => {
@@ -56,6 +58,7 @@ module.exports = async function checkLayoutSteps(browser) {
       assert.equal(await stepped.page.evaluate(() => window.startedLazy), false, label + ' reload is laid out at once');
       const whole = await shape(stepped.page);
       assert.equal(steps.skipped, 0, label);
+      assert.deepEqual(steps.styles, whole.styles, label + ': inline styles are untouched');
       assert.deepEqual(steps.tops, whole.tops, label + ': every block ends where a page laid out at once has it');
     } finally { await stepped.context.close(); }
 
