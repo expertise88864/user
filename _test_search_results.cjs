@@ -244,3 +244,16 @@ test('pages that only list articles come after the pages that answer the query',
   for (let i = 0; i < 6; i += 1) await tick();
   assert.equal(JSON.stringify(x.S.matches.map(m => m.url)), JSON.stringify(['/blog/some-guide', '/blog']));
 });
+
+test('a Simplified or spaced-out query finds the Traditional article', async () => {
+  const index = [['psoriasis-overview', '乾癬完整介紹'], ['urticaria-overview', '蕁麻疹完整介紹'], ['hairloss-myths', '落髮 7 大迷思'], ['acne-overview', '痘痘完整介紹']]
+    .map(([slug, title]) => ({ slug, title, url: '/blog/' + slug, search: title.toLowerCase(), meta: '' }));
+  for (const [query, slug] of [['银屑病怎么办', 'psoriasis-overview'], ['干癣', 'psoriasis-overview'], ['荨麻疹', 'urticaria-overview'], ['掉头发', 'hairloss-myths'], ['青 春 痘', 'acne-overview']]) {
+    const x = setup({ index });
+    x.run(query); await tick(); await tick();
+    assert.match(x.S.results.innerHTML, new RegExp('^<div class="dn-sg">[^]*?href="/blog/' + slug + '"'), query);
+  }
+  // Japanese shares many Simplified forms: its queries are not converted.
+  const ja = setup({ lang: 'ja', index, pagefind: { search: async q => { ja.asked = ja.asked || q; return { results: [] }; } } });
+  ja.run('学会'); await tick(); assert.equal(ja.asked, '学会');
+});
