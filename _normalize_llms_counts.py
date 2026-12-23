@@ -7,12 +7,14 @@ lists worth keeping). The only parts that drift are three counts:
   - "<zh> published articles + <en> EN mirrors"
   - "all <N> published articles concatenated"   (entries actually in llms-full)
   - "(~<KB> KB)"                                 (llms-full.txt size)
-This normalizer rewrites just those numbers from the on-disk truth, leaving
-all curated prose untouched. Idempotent. Runs AFTER _gen_llms_full.py so the
+This normalizer rewrites just those numbers from the on-disk truth, and the list
+between the "all-articles" markers from each article's own JSON-LD, leaving all
+curated prose untouched. Idempotent. Runs AFTER _gen_llms_full.py so the
 corpus size + entry count are current.
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -51,6 +53,30 @@ def newest_date() -> str:
     return newest
 
 
+LIST_RE = re.compile(r"(<!-- all-articles:start -->\n).*?(<!-- all-articles:end -->)", re.S)
+LD_RE = re.compile(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', re.S)
+
+
+def article_list() -> str:
+    """One line per article that search engines may index, newest first: its own headline, address, date and description."""
+    rows = []
+    for p in ROOT.glob("blog/*.html"):
+        html = p.read_text(encoding="utf-8")
+        if re.search(r'<meta name="robots" content="[^"]*noindex', html):
+            continue
+        for page in map(json.loads, LD_RE.findall(html)):
+            if page.get("@type") not in {"MedicalWebPage", "MedicalScholarlyArticle"} or "dateModified" not in page:
+                continue
+            text = {k: re.sub(r"\s+", " ", v).strip() for k, v in
+                    (("headline", page.get("headline") or page["name"]), ("description", page["description"]))}
+            title = text["headline"].replace("[", "(").replace("]", ")")
+            rows.append((page["dateModified"], p.stem,
+                         f"- [{title}]({page['mainEntityOfPage']}) — {text['description']} "
+                         f"(updated {page['dateModified']})\n"))
+            break
+    return "".join(line for _, _, line in sorted(rows, key=lambda row: (row[0], row[1]), reverse=True))
+
+
 def main() -> int:
     llms = ROOT / "llms.txt"
     full = ROOT / "llms-full.txt"
@@ -83,6 +109,11 @@ def main() -> int:
         s = re.sub(r"~\d+ KB", f"~{kb} KB", s)
     if newest:
         s = re.sub(r"Last updated: \d{4}-\d{2}-\d{2}", f"Last updated: {newest}", s)
+
+    listed, n = LIST_RE.subn(lambda m: m.group(1) + article_list() + m.group(2), s)
+    if n != 1:
+        raise SystemExit("llms.txt must have exactly one all-articles block")
+    s = listed
 
     # CODE_REVIEW TD-53 — no forced newline on write. This repo runs
     # core.autocrlf=true with no .gitattributes, so every other worktree file is
