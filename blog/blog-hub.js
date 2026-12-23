@@ -241,7 +241,13 @@
         '#dn-search-input{ flex:1; min-width:200px; min-height:48px; padding:10px 14px 10px 42px; font-size:16px; color:var(--ink); border:1px solid var(--border); border-radius:12px; background:var(--surface,#fff) url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2346607a%27 stroke-width=%272.2%27 stroke-linecap=%27round%27><circle cx=%2711%27 cy=%2711%27 r=%277%27/><line x1=%2721%27 y1=%2721%27 x2=%2716.5%27 y2=%2716.5%27/></svg>") no-repeat 14px center; background-size:18px; }' +
         '#dn-search-input::placeholder{ color:var(--muted); opacity:1; }' +
         '#dn-search-input:focus{ border-color:var(--ac); outline:2px solid var(--ac); outline-offset:1px; }' +
-        '#dn-search-status{ font-size:12px; color:var(--muted); white-space:nowrap; }' +
+        '#dn-search-status{ font-size:14px; color:var(--muted); }' +
+        '.dn-hub-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:16px; }' +
+        '.dn-hub-on .dn-hub-head{ min-height:44px; margin-top:20px; }' +
+        '.dn-hub-on #dn-search-status{ font-size:18px; font-weight:700; color:var(--ink); }' +
+        '.dn-hub-clear{ flex:none; min-height:44px; padding:0 4px; border:0; background:none; color:var(--ac); font-size:14px; font-weight:600; cursor:pointer; }' +
+        '#dn-hub-results>.article-list{ margin-top:4px; }' +
+        '.dn-hub-clear[hidden],#dn-hub-list[hidden]{ display:none; }' +
         '.dn-tag-chips-row{ display:flex; flex-wrap:wrap; gap:8px; }' +
         '.dn-tag-chip{ min-height:32px; padding:4px 12px; border-radius:9999px; font-size:14px; line-height:1.4; color:var(--ink-2); background:none; border:1px solid var(--border); cursor:pointer; }' +
         '.dn-tag-chip:hover{ color:var(--ac); border-color:var(--ac); }' +
@@ -267,12 +273,22 @@
       '<div class="dn-hub-title"><span data-zh="快速查找皮膚科主題" data-en="Quick find by topic">快速查找皮膚科主題</span></div>' +
       '<div class="dn-search-row">' +
         '<input id="dn-search-input" type="search" maxlength="120" placeholder="搜尋症狀、疾病或藥名..." aria-label="搜尋文章" aria-describedby="dn-search-status" />' +
-        '<div id="dn-search-status" role="status" aria-live="polite"></div>' +
       '</div>' +
       '<p id="dn-search-help" hidden><a href="' + (document.documentElement.lang.startsWith('en') ? '/en' : '') + '/blog/topics" data-zh="試試較短的詞，或依主題找文章 →" data-en="Try fewer words, or browse by topic →">試試較短的詞，或依主題找文章 →</a></p>' +
-      '<div class="dn-tag-chips-group" id="dn-tag-chips"></div>';
+      '<div class="dn-tag-chips-group" id="dn-tag-chips"></div>' +
+      // The chosen articles open here, next to the chip or the search box that was used.
+      '<div id="dn-hub-results"><div class="dn-hub-head"><div id="dn-search-status" role="status" aria-live="polite" tabindex="-1"></div>' +
+        '<button type="button" class="dn-hub-clear" data-zh="清除篩選" data-en="Clear filter" hidden>清除篩選</button></div></div>';
 
     var tagsDiv = document.getElementById('dn-tag-chips');
+    var results = document.getElementById('dn-hub-results');
+    var clearBtn = hub.querySelector('.dn-hub-clear');
+    if (document.documentElement.lang.startsWith('en')) clearBtn.textContent = 'Clear filter';
+    clearBtn.addEventListener('click', function () {
+      reset();
+      tagsDiv.querySelector('.dn-tag-all').focus({ preventScroll: true });
+      showHub(hub);
+    });
 
     var categories = DN.TAG_CATEGORIES;
     if (categories && categories.length) {
@@ -301,6 +317,7 @@
         btn.appendChild(count);
         btn.addEventListener('click', function () {
           applyFilter(tag);
+          reveal();
           try { if (typeof gtag === 'function') gtag('event', 'tag_chip_click', { tag: tag, page_path: location.pathname }); } catch (e) {}
         });
         return btn;
@@ -337,7 +354,7 @@
               // visible cards (initial 5-curation only applies on first paint).
               showingAll = true;
               applyFilter('__all__');
-              if (showMoreBtn) showMoreBtn.style.display = 'none';
+              reveal();
             });
             rowWrap.appendChild(allBtn);
           }
@@ -376,7 +393,7 @@
         // visible cards (initial 5-curation only applies on first paint).
         showingAll = true;
         applyFilter('__all__');
-        if (showMoreBtn) showMoreBtn.style.display = 'none';
+        reveal();
       });
       tagsDiv.appendChild(allBtn);
 
@@ -388,12 +405,11 @@
         btn.textContent = tag;
         btn.setAttribute('data-zh', tag);
         btn.setAttribute('data-en', (DN.TAG_EN && DN.TAG_EN[tag]) || tag);
-        btn.addEventListener('click', function () { applyFilter(tag); });
+        btn.addEventListener('click', function () { applyFilter(tag); reveal(); });
         tagsDiv.appendChild(btn);
       });
     }
 
-    var initialLimit = parseInt(hub.dataset.showCount || '6', 10);
     var showingAll = (mode === 'full');
     var showMoreBtn = null;
     // A pinned card (data-dn-pinned, e.g. the board-exam entry) sits outside the
@@ -421,18 +437,71 @@
       link.after(next);
     }
 
-    function attachRemainingHomeCards() {
-      var rest = mode === 'homepage' && document.getElementById('dn-home-card-rest');
-      if (!rest) return;
-      // Move the original authored nodes once: keep SVGs, metadata and links.
-      // The initial homepage never materializes the hidden full catalog.
-      var list = document.getElementById('dn-article-list');
-      if (!list || rest.parentNode !== list) return;
-      list.insertBefore(rest.content, rest);
-      rest.remove();
-      coverHeadings(list);
-      allCards = Array.prototype.slice.call(document.querySelectorAll(HUB_CARD_SELECTOR));
-      try { DN.markNewArticles(); } catch (e) { /* ignore */ }
+    // The list that filters and searches change. The homepage keeps its latest articles where
+    // they are and gets a second list, made on first use from copies of those cards plus the
+    // remaining authored ones. The article index moves its only list here and back.
+    var pageList = document.getElementById('dn-article-list') || document.querySelector('.article-list');
+    var pageSpot = document.createComment('article list');
+    var hubList = null;
+    function openResults(searching) {
+      if (!pageList) return;
+      if (!hubList) {
+        hubList = pageList;
+        var rest = mode === 'homepage' && document.getElementById('dn-home-card-rest');
+        if (rest) {
+          hubList = pageList.cloneNode(false);
+          hubList.id = 'dn-hub-list';
+          pageList.querySelectorAll(HUB_CARD_SELECTOR).forEach(function (card) { hubList.appendChild(card.cloneNode(true)); });
+          hubList.appendChild(document.importNode(rest.content, true));
+          results.appendChild(hubList);
+          coverHeadings(hubList);
+          allCards = Array.prototype.slice.call(hubList.querySelectorAll(HUB_CARD_SELECTOR));
+          try { DN.markNewArticles(); } catch (e) { /* ignore */ }
+        }
+      }
+      if (hubList === pageList && !pageSpot.parentNode) {
+        pageList.before(pageSpot);
+        results.appendChild(pageList);
+      }
+      hubList.hidden = false;
+      // Search results follow the search box, a topic's articles follow the topics.
+      var spot = searching ? tagsDiv : (showMoreBtn || null);
+      if (results.nextSibling !== spot) hub.insertBefore(results, spot);
+      hub.classList.add('dn-hub-on');
+      clearBtn.hidden = false;
+      if (showMoreBtn) showMoreBtn.style.display = 'none';
+    }
+    function closeResults() {
+      if (hubList === pageList && pageSpot.parentNode) pageSpot.replaceWith(pageList);
+      else if (hubList) hubList.hidden = true;
+      if (results.nextSibling !== showMoreBtn) hub.insertBefore(results, showMoreBtn);
+      hub.classList.remove('dn-hub-on');
+      clearBtn.hidden = true;
+      if (showMoreBtn) showMoreBtn.style.display = '';
+    }
+    function reset() {
+      showingAll = mode === 'full';
+      applyFilter('__all__');
+    }
+
+    function showHub(el, at) {
+      var top = el.getBoundingClientRect().top + window.pageYOffset - (at || 72);  // 72: below the sticky header
+      window.scrollTo({ top: top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+    // After a topic is chosen its articles must be on screen, right under the topics.
+    function reveal() {
+      var fold = tagsDiv.querySelector('.dn-tag-more');
+      var head = results.firstChild;
+      if (fold && fold.open && !window.matchMedia('(min-width: 768px)').matches) {
+        var inside = fold.contains(document.activeElement);
+        fold.open = false;
+        if (inside) document.getElementById('dn-search-status').focus({ preventScroll: true });
+      }
+      var top = head.getBoundingClientRect().top;
+      if (top >= 72 && top <= window.innerHeight * .6) return;
+      // The topics stay in view above the articles when both fit.
+      if (top - hub.getBoundingClientRect().top + 72 <= window.innerHeight * .75) showHub(hub);
+      else showHub(head, window.innerHeight * .4);
     }
 
     function setActive(tag) {
@@ -448,10 +517,9 @@
       status.textContent = document.documentElement.lang.startsWith('en') ? en : zh;
     }
 
-    function showBySlugs(slugs, includeRemaining) {
+    function showBySlugs(slugs) {
       var focused = document.activeElement;
       var focusedCard = focused && focused.closest && focused.closest('.article-list-item');
-      if (includeRemaining !== false) attachRemainingHomeCards();
       // Keep visual, keyboard and screen-reader order identical. Restore the
       // original catalog order when a topic filter replaces a ranked search.
       var order = slugs || [];
@@ -464,10 +532,7 @@
             return slugs && index !== -1 ? index : order.length + allCards.indexOf(card);
           }
           return rank(a) - rank(b);
-        }).forEach(function (card) {
-          var rest = document.getElementById('dn-home-card-rest');
-          parent.insertBefore(card, rest && rest.parentNode === parent ? rest : null);
-        });
+        }).forEach(function (card) { parent.appendChild(card); });
       });
       var shown = 0;
       for (var i = 0; i < allCards.length; i++) {
@@ -504,26 +569,11 @@
 
       if (tag === '__all__') {
         if (mode === 'homepage' && !showingAll) {
-          showBySlugs(null, false);
-          // Initial homepage paint only: show first N curated cards in
-          // DOM order. EXPLICIT 全部主題 click sets showingAll=true (see
-          // chip-click handler) → falls through to the else branch.
-          // SKIP unpublished slugs from counting toward the limit so the
-          // visible card count stays at N even when an article is hidden.
-          var unpub = (DN.unpublishedSlugs && DN.unpublishedSlugs()) || [];
-          var shown = 0;
-          for (var i = 0; i < allCards.length; i++) {
-            var href = allCards[i].getAttribute('href') || '';
-            var mSlug = href.match(/\/blog\/([a-z0-9-]+)/);
-            var cardSlug = mSlug ? mSlug[1] : '';
-            var isUnpub = cardSlug && unpub.indexOf(cardSlug) !== -1;
-            var visible = !isUnpub && shown < initialLimit;
-            if (!isUnpub) allCards[i].style.display = visible ? 'flex' : 'none';
-            if (visible) shown++;
-          }
-          setStatus(shown + ' 篇精選文章', shown + ' featured article' + (shown === 1 ? '' : 's'));
-          if (showMoreBtn) showMoreBtn.style.display = '';
+          // Nothing chosen: the page's own latest articles are left as they are.
+          closeResults();
+          setStatus('', '');
         } else {
+          if (mode === 'homepage') openResults(); else closeResults();
           showBySlugs(null);
           // Count visible cards (skipping unpublished, which CSS hides)
           var unpubAll = (DN.unpublishedSlugs && DN.unpublishedSlugs()) || [];
@@ -535,22 +585,19 @@
             if (sA && unpubAll.indexOf(sA) === -1) totalShown++;
           }
           setStatus(totalShown + ' 篇文章', totalShown + ' article' + (totalShown === 1 ? '' : 's'));
-          if (showMoreBtn) showMoreBtn.style.display = 'none';
         }
       } else if (tag !== '__search__') {
-        var ss = newestFirst(DN.TAG_GROUPS[tag] || []);
-        var n = showBySlugs(ss);
+        openResults();
+        showBySlugs(newestFirst(DN.TAG_GROUPS[tag] || []));
         var tagEn = DN.TAG_EN && DN.TAG_EN[tag];
         setStatus(tag + ' 相關文章', tagEn ? 'Articles about ' + tagEn : 'Related articles');
-        if (showMoreBtn) showMoreBtn.style.display = 'none';
-        showingAll = true;
       }
     }
 
     function search(query) {
       var q = DN.normalizeSearchText(query).slice(0, 120);
       clearTimeout(searchTimer);
-      if (!q) { applyFilter('__all__'); return; }
+      if (!q) { reset(); return; }
       setActive('__search__');
       function again() {
         if (DN.normalizeSearchText(searchInput.value).slice(0, 120) === q) search(searchInput.value);
@@ -568,10 +615,10 @@
         }).map(function (a) { return a.slug; }).sort(function (a, b) { return scores[b] - scores[a]; });
         matched = named.concat(matched.filter(function (slug) { return named.indexOf(slug) < 0; }));
       } else if (DN.loadSearch) DN.loadSearch().then(again, function () {});
+      openResults(true);
       var shown = showBySlugs(matched);
       setStatus('找到 ' + shown + ' 篇文章', shown + ' result' + (shown === 1 ? '' : 's'));
       document.getElementById('dn-search-help').hidden = shown > 0;
-      if (showMoreBtn) showMoreBtn.style.display = 'none';
       // Record one settled query, without sending free-form health information.
       searchTimer = setTimeout(function () {
         if (q === lastTrackedQuery || typeof gtag !== 'function') return;

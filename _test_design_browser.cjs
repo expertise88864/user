@@ -65,7 +65,7 @@ module.exports = async function checkDesign(browser) {
     // A topic chip adds the other article titles: the heading font must follow.
     ...['', '/en', '/zh-hans', '/ko', '/ja'].map(prefix => () => visit(prefix + '/', 1280, 'light', async page => {
       await page.locator('#dn-hub .dn-tag-card .dn-tag-chip').first().click();
-      await page.waitForFunction(() => document.querySelectorAll('link[data-dn-serif]').length === 1 && !document.getElementById('dn-home-card-rest'));
+      await page.waitForFunction(() => document.querySelectorAll('link[data-dn-serif]').length === 1 && document.getElementById('dn-hub-list'));
       assert.deepEqual(await uncovered(page), [], prefix + '/ after a topic filter');
     })),
     () => visit(ARTICLE, 390, 'light', async page => {

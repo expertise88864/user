@@ -9,15 +9,14 @@ function previewHeaders(url, origin, secret) {
 }
 async function checkHubStatus(page) {
   const status = page.locator('#dn-search-status');
-  await status.waitFor();
-  await page.waitForFunction(() => document.getElementById('dn-search-status')?.getAttribute('data-en'));
+  await page.locator('#dn-tag-chips .dn-tag-all').waitFor();  // the status line is empty until something is chosen
   const english = await page.locator('html').getAttribute('lang').then(lang => lang.startsWith('en'));
   async function assertStatus(pattern) {
     const text = await status.textContent();
     assert.match(text, pattern);
     assert.equal(text, await status.getAttribute(english ? 'data-en' : 'data-zh'));
   }
-  await assertStatus(english ? /^\d+ featured articles?$/ : /^\d+ 篇精選文章$/);
+  await assertStatus(/^$/);
   const cards = page.locator('#dn-article-list > .article-list-item');
   const total = await page.evaluate(() => document.querySelectorAll('#dn-article-list > .article-list-item').length +
     (document.getElementById('dn-home-card-rest')?.content.querySelectorAll('.article-list-item').length || 0));
@@ -32,38 +31,43 @@ async function checkHubStatus(page) {
   // Search first: revealing the full catalog beforehand would mask lazy-load failures.
   await input.fill('杜避炎 打多久');
   await assertStatus(english ? /^\d+ results?$/ : /^找到 \d+ 篇文章$/);
-  assert.ok(await page.locator('#dn-article-list > a[href$="/dupilumab-long-term-maintenance"]').isVisible());
+  // Results open under the search box; the page's own latest articles above stay as they are.
+  const found = page.locator('#dn-hub-list > .article-list-item:visible');
+  assert.ok(await page.locator('#dn-hub-list > a[href$="/dupilumab-long-term-maintenance"]').isVisible());
+  assert.equal(await page.locator('#dn-article-list > .article-list-item:visible').count(), initialOrder.length);
   await input.fill('');
-  await assertStatus(english ? /^\d+ featured articles?$/ : /^\d+ 篇精選文章$/);
+  await assertStatus(/^$/);
+  assert.equal(await found.count(), 0, 'Clearing the search closes its results');
   assert.deepEqual(await page.locator('#dn-article-list > .article-list-item:visible').evaluateAll(
     nodes => nodes.map(node => node.getAttribute('href'))), initialOrder,
-    'Clearing the first search must restore the initial date order');
+    'A search must not change the latest articles');
   await page.locator('.dn-tag-all').click();
   await assertStatus(english ? /^\d+ articles?$/ : /^\d+ 篇文章$/);
-  assert.equal(await page.locator('#dn-article-list > .article-list-item:visible').count(), total,
+  assert.equal(await found.count(), total,
     'All topics must reveal the complete catalog despite the initial CSS limit');
   // Phones show the articles first and fold the topic list; readers open it to pick one.
   const fold = page.locator('#dn-hub details.dn-tag-more');
   const phone = page.viewportSize().width < 768;
   assert.equal(await fold.evaluate(el => el.open), !phone, 'The topic list must start folded on phones only');
-  if (phone) await fold.locator('summary').click();
   const topics = page.locator('.dn-tag-chip:not(.dn-tag-all)');
   for (const topic of await topics.all()) {
     const label = await topic.getAttribute(english ? 'data-en' : 'data-zh');
     assert.ok(label, 'Every topic must have a localized label');
     if (english) assert.doesNotMatch(label, /[\u3400-\u9fff]/, 'English topic label must be translated');
+    // Choosing a topic folds the list on phones, so its articles follow at once.
+    if (phone && !await topic.isVisible()) await fold.locator('summary').click();
     await topic.click();
     assert.equal(await status.textContent(), english ? 'Articles about ' + label : label + ' 相關文章');
   }
   await input.fill('杜避炎 打多久');
   await assertStatus(english ? /^\d+ results?$/ : /^找到 \d+ 篇文章$/);
-  assert.ok(await page.locator('#dn-article-list > a[href$="/dupilumab-long-term-maintenance"]').isVisible(),
+  assert.ok(await page.locator('#dn-hub-list > a[href$="/dupilumab-long-term-maintenance"]').isVisible(),
     'Search must reveal matching articles outside the initial latest-card limit');
   await input.fill('zzzznomatchingarticlezzzz');
   await assertStatus(english ? /^0 results$/ : /^找到 0 篇文章$/);
   await input.fill('');
-  await assertStatus(english ? /^\d+ articles?$/ : /^\d+ 篇文章$/);
-  assert.equal(await page.locator('#dn-article-list > .article-list-item:visible').count(), total);
+  await assertStatus(/^$/);
+  assert.equal(await found.count(), 0);
 }
 async function checkStaticHome(browser, base, secret, width) {
   const context = await browser.newContext({viewport:{width,height:900},javaScriptEnabled:false});
