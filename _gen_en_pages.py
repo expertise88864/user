@@ -920,9 +920,11 @@ def hreflang_cluster(zh_canonical_path: str, en_canonical_path: str | None, *,
 # Korean (D-28) and Japanese (D-30) are, like zh-Hans (D-26(2)).
 LANG_PREF_SCRIPT = (
     # html.dn-lazy: a plain visit lays the page out in steps (DN.layoutInSteps, blog-shared.js).
-    # Not with a #fragment, a reload or going back: those need every position at once.
+    # Not with a #fragment or a link to a passage (#:~:text=, which location.hash hides), a reload
+    # or going back: those need every position at once. Only in Chromium (activationStart), the one
+    # engine tested: it names the passage link in n.name and holds the place while heights change.
     "<script id=\"dn-lang-pref\">(function(){try{var n=performance.getEntriesByType('navigation')[0];"
-    "if(n&&n.type==='navigate'&&!location.hash)document.documentElement.classList.add('dn-lazy')}catch(e){}"
+    "if(n&&n.activationStart>=0&&n.type==='navigate'&&!location.hash&&!/:~:/.test(n.name))document.documentElement.classList.add('dn-lazy')}catch(e){}"
     "try{var c=localStorage.getItem('dn_lang_choice'),"
     "d=document.documentElement.lang,h=d==='zh-Hans'?'hans':/^zh/i.test(d)?'zh':/^(ko|ja)$/.test(d)?d:'';"
     "if(!/^(zh|hans|ko|ja)$/.test(c)||!h||c===h)return;var r=document.referrer;"

@@ -337,7 +337,31 @@ async function checkFullTextSearch(contexts, base, secret) {
   } finally { await context.close(); }
 }
 
-module.exports = { previewHeaders, checkHubStatus, authenticatePreview, checkStaticHome, checkDeployedFiles,
+// The served article has lost its unused data-zh/data-en (_slim_pages.py). /admin/edit exports the page
+// it loads, so it must get the untouched copy, not the admin shell or the slim article.
+async function checkEditorSource(contexts, base, secret, slug = 'psoriasis-overview') {
+  const context = await contexts.newContext();
+  try {
+    await authenticatePreview(context, base, secret);
+    const get = async path => {
+      const response = await context.request.get(new URL(path, base).href);
+      return { status: response.status(), html: await response.text() };
+    };
+    const article = await get('/blog/' + slug);
+    assert.equal(article.status, 200);
+    assert.match(article.html, /<html[^>]* data-dn-slim/, 'The served article must be the slim one');
+    const source = await get('/admin/source/' + slug + '.html?_cb=1');
+    if (source.status === 401) return 'behind Basic Auth';  // middleware.js; the editor's own page passed it
+    assert.equal(source.status, 200, 'The editor source must be served');
+    assert.doesNotMatch(source.html, /<html[^>]* data-dn-slim/, 'The editor source must be the untouched page');
+    const count = html => (html.match(/ data-en="/g) || []).length;
+    assert.ok(source.html.includes('id="proseZh"') && count(source.html) > count(article.html) + 100,
+      'The editor source must keep the English text');
+    return count(source.html) + ' data-en attributes kept';
+  } finally { await context.close(); }
+}
+
+module.exports = { checkEditorSource, previewHeaders, checkHubStatus, authenticatePreview, checkStaticHome, checkDeployedFiles,
   vercelDeployment, readCensus, compareCensus, expectedCensus, cdnSample, checkFullTextSearch };
 
 if (require.main === module) (async () => {
@@ -376,6 +400,7 @@ if (require.main === module) (async () => {
     } finally { await filesContext.close(); }
     await checkFullTextSearch(contexts, base, secret);
     console.log('Full-text search (Pagefind) runs under the deployed CSP: ' + FULL_TEXT_QUERIES.length + ' queries');
+    console.log('Editor source: ' + await checkEditorSource(contexts, base, secret));
     for (const width of [390, 800, 1440]) {
       // Every width starts from fresh contexts: no cookies, caches or service worker carry over.
       await checkStaticHome(contexts, base, secret, width);

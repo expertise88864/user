@@ -82,6 +82,15 @@ module.exports = async function checkLayoutSteps(browser) {
     } finally { await early.context.close(); }
   }
 
+  // A link to a passage (search engines and AI answers use them): location.hash is empty then.
+  const passage = await open('/blog/psoriasis-overview#:~:text=' + encodeURIComponent('要留意的症狀包括：關節痛、腫'), 390);
+  try {
+    assert.equal(await passage.page.evaluate(() => window.startedLazy), false, 'a passage link is laid out at once');
+    await passage.page.waitForTimeout(1500);
+    const at = await passage.page.evaluate(() => [...document.querySelectorAll('#proseZh p')].find(p => p.textContent.includes('要留意的症狀包括')).getBoundingClientRect().top);
+    assert.ok(at >= 0 && at < 800, 'the passage is in view: ' + at);
+  } finally { await passage.context.close(); }
+
   // A returning reader is taken to the last place read, also while the page is laid out in steps.
   const place = [...fs.readFileSync('exam/fitz-28.html', 'utf8').matchAll(/<article class="ex-q[^>]* id="([^"]+)"/g)][6][1];
   const back = await open('/exam/fitz-28', 390, `window.requestIdleCallback = () => 1;

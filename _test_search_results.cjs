@@ -257,3 +257,15 @@ test('a Simplified or spaced-out query finds the Traditional article', async () 
   const ja = setup({ lang: 'ja', index, pagefind: { search: async q => { ja.asked = ja.asked || q; return { results: [] }; } } });
   ja.run('学会'); await tick(); assert.equal(ja.asked, '学会');
 });
+
+test('no character of the Traditional pages is converted as Simplified', () => {
+  // A new article may use a character of the table (松香, 都卜勒): take it out of HANS and HANT.
+  const [hans, hant] = ['HANS', 'HANT'].map(name => source.match(new RegExp('var ' + name + " = '([^']+)'"))[1]);
+  assert.equal(hans.length, hant.length);
+  const used = {};
+  for (const dir of ['blog', 'exam']) for (const name of fs.readdirSync(dir).filter(file => file.endsWith('.html'))) {
+    const text = fs.readFileSync(dir + '/' + name, 'utf8').replace(/<(script|style|select)\b[^]*?<\/\1>|<a\b[^>]*hreflang[^>]*>[^<]*|<[^>]+>/g, ' ');
+    for (const char of text) if (char >= '\u3400' && hans.includes(char)) used[char] = name;
+  }
+  assert.deepEqual(used, {});
+});
