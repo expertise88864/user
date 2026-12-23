@@ -31,6 +31,7 @@ const FIXTURES = [
   '_test_dark_palette_browser.cjs',
   '_test_phone_reading_browser.cjs',
   '_test_design_browser.cjs',
+  '_test_layout_steps_browser.cjs',
   '_test_patient_journeys_browser.cjs',
   '_test_en_locale_browser.cjs',
   '_test_hans_browser.cjs',

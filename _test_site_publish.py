@@ -88,6 +88,45 @@ class SelectionTests(unittest.TestCase):
             self.assertEqual(publish.stage(publish.ROOT, Path(temp) / 'dist'), expected)
 
 
+class SlimArticleTests(unittest.TestCase):
+    PAGE = ('<!DOCTYPE html>\n<html lang="zh-Hant"><body><p data-zh="\u4e7e\u766c" data-en="Psoriasis" class="a">\u4e7e\u766c</p>'
+            '<li data-zh="&lt;b&gt;A&lt;/b&gt; &amp;gt; 1" data-en="x"><b>A</b> &gt; 1</li>'
+            '<h2 data-zh="\u6a19\u984c" data-en="Title">Title</h2><p data-zh="\u820a" data-en="old">\u7de8\u8f2f\u904e</p>'
+            '<input data-zh-placeholder="\u641c\u5c0b" data-en-placeholder="Search"><p data-zh="\u672a\u95dc" data-en="open">\u672a\u95dc</body></html>')
+
+    def test_only_attributes_the_runtime_ignores_are_dropped(self):
+        from _slim_pages import slim
+        served = slim(self.PAGE, 'zh')
+        self.assertIn('<html data-dn-slim lang="zh-Hant">', served)
+        self.assertIn('<p class="a">\u4e7e\u766c</p><li><b>A</b> &gt; 1</li>', served)
+        # Shown in the other language: applyTextOnly still has to swap it.
+        self.assertIn('<h2 data-zh="\u6a19\u984c" data-en="Title">Title</h2>', served)
+        self.assertIn('<p>\u7de8\u8f2f\u904e</p>', served)  # customised text is never rewritten
+        self.assertIn('data-zh-placeholder="\u641c\u5c0b"', served)
+        self.assertIn('<p data-zh="\u672a\u95dc" data-en="open">', served)  # unclosed: left alone
+        self.assertIn('<h2>Title</h2>', slim(self.PAGE, 'en'))
+        self.assertEqual(slim('<html><p>x</p></html>', 'zh'), '<html><p>x</p></html>')
+
+    def test_the_editor_keeps_the_untouched_page_and_the_census_is_unchanged(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root, out = Path(temp) / 'repo', Path(temp) / 'dist'
+            for name in ('blog/a.html', 'blog/index.html', 'en/blog/a.html', 'ko/blog/a.html', 'pagefind/pagefind.js'):
+                write(root, name, self.PAGE)
+            files = publish.stage(root, out)
+            self.assertEqual((out / 'admin/source/a.html').read_text(encoding='utf-8'), self.PAGE)
+            for name in ('blog/index.html', 'ko/blog/a.html'):
+                self.assertEqual((out / name).read_text(encoding='utf-8'), self.PAGE)
+            for name in ('blog/a.html', 'en/blog/a.html'):
+                self.assertIn('data-dn-slim', (out / name).read_text(encoding='utf-8'))
+            self.assertIn(f'files={len(files) - 1} ', publish.census(out))
+            self.assertEqual((root / 'blog/a.html').read_text(encoding='utf-8'), self.PAGE)
+
+    def test_the_editor_refuses_a_slim_page(self):
+        editor = (publish.ROOT / 'admin/edit.html').read_text(encoding='utf-8')
+        self.assertIn("fetch('/admin/source/' + slug", editor)
+        self.assertIn('data-dn-slim', editor)
+
+
 class AuditTests(unittest.TestCase):
     def test_unclassified_paths_and_published_internals_fail(self):
         errors = exposure.classification_errors(['newdir/a.html', 'thing.webp', 'blog/x.md'])

@@ -142,11 +142,6 @@
     });
   };
 
-  // Key Fact box styling — runs on EVERY page (article + index + homepage).
-  // Was previously inside bindArticleHub which only ran when #dn-hub existed
-  // (i.e. NOT on individual article pages where Key Fact actually appears).
-  // Key-fact styles ship in the shared stylesheet before the first paint.
-  DN.injectKeyFactCSS = function () {};
 
   // Sticky-scroll table wrapper for tall comparison charts (2026-05-10).
   // Keeps the horizontal scrollbar within the viewport (max-height: 78vh)
@@ -154,7 +149,6 @@
   // inside the table. Used by psoriasis-systemic + atopic-dermatitis-systemic
   // biologics comparison tables.
   // Comparison-table styles ship in the shared stylesheet before initialization.
-  DN.injectChartScrollCSS = function () {};
 
 
 
@@ -260,6 +254,42 @@
       });
     }
     return DN._articleVisualBundleLoading;
+  };
+
+  // Long pages open with only their first screens laid out (html.dn-lazy, see dn-below-fold.css).
+  // Lay the rest out in short steps, and all of it at once before the page jumps somewhere.
+  var LAZY_BLOCKS = ':is(#proseZh,#proseEn)>:nth-child(n+5):not(h2,h3,.dn-pro,.dn-med-fig),.dn-pro>:not(h2,h3),.ex-note,.ex-q,.cx-block';
+  DN.layoutInSteps = function () {
+    var list = document.documentElement.classList, blocks = [], next = 0, started;
+    if (!list.contains('dn-lazy')) return;
+    var idle = window.requestIdleCallback || function (cb) { setTimeout(cb, 16); };
+    function finish() {
+      list.remove('dn-lazy');
+      blocks.forEach(function (b) { b.style.contentVisibility = ''; });
+      blocks = [];
+    }
+    function step() {
+      if (!list.contains('dn-lazy')) return;
+      for (var end = performance.now() + 12; performance.now() < end; next++) {
+        if (!blocks[next]) return finish();
+        blocks[next].style.contentVisibility = 'visible';
+        void blocks[next].offsetHeight;
+      }
+      idle(step, { timeout: 300 });
+    }
+    // Every web font that arrives lays the page out again: let them arrive first, for 3 s at most.
+    function start() {
+      if (started) return;
+      started = true;
+      blocks = [].slice.call(document.querySelectorAll(LAZY_BLOCKS));
+      idle(step, { timeout: 1000 });
+    }
+    setTimeout(start, 3000);
+    window.addEventListener('load', function () { document.fonts ? document.fonts.ready.then(start) : start(); });
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('a[href*="#"],[data-resume-yes]')) finish();
+    }, true);
+    ['hashchange', 'beforeprint'].forEach(function (type) { window.addEventListener(type, finish); });
   };
 
   DN.addReadingProgress = function () {
@@ -1684,8 +1714,6 @@
   // Disease/topic tag catalog and article-hub binding live in blog-hub(.min).js.
 
   DN.initBlog = function (opts) {
-    DN.injectKeyFactCSS();
-    DN.injectChartScrollCSS();
     opts = opts || {};
     let curLang = DN.detectLang();
 
@@ -1718,6 +1746,7 @@
     apply(curLang);
     DN.ensureLangBundle().then(function () { DN.langInit(); }).catch(function () {});
     DN.addReadingProgress();
+    DN.layoutInSteps();
 
     // CODE_REVIEW — initCmdK builds the entire search index, injects
     // ~30-line <style>, builds the overlay DOM, and attaches global

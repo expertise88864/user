@@ -29,6 +29,8 @@ import shutil
 import sys
 from pathlib import Path, PurePosixPath
 
+from _slim_pages import article_language, slim
+
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = 'dist'
@@ -131,7 +133,32 @@ def stage(root: Path, output: Path) -> list[str]:
     copied = sorted(path.relative_to(output).as_posix() for path in output.rglob('*') if path.is_file())
     if copied != files:
         raise ValueError('Staged site does not match the published file selection')
+    slim_articles(output, files)
     return files
+
+
+EDITOR_SOURCE = 'admin/source'  # untouched copies of the slimmed articles, for /admin/edit
+
+
+def slim_articles(output: Path, files: list[str]) -> int:
+    """Serve articles without their unused bilingual attributes; keep the originals for the editor."""
+    count = 0
+    for relative in files:
+        language = article_language(relative)
+        if language is None:
+            continue
+        page = output / relative
+        source = page.read_bytes()
+        served = slim(source.decode('utf-8'), language).encode('utf-8')
+        if len(served) >= len(source):
+            continue
+        if relative.startswith('blog/'):
+            original = output / EDITOR_SOURCE / PurePosixPath(relative).name
+            original.parent.mkdir(parents=True, exist_ok=True)
+            original.write_bytes(source)
+        page.write_bytes(served)
+        count += 1
+    return count
 
 
 GENERATED_DIR = 'pagefind'  # built on Vercel by `npm run build:deploy`, never part of the checkout
@@ -148,7 +175,7 @@ def census(output: Path) -> str:
     """
     output = Path(output)
     names = sorted(path.relative_to(output).as_posix() for path in output.rglob('*') if path.is_file())
-    tracked = [name for name in names if not name.startswith(GENERATED_DIR + '/')]
+    tracked = [name for name in names if not name.startswith((GENERATED_DIR + '/', EDITOR_SOURCE + '/'))]
     digest = hashlib.sha256('\n'.join(tracked).encode('utf-8')).hexdigest()
     search = int(f'{GENERATED_DIR}/pagefind.js' in names)
     return f'[site-census] files={len(tracked)} sha256={digest} generated={len(names) - len(tracked)} search={search}'

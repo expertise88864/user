@@ -919,7 +919,11 @@ def hreflang_cluster(zh_canonical_path: str, en_canonical_path: str | None, *,
 # automatic target (D-24: English is only suggested, never switched to);
 # Korean (D-28) and Japanese (D-30) are, like zh-Hans (D-26(2)).
 LANG_PREF_SCRIPT = (
-    "<script id=\"dn-lang-pref\">(function(){try{var c=localStorage.getItem('dn_lang_choice'),"
+    # html.dn-lazy: a plain visit lays the page out in steps (DN.layoutInSteps, blog-shared.js).
+    # Not with a #fragment, a reload or going back: those need every position at once.
+    "<script id=\"dn-lang-pref\">(function(){try{var n=performance.getEntriesByType('navigation')[0];"
+    "if(n&&n.type==='navigate'&&!location.hash)document.documentElement.classList.add('dn-lazy')}catch(e){}"
+    "try{var c=localStorage.getItem('dn_lang_choice'),"
     "d=document.documentElement.lang,h=d==='zh-Hans'?'hans':/^zh/i.test(d)?'zh':/^(ko|ja)$/.test(d)?d:'';"
     "if(!/^(zh|hans|ko|ja)$/.test(c)||!h||c===h)return;var r=document.referrer;"
     "if(r&&new URL(r).host===location.host)return;"

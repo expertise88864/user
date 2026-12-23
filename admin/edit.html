@@ -103,12 +103,17 @@ function fetchAndRender(slug, draft) {
 resetArticle(slug);
 var loadId = state.loadId;
 toast('正在載入文章…');
-var url = '/blog/' + slug + '.html?_cb=' + Date.now();
-return fetch(url).then(function (r) {
+// The served article has no data-zh/data-en (_slim_pages.py); the deployment keeps the
+// untouched page here. A local checkout has no such copy and serves the original itself.
+var query = '.html?_cb=' + Date.now();
+return fetch('/admin/source/' + slug + query).then(function (r) {
+return r.status === 404 ? fetch('/blog/' + slug + query) : r;
+}).then(function (r) {
 if (!r.ok) throw new Error('Article fetch failed: ' + r.status);
 return r.text();
 }).then(function (html) {
 if (loadId !== state.loadId) return;
+if (/<html[^>]*\sdata-dn-slim/.test(html)) throw new Error('只拿到精簡版頁面，為避免遺失英文內容，已停止載入');
 // Extract <main>...</main> content
 var bodyMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
 if (!bodyMatch) throw new Error('No <main> tag found in article');
