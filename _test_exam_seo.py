@@ -61,7 +61,7 @@ class LedgerTests(unittest.TestCase):
     def test_visible_date_joins_the_meta_line_or_gets_its_own(self):
         stamp = '<span class="ex-updated">最後更新：<time datetime="2026-10-28">2026-10-28</time></span>'
         self.assertEqual(gen.with_updated('<h1>a</h1><p class="ex-meta">原書 p.1</p><p>x</p>', "2026-10-28"),
-                         f'<h1>a</h1><p class="ex-meta">原書 p.1 · {stamp}</p><p>x</p>')
+                         f'<h1>a</h1><p class="ex-meta">原書 p.1<span class="ex-dot"> · </span>{stamp}</p><p>x</p>')
         self.assertEqual(gen.with_updated('<h1>a</h1><p class="ex-lead">x</p>', "2026-10-28"),
                          f'<h1>a</h1><p class="ex-meta">{stamp}</p><p class="ex-lead">x</p>')
 
