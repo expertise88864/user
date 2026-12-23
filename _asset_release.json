@@ -1,6 +1,6 @@
 {
   "assets": {
-    "assets/dn-below-fold.css": "dbfd953f0e31a9dcb589a791613f15497d21095e7c5f3fcdf927cb90a893cbad",
+    "assets/dn-below-fold.css": "4e441ee6a593b0d6d2558b16db5e3af34b3dcf739661258e6a831ab53d95c0c0",
     "assets/dn-print.css": "f0c197abde8857c9474c07b7417c5344d4f799d4366a48f6eea522536f64c963",
     "assets/inline/analytics-loader.js": "0d2933b086c98b3b9a08e48d3839e5cd8301518a89acfa587daab421c93559b2",
     "assets/inline/article-ad.js": "a94e223c1c27a6200d51fef00848e94ff1d32b0571b87dec045524712831e4c2",
@@ -12,21 +12,21 @@
     "assets/tw-mini.css": "755956a381e79fb0b529a354a43bba1ed28a4b6a8ac0b8d9119b8ad330be7ec4",
     "assets/web-vitals.iife.js": "77b2dfc9e065286d780c87f72b5cad08761346ff564ddd3f79102f4d4027e9a6",
     "blog/blog-article-footer.min.js": "18a31048269a5958690934ac078ff62b3b37303658947642b8c66cfb374350f8",
-    "blog/blog-article-reading.min.js": "4392bb4df7290908de2da2d2f29e21cd2dfdbc263cd91e5e9446d54d615fbd8b",
+    "blog/blog-article-reading.min.js": "548927cbc0ec3f625ebbd840e50c2843d459e89f186b64542dd71d317c505ab7",
     "blog/blog-article-visuals.min.js": "abf79208bc5b9248873c62c2d37501c0f3279e0ed783473d5fd32eb9968f4645",
     "blog/blog-calculators.min.js": "a38dd60c3ee2d61273cfba187644b4bea7f35b906a6320c8b3335bc26faaa6e4",
     "blog/blog-diagrams.min.js": "5ec9bf11daa0a669590773cf3da9646336bd54f38e868ca655b7db48c202c4ba",
     "blog/blog-hub.min.js": "36d29e19bba46bb44a2f08c7de7d87d4618acaef146cf166f9391f54149ce17e",
     "blog/blog-lang.min.js": "b1f13a61019230244e8f2b2973c976969add7b4ed57ab604077a6b48be5075c9",
-    "blog/blog-search.min.js": "67a8b91d17b506bb2604001afac188ca056ae3393e101c62aa1c096897600fa7",
-    "blog/blog-shared.min.js": "c2ba6cefc120ffa97483ab7c1463e28b1af70e09cef921d957049f25e32a4cb5",
+    "blog/blog-search.min.js": "8f10833f30c1c4ec240f83398d11c6468ccf5dc6cb2f0768774731db0613f8ca",
+    "blog/blog-shared.min.js": "bc28258e89bae2b4557e7afaa7248614a81cc35b1b6c8ed0efcc05d3aa1ddc77",
     "blog/blog-support.min.js": "634ecd4fe4b1bcf9213cb6ac2326c2bfbac1c032d695bd07cbaea64a80fddf87"
   },
   "caches": {
-    "CACHE": "cd-v305",
-    "RUNTIME": "cd-runtime-v303"
+    "CACHE": "cd-v306",
+    "RUNTIME": "cd-runtime-v304"
   },
   "hash_format": "sha256-utf8-lf",
-  "version": "202612230930",
-  "worker_sha256": "fe46b432f6c093fc3e49905b5c3bc3ac42cca3eb204510dd0cd6a3024467e631"
+  "version": "202612231045",
+  "worker_sha256": "2a6319a7d1afabfa73d2f838bcdc6875de8c3455bc8a22d7393646ce37bb10b5"
 }
