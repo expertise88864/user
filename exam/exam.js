@@ -512,6 +512,7 @@
     jump.addEventListener('click', function () {
       var target = pageCards().filter(function (card) { return !isAnswered(card); })[0];
       if (!target) return;
+      document.documentElement.classList.remove('dn-lazy');  // see DN.layoutInSteps
       target.scrollIntoView({ block: 'start' });
       var radio = target.querySelector('input[type=radio]:not(:disabled)');
       if (radio) {
@@ -2934,6 +2935,8 @@
     if (!target || !target.matches(POS_ANCHORS)) { forget(); return; }
     if (window.location.hash.length > 1) return;  // a link to a section wins
 
+    // Blocks still waiting for DN.layoutInSteps have no real height: lay the page out before jumping.
+    document.documentElement.classList.remove('dn-lazy');
     function jump() {
       openDetails(target);
       var r = target.getBoundingClientRect();

@@ -81,4 +81,13 @@ module.exports = async function checkLayoutSteps(browser) {
       assert.ok(Math.abs(landed - expected) <= 8, label + ' jump lands at ' + landed + ', a fresh #fragment at ' + expected);
     } finally { await early.context.close(); }
   }
+
+  // A returning reader is taken to the last place read, also while the page is laid out in steps.
+  const place = [...fs.readFileSync('exam/fitz-28.html', 'utf8').matchAll(/<article class="ex-q[^>]* id="([^"]+)"/g)][6][1];
+  const back = await open('/exam/fitz-28', 390, `window.requestIdleCallback = () => 1;
+    localStorage.setItem('dnExamPos', JSON.stringify({ 'fitz-28': { id: '${place}', dy: 0, t: 1 } }));`);
+  try {
+    const landed = await top(back.page, place);
+    assert.ok(landed >= 0 && landed < 250, 'last place read is in view: ' + landed);
+  } finally { await back.context.close(); }
 };
