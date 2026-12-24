@@ -48,6 +48,7 @@ const FIXTURES = [
   '_test_word_admin_browser.cjs',
   '_test_word_ime_browser.cjs',
   '_test_hover_stability_browser.cjs',
+  '_test_cmuh_browser.cjs',
 ];
 
 function options(name) {

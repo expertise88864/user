@@ -1,0 +1,107 @@
+// 中國醫院區服務（/cmuh，D-36）在瀏覽器裡的樣子：過期的門診人數、跨週、診斷碼的就診階段、診間格數。
+// 頁面從硬碟讀，院方查詢（/api/cmuh）用編的資料回答；人名與數字都是假的。
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ORIGIN = 'https://cmuh-page.test';
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
+const SUNDAY = Date.UTC(2026, 11, 27, 15, 50);                    // 台灣時間 12/27（日）23:50
+const slot = (d, n, say = '') => ({ d, slot: 1, room: '101', n, say, self: false, shut: Boolean(say) });
+const SLOTS = [slot('2026-12-29', 12), slot('2026-12-30', 80, '額滿'), slot('2027-01-05', 7)];
+const doctor = (at) => ({ id: 'D00001', name: '王小明', dep: '皮膚科', slots: SLOTS, at });
+
+module.exports = async function checkHospitalServices(browser) {
+  const csp = JSON.parse(fs.readFileSync('vercel.json', 'utf8')).headers.find(entry => entry.source === '/(.*)')
+    .headers.find(header => header.key === 'Content-Security-Policy').value;
+
+  async function visit(hash, saved, answer, check) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block', timezoneId: 'America/New_York' });
+    try {
+      const asked = [];
+      await context.route('**/*', route => {
+        const url = new URL(route.request().url());
+        if (url.origin !== ORIGIN) return route.abort();
+        if (url.pathname === '/api/cmuh') {
+          asked.push(url.search);
+          const body = answer(url.searchParams);
+          return route.fulfill({ status: body.error ? 503 : 200, contentType: 'application/json', body: JSON.stringify(body) });
+        }
+        const file = path.join(process.cwd(), path.extname(url.pathname) ? url.pathname : url.pathname + '.html');
+        if (!fs.existsSync(file)) return route.fulfill({ status: 404, body: '' });
+        return route.fulfill({ contentType: TYPES[path.extname(file)] || 'application/octet-stream', headers: { 'Content-Security-Policy': csp }, body: fs.readFileSync(file) });
+      });
+      const page = await context.newPage(), errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      await page.clock.install({ time: SUNDAY });
+      await page.addInitScript(items => {
+        if (localStorage.getItem('cmuh.test')) return;
+        localStorage.setItem('cmuh.test', '1');
+        for (const [key, value] of Object.entries(items)) localStorage.setItem('cmuh.' + key, JSON.stringify(value));
+      }, saved);
+      await page.goto(ORIGIN + '/cmuh' + hash);
+      await page.locator('#view[data-page]').waitFor();
+      await check(page, asked);
+      assert.deepEqual(errors, [], hash);
+    } finally { await context.close(); }
+  }
+  const down = () => ({ error: 'busy' });
+
+  // 三天前存下來的門診，院方又沒有回應：不能說哪一診可以掛。
+  const old = { docs: ['D00001'], live: { D00001: doctor(SUNDAY - 3 * 864e5) } };
+  await visit('#doctor', old, down, async page => {
+    const card = page.locator('.doc');
+    await card.locator('.rt', { hasText: '院方沒有回應' }).waitFor();
+    const text = await card.innerText();
+    assert.doesNotMatch(text, /節可掛|都滿了|最快可以掛|額滿|即時/);
+    assert.deepEqual([await card.locator('.btn', { hasText: /^掛號$/ }).count(), await card.locator('.btn', { hasText: '看院方' }).count()], [0, 2]);
+    assert.equal(await card.locator('.weeks i:not(.no)').count(), 0);
+    assert.doesNotMatch(await card.locator('.weeks button').first().getAttribute('aria-label'), /可掛/);
+  });
+  await visit('', old, down, async page => {
+    await page.locator('#t1', { hasText: '暫時查不到' }).waitFor();
+  });
+
+  // 剛查到的門診，一直開到星期一：週次標題要跟著換。
+  await visit('#doctor', { docs: ['D00001'], live: { D00001: doctor(SUNDAY) } }, () => doctor(SUNDAY), async page => {
+    const first = page.locator('.doc .wg').first();
+    assert.match(await first.innerText(), /本週[\s\S]*12\/21–12\/26[\s\S]*沒有門診/);
+    assert.match(await page.locator('.doc').innerText(), /最快可以掛[\s\S]*額滿/);
+    await page.clock.runFor(12 * 60e3);
+    assert.match(await first.innerText(), /本週[\s\S]*12\/28–1\/2[\s\S]*1 節可掛/);
+  });
+
+  // 總覽查受傷的代碼：點進去以後，就診階段的說明還在。
+  await visit('', {}, down, async page => {
+    for (const [code, note] of [['S52.501K', 'K，後續就診'], ['S00.01XS', 'S，後遺症']]) {
+      await page.evaluate(() => { location.hash = '#'; });
+      await page.locator('#all').fill(code);
+      await page.locator('#alls a[href^="#dx/"]', { hasText: code }).first().click();
+      await page.locator('#xd', { hasText: note }).waitFor();
+      assert.doesNotMatch(await page.locator('#xd h2').innerText(), /初期照護/);
+    }
+  });
+
+  // 八間都記滿了：再點進別的診間只是看看，原本的都還在，也不會越積越多。
+  const rooms = Array.from({ length: 8 }, (_, i) => ({ room: String(101 + i), no: String(i + 1) }));
+  await visit('#light/201', { rooms }, down, async page => {
+    for (const room of ['201', '202', '203']) {
+      await page.evaluate(r => { location.hash = '#light/' + r; }, room);
+      await page.waitForFunction(r => document.querySelector('.lampc .rm')?.value === r, room);
+      assert.equal(await page.locator('.lampc').count(), 9);
+      assert.equal(await page.locator('#over').isVisible(), true);
+    }
+    await page.locator('.lampc .me').nth(1).fill('25');
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('cmuh.rooms')));
+    assert.deepEqual(saved, [{ room: '101', no: '25' }, ...rooms.slice(1)]);
+  });
+};
+
+if (require.main === module) {
+  (async () => {
+    const { chromium } = require('playwright');
+    const browser = await chromium.launch();
+    try { await module.exports(browser); } finally { await browser.close(); }
+    console.log('hospital services: ok');
+  })().catch(error => { console.error(error); process.exitCode = 1; });
+}
