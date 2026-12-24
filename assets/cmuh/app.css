@@ -536,3 +536,5 @@ body:has(.cm) #dn-sticky-cta{display:none!important}
 @media(max-width:700px){body:has(.cm) #dn-totop{bottom:84px!important}}
 @media(max-width:899px){.cm .sub a,.cm .sub .mo button{font-size:13px}}
 .cm .chips{scrollbar-width:none}
+.cm .doc.old .rt{color:var(--mu);font-weight:400}
+.cm .doc.old .wg .n{color:var(--mu);font-weight:400}

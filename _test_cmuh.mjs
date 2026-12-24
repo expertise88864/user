@@ -76,6 +76,69 @@ test('the endpoint refuses other sites and bad input, shares answers, and report
   assert.deepEqual([busy.status, await busy.json(), busy.headers.get('cache-control')], [503, { error: 'busy' }, 'no-store']);
 });
 
+test('a slow lookup is shared until it is answered, and an oversized answer is dropped', async (t) => {
+  // 另外載入一份，排隊時間才不會受前一個測試的真實時鐘影響
+  const { GET } = await import('./api/cmuh.js?fresh');
+  t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 24, 2) });
+  let asked = 0, finish;
+  t.mock.method(globalThis, 'fetch', () => { asked += 1; return new Promise((done) => { finish = done; }); });
+  const ask = (q) => GET(new Request(`https://x.test/api/cmuh?${q}`));
+  const settle = () => new Promise((done) => setTimeout(done, 300));
+  const first = ask('room=201');
+  await settle();
+  t.mock.timers.tick(60e3);                      // 超過保存時間，但還沒查到
+  const second = ask('room=201');
+  finish(new Response(big5(lightPage([[1, '完成']]))));
+  assert.deepEqual([(await first).status, (await second).status, asked], [200, 200, 1]);
+  assert.equal((await ask('room=201')).status, 200);
+  assert.equal(asked, 1);                        // 保存時間從查到的那一刻算起
+
+  let sent = 0;
+  const endless = new ReadableStream({ pull(c) { sent += 1; c.enqueue(new Uint8Array(500e3)); } });
+  const big = ask('room=202');
+  await settle();
+  finish(new Response(endless));
+  assert.equal((await big).status, 503);
+  assert.ok(sent < 10, 'reading stops at the limit');
+});
+
+// 頁面程式裡不碰畫面的那一段：時刻表、位置、診斷碼。
+function pure() {
+  const js = read('./assets/cmuh/app.js');
+  const part = js.slice(js.indexOf('const store='), js.indexOf('/* ---------- 醫師、診次、燈號'));
+  const files = { base: json('base'), dx: json('dx') };
+  const box = {
+    document: { currentScript: { src: 'https://x.test/a.js' } }, URL, localStorage: {},
+    fetch: async (u) => ({ json: async () => files[u.match(/(\w+)\.json/)[1]] }),
+  };
+  vm.createContext(box);
+  return vm.runInContext(`${part};D=undefined;({load:async v=>{D=v;await needDx()},findDx,nextBuses,openTo})`, box);
+}
+
+test('an encounter code is explained, never replaced by the initial encounter', async () => {
+  const page = pure();
+  await page.load(json('base'));
+  const [found] = page.findDx('S52.501K');
+  assert.deepEqual([found.c, found.note], ['S52.501', 'K，後續就診']);
+  assert.doesNotMatch(found.z + found.e, /初期|initial/);
+  assert.equal(page.findDx('S00.01XS')[0].note, 'S，後遺症');
+  assert.equal(page.findDx('S52.501A')[0].c, 'S52.501A');
+  assert.equal(page.findDx('S52.501Z').length, 0);           // 沒有這個代碼
+  assert.equal(page.findDx('S00.01XK').length, 0);
+});
+
+test('staff buses are neither the next nor the last departure', async () => {
+  const page = pure(), base = json('base');
+  await page.load(base);
+  const staffed = base.lines.flatMap((l) => [l.there, l.back]).filter((w) => w.staff.length);
+  assert.ok(staffed.length > 0);
+  for (const w of staffed) {
+    for (const day of [0, 1, 6]) assert.ok(page.openTo(w, day).every((x) => !w.staff.includes(x)));
+    assert.ok(page.nextBuses(w, new Date(2026, 11, 28, 5), 60).every((b) => !w.staff.includes(b.x)));
+  }
+  assert.match(read('./assets/cmuh/app.js'), /openTo\(x,n\.getDay\(\)\)\.at\(-1\)/);
+});
+
 test('data files are complete and carry no patient or timetable notes', () => {
   const { groups, doctors } = json('doctors'), base = json('base'), dx = json('dx');
   const departments = new Set(groups.flatMap((g) => g[1]));

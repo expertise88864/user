@@ -71,9 +71,14 @@ function page(path) {
       headers: { 'user-agent': AGENT }, redirect: 'error', signal: AbortSignal.timeout(7000),
     });
     if (!r.ok) throw new Error('upstream');
-    const raw = await r.arrayBuffer();
-    if (raw.byteLength > MAX_BYTES) throw new Error('size');
-    return new TextDecoder('big5').decode(raw);
+    const big5 = new TextDecoder('big5');
+    let size = 0, out = '';
+    for await (const part of r.body) {           // 邊收邊數，太大就不收完
+      size += part.length;
+      if (size > MAX_BYTES) throw new Error('size');
+      out += big5.decode(part, { stream: true });
+    }
+    return out + big5.decode();
   }).finally(() => { waiting -= 1; });
   line = mine.catch(() => {});
   return mine;
@@ -106,18 +111,23 @@ async function lookRoom(room) {
 }
 
 const memory = new Map();
+// 還在查的一律共用同一次；查到之後才開始算保存時間，排隊再久也不會重複問院方。
 async function remember(key, keep, look) {
   const old = memory.get(key);
-  if (old && Date.now() - old.at < keep) return old.value;
-  const value = look().then((v) => ({ ...v, at: Date.now() }));
-  memory.set(key, { at: Date.now(), value });
+  if (old && (!old.until || Date.now() < old.until)) return old.value;
+  const mine = { value: look().then((v) => ({ ...v, at: Date.now() })), until: 0 };
+  memory.delete(key);
+  memory.set(key, mine);
   if (memory.size > 500) memory.delete(memory.keys().next().value);
   try {
-    const found = await value;
+    const found = await mine.value;
     // 「查不到」只記一下子：院方換診或剛開診時，很快就會查得到。
-    if (found.error) memory.set(key, { at: Date.now() - keep + NONE_KEEP, value });
+    mine.until = Date.now() + (found.error ? NONE_KEEP : keep);
     return found;
-  } catch (e) { memory.delete(key); throw e; }
+  } catch (e) {
+    if (memory.get(key) === mine) memory.delete(key);
+    throw e;
+  }
 }
 
 function answer(status, body, cache) {

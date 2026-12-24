@@ -44,6 +44,9 @@ def article_links() -> dict[str, list[list[str]]]:
     return links
 
 
+LISTED = "ABC0123456789"
+
+
 def main(program: str) -> None:
     sys.path.insert(0, str(Path(program) / "src"))
     from cmuh_common import floor_guide, shuttle
@@ -78,11 +81,17 @@ def main(program: str) -> None:
         "edition": Book().edition,
     }
     book = Book()
+    later: dict[str, str] = {}
+    for code in book.codes:
+        if len(code) == 8 and code[7] not in LISTED:
+            later[code[:7]] = later.get(code[:7], "") + code[7]
     dx = {
-        # Of the injury codes that differ only in the last letter (encounter), the initial
-        # one is enough: the page derives the others. A digit there is part of the diagnosis.
-        "dx": [[code, zh, en] for code, zh, en in zip(book.codes, book.chinese, book.english)
-               if not code.startswith("~") and (len(code) < 8 or code[7] in "ABC0123456789")],
+        # Of the injury codes that differ only in the last letter (encounter), only the initial
+        # one is listed; `later` names the other letters that exist, so that the page can explain
+        # them without borrowing the initial one's name. A digit there is part of the diagnosis.
+        "dx": [[code, zh, en, *([later[code[:7]]] if code[7:] == "A" and code[:7] in later else [])]
+               for code, zh, en in zip(book.codes, book.chinese, book.english)
+               if not code.startswith("~") and (len(code) < 8 or code[7] in LISTED)],
         "heads": [[row[0], row[1], row[2]] for row in book._headings],
         "common": [code for code in dict.fromkeys(words(catalog.COMMON) + words(general.COMMON)) if code[0] != "@"],
         "body": json.loads((ROOT / "data" / "cmuh" / "body.json").read_text(encoding="utf-8")),
