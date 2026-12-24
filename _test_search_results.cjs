@@ -269,9 +269,11 @@ test('制 stays in 抑制劑 and becomes 製 in 生物製劑', async () => {
 
 test('Chinese and Latin words of one query also match apart', () => {
   const x = setup({ exam: [], index: [{ title: '臨床量表計算器', url: '/tools', search: 'tools 量表 計算 scorad pasi dlqi', meta: '' },
-    { title: '其他', url: '/blog/other', search: 'a 口服 酸痛 其他', meta: '' }] });
+    { title: '其他', url: '/blog/other', search: 'a 口服 酸痛 其他', meta: '' }, { title: '病毒疣', url: '/blog/warts', search: '病毒疣 皮膚 plantar wart', meta: '' }] });
   x.run('量表 pasi');
   assert.equal(JSON.stringify(x.S.matches.map(m => m.url)), '["/tools"]');
+  x.run('疣 plantar');
+  assert.equal(JSON.stringify(x.S.matches.map(m => m.url)), '["/blog/warts"]', 'one Chinese character is a word');
   x.run('口服 a 酸');
   assert.equal(x.S.matches.length, 0, 'a single letter does not match by itself');
 });

@@ -445,9 +445,9 @@
       });
     }
     var fq = fold(term);
-    // A single letter (口服 A 酸) would match nearly every page, so such a query stays joined.
+    // A single Latin letter (口服 A 酸) would match nearly every page, so such a query stays joined.
     var joined = fq.split(' ').filter(Boolean), apart = words.map(fold);
-    var local = localHits(S, fq, joined, apart.length > joined.length && apart.every(function (w) { return w.length > 1; }) ? apart : null);
+    var local = localHits(S, fq, joined, apart.length > joined.length && !apart.some(function (w) { return /^[a-z0-9]$/.test(w); }) ? apart : null);
     var pf = S.pagefind();
     paint(S, term, words, local, null, !!pf);
     if (!pf) return true;

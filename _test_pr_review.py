@@ -363,9 +363,12 @@ class ProfileSwitchTests(unittest.TestCase):
                            "description": "quota-pending"},
                           {"id": 7, "context": legacy, "state": "success", "creator": {"login": "owner"},
                            "description": "APPROVE"}]
+        # Rejected by the current profile, then a rebuttal without quota: still open (PR #244 round 1).
+        heads["8" * 40] = [{"id": 5, "context": pr.CONTEXT, "state": "failure", "creator": {"login": "owner"},
+                            "description": "REQUEST_CHANGES"}, *heads["6" * 40]]
         prs = [{"number": n, "head": {"sha": sha}, "state": "open", "title": "t"}
                for n, sha in enumerate(heads, 1)]
-        for done in (4, 5):
+        for done in (4, 5, 7):
             prs[done].update(state="closed", merged_at="2026-11-01T00:00:00Z")
 
         def routes(path):
@@ -385,7 +388,8 @@ class ProfileSwitchTests(unittest.TestCase):
         self.assertNotIn("#5 ", text)
         self.assertNotIn("#6 ", text)
         self.assertIn("#7 [open]", text)
-        self.assertIn("4 PR(s)", text)
+        self.assertIn("#8 [merged]", text)
+        self.assertIn("5 PR(s)", text)
 
     def test_backfill_checkout_must_share_the_repository(self):
         """PR #164 round 3 (P1): a backfill reviews a historical head with current tooling."""

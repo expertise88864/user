@@ -362,8 +362,11 @@ def list_pending(api: API) -> int:
         head = pr["head"]["sha"]
         status = latest_status(api, head)
         # quota-pending is no verdict: an earlier-profile review of the same head still counts
-        # (user decision 2026-12-24: #238-#243 were backfilled with gpt-6.3-astra).
-        legacy = None if status and status["state"] != "pending" else latest_status(api, head, LEGACY_CONTEXTS)
+        # (user decision 2026-12-24: #238-#243 were backfilled with gpt-6.3-astra), unless the
+        # current profile rejected it: a rebuttal that ran out of quota leaves that verdict open.
+        rejected = any(s["state"] == "failure" for s in owner_statuses(api, head, (CONTEXT,)))
+        superseded = status and (status["state"] != "pending" or rejected)
+        legacy = None if superseded else latest_status(api, head, LEGACY_CONTEXTS)
         done = pr.get("merged_at") or pr["state"] != "open"
         if (status and status["state"] == "success") or (done and legacy and legacy["state"] == "success"):
             # A legacy APPROVE was the approval in force for a PR already completed.
