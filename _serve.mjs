@@ -48,7 +48,7 @@ const TYPES = new Map([
 const COMPRESSIBLE = new Set(['.css', '.html', '.js', '.json', '.svg', '.txt', '.xml']);
 const PUBLIC_DIRECTORIES = new Set(['admin', 'ai', 'assets', 'blog', 'en', 'exam', 'ja', 'ko', 'pagefind', 'zh-hans', '.well-known']);
 const PUBLIC_ROOT_FILES = new Set([
-  '404.html', 'about.html', 'admin.html', 'dashboard.html', 'glossary.html', 'index.html',
+  '404.html', 'about.html', 'admin.html', 'cmuh.html', 'dashboard.html', 'glossary.html', 'index.html',
   'notes.html', 'offline.html', 'privacy.html', 'reset-sw.html', 'support.html', 'tools.html',
   'ads.txt', 'humans.txt', 'llms.txt', 'llms-full.txt', 'robots.txt', 'sitemap.xml',
   'manifest.json', 'opensearch.xml', 'sw.js', 'favicon.ico', 'apple-touch-icon.png', 'icon.svg',
@@ -147,6 +147,13 @@ async function resolveFile(urlPath) {
 const server = makeServer(async (req, res) => {
   try {
     const url = new URL(req.url || '/', `http://${req.headers.host || `${host}:${port}`}`);
+    // The one public function: the same handler Vercel runs, so /cmuh works locally.
+    if (url.pathname === '/api/cmuh' && req.method === 'GET') {
+      const { GET } = await import('./api/cmuh.js');
+      const reply = await GET(new Request(url, {headers: {'sec-fetch-site': String(req.headers['sec-fetch-site'] || '')}}));
+      send(res, reply.status, await reply.text(), reply.headers.get('content-type'));
+      return;
+    }
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       send(res, 405, 'Method Not Allowed');
       return;

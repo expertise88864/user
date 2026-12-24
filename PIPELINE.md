@@ -113,6 +113,7 @@ zh 文章 HTML 同時是「源頭」也是「被管線就地改寫的對象」:�
 | 文章、工具頁或考試詳解的 PubMed 連結 | `python _check_pubmed_refs.py --update`（連 PubMed 取新 PMID 的作者、年份、篇名，寫入 `data/pubmed_refs.json`；檢查本身不連網） | `_test_pubmed_refs.py` |
 | `_normalize_robots.py` 的 UA 清單 | `python _normalize_robots.py` + **同步三檔**(見下) | `_check_robots.py` |
 | `vercel.json`(redirect/header) | 不用 regen | `_check_deployment.py` + codex review |
+| 中國醫院區服務（`/cmuh`，D-36）：`cmuh.html`、`assets/cmuh/app.{js,css}`、`api/cmuh.js` 手改；`assets/cmuh/{base,dx,doctors}.json` 由 `python _export_cmuh.py <皮膚科主程式資料夾>` 匯出，不手改 | `python _normalize_css_links.py`（依內容更新該頁的 `?v=`） | `node --test _test_cmuh.mjs`、`_check_api_security.py` |
 | `assets/inline/*.js` | 不用 regen(非 min 化對象);跑 `_check_js_syntax.py` | `_check_runtime_smoke.py` |
 | `data/exam/**`（詳解、標註、章節重點、模擬題 `mock.json`）或 `exam/exam.js` | `python _gen_exam.py`（建置流程會在開頭與結尾各跑一次；同時生成 `admin/exam-preview.css`，後台考試重點預覽專用；也產生英文、韓文、日文版 `en/exam/**`、`ko/exam/**`、`ja/exam/**`，見下一列） | `_gen_exam.py --check`、`_check_static_a11y.py` |
 | 考試區翻譯 `data/exam/{en,ko,ja}/*.json`（D-25、D-28、D-30；只存譯文＋中文原文雜湊；韓文、日文的指令加 `--lang ko`／`--lang ja`） | 翻譯：`python _exam_en.py extract <unit> --out 檔`（列出缺譯／過期的中文字串）→ 翻成英文 → `python _exam_en.py merge <unit> 檔` → `python _gen_exam.py`。中文改了而沒重譯的題目在英文頁顯示中文並標待譯，不擋 CI；`python _exam_en.py report --list` 列出待譯 | `_test_exam_en.py`（含 `_exam_en.py check`）、`_exam_en.py --lang ko／ja check`、`_test_exam_ko.py`、`_test_exam_ja.py`、`_gen_exam.py --check` |

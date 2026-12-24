@@ -567,7 +567,9 @@ RUNTIME_SKIP_RE = r'(?m)^\s*(?:var (?:VARIANT|HANS|HANT)\s*=|hans:\s*\{).*$|^  f
 # Language names stay in their own language wherever they appear (menu, bars).
 RUNTIME_KEEP = {'中文', '繁體', '简体', '繁體中文', '简体中文', '한국어', '日本語', 'English',
                 # The scripts' own Japanese interface words written without kana.
-                '過去問', '全文検索中…'}
+                '過去問', '全文検索中…',
+                # Menu entry of the Chinese-only section /cmuh (D-36): never shown on these pages.
+                '中國醫院區服務'}
 # Kana: the scripts' own Japanese interface text (exam.js, blog-search.js), not Chinese to translate.
 KANA_RE = re.compile(r'[\u3041-\u309f\u30a1-\u30fa\u30fc-\u30ff]')
 JS_LITERAL_RE = re.compile(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"")

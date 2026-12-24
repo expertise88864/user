@@ -41,6 +41,8 @@ MOJIBAKE_RE = re.compile(
     "[\\u00e4-\\u00e9][\\u0080-\\uffff]{1,3}"
     ")"
 )
+# Official ICD-10-CM name (NHI table): a real "é" followed by a Chinese character.
+REAL_NAME = "Guillain-Barr\u00e9\u6c0f"
 DOUBLE_TITLE_SEPARATOR_RE = re.compile(
     "<title>[^<]*\\u00b7\\s*\\u00b7[^<]*</title>",
     re.IGNORECASE,
@@ -96,7 +98,7 @@ def main() -> int:
             (DOUBLE_TITLE_SEPARATOR_RE, "contains duplicated title separator"),
             (QUESTION_MARK_TITLE_SEPARATOR_RE, "contains likely corrupted title separator"),
         ):
-            match = regex.search(src)
+            match = regex.search(src.replace(REAL_NAME, "x" * len(REAL_NAME)))
             if match:
                 line, col = line_col(src, match.start())
                 snippet = src[match.start() : match.end()].replace("\n", " ")[:80]

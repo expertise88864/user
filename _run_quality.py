@@ -271,6 +271,9 @@ CHECK_STEPS: list[list[str]] = [
     # exam.js progress: per-chapter statistics vs. site-wide records, on the
     # real generated pages (parse5 DOM + in-memory localStorage).
     ["node", "--test", "_test_exam_progress.mjs"],
+    # 中國醫院區服務 (/cmuh, D-36): the hospital lookup function on made-up pages,
+    # and that the page, its data and its limits stay as decided.
+    ["node", "--test", "_test_cmuh.mjs"],
     # 「考試當年 vs 現行觀念」 data rules (qid, sources with urls, impact level,
     # no simplified characters) and placement inside the answer reveal.
     [PY, "-m", "unittest", "_test_exam_timemachine"],

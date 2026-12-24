@@ -214,5 +214,17 @@
       "png": "19dfeacb3a30d88f0057254937cbee5127020b1c974bc82fc537d902eeeacf79",
       "webp": "76a173ad89d344cc0ab7fd397245c763f894786e5cc089f50eae4a01ac707fac"
     }
+  },
+  "page-cmuh": {
+    "source": {
+      "title": "中國醫院區服務",
+      "subtitle": "",
+      "date": ""
+    },
+    "rendered_tag": "中國醫院區服務",
+    "files": {
+      "png": "483005eb10f7a463bb220a3f0a8b06074c24a0167576f23c70d9d64cb07690ab",
+      "webp": "95a1d9dba3c07bcc7ac66ef1c3b9ae06b084a55594f58afb50c951783205a557"
+    }
   }
 }

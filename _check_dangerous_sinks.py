@@ -105,6 +105,9 @@ INNERHTML_ALLOWLIST = frozenset({
     "blog/pagefind-search.js",
     "blog/blog-search.js",
     "blog/blog-lang.js",
+    # Audited 2026-12-24: names from the hospital's pages and everything typed or in the
+    # address go through esc(); the rest is numbers, dates and our own JSON files.
+    "assets/cmuh/app.js",
 })
 
 AUDITED_GENERATED_SINKS = {

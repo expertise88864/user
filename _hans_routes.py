@@ -22,8 +22,9 @@ ROOT = Path(__file__).resolve().parent
 HANS_DIR = 'zh-hans'
 HANS_PREFIX = '/' + HANS_DIR
 # Root pages that are application shells, drafts or utilities, not content.
-# Same exclusions as _gen_en_pages.SKIP.
-SKIP_ROOT = {'404.html', 'offline.html', 'admin.html', 'notes.html', 'reset-sw.html'}
+# Same exclusions as _gen_en_pages.SKIP. cmuh.html (D-36) is zh-Hant only: its data and
+# its script's text are in Traditional Chinese.
+SKIP_ROOT = {'cmuh.html', '404.html', 'offline.html', 'admin.html', 'notes.html', 'reset-sw.html'}
 
 
 def unpublished_slugs(root: Path = ROOT) -> set[str]:

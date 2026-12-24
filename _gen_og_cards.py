@@ -506,7 +506,7 @@ def render_card(fields: dict[str, str], plate):
 # shares a real portrait, which beats a generated card. The rest of the root
 # (404, offline, admin, reset-sw) is not a share target.
 TOP_LEVEL_PAGES = ("index", "tools", "glossary", "notes", "privacy",
-                   "support", "dashboard", "about")
+                   "support", "dashboard", "about", "cmuh")
 
 
 def card_slug(path: Path) -> str:

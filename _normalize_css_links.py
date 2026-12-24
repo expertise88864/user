@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import html
@@ -14,7 +15,7 @@ from _regen_fixed_points import FixedPoints
 
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-ASSET_VERSION = "202612241200"
+ASSET_VERSION = "202612242000"
 
 
 def normalize_text_color_utilities(src: str) -> str:
@@ -189,6 +190,35 @@ def normalize_file(path: str, fixed_points: FixedPoints | None = None) -> bool:
     return True
 
 
+CMUH_ASSET_RE = re.compile(r'(/assets/cmuh/app\.(?:css|js))(?:\?v=[0-9a-f]+)?(?=")')
+
+
+def normalize_cmuh_assets() -> bool:
+    """/cmuh: one version for its stylesheet, script and data files, from their content.
+
+    The script requests the JSON files with its own ?v=, so any change to one of
+    them gives every file of the section a new URL (they are cached as immutable).
+    """
+    path = os.path.join(ROOT, 'cmuh.html')
+    if not os.path.exists(path):  # the partial trees of the maintenance tests
+        return False
+    digest = hashlib.sha256()
+    folder = os.path.join(ROOT, 'assets', 'cmuh')
+    for name in sorted(os.listdir(folder)):
+        with open(os.path.join(folder, name), 'rb') as fp:
+            digest.update(name.encode() + b'\0' + fp.read().replace(b'\r\n', b'\n'))
+    with open(path, 'r', encoding='utf-8') as fp:
+        src = fp.read()
+    next_src, count = CMUH_ASSET_RE.subn(rf'\1?v={digest.hexdigest()[:12]}', src)
+    if count != 2:
+        raise SystemExit(f'cmuh.html should load its stylesheet and its script once each, found {count}')
+    if next_src == src:
+        return False
+    with open(path, 'w', encoding='utf-8') as fp:
+        fp.write(next_src)
+    return True
+
+
 JS_LOADER_RE = re.compile(
     r"(/blog/blog-(?:shared|support|hub|article-reading|diagrams|calculators|article-visuals|article-footer|search|lang)\.min\.js\?v=)(\d+)"
 )
@@ -239,6 +269,8 @@ def main() -> None:
     changed = sum(1 for path in paths if normalize_file(path, fixed_points))
     fixed_points.save()
     print(f'Normalized CSS links in {changed} files')
+    if normalize_cmuh_assets():
+        print('Normalized the asset version of cmuh.html')
     js_changed = normalize_js_loaders()
     if js_changed:
         print(f'Normalized JS dynamic-loader asset-version in {js_changed} files')

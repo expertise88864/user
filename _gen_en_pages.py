@@ -32,7 +32,7 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = 'https://chendermatologist.com'
 
-SKIP = {'404.html', 'offline.html', 'admin.html', 'notes.html', 'reset-sw.html'}
+SKIP = {'cmuh.html', '404.html', 'offline.html', 'admin.html', 'notes.html', 'reset-sw.html'}
 # The board-exam section has its own English pages (en/exam/, written by
 # _gen_exam.py, DECISIONS D-25): every exam page, chapter notes and concepts
 # included, so links from other English pages go to the English exam pages.

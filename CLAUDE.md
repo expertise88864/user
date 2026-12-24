@@ -68,7 +68,7 @@ zh-Hant 為源頭、`/en/` 鏡像為生成物。~53 篇文章 + ~130 支根目�
 1. **醫療內容(文章文字、TL;DR、FAQ、藥物劑量)一律先給使用者(醫師)審核才可上線。**
    模型不得自行判斷臨床正確性。流程:草稿 → 使用者說「通過」→ 注入 → 候選 push → PR review(`tools/pr_review.py`)→ 發佈。
 2. **合規紅線**:作者是住院醫師 —— schema/內文**不得**掛醫院隸屬(worksFor/affiliation)、
-   不得出現掛號/預約/價格/診所名(醫療法 §9)。唯一例外:關於我頁經歷的現職一列(D-02,使用者 2026-12-24 指示)。`hasCredential` 只放「醫師」執照、不放號碼。
+   不得出現掛號/預約/價格/診所名(醫療法 §9)。例外只有兩個:關於我頁經歷的現職一列(D-02,使用者 2026-12-24 指示)與「中國醫院區服務」專區 `/cmuh` 及其選單連結(D-36,界線見該條)。`hasCredential` 只放「醫師」執照、不放號碼。
 3. **每個 PR 必過一次 Codex `gpt-6.3-astra`/`medium` review**(2026-12-12 起;使用者 2026-10-15 定案,取代逐 commit／每次 push 前審查)。流程:
    `codex/*` 候選推上後跑 `python tools/pr_review.py`(開／找 PR,經 repo wrapper `tools/codex_review.sh` 唯讀審查
    `merge-base(main, head)..head`;不貼 diff,MCP 與直接 `codex exec` 都不用)
