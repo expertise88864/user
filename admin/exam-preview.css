@@ -113,7 +113,9 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-progress-bar{flex-wrap:wrap;gap:10px;align-items:center}
 .ex-table-wrap{overflow-x:auto}
 .ex-links summary{cursor:pointer}.ex-links summary h2{display:inline;margin:0}.ex-links details[open] summary{margin-bottom:6px}
-@media print,(min-width:768px){.ex-links summary{list-style:none;cursor:default;pointer-events:none}.ex-links summary::-webkit-details-marker{display:none}.ex-links details::details-content{content-visibility:visible;block-size:auto}}
+@media print,(min-width:768px){.ex-links details[open]>summary{list-style:none;cursor:default;pointer-events:none}.ex-links details[open]>summary::-webkit-details-marker{display:none}.ex-links details::details-content{content-visibility:visible;block-size:auto}}
+/* A closed list is no longer a control only where the rule above shows it: without that and without a script it must open. */
+@supports selector(::details-content){@media print,(min-width:768px){.ex-links summary{list-style:none;cursor:default;pointer-events:none}.ex-links summary::-webkit-details-marker{display:none}}}
 .ex-table-wrap.ex-wide{overscroll-behavior-x:contain}
 .ex-table-wrap.ex-wide tr>:first-child :is(.ex-qref,.ex-ref){white-space:normal}
 #qs-h,#concepts-h{scroll-margin-top:80px}
@@ -173,10 +175,10 @@ body:not(.ex-quiz) .ex-opt input{display:none}
 .ex-list li::marker{color:var(--teal-deep)}
 .ex-info-banner{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 14px;margin:14px 0 22px;padding:12px 16px;border-radius:12px;background:var(--ac-soft);text-decoration:none;color:var(--ink)}
 .ex-info-banner:hover{text-decoration:underline;text-underline-offset:3px}
-.ex-info-banner-k{font-weight:700;color:var(--ac);font-size:14px}
+.ex-info-banner-k{font-weight:700;color:var(--ac);font-size:14px;grid-column:1;grid-row:1}
 .ex-info-banner-t{font-size:14px;color:var(--ink-2);grid-row:2}
 .ex-info-banner-go{font-weight:700;color:var(--ac);grid-column:2;grid-row:1/3}
-@media(min-width:640px){.ex-info-banner{grid-template-columns:auto 1fr auto}.ex-info-banner-t{grid-row:1}.ex-info-banner-go{grid-column:3;grid-row:1}}
+@media(min-width:640px){.ex-info-banner{grid-template-columns:auto 1fr auto}.ex-info-banner-t{grid-column:2;grid-row:1}.ex-info-banner-go{grid-column:3;grid-row:1}}
 :root[data-theme="dark"] :is(.ex-info-banner-k,.ex-info-banner-go){color:#a9bccd}
 .ex-main[data-exam-page="info"] :is(.ex-meta,.ex-lead,.ex-list) a{color:var(--teal-deep);text-decoration:underline;text-underline-offset:2px}
 :root[data-theme="dark"] .ex-main[data-exam-page="info"] :is(.ex-meta,.ex-lead,.ex-list) a{color:#a9bccd}
@@ -223,7 +225,6 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
-.ex-legend>span{white-space:nowrap}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef5f5;padding:0 6px;border-radius:4px}
 :root[data-theme="dark"] .ex-toc{background:#25231f;border-color:#38342e}
 :root[data-theme="dark"] .ex-toc.ex-toc-mobile{background:none}
