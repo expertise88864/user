@@ -122,6 +122,30 @@ module.exports = async function checkHospitalServices(browser) {
     });
   }
 
+  // 第一次打開的總覽：科別按鈕帶到那一類，打到一半的診間號碼不會被每分鐘的重畫清掉。
+  await visit('', {}, down, async page => {
+    await page.locator('#t1 a', { hasText: '外科' }).first().waitFor();
+    await page.locator('#rm').fill('1');
+    await page.clock.runFor(65e3);
+    assert.deepEqual(await page.evaluate(() => [document.activeElement.id, document.activeElement.value]), ['rm', '1']);
+    await page.locator('#rm').fill('102');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => location.hash === '#light/102');
+    assert.equal(await page.locator('.rm').first().inputValue(), '102');
+    await page.goBack();
+    await page.locator('#t1 a', { hasText: '外科' }).first().click();
+    await page.locator('#deps .allb', { hasText: '外科' }).waitFor();
+  });
+  // 國定假日不說「今天開完了」；地圖上的字不可以超出框。
+  const HOLIDAY = Date.UTC(2026, 11, 25, 2, 0), LATE = Date.UTC(2026, 11, 28, 15, 30);
+  for (const [time, words] of [[HOLIDAY, '假日請確認'], [SUNDAY, '今天沒車'], [LATE, '今天開完了']]) {
+    await visit('#shuttle', {}, down, async page => {
+      assert.match(await page.locator('#map .pl[data-k="main"]').textContent(), new RegExp(words));
+      assert.deepEqual(await page.locator('#sign a').evaluateAll(all => all.map(a => getComputedStyle(a).color)), time === HOLIDAY ? ['rgb(255, 255, 255)'] : []);
+      assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#map .pl')].filter(g => { const box = g.querySelector('rect').getBBox(); return [...g.querySelectorAll('text')].some(t => t.getBBox().width > box.width - 6); }).map(g => g.dataset.k)), []);
+    }, time);
+  }
+
   // 總覽查受傷的代碼：點進去以後，就診階段的說明還在。
   await visit('', {}, down, async page => {
     for (const [code, note] of [['S52.501K', 'K，後續就診'], ['S00.01XS', 'S，後遺症']]) {

@@ -38,7 +38,7 @@
 .cm .btn.ghost{background:none;color:var(--ac);border-color:var(--line)}
 .cm .btn.ghost:hover{border-color:var(--ac)}
 .cm .btn.s{min-height:36px;padding:3px 15px;font-size:14.5px;border-radius:8px}
-.cm [data-theme=dark] .btn:not(.ghost){color:#10202e}
+:root[data-theme=dark] .cm .btn:not(.ghost){color:#10202e}
 .cm .link{border:0;background:none;padding:4px 0;color:var(--ac);text-decoration:underline;text-underline-offset:4px}
 .cm input,.cm select{width:100%;min-height:46px;border:1px solid #bdb7af;border-radius:10px;padding:8px 14px;background:var(--card);font-size:17px}
 .cm input:focus{outline:2.5px solid var(--ac);outline-offset:-1px;border-color:transparent}
@@ -67,7 +67,7 @@
 .cm .mini{flex:none;width:158px;align-self:end}
 .cm .mini svg{display:block;width:100%}
 .cm .sky rect{fill:#cfd6dc;transition:fill .15s}
-.cm [data-theme=dark] .sky rect{fill:#3d474f}
+:root[data-theme=dark] .cm .sky rect{fill:#3d474f}
 .cm .sky .gr{stroke:#a9a39b;stroke-width:1.5}
 .cm .tile:hover .mini rect{fill:#a9c0d4}
 .cm .adder{display:grid;grid-template-columns:auto minmax(0,420px) 1fr;gap:14px;align-items:center;margin-bottom:22px}
@@ -365,9 +365,9 @@
 .cm #view{padding-top:26px}
 .cm .ph{margin-bottom:18px}
 .cm .hero{margin-bottom:18px}
-.cm h2.go,.cm .q h2 .go{margin:0;padding:0;font-size:21px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:space-between;text-decoration:none}
-.cm h2.go:after,.cm .q .go:after{width:9px;height:9px;margin:0;flex:none;color:var(--mu);transition:transform .2s var(--ease)}
-.cm .tile:hover h2.go:after,.cm .q .go:hover:after{margin:0;transform:translateX(4px) rotate(45deg);color:var(--ac)}
+.cm h2 .go{margin:0;padding:0;font-size:21px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:space-between;text-decoration:none}
+.cm h2 .go:after{width:9px;height:9px;margin:0;flex:none;color:var(--mu);transition:transform .2s var(--ease)}
+.cm .big3 .tile:hover h2 .go:after,.cm .q .go:hover:after{margin:0;transform:translateX(4px) rotate(45deg);color:var(--ac)}
 .cm .big3 .tile{min-height:0;padding:20px 22px 12px}
 .cm .rows{display:grid;grid-template-columns:fit-content(5.2em) minmax(0,1fr) auto;column-gap:14px;margin-top:8px}
 .cm .rows li{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;padding:11px 0;border-top:1px solid var(--hair)}
@@ -376,11 +376,17 @@
 .cm .rows span{grid-column:2;grid-row:2;color:var(--ink2);font-size:14.5px;line-height:1.45}
 .cm .rows em{grid-column:3;grid-row:1/3;font-size:30px;font-weight:700;line-height:1;letter-spacing:-.02em;text-align:right}
 .cm .rows em i{font-size:15px;font-weight:400;letter-spacing:0;margin-left:3px;color:var(--mu)}
-.cm .rows .none{display:block;padding:26px 0;color:var(--mu)}
+.cm .sign a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.cm .rows .none{display:block;padding:14px 0 8px;color:var(--ink2);font-size:15px}
+.cm .big3 .tile{position:relative}
+.cm .big3 h2 .go:before{content:"";position:absolute;inset:0;border-radius:14px}
+.cm .big3 .quick a,.cm .ask input,.cm .ask button{position:relative;z-index:1}
+.cm .ask p{display:flex;gap:10px;margin-top:8px}
+.cm .ask input{min-width:0;flex:1;height:46px;padding:0 14px;border:1px solid var(--mu);border-radius:10px;background:var(--card);color:var(--ink);font-size:17px}
 .cm #t2 em{color:var(--ac)}
-.cm .t-bus h2.go,.cm .t-bus .cap{color:#fff}
+.cm .t-bus h2 .go,.cm .t-bus .cap{color:#fff}
 .cm .t-bus .cap{color:#cfe0ef}
-.cm .t-bus h2.go:after,.cm .t-bus:hover h2.go:after{color:#cfe0ef}
+.cm .t-bus h2 .go:after,.cm .big3 .t-bus:hover h2 .go:after{color:#cfe0ef}
 .cm .t-bus .rows li{border-color:#ffffff26}
 .cm .t-bus .rows small,.cm .t-bus .rows span,.cm .t-bus .rows em i{color:#cfe0ef}
 .cm .t-bus .amber em,.cm .t-bus .amber em i{color:#ffdd7a}
@@ -452,8 +458,8 @@
 .cm .body .no{fill:var(--hair)!important;cursor:default!important}
 .cm .body .on{fill:var(--ac)!important}
 .cm .body text{font-size:12px;fill:var(--mu)}
-.cm [data-theme=dark] .body path[data-k]{fill:#38526a}
-.cm [data-theme=dark] .body .hv{fill:#5f87aa!important}
+:root[data-theme=dark] .cm .body path[data-k]{fill:#38526a}
+:root[data-theme=dark] .cm .body .hv{fill:#5f87aa!important}
 .cm .hov{text-align:center;color:var(--mu);min-height:28px;margin:4px 0 8px}
 .cm .hov b{color:var(--ink)}
 .cm .pp select{min-height:44px;font-size:15px}
