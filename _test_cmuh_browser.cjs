@@ -15,7 +15,7 @@ module.exports = async function checkHospitalServices(browser) {
   const csp = JSON.parse(fs.readFileSync('vercel.json', 'utf8')).headers.find(entry => entry.source === '/(.*)')
     .headers.find(header => header.key === 'Content-Security-Policy').value;
 
-  async function visit(hash, saved, answer, check) {
+  async function visit(hash, saved, answer, check, time = SUNDAY) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block', timezoneId: 'America/New_York' });
     try {
       const asked = [];
@@ -33,7 +33,7 @@ module.exports = async function checkHospitalServices(browser) {
       });
       const page = await context.newPage(), errors = [];
       page.on('pageerror', error => errors.push(error.message));
-      await page.clock.install({ time: SUNDAY });
+      await page.clock.install({ time });
       await page.addInitScript(items => {
         if (localStorage.getItem('cmuh.test')) return;
         localStorage.setItem('cmuh.test', '1');
@@ -73,6 +73,16 @@ module.exports = async function checkHospitalServices(browser) {
     assert.match(await first.innerText(), /本週[\s\S]*12\/28–1\/2[\s\S]*1 節可掛/);
     assert.equal(await page.evaluate(() => document.activeElement.dataset.w), '1');
   });
+
+  // 星期一 11:55 還能掛的上午診，過了中午就不列；按鈕還有焦點也一樣。
+  const noon = Date.UTC(2026, 11, 28, 3, 55), morning = { ...doctor(noon), slots: [slot('2026-12-28', 9), ...SLOTS] };
+  await visit('#doctor', { docs: ['D00001'], live: { D00001: morning } }, query => query.has('room') ? down() : morning, async page => {
+    await page.locator('.doc [data-w="0"]').click();
+    assert.match(await page.locator('.doc .wg').first().innerText(), /2 節可掛/);
+    await page.clock.runFor(10 * 60e3);
+    assert.match(await page.locator('.doc .wg').first().innerText(), /1 節可掛/);
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.w), '0');
+  }, noon);
 
   // 總覽查受傷的代碼：點進去以後，就診階段的說明還在。
   await visit('', {}, down, async page => {

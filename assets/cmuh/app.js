@@ -223,8 +223,8 @@ V.doctor=(el,arg)=>{const week={};
    const n=$('.near',c);if(n)n.onclick=()=>to(+n.dataset.near,'.near')})}
  const again=age=>renew(myDocs(),age,()=>{if($('#docs'))draw()});
  draw();const lamp=()=>askLights(myDocs().flatMap(d=>today(d).slice(0,1).map(x=>x.room)));lamp();
- let sig='',day=+day0(now());const spot=()=>{const b=document.activeElement,c=b?.closest('#docs .doc');if(!c)return'';const k=['w','p','near'].find(x=>x in b.dataset);return`[data-c="${c.dataset.c}"] `+(k==='near'?'.near':k?`[data-${k}="${b.dataset[k]}"]`:b.matches('.x')?'.x':b.matches('a.nowline')?'a.nowline':'.weeks [aria-pressed=true]')};
- tick=()=>{lamp();again(18e5);const t=+day0(now()),a=myDocs().map(d=>`${nowRoom(d)?.cur||0}${fresh(d)}${upcoming(d).length}`).join(),at=spot();if(t===day&&(a===sig||at))return;sig=a;day=t;draw();if(at)($('#docs '+at)||$('#docs '+at.split(' ')[0]+' .weeks button'))?.focus()};
+ let sig='';const spot=()=>{const b=document.activeElement,c=b?.closest('#docs .doc');if(!c)return'';const k=['w','p','near'].find(x=>x in b.dataset);return`[data-c="${c.dataset.c}"] `+(k==='near'?'.near':k?`[data-${k}="${b.dataset[k]}"]`:b.matches('.x')?'.x':b.matches('a.nowline')?'a.nowline':'.weeks [aria-pressed=true]')};
+ tick=()=>{lamp();again(18e5);const a=+day0(now())+myDocs().map(d=>`${nowRoom(d)?.cur||0}${fresh(d)}${upcoming(d).length}`).join(),at=spot();if(a===sig)return;sig=a;draw();if(at)($('#docs '+at)||$('#docs '+at.split(' ')[0]+' .weeks button'))?.focus()};
  /* 打開時超過五分鐘就再查一次；一直開著的，半小時查一次 */
  again(3e5)};
 
