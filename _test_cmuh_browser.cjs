@@ -83,6 +83,22 @@ module.exports = async function checkHospitalServices(browser) {
     assert.match(await page.locator('.doc .wg').first().innerText(), /1 節可掛/);
     assert.equal(await page.evaluate(() => document.activeElement.dataset.w), '0');
   }, noon);
+  // 停在某一診的「掛號」連結時也一樣；那一診自己過了時間，才回到選週次的按鈕。
+  await visit('#doctor', { docs: ['D00001'], live: { D00001: morning } }, query => query.has('room') ? down() : morning, async page => {
+    const links = page.locator('.doc .btn', { hasText: /^掛號$/ });
+    const at = () => page.evaluate(() => document.activeElement.getAttribute('aria-label'));
+    const [first, second] = await links.evaluateAll(all => all.map(link => link.getAttribute('aria-label')));
+    await links.nth(1).focus();
+    await page.clock.runFor(10 * 60e3);
+    assert.equal(await links.first().getAttribute('aria-label'), second);
+    assert.equal(await at(), second);
+    assert.notEqual(first, second);
+  }, noon);
+  await visit('#doctor', { docs: ['D00001'], live: { D00001: morning } }, query => query.has('room') ? down() : morning, async page => {
+    await page.locator('.doc .btn', { hasText: /^掛號$/ }).first().focus();
+    await page.clock.runFor(10 * 60e3);
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.w), '0');
+  }, noon);
 
   // 總覽查受傷的代碼：點進去以後，就診階段的說明還在。
   await visit('', {}, down, async page => {
