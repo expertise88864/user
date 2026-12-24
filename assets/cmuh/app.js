@@ -159,11 +159,11 @@ V['']=el=>{
  </div>`;
  searchBox();
  const row=(a,b,c,d,k='')=>`<li class="${k}"><small>${a}</small><b>${b}</b><span class="num">${c}</span><em class="num">${d}</em></li>`;
- /* 內容沒變就不重畫，打到一半的診間號碼才不會不見 */
- const was={},put=(id,h)=>{if(was[id]===h)return;was[id]=h;$(id).innerHTML=h;const go=$('form',$(id));if(go)go.onsubmit=e=>{e.preventDefault();const r=plain($('input',go).value);location.hash=/^[A-Z]?\d{1,4}$/.test(r)?'#light/'+r:'#light'}};
+ /* 內容沒變就不重畫；診間號碼打到一半時，等打完再換內容 */
+ const was={},put=(id,h)=>{const box=$('form input',$(id));if(was[id]===h||box&&(box.value||box===document.activeElement))return;was[id]=h;$(id).innerHTML=h;const go=$('form',$(id));if(go)go.onsubmit=e=>{e.preventDefault();const r=plain($('input',go).value);location.hash=/^[A-Z]?\d{1,4}$/.test(r)?'#light/'+r:'#light'}};
  const draw=()=>{const n=now();$('#day').textContent=`${n.getMonth()+1} 月 ${n.getDate()} 日 ${wdName(n)}　${hm(n)}`;
-  const ds=myDocs().slice(0,3);put('#t1',ds.map(d=>{const x=upcoming(d).find(canBook);if(!fresh(d))return row(deptName(d),esc(d.name),d.miss?'暫時查不到':'正在更新…','');return row(deptName(d),esc(d.name),x?`${md(x.d)} ${wdName(x.d)}${x.part}`:upcoming(d).length?'九週內都滿了':'九週內沒有門診',x&&x.n!==null?`${x.n}<i>人</i>`:'')}).join('')||`<li class="none"><p>選科別，加入常看的醫師</p>${GROUPS.length?quick(GROUPS.map(([g])=>['#doctor/'+encodeURIComponent(g),esc(g)])):''}</li>`);
-  askLights(slots().map(s=>s.room));const rs=slots().map(s=>[s,shown(s.room)]).filter(x=>x[1]).slice(0,3);put('#t2',rs.map(([s,r])=>{const t=turn(r,+s.no);return row(esc(r.doc.dep||'總院'),esc(r.doc.name),`${r.room} 診　${r.closed||r.off?'':t.k==='wait'?t.ahead?`您前面 ${t.ahead} 位`:'您前面沒有人':`等待 ${count(r,'wait')} 人`}`,r.closed?'關診':r.cur?`${r.cur}<i>號</i>`:r.started?'看診中':'未開始')}).join('')||'<li class="none"><form class="ask"><label for="rm">掛號單上的診間號碼</label><p><input id="rm" class="num" maxlength="5" autocomplete="off" placeholder="例如 102"><button type="submit" class="btn">看進度</button></p></form></li>');
+  const ds=myDocs().slice(0,3);put('#t1',ds.map(d=>{const x=upcoming(d).find(canBook);if(!fresh(d))return row(deptName(d),esc(d.name),d.miss?'暫時查不到':'正在更新…','');return row(deptName(d),esc(d.name),x?`${md(x.d)} ${wdName(x.d)}${x.part}`:upcoming(d).length?'九週內都滿了':'九週內沒有門診',x&&x.n!==null?`${x.n}<i>人</i>`:'')}).join('')||`<li class="none"><p>選科別，加入常看的醫師</p>${GROUPS.length?quick(GROUPS.map(([g])=>['#doctor/類別/'+encodeURIComponent(g),esc(g)])):''}</li>`);
+  askLights(slots().map(s=>s.room));const rs=slots().map(s=>[s,shown(s.room)]).filter(x=>x[1]).slice(0,3);put('#t2',rs.map(([s,r])=>{const t=turn(r,+s.no);return row(esc(r.doc.dep||'總院'),esc(r.doc.name),`${r.room} 診　${r.closed||r.off?'':t.k==='wait'?t.ahead?`您前面 ${t.ahead} 位`:'您前面沒有人':`等待 ${count(r,'wait')} 人`}`,r.closed?'關診':r.cur?`${r.cur}<i>號</i>`:r.started?'看診中':'未開始')}).join('')||(now().getHours()>6&&slots().some(s=>s.room&&!lightOf(s.room))?'<li class="none">正在向院方查詢…</li>':'<li class="none"><form class="ask"><label for="rm">掛號單上的診間號碼</label><p><input id="rm" class="num" maxlength="5" autocomplete="off" placeholder="例如 102"><button type="submit" class="btn">看進度</button></p></form></li>'));
   const M=D.lines.find(l=>l.key==='main'),o=D.lines.filter(l=>l!==M).map(l=>[l,nextBuses(l.there,n,1)[0]]).filter(x=>x[1]).sort((a,b)=>a[1].at-b[1].at)[0];
   $('#t3').innerHTML=[['往',M.there.b,M.there],['回','總院',M.back],...(o?[['往',o[0].there.b,o[0].there]]:[])].map(([a,k,w])=>{const b=busWords(w,n);return row(a,k,`${b.today?b.b.x:`${mdw(b.b.at)} ${b.b.x}`} 開`,b.big.replace(/(分|小時)/g,'<i>$1</i>'),b.cls)}).join('')};
  names.then(()=>{if($('#t1'))draw()});
@@ -187,7 +187,7 @@ function searchBox(){const box=$('#all'),drop=$('#alls');
 
 
 /* ---------- 醫師門診：自己加入醫師，並排比較 ---------- */
-V.doctor=(el,arg)=>{const week={};
+V.doctor=(el,arg,group)=>{const week={};
  el.innerHTML=`<header class="ph"><h1>醫師門診</h1><p>加入常看的醫師，下次打開還在。只記在這台裝置。</p></header>
  <div class="adder"><label for="dq">加入醫師</label><div class="combo"><input id="dq" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="dl" placeholder="醫師姓名或科別"><div id="dl" class="drop" hidden></div></div><div class="chips" id="deps" role="group" aria-label="依科別找"></div></div>
  <div class="docs" id="docs"></div><p class="mu note">「掛號」會開啟院方頁面。人數每次打開時更新，以院方為準。</p>`;
@@ -210,7 +210,7 @@ V.doctor=(el,arg)=>{const week={};
  box.oninput=box.onfocus=find;box.onkeydown=e=>{const b=$('button:not(:disabled)',drop);if(e.key==='Escape')hide();if(drop.hidden||!b)return;if(e.key==='Enter'){e.preventDefault();b.click()}if(e.key==='ArrowDown'){e.preventDefault();b.focus()}};
  drop.onkeydown=e=>{const a=$$('button:not(:disabled)',drop),i=a.indexOf(document.activeElement);if(e.key==='Escape'){hide();box.focus()}if(/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();(a[i+(e.key==='ArrowDown'?1:-1)]||box).focus()}};
  names.then(()=>{if($('#deps'))deps()});
- if(arg)names.then(()=>{if(!$('#dq'))return;if(codeOf(arg))take(codeOf(arg));else if(GROUPS.some(g=>g[0]===arg)){grp=arg;deps()}else{box.value=arg;box.focus();find()}});
+ if(arg)names.then(()=>{if(!$('#dq'))return;if(group){if(GROUPS.some(g=>g[0]===group)){grp=group;deps()}}else if(codeOf(arg))take(codeOf(arg));else{box.value=arg;box.focus();find()}});
  const wkName=i=>i===0?'本週':i===1?'下週':`${i} 週後`;
  /* 重畫會換掉所有按鈕：畫完把鍵盤焦點放回同一個；那一診已經過了，就放在選週次的按鈕 */
  function draw(){const at=spot();paint();if(at)($('#docs '+at)||$('#docs '+at.split(' ')[0]+' .weeks [aria-pressed=true]'))?.focus({preventScroll:true})}
@@ -288,7 +288,7 @@ V.shuttle=(el,key,dir)=>{let line=D.lines.find(l=>l.key===key)||D.lines.find(l=>
  const pick=k=>{line=D.lines.find(l=>l.key===k);draw()};
  $$('#dir button').forEach((b,i)=>b.onclick=()=>{back=!!i;draw()});$$('#wds button').forEach(b=>b.onclick=()=>{wd=+b.dataset.w;draw()});
  const box=$('#stops'),go=()=>{if(!box.isConnected)return clearInterval(timer);const r=onTheWay(back?line.back:line.there);box.classList.toggle('on',!!r);box.style.setProperty('--p',r?r.part.toFixed(4):0);const t=$('#way');t.textContent=r?`${r.x} 開的車，約 ${r.left} 分後到`:''},timer=setInterval(go,1000);
- const draw=()=>{const at=document.activeElement?.closest('#map [data-k],#lines [data-k]'),box=at?.closest('#map')?'map':'lines',way=l=>back?l.back:l.there,w=way(line),n=now(),s=busWords(w,n),b=s.b,next=nextBuses(w,n,4).slice(1).filter(x=>+day0(x.at)===+day0(b.at)),later=w.later[b.x],full=line.name.match(/（.*）/)?.[0]||'';
+ const draw=()=>{const at=document.activeElement?.closest('#map [data-k],#lines [data-k],#sign a'),box=at?.closest('#map,#lines,#sign').id,way=l=>back?l.back:l.there,w=way(line),n=now(),s=busWords(w,n),b=s.b,next=nextBuses(w,n,4).slice(1).filter(x=>+day0(x.at)===+day0(b.at)),later=w.later[b.x],full=line.name.match(/（.*）/)?.[0]||'';
   $('#clk').textContent=`現在 ${hm(n)}`;press($$('#dir button'),$$('#dir button')[+back]);
   $('#sign').innerHTML=`<div class="sign ${s.cls}"><h2>${w.a}<i>→</i>${w.b}</h2><p>在${w.stops[0]}上車</p><div class="sr1"><b class="num${s.today?'':' day'}">${s.today?(s.m<1?'開車中':s.m<60?`${s.m}<small>分鐘</small>`:`${Math.floor(s.m/60)}<small>小時</small>${s.m%60}<small>分</small>`):`${mdw(b.at)}`}</b><span class="num">${b.x} 開</span></div><p class="num">${next.length?`接著 ${next.map(x=>x.x).join('　')}`:'這是最後一班'}</p>${holiday(n)?`<p>今天是國定假日，有沒有開車請看<a href="https://www.cmuh.cmu.edu.tw/Contact/HospitalShuttle" ${ext}>院方公告</a></p>`:''}</div>`;
   $('#stops').innerHTML=w.stops.map((x,i)=>`<li><time class="num">${i===0?b.x:later?later[i-1]:''}</time><span>${x}</span></li>`).join('')+'<li class="ln" aria-hidden="true"><i></i><b></b></li>';$('#stops').style.setProperty('--n',w.stops.length);go();
@@ -302,7 +302,7 @@ V.shuttle=(el,key,dir)=>{let line=D.lines.find(l=>l.key===key)||D.lines.find(l=>
    D.lines.map(l=>{const[t,[x,y]]=SPOT[l.key],u=busWords(way(l),n),on=l===line,flat=l.key==='main',W=flat?Math.max(150,(t.length+1+u.big.length)*15+26):Math.max(92,t.length*15+18,u.big.length*9+34),H=flat?27:46;return`<g class="pl ${u.cls}${on?' on':''}" data-k="${l.key}" tabindex="0" role="button" aria-label="${t} ${u.big}"><rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="8"/>${flat?`<text x="${x}" y="${y+5}">${t}　<tspan class="b">${u.big}</tspan></text>`:`<text x="${x}" y="${y-5}">${t}</text><text class="b" x="${x}" y="${y+14}">${u.big}</text>`}</g>`}).join('');
   seen=id;$$('#map .pl').forEach(g=>{g.onclick=()=>pick(g.dataset.k);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g.dataset.k)}}});
   $('#lines').innerHTML=`<div class="lh"><span>${back?'從':'往'}</span><span>在哪裡上車</span><span>還有</span><span>下一班</span><span>末班</span></div>`+D.lines.map(l=>{const x=way(l),u=busWords(x,n);return`<button type="button" data-k="${l.key}" aria-pressed="${l===line}"><b>${l.name}</b><span>${x.stops[0]}</span><em class="num ${u.cls}">${u.big}</em><span class="num">${u.today?u.b.x:mdw(u.b.at)}</span><span class="num">${u.today?openTo(x,n.getDay()).at(-1)||'':''}</span></button>`}).join('');
-  $$('#lines button').forEach(b=>b.onclick=()=>pick(b.dataset.k));if(at)$(`#${box} [data-k="${at.dataset.k}"]`).focus({preventScroll:true})};
+  $$('#lines button').forEach(b=>b.onclick=()=>pick(b.dataset.k));if(at)$(`#${box} ${at.dataset.k?`[data-k="${at.dataset.k}"]`:'a'}`)?.focus({preventScroll:true})};
  draw();tick=draw};
 
 /* ---------- 院內位置 ---------- */

@@ -135,7 +135,34 @@ module.exports = async function checkHospitalServices(browser) {
     await page.goBack();
     await page.locator('#t1 a', { hasText: '外科' }).first().click();
     await page.locator('#deps .allb', { hasText: '外科' }).waitFor();
+    // 「精神科」是大類也是科別：從搜尋點進去要列出那一科的醫師。
+    await page.goto(ORIGIN + '/cmuh#');
+    await page.locator('#all').fill('精神科');
+    await page.locator(`#alls a[href="#doctor/${encodeURIComponent('精神科')}"]`).click();
+    await page.locator('#dl button').first().waitFor();
+    await page.goto(ORIGIN + '/cmuh#');
+    await page.locator('#t1 a', { hasText: '精神科' }).click();
+    await page.locator('#deps .allb', { hasText: '精神科' }).waitFor();
   });
+  // 記住的診間慢慢才有回答：打到一半的另一個號碼要留著，清空離開後才換成進度。
+  const MORNING = Date.UTC(2026, 11, 28, 2, 0), slow = [];
+  const LIGHT = at => ({ room: '101', name: '王小明', part: '上午', light: 1, rows: [[1, 'd'], [2, 'w']], closed: false, off: false, from: '', at });
+  await visit('', { rooms: [{ room: '101', no: '' }] }, query => query.has('room') ? new Promise(done => slow.push(done)) : down(), async page => {
+    await page.locator('#t2', { hasText: '正在向院方查詢' }).waitFor();
+    while (!slow.length) await page.waitForTimeout(50);
+    slow.splice(0).forEach(done => done(down()));
+    const box = page.locator('#rm');
+    await box.waitFor();
+    await box.fill('10');
+    while (!slow.length) { await page.clock.runFor(10e3); await page.waitForTimeout(50); }
+    slow.splice(0).forEach(done => done(LIGHT(MORNING)));
+    await page.waitForTimeout(300);
+    assert.deepEqual(await page.evaluate(() => [document.activeElement.id, document.activeElement.value]), ['rm', '10']);
+    await box.fill('');
+    await box.blur();
+    while (await box.count()) { slow.splice(0).forEach(done => done(LIGHT(MORNING))); await page.clock.runFor(10e3); await page.waitForTimeout(50); }
+    assert.match(await page.locator('#t2').innerText(), /王小明/);
+  }, MORNING);
   // 國定假日不說「今天開完了」；地圖上的字不可以超出框。
   const HOLIDAY = Date.UTC(2026, 11, 25, 2, 0), LATE = Date.UTC(2026, 11, 28, 15, 30);
   for (const [time, words] of [[HOLIDAY, '假日請確認'], [SUNDAY, '今天沒車'], [LATE, '今天開完了']]) {
@@ -143,6 +170,12 @@ module.exports = async function checkHospitalServices(browser) {
       assert.match(await page.locator('#map .pl[data-k="main"]').textContent(), new RegExp(words));
       assert.deepEqual(await page.locator('#sign a').evaluateAll(all => all.map(a => getComputedStyle(a).color)), time === HOLIDAY ? ['rgb(255, 255, 255)'] : []);
       assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#map .pl')].filter(g => { const box = g.querySelector('rect').getBBox(); return [...g.querySelectorAll('text')].some(t => t.getBBox().width > box.width - 6); }).map(g => g.dataset.k)), []);
+      if (time !== HOLIDAY) return;
+      await page.locator('#sign a').focus();
+      const before = await page.locator('#sign a').elementHandle();
+      await page.clock.runFor(65e3);
+      assert.equal(await before.evaluate(old => old.isConnected), false);
+      assert.equal(await page.evaluate(() => document.activeElement.closest('#sign')?.id), 'sign');
     }, time);
   }
 
