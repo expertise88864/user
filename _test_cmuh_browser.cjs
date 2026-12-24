@@ -19,12 +19,12 @@ module.exports = async function checkHospitalServices(browser) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block', timezoneId: 'America/New_York' });
     try {
       const asked = [];
-      await context.route('**/*', route => {
+      await context.route('**/*', async route => {
         const url = new URL(route.request().url());
         if (url.origin !== ORIGIN) return route.abort();
         if (url.pathname === '/api/cmuh') {
           asked.push(url.search);
-          const body = answer(url.searchParams);
+          const body = await answer(url.searchParams);
           return route.fulfill({ status: body.error ? 503 : 200, contentType: 'application/json', body: JSON.stringify(body) });
         }
         const file = path.join(process.cwd(), path.extname(url.pathname) ? url.pathname : url.pathname + '.html');
@@ -67,8 +67,11 @@ module.exports = async function checkHospitalServices(browser) {
     const first = page.locator('.doc .wg').first();
     assert.match(await first.innerText(), /本週[\s\S]*12\/21–12\/26[\s\S]*沒有門診/);
     assert.match(await page.locator('.doc').innerText(), /最快可以掛[\s\S]*額滿/);
+    // 剛按過的週次按鈕還有焦點，換日照樣要重畫，焦點留在同一顆按鈕上。
+    await page.locator('.doc [data-w="1"]').click();
     await page.clock.runFor(12 * 60e3);
     assert.match(await first.innerText(), /本週[\s\S]*12\/28–1\/2[\s\S]*1 節可掛/);
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.w), '1');
   });
 
   // 總覽查受傷的代碼：點進去以後，就診階段的說明還在。
@@ -94,6 +97,19 @@ module.exports = async function checkHospitalServices(browser) {
     await page.locator('.lampc .me').nth(1).fill('25');
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('cmuh.rooms')));
     assert.deepEqual(saved, [{ room: '101', no: '25' }, ...rooms.slice(1)]);
+  });
+
+  // 九間一起查：同時送出的不超過伺服器排得下的數量，最後每一間都有答案。
+  let open = 0, most = 0;
+  await visit('#light/201', { rooms }, async query => {
+    most = Math.max(most, ++open);
+    await new Promise(done => setTimeout(done, 60));
+    open -= 1;
+    return { room: query.get('room'), name: '王小明', part: '晚上', light: 1, rows: [[1, 'd'], [2, 'w']], closed: false, off: false, from: '', at: SUNDAY };
+  }, async (page, asked) => {
+    await page.waitForFunction(() => document.querySelectorAll('.lampc .cur').length === 9);
+    assert.equal(asked[0], '?room=201');
+    assert.ok(most <= 6, `${most} at once`);
   });
 };
 

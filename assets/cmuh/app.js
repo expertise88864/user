@@ -91,9 +91,11 @@ function keepLight(v){if(v.error){LIGHTS.set(v.room,{room:v.room,error:v.error,a
  const start=v.from?at4(v.from):null,k=KNOWN.find(x=>x.name===v.name);
  LIGHTS.set(v.room,{room:v.room,doc:{name:v.name,dep:k?k.dep.split('、')[0]:''},total:v.rows.length,cur:v.light,st,closed:v.closed,off:v.off,started,start,part:v.part,done,pace:v.closed?null:paceOf(v,done,start),at:v.at})}
 const lightOf=no=>LIGHTS.get(plain(no)),shown=no=>{const x=lightOf(no);return x&&!x.error?x:null};
+/* 伺服器一次只排八個查詢：最多同時問六間，問完再問下一間 */
+const queue=[];let busy=0;const send=()=>{while(busy<6&&queue.length){busy++;queue.shift()().finally(()=>{busy--;send()})}},turnTo=f=>new Promise((ok,no)=>{queue.push(()=>f().then(ok,no));send()});
 /* 太舊才再問；半夜不問 */
 function askLights(rooms){if(now().getHours()<7)return;for(const no of new Set(rooms.map(plain).filter(x=>/^[A-Z]?\d{1,4}$/.test(x)))){const x=LIGHTS.get(no);if(looking.has(no)||x&&Date.now()-(x.seen||0)<FRESH)continue;looking.add(no);
- fetch('/api/cmuh?room='+no).then(r=>r.json()).catch(()=>({error:'busy'})).then(v=>{looking.delete(no);const old=LIGHTS.get(no);if(v.error==='busy'&&old&&!old.error)old.late=true;else keepLight({...v,room:no});LIGHTS.get(no).seen=Date.now();if(tick)tick()})}}
+ turnTo(()=>fetch('/api/cmuh?room='+no,{signal:AbortSignal.timeout(3e4)})).then(r=>r.json()).catch(()=>({error:'busy'})).then(v=>{looking.delete(no);const old=LIGHTS.get(no);if(v.error==='busy'&&old&&!old.error)old.late=true;else keepLight({...v,room:no});LIGHTS.get(no).seen=Date.now();if(tick)tick()})}}
 const count=(r,s)=>Object.values(r.st).filter(x=>x===s).length;
 /* 我的號碼：前面幾位、大概幾點 */
 function turn(r,v){if(r.closed)return{k:'closed'};if(!v)return{k:'none'};if(!r.st[v])return{k:'bad'};if(r.st[v]==='cur')return{k:'now'};if(r.st[v]==='done')return{k:'done'};if(r.started&&v<r.cur&&r.st[v]==='away')return{k:'missed'};
@@ -221,7 +223,8 @@ V.doctor=(el,arg)=>{const week={};
    const n=$('.near',c);if(n)n.onclick=()=>to(+n.dataset.near,'.near')})}
  const again=age=>renew(myDocs(),age,()=>{if($('#docs'))draw()});
  draw();const lamp=()=>askLights(myDocs().flatMap(d=>today(d).slice(0,1).map(x=>x.room)));lamp();
- let sig='';tick=()=>{lamp();again(18e5);const a=+day0(now())+myDocs().map(d=>`${nowRoom(d)?.cur||0}${fresh(d)}${upcoming(d).length}`).join();if(a!==sig&&!$('#docs').contains(document.activeElement)){sig=a;draw()}};
+ let sig='',day=+day0(now());const spot=()=>{const b=document.activeElement,c=b?.closest('#docs .doc');if(!c)return'';const k=['w','p','near'].find(x=>x in b.dataset);return`[data-c="${c.dataset.c}"] `+(k==='near'?'.near':k?`[data-${k}="${b.dataset[k]}"]`:b.matches('.x')?'.x':b.matches('a.nowline')?'a.nowline':'.weeks [aria-pressed=true]')};
+ tick=()=>{lamp();again(18e5);const t=+day0(now()),a=myDocs().map(d=>`${nowRoom(d)?.cur||0}${fresh(d)}${upcoming(d).length}`).join(),at=spot();if(t===day&&(a===sig||at))return;sig=a;day=t;draw();if(at)($('#docs '+at)||$('#docs '+at.split(' ')[0]+' .weeks button'))?.focus()};
  /* 打開時超過五分鐘就再查一次；一直開著的，半小時查一次 */
  again(3e5)};
 
