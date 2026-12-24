@@ -501,7 +501,14 @@
       if (top >= 72 && top <= window.innerHeight * .6) return;
       // The topics stay in view above the articles when both fit.
       if (top - hub.getBoundingClientRect().top + 72 <= window.innerHeight * .75) showHub(hub);
-      else showHub(head, window.innerHeight * .4);
+      else {
+        var at = window.innerHeight * .4, chip = document.activeElement;
+        // A topic chosen with the keyboard scrolls away: go on from the results, not from there.
+        if (tagsDiv.contains(chip) && chip.matches(':focus-visible') && chip.getBoundingClientRect().top - (top - at) < 72) {
+          document.getElementById('dn-search-status').focus({ preventScroll: true });
+        }
+        showHub(head, at);
+      }
     }
 
     function setActive(tag) {
@@ -605,16 +612,19 @@
       if (DN.isHans && DN.isHans() && !window.DNHans && DN.ensureLangBundle) {
         // Search again once the converter is here (see searchArticleCatalog);
         // the language bundle that loads it may still be on its way.
-        DN.ensureLangBundle().then(function () { return DN.loadHans(); }).then(again).catch(function () {});
+        DN.ensureLangBundle().then(function () { return DN.loadHans(); }).then(function () { if (window.DNHans) again(); }).catch(function () {});
       }
-      var matched = DN.searchArticleCatalog(articles, q, DN.ARTICLES_DESC).map(function (a) { return a.slug; });
+      var matched = DN.searchArticleCatalog(articles, DN.traditionalQuery ? DN.traditionalQuery(q) : q, DN.ARTICLES_DESC).map(function (a) { return a.slug; });
       if (DN.articleWordScore) {
         // Everyday words (羅可坦, 白癜風) put their article first, as in the header search.
         var scores = {}, named = articles.filter(function (a) {
           return !a.unpublished && (scores[a.slug] = DN.articleWordScore(a.slug, q)) > 0;
         }).map(function (a) { return a.slug; }).sort(function (a, b) { return scores[b] - scores[a]; });
         matched = named.concat(matched.filter(function (slug) { return named.indexOf(slug) < 0; }));
-      } else if (DN.loadSearch) DN.loadSearch().then(again, function () {});
+      } else if (DN.loadSearch) {
+        // Only once the words are there: an older bundle without them would search for ever.
+        DN.loadSearch().then(function () { if (DN.articleWordScore) again(); }, function () {});
+      }
       openResults(true);
       var shown = showBySlugs(matched);
       setStatus('找到 ' + shown + ' 篇文章', shown + ' result' + (shown === 1 ? '' : 's'));

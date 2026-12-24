@@ -8,14 +8,15 @@ const ORIGIN = 'https://topic-results.test';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
 
 module.exports = async function checkTopicResults(browser) {
-  async function open(address, width, check) {
-    const context = await browser.newContext({ viewport: { width, height: 800 }, isMobile: width < 768, hasTouch: width < 768, reducedMotion: 'reduce', serviceWorkers: 'block' });
+  async function open(address, width, check, { height = 800, bundle = null } = {}) {
+    const context = await browser.newContext({ viewport: { width, height }, isMobile: width < 768, hasTouch: width < 768, reducedMotion: 'reduce', serviceWorkers: 'block' });
     try {
       await context.route('**/*', route => {
         const url = new URL(route.request().url());
         if (url.origin !== ORIGIN) return route.abort();
         const name = url.pathname.endsWith('/') ? url.pathname + 'index.html' : path.extname(url.pathname) ? url.pathname : url.pathname + '.html';
         const file = path.join(process.cwd(), name);
+        if (bundle !== null && name.endsWith('/blog-search.min.js')) return route.fulfill({ contentType: 'text/javascript', body: bundle });
         if (!fs.existsSync(file)) return route.fulfill({ status: 404, body: '' });
         return route.fulfill({ contentType: TYPES[path.extname(file)] || 'application/octet-stream', body: fs.readFileSync(file) });
       });
@@ -75,6 +76,34 @@ module.exports = async function checkTopicResults(browser) {
       if (!home) assert.ok(await page.locator('.article-list .article-list-item:visible').count() > 40, `${label}: the whole index is back in its place`);
     }));
   }
+  // On a short window a topic chosen with the keyboard scrolls out of sight: Tab goes on from the results.
+  jobs.push(() => open('/', 1280, async page => {
+    const chip = page.locator('.dn-tag-chips-row-primary .dn-tag-chip').nth(1);
+    await chip.waitFor();
+    await chip.focus();
+    await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab'); // focus as a keyboard user has it
+    await page.keyboard.press('Enter');
+    await settle(page);
+    const [id, top] = await page.evaluate(() => [document.activeElement.id, document.activeElement.getBoundingClientRect().top]);
+    assert.equal(id, 'dn-search-status', 'focus is on the results');
+    assert.ok(top >= 0 && top < 420, 'and on screen: ' + top);
+  }, { height: 420 }));
+  jobs.push(() => open('/', 1280, async page => {
+    await page.locator('#dn-search-input').fill('换药');
+    await page.waitForFunction(() => window.DN.traditionalQuery);
+    await settle(page);
+    const hrefs = await page.locator('#dn-hub-results .article-list-item:visible').evaluateAll(cards => cards.map(card => card.getAttribute('href')));
+    assert.ok(hrefs.some(href => /jak/.test(href)), 'a Simplified title word finds the article: ' + hrefs);
+    await page.locator('#dn-search-input').fill('牛皮癬');
+    await settle(page);
+    assert.ok((await state(page)).cards > 0, 'an everyday name finds its article');
+  }));
+  // An older search bundle without the everyday words must not keep the page busy.
+  jobs.push(() => open('/', 1280, async page => {
+    await page.locator('#dn-search-input').fill('psoriasis');
+    await settle(page);
+    assert.ok((await state(page)).cards > 0, 'the catalog still answers');
+  }, { bundle: '' }));
   jobs.push(() => open('/exam/fitz-105', 390, async page => {
     const looks = await page.evaluate(() => ['.ex-more-info>summary', '.ex-links summary h2', '.ex-toc-mobile>summary'].map(selector => {
       const el = document.querySelector(selector), style = getComputedStyle(el), row = el.closest('summary').getBoundingClientRect();

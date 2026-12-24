@@ -135,7 +135,7 @@
       if (!DN._diagramBundleLoading) {
         DN._diagramBundleLoading = new Promise(function (resolve, reject) {
           var s = document.createElement('script');
-          s.src = '/blog/blog-diagrams.min.js?v=202612231330';
+          s.src = '/blog/blog-diagrams.min.js?v=202612241200';
           s.defer = true;
           s.onload = resolve;
           s.onerror = reject;
@@ -855,7 +855,13 @@
     DN.foldFontSizer = fold;
     toggle.addEventListener('click', function () { fold(!wrap.classList.contains('dn-fs-open')); });
     document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) fold(false); });
-    wrap.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fold(false); toggle.focus(); } });
+    wrap.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      fold(false);
+      // Phones hide the toggle and open the control from the toolbar.
+      var bar = document.querySelector('#dn-sticky-cta [data-cta="size"]');
+      (bar && !toggle.getClientRects().length ? bar : toggle).focus();
+    });
     wrap.classList.add('dn-fs-fold');
     wrap.appendChild(toggle);
     document.body.appendChild(wrap);

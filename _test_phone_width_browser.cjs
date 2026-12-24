@@ -54,7 +54,27 @@ module.exports = async function checkPhoneWidth(browser) {
     }
     await context.close();
   }
-  await Promise.all([1, 2, 3, 4].map(worker));
+  // The key above the notes with a browser's enlarged minimum text size, and the hub banner on a wide screen.
+  async function details() {
+    const context = await browser.newContext({ viewport: { width: 360, height: 800 }, serviceWorkers: 'block' });
+    await context.route('**/*', route => {
+      const url = new URL(route.request().url()), file = path.join(process.cwd(), url.pathname);
+      if (url.origin !== ORIGIN) return route.abort();
+      if (!path.extname(file) || !fs.existsSync(file)) return route.fulfill({ status: 404, body: '' });
+      return route.fulfill({ contentType: TYPES[path.extname(file)] || 'application/octet-stream', body: fs.readFileSync(file) });
+    });
+    const page = await context.newPage();
+    await page.goto(ORIGIN + '/en/exam/fitz-80.html', { waitUntil: 'load' });
+    await page.addStyleTag({ content: '.ex-notes-tools,.ex-notes-tools *{font-size:18px!important}' });
+    const over = await page.locator('.ex-legend').evaluate(el => Math.max(...[...el.children].map(part => part.getBoundingClientRect().right)) - el.closest('.ex-content').getBoundingClientRect().right);
+    assert.ok(over <= 0, 'enlarged key stays inside the page: ' + over);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(ORIGIN + '/exam/index.html', { waitUntil: 'load' });
+    const [title, text, arrow] = await page.evaluate(() => ['k', 't', 'go'].map(name => document.querySelector('.ex-info-banner-' + name).getBoundingClientRect().left));
+    assert.ok(title < text && text < arrow, 'the banner reads title, description, arrow: ' + [title, text, arrow]);
+    await context.close();
+  }
+  await Promise.all([1, 2, 3, 4].map(worker).concat(details()));
   assert.deepEqual(wide, [], 'pages wider than the phone');
   return { cases: PAGES.length };
 };

@@ -64,6 +64,11 @@ module.exports = async function checkPhoneReading(browser) {
       await moved('0px');
       assert.equal(await sizer.locator('button[data-size="L"]').isVisible(), false);
       await size.click();
+      await sizer.locator('button[data-size="L"]').focus();
+      await page.keyboard.press('Escape');
+      assert.equal(await sizer.locator('button[data-size="L"]').isVisible(), false);
+      assert.equal(await size.evaluate(el => el === document.activeElement), true, 'Escape returns to the toolbar button');
+      await size.click();
       await sizer.locator('button[data-size="L"]').click();
       assert.equal(await page.evaluate(() => localStorage.getItem('dn-font-size')), 'L');
       await page.mouse.click(100, 300);
@@ -105,6 +110,16 @@ module.exports = async function checkPhoneReading(browser) {
       const list = page.locator('.ex-links ul').first(), details = page.locator('.ex-links details'), open = () => details.evaluate(el => el.open);
       assert.equal(await list.isVisible(), true, 'desktop shows the image links');
       const summary = page.locator('.ex-links summary');
+      // A browser that cannot show a closed list by CSS keeps its summary a control until a script opens the list.
+      const stuck = await page.evaluate(() => {
+        const found = [], walk = (rules, guarded) => [...rules].forEach(rule => {
+          if (rule.style && rule.style.pointerEvents === 'none' && /\.ex-links/.test(rule.selectorText) && !guarded && !/\[open\]/.test(rule.selectorText)) found.push(rule.selectorText);
+          if (rule.cssRules) walk(rule.cssRules, guarded || (rule instanceof CSSSupportsRule && /details-content/.test(rule.conditionText)));
+        });
+        [...document.styleSheets].forEach(sheet => { try { walk(sheet.cssRules, false); } catch { /* another origin */ } });
+        return found;
+      });
+      assert.deepEqual(stuck, [], 'no closed list without a way to open it');
       assert.equal(await summary.evaluate(el => el.tabIndex), -1, 'no keyboard stop on desktop');
       await summary.evaluate(el => el.click());
       assert.equal(await open(), true, 'desktop cannot fold the list');

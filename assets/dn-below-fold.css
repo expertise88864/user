@@ -128,7 +128,7 @@ article h2[id]{scroll-margin-top:84px}
   :root[data-theme="dark"] :is(.advanced .lbl){color:var(--ac)}
   :root[data-theme="dark"] :is(.key-points .lbl,.key-fact .lbl,.scar-card .tx,.faq-cat-pill){color:var(--teal-deep)}
   :root[data-theme="dark"] :is(.qa-q h4,.qa-a>div){color:var(--ink)}
-  :root[data-theme="dark"] :is(.fig,.figure,.dn-med-fig){--ink:#262523;--ink-2:#4d4a45;--muted:#6b675f;--ac:#46607a;--teal-deep:#46607a;background:#fff;color:#262523}
+  :root[data-theme="dark"] :is(.fig,.figure,.dn-med-fig){--surface:#fff;--ink:#262523;--ink-2:#4d4a45;--muted:#6b675f;--ac:#46607a;--teal-deep:#46607a;background:#fff;color:#262523}
   :root[data-theme="dark"] :is(.fig,.figure,.dn-med-fig) :is(figcaption,.figcap) :is(strong,a,.dn-cite){color:inherit}
 :root[data-theme="dark"] :is(.fig,.figure,.dn-med-fig) :is(figcaption,.figcap){color:#4d4a45}
   :root[data-theme="dark"] ol.references :is(em,strong){color:var(--ink)!important}

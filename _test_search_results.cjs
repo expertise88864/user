@@ -258,6 +258,32 @@ test('a Simplified or spaced-out query finds the Traditional article', async () 
   ja.run('学会'); await tick(); assert.equal(ja.asked, '学会');
 });
 
+test('制 stays in 抑制劑 and becomes 製 in 生物製劑', async () => {
+  for (const [query, asked] of [['jak 抑制剂', 'jak 抑制劑'], ['抑制剂', '抑制劑'], ['生物制剂', '生物製劑'], ['制剂', '製劑']]) {
+    const x = setup({ exam: [], pagefind: { search: async q => { x.asked = x.asked || q; return { results: [] }; } } });
+    x.run(query); await tick();
+    assert.equal(x.asked, asked);
+    assert.equal(x.DN.traditionalQuery(query), asked);
+  }
+});
+
+test('Chinese and Latin words of one query also match apart', () => {
+  const x = setup({ exam: [], index: [{ title: '臨床量表計算器', url: '/tools', search: 'tools 量表 計算 scorad pasi dlqi', meta: '' },
+    { title: '其他', url: '/blog/other', search: 'a 口服 酸痛 其他', meta: '' }] });
+  x.run('量表 pasi');
+  assert.equal(JSON.stringify(x.S.matches.map(m => m.url)), '["/tools"]');
+  x.run('口服 a 酸');
+  assert.equal(x.S.matches.length, 0, 'a single letter does not match by itself');
+});
+
+test('the article finder scores a query with repeated spaces like the header search', () => {
+  const { DN } = setup();
+  DN.normalizeSearchText = v => String(v || '').normalize('NFKC').toLowerCase().trim(); // blog-hub.js keeps the spaces
+  const slug = 'nail-psoriasis-topical-intralesional';
+  assert.equal(DN.articleWordScore(slug, 'nail  psoriasis'), DN.articleWordScore(slug, 'nail psoriasis'));
+  assert.ok(DN.articleWordScore(slug, 'nail  psoriasis') > DN.articleWordScore('psoriasis-overview', 'nail  psoriasis'));
+});
+
 test('no character of the Traditional pages is converted as Simplified', () => {
   // A new article may use a character of the table (松香, 都卜勒): take it out of HANS and HANT.
   const [hans, hant] = ['HANS', 'HANT'].map(name => source.match(new RegExp('var ' + name + " = '([^']+)'"))[1]);

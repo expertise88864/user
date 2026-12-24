@@ -330,6 +330,9 @@ class AccountQuotaTests(unittest.TestCase):
             (_quota_run(), AGY_429.replace("429,", "500,")),
             (_quota_run(), "AGY_ERROR: not json"),
             (_quota_run() + _quota_run()[-1:], AGY_429),
+            # No init, or two: audit() stopped before the steps (PR #238 backfill, P1).
+            ([e for e in _quota_run(_step("write_to_file")) if e.get("event") != "init"], AGY_429),
+            (_quota_run()[:1] + _quota_run(_step("write_to_file")), AGY_429),
         ]:
             with self.subTest(stderr=stderr, result=events[-1]["result"]):
                 self.assertIs(g.quota_error(events, stderr), False)
