@@ -135,11 +135,16 @@ module.exports = async function checkHospitalServices(browser) {
     await page.goBack();
     await page.locator('#t1 a', { hasText: '外科' }).first().click();
     await page.locator('#deps .allb', { hasText: '外科' }).waitFor();
-    // 「精神科」是大類也是科別：從搜尋點進去要列出那一科的醫師。
-    await page.goto(ORIGIN + '/cmuh#');
-    await page.locator('#all').fill('精神科');
-    await page.locator(`#alls a[href="#doctor/${encodeURIComponent('精神科')}"]`).click();
-    await page.locator('#dl button').first().waitFor();
+    // 「精神科」是大類也是科別，有些科名裡有斜線：從搜尋點進去都要列出那一科的醫師。
+    const slashed = JSON.parse(fs.readFileSync('assets/cmuh/doctors.json', 'utf8')).groups.flatMap(group => group[1]).filter(dep => dep.includes('/'));
+    assert.ok(slashed.length);
+    for (const dep of ['精神科', ...slashed]) {
+      await page.goto(ORIGIN + '/cmuh#');
+      await page.locator('#all').fill(dep);
+      await page.locator(`#alls a[href="#doctor/${encodeURIComponent(dep)}"]`).click();
+      await page.locator('#dl button').first().waitFor();
+      assert.equal(await page.locator('#dq').inputValue(), dep);
+    }
     await page.goto(ORIGIN + '/cmuh#');
     await page.locator('#t1 a', { hasText: '精神科' }).click();
     await page.locator('#deps .allb', { hasText: '精神科' }).waitFor();

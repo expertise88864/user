@@ -210,7 +210,7 @@ V.doctor=(el,arg,group)=>{const week={};
  box.oninput=box.onfocus=find;box.onkeydown=e=>{const b=$('button:not(:disabled)',drop);if(e.key==='Escape')hide();if(drop.hidden||!b)return;if(e.key==='Enter'){e.preventDefault();b.click()}if(e.key==='ArrowDown'){e.preventDefault();b.focus()}};
  drop.onkeydown=e=>{const a=$$('button:not(:disabled)',drop),i=a.indexOf(document.activeElement);if(e.key==='Escape'){hide();box.focus()}if(/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();(a[i+(e.key==='ArrowDown'?1:-1)]||box).focus()}};
  names.then(()=>{if($('#deps'))deps()});
- if(arg)names.then(()=>{if(!$('#dq'))return;if(group){if(GROUPS.some(g=>g[0]===group)){grp=group;deps()}}else if(codeOf(arg))take(codeOf(arg));else{box.value=arg;box.focus();find()}});
+ if(arg)names.then(()=>{if(!$('#dq'))return;if(arg==='類別'){if(GROUPS.some(g=>g[0]===group)){grp=group;deps()}}else if(codeOf(arg))take(codeOf(arg));else{box.value=arg;box.focus();find()}});
  const wkName=i=>i===0?'本週':i===1?'下週':`${i} 週後`;
  /* 重畫會換掉所有按鈕：畫完把鍵盤焦點放回同一個；那一診已經過了，就放在選週次的按鈕 */
  function draw(){const at=spot();paint();if(at)($('#docs '+at)||$('#docs '+at.split(' ')[0]+' .weeks [aria-pressed=true]'))?.focus({preventScroll:true})}
@@ -384,7 +384,7 @@ V.dx=(el,q0)=>{if(!D.X){el.innerHTML='<header class="ph"><h1>診斷碼</h1><p>�
 /* ---------- 外框 ---------- */
 let toastT;function toast(t,undo){const b=$('#toast');b.innerHTML=`<span>${esc(t)}</span><button type="button">復原</button>`;b.hidden=false;$('button',b).onclick=()=>{undo();b.hidden=true};clearTimeout(toastT);toastT=setTimeout(()=>b.hidden=true,6000)}
 let first=true;
-function render(){let at='';try{at=decodeURIComponent(location.hash.slice(1))}catch{}const[p,...rest]=at.split('/'),page=Object.hasOwn(V,p)?p:'';tick=null;V[page]($('#view'),...rest);$('#view').dataset.page=page||'home';
+function render(){/* 科名裡可能有斜線：先切開再解碼 */let at=[''];try{at=location.hash.slice(1).split('/').map(x=>decodeURIComponent(x))}catch{}const[p,...rest]=at,page=Object.hasOwn(V,p)?p:'';tick=null;V[page]($('#view'),...rest);$('#view').dataset.page=page||'home';
  $$('.sub a').forEach(a=>{const on=a.getAttribute('href')==='#'+page;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});const c=$('.sub [aria-current]');if(c){const u=c.parentNode;u.scrollLeft=c.offsetLeft-u.clientWidth/2+c.offsetWidth/2}
  $('#more').classList.toggle('on',['place','booking','dx'].includes(page));document.title=(page?PAGES.find(x=>x[0]===page)[1]+'｜':'')+'中國醫院區服務｜陳翊嘉醫師';if(!first){scrollTo(0,0);$('#main-content').focus({preventScroll:true})}first=false}
 const go=render;
