@@ -100,6 +100,28 @@ module.exports = async function checkHospitalServices(browser) {
     assert.equal(await page.evaluate(() => document.activeElement.dataset.w), '0');
   }, noon);
 
+  // 院方的回答慢慢才到、整張重畫時，也停在同一個連結。
+  let reply;
+  await visit('#doctor', { docs: ['D00001'], live: { D00001: doctor(SUNDAY - 6 * 60e3) } }, query => query.has('room') ? down() : new Promise(done => { reply = () => done(doctor(SUNDAY)); }), async page => {
+    const link = page.locator('.doc li .btn').last(), label = await link.getAttribute('aria-label');
+    await link.focus();
+    const before = await link.elementHandle();
+    reply();
+    await page.waitForFunction(old => !old.isConnected, before);
+    assert.equal((await page.evaluate(() => document.activeElement.getAttribute('aria-label')))?.split('，')[0], label.split('，')[0]);
+  });
+  // 接駁車頁每半分鐘重畫一次，選到一半的路線不可以跑掉。
+  for (const box of ['#lines', '#map']) {
+    await visit('#shuttle', {}, down, async page => {
+      const line = page.locator(`${box} [data-k="east"]`);
+      await line.focus();
+      const before = await line.elementHandle();
+      await page.clock.runFor(65e3);
+      assert.equal(await before.evaluate(old => old.isConnected), false);
+      assert.deepEqual(await page.evaluate(() => [document.activeElement.dataset.k, document.activeElement.closest('#map,#lines')?.id]), ['east', box.slice(1)]);
+    });
+  }
+
   // 總覽查受傷的代碼：點進去以後，就診階段的說明還在。
   await visit('', {}, down, async page => {
     for (const [code, note] of [['S52.501K', 'K，後續就診'], ['S00.01XS', 'S，後遺症']]) {
