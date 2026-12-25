@@ -380,7 +380,7 @@
 .cm .rows .none{display:block;padding:14px 0 8px;color:var(--ink2);font-size:15px}
 .cm .big3 .tile{position:relative}
 .cm .big3 h2 .go:before{content:"";position:absolute;inset:0;border-radius:14px}
-.cm .big3 .quick a,.cm .ask input,.cm .ask button{position:relative;z-index:1}
+.cm .big3 .quick a,.cm .big3 .rows a,.cm .ask input,.cm .ask button{position:relative;z-index:1}
 .cm .ask p{display:flex;gap:10px;margin-top:8px}
 .cm .ask input{min-width:0;flex:1;height:46px;padding:0 14px;border:1px solid var(--mu);border-radius:10px;background:var(--card);color:var(--ink);font-size:17px}
 .cm #t2 em{color:var(--ac)}
