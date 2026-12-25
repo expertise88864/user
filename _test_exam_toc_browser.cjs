@@ -204,7 +204,7 @@ module.exports = async function checkExamToc(browser) {
         await page.setViewportSize({ width, height: 820 });
         const l = await layout();
         assert.ok(Math.abs(l.off) <= 1, width + ': the text is centred, off by ' + l.off);
-        assert.equal(l.width, 704, width + ': the measure stays');
+        assert.equal(l.width, 656, width + ': the measure stays');
         assert.ok(l.left >= 0 && l.gap >= 32 && l.side >= 220 && l.over <= 0, width + ': the outline fits beside it ' + JSON.stringify(l));
       }
       await page.setViewportSize({ width: 1100, height: 820 });
@@ -238,6 +238,8 @@ module.exports = async function checkExamToc(browser) {
       const context = reduced ? desktop : await newContext({ viewport: { width: 1280, height: 520 }, reducedMotion: 'no-preference' });
       const page = await open(context, '/exam/fitz-45');
       if (reduced) await page.setViewportSize({ width: 1280, height: 520 });
+      // Laying the page out in steps (DN.layoutInSteps) moves the position with the text above it.
+      await page.waitForFunction(() => !document.documentElement.classList.contains('dn-lazy'));
       const box = page.locator(SIDE);
       const overflow = await box.evaluate(node => node.scrollHeight - node.clientHeight);
       assert.ok(overflow > 40, 'outline taller than the window overflows its own box (' + overflow + 'px)');

@@ -97,9 +97,10 @@ async function checkCase(browser, read, spec) {
     const [rest] = await samples(page, handle, 1, spec.js);
     assert.equal(rest.hover, false, 'The pointer must start outside the element');
     for (const inset of INSETS) {
-      // Just inside the edge the lift moves away from.
-      const x = spec.edge === 'left' ? rest.left + inset : (rest.left + rest.right) / 2;
-      const y = spec.edge === 'left' ? (rest.top + rest.bottom) / 2 : rest.bottom - inset;
+      // Just inside the edge the lift moves away from. A real pointer rests on whole pixels; at
+      // a fraction it can already be on the card that starts where this one ends.
+      const x = spec.edge === 'left' ? Math.ceil(rest.left) + inset : Math.round((rest.left + rest.right) / 2);
+      const y = spec.edge === 'left' ? Math.round((rest.top + rest.bottom) / 2) : Math.floor(rest.bottom) - inset;
       await page.mouse.move(x, y);
       await page.waitForTimeout(700);  // longer than every hover transition
       const rows = await samples(page, handle, FRAMES, spec.js);
