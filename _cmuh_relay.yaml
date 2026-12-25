@@ -1,5 +1,6 @@
 # 台灣轉接站（Google Cloud Run，asia-east1）。院方掛號主機只回應台灣來的連線，Vercel 在國外，所以 api/cmuh.js 經過這裡查。
 # 只轉三種公開頁面，代號格式不對就拒絕；一次問一件、隔 250 毫秒、最多排 8 件；不存、不記錄內容，也沒有任何金鑰。
+# 不合格的請求等一秒才拒絕：同時最多 20 件，有人亂灌時每秒也就約 20 件，費用才有上限。
 # 部署（使用者自己的 Google Cloud 專案）：gcloud run services replace _cmuh_relay.yaml --region=asia-east1
 apiVersion: serving.knative.dev/v1
 kind: Service
@@ -24,6 +25,7 @@ spec:
           args:
             - |
               const PAGES = /^\/(reg5[12]\.cgi\?DocNo=D?\d{4,6}|reg64\.cgi\?CliRoom=[A-Z]?\d{1,4}&TimeCode=[123])$/;
+              const { gzipSync } = require('zlib');
               let line = Promise.resolve(), waiting = 0, last = 0;
               async function ask(path, gone) {
                 await new Promise((go) => setTimeout(go, Math.max(0, last + 250 - Date.now())));
@@ -44,11 +46,13 @@ spec:
                 return Buffer.concat(parts);
               }
               require('http').createServer((req, res) => {
-                const end = (code, body) => res.writeHead(code, {
+                const zip = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
+                const end = (code, body = '') => res.writeHead(code, {
                   'content-type': 'application/octet-stream', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff',
-                }).end(body);
-                if (req.method !== 'GET' || !PAGES.test(req.url)) return end(404);
-                if (waiting >= 8) return end(503);
+                  ...(zip && body && { 'content-encoding': 'gzip' }),
+                }).end(zip && body ? gzipSync(body) : body);
+                if (req.method !== 'GET' || !PAGES.test(req.url)) return setTimeout(end, 1000, 404);
+                if (waiting >= 8) return setTimeout(end, 1000, 503);
                 waiting += 1;
                 const mine = line.then(() => ask(req.url, () => res.destroyed));
                 line = mine.catch(() => {}).then(() => { waiting -= 1; });
