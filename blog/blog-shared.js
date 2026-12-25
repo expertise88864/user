@@ -259,53 +259,40 @@
   // Long pages open with only their first screens laid out (html.dn-lazy, see dn-below-fold.css).
   // Lay the rest out in short steps, and all of it at once before the page jumps somewhere.
   var LAZY_BLOCKS = ':is(#proseZh,#proseEn)>:nth-child(n+5):not(h2,h3,.dn-pro,.dn-med-fig),.dn-pro>:not(h2,h3),.ex-note,.ex-q,.cx-block';
-  var laid = [];
-  // Lay the whole page out at once, before a jump to a place in it.
-  DN.layoutNow = function () {
+  // What DN.afterLayout holds back runs one by one as the last of the steps, or before a jump.
+  const laid = [], stepping = () => document.documentElement.classList.contains('dn-lazy');
+  DN.layoutNow = () => {
     document.documentElement.classList.remove('dn-lazy');
-    laid.splice(0).forEach(function (fn) { fn(); });
+    laid.splice(0).forEach(fn => fn());
   };
-  // Run fn once every block has its real size: now, as the last of the steps, or before a jump.
-  DN.afterLayout = function (fn) {
-    if (document.documentElement.classList.contains('dn-lazy')) laid.push(fn);
-    else fn();
-  };
-  DN.layoutInSteps = function () {
-    var list = document.documentElement.classList, blocks = [], next = 0, started;
-    if (!list.contains('dn-lazy')) return;
-    var idle = window.requestIdleCallback || function (cb) { setTimeout(cb, 16); };
-    function finish() {
-      blocks = [];
-      DN.layoutNow();
-    }
-    function step() {
-      if (!list.contains('dn-lazy')) return;
-      for (var end = performance.now() + 12; performance.now() < end; next++) {
-        // The blocks, then what waited for them (DN.afterLayout), one by one.
-        if (!blocks[next]) {
-          if (!laid.length) return finish();
-          laid.shift()();
-          continue;
-        }
-        // Not el.style: that rewrites the block's own style="...#hex", which the dark rules match by text.
-        blocks[next].setAttribute('data-laid', '');
-        void blocks[next].offsetHeight;
+  DN.afterLayout = fn => stepping() ? laid.push(fn) : fn();
+  DN.layoutInSteps = () => {
+    if (!stepping()) return;
+    let blocks, next = 0, idle = window.requestIdleCallback || (cb => setTimeout(cb, 16));
+    const step = () => {
+      if (!stepping()) return;
+      for (const end = performance.now() + 12; performance.now() < end; next++) {
+        if (blocks[next]) {
+          // Not el.style: that rewrites the block's own style="...#hex", which the dark rules match by text.
+          blocks[next].setAttribute('data-laid', '');
+          void blocks[next].offsetHeight;
+        } else if (laid.length) laid.shift()();
+        else return DN.layoutNow();
       }
       idle(step, { timeout: 300 });
-    }
+    };
     // Every web font that arrives lays the page out again: let them arrive first, for 3 s at most.
-    function start() {
-      if (started) return;
-      started = true;
-      blocks = [].slice.call(document.querySelectorAll(LAZY_BLOCKS));
+    const start = () => {
+      if (blocks) return;
+      blocks = document.querySelectorAll(LAZY_BLOCKS);
       idle(step, { timeout: 1000 });
-    }
+    };
     setTimeout(start, 3000);
-    window.addEventListener('load', function () { document.fonts ? document.fonts.ready.then(start) : start(); });
-    document.addEventListener('click', function (e) {
-      if (e.target.closest('a[href*="#"],[data-resume-yes]')) finish();
+    window.addEventListener('load', () => document.fonts ? document.fonts.ready.then(start) : start());
+    document.addEventListener('click', e => {
+      if (e.target.closest('a[href*="#"],[data-resume-yes]')) DN.layoutNow();
     }, true);
-    ['hashchange', 'beforeprint'].forEach(function (type) { window.addEventListener(type, finish); });
+    ['hashchange', 'beforeprint'].forEach(type => window.addEventListener(type, DN.layoutNow));
   };
 
   DN.addReadingProgress = function () {
