@@ -306,12 +306,10 @@
       const max = h.scrollHeight - h.clientHeight;
       bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
     }
-    let scheduled = false;
-    function scheduleUpdate() {
-      if (scheduled) return;
-      scheduled = true;
-      requestAnimationFrame(function () { scheduled = false; update(); });
-    }
+    let scheduled = 0;
+    const scheduleUpdate = () => {
+      scheduled = scheduled || requestAnimationFrame(() => { scheduled = 0; update(); });
+    };
     // Batch geometry reads after initialization and once per animation frame,
     // rather than forcing article layout between other startup DOM changes.
     document.addEventListener('scroll', scheduleUpdate, { passive: true });

@@ -256,7 +256,8 @@ async function checkPublishedTopicEntry(browser) {
         const link = page.locator('main a.article-list-item[href="' + pathname + '"]');
         assert.equal(await link.count(),1,'A published guide needs one visible entry');
         assert.ok(await link.isVisible(),'A published guide must not be hidden');
-        assert.match(await link.innerText(),locale === 'en' ? /steroid/i : /外用類固醇完整指南/);
+        // Not innerText: it is empty while the card waits to be laid out (DN.layoutInSteps).
+        assert.match(await link.textContent(),locale === 'en' ? /steroid/i : /外用類固醇完整指南/);
         await link.focus();
         await Promise.all([page.waitForURL(url => url.pathname === pathname,{waitUntil:'load'}),page.keyboard.press('Enter')]);
         assert.equal(new URL(page.url()).pathname,pathname,'The focused article card must open its published article');

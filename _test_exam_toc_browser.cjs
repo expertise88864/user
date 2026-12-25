@@ -112,6 +112,9 @@ module.exports = async function checkExamToc(browser) {
     });
     await page.goto(ORIGIN + url);
     await page.waitForLoadState('load');
+    // Laying the page out in steps (DN.layoutInSteps) moves the position with the text above it;
+    // jumps made meanwhile are checked in _test_layout_steps_browser.cjs.
+    await page.waitForFunction(() => !document.documentElement.classList.contains('dn-lazy'));
     return page;
   }
   // Put the top of #id at `frac` of the window height.
@@ -238,8 +241,6 @@ module.exports = async function checkExamToc(browser) {
       const context = reduced ? desktop : await newContext({ viewport: { width: 1280, height: 520 }, reducedMotion: 'no-preference' });
       const page = await open(context, '/exam/fitz-45');
       if (reduced) await page.setViewportSize({ width: 1280, height: 520 });
-      // Laying the page out in steps (DN.layoutInSteps) moves the position with the text above it.
-      await page.waitForFunction(() => !document.documentElement.classList.contains('dn-lazy'));
       const box = page.locator(SIDE);
       const overflow = await box.evaluate(node => node.scrollHeight - node.clientHeight);
       assert.ok(overflow > 40, 'outline taller than the window overflows its own box (' + overflow + 'px)');
