@@ -260,6 +260,9 @@
 .cm .pf input{margin:6px 0 12px}
 .cm .pf #pc{margin:14px 0 6px}
 .cm .spots{max-height:470px;overflow:auto;margin:0 -10px}
+.cm .spots{display:grid;grid-template-columns:fit-content(9.5em) minmax(0,1fr)}
+.cm .spots li{display:grid;grid-column:1/-1;grid-template-columns:subgrid}
+.cm .spots li button{grid-column:1/-1;grid-template-columns:subgrid!important}
 .cm .spots button,.cm .res li button{display:grid;grid-template-columns:86px 1fr;gap:10px;width:100%;text-align:left;border:0;background:none;padding:10px;border-radius:9px}
 .cm .spots b{color:var(--ac);white-space:nowrap}
 .cm .spots small,.cm .res small{display:block;color:var(--mu);font-size:13.500px}
@@ -394,7 +397,7 @@
 .cm .there{margin-top:10px}
 .cm .doc.bare{align-self:start;padding-bottom:20px}
 .cm .doc.bare .cap{margin-top:10px}
-.cm .t-bus .off em{font-size:17px;letter-spacing:0;line-height:1.5;white-space:nowrap}
+.cm .t-bus .rows .off em{font-size:17px;font-weight:600;letter-spacing:0;line-height:1.5;white-space:nowrap}
 .cm .small3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cm .small3 .tile:first-child{grid-column:auto}
 .cm .q{padding:18px 22px}
