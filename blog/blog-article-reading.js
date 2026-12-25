@@ -364,8 +364,29 @@
     document.head.appendChild(st);
   }
 
+  // Drawings grow (a button, parts under each other). What is in the middle of the window must stay
+  // there, for one the sentence a search result opened the page at, just under a drawing.
+  function keepPlace(change) {
+    var middle = window.innerHeight / 2, root = document.documentElement;
+    var place = window.scrollY > 0 && document.querySelector('article.max-w-3xl');
+    if (!place) return change();
+    for (var next = place; next;) {
+      place = next;
+      next = !place.matches('figure,.figure,.fig') && place.querySelector('svg') && Array.prototype.find.call(place.children, function (child) {
+        var box = child.getBoundingClientRect();
+        return box.height && box.bottom > middle;
+      });
+    }
+    var before = place.getBoundingClientRect().top;
+    root.style.overflowAnchor = 'none';  // the browser would move the page a second time
+    change();
+    window.scrollBy({ top: place.getBoundingClientRect().top - before, behavior: 'instant' });
+    requestAnimationFrame(function () { root.style.overflowAnchor = ''; });
+  }
+
   // The drawings written into the article itself.
-  DN.enhanceArticleDiagrams = function () {
+  DN.enhanceArticleDiagrams = function () { keepPlace(enhanceDrawings); };
+  function enhanceDrawings() {
     var drawings = document.querySelectorAll('article.max-w-3xl svg');
     Array.prototype.forEach.call(drawings, function (svg) {
       if (!svg.querySelector('text') || svg.closest('.dn-cut,a,button') || svg.viewBox.baseVal.width < 400) return;
@@ -384,7 +405,7 @@
         if (!window.matchMedia) return;
         // Measured only where it is used: a tablet turned to a narrow window cuts it then.
         var phone = window.matchMedia('(max-width: 640px)');
-        var cut = function () { if (phone.matches) cutDiagram(svg); };
+        var cut = function () { if (phone.matches) keepPlace(function () { cutDiagram(svg); }); };
         cut();
         if (phone.addEventListener) phone.addEventListener('change', cut);
       }
@@ -396,7 +417,7 @@
       }, { rootMargin: '400px 0px' });
       near.observe(figure);
     });
-  };
+  }
 
   DN.injectMedDiagrams = function () {
     var slug = DN.currentSlug && DN.currentSlug();

@@ -16,7 +16,7 @@ module.exports = async function checkLayoutSteps(browser) {
   const prefixed = blocks.split(/,(?![^(]*\))/).map(part => '.dn-lazy ' + part).join(',');
   assert.ok(css.includes('@media screen{' + prefixed + '{content-visibility:auto;'), 'CSS and LAZY_BLOCKS select the same blocks');
 
-  async function open(address, width, before) {
+  async function open(address, width, before, slower) {
     const context = await browser.newContext({ viewport: { width, height: 800 }, serviceWorkers: 'block' });
     await context.route('**/*', route => {
       const url = new URL(route.request().url());
@@ -26,6 +26,7 @@ module.exports = async function checkLayoutSteps(browser) {
       return route.fulfill({ contentType: TYPES[path.extname(file)] || 'application/octet-stream', body: fs.readFileSync(file) });
     });
     const page = await context.newPage();
+    if (slower) await (await context.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: slower });
     await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => { window.startedLazy = document.documentElement.classList.contains('dn-lazy'); }));
     if (before) await page.addInitScript(before);
     await page.goto(ORIGIN + address, { waitUntil: 'load' });
@@ -86,13 +87,17 @@ module.exports = async function checkLayoutSteps(browser) {
   }
 
   // A link to a passage (search engines and AI answers use them): location.hash is empty then.
-  const passage = await open('/blog/psoriasis-overview#:~:text=' + encodeURIComponent('要留意的症狀包括：關節痛、腫'), 390);
-  try {
-    assert.equal(await passage.page.evaluate(() => window.startedLazy), false, 'a passage link is laid out at once');
-    await passage.page.waitForTimeout(1500);
-    const at = await passage.page.evaluate(() => [...document.querySelectorAll('#proseZh p')].find(p => p.textContent.includes('要留意的症狀包括')).getBoundingClientRect().top);
-    assert.ok(at >= 0 && at < 800, 'the passage is in view: ' + at);
-  } finally { await passage.context.close(); }
+  // On a slower phone the drawing right above it is taken apart after the browser has scrolled there.
+  for (const slower of [1, 6]) {
+    const passage = await open('/blog/psoriasis-overview#:~:text=' + encodeURIComponent('要留意的症狀包括：關節痛、腫'), 390, null, slower);
+    try {
+      assert.equal(await passage.page.evaluate(() => window.startedLazy), false, 'a passage link is laid out at once');
+      await passage.page.locator('.dn-cut').first().waitFor({ state: 'attached' });
+      await passage.page.waitForTimeout(1500);
+      const at = await passage.page.evaluate(() => [...document.querySelectorAll('#proseZh p')].find(p => p.textContent.includes('要留意的症狀包括')).getBoundingClientRect().top);
+      assert.ok(at >= 0 && at < 800, 'the passage is in view: ' + at);
+    } finally { await passage.context.close(); }
+  }
 
   // A returning reader is taken to the last place read, also while the page is laid out in steps.
   const place = [...fs.readFileSync('exam/fitz-28.html', 'utf8').matchAll(/<article class="ex-q[^>]* id="([^"]+)"/g)][6][1];
