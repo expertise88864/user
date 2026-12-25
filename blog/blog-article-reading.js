@@ -177,7 +177,7 @@
       rects.forEach(function (r) {
         var width = r.X - r.x;
         if (width < 70 || r.Y - r.y < high * 1.3 || cx < r.x || cx > r.X || a.y < r.y - 2 || a.Y > r.Y + 2 || width >= best) return;
-        if (a.X - a.x > width * 1.6) return;  // a label over a bar, not words in a box
+        if (a.X - a.x > width * 1.75) return;  // a label over a bar, not words in a box
         best = width;
         item.room = [Math.max(frame.x, r.x + 2), Math.min(frame.x + frame.width, r.X - 2)];
       });

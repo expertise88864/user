@@ -88,7 +88,30 @@ module.exports = async function checkArticleDiagrams(browser, { report } = {}) {
     }
     await context.close();
   };
-  await Promise.all([work(), work(), work(), work()]);
+  // A long label over its box (one and two thirds as wide) is set smaller until the box holds it.
+  const label = async () => {
+    const context = await browser.newContext({ serviceWorkers: 'block' });
+    const page = await context.newPage();
+    await page.route('**/*', route => route.abort());
+    await page.setContent(read('en/blog/dermatologic-oral-examination.html').replace(/<script\b[\s\S]*?<\/script>|<link\b[^>]*>/g, ''));
+    for (const content of styles) await page.addStyleTag({ content });
+    await page.evaluate(() => {
+      window.DN = { currentSlug: () => 'fixture' };
+      const words = [...document.querySelectorAll('svg text')].find(node => node.textContent.startsWith('④ Mucous'));
+      words.id = 'long-label';
+      const size = parseFloat(getComputedStyle(words).fontSize), letters = words.textContent.length;
+      words.style.letterSpacing = (200 * 1.67 - words.getComputedTextLength()) / letters / size + 'em';
+    });
+    await page.addScriptTag({ content: source });
+    const over = await page.evaluate(() => {
+      DN.enhanceArticleDiagrams();
+      const words = document.getElementById('long-label'), a = words.getBoundingClientRect(), b = words.parentNode.querySelector('rect').getBoundingClientRect();
+      return Math.max(b.left - a.left, a.right - b.right);
+    });
+    assert.ok(over <= 1, 'a long label stays in its box: ' + over);
+    await context.close();
+  };
+  await Promise.all([work(), work(), work(), work(), label()]);
   if (report) report('WHOLE', whole);
   return { cut, whole };
 };
