@@ -391,6 +391,10 @@
 .cm .t-bus .rows small,.cm .t-bus .rows span,.cm .t-bus .rows em i{color:#cfe0ef}
 .cm .t-bus .amber em,.cm .t-bus .amber em i{color:#ffdd7a}
 .cm .t-bus .red em,.cm .t-bus .red em i{color:#ffb3a8}
+.cm .there{margin-top:10px}
+.cm .doc.bare{align-self:start;padding-bottom:20px}
+.cm .doc.bare .cap{margin-top:10px}
+.cm .t-bus .off em{font-size:17px;letter-spacing:0;line-height:1.5;white-space:nowrap}
 .cm .small3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cm .small3 .tile:first-child{grid-column:auto}
 .cm .q{padding:18px 22px}
@@ -469,6 +473,7 @@
 .cm .big3 .t-bus{grid-column:1/-1}
 .cm .t-bus .rows{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:26px}
 .cm .t-bus .rows li{grid-column:auto;grid-template-columns:auto 1fr auto;column-gap:8px;border:0!important}
+.cm .t-bus .off em{grid-column:2;grid-row:3;margin-top:4px;text-align:left}
 .cm .small3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cm .sub ul{display:grid;grid-template-columns:repeat(7,1fr);padding:0 10px;gap:0}
 .cm .sub a{flex-direction:column;gap:3px;padding:9px 2px 7px;font-size:14px}
@@ -480,6 +485,7 @@
 .cm .big3,.cm .small3{grid-template-columns:minmax(0,1fr)}
 .cm .t-bus .rows{grid-template-columns:auto minmax(0,1fr) auto!important;column-gap:14px}
 .cm .t-bus .rows li{grid-column:1/-1;grid-template-columns:subgrid;border-top:1px solid #ffffff26!important}
+.cm .t-bus .off em{grid-column:3;grid-row:1/3;margin-top:0;text-align:right}
 .cm .dxpage{grid-template-columns:minmax(0,1fr)}
 .cm #xr{max-height:380px}
 .cm .pp{width:100vw;max-width:none;height:94dvh;max-height:none;margin:auto 0 0;border-radius:18px 18px 0 0}
@@ -544,3 +550,7 @@ body:has(.cm) #dn-sticky-cta{display:none!important}
 .cm .chips{scrollbar-width:none}
 .cm .doc.old .rt{color:var(--mu);font-weight:400}
 .cm .doc.old .wg .n{color:var(--mu);font-weight:400}
+.cm .tile.app{flex-direction:row;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:18px}
+.cm .tile.app:hover{border-color:var(--line);box-shadow:none;transform:none}
+.cm .tile.app p{margin-top:6px;max-width:46em}
+@media(max-width:700px){.cm .tile.app{flex-direction:column;align-items:stretch;margin-top:14px}}

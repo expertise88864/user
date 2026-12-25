@@ -10,6 +10,7 @@ the doctor directory and the diagnosis-code book. This writes what the page need
     assets/cmuh/base.json     shuttle, places, common diagnosis names, article links
     assets/cmuh/doctors.json  departments and doctors (code, name, departments)
     assets/cmuh/dx.json       ICD-10-CM codes with Chinese names, and the body map
+    assets/cmuh/setup.zip     the program's first-run file, offered at the bottom of the overview
 
 Run it by hand after the program's data changes; the build does not need the
 program. The body map (data/cmuh/body.json) is drawn for this site.
@@ -19,6 +20,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -42,6 +44,21 @@ def article_links() -> dict[str, list[list[str]]]:
         for code in re.findall(r'icd10="([^"]+)"', body):
             links.setdefault(code, []).append([slug, title])
     return links
+
+
+SETUP = "第一次執行先點我.bat"
+
+
+def setup_zip(program: str) -> None:
+    """The one file a new PC needs. It fetches everything else, so it rarely changes."""
+    entry = zipfile.ZipInfo(SETUP, (2026, 1, 1, 0, 0, 0))
+    entry.compress_type = zipfile.ZIP_DEFLATED
+    text = (Path(program) / SETUP).read_bytes().replace(b"\r\n", b"\n")
+    if not text.isascii():
+        raise SystemExit(f"{SETUP} must be plain ASCII")
+    with zipfile.ZipFile(OUT / "setup.zip", "w") as bundle:
+        bundle.writestr(entry, text.replace(b"\n", b"\r\n"))
+    print("assets/cmuh/setup.zip")
 
 
 LISTED = "ABC0123456789"
@@ -105,6 +122,7 @@ def main(program: str) -> None:
         text = json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n"
         (OUT / f"{name}.json").write_text(text, encoding="utf-8", newline="\n")
         print(f"assets/cmuh/{name}.json {len(text.encode('utf-8')):,} bytes")
+    setup_zip(program)
 
 
 SIDE = re.compile("特別|中心|門診$|自費|整合|注射|減重|戒菸")

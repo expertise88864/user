@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
+import { inflateRawSync } from 'node:zlib';
 import test from 'node:test';
 import vm from 'node:vm';
 import { GET, codeOf, parseDoctor, parseLight, partNow, roomOf } from './api/cmuh.js';
@@ -170,12 +171,26 @@ test('every Traditional Chinese menu links the section after the exam area, tran
     for (const f of ['', 'blog/', 'exam/'].flatMap((d) => pages(lang + d))) assert.doesNotMatch(read('./' + f), /href="\/(?:\w+\/)?cmuh"/, f);
 });
 
+test('the program download holds one plain first-run file', () => {
+  const zip = readFileSync(new URL('./assets/cmuh/setup.zip', import.meta.url));
+  assert.equal(zip.readUInt32LE(0), 0x04034b50);
+  assert.equal(zip.readUInt16LE(zip.length - 12), 1);                    // one file, nothing after the directory
+  assert.equal(zip.readUInt32LE(zip.length - 22), 0x06054b50);
+  const name = zip.readUInt16LE(26), start = 30 + name + zip.readUInt16LE(28);
+  assert.equal(zip.subarray(30, 30 + name).toString('utf8'), '第一次執行先點我.bat');
+  const text = inflateRawSync(zip.subarray(start, start + zip.readUInt32LE(18))).toString('latin1');
+  assert.match(text, /^@echo off\r\n/i);
+  assert.match(text, /^[\t\r\n -~]+$/);
+  for (const [, host] of text.matchAll(/https?:\/\/([^/'"\s]+)/g)) assert.match(host, /^(raw\.githubusercontent\.com|github\.com|api\.github\.com)$/);
+  assert.match(read('./assets/cmuh/app.js'), /href="\$\{SETUP\}" download="[^"]+\.zip"/);
+});
+
 test('the page and its script keep the limits of D-36', () => {
   const page = read('./cmuh.html'), js = read('./assets/cmuh/app.js');
   new vm.Script(js);
   // 樣式、程式、資料長期快取，內容一改網址就要跟著改（_normalize_css_links.py）。
   const hash = createHash('sha256');
-  for (const f of readdirSync(new URL('./assets/cmuh/', import.meta.url)).sort()) hash.update(`${f}\0${read(`./assets/cmuh/${f}`).replaceAll('\r\n', '\n')}`);
+  for (const f of readdirSync(new URL('./assets/cmuh/', import.meta.url)).sort()) hash.update(Buffer.from(`${f}\0${readFileSync(new URL(`./assets/cmuh/${f}`, import.meta.url), 'latin1').replaceAll('\r\n', '\n')}`, 'latin1'));
   const version = hash.digest('hex').slice(0, 12);
   for (const f of ['app.css', 'app.js']) assert.ok(page.includes(`/assets/cmuh/${f}?v=${version}"`), 'run python _normalize_css_links.py');
   assert.doesNotMatch(page, /ad-slot|article-ad\.js|worksFor|affiliation/);
