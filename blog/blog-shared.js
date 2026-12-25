@@ -259,18 +259,34 @@
   // Long pages open with only their first screens laid out (html.dn-lazy, see dn-below-fold.css).
   // Lay the rest out in short steps, and all of it at once before the page jumps somewhere.
   var LAZY_BLOCKS = ':is(#proseZh,#proseEn)>:nth-child(n+5):not(h2,h3,.dn-pro,.dn-med-fig),.dn-pro>:not(h2,h3),.ex-note,.ex-q,.cx-block';
+  var laid = [];
+  // Lay the whole page out at once, before a jump to a place in it.
+  DN.layoutNow = function () {
+    document.documentElement.classList.remove('dn-lazy');
+    laid.splice(0).forEach(function (fn) { fn(); });
+  };
+  // Run fn once every block has its real size: now, as the last of the steps, or before a jump.
+  DN.afterLayout = function (fn) {
+    if (document.documentElement.classList.contains('dn-lazy')) laid.push(fn);
+    else fn();
+  };
   DN.layoutInSteps = function () {
     var list = document.documentElement.classList, blocks = [], next = 0, started;
     if (!list.contains('dn-lazy')) return;
     var idle = window.requestIdleCallback || function (cb) { setTimeout(cb, 16); };
     function finish() {
-      list.remove('dn-lazy');
       blocks = [];
+      DN.layoutNow();
     }
     function step() {
       if (!list.contains('dn-lazy')) return;
       for (var end = performance.now() + 12; performance.now() < end; next++) {
-        if (!blocks[next]) return finish();
+        // The blocks, then what waited for them (DN.afterLayout), one by one.
+        if (!blocks[next]) {
+          if (!laid.length) return finish();
+          laid.shift()();
+          continue;
+        }
         // Not el.style: that rewrites the block's own style="...#hex", which the dark rules match by text.
         blocks[next].setAttribute('data-laid', '');
         void blocks[next].offsetHeight;

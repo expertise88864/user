@@ -371,15 +371,28 @@
       if (figure.querySelectorAll('svg text').length !== svg.querySelectorAll('text').length) return;
       diagramCss();
       figure.classList.add('dn-fig-zoom');
-      fitWords(svg);
       enhanceDiagram(figure);
-      if (window.matchMedia) {
+      // Measuring lays the drawing out: one at a time after the text, sooner when it comes near.
+      var done = false, near = null;
+      function measure() {
+        if (done) return;
+        done = true;
+        if (near) near.disconnect();
+        fitWords(svg);
+        if (!window.matchMedia) return;
         // Measured only where it is used: a tablet turned to a narrow window cuts it then.
         var phone = window.matchMedia('(max-width: 640px)');
         var cut = function () { if (phone.matches) cutDiagram(svg); };
         cut();
         if (phone.addEventListener) phone.addEventListener('change', cut);
       }
+      if (!DN.afterLayout) return measure();
+      DN.afterLayout(measure);
+      if (done || !window.IntersectionObserver) return;
+      near = new IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) { return entry.isIntersecting; })) measure();
+      }, { rootMargin: '400px 0px' });
+      near.observe(figure);
     });
   };
 
