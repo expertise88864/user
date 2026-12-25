@@ -59,7 +59,7 @@ module.exports = async function checkHospitalServices(browser) {
     assert.doesNotMatch(await card.locator('.weeks button').first().getAttribute('aria-label'), /可掛/);
   });
   await visit('', old, down, async page => {
-    await page.locator('#t1', { hasText: '暫時查不到' }).waitFor();
+    await page.locator('#t1 a', { hasText: '到院方網頁看門診' }).waitFor();
   });
 
   // 剛查到的門診，一直開到星期一：週次標題要跟著換。
