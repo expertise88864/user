@@ -70,6 +70,8 @@ class HeadingFontTests(unittest.TestCase):
             for family in re.findall(r"fonts\.googleapis\.com/css2\?family=([^:&\"]+)", source):
                 self.assertRegex(family, r"^Noto\+Serif\+(TC|SC|KR|JP)$", file.name)
             self.assertNotRegex(source, r"font-family[=:]\s*[\"']*Inter\b", file.name)
+            if "var(--sans)" in source:
+                self.assertRegex(source, r"--sans:|/assets/tw-mini\.css", file.name + ": the text font is defined")
 
 
 if __name__ == "__main__":

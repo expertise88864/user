@@ -115,6 +115,9 @@ blocking; its failures are never converted into successful required evidence.
   deployment's ignored-build gate allows only exact candidate-CI-green commits.
   Direct CMS saves remain saved in Git but are not automatically published without
   candidate validation. This does not change medical approval requirements.
+  A candidate keeps a linear history: rebase it when main moves. A merge commit passes
+  candidate CI, but after the push to main the gate cannot name the previous main
+  revision and Vercel cancels the build (2026-12-25). The next linear candidate deploys it.
 - HsiaoEye: visual regression uses candidate Preview. Baseline changes require human
   confirmation and Ubuntu-generated artifacts; never auto-update to get a green run.
 
