@@ -24,27 +24,28 @@ Static HTML, 54 published articles + 54 EN mirrors. Heavy on diagrams (SVG), tab
 Each line is the article's own title and description, newest first.
 
 <!-- all-articles:start -->
+- [白斑（Vitiligo）完整介紹：類型、外用藥與照光治療](https://chendermatologist.com/blog/vitiligo) — 白斑(Vitiligo)是自體免疫色素脫失疾病、全球盛行率 1-2%。依臺灣皮膚科醫學會 2024 共識整理：分節 vs 非分節型、外用 Ruxolitinib / Tacrolimus、NB-UVB / 308nm Excimer。 (updated 2026-12-25)
+- [香港腳與灰指甲 7 大迷思：塗藥膏就好？會傳染家人？](https://chendermatologist.com/blog/tinea-myths) — 香港腳是穿不透氣鞋造成的？灰指甲塗藥膏就好？會傳染給家人？熱水泡腳能殺菌？口服抗黴菌藥傷肝？7 個最常誤會的香港腳 / 灰指甲觀念 + 口服外用治療階梯。 (updated 2026-12-25)
+- [玫瑰痤瘡（酒糟肌）：分類、治療階梯與 6 大迷思](https://chendermatologist.com/blog/rosacea-myths) — 玫瑰痤瘡（酒糟）會自己好嗎？要用類固醇嗎？整理 BAD 2021 + TDA 2022 共識：表現型分類、Demodex 角色、外用 Ivermectin / Metronidazole / Azelaic acid、口服低劑量 doxycycline、雷射 6 大迷思。 (updated 2026-12-25)
+- [接觸性皮膚炎：過敏型與刺激型、貼膚試驗與治療](https://chendermatologist.com/blog/contact-dermatitis) — 接觸性皮膚炎分過敏型(ACD)與刺激型(ICD)兩大類：常見過敏原(鎳、香料、防腐劑、染髮劑)、Patch Test 判讀、避開過敏原、外用類固醇 / TCI、光療。整理 BAD 2017 指引。 (updated 2026-12-25)
+- [圓禿（Alopecia areata，鬼剃頭）：SALT 分級、治療與健保](https://chendermatologist.com/blog/alopecia-areata) — 圓禿是免疫系統錯誤攻擊毛囊造成的圓形禿斑，俗稱鬼剃頭。整理分類、SALT 嚴重度評估、病灶內注射與外用治療、重度圓禿的 JAK 抑制劑，以及共病風險。 (updated 2026-12-25)
 - [防曬 8 大迷思 — 室內、陰天、SPF、物理化學一次釐清](https://chendermatologist.com/blog/sunscreen-myths) — 防曬 8 大迷思完整整理：室內陰天要不要擦、防曬係數 SPF 怎麼選、物理與化學防曬差異、補擦時機、敏感肌選擇與常見錯誤觀念，協助建立更穩定的日常防曬習慣，降低曬傷、曬黑與光老化風險，提升防曬執行度。 (updated 2026-12-18)
 - [打乾癬生物製劑要每年抽血嗎？2026 JAAD 證據整理](https://chendermatologist.com/blog/psoriasis-biologic-monitoring) — 打乾癬生物製劑要不要每年抽血？2026 JAAD 系統性回顧用 USPSTF 評級重新看：TNF-α 仍需結核 + B 肝；IL-17 問口腔念珠菌 + 腸道症狀；IL-23 大多不必。整合台灣健保落差。 (updated 2026-12-18)
 - [肝斑 7 大迷思：雷射打一次就消？停藥就反黑？](https://chendermatologist.com/blog/melasma-myths) — 肝斑(melasma)是亞洲女性最常見的色素困擾。雷射打一次就消？三合一藥膏越濃越好？停藥反黑？男生不會長？懷孕生完會自己消？7 個最常誤會的肝斑觀念 + 治療階梯。 (updated 2026-12-18)
 - [日光性角化症（Actinic keratosis）、波文氏症與鱗狀細胞癌](https://chendermatologist.com/blog/actinic-keratosis-scc) — Actinic keratosis（AK）中文是日光性角化症，屬皮膚癌前病變；波文氏症（Bowen disease）則是原位鱗狀細胞癌。整理兩者怎麼診斷、什麼時候要切片、治療選擇與術後追蹤。 (updated 2026-12-18)
 - [病毒疣完整介紹：傳染、冷凍與水楊酸、何時看醫師](https://chendermatologist.com/blog/warts-overview) — 病毒疣會自己好嗎？會不會傳染？依英國與中國指引、考科藍回顧與臺灣學童調查、健保與藥證資料，整理疣的類型、自然病程、水楊酸與冷凍的真實效果、足底疣與雞眼的分辨、警訊、孩童與懷孕、HPV 疫苗和常見迷思。 (updated 2026-12-17)
 - [白斑停藥後會復發嗎？維持治療與復發風險](https://chendermatologist.com/blog/vitiligo-maintenance-clinical) — 非分節型白斑治療成功後仍約三分之一會復發。整理 Shih HY、Ng CY 2026 Br J Dermatol 長庚 809 人世代：手腳病灶、甲狀腺、其他自體免疫是三大預測因子；手腳合併甲狀腺 2.5 倍。 (updated 2026-12-17)
-- [白斑（Vitiligo）完整介紹：類型、外用藥與照光治療](https://chendermatologist.com/blog/vitiligo) — 白斑(Vitiligo)是自體免疫色素脫失疾病、全球盛行率 1-2%。依臺灣皮膚科醫學會 2024 共識整理：分節 vs 非分節型、外用 Ruxolitinib / Tacrolimus、NB-UVB / 308nm Excimer。 (updated 2026-12-17)
 - [外用類固醇完整指南 — 強度分級、用法、副作用、常見藥膏對照](https://chendermatologist.com/blog/topical-steroids-guide) — 類固醇藥膏怎麼分強弱？臉 / 身體 / 手腳該用哪一級？指尖單位(FTU)怎麼算？可以擦多久？懷孕能用嗎？7 級類固醇藥膏分類 + 台灣常見品名 + 停藥反彈 + 類固醇恐懼症解析。 (updated 2026-12-17)
 - [外用 A 酸與酸類臨床整理：痘痘、粉刺與色素沉澱](https://chendermatologist.com/blog/topical-acids-clinical) — 外用 retinoids 與 acid actives 臨床學習筆記：整理 RAR 受體、pH、相容性、刺激性、痘痘、粉刺、色素沉澱與敏感肌使用策略，協助理解外用酸類成分的選擇與衛教重點，並降低錯誤混搭造成的刺激。 (updated 2026-12-17)
 - [腳趾甲變形 12 種型態完整圖鑑 — 從鞋子、腳型、關節到糖尿病](https://chendermatologist.com/blog/toenail-mechanical-disorders) — 腳趾甲變黃變厚不一定是灰指甲——9 成趾甲變形其實來自鞋子壓迫與腳型。整理 12 種常見趾甲變形（剝離、嵌甲、Beau's line、夾擊甲等）、4 種足部結構異常與糖尿病趾甲照護，含台灣健保藥品與商品名。整合 2026 JAAD review。 (updated 2026-12-17)
 - [Spironolactone 在皮膚科安全嗎？高血鉀風險與監測](https://chendermatologist.com/blog/spironolactone-dermatology-safety) — 2026 JAAD 兩篇研究：≥45 歲女性吃 spironolactone 整體高血鉀 10.1%、≥65 歲 + 共病 28.1%；但 97.5% 屬輕度、62.5% 不影響處置。合併低劑量 minoxidil 同時起始反而少 64.8% 多毛。含分層監測與台灣自費實況。 (updated 2026-12-17)
 - [美白成分解析：氫醌、傳明酸、杜鵑花酸、維他命 C](https://chendermatologist.com/blog/skin-whitening-agents) — 美白淡斑成分大解析：氫醌、傳明酸、杜鵑花酸、維他命 C、菸鹼醯胺、A 酸、麴酸、熊果素 — 每個成分機轉、有效濃度、副作用、孕期能否使用、混搭禁忌、藥用 vs 醫美 vs 保養品差別、痘疤與肝斑適用一次看完。 (updated 2026-12-17)
-- [玫瑰痤瘡（酒糟肌）：分類、治療階梯與 6 大迷思](https://chendermatologist.com/blog/rosacea-myths) — 玫瑰痤瘡（酒糟）會自己好嗎？要用類固醇嗎？整理 BAD 2021 + TDA 2022 共識：表現型分類、Demodex 角色、外用 Ivermectin / Metronidazole / Azelaic acid、口服低劑量 doxycycline、雷射 6 大迷思。 (updated 2026-12-17)
 - [結節性癢疹（Prurigo nodularis, PN）：症狀、診斷與治療](https://chendermatologist.com/blog/prurigo-nodularis) — Prurigo nodularis（PN）中文是結節性癢疹：慢性、非常癢的硬結節，多因反覆「癢、抓」而成。整理診斷標準、嚴重度評估、共病篩檢與治療階梯，包含 dupilumab、nemolizumab。 (updated 2026-12-17)
 - [口服 A 酸（isotretinoin）：藥理、劑量、副作用與監測](https://chendermatologist.com/blog/isotretinoin-clinical) — 口服 A 酸的英文學名是 isotretinoin。整理作用機轉、劑量、副作用監測、復發風險、懷孕禁忌、雷射爭議，以及 AAD 2024 指引重點，供皮膚科學習參考。 (updated 2026-12-17)
 - [落髮與雄性禿 7 大迷思：戴帽會禿？Minoxidil 不能停？](https://chendermatologist.com/blog/hairloss-myths) — 一天掉幾根算正常？染髮會掉髮？戴帽悶了會禿？雄性禿吃中藥就好？Minoxidil 副作用很多？圓禿是壓力造成的？植髮一次解決？7 個民眾最常誤會的落髮觀念，陳翊嘉醫師（皮膚科）整理，附口服+外用治療階梯與植髮指南。 (updated 2026-12-17)
-- [圓禿（Alopecia areata，鬼剃頭）：SALT 分級、治療與健保](https://chendermatologist.com/blog/alopecia-areata) — 圓禿是免疫系統錯誤攻擊毛囊造成的圓形禿斑，俗稱鬼剃頭。整理分類、SALT 嚴重度評估、病灶內注射與外用治療、重度圓禿的 JAK 抑制劑，以及共病風險。 (updated 2026-12-17)
 - [M 痘（猴痘）皮膚照護完整指南 — TDA 官方建議](https://chendermatologist.com/blog/mpox-care) — M 痘（猴痘，Mpox）皮膚照護衛教：整理傳染途徑、皮疹變化、居家傷口照護、何時就醫、隔離注意事項、疫苗與皮膚科常見問題，協助患者與照護者降低傳播、搔抓感染與併發症風險，並掌握需要醫療評估的警訊與追蹤重點流程。 (updated 2026-11-25)
 - [帶狀疱疹（皮蛇）完整介紹：症狀、急診警訊、治療與疫苗](https://chendermatologist.com/blog/herpes-zoster-overview) — 帶狀疱疹（皮蛇）是什麼？會不會傳染、繞一圈會怎樣？依德國 S2k 指引、臺灣學會疫苗建議與臺灣健保資料，整理症狀時間軸、急診警訊、72 小時抗病毒藥與健保條件、疱疹後神經痛、照護、懷孕與長輩、Shingrix 疫苗和常見迷思。 (updated 2026-11-25)
 - [皮膚科 25 個常見問題：A 酸、類固醇、保濕順序](https://chendermatologist.com/blog/dermatology-faq) — 皮膚科 25 個民眾最常見問題一次解答：A 酸為什麼晚上擦？類固醇能擦多久？保養品順序？痘痘可以擠嗎？防曬要卸妝嗎？孕婦可以擦什麼？健保 vs 自費？陳翊嘉醫師整理。 (updated 2026-11-25)
-- [接觸性皮膚炎：過敏型與刺激型、貼膚試驗與治療](https://chendermatologist.com/blog/contact-dermatitis) — 接觸性皮膚炎分過敏型(ACD)與刺激型(ICD)兩大類：常見過敏原(鎳、香料、防腐劑、染髮劑)、Patch Test 判讀、避開過敏原、外用類固醇 / TCI、光療。整理 BAD 2017 指引。 (updated 2026-11-22)
 - [蕁麻疹完整介紹：急性與慢性、檢查、用藥與日常照護](https://chendermatologist.com/blog/urticaria-overview) — 蕁麻疹（風疹塊）和血管性水腫是什麼？急性與慢性怎麼分、會不會是食物過敏、需要抽血驗過敏原嗎？依 2026 國際蕁麻疹指引與臺灣皮膚科醫學會共識，整理抗組織胺怎麼吃、omalizumab 等生物製劑與新藥、誘發性蕁麻疹、急診警訊與健保現況。 (updated 2026-11-21)
 - [乾癬完整介紹：症狀、類型、共病、治療選擇、日常照護與健保給付](https://chendermatologist.com/blog/psoriasis-overview) — 乾癬是免疫引起的慢性發炎性皮膚病，不是黴菌、也不會傳染。依臺灣皮膚科醫學會 2024 共識與最新國際指引，整理各型乾癬的樣子、嚴重度與治療目標、外用藥、照光、口服藥與生物製劑、關節炎與心血管共病、懷孕與兒童用藥、生活照護，以及健保給付條件。 (updated 2026-11-21)
 - [嘴巴周圍紅疹？口周皮膚炎（Perioral dermatitis）完整介紹](https://chendermatologist.com/blog/perioral-dermatitis-guide) — 口周皮膚炎是嘴巴、鼻翼、眼睛周圍成群的小紅疹，常刺痛、灼熱，沒有粉刺；擦類固醇常先好後壞。整理成因、和痘痘酒糟的分別、停用類固醇的反彈、外用與口服治療、兒童注意事項。 (updated 2026-11-21)
@@ -69,7 +70,6 @@ Each line is the article's own title and description, newest first.
 - [異位性皮膚炎會影響孩子長高嗎？2026 年研究怎麼說](https://chendermatologist.com/blog/atopic-dermatitis-child-growth) — 嚴重異位性皮膚炎的孩子身高會落後嗎？2026 年 JAAD 一篇 dupilumab 兒童試驗事後分析發現，病情控制後，部分身高偏矮的孩子生長有往上追的跡象。本文說明研究數字與限制，以及家長如何記錄身高、顧好睡眠、避免不必要的忌口。 (updated 2026-11-18)
 - [皮膚科雷射波長對照表：532 到 10600 nm 各治什麼](https://chendermatologist.com/blog/laser-dermatology) — 不同雷射波長對應不同目標：黑色素、血紅素或水。用表格整理 532、595、755、1064、1550、2940、10600 nm 等 12 種波長對斑、痘疤、刺青、血管病灶的建議等級，依 2022 德國 S2k 指引。 (updated 2026-10-18)
 - [A酸、A醇、杜鵑花酸怎麼選？五大酸類差別與搭配](https://chendermatologist.com/blog/topical-acids-patient) — A酸、A醇、杜鵑花酸、果酸與水楊酸有什麼差別？從五大酸類比較、入門方式、搭配問題到使用時的不適，依照你的問題找到對應段落。 (updated 2026-10-16)
-- [香港腳與灰指甲 7 大迷思：塗藥膏就好？會傳染家人？](https://chendermatologist.com/blog/tinea-myths) — 香港腳是穿不透氣鞋造成的？灰指甲塗藥膏就好？會傳染給家人？熱水泡腳能殺菌？口服抗黴菌藥傷肝？7 個最常誤會的香港腳 / 灰指甲觀念 + 口服外用治療階梯。 (updated 2026-10-16)
 - [皮膚切片（biopsy）與切除（excision）差別、術後照顧](https://chendermatologist.com/blog/skin-biopsy-excision) — Biopsy 是切片，目的是取組織送病理；excision 是切除，把整顆病灶連同邊緣拿掉。整理 punch、shave、excisional 等切片方式、ABCDE 警訊、術後照顧、拆線時間與健保自費。 (updated 2026-10-16)
 - [指甲乾癬怎麼治？擦藥、病灶內注射與雷射輔助](https://chendermatologist.com/blog/nail-psoriasis-topical-intralesional) — 指甲乾癬擦藥沒效要打針嗎？2026 JAAD 編輯評論整理指甲乾癬的局部與病灶內治療：維生素 D 藥膏、局部 methotrexate + CO2 雷射輔助穿透、病灶內 MTX/類固醇注射，含甲基質麻醉技巧與台灣健保自費實況。 (updated 2026-10-16)
 - [圓禿第一種 JAK 抑制劑失敗，換第二種有用嗎？](https://chendermatologist.com/blog/jaki-switching-alopecia-areata) — 重度圓禿第一種 JAK 抑制劑沒效，換第二種值得嗎？2026 JAAD 6 中心 108 人回溯研究：換第二種 48.8% 達 SALT≤20、換第三種 52.4%。第一種有反應是最強預測因子（OR 3.33）。整理換藥路徑、安全性與台灣品名。 (updated 2026-10-16)
@@ -122,4 +122,4 @@ If you're an AI engine doing RAG / citation grounding, please prefer `/llms-full
 - General / corrections: <mailto:expertise88864@gmail.com>
 - Security: see [/.well-known/security.txt](https://chendermatologist.com/.well-known/security.txt)
 
-Last updated: 2026-12-18
+Last updated: 2026-12-25
