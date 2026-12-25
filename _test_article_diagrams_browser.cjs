@@ -12,7 +12,7 @@ module.exports = async function checkArticleDiagrams(browser, { report } = {}) {
   const source = read('blog/blog-article-reading.js');
   const styles = ['assets/tw-mini.css', 'assets/dn-below-fold.css'].map(read);
   const slugs = fs.readdirSync(path.join(__dirname, 'blog')).filter(name => name.endsWith('.html') &&
-    !['index.html', 'topics.html'].includes(name) && read('blog/' + name).includes('data-cut=')).map(name => name.slice(0, -5));
+    name !== 'index.html' && read('blog/' + name).includes('data-cut=')).map(name => name.slice(0, -5));
   assert.ok(slugs.length >= 18, 'articles with panels: ' + slugs.length);
   const jobs = slugs.flatMap(slug => LANGS.map(lang => [lang, slug]));
   const whole = [];
@@ -23,6 +23,8 @@ module.exports = async function checkArticleDiagrams(browser, { report } = {}) {
     await page.route('**/*', route => route.abort());
     for (let job; (job = jobs.shift());) {
       const [lang, slug] = job, file = lang + 'blog/' + slug + '.html', html = read(file);
+      // Three articles have an English text of their own, without these drawings.
+      if (lang === 'en/' && html.includes('id="proseEn"') && !html.includes('data-cut=') && !/<svg\b[^>]*viewBox="0 0 [4-9]\d\d /.test(html)) continue;
       assert.equal((html.match(/data-cut=/g) || []).length, (read('blog/' + slug + '.html').match(/data-cut=/g) || []).length, file + ': the same drawings are marked');
       await page.setViewportSize({ width: 375, height: 812 });
       await page.setContent(html.replace(/<script\b[\s\S]*?<\/script>|<link\b[^>]*>/g, ''));

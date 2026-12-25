@@ -23,6 +23,7 @@ const FIXTURES = [
   '_test_font_loader_browser.cjs',
   '_test_diagram_loading_browser.cjs',
   '_test_diagram_viewer_browser.cjs',
+  '_test_article_diagrams_browser.cjs',
   '_test_reading_meta_browser.cjs',
   '_test_reading_engagement_browser.cjs',
   '_test_recovery_pages_browser.cjs',

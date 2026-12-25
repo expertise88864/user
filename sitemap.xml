@@ -40,19 +40,6 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog"/>
   </url>
   <url>
-    <loc>https://chendermatologist.com/blog/topics</loc>
-    <lastmod>2026-05-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chendermatologist.com/en/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://chendermatologist.com/ko/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://chendermatologist.com/ja/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/topics"/>
-  </url>
-  <url>
     <loc>https://chendermatologist.com/tools</loc>
     <lastmod>2026-05-31</lastmod>
     <changefreq>monthly</changefreq>
@@ -4625,19 +4612,6 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog"/>
   </url>
   <url>
-    <loc>https://chendermatologist.com/zh-hans/blog/topics</loc>
-    <lastmod>2026-05-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chendermatologist.com/en/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://chendermatologist.com/ko/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://chendermatologist.com/ja/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/topics"/>
-  </url>
-  <url>
     <loc>https://chendermatologist.com/zh-hans/tools</loc>
     <lastmod>2026-05-31</lastmod>
     <changefreq>monthly</changefreq>
@@ -8939,19 +8913,6 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://chendermatologist.com/ko/blog"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://chendermatologist.com/ja/blog"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog"/>
-  </url>
-  <url>
-    <loc>https://chendermatologist.com/en/blog/topics</loc>
-    <lastmod>2026-05-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chendermatologist.com/en/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://chendermatologist.com/ko/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://chendermatologist.com/ja/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/topics"/>
   </url>
   <url>
     <loc>https://chendermatologist.com/en/tools</loc>
@@ -13257,19 +13218,6 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog"/>
   </url>
   <url>
-    <loc>https://chendermatologist.com/ko/blog/topics</loc>
-    <lastmod>2026-05-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chendermatologist.com/en/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://chendermatologist.com/ko/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://chendermatologist.com/ja/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/topics"/>
-  </url>
-  <url>
     <loc>https://chendermatologist.com/ko/tools</loc>
     <lastmod>2026-05-31</lastmod>
     <changefreq>monthly</changefreq>
@@ -17571,19 +17519,6 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://chendermatologist.com/ko/blog"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://chendermatologist.com/ja/blog"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog"/>
-  </url>
-  <url>
-    <loc>https://chendermatologist.com/ja/blog/topics</loc>
-    <lastmod>2026-05-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://chendermatologist.com/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://chendermatologist.com/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://chendermatologist.com/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://chendermatologist.com/en/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://chendermatologist.com/ko/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://chendermatologist.com/ja/blog/topics"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://chendermatologist.com/zh-hans/blog/topics"/>
   </url>
   <url>
     <loc>https://chendermatologist.com/ja/tools</loc>
