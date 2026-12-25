@@ -7,9 +7,12 @@
 // 這個函式各記一次），同時最多排 8 件，院方沒回應就回 busy，不重試。院方頁面上只有號碼和
 // 「完成／已報到／未看診」，沒有病人姓名；這裡不收、不存、不記錄任何使用者資料。
 //
+// 院方主機只回應台灣來的連線，這個函式在國外執行，所以經過台灣的轉接站（_cmuh_relay.yaml）。
+// 轉接站只准那三種頁面，原樣轉回來，解讀都在這裡。
+//
 // 為什麼用 Node：院方頁面是 big5，Edge 執行環境的 TextDecoder 不保證支援。
 
-const BASE = 'https://appointment.cmuh.org.tw/cgi-bin/';
+const BASE = 'https://cmuh-relay-622681709972.asia-east1.run.app/';
 const AGENT = 'Mozilla/5.0 (compatible; clinic-lookup/1.0)';
 const DOCTOR_KEEP = 300e3, LIGHT_KEEP = 20e3, NONE_KEEP = 20e3, GAP = 250, WAITING = 8, MAX_BYTES = 2e6;
 const PART = ['', '上午', '下午', '晚上'];
@@ -68,7 +71,7 @@ function page(path) {
     if (wait > 0) await new Promise((done) => setTimeout(done, wait));
     last = Date.now();
     const r = await fetch(BASE + path, {
-      headers: { 'user-agent': AGENT }, redirect: 'error', signal: AbortSignal.timeout(7000),
+      headers: { 'user-agent': AGENT }, redirect: 'error', signal: AbortSignal.timeout(9000),
     });
     if (!r.ok) throw new Error('upstream');
     const big5 = new TextDecoder('big5');
