@@ -214,7 +214,7 @@ body:not(.ex-quiz) .ex-opt input{display:none}
 @media (min-width:1100px){.ex-layout{max-width:76rem;display:grid;grid-template-columns:250px minmax(0,44rem);gap:48px;justify-content:center}.ex-toc-side{display:block;position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto}.ex-toc-mobile{display:none}.ex-toc.ex-toc-side{border:0;border-right:1px solid var(--border);border-radius:0;background:none;padding:0 16px 0 0}}
 /* Wide enough (em: enlarged text counts too): the text stands in the middle of the window and the outline in the space
    left of it (user decision 2026-12-25). Narrower, the two are centred together as above. */
-@media (min-width:80em){.ex-layout{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,44rem) minmax(0,1fr);gap:40px}.ex-content{grid-column:2}.ex-toc-side{box-sizing:border-box;width:min(250px,100%);justify-self:end}}
+@media (min-width:1100px) and (min-width:80em){.ex-layout{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,44rem) minmax(0,1fr);gap:40px}.ex-content{grid-column:2}.ex-toc-side{box-sizing:border-box;width:min(250px,100%);justify-self:end}}
 .ex-toc{border:1px solid var(--border);border-radius:12px;background:#fff;padding:10px 14px;margin-bottom:16px;font-size:14px}
 .ex-toc summary{font-weight:700;cursor:pointer;padding:4px 0}
 .ex-toc ol{margin:6px -6px 0;padding-left:0;line-height:1.45;list-style:none}
@@ -257,7 +257,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 :is(.ex-more-info,.ex-toc-mobile)>summary{display:flex;align-items:center;min-height:48px;padding:0;cursor:pointer;font-size:16px;font-weight:600;color:var(--ac);list-style:none}
 :is(.ex-more-info,.ex-toc-mobile)>summary::before{content:"+";flex:none;width:1.4em;font-weight:400}:is(.ex-more-info,.ex-toc-mobile)[open]>summary::before{content:"−"}
 :is(.ex-more-info,.ex-toc-mobile)>summary::-webkit-details-marker{display:none}
-.ex-toc.ex-toc-mobile{margin:0;padding:0;border:0;border-radius:0;border-bottom:1px solid var(--border);background:none}
+.ex-toc.ex-toc-mobile{margin:0;padding:0;border:0;border-radius:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:none}.ex-meta+.ex-toc.ex-toc-mobile{margin-top:12px}
 .ex-meta+.ex-more-info:has(~.ex-toc-mobile){margin:12px 0 0;border-top:1px solid var(--border)}
 @media not print{@media(max-width:767px){.ex-links{margin:24px 0 0;padding:0;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);border-radius:0}
 .ex-links summary{display:flex;align-items:center;min-height:48px;list-style:none;color:var(--ac)}.ex-links summary::-webkit-details-marker{display:none}
@@ -821,5 +821,5 @@ if (yr) yr.textContent = new Date().getFullYear();
 });</script>
 <!-- dn-spec-rules -->
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/blog/*"},{"not":{"href_matches":"/admin*"}},{"not":{"selector_matches":"[data-no-prerender]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"conservative"}]}</script>
-<script src="/exam/exam.js?v=50c5e8ea2a" defer></script>
+<script src="/exam/exam.js?v=264e614b59" defer></script>
 </body></html>
