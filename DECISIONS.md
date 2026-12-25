@@ -30,6 +30,11 @@ Codex review、遠端 CI 與正式交付流程照常適用。重開：使用者�
 標題上方「醫師審閱」照常顯示上線日期（`_review_dates.json` source "published"），與 D-20 相同；使用者 2026-11-18 針對本系列明示「照 JAAD 系列顯示」，不使用「待審」狀態。
 Codex review、遠端 CI 與正式交付流程照常適用。重開：使用者撤回此授權。
 
+**D-39 開啟速度的把關、停用的 Clarity 不留在瀏覽器安全規則**(2026-12-25,使用者定案)
+- 開啟頁面時只排第一個畫面附近的內容,其餘分段處理(`DN.layoutInSteps`;區塊清單在 `blog/blog-shared.js` 的 `LAZY_BLOCKS` 與 `assets/dn-below-fold.css`,兩邊必須相同)。需要所有區塊都排好才能量的程式用 `DN.afterLayout`,跳到頁內位置前先 `DN.layoutNow`。
+- 每次上線前由 CI 把關:`_test_opening_work_browser.cjs` 限制開啟時在第一個畫面以下排了多少字(字數在每台電腦都一樣,不受機器快慢影響);`.lighthouserc.json` 另限制模擬手機的卡住時間(total-blocking-time)300 ms。超過時先找多排了什麼,不直接調高上限。
+- Clarity 已停用,`vercel.json` 的安全規則不再允許它;`_check_deployment.py` 看到就擋。重開:使用者決定再用 Clarity。
+
 **D-38 手機圖解、症狀搜尋、兩種版面寬度、主題地圖併入文章頁**(2026-12-25,使用者定案)
 - 圖解:原稿 `<svg data-cut="上 下 分割x…;…">` 標出互相獨立的格子,手機上由 `blog-article-reading.js` 拆開直排,跨整張圖的標題與註記改成會換行的文字;字若跨到隔壁格就保持整張。每張圖都可點開放大。表格、座標圖、流程圖不拆。`fitWords` 只縮小超出框或互相重疊的字,不改字。
 - 症狀搜尋:口語對照表在 `blog/blog-search.js` 的 `SYMPTOMS`(對到文章)與 `UNCOVERED`(站上還沒有專文,直接告訴讀者並建議看診)。目前版本 2026-12-25 經使用者核可,**之後改動仍需醫師核可**(D-01);症狀結果上方一律註明不能代替看診。發表新文章後要把該主題移出 `UNCOVERED`(`_test_search_results.cjs` 會擋)。
