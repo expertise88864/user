@@ -89,6 +89,8 @@ module.exports = async function checkPhoneReading(browser) {
       await page.locator('.ex-links summary').click();
       assert.equal(await page.locator('.ex-links ul').first().isVisible(), true);
       const wide = page.locator('.ex-notes .ex-table-wrap.ex-wide');
+      // Tables are measured once the page is laid out in steps (DN.afterLayout).
+      await wide.first().waitFor();
       const count = await wide.count();
       assert.ok(count > 0);
       await page.evaluate(() => window.dispatchEvent(new Event('resize')));
