@@ -200,7 +200,7 @@ function searchBox(){const box=$('#all'),drop=$('#alls');
 
 
 /* ---------- 醫師門診：自己加入醫師，並排比較 ---------- */
-V.doctor=(el,arg,group)=>{const week={};
+V.doctor=(el,arg,group)=>{const picked={},wide={};
  el.innerHTML=`<header class="ph"><h1>醫師門診</h1><p>加入常看的醫師，下次打開還在。只記在這台裝置。</p></header>
  <div class="adder"><label for="dq">加入醫師</label><div class="combo"><input id="dq" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="dl" placeholder="醫師姓名或科別"><div id="dl" class="drop" hidden></div></div><div class="chips" id="deps" role="group" aria-label="依科別找"></div></div>
  <div class="docs" id="docs"></div><p class="mu note">「掛號」會開啟院方頁面。人數每次打開時更新，以院方為準。</p>`;
@@ -228,26 +228,29 @@ V.doctor=(el,arg,group)=>{const week={};
  drop.onkeydown=e=>{const a=$$('button:not(:disabled)',drop),i=a.indexOf(document.activeElement);if(e.key==='Escape'){hide();box.focus()}if(/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();(a[i+(e.key==='ArrowDown'?1:-1)]||box).focus()}};
  names.then(()=>{if($('#deps'))deps()});
  if(arg)names.then(()=>{if(!$('#dq'))return;if(arg==='類別'){if(GROUPS.some(g=>g[0]===group)){grp=group;deps()}}else if(codeOf(arg))take(codeOf(arg));else{box.value=arg;box.focus();find()}});
- const wkName=i=>i===0?'本週':i===1?'下週':`${i} 週後`;
- /* 重畫會換掉所有按鈕：畫完把鍵盤焦點放回同一個；那一診已經過了，就放在選週次的按鈕 */
- function draw(){const at=spot();paint();if(at)($('#docs '+at)||$('#docs '+at.split(' ')[0]+' .weeks [aria-pressed=true]'))?.focus({preventScroll:true})}
- function paint(){const l=myDocs(),t=day0(now()),mon=plus(t,-((t.getDay()+6)%7));$('#docs').innerHTML=l.map(d=>{const all=upcoming(d),pg=week[d.id]||0,w0=pg*2,r=nowRoom(d),near=all.find(canBook),ok=fresh(d);
+ /* 重畫會換掉所有按鈕：畫完把鍵盤焦點放回同一個；那一診已經過了，就放在月曆上選的那一天 */
+ function draw(){const at=spot();paint();if(at)($('#docs '+at)||$('#docs '+at.split(' ')[0]+' .cal [aria-pressed=true]'))?.focus({preventScroll:true})}
+ function paint(){const l=myDocs(),t=day0(now()),mon=plus(t,-((t.getDay()+6)%7));$('#docs').innerHTML=l.map(d=>{const all=upcoming(d),r=nowRoom(d),near=all.find(canBook),ok=fresh(d);
    if(!d.at)return`<article class="doc bare" data-c="${d.id}"><header><div><p>${deptName(d)}</p><h2>${esc(d.name)}<small>醫師</small></h2></div><button type="button" class="x" aria-label="移除 ${esc(d.name)}">移除</button></header>
    <p class="cap">${d.miss?'門診時間、掛號人數和掛號都在院方網頁。':'正在查門診時間和掛號人數…'}</p>${there(official(d.id),'看門診與掛號')}</article>`;
-   const bars=Array.from({length:9},(_,i)=>{const s=all.filter(x=>x.wk===i),f=ok?s.filter(canBook).length:0;return`<button type="button" data-w="${i}" aria-pressed="${Math.floor(i/2)===pg}" aria-label="${wkName(i)}${!ok?'':f?`，${f} 節可掛`:'，沒有可掛的'}"><i style="--h:${s.length?f/s.length:0}" class="${f?'':'no'}"></i><small class="num">${i?i+'週':'本週'}</small></button>`}).join('');
-   const group=i=>{const xs=all.filter(x=>x.wk===i),k=xs.filter(canBook).length;return`<section class="wg"><h3>${wkName(i)}<span class="num">${md(plus(mon,i*7))}–${md(plus(mon,i*7+5))}</span><em>${ok&&xs.length?k?`${k} 節可掛`:'都滿了':''}</em></h3><ul>${xs.map(x=>{const s=ok?stateOf(x):'';return`<li data-s="${+x.d}${x.part}${x.room}" class="${s==='休診'?'off':s?'full':''}"><span>${when(x)}<small class="num">${x.room} 診${x.self?'　自費':''}</small></span><span class="n num">${stateOf(x)==='休診'||x.n===null?'':`${x.n}<small>人</small>`}</span>${s?`<em>${s}</em>`:!ok?`<a class="btn s ghost" href="${official(d.id)}" ${ext} aria-label="${esc(d.name)} ${md(x.d)} ${x.part}，到院方頁面看現況">看院方</a>`:`<a class="btn s" href="${official(d.id)}" ${ext} aria-label="${esc(d.name)} ${md(x.d)} ${x.part}，到院方頁面掛號">掛號</a>`}</li>`}).join('')||'<li class="off"><span>沒有門診</span></li>'}</ul></section>`};
+   /* 月曆：格子裡是最少人的那一診；選的那天過了，就換成最快可以掛的 */
+   const by=new Map;for(const x of all)by.set(+x.d,[...(by.get(+x.d)||[]),x]);
+   const day=by.has(picked[d.id])?picked[d.id]:+((near||all[0])?.d||0),first=t.getDay()?0:1,must=all.some(x=>+x.d===day&&x.wk>=first+5),far=wide[d.id]||must,sun=all.some(x=>!x.d.getDay()),cols=sun?7:6;
+   const cell=(w,k)=>{const c=plus(mon,w*7+k),xs=by.get(+c),n=c.getDate()===1||+c===Math.max(+t,+plus(mon,first*7))?md(c):c.getDate(),today=+c===+t?' now':'';if(+c<+t)return'<span class="c"></span>';if(!xs)return`<span class="c num${today}">${n}</span>`;
+    const free=xs.filter(canBook),ns=free.map(x=>x.n).filter(x=>x!==null),say=!ok?'門診':free.length?ns.length?Math.min(...ns)+' 人':'可掛':stateOf(xs[0]);
+    return`<button type="button" class="c num ${!ok?'q':free.length?'o':'f'}${today}" data-day="${+c}" aria-pressed="${+c===day}" aria-label="${md(c)} ${wdName(c)}，${xs.map(x=>x.part+(!ok?'門診':canBook(x)?x.n===null?'可掛':` ${x.n} 人`:stateOf(x))).join('、')}">${n}<small>${say}</small></button>`};
+   const rows=Array.from({length:(far?9:first+5)-first},(_,i)=>Array.from({length:cols},(_,k)=>cell(first+i,k)).join('')).join('');
+   const xs=by.get(day)||[],k=xs.filter(canBook).length,list=xs.length?`<section class="wg"><h3 class="num">${md(xs[0].d)} ${wdName(xs[0].d)}<em>${ok?k?`${k} 節可掛`:'這天掛不到':''}</em></h3><ul>${xs.map(x=>{const s=ok?stateOf(x):'';return`<li data-s="${+x.d}${x.part}${x.room}" class="${s==='休診'?'off':s?'full':''}"><span><b>${x.part}</b><small class="num">${x.room} 診${x.self?'　自費':''}</small></span><span class="n num">${stateOf(x)==='休診'||x.n===null?'':`${x.n}<small>人</small>`}</span>${s?`<em>${s}</em>`:!ok?`<a class="btn s ghost" href="${official(d.id)}" ${ext} aria-label="${esc(d.name)} ${md(x.d)} ${x.part}，到院方頁面看現況">看院方</a>`:`<a class="btn s" href="${official(d.id)}" ${ext} aria-label="${esc(d.name)} ${md(x.d)} ${x.part}，到院方頁面掛號">掛號</a>`}</li>`}).join('')}</ul></section>`:'';
    return`<article class="doc${ok?'':' old'}" data-c="${d.id}"><header><div><p>${deptName(d)}<em class="rt num">${ok?`即時　${asOf(d)} 更新`:`${d.miss?'院方沒有回應':'正在更新'}，這是 ${asOf(d)} 的人數`}</em></p><h2>${esc(d.name)}<small>醫師</small></h2></div><button type="button" class="x" aria-label="移除 ${esc(d.name)}">移除</button></header>
-   ${r?`<a class="nowline" href="#light/${r.room}"><span>${r.room} 診看診中</span><b class="num">${r.cur} 號</b></a>`:!ok?`<p class="nowline off">${d.miss?'暫時查不到哪一診可以掛':'正在查哪一診可以掛…'}</p>`:near?`<button type="button" class="nowline near" data-near="${Math.floor(near.wk/2)}"><span>最快可以掛</span><b class="num">${md(near.d)} ${wdName(near.d)}${near.part}</b></button>`:`<p class="nowline off">${all.length?'九週內都滿了':'九週內沒有門診'}</p>`}
-   <p class="cap wk">${ok?'九週一覽，藍色越高越好掛':'九週一覽，更新後才知道哪一週可以掛'}</p><div class="weeks" role="group" aria-label="選週次">${bars}</div>
-   ${[w0,w0+1].filter(i=>i<9).map(group).join('')}
-   <div class="pg"><button type="button" data-p="-1" ${pg===0?'disabled':''}>前兩週</button><button type="button" data-p="1" ${pg===4?'disabled':''}>後兩週</button></div></article>`}).join('')||'<p class="empty">還沒有加入醫師。在上面輸入姓名、代號或科別。</p>';
-  $$('#docs .doc').forEach(c=>{const d=DOCS.find(x=>x.id===c.dataset.c),to=(p,sel)=>{week[d.id]=p;draw();const f=$(`#docs [data-c="${d.id}"] ${sel}`);if(f&&!f.disabled)f.focus()};
+   ${r?`<a class="nowline" href="#light/${r.room}"><span>${r.room} 診看診中</span><b class="num">${r.cur} 號</b></a>`:!ok?`<p class="nowline off">${d.miss?'暫時查不到哪一診可以掛':'正在查哪一診可以掛…'}</p>`:near?`<button type="button" class="nowline near" data-near="${+near.d}"><span>最快可以掛</span><b class="num">${md(near.d)} ${wdName(near.d)}${near.part}</b></button>`:`<p class="nowline off">${all.length?'九週內都滿了':'九週內沒有門診'}</p>`}
+   ${all.length?`<p class="cap wk">${ok?'點日期看門診，數字是掛號人數':'點日期看門診，更新後才知道哪天可以掛'}</p><div class="cal${sun?' seven':''}" role="group" aria-label="選日期">${[...'一二三四五六日'].slice(0,cols).map(x=>`<b aria-hidden="true">${x}</b>`).join('')}${rows}</div>${must?'':`<button type="button" class="wide" data-wide="1">${far?'只看近五週':'再看後面的日期'}</button>`}${list}`:''}</article>`}).join('')||'<p class="empty">還沒有加入醫師。在上面輸入姓名、代號或科別。</p>';
+  $$('#docs .doc').forEach(c=>{const d=DOCS.find(x=>x.id===c.dataset.c),to=(day,sel)=>{picked[d.id]=day;draw();$(`#docs [data-c="${d.id}"] ${sel}`)?.focus()};
    $('.x',c).onclick=()=>{const old=myDocs();saveDocs(old.filter(x=>x!==d));draw();toast(`已移除 ${d.name}`,()=>{saveDocs(old);draw()})};
-   $$('.weeks button',c).forEach(b=>b.onclick=()=>to(Math.floor(b.dataset.w/2),`[data-w="${b.dataset.w}"]`));$$('.pg button',c).forEach(b=>b.onclick=()=>to((week[d.id]||0)+ +b.dataset.p,`[data-p="${b.dataset.p}"]`));
+   $$('.cal button',c).forEach(b=>b.onclick=()=>to(+b.dataset.day,`[data-day="${b.dataset.day}"]`));const wd=$('.wide',c);if(wd)wd.onclick=()=>{wide[d.id]=!wide[d.id];draw()};
    const n=$('.near',c);if(n)n.onclick=()=>to(+n.dataset.near,'.near')})}
  const again=age=>renew(myDocs(),age,()=>{if($('#docs'))draw()});
  draw();const lamp=()=>askLights(myDocs().flatMap(d=>today(d).slice(0,1).map(x=>x.room)));lamp();
- let sig='';function spot(){const b=document.activeElement,c=b?.closest('#docs .doc');if(!c)return'';const k=['w','p','near'].find(x=>x in b.dataset),s=b.closest('[data-s]');return`[data-c="${c.dataset.c}"] `+(k==='near'?'.near':k?`[data-${k}="${b.dataset[k]}"]`:s?`[data-s="${s.dataset.s}"] a`:b.matches('.x')?'.x':b.matches('a.nowline')?'a.nowline':'.weeks [aria-pressed=true]')}
+ let sig='';function spot(){const b=document.activeElement,c=b?.closest('#docs .doc');if(!c)return'';const k=['day','wide','near'].find(x=>x in b.dataset),s=b.closest('[data-s]');return`[data-c="${c.dataset.c}"] `+(k==='near'?'.near':k?`[data-${k}="${b.dataset[k]}"]`:s?`[data-s="${s.dataset.s}"] a`:b.matches('.x')?'.x':b.matches('a.nowline')?'a.nowline':'.cal [aria-pressed=true]')}
  tick=()=>{lamp();again(18e5);const a=+day0(now())+myDocs().map(d=>`${nowRoom(d)?.cur||0}${fresh(d)}${upcoming(d).length}`).join();if(a===sig)return;sig=a;draw()};
  /* 打開時超過五分鐘就再查一次；一直開著的，半小時查一次 */
  again(3e5)};
