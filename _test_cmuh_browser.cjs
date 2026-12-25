@@ -1,4 +1,4 @@
-// 中國醫院區服務（/cmuh，D-36）在瀏覽器裡的樣子：過期的門診人數、跨週、診斷碼的就診階段、診間格數。
+// 中國醫便民工具（/cmuh，D-36）在瀏覽器裡的樣子：過期的門診人數、跨週、診斷碼的就診階段、診間格數。
 // 頁面從硬碟讀，院方查詢（/api/cmuh）用編的資料回答；人名與數字都是假的。
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -168,19 +168,12 @@ module.exports = async function checkHospitalServices(browser) {
     while (await box.count()) { slow.splice(0).forEach(done => done(LIGHT(MORNING))); await page.clock.runFor(10e3); await page.waitForTimeout(50); }
     assert.match(await page.locator('#t2').innerText(), /王小明/);
   }, MORNING);
-  // 國定假日不說「今天開完了」；地圖上的字不可以超出框。
-  const HOLIDAY = Date.UTC(2026, 11, 25, 2, 0), LATE = Date.UTC(2026, 11, 28, 15, 30);
-  for (const [time, words] of [[HOLIDAY, '假日請確認'], [SUNDAY, '今天沒車'], [LATE, '今天開完了']]) {
+  // 國定假日（12/25 週五）照平日的班次；地圖上的字不可以超出框。
+  const HOLIDAY = Date.UTC(2026, 11, 25, 2, 2), LATE = Date.UTC(2026, 11, 28, 15, 30);
+  for (const [time, words] of [[HOLIDAY, '\\d 分'], [SUNDAY, '今天沒車'], [LATE, '今天開完了']]) {
     await visit('#shuttle', {}, down, async page => {
       assert.match(await page.locator('#map .pl[data-k="main"]').textContent(), new RegExp(words));
-      assert.deepEqual(await page.locator('#sign a').evaluateAll(all => all.map(a => getComputedStyle(a).color)), time === HOLIDAY ? ['rgb(255, 255, 255)'] : []);
       assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#map .pl')].filter(g => { const box = g.querySelector('rect').getBBox(); return [...g.querySelectorAll('text')].some(t => t.getBBox().width > box.width - 6); }).map(g => g.dataset.k)), []);
-      if (time !== HOLIDAY) return;
-      await page.locator('#sign a').focus();
-      const before = await page.locator('#sign a').elementHandle();
-      await page.clock.runFor(65e3);
-      assert.equal(await before.evaluate(old => old.isConnected), false);
-      assert.equal(await page.evaluate(() => document.activeElement.closest('#sign')?.id), 'sign');
     }, time);
   }
 

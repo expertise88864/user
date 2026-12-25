@@ -1,4 +1,4 @@
-/* 中國醫院區服務（/cmuh）的樣式。每條規則都限定在 .cm 之內，不影響網站其他頁。 */
+/* 中國醫便民工具（/cmuh）的樣式。每條規則都限定在 .cm 之內，不影響網站其他頁。 */
 .cm{--bg:#f8f7f4;--card:#fff;--ink:#1f1e1d;--ink2:#4a4743;--mu:#6b6762;--line:#e3e0dc;--hair:#efedea;--ac:#2b5f8c;--deep:#1d4467;--soft:#eaf1f8;--ok:#2e7d46;--red:#a8231c;--redbg:#fbebe9;--amber:#7d4a00;--serif:"Noto Serif TC","Source Han Serif TC","Songti TC",PMingLiU,serif;--sans:"Noto Sans TC","Microsoft JhengHei UI","PingFang TC",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
 :root[data-theme=dark] .cm{--bg:#171614;--card:#211f1d;--ink:#efebe4;--ink2:#cdc7bd;--mu:#a59f95;--line:#393632;--hair:#2c2926;--ac:#8fbbe2;--deep:#20476a;--soft:#23303c;--ok:#86cc9c;--red:#f0a199;--redbg:#3a2321;--amber:#e9bd74}
 .cm *{box-sizing:border-box}
@@ -306,14 +306,7 @@
 .cm .readmore{display:block;margin-top:10px;padding:13px 16px;background:var(--soft);border-radius:10px;text-decoration:none;font-weight:700}
 .cm .readmore small{display:block;font-weight:400}
 .cm .g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.cm .do ol{counter-reset:n;margin:12px 0 18px}
-.cm .do li{counter-increment:n;padding:9px 0 9px 40px;position:relative;border-top:1px solid var(--hair)}
-.cm .do li:before{content:counter(n);position:absolute;left:4px;font-weight:700;color:var(--ac);font-size:18px}
-.cm .do h2,.cm .faq h2{font-size:20px}
-.cm .faq{margin-top:18px}
-.cm .faq dl{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:10px}
-.cm .faq dt{font-weight:700}
-.cm .faq dd{color:var(--ink2);font-size:15px}
+.cm .do h2{font-size:20px;margin-bottom:16px}
 .cm #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#262523;color:#fff;border-radius:11px;padding:10px 12px 10px 20px;display:flex;gap:18px;align-items:center;z-index:40;white-space:nowrap}
 .cm #toast button{border:0;background:none;color:#a9d0f3;font-weight:700;padding:6px 10px}
 .cm ::view-transition-old(root),.cm ::view-transition-new(root){animation-duration:.16s}
@@ -335,7 +328,7 @@
 .cm .sub ul{padding:0 4px;display:grid;grid-template-columns:repeat(5,1fr);gap:0}
 .cm .sub a{flex-direction:column;gap:2px;font-size:12px;padding:8px 0 7px;border:0}
 .cm .sub .i{width:23px;height:23px}
-.cm .big3,.cm .lamps,.cm .g2,.cm .faq dl,.cm .docs,.cm .small3,.cm .dxpage{grid-template-columns:minmax(0,1fr);gap:14px}
+.cm .big3,.cm .lamps,.cm .g2,.cm .docs,.cm .small3,.cm .dxpage{grid-template-columns:minmax(0,1fr);gap:14px}
 .cm .big3 .tile{min-height:0;padding:18px 20px}
 .cm .go{padding-top:10px}
 .cm .small3{margin-top:14px}
@@ -379,7 +372,6 @@
 .cm .rows span{grid-column:2;grid-row:2;color:var(--ink2);font-size:14.5px;line-height:1.45}
 .cm .rows em{grid-column:3;grid-row:1/3;font-size:30px;font-weight:700;line-height:1;letter-spacing:-.02em;text-align:right}
 .cm .rows em i{font-size:15px;font-weight:400;letter-spacing:0;margin-left:3px;color:var(--mu)}
-.cm .sign a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .cm .rows .none{display:block;padding:14px 0 8px;color:var(--ink2);font-size:15px}
 .cm .big3 .tile{position:relative}
 .cm .big3 h2 .go:before{content:"";position:absolute;inset:0;border-radius:14px}
@@ -553,7 +545,14 @@ body:has(.cm) #dn-sticky-cta{display:none!important}
 .cm .chips{scrollbar-width:none}
 .cm .doc.old .rt{color:var(--mu);font-weight:400}
 .cm .doc.old .wg .n{color:var(--mu);font-weight:400}
-.cm .tile.app{flex-direction:row;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:18px}
+.cm .tile.app{margin-top:18px}
 .cm .tile.app:hover{border-color:var(--line);box-shadow:none;transform:none}
-.cm .tile.app p{margin-top:6px;max-width:46em}
-@media(max-width:700px){.cm .tile.app{flex-direction:column;align-items:stretch;margin-top:14px}}
+.cm .tile.app .ah{display:flex;align-items:flex-start;justify-content:space-between;gap:16px 32px}
+.cm .tile.app p{margin-top:6px}
+.cm .tile.app dl{margin:18px 0 12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.cm .tile.app dl div{display:grid;grid-template-columns:9em 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.cm .tile.app dt{font-weight:700}
+.cm .tile.app .nw{white-space:nowrap}
+.cm .tile.app dd{margin:0;color:var(--mu)}
+@media(max-width:1000px){.cm .tile.app dl{grid-template-columns:1fr}}
+@media(max-width:700px){.cm .tile.app{margin-top:14px}.cm .tile.app .ah{flex-direction:column;align-items:stretch}.cm .tile.app dl div{grid-template-columns:1fr;gap:2px}}

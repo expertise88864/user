@@ -71,7 +71,7 @@
   DN.ensureLangBundle = function () {
     return DN._langLoad || (DN._langLoad = new Promise(function (ok, fail) {
       var s = document.createElement('script');
-      s.src = '/blog/blog-lang.min.js?v=202612242000';
+      s.src = '/blog/blog-lang.min.js?v=202612251340';
       s.onload = ok;
       // The zh-Hans recorder (hans-watch.js) is drained by this bundle's
       // converter: release it when the bundle fails.
@@ -240,7 +240,7 @@
     if (!DN._articleVisualBundleLoading) {
       DN._articleVisualBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-visuals.min.js?v=202612242000';
+        s.src = '/blog/blog-article-visuals.min.js?v=202612251340';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -749,7 +749,7 @@
   DN.loadSearch = function () {
     return DN._searchBundle || (DN._searchBundle = new Promise(function (done, fail) {
       var s = document.createElement('script');
-      s.src = '/blog/blog-search.min.js?v=202612242000';
+      s.src = '/blog/blog-search.min.js?v=202612251340';
       s.onload = done;
       s.onerror = function () { DN._searchBundle = 0; fail(); };
       document.head.appendChild(s);
@@ -973,7 +973,7 @@
         '<a href="/" class="block px-3 py-2.5 rounded-lg hover:bg-[var(--mint-soft)] text-[14px] font-semibold text-teal-700" data-zh="首頁" data-en="Home">首頁</a>' +
         '<a href="/blog/" class="block px-3 py-2.5 rounded-lg hover:bg-[var(--mint-soft)] text-[14px] font-semibold text-teal-700" data-zh="衛教文章" data-en="Articles">衛教文章</a>' +
         '<a href="/exam" class="block px-3 py-2 rounded-lg hover:bg-[var(--mint-soft)] text-[14px] font-semibold text-teal-700" data-zh="皮膚科專科考試" data-en="Board Exam">皮膚科專科考試</a>' +
-        (DN.detectLang() === 'zh' ? '<a href="/cmuh" class="block px-3 py-2 rounded-lg hover:bg-[var(--mint-soft)] text-[14px] font-semibold text-teal-700">中國醫院區服務</a>' : '') +
+        (DN.detectLang() === 'zh' ? '<a href="/cmuh" class="block px-3 py-2 rounded-lg hover:bg-[var(--mint-soft)] text-[14px] font-semibold text-teal-700">中國醫便民工具</a>' : '') +
         '<a href="/about" class="block px-3 py-2 rounded-lg hover:bg-[var(--mint-soft)] text-[14px] font-semibold text-teal-700" data-zh="關於我" data-en="About">關於我</a>' +
       '</nav>';
     header.appendChild(drawer);
@@ -1235,7 +1235,7 @@
       // CODE_REVIEW — reset promise cache on failure (see ensureArticleVisualBundle).
       DN._articleReadingBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-reading.min.js?v=202612242000';
+        s.src = '/blog/blog-article-reading.min.js?v=202612251340';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1271,7 +1271,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._articleFooterBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-footer.min.js?v=202612242000';
+        s.src = '/blog/blog-article-footer.min.js?v=202612251340';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1301,7 +1301,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._calculatorBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-calculators.min.js?v=202612242000';
+        s.src = '/blog/blog-calculators.min.js?v=202612251340';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1440,7 +1440,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._hubBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-hub.min.js?v=202612242000';
+        s.src = '/blog/blog-hub.min.js?v=202612251340';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1472,7 +1472,7 @@
     if (!DN._supportBundleLoading) {
       DN._supportBundleLoading = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = '/blog/blog-support.min.js?v=202612242000';
+        script.src = '/blog/blog-support.min.js?v=202612251340';
         script.onload = function () {
           if (typeof DN.injectSupportUI === 'function') resolve();
           else reject(new Error('Support bundle unavailable'));
