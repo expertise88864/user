@@ -73,8 +73,11 @@ module.exports = async function checkDesign(browser) {
       assert.equal(box, 'rgb(245, 242, 236)', 'the key points keep the quiet warm box');
       assert.equal(lede, 'rgba(0, 0, 0, 0)', 'the opening paragraph has none');
     }),
-    () => visit(ARTICLE, 390, 'dark', async page =>
-      assert.notEqual(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(253, 252, 250)')),
+    () => visit(ARTICLE, 390, 'dark', async page => {
+      // The theme is applied when the page is idle, within 1.5 seconds (DN.initDarkMode).
+      await page.waitForFunction(() => document.documentElement.dataset.theme);
+      assert.notEqual(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(253, 252, 250)');
+    }),
     ...['', '/en', '/zh-hans', '/ko', '/ja'].flatMap(prefix => ['/', '/blog/', ARTICLE, '/blog/acne-overview', '/exam/', '/exam/fitz-28'].map(route =>
       () => visit(prefix + route, prefix === '' || route === '/' ? 390 : 1280, 'light', async page => {
         assert.deepEqual(await uncovered(page), [], prefix + route);

@@ -78,8 +78,11 @@ module.exports = async function checkReadingNavigation(browser, {readingSource, 
           });
           if (missingIO) await page.waitForFunction(() => document.querySelector('#dn-toc-float a[data-toc="second"]').style.fontWeight === '700');
           await page.evaluate(() => window.scrollTo(0, document.querySelector('footer').offsetTop));
-          await page.waitForFunction(() => getComputedStyle(document.getElementById('dn-toc-float')).visibility === 'hidden');
-          assert.equal(await outline.evaluate(node => node.style.pointerEvents), 'none');
+          // Both at one moment: the page can still move between two separate reads.
+          await page.waitForFunction(() => {
+            const outline = document.getElementById('dn-toc-float');
+            return getComputedStyle(outline).visibility === 'hidden' && outline.style.pointerEvents === 'none';
+          });
           await page.evaluate(() => window.scrollTo(0, 0));
           await page.waitForFunction(() => getComputedStyle(document.getElementById('dn-toc-float')).visibility === 'visible');
           assert.notEqual(await outline.evaluate(node => node.style.pointerEvents), 'none');
