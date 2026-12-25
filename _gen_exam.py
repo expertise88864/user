@@ -1050,6 +1050,10 @@ def timemachine_html(tm: dict | None, *, pending: bool = False) -> str:
             f'<ul class="ex-sources">{"".join(source_html(s) for s in tm["sources"])}</ul></div>')
 
 
+def links_title() -> str:
+    return T("圖片與延伸閱讀", "Images and further reading", "사진 및 추가 자료", "画像と参考資料")
+
+
 def links_html(links: dict | None) -> str:
     """Chapter image/reference links (DermNet, PathologyOutlines), verified by hand."""
     if not links:
@@ -1069,7 +1073,7 @@ def links_html(links: dict | None) -> str:
     if not groups:
         return ""
     return ('<section class="ex-links" aria-labelledby="links-h"><details><summary><h2 id="links-h" class="ex-h2 ex-h2-sm">'
-            + T("圖片與延伸閱讀", "Images and further reading", "사진 및 추가 자료", "画像と参考資料") + '</h2></summary><p class="ex-meta">'
+            + links_title() + '</h2></summary><p class="ex-meta">'
             + T("課本圖片有版權，請到以下網站看臨床與病理照片（外部網站，另開新分頁）。",
                 "Textbook figures are copyrighted; see clinical and pathology photos on these sites (external, opens in a new tab).",
                 "교재 그림은 저작권이 있으므로 아래 사이트에서 임상 및 병리 사진을 볼 것 (외부 사이트, 새 탭에서 열림).",
@@ -1190,10 +1194,12 @@ def toc_item(sid: str, title: str, *, pending: bool = False) -> str:
     return f'<li><a href="#{sid}"{extra}>{label}</a></li>'
 
 
-def toc_html(note: str | None, qs_count: int, *, mobile: bool = False, concepts: int = 0,
+def toc_html(note: str | None, qs_count: int, *, mobile: bool = False, concepts: int = 0, links: bool = False,
              pending: set[str] | frozenset[str] = frozenset()) -> str:
     """`pending`: ids of the sections a translated page still shows in Chinese."""
     items = [toc_item(sid, title, pending=sid in pending) for sid, title in SECTION.findall(note or "")]
+    if links:  # the image links follow the notes, so the outline names them
+        items.append(f'<li class="ex-toc-cx"><a href="#links-h">{links_title()}</a></li>')
     if concepts:  # the 本章考點 block sits between the notes and the questions
         items.append(f'<li class="ex-toc-cx"><a href="#concepts-h">'
                      f'{T(f"本章考點（{concepts}）", f"Key concepts ({concepts})", f"이 챕터의 출제 포인트 ({concepts})", f"この章の出題ポイント（{concepts}）")}</a></li>')
@@ -1627,14 +1633,16 @@ def chapter_page(shell, data, chapter: dict, qs: list[dict]) -> str:
     concepts_html, n_concepts = chapter_concepts_html(data, n, on_page)
     zh = chapter_zh(data, n)
     zh_h1 = f' <span class="ex-h1-zh">{esc(zh)}</span>' if zh else ""
+    # After the notes, so a chapter opens on its first section (user decision 2026-12-25).
+    links = links_html(data["links"].get(n))
     body = (
         f'<p class="ex-kicker">Fitzpatrick 9e · {esc(chapter["part"].title() if chapter["part"] else "")}</p>'
         f'<h1 class="ex-h1">Ch.{n} {esc(chapter["title"])}{zh_h1}</h1>'
         f'<p class="ex-meta">原書 p.{chapter["pageStart"]}–{chapter["pageEnd"]} · '
         + (f'考題共 {len(qs)} 題（已有詳解 {explained} 題）</p>{years_html(year_text)}' if qs
            else '101–115 年歷屆未出題</p>')
-        + f'{NOTICE}{links_html(data["links"].get(n))}'
-        f'{toc_html(note, len(qs), mobile=True, concepts=n_concepts)}{notes_html}{concepts_html}'
+        + f'{NOTICE}{toc_html(note, len(qs), mobile=True, concepts=n_concepts, links=bool(links))}'
+        f'{notes_html}{links}{concepts_html}'
         + (f'<section aria-labelledby="qs-h"><h2 id="qs-h" class="ex-h2">考題</h2>{mode_bar()}'
            + "".join(question_html(q, data, current_chapter=n) for q in qs) + "</section>" if qs else "")
     )
@@ -1652,7 +1660,7 @@ def chapter_page(shell, data, chapter: dict, qs: list[dict]) -> str:
                 description=desc, og_title=title,
                 crumbs=[(f"Ch.{n} {zh}" if zh else f"Ch.{n}", f"/exam/fitz-{n}")],
                 jsonld_type="WebPage", body=body, page_kind="chapter",
-                toc=toc_html(note, len(qs), concepts=n_concepts), card=card)
+                toc=toc_html(note, len(qs), concepts=n_concepts, links=bool(links)), card=card)
 
 
 def en_notes(n: int, note: str) -> tuple[str, set[str], int]:
@@ -1729,6 +1737,8 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
         "_rule" in EN_PENDING["concepts"]
         or any(concept_pending(c) for c in data["concepts"]
                if c["ch"] == n or any(h["q"] in on_page for h in c["how"])))
+    # After the notes, so a chapter opens on its first section (user decision 2026-12-25).
+    links = links_html(data["links"].get(n))
     body = (
         f'<p class="ex-kicker">Fitzpatrick 9e · {esc(chapter["part"].title() if chapter["part"] else "")}</p>'
         f'<h1 class="ex-h1">Ch.{n} {esc(chapter["title"])}</h1>'
@@ -1736,9 +1746,9 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
         + (TR(f'{len(qs)} questions ({explained} with explanations)', f'기출 {len(qs)}문항 (해설 {explained}문항)', f'過去問{len(qs)}問（解説あり{explained}問）')
            + f'</p>{years_html(year_text)}' if qs
            else TR("not tested in ROC years 101–115", "민국 101–115년 기출 없음", "民国101–115年（2012–2026年）の出題なし") + "</p>")
-        + f'{NOTICE}{links_html(data["links"].get(n))}'
-        + (toc_html(note_en, len(qs), mobile=True, concepts=n_concepts, pending=pending) if note_en else "")
-        + notes_html + concepts_html
+        + NOTICE
+        + (toc_html(note_en, len(qs), mobile=True, concepts=n_concepts, links=bool(links), pending=pending) if note_en else "")
+        + notes_html + links + concepts_html
         + (f'<section aria-labelledby="qs-h"><h2 id="qs-h" class="ex-h2">{TR("Questions", "기출문제", "過去問")}</h2>{mode_bar()}'
            + "".join(question_html(q, data, current_chapter=n) for q in qs) + "</section>" if qs else "")
     )
@@ -1761,7 +1771,7 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
     card = (f"fitz-{n}", {})
     return page(shell, path=zh_path, title=fit_title(title), description=desc, og_title=title,
                 crumbs=[(f"Ch.{n}", zh_path)], jsonld_type="WebPage", body=body, page_kind="chapter",
-                toc=toc_html(note_en, len(qs), concepts=n_concepts, pending=pending) if note_en else "", card=card,
+                toc=toc_html(note_en, len(qs), concepts=n_concepts, links=bool(links), pending=pending) if note_en else "", card=card,
                 noindex=bool(pending) or concepts_pending)
 
 
@@ -4523,7 +4533,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
 .ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
-.ex-links{border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:14px 0}
+.ex-links{border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
 .ex-links ul{margin:4px 0 8px;padding-left:20px;font-size:14px;line-height:1.8}.ex-links a{color:var(--teal-deep);text-decoration:underline;text-underline-offset:2px}.ex-links-name{font-weight:700;font-size:14px;margin:8px 0 0}
@@ -4535,7 +4545,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 @supports selector(::details-content){@media print,(min-width:768px){.ex-links summary{list-style:none;cursor:default;pointer-events:none}.ex-links summary::-webkit-details-marker{display:none}}}
 .ex-table-wrap.ex-wide{overscroll-behavior-x:contain}
 .ex-table-wrap.ex-wide tr>:first-child :is(.ex-qref,.ex-ref){white-space:normal}
-#qs-h,#concepts-h{scroll-margin-top:80px}
+#qs-h,#concepts-h,#links-h{scroll-margin-top:80px}
 .ex-table-wrap.ex-wide:not(.ex-end){-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),rgba(0,0,0,.25));mask-image:linear-gradient(to right,#000 calc(100% - 32px),rgba(0,0,0,.25))}
 .ex-table-wrap.ex-wide tr>:first-child{position:sticky;left:0;z-index:1;max-width:38vw;background:#fff;box-shadow:inset -1px 0 0 var(--border)}
 .ex-table-wrap.ex-wide th:first-child{background:#f5f2ec}
@@ -4623,6 +4633,9 @@ body:not(.ex-quiz) .ex-opt input{display:none}
 .ex-content{min-width:0}
 .ex-toc-side{display:none}
 @media (min-width:1100px){.ex-layout{max-width:76rem;display:grid;grid-template-columns:250px minmax(0,44rem);gap:48px;justify-content:center}.ex-toc-side{display:block;position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto}.ex-toc-mobile{display:none}.ex-toc.ex-toc-side{border:0;border-right:1px solid var(--border);border-radius:0;background:none;padding:0 16px 0 0}}
+/* Wide enough (em: enlarged text counts too): the text stands in the middle of the window and the outline in the space
+   left of it (user decision 2026-12-25). Narrower, the two are centred together as above. */
+@media (min-width:80em){.ex-layout{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,44rem) minmax(0,1fr);gap:40px}.ex-content{grid-column:2}.ex-toc-side{box-sizing:border-box;width:min(250px,100%);justify-self:end}}
 .ex-toc{border:1px solid var(--border);border-radius:12px;background:#fff;padding:10px 14px;margin-bottom:16px;font-size:14px}
 .ex-toc summary{font-weight:700;cursor:pointer;padding:4px 0}
 .ex-toc ol{margin:6px -6px 0;padding-left:0;line-height:1.45;list-style:none}
@@ -4667,7 +4680,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 :is(.ex-more-info,.ex-toc-mobile)>summary::-webkit-details-marker{display:none}
 .ex-toc.ex-toc-mobile{margin:0;padding:0;border:0;border-radius:0;border-bottom:1px solid var(--border);background:none}
 .ex-meta+.ex-more-info:has(~.ex-toc-mobile){margin:12px 0 0;border-top:1px solid var(--border)}
-@media not print{@media(max-width:767px){.ex-links{margin:0;padding:0;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);border-radius:0}
+@media not print{@media(max-width:767px){.ex-links{margin:24px 0 0;padding:0;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);border-radius:0}
 .ex-links summary{display:flex;align-items:center;min-height:48px;list-style:none;color:var(--ac)}.ex-links summary::-webkit-details-marker{display:none}
 .ex-links summary::before{content:"+";flex:none;width:1.4em;font-size:16px}.ex-links details[open]>summary::before{content:"−"}
 .ex-links summary .ex-h2{font-family:inherit!important;font-size:16px;font-weight:600!important;color:inherit}}}
@@ -4923,7 +4936,7 @@ body.ex-quiz .ex-q.ex-hide{display:none}
 .cx-status{font-size:14px;color:var(--ink-2);margin:8px 0 0}
 .cx-status:empty{display:none}
 .ex-toc-cx{font-weight:700;margin-top:4px;border-top:1px solid var(--line);padding-top:4px}
-.ex-toc-cx+.ex-toc-qs{margin-top:0;border-top:0;padding-top:0}
+.ex-toc-cx+:is(.ex-toc-cx,.ex-toc-qs){margin-top:0;border-top:0;padding-top:0}
 :root[data-theme="dark"] .cx-rule{background:#25231f;color:#dcd7cc}
 :root[data-theme="dark"] .cx-list details,:root[data-theme="dark"] .cx-also{background:#25231f;border-color:#38342e}
 :root[data-theme="dark"] .cx-list details[open]>summary,:root[data-theme="dark"] .cx-how li,:root[data-theme="dark"] .cx-also li,:root[data-theme="dark"] .cx-how b{border-color:#38342e}
