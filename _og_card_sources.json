@@ -217,14 +217,14 @@
   },
   "page-cmuh": {
     "source": {
-      "title": "中國醫院區服務",
+      "title": "中國醫便民工具",
       "subtitle": "",
       "date": ""
     },
-    "rendered_tag": "中國醫院區服務",
+    "rendered_tag": "中國醫便民工具",
     "files": {
-      "png": "483005eb10f7a463bb220a3f0a8b06074c24a0167576f23c70d9d64cb07690ab",
-      "webp": "95a1d9dba3c07bcc7ac66ef1c3b9ae06b084a55594f58afb50c951783205a557"
+      "png": "c844dc9d51b50bb53fe95afa92659fd9aa7fc5a628ca08903a400930feceb6c9",
+      "webp": "b9dea745cf7de3f5efe97392d5252d9d7568beaede11ac00961e15427b4e7fcb"
     }
   }
 }

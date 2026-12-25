@@ -1,4 +1,4 @@
-// 中國醫院區服務（/cmuh，DECISIONS D-36）。頁面內容是照院方格式編的，人名與數字都是假的。
+// 中國醫便民工具（/cmuh，DECISIONS D-36）。頁面內容是照院方格式編的，人名與數字都是假的。
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';

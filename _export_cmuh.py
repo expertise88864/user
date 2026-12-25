@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""Export the data files of 「中國醫院區服務」 (/cmuh, DECISIONS D-36).
+"""Export the data files of 「中國醫便民工具」 (/cmuh, DECISIONS D-36).
 
     python _export_cmuh.py <CMUHdermatology checkout>
 
@@ -86,7 +86,6 @@ def main(program: str) -> None:
         "alias": alias,
         "lines": [{"key": line.key, "name": line.name, "there": way(line.there), "back": way(line.back)}
                   for line in shuttle.LINES],
-        "holidays": [f"{year}/{day}" for year, days in shuttle._HOLIDAYS.items() for day in days.split()],
         "checked": str(shuttle.CHECKED),
         "places": [[e.place.building, e.place.letter, e.place.floor, e.place.name, list(e.place.levels),
                     e.text, sorted(e.codes)] for e in floor_guide._entries()],

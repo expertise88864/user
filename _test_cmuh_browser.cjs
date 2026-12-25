@@ -1,4 +1,4 @@
-// 中國醫院區服務（/cmuh，D-36）在瀏覽器裡的樣子：過期的門診人數、跨週、診斷碼的就診階段、診間格數。
+// 中國醫便民工具（/cmuh，D-36）在瀏覽器裡的樣子：過期的門診人數、跨週、診斷碼的就診階段、診間格數。
 // 頁面從硬碟讀，院方查詢（/api/cmuh）用編的資料回答；人名與數字都是假的。
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -54,50 +54,82 @@ module.exports = async function checkHospitalServices(browser) {
     await card.locator('.rt', { hasText: '院方沒有回應' }).waitFor();
     const text = await card.innerText();
     assert.doesNotMatch(text, /節可掛|都滿了|最快可以掛|額滿|即時/);
-    assert.deepEqual([await card.locator('.btn', { hasText: /^掛號$/ }).count(), await card.locator('.btn', { hasText: '看院方' }).count()], [0, 2]);
-    assert.equal(await card.locator('.weeks i:not(.no)').count(), 0);
-    assert.doesNotMatch(await card.locator('.weeks button').first().getAttribute('aria-label'), /可掛/);
+    assert.deepEqual([await card.locator('.btn', { hasText: /^掛號$/ }).count(), await card.locator('.btn', { hasText: '看院方' }).count()], [0, 1]);
+    assert.deepEqual([await card.locator('.cal button').count(), await card.locator('.cal .q').count()], [3, 3]);
+    assert.doesNotMatch(await card.locator('.cal button').first().getAttribute('aria-label'), /可掛|人/);
   });
   await visit('', old, down, async page => {
     await page.locator('#t1 a', { hasText: '到院方網頁看門診' }).waitFor();
   });
 
-  // 剛查到的門診，一直開到星期一：週次標題要跟著換。
+  // 剛查到的門診，一直開到星期一：月曆從今天（星期日從隔天）開始，選的日期和焦點都留著。
   await visit('#doctor', { docs: ['D00001'], live: { D00001: doctor(SUNDAY) } }, () => doctor(SUNDAY), async page => {
-    const first = page.locator('.doc .wg').first();
-    assert.match(await first.innerText(), /本週[\s\S]*12\/21–12\/26[\s\S]*沒有門診/);
-    assert.match(await page.locator('.doc').innerText(), /最快可以掛[\s\S]*額滿/);
-    // 剛按過的週次按鈕還有焦點，換日照樣要重畫，焦點留在同一顆按鈕上。
-    await page.locator('.doc [data-w="1"]').click();
+    const card = page.locator('.doc'), list = card.locator('.wg'), days = card.locator('.cal button');
+    assert.match(await card.innerText(), /最快可以掛\s*12\/29 週二上午/);
+    assert.match(await list.innerText(), /12\/29 週二\s*1 節可掛[\s\S]*上午[\s\S]*12/);
+    assert.deepEqual(await days.evaluateAll(all => all.map(day => day.innerText.replace(/\s+/g, ' '))), ['29 12 人', '30 額滿', '5 7 人']);
+    assert.match(await card.locator('.cal .c').first().innerText(), /^12\/28$/);
+    await days.nth(1).click();
     await page.clock.runFor(12 * 60e3);
-    assert.match(await first.innerText(), /本週[\s\S]*12\/28–1\/2[\s\S]*1 節可掛/);
-    assert.equal(await page.evaluate(() => document.activeElement.dataset.w), '1');
+    assert.match(await list.innerText(), /12\/30 週三\s*這天掛不到[\s\S]*額滿/);
+    assert.match(await card.locator('.cal .now').innerText(), /^12\/28$/);
+    assert.deepEqual(await page.evaluate(() => [document.activeElement.innerText.replace(/\s+/g, ' '), document.activeElement.getAttribute('aria-pressed')]), ['30 額滿', 'true']);
+    // 「再看後面的日期」多四週；「最快可以掛」回到那一天。
+    const before = await card.locator('.cal .c').count();
+    await card.locator('.wide').click();
+    assert.equal(await card.locator('.cal .c').count(), before + 24);
+    assert.equal(await page.evaluate(() => document.activeElement.className), 'wide');
+    await card.locator('.near').click();
+    assert.match(await list.innerText(), /12\/29 週二/);
   });
 
-  // 星期一 11:55 還能掛的上午診，過了中午就不列；按鈕還有焦點也一樣。
+  // 只有很後面才掛得到：月曆自己拉長，星期日有門診時多一欄。
+  const later = { ...doctor(SUNDAY), slots: [slot('2026-12-30', 80, '額滿'), slot('2027-02-14', 3)] };
+  await visit('#doctor', { docs: ['D00001'], live: { D00001: later } }, query => query.has('room') ? down() : later, async page => {
+    assert.match(await page.locator('.doc .wg').innerText(), /2\/14 週日/);
+    assert.equal(await page.locator('.doc .cal.seven').count(), 1);
+    assert.equal(await page.locator('.doc .wide').count(), 0);
+  });
+
+  // 三天前存的資料裡，只有很後面那一診可以掛：不拿舊的狀態選日期，停在最近的一診，月曆也不拉長。
+  await visit('#doctor', { docs: ['D00001'], live: { D00001: { ...later, at: SUNDAY - 3 * 864e5 } } }, down, async page => {
+    const card = page.locator('.doc');
+    await card.locator('.rt', { hasText: '院方沒有回應' }).waitFor();
+    assert.match(await card.locator('.wg').innerText(), /12\/30 週三/);
+    assert.equal(await card.locator('.wide').count(), 1);
+  });
+
+  // 星期日早上，今天就有門診：月曆從這一週開始，點了別天還回得來。
+  const morningSunday = Date.UTC(2026, 11, 27, 0, 30), sunday = { ...doctor(morningSunday), slots: [slot('2026-12-27', 5), ...SLOTS] };
+  await visit('#doctor', { docs: ['D00001'], live: { D00001: sunday } }, query => query.has('room') ? down() : sunday, async page => {
+    const today = page.locator('.doc .cal .now');
+    assert.match(await today.innerText(), /^12\/27\s*5 人$/);
+    assert.equal(await today.getAttribute('aria-pressed'), 'true');
+    await page.locator('.doc .cal button').nth(1).click();
+    assert.match(await page.locator('.doc .wg').innerText(), /12\/29 週二/);
+    await today.click();
+    assert.match(await page.locator('.doc .wg').innerText(), /12\/27 週日/);
+  }, morningSunday);
+
+  // 星期一 11:55 還能掛的上午診，過了中午就不列，改選下一個可以掛的日子；焦點也跟過去。
   const noon = Date.UTC(2026, 11, 28, 3, 55), morning = { ...doctor(noon), slots: [slot('2026-12-28', 9), ...SLOTS] };
+  for (const target of ['.cal [aria-pressed=true]', 'li .btn']) {
+    await visit('#doctor', { docs: ['D00001'], live: { D00001: morning } }, query => query.has('room') ? down() : morning, async page => {
+      assert.match(await page.locator('.doc .wg').innerText(), /12\/28 週一\s*1 節可掛/);
+      await page.locator('.doc ' + target).focus();
+      await page.clock.runFor(10 * 60e3);
+      assert.match(await page.locator('.doc .wg').innerText(), /12\/29 週二\s*1 節可掛/);
+      assert.match(await page.evaluate(() => document.activeElement.getAttribute('aria-label')), /^12\/29 週二/);
+    }, noon);
+  }
+  // 停在別天的「掛號」連結時，重畫後還是同一個連結。
   await visit('#doctor', { docs: ['D00001'], live: { D00001: morning } }, query => query.has('room') ? down() : morning, async page => {
-    await page.locator('.doc [data-w="0"]').click();
-    assert.match(await page.locator('.doc .wg').first().innerText(), /2 節可掛/);
+    await page.locator('.doc .cal button').nth(1).click();
+    const link = page.locator('.doc li .btn'), label = await link.getAttribute('aria-label'), old = await link.elementHandle();
+    await link.focus();
     await page.clock.runFor(10 * 60e3);
-    assert.match(await page.locator('.doc .wg').first().innerText(), /1 節可掛/);
-    assert.equal(await page.evaluate(() => document.activeElement.dataset.w), '0');
-  }, noon);
-  // 停在某一診的「掛號」連結時也一樣；那一診自己過了時間，才回到選週次的按鈕。
-  await visit('#doctor', { docs: ['D00001'], live: { D00001: morning } }, query => query.has('room') ? down() : morning, async page => {
-    const links = page.locator('.doc .btn', { hasText: /^掛號$/ });
-    const at = () => page.evaluate(() => document.activeElement.getAttribute('aria-label'));
-    const [first, second] = await links.evaluateAll(all => all.map(link => link.getAttribute('aria-label')));
-    await links.nth(1).focus();
-    await page.clock.runFor(10 * 60e3);
-    assert.equal(await links.first().getAttribute('aria-label'), second);
-    assert.equal(await at(), second);
-    assert.notEqual(first, second);
-  }, noon);
-  await visit('#doctor', { docs: ['D00001'], live: { D00001: morning } }, query => query.has('room') ? down() : morning, async page => {
-    await page.locator('.doc .btn', { hasText: /^掛號$/ }).first().focus();
-    await page.clock.runFor(10 * 60e3);
-    assert.equal(await page.evaluate(() => document.activeElement.dataset.w), '0');
+    assert.equal(await old.evaluate(node => node.isConnected), false);
+    assert.equal(await page.evaluate(() => document.activeElement.getAttribute('aria-label')), label);
   }, noon);
 
   // 院方的回答慢慢才到、整張重畫時，也停在同一個連結。
@@ -168,19 +200,12 @@ module.exports = async function checkHospitalServices(browser) {
     while (await box.count()) { slow.splice(0).forEach(done => done(LIGHT(MORNING))); await page.clock.runFor(10e3); await page.waitForTimeout(50); }
     assert.match(await page.locator('#t2').innerText(), /王小明/);
   }, MORNING);
-  // 國定假日不說「今天開完了」；地圖上的字不可以超出框。
-  const HOLIDAY = Date.UTC(2026, 11, 25, 2, 0), LATE = Date.UTC(2026, 11, 28, 15, 30);
-  for (const [time, words] of [[HOLIDAY, '假日請確認'], [SUNDAY, '今天沒車'], [LATE, '今天開完了']]) {
+  // 國定假日（12/25 週五）照平日的班次；地圖上的字不可以超出框。
+  const HOLIDAY = Date.UTC(2026, 11, 25, 2, 2), LATE = Date.UTC(2026, 11, 28, 15, 30);
+  for (const [time, words] of [[HOLIDAY, '\\d 分'], [SUNDAY, '今天沒車'], [LATE, '今天開完了']]) {
     await visit('#shuttle', {}, down, async page => {
       assert.match(await page.locator('#map .pl[data-k="main"]').textContent(), new RegExp(words));
-      assert.deepEqual(await page.locator('#sign a').evaluateAll(all => all.map(a => getComputedStyle(a).color)), time === HOLIDAY ? ['rgb(255, 255, 255)'] : []);
       assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#map .pl')].filter(g => { const box = g.querySelector('rect').getBBox(); return [...g.querySelectorAll('text')].some(t => t.getBBox().width > box.width - 6); }).map(g => g.dataset.k)), []);
-      if (time !== HOLIDAY) return;
-      await page.locator('#sign a').focus();
-      const before = await page.locator('#sign a').elementHandle();
-      await page.clock.runFor(65e3);
-      assert.equal(await before.evaluate(old => old.isConnected), false);
-      assert.equal(await page.evaluate(() => document.activeElement.closest('#sign')?.id), 'sign');
     }, time);
   }
 
