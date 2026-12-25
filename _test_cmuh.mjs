@@ -162,7 +162,7 @@ test('every Traditional Chinese menu links the section after the exam area, tran
   let seen = 0;
   for (const f of ['', 'blog/', 'exam/', 'zh-hans/', 'zh-hans/blog/', 'zh-hans/exam/'].flatMap(pages)) {
     const nav = menu(f);
-    if (nav) { seen += 1; assert.match(nav, linked, f); }
+    if (nav) { seen += 1; assert.match(nav, linked, f); assert.equal(nav.split('href="/cmuh"').length, 2, `${f}: one link`); }
   }
   assert.ok(seen > 600, `only ${seen} menus found`);
   assert.ok(read('./admin.html').includes('/cmuh'), 'new articles get the menu from admin.html');
