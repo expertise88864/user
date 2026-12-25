@@ -28,7 +28,10 @@ module.exports = async function checkArticleDiagrams(browser, { report } = {}) {
       const [lang, slug, extra] = job, file = lang + 'blog/' + slug + '.html', html = read(file);
       // Three articles have an English text of their own, without these drawings.
       if (lang === 'en/' && html.includes('id="proseEn"') && !html.includes('data-cut=') && !/<svg\b[^>]*viewBox="0 0 [4-9]\d\d /.test(html)) continue;
-      assert.equal((html.match(/data-cut=/g) || []).length, (read('blog/' + slug + '.html').match(/data-cut=/g) || []).length, file + ': the same drawings are marked');
+      // A Chinese page with an English text of its own keeps that text, and its drawings, hidden at the end.
+      const marked = text => (text.split('id="proseEn"')[0].match(/data-cut=/g) || []).length;
+      const drawn = marked(read('blog/' + slug + '.html')), own = marked(html) || (html.match(/data-cut=/g) || []).length;
+      assert.equal(own, drawn, file + ': the same drawings are marked');
       await page.setViewportSize({ width: 375, height: 812 });
       await page.setContent(html.replace(/<script\b[\s\S]*?<\/script>|<link\b[^>]*>/g, ''));
       for (const content of extra ? [...styles, extra] : styles) await page.addStyleTag({ content });
@@ -38,7 +41,7 @@ module.exports = async function checkArticleDiagrams(browser, { report } = {}) {
         DN.enhanceArticleDiagrams();
         DN.enhanceArticleDiagrams();
         const words = root => [...root.querySelectorAll('text,.dn-cut-note>div')].map(node => node.textContent.replace(/\s+/g, ' ').trim()).sort();
-        return [...document.querySelectorAll('svg[data-cut]')].map((svg, index) => {
+        return [...document.querySelectorAll('svg[data-cut]')].filter(svg => !svg.closest('#proseEn[style*="none"]')).map((svg, index) => {
           const figure = svg.closest('.dn-fig-zoom'), stack = figure.querySelector('.dn-cut');
           const row = { index, buttons: figure.querySelectorAll('.dn-med-enlarge').length, split: !!stack };
           if (!stack) return row;
@@ -78,7 +81,7 @@ module.exports = async function checkArticleDiagrams(browser, { report } = {}) {
       assert.ok(big >= 0.95, file + ': enlarged ' + big);
       await page.keyboard.press('Escape');
       await page.setViewportSize({ width: 1280, height: 900 });
-      assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('svg[data-cut]')].map(svg => {
+      assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('svg[data-cut]')].filter(svg => !svg.closest('#proseEn[style*="none"]')).map(svg => {
         const stack = svg.parentNode.querySelector('.dn-cut');
         return getComputedStyle(svg).display !== 'none' && (!stack || getComputedStyle(stack).display === 'none');
       }).filter(ok => !ok)), [], file + ': the drawing itself on a wide window');
