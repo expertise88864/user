@@ -1,0 +1,86 @@
+'use strict';
+// Drawings inside articles on a phone: independent panels stand under each other with readable words,
+// no word is lost, and every drawing opens enlarged. Runs over the published pages of all five languages.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const LANGS = process.env.ONLY_ZH ? [''] : ['', 'en/', 'ko/', 'ja/', 'zh-hans/'];
+
+module.exports = async function checkArticleDiagrams(browser, { report } = {}) {
+  const read = name => fs.readFileSync(path.join(__dirname, name), 'utf8');
+  const source = read('blog/blog-article-reading.js');
+  const styles = ['assets/tw-mini.css', 'assets/dn-below-fold.css'].map(read);
+  const slugs = fs.readdirSync(path.join(__dirname, 'blog')).filter(name => name.endsWith('.html') &&
+    !['index.html', 'topics.html'].includes(name) && read('blog/' + name).includes('data-cut=')).map(name => name.slice(0, -5));
+  assert.ok(slugs.length >= 18, 'articles with panels: ' + slugs.length);
+  const jobs = slugs.flatMap(slug => LANGS.map(lang => [lang, slug]));
+  const whole = [];
+  let cut = 0;
+  const work = async () => {
+    const context = await browser.newContext({ viewport: { width: 375, height: 812 }, serviceWorkers: 'block', javaScriptEnabled: true });
+    const page = await context.newPage();
+    await page.route('**/*', route => route.abort());
+    for (let job; (job = jobs.shift());) {
+      const [lang, slug] = job, file = lang + 'blog/' + slug + '.html', html = read(file);
+      assert.equal((html.match(/data-cut=/g) || []).length, (read('blog/' + slug + '.html').match(/data-cut=/g) || []).length, file + ': the same drawings are marked');
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.setContent(html.replace(/<script\b[\s\S]*?<\/script>|<link\b[^>]*>/g, ''));
+      for (const content of styles) await page.addStyleTag({ content });
+      await page.evaluate(() => { window.DN = { currentSlug: () => 'fixture' }; });
+      await page.addScriptTag({ content: source });
+      const rows = await page.evaluate(() => {
+        DN.enhanceArticleDiagrams();
+        DN.enhanceArticleDiagrams();
+        const words = root => [...root.querySelectorAll('text,.dn-cut-note>div')].map(node => node.textContent.replace(/\s+/g, ' ').trim()).sort();
+        return [...document.querySelectorAll('svg[data-cut]')].map((svg, index) => {
+          const figure = svg.closest('.dn-fig-zoom'), stack = figure.querySelector('.dn-cut');
+          const row = { index, buttons: figure.querySelectorAll('.dn-med-enlarge').length, split: !!stack };
+          if (!stack) return row;
+          const box = stack.getBoundingClientRect();
+          const sizes = [...stack.querySelectorAll('.dn-cut-panel text')].map(node => {
+            const own = node.closest('svg'), k = own.getBoundingClientRect().width / own.viewBox.baseVal.width;
+            return parseFloat(getComputedStyle(node).fontSize) * k;
+          });
+          const edge = [...stack.querySelectorAll('text')].filter(node => {
+            const a = node.getBoundingClientRect(), b = node.closest('svg').getBoundingClientRect();
+            return a.left < b.left - 1 || a.right > b.right + 1 || a.top < b.top - 2 || a.bottom > b.bottom + 2;
+          }).map(node => node.textContent);
+          return Object.assign(row, { same: JSON.stringify(words(stack)) === JSON.stringify(words(svg)), edge,
+            whole: getComputedStyle(svg).display, wide: stack.scrollWidth > Math.ceil(box.width), height: Math.round(box.height),
+            median: sizes.sort((a, b) => a - b)[Math.floor(sizes.length / 2)], min: sizes[0], label: stack.getAttribute('aria-label') });
+        });
+      });
+      for (const row of rows) {
+        const name = file + ' #' + row.index;
+        if (report) report(name, row);
+        assert.equal(row.buttons, 1, name + ': one enlarge button');
+        if (!row.split) { whole.push(name); continue; }
+        cut++;
+        assert.ok(row.same, name + ': every word is shown once');
+        assert.deepEqual(row.edge, [], name + ': no word is cut off');
+        assert.equal(row.whole, 'none', name + ': the small drawing is not shown as well');
+        assert.equal(row.wide, false, name + ': fits the column');
+        assert.ok(row.median >= 8.5, name + ': words of ' + row.median);
+        assert.ok(row.label, name + ': keeps its name');
+      }
+      if (lang) continue;
+      // A tap on the drawing opens it enlarged; a wide window shows the drawing as it was made.
+      const button = page.locator('.dn-med-enlarge').first();
+      await button.scrollIntoViewIfNeeded();
+      await button.click();
+      const big = await page.locator('dialog.dn-med-viewer[open] svg').evaluate(svg => svg.getBoundingClientRect().width / svg.viewBox.baseVal.width);
+      assert.ok(big >= 0.95, file + ': enlarged ' + big);
+      await page.keyboard.press('Escape');
+      await page.setViewportSize({ width: 1280, height: 900 });
+      assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('svg[data-cut]')].map(svg => {
+        const stack = svg.parentNode.querySelector('.dn-cut');
+        return getComputedStyle(svg).display !== 'none' && (!stack || getComputedStyle(stack).display === 'none');
+      }).filter(ok => !ok)), [], file + ': the drawing itself on a wide window');
+    }
+    await context.close();
+  };
+  await Promise.all([work(), work(), work(), work()]);
+  if (report) report('WHOLE', whole);
+  return { cut, whole };
+};

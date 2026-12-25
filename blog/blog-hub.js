@@ -274,7 +274,7 @@
       '<div class="dn-search-row">' +
         '<input id="dn-search-input" type="search" maxlength="120" placeholder="搜尋症狀、疾病或藥名..." aria-label="搜尋文章" aria-describedby="dn-search-status" />' +
       '</div>' +
-      '<p id="dn-search-help" hidden><a href="' + (document.documentElement.lang.startsWith('en') ? '/en' : '') + '/blog/topics" data-zh="試試較短的詞，或依主題找文章 →" data-en="Try fewer words, or browse by topic →">試試較短的詞，或依主題找文章 →</a></p>' +
+      '<p id="dn-search-help" hidden></p>' +
       '<div class="dn-tag-chips-group" id="dn-tag-chips"></div>' +
       // The chosen articles open here, next to the chip or the search box that was used.
       '<div id="dn-hub-results"><div class="dn-hub-head"><div id="dn-search-status" role="status" aria-live="polite" tabindex="-1"></div>' +
@@ -628,7 +628,11 @@
       openResults(true);
       var shown = showBySlugs(matched);
       setStatus('找到 ' + shown + ' 篇文章', shown + ' result' + (shown === 1 ? '' : 's'));
-      document.getElementById('dn-search-help').hidden = shown > 0;
+      // A symptom query says what it found; an empty result says what to try (the topics stand right below).
+      var help = document.getElementById('dn-search-help'), note = DN.searchNote ? DN.searchNote(q) : '';
+      var hint = shown ? '' : document.documentElement.lang.startsWith('en') ? 'Try fewer words, or pick a topic below.' : '試試較短的詞，或從下面的主題挑選。';
+      help.textContent = note || (DN.koText && DN.koText(hint)) || hint;
+      help.hidden = !help.textContent;
       // Record one settled query, without sending free-form health information.
       searchTimer = setTimeout(function () {
         if (q === lastTrackedQuery || typeof gtag !== 'function') return;

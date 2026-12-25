@@ -451,12 +451,11 @@
       [
         { title: '量表計算器', meta: 'Tools · 10 個臨床量表', url: '/tools', search: 'tools 量表 計算 scorad pasi dlqi' },
         { title: '醫學詞彙白話字典', meta: 'Glossary', url: '/glossary', search: 'glossary 詞彙 字典 名詞' },
-        { title: '主題地圖', meta: 'Topic Map', url: '/blog/topics', search: 'topics 主題 地圖' },
         { title: '關於作者', meta: 'About', url: '/about', search: 'about 作者 陳翊嘉' },
         { title: '衛教文章索引', meta: 'Articles', url: '/blog', search: 'blog articles 文章 索引' },
       ].forEach(function (it, i) {
         if (isEn) {
-          it.title = ['Clinical calculators', 'Medical glossary', 'Topic map', 'About the author', 'Patient education articles'][i];
+          it.title = ['Clinical calculators', 'Medical glossary', 'About the author', 'Patient education articles'][i];
           it.meta = '';
           it.url = '/en' + it.url;
         }
@@ -1843,6 +1842,7 @@
       // Reading UI is article-only and split out of the shared runtime.
       DN.ensureArticleReadingBundle().then(function () {
         DN.addReadingMeta && DN.addReadingMeta();
+        DN.enhanceArticleDiagrams && DN.enhanceArticleDiagrams();
         DN.addInlineTOC && DN.addInlineTOC();
         // 2026-05-08 ? ?? TOC (left-side fixed) disabled per user. The inline
         // collapsible TOC at the top of each article is enough; having both was

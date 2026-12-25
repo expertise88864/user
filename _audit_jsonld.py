@@ -336,7 +336,7 @@ def main() -> int:
         errors.extend(check_physician_identity(rel, page_nodes))
         errors.extend(check_review_claims(rel, page_nodes))
 
-        if rel.startswith("blog/") and rel not in {"blog/index.html", "blog/topics.html"} and not is_noindex(src):
+        if rel.startswith("blog/") and rel != "blog/index.html" and not is_noindex(src):
             # Schema type expectation depends on article category:
             #   - research articles (cat:'research'): require MedicalScholarlyArticle
             #   - patient-ed articles (cat in {rx, myth, product}): require MedicalWebPage

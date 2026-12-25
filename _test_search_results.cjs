@@ -297,3 +297,53 @@ test('no character of the Traditional pages is converted as Simplified', () => {
   }
   assert.deepEqual(used, {});
 });
+
+// D-38: everyday symptom words. Published articles come from the shared catalog.
+function catalog() {
+  const shared = fs.readFileSync('blog/blog-shared.js', 'utf8');
+  const start = shared.indexOf('DN.ARTICLES = ['), list = shared.slice(start + 'DN.ARTICLES = '.length, shared.indexOf('\n  ];', start) + 4);
+  return vm.runInNewContext('(' + list + ')').filter(a => !a.unpublished);
+}
+function table(name) {
+  const body = source.slice(source.indexOf('var ' + name + ' = ['));
+  return vm.runInNewContext('(' + body.slice(body.indexOf('['), body.indexOf('\n  ];') + 4) + ')');
+}
+
+test('every symptom leads to published articles, and no phrase is listed twice', () => {
+  const slugs = new Set(catalog().map(a => a.slug)), seen = new Set();
+  // The FAQ and the clinical versions are outside the shared catalog but are pages of their own.
+  const page = slug => slugs.has(slug) || fs.existsSync(`blog/${slug}.html`) && !/noindex/.test(fs.readFileSync(`blog/${slug}.html`, 'utf8').slice(0, 3000));
+  for (const [phrases, targets] of [...table('SYMPTOMS'), ...table('UNCOVERED')]) {
+    for (const slug of targets.split(',').filter(Boolean)) assert.ok(page(slug), slug);
+    for (const w of phrases.split(',')) { assert.ok(!seen.has(w), w); seen.add(w); }
+  }
+});
+
+test('a complaint called uncovered has no published article about it', () => {
+  const titles = catalog().map(a => a.title).join('|');
+  for (const [phrases] of table('UNCOVERED')) for (const w of phrases.split(',')) if (/[\u3400-\u9fff]/.test(w)) assert.ok(!titles.includes(w), w);
+});
+
+test('a symptom in everyday words finds its article first and says it is no diagnosis', () => {
+  const { DN } = setup();
+  DN.normalizeSearchText = norm;
+  const first = q => catalog().map(a => [DN.articleWordScore(a.slug, q), a.slug]).filter(r => r[0] > 0).sort((a, b) => b[0] - a[0]).map(r => r[1])[0];
+  for (const [q, slug] of [['臉紅', 'rosacea-myths'], ['臉很紅怎麼辦', 'rosacea-myths'], ['腳癢', 'tinea-myths'], ['腳一直好癢', 'tinea-myths'],
+    ['脚痒', 'tinea-myths'], ['手脫皮', 'hand-eczema-overview'], ['長水泡', 'herpes-zoster-overview'], ['黑痣', 'skin-biopsy-excision'],
+    ['小孩起疹子', 'atopic-dermatitis-overview'], ['指甲有黑線', 'skin-biopsy-excision'], ['掉一塊頭髮', 'alopecia-areata'], ['itchy feet', 'tinea-myths'],
+    ['腋下長膿包', 'hidradenitis-suppurativa'], ['癢', 'urticaria-overview'], ['頭皮屑', 'psoriasis-overview']]) assert.equal(first(q), slug, q);
+  assert.match(DN.searchNote('腳癢'), /不能代替看診/);
+  for (const q of ['蚊子咬', '頭皮屑', '疥瘡']) assert.match(DN.searchNote(q), /還沒有專門談/, q);
+  // Names of diseases, drugs and exam terms are no complaint.
+  for (const q of ['異位性濕疹', '乾癬', '過敏性休克', '染髮過敏', '杜避炎']) assert.equal(DN.searchNote(q), '', q);
+  // A disease the reader names still comes before the symptom beside it.
+  assert.equal(first('乾癬 皮膚癢'), 'psoriasis-overview');
+});
+
+test('the header search shows the note above the results, also when nothing is found', () => {
+  const x = setup({ exam: [] });
+  x.run('蚊子咬');
+  assert.match(x.S.results.innerHTML, /dn-sn">站上還沒有專門談.*找不到符合的內容/s);
+  x.run('乾癬');
+  assert.doesNotMatch(x.S.results.innerHTML, /dn-sn/);
+});

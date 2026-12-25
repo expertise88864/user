@@ -82,7 +82,6 @@ TEXT_EN = {
     "陳翊嘉醫師 · 皮膚科衛教筆記": "Dr. Chen Yi-Jia · Dermatology Notes",
     "ChenDermatologist · 陳翊嘉醫師 · 皮膚科衛教筆記": "ChenDermatologist · Dr. Chen Yi-Jia · Dermatology Notes",
     "陳翊嘉醫師 · 皮膚科 · ChenDermatologist": "Dr. Chen Yi-Jia · Dermatology · ChenDermatologist",
-    "皮膚科主題地圖 | 陳翊嘉醫師": "Dermatology topic map | Dr. Chen Yi-Jia",
     "所有皮膚科衛教文章按主題整理 — 痘痘、防曬、異膚、肝斑、酸類、A 酸、落髮、香港腳。":
         "All dermatology patient-education articles by topic — acne, sunscreen, atopic dermatitis, melasma, "
         "topical acids, retinoids, hair loss, athlete's foot.",

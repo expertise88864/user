@@ -159,7 +159,6 @@ STATIC_PAGES = [
     {'url': '/', 'priority': '1.0', 'changefreq': 'weekly'},
     {'url': '/about', 'priority': '0.8', 'changefreq': 'monthly'},
     {'url': '/blog', 'priority': '0.9', 'changefreq': 'weekly'},
-    {'url': '/blog/topics', 'priority': '0.7', 'changefreq': 'monthly'},
     {'url': '/tools', 'priority': '0.8', 'changefreq': 'monthly'},
     {'url': '/glossary', 'priority': '0.7', 'changefreq': 'monthly'},
     {'url': '/cmuh', 'priority': '0.7', 'changefreq': 'weekly'},

@@ -61,7 +61,6 @@ Google 對個別網域有每日提交配額（約 10-15 個）— 分 1-2 天送
 - [ ] https://chendermatologist.com/about
 - [ ] https://chendermatologist.com/tools
 - [ ] https://chendermatologist.com/glossary
-- [ ] https://chendermatologist.com/blog/topics
 
 ---
 

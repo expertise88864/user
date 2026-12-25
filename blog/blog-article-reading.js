@@ -13,6 +13,19 @@
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  // The enlarge button and the viewer, for the drawings of the article and the injected ones.
+  var DIAGRAM_CSS =
+    '.dn-med-enlarge,.dn-med-close{font:inherit;font-size:14px;line-height:1.5;padding:10px 14px;min-height:44px;border:1px solid #46607a;border-radius:8px;background:#fff;color:#46607a;cursor:pointer}' +
+    '.dn-med-enlarge{align-self:flex-start;position:sticky;left:0;margin-top:12px}' +
+    '.dn-med-fig:focus-visible,.dn-med-enlarge:focus-visible,.dn-med-close:focus-visible,.dn-med-viewer-scroll:focus-visible{outline:3px solid #46607a;outline-offset:3px}' +
+    '.dn-med-viewer{box-sizing:border-box;width:1000px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);padding:16px;border:1px solid #e0dbd1;border-radius:14px;background:#fff;color:#262523}' +
+    '.dn-med-viewer::backdrop{background:rgba(15,23,42,.65)}' +
+    '.dn-med-viewer-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}' +
+    '.dn-med-viewer-header h2{margin:0;font-size:18px;line-height:1.5}' +
+    '.dn-med-close{flex-shrink:0}' +
+    '.dn-med-viewer-scroll{overflow:auto;max-height:calc(100vh - 180px)}' +
+    '.dn-med-viewer-scroll svg{display:block;width:960px;max-width:none;height:auto}';
+
   var diagramViewer;
   var diagramViewerSource;
   var diagramId = 0;
@@ -64,14 +77,14 @@
     var svg = figure.querySelector('svg');
     if (!svg || figure.dataset.diagramViewer) return;
     // Preserve horizontal scrolling and its readable minimum SVG width.
-    figure.tabIndex = 0;
+    if (figure.classList.contains('dn-med-fig')) figure.tabIndex = 0;
     if (!window.HTMLDialogElement || typeof HTMLDialogElement.prototype.showModal !== 'function') return;
     figure.dataset.diagramViewer = 'true';
     var button = document.createElement('button');
     button.type = 'button';
     button.className = 'dn-med-enlarge';
     diagramLabel(button, '放大圖解', 'Enlarge diagram');
-    button.addEventListener('click', function () {
+    function openViewer() {
       if (!diagramViewer) {
         var dialog = document.createElement('dialog');
         dialog.className = 'dn-med-viewer';
@@ -119,14 +132,256 @@
       diagramViewer.querySelector('h2').textContent = svgTitle ? svgTitle.textContent : (caption ? caption.textContent : '');
       diagramLabel(diagramViewer.querySelector('button'), '關閉', 'Close');
       var viewport = diagramViewer.querySelector('.dn-med-viewer-scroll');
-      viewport.appendChild(cloneDiagram(svg));
+      var big = cloneDiagram(svg);
+      big.classList.remove('dn-cut-whole');
+      viewport.appendChild(big);
       diagramViewerSource = button;
       diagramViewer.showModal();
       viewport.scrollTop = 0;
       viewport.scrollLeft = 0;
+    }
+    button.addEventListener('click', openViewer);
+    figure.addEventListener('click', function (event) {
+      if (event.target.closest('svg') && !event.target.closest('a')) openViewer();
     });
     figure.appendChild(button);
   }
+
+  // Words that run out of the drawing or its box, or into the words beside them (mostly longer
+  // translations): the lines of that paragraph are set smaller, together, until they fit. A drawing
+  // where that does not help within reason keeps its own sizes.
+  function fitWords(svg) {
+    var frame = svg.viewBox.baseVal, matrix = svg.getScreenCTM && svg.getScreenCTM();
+    if (!matrix || !frame.width || svg.dataset.fitted) return;
+    svg.dataset.fitted = 'true';
+    var back = matrix.inverse();
+    function box(node) {
+      var b = node.getBoundingClientRect();
+      return { x: back.a * b.left + back.e, X: back.a * b.right + back.e, y: back.d * b.top + back.f, Y: back.d * b.bottom + back.f };
+    }
+    var groups = {}, items = [];
+    Array.prototype.forEach.call(svg.querySelectorAll('text'), function (node) {
+      // Turned words (axis titles) are measured differently; tspans with a size of their own stay.
+      var own = node.getScreenCTM();
+      if (!own || Math.abs(own.b) > 0.01 || !node.textContent.trim() || node.querySelector('[font-size]')) return;
+      var at = box(node), size = parseFloat(getComputedStyle(node).fontSize) || 12;
+      if (at.X - at.x < 1) return;
+      var key = [size, node.getAttribute('x'), node.getAttribute('text-anchor'), Math.round(own.e), node.getAttribute('font-weight')].join('|');
+      var group = groups[key] = groups[key] || { size: size, scale: 1, nodes: [] };
+      group.nodes.push(node);
+      items.push({ node: node, at: at, first: at, group: group, room: [frame.x, frame.x + frame.width] });
+    });
+    var rects = Array.prototype.map.call(svg.querySelectorAll('rect'), box);
+    items.forEach(function (item) {
+      var a = item.at, cx = (a.x + a.X) / 2, high = a.Y - a.y, best = Infinity;
+      rects.forEach(function (r) {
+        var width = r.X - r.x;
+        if (width < 70 || r.Y - r.y < high * 1.3 || cx < r.x || cx > r.X || a.y < r.y - 2 || a.Y > r.Y + 2 || width >= best) return;
+        if (a.X - a.x > width * 1.6) return;  // a label over a bar, not words in a box
+        best = width;
+        item.room = [Math.max(frame.x, r.x + 2), Math.min(frame.x + frame.width, r.X - 2)];
+      });
+    });
+    function crowded() {
+      var found = [];
+      items.forEach(function (a, i) {
+        if (a.at.x < a.room[0] - 1 || a.at.X > a.room[1] + 1) found.push([a]);
+        for (var j = i + 1; j < items.length; j++) {
+          var b = items[j], high = Math.min(a.at.Y - a.at.y, b.at.Y - b.at.y);
+          if (Math.min(a.at.Y, b.at.Y) - Math.max(a.at.y, b.at.y) > high * 0.45 &&
+            Math.min(a.at.X, b.at.X) - Math.max(a.at.x, b.at.x) > 0) found.push([a, b]);
+        }
+      });
+      return found;
+    }
+    function set(group, scale) {
+      group.scale = scale;
+      group.nodes.forEach(function (node) {
+        if (scale === 1) node.style.removeProperty('font-size');
+        else node.style.setProperty('font-size', Math.round(group.size * scale * 100) / 100 + 'px');
+      });
+    }
+    var rows = crowded(), stuck = [];
+    for (var turn = 0; rows.length && turn < 19; turn++) {
+      var changed = [];
+      rows.forEach(function (row) {
+        row.forEach(function (item) { if (changed.indexOf(item.group) < 0 && item.group.scale > 0.52) changed.push(item.group); });
+      });
+      if (!changed.length) break;
+      changed.forEach(function (group) { set(group, group.scale * 0.965); });
+      items.forEach(function (item) { if (changed.indexOf(item.group) >= 0) item.at = box(item.node); });
+      rows = crowded();
+    }
+    rows.forEach(function (row) { row.forEach(function (item) { if (stuck.indexOf(item.group) < 0) stuck.push(item.group); }); });
+    stuck.forEach(function (group) { set(group, 1); });
+  }
+
+  // Phones: a diagram of independent panels side by side is shown panel under panel, so that its
+  // words can be read (10 units of a 680-unit drawing are 5px on a phone). data-cut on the <svg>
+  // names the parts, chosen by eye: "top bottom x x; top bottom x", in viewBox units. Everything
+  // above, between and below those parts keeps its own line. Tables, charts and flow charts have
+  // no data-cut: taken apart they would say something else, so they are only enlarged.
+  var CUT_TEXT = 13.5;  // px: the usual words of a drawing grow no larger than this
+  function cutDiagram(svg) {
+    var spec = svg.getAttribute('data-cut');
+    if (!spec || !svg.getScreenCTM || svg.parentNode.querySelector('.dn-cut')) return;
+    var bands = spec.split(';').map(function (part) { return part.trim().split(/\s+/).map(Number); });
+    var frame = svg.viewBox.baseVal, matrix = svg.getScreenCTM();
+    if (!matrix || !frame.width) return;
+    var back = matrix.inverse(), leaves = [], sizes = [], fits = true;
+    var all = Array.prototype.slice.call(svg.querySelectorAll('*'));
+    all.forEach(function (element, index) {
+      if (!/^(rect|circle|ellipse|line|path|polygon|polyline|text|image|use)$/.test(element.tagName) ||
+        element.closest('defs,marker,clipPath,mask,symbol,pattern')) return;
+      var box = element.getBoundingClientRect();
+      if (!box.width && !box.height) return;
+      var leaf = { index: index, element: element, text: element.tagName === 'text',
+        x: back.a * box.left + back.e, y: back.d * box.top + back.f,
+        X: back.a * box.right + back.e, Y: back.d * box.bottom + back.f };
+      if (leaf.text) sizes.push(parseFloat(getComputedStyle(element).fontSize) || 12);
+      // The drawing's own background belongs to no part.
+      leaf.back = leaf.X - leaf.x > frame.width * 0.94 && leaf.Y - leaf.y > frame.height * 0.9;
+      leaves.push(leaf);
+    });
+    // Parts in reading order: [top, bottom, left, right].
+    var parts = [], y = frame.y, right = frame.x + frame.width;
+    // What stands across the whole drawing between the cut bands: one part for each row of it.
+    function rows(top, bottom) {
+      var row = null, found = [];
+      leaves.filter(function (leaf) {
+        var middle = (leaf.y + leaf.Y) / 2;
+        return !leaf.back && middle >= top && middle < bottom;
+      }).sort(function (a, b) { return a.y - b.y; }).forEach(function (leaf) {
+        if (row && leaf.y <= row[1]) row[1] = Math.max(row[1], leaf.Y);
+        else found.push(row = [leaf.y, leaf.Y, frame.x, right]);
+        (row.leaves = row.leaves || []).push(leaf);
+      });
+      found.forEach(function (row, i) {
+        // Words side by side are labels of the drawing above them, not a sentence: they stay with it.
+        var labels = row.leaves.length > 1 && row.leaves.every(function (leaf) { return leaf.text; }) &&
+          row.leaves.some(function (a) {
+            return row.leaves.some(function (b) { return a !== b && a.X <= b.x && Math.min(a.Y, b.Y) - Math.max(a.y, b.y) > (a.Y - a.y) / 2; });
+          });
+        var above = i && parts[parts.length - 1];
+        if (labels && above) above[1] = row[1];
+        else parts.push(row);
+        if (labels) parts[parts.length - 1].labels = true;
+      });
+    }
+    bands.forEach(function (band) {
+      rows(y, band[0]);
+      [frame.x].concat(band.slice(2)).forEach(function (x, i, starts) {
+        parts.push([band[0], band[1], x, i + 1 < starts.length ? starts[i + 1] : right, true]);
+      });
+      y = band[1];
+    });
+    rows(y, frame.y + frame.height);
+    var shown = parts.map(function (part) {
+      var inside = leaves.filter(function (leaf) {
+        var cx = (leaf.x + leaf.X) / 2, cy = (leaf.y + leaf.Y) / 2;
+        if (leaf.back || cy < part[0] || cy > part[1] || cx < part[2] || cx >= part[3]) return false;
+        // A line that joins two parts has nothing to join once they stand apart.
+        if (!leaf.text && (leaf.x < part[2] - 4 || leaf.X > part[3] + 4)) return false;
+        leaf.placed = true;
+        // Words (a longer translation) that reach into the next part: keep the drawing whole.
+        if (leaf.text && part[4] && (leaf.x < part[2] - 1 || leaf.X > part[3] + 1 || leaf.y < part[0] - 3 || leaf.Y > part[1] + 3)) fits = false;
+        return true;
+      });
+      if (!inside.length) return null;
+      var words = inside.filter(function (leaf) { return leaf.text; });
+      var frames = inside.filter(function (leaf) { return !leaf.text; });
+      // Titles, notes and boxed sentences across the drawing are set as text, which wraps.
+      if (!part[4] && !part.labels && words.length && (!frames.length || (frames.length === 1 && frames[0].element.tagName === 'rect' &&
+        words.every(function (leaf) { return leaf.y >= frames[0].y - 1 && leaf.Y <= frames[0].Y + 1; })))) {
+        return { box: frames[0], words: words.sort(function (a, b) { return Math.abs(a.y - b.y) > 3 ? a.y - b.y : a.x - b.x; }) };
+      }
+      var pad = 6, edge = inside.reduce(function (b, leaf) {
+        return [Math.min(b[0], leaf.x), Math.min(b[1], leaf.y), Math.max(b[2], leaf.X), Math.max(b[3], leaf.Y)];
+      }, [Infinity, Infinity, -Infinity, -Infinity]);
+      return { panel: part[4], keep: inside.map(function (leaf) { return leaf.index; }),
+        view: [edge[0] - pad, edge[1] - pad, edge[2] - edge[0] + pad * 2, edge[3] - edge[1] + pad * 2] };
+    }).filter(Boolean);
+    if (!fits || leaves.some(function (leaf) { return leaf.text && !leaf.placed; })) return;
+    sizes.sort(function (a, b) { return a - b; });
+    var scale = CUT_TEXT / (sizes[Math.floor(sizes.length / 2)] || 12);
+    var title = svg.querySelector('title');
+    var stack = document.createElement('div');
+    stack.className = 'dn-cut';
+    stack.setAttribute('role', 'img');
+    stack.setAttribute('aria-label', title ? title.textContent : svg.getAttribute('aria-label') || '');
+    shown.forEach(function (part) {
+      if (part.words) {
+        var note = document.createElement('div');
+        note.className = 'dn-cut-note';
+        part.words.forEach(function (leaf) {
+          var line = document.createElement('div'), look = getComputedStyle(leaf.element);
+          line.textContent = leaf.element.textContent;
+          line.style.color = look.fill;
+          line.style.fontWeight = look.fontWeight;
+          note.appendChild(line);
+        });
+        if (part.box) {
+          var skin = getComputedStyle(part.box.element);
+          note.classList.add('dn-cut-box');
+          if (skin.fill !== 'none') note.style.backgroundColor = skin.fill;
+          if (skin.stroke !== 'none') note.style.borderColor = skin.stroke;
+        }
+        stack.appendChild(note);
+        return;
+      }
+      var copy = cloneDiagram(svg);
+      var nodes = Array.prototype.slice.call(copy.querySelectorAll('*'));
+      leaves.forEach(function (leaf) { if (part.keep.indexOf(leaf.index) < 0) nodes[leaf.index].remove(); });
+      Array.prototype.forEach.call(copy.querySelectorAll('title,desc'), function (node) { node.remove(); });
+      ['role', 'aria-labelledby', 'aria-label', 'data-cut', 'width', 'height', 'id'].forEach(function (name) { copy.removeAttribute(name); });
+      copy.setAttribute('aria-hidden', 'true');
+      if (part.panel) copy.classList.add('dn-cut-panel');
+      copy.setAttribute('viewBox', part.view.map(function (n) { return Math.round(n * 10) / 10; }).join(' '));
+      copy.style.maxWidth = Math.round(part.view[2] * scale) + 'px';
+      stack.appendChild(copy);
+    });
+    svg.classList.add('dn-cut-whole');
+    svg.parentNode.insertBefore(stack, svg.nextSibling);
+  }
+
+  function diagramCss() {
+    if (document.getElementById('dn-fig-css')) return;
+    var st = document.createElement('style');
+    st.id = 'dn-fig-css';
+    st.textContent = DIAGRAM_CSS +
+      '.dn-fig-zoom svg{cursor:zoom-in}' +
+      '.dn-fig-zoom .dn-med-enlarge{display:block;position:static;margin:8px auto 4px;padding:8px 14px;font-size:14px;font-style:normal}' +
+      // A mouse reaches the drawing itself; there the button is a quiet line of text.
+      '@media (min-width:1024px) and (pointer:fine){.dn-fig-zoom .dn-med-enlarge{min-height:0;padding:2px 6px;border:0;background:none;font-size:13px;text-decoration:underline;text-underline-offset:3px}}' +
+      '.dn-cut{display:none}' +
+      '@media screen and (max-width:640px){.dn-cut-whole{display:none!important}.dn-cut{display:block}' +
+      '.dn-cut-note{margin:0 0 12px;padding:0 4px;font-size:13px;line-height:1.6;text-align:center}.dn-cut-note>div+div{margin-top:4px}' +
+      '.dn-cut-box{padding:10px 12px;border:1.5px solid transparent;border-radius:10px}' +
+      '.dn-cut svg{display:block;width:100%!important;min-width:0!important;height:auto;margin:0 auto 14px!important}}' +
+      '@media print{.dn-med-enlarge{display:none}}';
+    document.head.appendChild(st);
+  }
+
+  // The drawings written into the article itself.
+  DN.enhanceArticleDiagrams = function () {
+    var drawings = document.querySelectorAll('article.max-w-3xl svg');
+    Array.prototype.forEach.call(drawings, function (svg) {
+      if (!svg.querySelector('text') || svg.closest('.dn-cut,a,button') || svg.viewBox.baseVal.width < 400) return;
+      var figure = svg.closest('figure,.figure,.fig') || svg.parentElement;
+      if (figure.querySelectorAll('svg text').length !== svg.querySelectorAll('text').length) return;
+      diagramCss();
+      figure.classList.add('dn-fig-zoom');
+      fitWords(svg);
+      enhanceDiagram(figure);
+      if (window.matchMedia) {
+        // Measured only where it is used: a tablet turned to a narrow window cuts it then.
+        var phone = window.matchMedia('(max-width: 640px)');
+        var cut = function () { if (phone.matches) cutDiagram(svg); };
+        cut();
+        if (phone.addEventListener) phone.addEventListener('change', cut);
+      }
+    });
+  };
 
   DN.injectMedDiagrams = function () {
     var slug = DN.currentSlug && DN.currentSlug();
@@ -161,16 +416,7 @@
         '.dn-med-fig svg{display:block;width:100%;height:auto;max-width:100%}' +
         '.dn-med-fig figcaption{margin-top:10px;font-family:"Noto Sans TC",sans-serif;font-size:12px;color:var(--ink-2,#4d4a45);line-height:1.6;text-align:center;font-style:italic}' +
         '.dn-med-fig-placeholder{min-height:240px;display:flex;align-items:center;justify-content:center;color:var(--muted,#6b675f);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-family:Inter,sans-serif}' +
-        '.dn-med-enlarge,.dn-med-close{font:inherit;font-size:14px;line-height:1.5;padding:10px 14px;min-height:44px;border:1px solid #46607a;border-radius:8px;background:#fff;color:#46607a;cursor:pointer}' +
-        '.dn-med-enlarge{align-self:flex-start;position:sticky;left:0;margin-top:12px}' +
-        '.dn-med-fig:focus-visible,.dn-med-enlarge:focus-visible,.dn-med-close:focus-visible,.dn-med-viewer-scroll:focus-visible{outline:3px solid #46607a;outline-offset:3px}' +
-        '.dn-med-viewer{box-sizing:border-box;width:1000px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);padding:16px;border:1px solid #e0dbd1;border-radius:14px;background:#fff;color:#262523}' +
-        '.dn-med-viewer::backdrop{background:rgba(15,23,42,.65)}' +
-        '.dn-med-viewer-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}' +
-        '.dn-med-viewer-header h2{margin:0;font-size:18px;line-height:1.5}' +
-        '.dn-med-close{flex-shrink:0}' +
-        '.dn-med-viewer-scroll{overflow:auto;max-height:calc(100vh - 180px)}' +
-        '.dn-med-viewer-scroll svg{display:block;width:960px;max-width:none;height:auto}';
+        DIAGRAM_CSS;
       document.head.appendChild(st);
     }
 

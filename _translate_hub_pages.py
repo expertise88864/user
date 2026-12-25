@@ -695,7 +695,7 @@ def process(path: Path) -> int:
 def main() -> int:
     total = 0
     # Hub pages first
-    hub_files = ["blog/topics.html", "blog/index.html"]
+    hub_files = ["blog/index.html"]
     for rel in hub_files:
         p = ROOT / rel
         if not p.exists():

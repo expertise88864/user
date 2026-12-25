@@ -30,7 +30,6 @@ PUBLIC_STATIC_ROUTES = {
     "/",
     "/about",
     "/blog",
-    "/blog/topics",
     "/dashboard",
     "/glossary",
     "/cmuh",

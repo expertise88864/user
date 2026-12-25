@@ -249,20 +249,20 @@ async function checkPublishedTopicEntry(browser) {
         const page = await context.newPage(), errors = [];
         page.on('pageerror', error => errors.push(error.message));
         const prefix = locale === 'en' ? '/en' : '';
-        await page.goto(origin + prefix + '/blog/topics');
+        await page.goto(origin + prefix + '/blog');
         if (javaScriptEnabled) await page.waitForFunction(() => typeof window.DN === 'object');
         const pathname = prefix + '/blog/topical-steroids-guide';
-        const link = page.locator('main a[href="' + pathname + '"]');
-        assert.equal(await link.count(),1,'A published guide needs one visible topic entry');
-        assert.ok(await link.isVisible(),'A published guide must not remain hidden as coming soon');
-        assert.equal(await link.textContent(),locale === 'en' ? 'Topical steroid full-use guide' : '類固醇藥膏完整使用指南','Preserve the existing authored guide name');
-        assert.equal(await page.locator('a[data-en="Topical steroid full-use guide (coming)"]').count(),0);
+        // The topic map was merged into this page (D-38): every published article is one card here.
+        const link = page.locator('main a.article-list-item[href="' + pathname + '"]');
+        assert.equal(await link.count(),1,'A published guide needs one visible entry');
+        assert.ok(await link.isVisible(),'A published guide must not be hidden');
+        assert.match(await link.innerText(),locale === 'en' ? /steroid/i : /外用類固醇完整指南/);
         await link.focus();
         await Promise.all([page.waitForURL(url => url.pathname === pathname,{waitUntil:'load'}),page.keyboard.press('Enter')]);
-        assert.equal(new URL(page.url()).pathname,pathname,'The focused topic link must open its published article');
+        assert.equal(new URL(page.url()).pathname,pathname,'The focused article card must open its published article');
         assert.equal(await page.locator('main h1').count(),1,'The native route must render the actual published guide header');
-        assert.deepEqual(errors,[],'Topic navigation must work without runtime exceptions');
-        results.push({width,javaScriptEnabled,locale,publishedTopicEntry:true,nativeKeyboardNavigation:true});
+        assert.deepEqual(errors,[],'Article navigation must work without runtime exceptions');
+        results.push({width,javaScriptEnabled,locale,publishedEntry:true,nativeKeyboardNavigation:true});
         await page.close();
       }
     } finally { await context.close(); }

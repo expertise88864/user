@@ -172,10 +172,6 @@ article h2[id]{scroll-margin-top:84px}
 #proseZh h2,#proseEn h2,article.prose h2{font-size:22px;line-height:1.4;margin:52px 0 14px;padding:0;border:0}
 #proseZh>h2:first-child,#proseEn>h2:first-child{margin-top:24px}
 #proseZh h3,#proseEn h3,article.prose h3{font-size:18px}
-/* About 40 characters a line on wide screens. */
-@media (min-width:1024px){
-  main>article.max-w-3xl,main:has(>article.max-w-3xl)>section>.max-w-3xl,main:has(>article.max-w-3xl)>:is(section,nav).max-w-3xl{max-width:45rem}
-}
 /* The one-sentence conclusion under a title is the lede, not a box; the dates are plain text. */
 .dn-tldr{background:none!important;border:0!important;padding:0!important;font-size:18px!important;line-height:1.8!important;color:var(--ink-2)}
 [data-dn-article-dates]{margin-left:0;padding:0;background:none!important;font-size:12px;color:var(--muted)}

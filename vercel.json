@@ -510,6 +510,56 @@
   ],
   "redirects": [
     {
+      "source": "/blog/topics",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/topics.html",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/topics",
+      "destination": "/en/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/topics.html",
+      "destination": "/en/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/blog/topics",
+      "destination": "/ko/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/ko/blog/topics.html",
+      "destination": "/ko/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/ja/blog/topics",
+      "destination": "/ja/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/ja/blog/topics.html",
+      "destination": "/ja/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh-hans/blog/topics",
+      "destination": "/zh-hans/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/zh-hans/blog/topics.html",
+      "destination": "/zh-hans/blog",
+      "statusCode": 301
+    },
+    {
       "source": "/en/notes",
       "destination": "/en",
       "permanent": true
