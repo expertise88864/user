@@ -233,9 +233,9 @@ V.doctor=(el,arg,group)=>{const picked={},wide={};
  function paint(){const l=myDocs(),t=day0(now()),mon=plus(t,-((t.getDay()+6)%7));$('#docs').innerHTML=l.map(d=>{const all=upcoming(d),r=nowRoom(d),near=all.find(canBook),ok=fresh(d);
    if(!d.at)return`<article class="doc bare" data-c="${d.id}"><header><div><p>${deptName(d)}</p><h2>${esc(d.name)}<small>醫師</small></h2></div><button type="button" class="x" aria-label="移除 ${esc(d.name)}">移除</button></header>
    <p class="cap">${d.miss?'門診時間、掛號人數和掛號都在院方網頁。':'正在查門診時間和掛號人數…'}</p>${there(official(d.id),'看門診與掛號')}</article>`;
-   /* 月曆：格子裡是最少人的那一診；選的那天過了，就換成最快可以掛的 */
+   /* 月曆：格子裡是最少人的那一診；選的那天過了，就換成最快可以掛的（資料太舊時是最近的一診）。星期日還有門診才從這一週開始 */
    const by=new Map;for(const x of all)by.set(+x.d,[...(by.get(+x.d)||[]),x]);
-   const day=by.has(picked[d.id])?picked[d.id]:+((near||all[0])?.d||0),first=t.getDay()?0:1,must=all.some(x=>+x.d===day&&x.wk>=first+5),far=wide[d.id]||must,sun=all.some(x=>!x.d.getDay()),cols=sun?7:6;
+   const day=by.has(picked[d.id])?picked[d.id]:+((ok&&near||all[0])?.d||0),first=t.getDay()||by.has(+t)?0:1,must=all.some(x=>+x.d===day&&x.wk>=first+5),far=wide[d.id]||must,sun=all.some(x=>!x.d.getDay()),cols=sun?7:6;
    const cell=(w,k)=>{const c=plus(mon,w*7+k),xs=by.get(+c),n=c.getDate()===1||+c===Math.max(+t,+plus(mon,first*7))?md(c):c.getDate(),today=+c===+t?' now':'';if(+c<+t)return'<span class="c"></span>';if(!xs)return`<span class="c num${today}">${n}</span>`;
     const free=xs.filter(canBook),ns=free.map(x=>x.n).filter(x=>x!==null),say=!ok?'門診':free.length?ns.length?Math.min(...ns)+' 人':'可掛':stateOf(xs[0]);
     return`<button type="button" class="c num ${!ok?'q':free.length?'o':'f'}${today}" data-day="${+c}" aria-pressed="${+c===day}" aria-label="${md(c)} ${wdName(c)}，${xs.map(x=>x.part+(!ok?'門診':canBook(x)?x.n===null?'可掛':` ${x.n} 人`:stateOf(x))).join('、')}">${n}<small>${say}</small></button>`};

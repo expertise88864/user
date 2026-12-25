@@ -91,6 +91,26 @@ module.exports = async function checkHospitalServices(browser) {
     assert.equal(await page.locator('.doc .wide').count(), 0);
   });
 
+  // 三天前存的資料裡，只有很後面那一診可以掛：不拿舊的狀態選日期，停在最近的一診，月曆也不拉長。
+  await visit('#doctor', { docs: ['D00001'], live: { D00001: { ...later, at: SUNDAY - 3 * 864e5 } } }, down, async page => {
+    const card = page.locator('.doc');
+    await card.locator('.rt', { hasText: '院方沒有回應' }).waitFor();
+    assert.match(await card.locator('.wg').innerText(), /12\/30 週三/);
+    assert.equal(await card.locator('.wide').count(), 1);
+  });
+
+  // 星期日早上，今天就有門診：月曆從這一週開始，點了別天還回得來。
+  const morningSunday = Date.UTC(2026, 11, 27, 0, 30), sunday = { ...doctor(morningSunday), slots: [slot('2026-12-27', 5), ...SLOTS] };
+  await visit('#doctor', { docs: ['D00001'], live: { D00001: sunday } }, query => query.has('room') ? down() : sunday, async page => {
+    const today = page.locator('.doc .cal .now');
+    assert.match(await today.innerText(), /^12\/27\s*5 人$/);
+    assert.equal(await today.getAttribute('aria-pressed'), 'true');
+    await page.locator('.doc .cal button').nth(1).click();
+    assert.match(await page.locator('.doc .wg').innerText(), /12\/29 週二/);
+    await today.click();
+    assert.match(await page.locator('.doc .wg').innerText(), /12\/27 週日/);
+  }, morningSunday);
+
   // 星期一 11:55 還能掛的上午診，過了中午就不列，改選下一個可以掛的日子；焦點也跟過去。
   const noon = Date.UTC(2026, 11, 28, 3, 55), morning = { ...doctor(noon), slots: [slot('2026-12-28', 9), ...SLOTS] };
   for (const target of ['.cal [aria-pressed=true]', 'li .btn']) {
