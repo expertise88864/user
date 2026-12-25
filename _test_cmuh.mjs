@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { inflateRawSync } from 'node:zlib';
 import test from 'node:test';
 import vm from 'node:vm';
@@ -71,7 +72,7 @@ test('the endpoint refuses other sites and bad input, shares answers, and report
   const [a, b] = await Promise.all([ask('doctor=D12345'), ask('doctor=d12345')]);
   assert.equal((await a.json()).name, '王小明');
   assert.match(b.headers.get('cache-control'), /s-maxage=300/);
-  assert.deepEqual(asked, ['https://appointment.cmuh.org.tw/cgi-bin/reg52.cgi?DocNo=D12345']);
+  assert.deepEqual(asked, ['https://cmuh-relay-622681709972.asia-east1.run.app/reg52.cgi?DocNo=D12345']);
   reply = async () => { throw new Error('down'); };
   const busy = await ask('room=102');
   assert.deepEqual([busy.status, await busy.json(), busy.headers.get('cache-control')], [503, { error: 'busy' }, 'no-store']);
@@ -101,6 +102,37 @@ test('a slow lookup is shared until it is answered, and an oversized answer is d
   finish(new Response(endless));
   assert.equal((await big).status, 503);
   assert.ok(sent < 10, 'reading stops at the limit');
+});
+
+test('the relay in Taiwan passes on the public pages only, unchanged, and bounds its queue', async (t) => {
+  const code = read('./_cmuh_relay.yaml').replace(/\r/g, '').split('            - |\n')[1].replace(/^ {14}/gm, '');
+  const asked = [], body = big5(lightPage([[1, '完成']]));
+  let reply = async () => new Response(body), server;
+  const http = { createServer: (handler) => (server = createServer(handler)) };
+  vm.runInNewContext(code, {
+    require: () => http, process: { env: { PORT: 0 } }, Buffer, AbortSignal, setTimeout,
+    fetch: async (url, options) => { asked.push(url); assert.equal(options.redirect, 'error'); return reply(); },
+  });
+  t.after(() => { server.closeAllConnections(); server.close(); });
+  if (!server.listening) await new Promise((done) => server.once('listening', done));
+  const ask = (path, options) => fetch(`http://127.0.0.1:${server.address().port}${path}`, options);
+  for (const path of ['/', '/reg22.cgi?DocNo=D12345', '/reg52.cgi?DocNo=D12345&x=1', '/reg64.cgi?CliRoom=102&TimeCode=4', '/reg52.cgi?DocNo=../a']) {
+    assert.equal((await ask(path)).status, 404, path);
+  }
+  assert.equal((await ask('/reg64.cgi?CliRoom=102&TimeCode=1', { method: 'POST' })).status, 404);
+  assert.equal(asked.length, 0);
+  const good = await ask('/reg64.cgi?CliRoom=102&TimeCode=1');
+  assert.deepEqual([good.status, Buffer.from(await good.arrayBuffer()).equals(Buffer.from(body))], [200, true]);
+  assert.deepEqual(asked, ['https://appointment.cmuh.org.tw/cgi-bin/reg64.cgi?CliRoom=102&TimeCode=1']);
+  reply = async () => { throw new Error('down'); };
+  assert.equal((await ask('/reg51.cgi?DocNo=12345')).status, 502);
+  let open;
+  const wall = new Promise((done) => { open = done; });
+  reply = async () => { await wall; return new Response(body); };
+  const many = Array.from({ length: 9 }, (_, i) => ask(`/reg64.cgi?CliRoom=${i + 1}&TimeCode=1`));
+  assert.equal((await Promise.race(many)).status, 503);        // 第九件不排隊
+  open();
+  assert.equal((await Promise.all(many)).filter((r) => r.status === 200).length, 8);
 });
 
 // 頁面程式裡不碰畫面的那一段：時刻表、位置、診斷碼。

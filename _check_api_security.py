@@ -53,13 +53,19 @@ def main() -> int:
     require(errors, "api/og.js", "\"default-src 'none'; style-src 'unsafe-inline'; sandbox\"", "OG SVG responses should carry a restrictive CSP")
     require(errors, "api/og.js", "'X-Content-Type-Options': 'nosniff'", "OG SVG responses should disable MIME sniffing")
 
-    # /api/cmuh (D-36) reads two public hospital pages for one validated code at a time.
-    require(errors, "api/cmuh.js", "const BASE = 'https://appointment.cmuh.org.tw/cgi-bin/';", "the hospital lookup must keep its fixed host")
+    # /api/cmuh (D-36) reads public hospital pages for one validated code at a time, through the relay in Taiwan.
+    require(errors, "api/cmuh.js", "const BASE = 'https://cmuh-relay-622681709972.asia-east1.run.app/';", "the hospital lookup must keep its fixed host")
     require(errors, "api/cmuh.js", ".match(/^D?\\d{4,6}$/)", "doctor codes must be validated before they reach the hospital")
     require(errors, "api/cmuh.js", ".match(/^[A-Z]?\\d{1,4}$/)", "room numbers must be validated before they reach the hospital")
     require(errors, "api/cmuh.js", "redirect: 'error'", "the hospital lookup must not follow redirects")
     require(errors, "api/cmuh.js", "if (waiting >= WAITING)", "the hospital lookup must bound its queue")
     require(errors, "api/cmuh.js", "site !== 'same-origin'", "other sites must not use the hospital lookup")
+    require(errors, "_cmuh_relay.yaml", "const PAGES = /^\\/(reg5[12]\\.cgi\\?DocNo=D?\\d{4,6}|reg64\\.cgi\\?CliRoom=[A-Z]?\\d{1,4}&TimeCode=[123])$/;", "the relay must accept only the three public pages")
+    require(errors, "_cmuh_relay.yaml", "fetch('https://appointment.cmuh.org.tw/cgi-bin' + path,", "the relay must keep its fixed host")
+    require(errors, "_cmuh_relay.yaml", "redirect: 'error'", "the relay must not follow redirects")
+    require(errors, "_cmuh_relay.yaml", "if (waiting >= 8)", "the relay must bound its queue")
+    require(errors, "_cmuh_relay.yaml", 'autoscaling.knative.dev/maxScale: "1"', "the relay must stay at one instance")
+    forbid_pattern(errors, "_cmuh_relay.yaml", r"console\.\w+\(|secretKeyRef", "the relay must not log or hold secrets")
     forbid_pattern(errors, "api/cmuh.js", r"console\.\w+\(|process\.env|req\.(?:json|text|body)", "the hospital lookup must not log, read secrets or accept a body")
 
     require(errors, "api/admin/_session.js", "throw new Error('Secure random generator unavailable');", "admin sessions should fail closed without a CSPRNG")
