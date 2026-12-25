@@ -3112,6 +3112,9 @@
     if (conceptList) initConcepts(conceptList);
     var conceptHub = document.querySelector('[data-cx-hub]');
     if (conceptHub) initConceptHub(conceptHub);
+    // Before revealTarget: folding the list for phones must not close it again for a link to it.
+    var links = document.querySelector('.ex-links details');
+    if (links && window.matchMedia) initImageLinks(links);
     revealTarget();
     window.addEventListener('hashchange', revealTarget);
     document.querySelectorAll('.ex-mode').forEach(function (btn) {
@@ -3156,8 +3159,6 @@
       initTocSpy();
       initWideTables();
     }
-    var links = document.querySelector('.ex-links details');
-    if (links && window.matchMedia) initImageLinks(links);
     var continueBox = document.querySelector('.ex-continue');
     if (continueBox) initContinue(continueBox);
     var list = document.getElementById('ex-review-list');

@@ -210,6 +210,16 @@ module.exports = async function checkExamToc(browser) {
       await page.setViewportSize({ width: 1100, height: 820 });
       const narrow = await layout();
       assert.ok(narrow.gap >= 40 && narrow.left >= 0 && narrow.over <= 0, 'narrower, both still fit ' + JSON.stringify(narrow));
+      // With a small default font 80em is less than 1100px: the wide rule must not apply without the grid.
+      const guarded = await page.evaluate(() => {
+        const found = [], walk = rules => [...rules].forEach(rule => {
+          if (rule.conditionText && /80em/.test(rule.conditionText) && /ex-layout/.test(rule.cssText)) found.push(/1100px/.test(rule.conditionText));
+          else if (rule.cssRules) walk(rule.cssRules);
+        });
+        [...document.styleSheets].forEach(sheet => { try { walk(sheet.cssRules); } catch { /* another origin */ } });
+        return found;
+      });
+      assert.deepEqual(guarded, [true], 'the centred layout needs the grid');
       await page.setViewportSize({ width: 1524, height: 820 });
       // The chapter opens on its first section; the image links follow the notes and are in the outline.
       const first = await page.locator('.ex-note h2').first().evaluate(h => h.getBoundingClientRect().bottom);
@@ -295,7 +305,18 @@ module.exports = async function checkExamToc(browser) {
     await page.waitForTimeout(300);
     assert.equal(await page.evaluate(() => window.pageYOffset), y, 'phone page scroll untouched');
     await page.close();
-    results.push('phone outline');
+    // The image links are folded on phones, but a link to them opens them, also when the page loads there.
+    const shared = await open(phone, '/exam/fitz-185#links-h');
+    await shared.waitForFunction(() => document.querySelector('.ex-links details').open && document.querySelector('.ex-toc a[aria-current]'));
+    assert.equal(await shared.locator('.ex-links ul').first().isVisible(), true, 'a link to the image links shows them');
+    await shared.close();
+    for (const chapter of ['fitz-185', 'fitz-107']) {
+      const lines = await open(phone, '/exam/' + chapter);
+      assert.equal(await lines.locator('.ex-links details').evaluate(node => node.open), false, 'folded without such a link');
+      assert.equal(await lines.locator('.ex-toc-mobile').evaluate(node => getComputedStyle(node).borderTopWidth), '1px', chapter + ': a hairline above the outline');
+      await lines.close();
+    }
+    results.push('phone outline, image links and hairlines');
   } finally {
     await phone.close();
   }
