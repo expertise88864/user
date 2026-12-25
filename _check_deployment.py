@@ -446,14 +446,12 @@ def main() -> int:
                 "'wasm-unsafe-eval'",
                 "https://www.googletagmanager.com",
                 "https://pagead2.googlesyndication.com",
-                "https://www.clarity.ms",
-                "https://*.clarity.ms",
             ],
             "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
             # 2026-05-25 — img-src tightened: was `'self' data: https: blob:`
             # (wildcard https: = any host could serve images, real
             # exfiltration vector via injected <img>). Now explicit allow-
-            # list: 'self' + data: + blob: + GA/Clarity/AdSense/doubleclick
+            # list: 'self' + data: + blob: + GA/AdSense/doubleclick
             # tracking pixels + Giscus avatars. Wildcard `https:` is FORBIDDEN.
             "img-src": [
                 "'self'",
@@ -464,8 +462,6 @@ def main() -> int:
                 "https://pagead2.googlesyndication.com",
                 "https://googleads.g.doubleclick.net",
                 "https://stats.g.doubleclick.net",
-                "https://www.clarity.ms",
-                "https://*.clarity.ms",
                 "https://avatars.githubusercontent.com",
             ],
             "font-src": ["'self'", "data:", "https://fonts.gstatic.com"],
@@ -478,7 +474,6 @@ def main() -> int:
             "connect-src": [
                 "'self'",
                 "https://www.google-analytics.com",
-                "https://*.clarity.ms",
                 "https://stats.g.doubleclick.net",
             ],
             "frame-src": ["https://www.google.com", "https://googleads.g.doubleclick.net", "https://www.youtube.com"],
@@ -519,6 +514,10 @@ def main() -> int:
         ):
             forbid_csp_source(errors, directives, "connect-src", admin_only)
         forbid_csp_source(errors, directives, "script-src", "https://fonts.googleapis.com")
+        # Clarity is switched off (privacy page, section 2-2): no policy may let it back in.
+        for directive in ("script-src", "img-src", "connect-src"):
+            for source in ("https://www.clarity.ms", "https://*.clarity.ms"):
+                forbid_csp_source(errors, directives, directive, source)
         # 'wasm-unsafe-eval' is the narrow WebAssembly permission; JavaScript eval stays blocked.
         forbid_csp_source(errors, directives, "script-src", "'unsafe-eval'")
         # CODE_REVIEW TD-61 — unpkg was allowed for the CDN option of web-vitals.

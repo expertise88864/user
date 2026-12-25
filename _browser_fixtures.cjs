@@ -33,6 +33,7 @@ const FIXTURES = [
   '_test_phone_reading_browser.cjs',
   '_test_design_browser.cjs',
   '_test_layout_steps_browser.cjs',
+  '_test_opening_work_browser.cjs',
   '_test_phone_width_browser.cjs',
   '_test_topic_results_browser.cjs',
   '_test_patient_journeys_browser.cjs',

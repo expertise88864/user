@@ -512,7 +512,7 @@
     jump.addEventListener('click', function () {
       var target = pageCards().filter(function (card) { return !isAnswered(card); })[0];
       if (!target) return;
-      document.documentElement.classList.remove('dn-lazy');  // see DN.layoutInSteps
+      layoutNow();
       target.scrollIntoView({ block: 'start' });
       var radio = target.querySelector('input[type=radio]:not(:disabled)');
       if (radio) {
@@ -2935,7 +2935,7 @@
     if (window.location.hash.length > 1) return;  // a link to a section wins
 
     // Blocks still waiting for DN.layoutInSteps have no real height: lay the page out before jumping.
-    document.documentElement.classList.remove('dn-lazy');
+    layoutNow();
     function jump() {
       openDetails(target);
       var r = target.getBoundingClientRect();
@@ -2993,27 +2993,35 @@
     }, 12000);
   }
 
+  // Blocks that DN.layoutInSteps has not reached yet get their real size (blog-shared.js).
+  function layoutNow() {
+    if (window.DN && DN.layoutNow) DN.layoutNow();
+    else document.documentElement.classList.remove('dn-lazy');
+  }
+
   // ------------------------------------------------------------ wide tables
   // A note table wider than its box keeps its first column in view and fades at
   // the right edge until it is scrolled to the end (.ex-wide / .ex-end).
   function initWideTables() {
     var wraps = document.querySelectorAll('.ex-notes .ex-table-wrap');
-    function edge(wrap) {
-      wrap.classList.toggle('ex-end', wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 4);
-    }
+    function atEnd(wrap) { return wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 4; }
+    function edge(wrap) { wrap.classList.toggle('ex-end', atEnd(wrap)); }
     function measure() {
-      wraps.forEach(function (wrap) {
-        // .ex-wide lets the first column wrap, so measure the plain table.
-        wrap.classList.remove('ex-wide');
-        wrap.classList.toggle('ex-wide', wrap.scrollWidth > wrap.clientWidth + 4);
-        edge(wrap);
-      });
+      // .ex-wide lets the first column wrap, so measure the plain tables. All writes, then
+      // all reads: one layout instead of one per table.
+      wraps.forEach(function (wrap) { wrap.classList.remove('ex-wide'); });
+      var wide = [].map.call(wraps, function (wrap) { return wrap.scrollWidth > wrap.clientWidth + 4; });
+      wraps.forEach(function (wrap, i) { wrap.classList.toggle('ex-wide', wide[i]); });
+      var ends = [].map.call(wraps, atEnd);
+      wraps.forEach(function (wrap, i) { wrap.classList.toggle('ex-end', ends[i]); });
     }
     wraps.forEach(function (wrap) {
       wrap.addEventListener('scroll', function () { edge(wrap); }, { passive: true });
     });
     window.addEventListener('resize', measure);
-    measure();
+    // Measuring a table below the first screens would lay it out before its turn.
+    if (window.DN && DN.afterLayout) DN.afterLayout(measure);
+    else measure();
   }
 
   // ------------------------------------------------------------ image links

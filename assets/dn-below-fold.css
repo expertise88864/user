@@ -181,7 +181,7 @@ main{overflow-wrap:break-word}
 /* Laying out a whole article took a phone over a second before it could react. html.dn-lazy (set in
    <head>) leaves the blocks below the first screens for DN.layoutInSteps in blog-shared.js, which
    uses the same selector and drops the class once every block has its real height. */
-@media screen{.dn-lazy :is(#proseZh,#proseEn)>:nth-child(n+5):not(h2,h3,.dn-pro,.dn-med-fig),.dn-lazy .dn-pro>:not(h2,h3),.dn-lazy .ex-note,.dn-lazy .ex-q,.dn-lazy .cx-block{content-visibility:auto;contain-intrinsic-size:auto 500px}[data-laid]{content-visibility:visible!important}}
+@media screen{.dn-lazy :is(#proseZh,#proseEn)>:nth-child(n+5):not(.dn-pro,.dn-med-fig),.dn-lazy :is(#proseZh,#proseEn)>section>*,.dn-lazy .dn-pro>*,.dn-lazy .ex-note,.dn-lazy .ex-note>*,.dn-lazy .ex-q,.dn-lazy .cx-block,.dn-lazy .article-list-item:nth-child(n+5),.dn-lazy .gloss-card,.dn-lazy #dn-related-static,.dn-lazy footer.mag-footer{content-visibility:auto;contain-intrinsic-size:auto 500px}.dn-lazy :is(.article-list-item,.gloss-card,.ex-note>*){contain-intrinsic-size:auto 200px}.dn-lazy :is(#proseZh,#proseEn,.dn-pro,.ex-note)>:is(h2,h3){contain-intrinsic-size:auto 60px}[data-laid]{content-visibility:visible!important}}
 
 /* Keep tall comparison tables scrollable, with headers inside their scrollport. */
 .dn-chart-scroll{max-height:78vh;overflow:auto;position:relative;margin:6px 0 4px;border-radius:10px;border:1px solid var(--line,#e8e4dc);-webkit-overflow-scrolling:touch;background:#fff}

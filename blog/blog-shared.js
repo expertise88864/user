@@ -258,7 +258,7 @@
 
   // Long pages open with only their first screens laid out (html.dn-lazy, see dn-below-fold.css).
   // Lay the rest out in short steps, and all of it at once before the page jumps somewhere.
-  var LAZY_BLOCKS = ':is(#proseZh,#proseEn)>:nth-child(n+5):not(h2,h3,.dn-pro,.dn-med-fig),.dn-pro>:not(h2,h3),.ex-note,.ex-q,.cx-block';
+  var LAZY_BLOCKS = ':is(#proseZh,#proseEn)>:nth-child(n+5):not(.dn-pro,.dn-med-fig),:is(#proseZh,#proseEn)>section>*,.dn-pro>*,.ex-note,.ex-note>*,.ex-q,.cx-block,.article-list-item:nth-child(n+5),.gloss-card,#dn-related-static,footer.mag-footer';
   // What DN.afterLayout holds back runs one by one as the last of the steps, or before a jump.
   const laid = [], stepping = () => document.documentElement.classList.contains('dn-lazy');
   DN.layoutNow = () => {
@@ -1703,11 +1703,7 @@
         gtag('event', metric.name, params);
       } catch (e) { /* ignore */ }
     }
-    try { lib.onLCP(send); } catch (e) {}
-    try { lib.onCLS(send); } catch (e) {}
-    try { lib.onINP(send); } catch (e) {}
-    try { lib.onFCP(send); } catch (e) {}
-    try { lib.onTTFB(send); } catch (e) {}
+    ['onLCP', 'onCLS', 'onINP', 'onFCP', 'onTTFB'].forEach(name => { try { lib[name](send); } catch (e) {} });
   };
 
 

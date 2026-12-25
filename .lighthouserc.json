@@ -6,7 +6,10 @@
         "http://localhost:8080/blog/",
         "http://localhost:8080/blog/acne-overview.html",
         "http://localhost:8080/about.html",
-        "http://localhost:8080/tools.html"
+        "http://localhost:8080/tools.html",
+        "http://localhost:8080/blog/psoriasis-overview.html",
+        "http://localhost:8080/exam/fitz-28.html",
+        "http://localhost:8080/glossary.html"
       ],
       "numberOfRuns": 1,
       "settings": {
@@ -19,6 +22,12 @@
           "error",
           {
             "minScore": 0.7
+          }
+        ],
+        "total-blocking-time": [
+          "error",
+          {
+            "maxNumericValue": 300
           }
         ],
         "categories:accessibility": [
