@@ -150,7 +150,7 @@
     ['燙傷,燒傷', ''], ['頭蝨', ''], ['凍瘡', ''], ['黑眼圈', ''], ['妊娠紋,生長紋,stretch marks', ''], ['皮贅,老人斑,skin tag', 'skin-biopsy-excision,laser-dermatology']
   ];
   // Words around a symptom that change nothing: 腳「很」癢, 頭髮「一直」掉.
-  var FILLER = /很|超|非常|一直|有點|突然|常常|最近|怎麼辦|是什麼|怎麼了|為什麼|的|了|嗎|好(?=癢|痛|紅|乾)/g;
+  var FILLER = /很|超|非常|一直|有[點点]|突然|常常|最近|怎[麼么][辦办]|是什[麼么]|怎[麼么]了|[為为]什[麼么]|的|了|[嗎吗]|好(?=[癢痛紅红乾干])/g;
   // Lists of articles match almost any query: after the pages that answer it.
   var LISTS = /^(?:\/en)?\/(?:blog|glossary|dashboard)?$/;
   var EXAM = null;
@@ -275,18 +275,21 @@
     if (symptomSeen.q === q && symptomSeen.hans === !!hans) return symptomSeen.found;
     function plain(text) { return fold(S.norm(text)).replace(FILLER, '').replace(/([\u3400-\u9fff]) (?=[\u3400-\u9fff])/g, '$1'); }
     var asked = plain(q);
+    function forms(raw) { return [raw].concat(hans ? window.DNHans.convert(raw) : []).map(plain); }
+    // Where the query holds the word, or -1; a Latin word only as a whole word.
+    function find(w) {
+      var at = asked.indexOf(w);
+      return at >= 0 && !CJK.test(w) && (/[a-z0-9]/.test(asked.charAt(at - 1)) || /[a-z0-9]/.test(asked.charAt(at + w.length))) ? -1 : at;
+    }
     [SYMPTOMS, UNCOVERED].forEach(function (table, uncovered) {
       table.forEach(function (row) {
         row[0].split(',').forEach(function (raw) {
-          [raw].concat(hans ? window.DNHans.convert(raw) : []).forEach(function (w) {
-            w = plain(w);
-            var at = asked.indexOf(w);
-            if (at < 0 || w.length <= size) return;
-            // A single character (癢) is a symptom only alone; a Latin word only as a whole word.
+          forms(raw).forEach(function (w) {
+            if (w.length <= size || find(w) < 0) return;
+            // A single character (癢) is a symptom only alone.
             if (w.length === 1 && asked !== w) return;
             // Two characters inside a longer term (過敏性休克) are that term, not a complaint.
             if (w.length === 2 && CJK.test(w) && asked.replace(/\s/g, '').length > 4) return;
-            if (!CJK.test(w) && (/[a-z0-9]/.test(asked.charAt(at - 1)) || /[a-z0-9]/.test(asked.charAt(at + w.length)))) return;
             size = w.length;
             best = { slugs: row[1] ? row[1].split(',') : [], uncovered: !!uncovered };
           });
@@ -295,7 +298,9 @@
     });
     // The query names a disease or drug at least as long (異位性濕疹 holds 濕疹): that is what it is about.
     if (best && Object.keys(WORDS).some(function (slug) {
-      return WORDS[slug].split(',').some(function (w) { w = plain(w); return w.length >= size && CJK.test(w) && asked.indexOf(w) >= 0; });
+      return WORDS[slug].split(',').some(function (raw) {
+        return forms(raw).some(function (w) { return w.length >= size && find(w) >= 0; });
+      });
     })) best = null;
     symptomSeen = { q: q, hans: !!hans, found: best };
     return best;

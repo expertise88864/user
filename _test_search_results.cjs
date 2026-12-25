@@ -24,7 +24,7 @@ function setup({ pagefind = null, index = [], exam = EXAM, en = false, lang = nu
     fresh: (q, e) => e === epoch,
     rerender() { this.renders += 1; window.DN.searchRender(S, S.q, epoch); },
   };
-  return { DN: window.DN, S, run(q) { S.q = q; epoch += 1; return window.DN.searchRender(S, q, epoch); } };
+  return { DN: window.DN, window, S, run(q) { S.q = q; epoch += 1; return window.DN.searchRender(S, q, epoch); } };
 }
 
 function pf(results) {
@@ -338,6 +338,28 @@ test('a symptom in everyday words finds its article first and says it is no diag
   for (const q of ['異位性濕疹', '乾癬', '過敏性休克', '染髮過敏', '杜避炎']) assert.equal(DN.searchNote(q), '', q);
   // A disease the reader names still comes before the symptom beside it.
   assert.equal(first('乾癬 皮膚癢'), 'psoriasis-overview');
+});
+
+test('a disease named in English is no symptom', () => {
+  const { DN } = setup();
+  DN.normalizeSearchText = norm;
+  for (const q of ['hand eczema', 'acne scar']) assert.equal(DN.searchNote(q), '', q);
+  for (const q of ['eczema', 'itchy feet']) assert.notEqual(DN.searchNote(q), '', q);
+  // No phrase of the two tables is hidden by a name of the same words.
+  for (const [phrases] of [...table('SYMPTOMS'), ...table('UNCOVERED')]) for (const w of phrases.split(',')) assert.notEqual(DN.searchNote(w), '', w);
+});
+
+test('the Simplified pages know the same symptoms and disease names', () => {
+  const { DN, window } = setup();
+  const document = { documentElement: {}, dispatchEvent() {} };
+  const context = { window, document, CustomEvent: class {} };
+  vm.runInNewContext(fs.readFileSync('assets/hans/hans.bundle.js', 'utf8'), context);
+  DN.normalizeSearchText = norm;
+  DN.isHansMirror = () => true;
+  for (const q of ['脸很红怎么办', '脚痒怎么办', '为什么脸红', '脸有点红', '脚有点痒', '脸一直好红', '皮肤好干', '脸红吗', '长水泡']) assert.match(DN.searchNote(q), /只供参考/, q);
+  for (const q of ['蚊子咬', '头皮屑']) assert.match(DN.searchNote(q), /还没有专门谈/, q);
+  for (const q of ['染发过敏', '手部湿疹', '手湿疹', '异位性湿疹', '银屑病', 'hand eczema']) assert.equal(DN.searchNote(q), '', q);
+  assert.equal(DN.articleWordScore('urticaria-overview', '染发过敏'), 0);
 });
 
 test('the header search shows the note above the results, also when nothing is found', () => {
