@@ -167,7 +167,7 @@
       var at = box(node), size = parseFloat(getComputedStyle(node).fontSize) || 12;
       if (at.X - at.x < 1) return;
       var key = [size, node.getAttribute('x'), node.getAttribute('text-anchor'), Math.round(own.e), node.getAttribute('font-weight')].join('|');
-      var group = groups[key] = groups[key] || { size: size, scale: 1, nodes: [] };
+      var group = groups[key] = groups[key] || { size: size, scale: 1, nodes: [], own: node.style.fontSize };
       group.nodes.push(node);
       items.push({ node: node, at: at, first: at, group: group, room: [frame.x, frame.x + frame.width] });
     });
@@ -197,7 +197,7 @@
     function set(group, scale) {
       group.scale = scale;
       group.nodes.forEach(function (node) {
-        if (scale === 1) node.style.removeProperty('font-size');
+        if (scale === 1) node.style.fontSize = group.own;
         else node.style.setProperty('font-size', Math.round(group.size * scale * 100) / 100 + 'px');
       });
     }
@@ -333,7 +333,7 @@
       var nodes = Array.prototype.slice.call(copy.querySelectorAll('*'));
       leaves.forEach(function (leaf) { if (part.keep.indexOf(leaf.index) < 0) nodes[leaf.index].remove(); });
       Array.prototype.forEach.call(copy.querySelectorAll('title,desc'), function (node) { node.remove(); });
-      ['role', 'aria-labelledby', 'aria-label', 'data-cut', 'width', 'height', 'id'].forEach(function (name) { copy.removeAttribute(name); });
+      ['role', 'aria-labelledby', 'aria-label', 'data-cut', 'data-fitted', 'width', 'height', 'id'].forEach(function (name) { copy.removeAttribute(name); });
       copy.setAttribute('aria-hidden', 'true');
       if (part.panel) copy.classList.add('dn-cut-panel');
       copy.setAttribute('viewBox', part.view.map(function (n) { return Math.round(n * 10) / 10; }).join(' '));
@@ -342,6 +342,8 @@
     });
     svg.classList.add('dn-cut-whole');
     svg.parentNode.insertBefore(stack, svg.nextSibling);
+    // Letters are not equally wide at every size: fit the words again at the size they are shown in.
+    Array.prototype.forEach.call(stack.querySelectorAll('svg'), fitWords);
   }
 
   function diagramCss() {

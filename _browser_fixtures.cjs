@@ -60,15 +60,20 @@ function options(name) {
 }
 
 async function runFixtures(browser) {
+  // Every suite runs, also after a failure: one CI run then names everything that needs a fix.
+  const failed = [];
   for (const name of FIXTURES) {
     try {
       await require('./' + name)(browser, options(name));
     } catch (error) {
-      // Name the suite: bare assertions (false !== true) do not say where they failed.
-      error.message = name + ': ' + error.message;
-      throw error;
+      // Name the suite: bare assertions (false !== true) do not say where they failed. The stack is
+      // fixed when the error is created, so a message completed later is printed as well.
+      console.error('FAILED ' + name + ': ' + error.message);
+      if (error.stack) console.error(error.stack);
+      failed.push(name);
     }
   }
+  if (failed.length) throw new Error(failed.length + ' of ' + FIXTURES.length + ' suites failed: ' + failed.join(', '));
   return FIXTURES.length;
 }
 
@@ -81,9 +86,6 @@ if (require.main === module) (async () => {
     console.log('Browser fixtures passed: ' + await runFixtures(browser) + ' suites');
   } finally { await browser.close(); }
 })().catch(error => {
-  // The stack is fixed when the error is created, so later message prefixes
-  // (suite name, fixture details) appear only in error.message: print both.
   console.error(error.message);
-  if (error.stack) console.error(error.stack);
   process.exitCode = 1;
 });

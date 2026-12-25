@@ -15,6 +15,9 @@ module.exports = async function checkArticleDiagrams(browser, { report } = {}) {
     name !== 'index.html' && read('blog/' + name).includes('data-cut=')).map(name => name.slice(0, -5));
   assert.ok(slugs.length >= 18, 'articles with panels: ' + slugs.length);
   const jobs = slugs.flatMap(slug => LANGS.map(lang => [lang, slug]));
+  // Some systems (Linux) set small letters narrower than large ones: a part shown larger than it was measured
+  // in the whole drawing has wider words. Here every system does.
+  if (!process.env.ONLY_ZH) jobs.push(...LANGS.map(lang => [lang, 'acne-overview', '.dn-cut text{letter-spacing:.4px}']));
   const whole = [];
   let cut = 0;
   const work = async () => {
@@ -22,13 +25,13 @@ module.exports = async function checkArticleDiagrams(browser, { report } = {}) {
     const page = await context.newPage();
     await page.route('**/*', route => route.abort());
     for (let job; (job = jobs.shift());) {
-      const [lang, slug] = job, file = lang + 'blog/' + slug + '.html', html = read(file);
+      const [lang, slug, extra] = job, file = lang + 'blog/' + slug + '.html', html = read(file);
       // Three articles have an English text of their own, without these drawings.
       if (lang === 'en/' && html.includes('id="proseEn"') && !html.includes('data-cut=') && !/<svg\b[^>]*viewBox="0 0 [4-9]\d\d /.test(html)) continue;
       assert.equal((html.match(/data-cut=/g) || []).length, (read('blog/' + slug + '.html').match(/data-cut=/g) || []).length, file + ': the same drawings are marked');
       await page.setViewportSize({ width: 375, height: 812 });
       await page.setContent(html.replace(/<script\b[\s\S]*?<\/script>|<link\b[^>]*>/g, ''));
-      for (const content of styles) await page.addStyleTag({ content });
+      for (const content of extra ? [...styles, extra] : styles) await page.addStyleTag({ content });
       await page.evaluate(() => { window.DN = { currentSlug: () => 'fixture' }; });
       await page.addScriptTag({ content: source });
       const rows = await page.evaluate(() => {
@@ -54,7 +57,7 @@ module.exports = async function checkArticleDiagrams(browser, { report } = {}) {
         });
       });
       for (const row of rows) {
-        const name = file + ' #' + row.index;
+        const name = file + ' #' + row.index + (extra ? ' wider words' : '');
         if (report) report(name, row);
         assert.equal(row.buttons, 1, name + ': one enlarge button');
         if (!row.split) { whole.push(name); continue; }
@@ -66,7 +69,7 @@ module.exports = async function checkArticleDiagrams(browser, { report } = {}) {
         assert.ok(row.median >= 8.5, name + ': words of ' + row.median);
         assert.ok(row.label, name + ': keeps its name');
       }
-      if (lang) continue;
+      if (lang || extra) continue;
       // A tap on the drawing opens it enlarged; a wide window shows the drawing as it was made.
       const button = page.locator('.dn-med-enlarge').first();
       await button.scrollIntoViewIfNeeded();
