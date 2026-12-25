@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { inflateRawSync } from 'node:zlib';
+import zlib, { inflateRawSync } from 'node:zlib';
 import test from 'node:test';
 import vm from 'node:vm';
 import { GET, codeOf, parseDoctor, parseLight, partNow, roomOf } from './api/cmuh.js';
@@ -110,19 +110,24 @@ test('the relay in Taiwan passes on the public pages only, unchanged, and bounds
   let reply = async () => new Response(body), server;
   const http = { createServer: (handler) => (server = createServer(handler)) };
   vm.runInNewContext(code, {
-    require: () => http, process: { env: { PORT: 0 } }, Buffer, AbortSignal, setTimeout,
+    require: (name) => (name === 'http' ? http : zlib), process: { env: { PORT: 0 } }, Buffer, AbortSignal, setTimeout,
     fetch: async (url, options) => { asked.push(url); assert.equal(options.redirect, 'error'); return reply(); },
   });
   t.after(() => { server.closeAllConnections(); server.close(); });
   if (!server.listening) await new Promise((done) => server.once('listening', done));
   const ask = (path, options) => fetch(`http://127.0.0.1:${server.address().port}${path}`, options);
-  for (const path of ['/', '/reg22.cgi?DocNo=D12345', '/reg52.cgi?DocNo=D12345&x=1', '/reg64.cgi?CliRoom=102&TimeCode=4', '/reg52.cgi?DocNo=../a']) {
-    assert.equal((await ask(path)).status, 404, path);
-  }
+  const bad = ['/', '/reg22.cgi?DocNo=D12345', '/reg52.cgi?DocNo=D12345&x=1', '/reg64.cgi?CliRoom=102&TimeCode=4', '/reg52.cgi?DocNo=../a'];
+  const since = Date.now();
+  assert.deepEqual(await Promise.all(bad.map(async (path) => (await ask(path)).status)), bad.map(() => 404));
+  assert.ok(Date.now() - since > 900, 'a refused request is slow, so a flood stays cheap');
   assert.equal((await ask('/reg64.cgi?CliRoom=102&TimeCode=1', { method: 'POST' })).status, 404);
   assert.equal(asked.length, 0);
   const good = await ask('/reg64.cgi?CliRoom=102&TimeCode=1');
+  assert.equal(good.headers.get('content-encoding'), 'gzip');
+  const plain = await ask('/reg64.cgi?CliRoom=102&TimeCode=1', { headers: { 'accept-encoding': 'identity' } });
+  assert.deepEqual([plain.headers.get('content-encoding'), (await plain.arrayBuffer()).byteLength], [null, body.length]);
   assert.deepEqual([good.status, Buffer.from(await good.arrayBuffer()).equals(Buffer.from(body))], [200, true]);
+  assert.equal(asked.pop(), asked[0]);
   assert.deepEqual(asked, ['https://appointment.cmuh.org.tw/cgi-bin/reg64.cgi?CliRoom=102&TimeCode=1']);
   reply = async () => { throw new Error('down'); };
   assert.equal((await ask('/reg51.cgi?DocNo=12345')).status, 502);
