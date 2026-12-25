@@ -106,7 +106,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
 .ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
-.ex-links{border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:14px 0}
+.ex-links{border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
 .ex-links ul{margin:4px 0 8px;padding-left:20px;font-size:14px;line-height:1.8}.ex-links a{color:var(--teal-deep);text-decoration:underline;text-underline-offset:2px}.ex-links-name{font-weight:700;font-size:14px;margin:8px 0 0}
@@ -118,7 +118,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 @supports selector(::details-content){@media print,(min-width:768px){.ex-links summary{list-style:none;cursor:default;pointer-events:none}.ex-links summary::-webkit-details-marker{display:none}}}
 .ex-table-wrap.ex-wide{overscroll-behavior-x:contain}
 .ex-table-wrap.ex-wide tr>:first-child :is(.ex-qref,.ex-ref){white-space:normal}
-#qs-h,#concepts-h{scroll-margin-top:80px}
+#qs-h,#concepts-h,#links-h{scroll-margin-top:80px}
 .ex-table-wrap.ex-wide:not(.ex-end){-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),rgba(0,0,0,.25));mask-image:linear-gradient(to right,#000 calc(100% - 32px),rgba(0,0,0,.25))}
 .ex-table-wrap.ex-wide tr>:first-child{position:sticky;left:0;z-index:1;max-width:38vw;background:#fff;box-shadow:inset -1px 0 0 var(--border)}
 .ex-table-wrap.ex-wide th:first-child{background:#f5f2ec}
@@ -206,6 +206,9 @@ body:not(.ex-quiz) .ex-opt input{display:none}
 .ex-content{min-width:0}
 .ex-toc-side{display:none}
 @media (min-width:1100px){.ex-layout{max-width:76rem;display:grid;grid-template-columns:250px minmax(0,44rem);gap:48px;justify-content:center}.ex-toc-side{display:block;position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto}.ex-toc-mobile{display:none}.ex-toc.ex-toc-side{border:0;border-right:1px solid var(--border);border-radius:0;background:none;padding:0 16px 0 0}}
+/* Wide enough (em: enlarged text counts too): the text stands in the middle of the window and the outline in the space
+   left of it (user decision 2026-12-25). Narrower, the two are centred together as above. */
+@media (min-width:80em){.ex-layout{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,44rem) minmax(0,1fr);gap:40px}.ex-content{grid-column:2}.ex-toc-side{box-sizing:border-box;width:min(250px,100%);justify-self:end}}
 .ex-toc{border:1px solid var(--border);border-radius:12px;background:#fff;padding:10px 14px;margin-bottom:16px;font-size:14px}
 .ex-toc summary{font-weight:700;cursor:pointer;padding:4px 0}
 .ex-toc ol{margin:6px -6px 0;padding-left:0;line-height:1.45;list-style:none}
@@ -250,7 +253,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 :is(.ex-more-info,.ex-toc-mobile)>summary::-webkit-details-marker{display:none}
 .ex-toc.ex-toc-mobile{margin:0;padding:0;border:0;border-radius:0;border-bottom:1px solid var(--border);background:none}
 .ex-meta+.ex-more-info:has(~.ex-toc-mobile){margin:12px 0 0;border-top:1px solid var(--border)}
-@media not print{@media(max-width:767px){.ex-links{margin:0;padding:0;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);border-radius:0}
+@media not print{@media(max-width:767px){.ex-links{margin:24px 0 0;padding:0;border:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);border-radius:0}
 .ex-links summary{display:flex;align-items:center;min-height:48px;list-style:none;color:var(--ac)}.ex-links summary::-webkit-details-marker{display:none}
 .ex-links summary::before{content:"+";flex:none;width:1.4em;font-size:16px}.ex-links details[open]>summary::before{content:"−"}
 .ex-links summary .ex-h2{font-family:inherit!important;font-size:16px;font-weight:600!important;color:inherit}}}
@@ -506,7 +509,7 @@ body.ex-quiz .ex-q.ex-hide{display:none}
 .cx-status{font-size:14px;color:var(--ink-2);margin:8px 0 0}
 .cx-status:empty{display:none}
 .ex-toc-cx{font-weight:700;margin-top:4px;border-top:1px solid var(--line);padding-top:4px}
-.ex-toc-cx+.ex-toc-qs{margin-top:0;border-top:0;padding-top:0}
+.ex-toc-cx+:is(.ex-toc-cx,.ex-toc-qs){margin-top:0;border-top:0;padding-top:0}
 :root[data-theme="dark"] .cx-rule{background:#25231f;color:#dcd7cc}
 :root[data-theme="dark"] .cx-list details,:root[data-theme="dark"] .cx-also{background:#25231f;border-color:#38342e}
 :root[data-theme="dark"] .cx-list details[open]>summary,:root[data-theme="dark"] .cx-how li,:root[data-theme="dark"] .cx-also li,:root[data-theme="dark"] .cx-how b{border-color:#38342e}
