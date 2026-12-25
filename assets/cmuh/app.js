@@ -111,6 +111,8 @@ const V={};let tick=null;
 const wdName=d=>'週'+WD[d.getDay()];
 const press=(xs,x)=>xs.forEach(b=>b.setAttribute('aria-pressed',b===x));
 const levelOf=m=>m<=3?'red':m<=5?'amber':'';
+/* 院內位置的快選：使用者 2026-12-25 只留這三個 */
+const QUICK=['抽血','批價','藥局'];
 function busWords(w,n=now()){const b=nextBuses(w,n)[0],m=left(b.at,n),today=+day0(b.at)===+day0(n);return{b,m:today?m:9999,today,big:!today?holiday(n)?'假日請確認':openTo(w,n.getDay()).length?'今天開完了':'今天沒車':m<1?'開車中':m<60?`${m} 分`:`${Math.floor(m/60)} 小時 ${m%60} 分`,cls:today?levelOf(m):'off'}}
 const roomPlace=no=>findPlace(no)[0];
 const visit=()=>store.get('visit',{room:'172',no:30,from:'self'}),setVisit=v=>store.set('visit',v);
@@ -156,7 +158,7 @@ V['']=el=>{
   <section class="tile t-bus"><h2><a class="go" href="#shuttle">接駁車</a></h2><p class="cap">下一班還有多久</p><ul class="rows" id="t3"></ul></section>
  </div>
  <div class="small3">
-  <section class="tile q"><h2><a class="go" href="#place">院內位置</a></h2><p>輸入病房代號、診間或地點，看在哪一棟、幾樓。</p>${quick(['急診室','抽血','批價','藥局'].map(x=>['#place/'+encodeURIComponent(x),x]))}</section>
+  <section class="tile q"><h2><a class="go" href="#place">院內位置</a></h2><p>輸入病房代號、診間或地點，看在哪一棟、幾樓。</p>${quick(QUICK.map(x=>['#place/'+encodeURIComponent(x),x]))}</section>
   <section class="tile q"><h2><a class="go" href="#booking">掛號與取消</a></h2><p>都在院方頁面辦理，這裡不收個人資料。</p>${quick([['https://register.cmuh.org.tw/?lan=1','院方掛號網站',1],[RECORDS,'查詢或取消掛號',1]])}</section>
   <section class="tile q"><h2><a class="go" href="#dx">診斷碼</a></h2><p>輸入代碼或病名，看是什麼意思。</p>${quick([['#dx/L30.9','濕疹'],['#dx/B02.9','帶狀疱疹'],['#dx/I10','高血壓']])}</section>
  </div>
@@ -319,7 +321,7 @@ V.shuttle=(el,key,dir)=>{let line=D.lines.find(l=>l.key===key)||D.lines.find(l=>
 function skyline(hits,mini){const on=new Set;hits.forEach(p=>p.v.forEach(v=>on.add((p.l||p.b)+'|'+v)));const lv=D.levels,top=lv.filter(v=>v>0),low=lv.filter(v=>v<0),h=mini?6:13,g=mini?2:3,w=mini?22:52,gap=mini?10:18,L=mini?0:34,X=i=>L+i*(w+gap),y0=top.length*(h+g),W=L+D.buildings.length*(w+gap)-gap,H=y0+8+low.length*(h+g)+(mini?0:26);
  return`<svg class="sky" viewBox="0 0 ${W} ${H}" role="group" aria-label="各棟樓層圖">${mini?'':top.concat(low).filter(v=>v%5===0||v===1||v===-1).map(v=>`<text class="fl" x="${L-10}" y="${(v>0?top.indexOf(v)*(h+g):y0+8+low.indexOf(v)*(h+g))+h-2}">${v<0?'B'+-v:v}</text>`).join('')}<path class="gr" d="M${L-6} ${y0+2.5}H${W}"/>${D.buildings.map(([k,l,has],i)=>`<g data-b="${k}">${lv.filter(v=>has.includes(v)).map(v=>`<rect class="${on.has(k+'|'+v)?'hit':''}" data-b="${k}" data-v="${v}" x="${X(i)}" y="${v>0?top.indexOf(v)*(h+g):y0+8+low.indexOf(v)*(h+g)}" width="${w}" height="${h}" rx="2"><title>${l} ${k.length===1?'棟 ':''}${floorName(v)}</title></rect>`).join('')}${mini?'':`<text class="bn" x="${X(i)+w/2}" y="${H-4}">${l}</text>`}</g>`).join('')}</svg>`}
 V.place=(el,q0)=>{let bld=null,chosen=null,hits=[];const nameOf=k=>D.P.find(p=>p.l===k||(!p.l&&p.b===k)).b,label=k=>k.length===1?`${k} 棟`:'';
- el.innerHTML=`<header class="ph"><div><h1>院內位置</h1></div></header><div class="placepage"><section class="card pf"><label for="pq">地點、病房代號或診間號碼</label><input id="pq" type="search" autocomplete="off" placeholder="例如 C15、RCC1、172、抽血"><div class="chips">${['急診室','抽血','批價','藥局','手術室','加護病房','停車','皮膚科'].map(x=>`<button type="button" data-t="${x}">${x}</button>`).join('')}</div><p class="mu" id="pc" aria-live="polite"></p><ul class="spots" id="pl"></ul></section>
+ el.innerHTML=`<header class="ph"><div><h1>院內位置</h1></div></header><div class="placepage"><section class="card pf"><label for="pq">地點、病房代號或診間號碼</label><input id="pq" type="search" autocomplete="off" placeholder="例如 C15、RCC1、172、抽血"><div class="chips">${QUICK.map(x=>`<button type="button" data-t="${x}">${x}</button>`).join('')}</div><p class="mu" id="pc" aria-live="polite"></p><ul class="spots" id="pl"></ul></section>
  <section class="card"><div id="sky"></div><div class="dir" id="dir2"></div></section></div><p class="mu">依院方網站的院區大樓配置整理，<span class="num">2026/12/23</span> 讀取。</p>`;
  const box=$('#pq');
  const paint=()=>{const hs=chosen?[chosen]:hits;$('#sky').innerHTML=skyline(hs);const k=bld||(hs[0]&&(hs[0].l||hs[0].b))||'C';$$('#sky g').forEach(g=>g.classList.toggle('sel',g.dataset.b===k));
