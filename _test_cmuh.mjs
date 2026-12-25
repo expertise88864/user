@@ -155,6 +155,21 @@ test('data files are complete and carry no patient or timetable notes', () => {
   for (const c of [...dx.common, ...base.alias.map((x) => x[1])]) assert.ok(codes.has(c), `${c} is not in the code book`);
 });
 
+test('every Traditional Chinese menu links the section after the exam area, translated menus never do', () => {
+  const pages = (dir) => readdirSync(new URL(`./${dir}`, import.meta.url)).filter((f) => f.endsWith('.html')).map((f) => dir + f);
+  const menu = (f) => read('./' + f).match(/<nav[^>]*class="dn-nav"[\s\S]*?<\/nav>/)?.[0];
+  const linked = /href="(?:\/zh-hans)?\/exam"[^>]*>[^<]*<\/a><a href="\/cmuh" class="dn-nav-link"/;
+  let seen = 0;
+  for (const f of ['', 'blog/', 'exam/', 'zh-hans/', 'zh-hans/blog/', 'zh-hans/exam/'].flatMap(pages)) {
+    const nav = menu(f);
+    if (nav) { seen += 1; assert.match(nav, linked, f); }
+  }
+  assert.ok(seen > 600, `only ${seen} menus found`);
+  assert.ok(read('./admin.html').includes('/cmuh'), 'new articles get the menu from admin.html');
+  for (const lang of ['en/', 'ko/', 'ja/'])
+    for (const f of ['', 'blog/', 'exam/'].flatMap((d) => pages(lang + d))) assert.doesNotMatch(read('./' + f), /href="\/(?:\w+\/)?cmuh"/, f);
+});
+
 test('the page and its script keep the limits of D-36', () => {
   const page = read('./cmuh.html'), js = read('./assets/cmuh/app.js');
   new vm.Script(js);

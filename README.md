@@ -7,6 +7,39 @@
 - 網站為靜態 HTML，使用 Python／Node 建置生成物，並由 Vercel 提供頁面與後台 API。
 - 中文為權威來源；`en/` 是生成的英文鏡像，索引政策依 [DECISIONS.md](DECISIONS.md)。
 
+## 網站內容
+
+| 區域 | 內容 | 語言 |
+|---|---|---|
+| 衛教文章 `/blog` | 54 篇，附分類、搜尋與相關文章 | 繁中、簡中、英、韓、日 |
+| 皮膚科專科考試 `/exam` | 約 270 頁學習筆記，圖卡與分科索引 | 繁中、簡中、英、韓、日 |
+| 工具 `/tools`、`/dashboard` | 常用計算與疾病、給付整理 | 繁中、簡中、英、韓、日 |
+| [中國醫院區服務](https://chendermatologist.com/cmuh) `/cmuh` | 醫師門診、門診動態、接駁車、院內位置、掛號與取消、診斷碼 | 只有繁中 |
+| 後台 `/admin` | 文章與考試內容的編輯、雲端草稿、送審 | 只有作者 |
+
+中國醫院區服務（2026-12-25 起）的門診人數與看診進度，由 `api/cmuh.js` 在使用者查詢時才向院方公開頁面查：同一位醫師 5 分鐘、同一診 20 秒內共用一份結果，同時最多排 8 件，查不到就說查不到。加入的醫師、診間和號碼只存在使用者自己的瀏覽器，不收身分證、生日或病歷號，掛號與取消只連到院方頁面。範圍與界線見 [DECISIONS.md](DECISIONS.md) 的 D-36。
+
+## 程式怎麼組成
+
+```text
+手寫的來源                     生成（_run_quality.py build）        上線
+文章、考試、工具 .html   ──→   四種語言、索引、feeds、OG 圖、   ──→  Vercel 靜態頁面
+data/ 詞彙與譯文               JSON-LD、搜尋（Pagefind）             api/ 後台與院區查詢
+assets/ 樣式與程式             資源網址的內容版本                    /cmuh 的即時資料
+```
+
+| 位置 | 內容 |
+|---|---|
+| 根目錄 `*.html`、`blog/`、`exam/` | 繁體中文來源頁 |
+| `en/`、`zh-hans/`、`ko/`、`ja/` | 生成的各語言頁面，不直接手改 |
+| `data/` | 譯文、術語表與各頁的結構化資料 |
+| `assets/` | 樣式、瀏覽器程式與圖片；`assets/cmuh/` 是院區服務 |
+| `api/` | Vercel functions：後台、院區查詢、OG 圖 |
+| `_gen_*.py`、`_normalize_*.py` | 生成與正規化，順序以 `_run_quality.py` 為準 |
+| `_check_*`、`_audit_*`、`_test_*` | 約 120 項檢查：連結、SEO、JSON-LD、無障礙、API 安全、瀏覽器行為 |
+
+`assets/cmuh/` 的院區資料（醫師、診間、病房、接駁車、診斷碼）由[皮膚科主程式](https://github.com/expertise88864/CMUHdermatology)的同一份資料匯出，執行 `python _export_cmuh.py <主程式資料夾>` 更新，不手改。
+
 ## 編輯文章
 
 使用 [作者操作指南](AUTHOR_WORKFLOW.md) 完成 Word 貼上、圖片整理、保存雲端草稿、送審、確認生成預覽及查看上線狀態。

@@ -67,6 +67,11 @@ class UnitTests(unittest.TestCase):
         src = '<div>前文<b>粗體</div><div>後文</b>結尾</div>'
         self.assertEqual([t for _, t in collect(src)], ['前文', '粗體', '後文', '結尾'])
 
+    def test_prepare_drops_the_chinese_only_section_but_keeps_the_exam_card(self):
+        card = '<a href="/exam" class="dn-pinned-card" data-dn-zh-only="">考試</a>'
+        src = '<nav><a href="/cmuh" class="dn-nav-link" data-dn-zh-only="">中國醫院區服務</a></nav>' + card
+        self.assertEqual(ko.prepare(src), '<nav></nav>' + card)
+
     def test_prepare_drops_english_prose_and_language_pairs(self):
         src = ('<div id="proseZh"><p data-zh="中" data-en="En">中</p></div>'
                '<div id="proseEn"><div><p>English</p></div></div>'

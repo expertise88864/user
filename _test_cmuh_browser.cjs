@@ -195,6 +195,28 @@ module.exports = async function checkHospitalServices(browser) {
     }
   });
 
+  // 還在等院方回答就換到別頁：不能出錯，也不能把別頁畫成醫師門診。
+  let late;
+  await visit('#doctor/D00001', {}, query => query.has('room') ? down() : new Promise(done => { late = () => done(doctor(SUNDAY)); }), async page => {
+    while (!late) await new Promise(done => setTimeout(done, 20));
+    await page.evaluate(() => { location.hash = '#shuttle'; });
+    await page.locator('#lines [data-k]').first().waitFor();
+    const answered = page.waitForResponse(/doctor=/);
+    late();
+    await (await answered).finished();
+    await page.waitForFunction(() => 'D00001' in JSON.parse(localStorage.getItem('cmuh.live') || '{}'));
+    assert.deepEqual(await page.evaluate(() => [document.querySelector('#view').dataset.page, document.querySelectorAll('.doc').length]), ['shuttle', 0]);
+  });
+
+  // 空格子列出加入過的醫師：每 8 秒更新時，選到一半的按鈕不可以被換掉。
+  await visit('#light', { docs: ['D00001'], live: { D00001: morning } }, query => query.has('room') ? down() : morning, async page => {
+    const pick = page.locator('.pick button').first();
+    await pick.focus();
+    const before = await pick.elementHandle();
+    await page.clock.runFor(30e3);
+    assert.equal(await before.evaluate(old => old === document.activeElement), true);
+  }, noon);
+
   // 八間都記滿了：再點進別的診間只是看看，原本的都還在，也不會越積越多。
   const rooms = Array.from({ length: 8 }, (_, i) => ({ room: String(101 + i), no: String(i + 1) }));
   await visit('#light/201', { rooms }, down, async page => {

@@ -227,11 +227,16 @@ def drop_review_claims(script: str) -> str:
     return script
 
 
+# Menu link to the section that exists only in Traditional Chinese (D-36). Other links marked
+# data-dn-zh-only stay: the pinned exam card points at this language's own exam area.
+ZH_ONLY_SECTION_RE = re.compile(r'<a href="/cmuh"[^>]*>[^<]*</a>')
+
+
 def prepare(src: str) -> str:
     """The zh page as a translated page starts from: no English prose block, no
-    zh/en attribute pairs (outside scripts and styles), no review claim in the
-    structured data."""
-    src = remove_element(src, '<div id="proseEn"')
+    zh/en attribute pairs (outside scripts and styles), no link to /cmuh, no review
+    claim in the structured data."""
+    src = remove_element(ZH_ONLY_SECTION_RE.sub('', src), '<div id="proseEn"')
     if 'id="proseEn"' in src:
         raise ValueError('an English prose block survived; its opening tag must start with <div id="proseEn"')
     out: list[str] = []

@@ -196,7 +196,7 @@ V.doctor=(el,arg,group)=>{const week={};
  const hide=()=>{drop.hidden=true;box.setAttribute('aria-expanded','false')};
  let wait,grp='';const open=h=>{drop.innerHTML=h;drop.hidden=false;box.setAttribute('aria-expanded','true')};
  const line=(d,have,q)=>`<button type="button" data-id="${d.id}" ${have?'disabled':''}><b>${esc(d.name)}</b><span>${deptName(d,q)}</span><small>${have?'已加入':''}</small></button>`;
- const take=async id=>{open('<p class="busy">正在向院方查詢…</p>');const v=await ask(id);if(v.name){keepLive(liveDoc(v));add(v.id)}else open(`<p>${WHY[v.error]||WHY.busy}</p>`)};
+ const take=async id=>{open('<p class="busy">正在向院方查詢…</p>');const v=await ask(id);if(v.name)keepLive(liveDoc(v));if(!box.isConnected)return;/* 已經換到別頁 */if(v.name)add(v.id);else open(`<p>${WHY[v.error]||WHY.busy}</p>`)};
  const deps=()=>{const inside=GROUPS.find(g=>g[0]===grp),l=inside?inside[1]:GROUPS.length?GROUPS.map(g=>g[0]):[...new Set(everyone().flatMap(d=>d.dep.split('、')).filter(Boolean))];
   $('#deps').innerHTML=(inside?`<button type="button" class="allb">‹ ${esc(grp)}</button>`:'')+l.map(x=>`<button type="button" data-x="${esc(x)}">${esc(x)}</button>`).join('');
   const back=$('#deps .allb');if(back)back.onclick=e=>{e.stopPropagation();grp='';hide();box.value='';deps()};
@@ -247,14 +247,14 @@ V.light=(el,no)=>{let l=slots(),extra=0;l=[...l.slice(0,4),...l.slice(4).filter(
  const set=(c,room)=>{$('.rm',c).value=room;$('.rm',c).oninput();$('.me',c).focus()};
  /* 打姓名：找到醫師再查今天在哪一診 */
  const choose=(c,o,list)=>{o.innerHTML=`${hint(list.t)}<div class="pick">${list.a.map(d=>`<button type="button" data-id="${d.id}">${d.room?`<b class="num">${d.room}</b>`:''}<span>${deptName(d)}　${esc(d.name)}</span><em>${d.part||''}</em></button>`).join('')}</div>`;
-  $$('[data-id]',o).forEach(b=>b.onclick=async()=>{const d=list.a.find(x=>x.id===b.dataset.id);if(d.room)return set(c,d.room);o.innerHTML=hint('正在向院方查詢…');const v=await ask(d.id),x=v.name&&today(DOCS.find(y=>y.id===v.id))[0];if(x)set(c,x.room);else o.innerHTML=hint(v.name?`${esc(d.name)} 醫師今天沒有其他門診了。`:WHY[v.error]||WHY.busy)})};
+  $$('[data-id]',o).forEach(b=>b.onclick=async()=>{const d=list.a.find(x=>x.id===b.dataset.id);if(d.room)return set(c,d.room);o.innerHTML=hint('正在向院方查詢…');const v=await ask(d.id),x=v.name&&today(DOCS.find(y=>y.id===v.id))[0];if(!o.isConnected)return;if(x)set(c,x.room);else o.innerHTML=hint(v.name?`${esc(d.name)} 醫師今天沒有其他門診了。`:WHY[v.error]||WHY.busy)})};
  const one=c=>{const i=+c.dataset.i,s=l[i],o=$('.out',c),x=isRoom(s.room)?lightOf(s.room):null,r=x&&!x.error?x:null;c.classList.toggle('is',!!r);
-  if(!r){const kept=o.dataset.k,k=s.room+(x?x.error:'')+KNOWN.length;if(kept===k&&s.room)return;o.dataset.k=k;o.dataset.r='';
+  if(!r){const mine=s.room||l.findIndex(y=>!y.room)!==i?[]:myDocs().flatMap(d=>today(d).slice(0,1).map(y=>({...d,room:y.room,part:y.part}))).filter(d=>!l.some(y=>y.room===d.room)).slice(0,6);
+   const kept=o.dataset.k,k=s.room+(x?x.error:'')+KNOWN.length+(now().getHours()<7?'早':'')+(s.room?'':'|'+l.findIndex(y=>!y.room)+mine.map(d=>d.id+d.room+d.part));if(kept===k)return;o.dataset.k=k;o.dataset.r='';
    if(isRoom(s.room)){o.innerHTML=hint(now().getHours()<7?'早上七點以後才有看診進度。':!x?'正在向院方查詢…':x.error==='none'?`${esc(s.room)} 診現在沒有看診，請再確認診間號碼。`:WHY.busy);return}
    if(s.room){const a=everyone().filter(d=>d.name.includes(s.room)).slice(0,6);return a.length?choose(c,o,{t:'選醫師，帶入今天的診間',a}):void(o.innerHTML=hint('找不到這位醫師，也不是診間號碼。'))}
    if(l.findIndex(y=>!y.room)!==i){o.innerHTML='';return}
-   const a=myDocs().flatMap(d=>today(d).slice(0,1).map(y=>({...d,room:y.room,part:y.part}))).filter(d=>!l.some(y=>y.room===d.room)).slice(0,6);
-   return a.length?choose(c,o,{t:'您加入的醫師今天有門診',a}):void(o.innerHTML=hint('輸入掛號單上的診間號碼。不知道診間，可以打醫師姓名。'))}
+   return mine.length?choose(c,o,{t:'您加入的醫師今天有門診',a:mine}):void(o.innerHTML=hint('輸入掛號單上的診間號碼。不知道診間，可以打醫師姓名。'))}
   o.dataset.k='';const t=turn(r,+s.no),p=roomPlace(r.room),done=r.total?r.done/r.total*100:0,old=o.dataset.r===r.room?$('.no b',o)?.textContent:null,open=r.start?hm(r.start):'';
   const about=t.k==='wait'&&!t.ahead&&r.started?(t.here?'可能就快到您了，請留意叫號':'請先報到'):t.lo?`大約 ${hm(t.lo)}–${hm(t.hi)} 輪到`:r.started?'看診人數還不夠多，稍後會推估時間':`${open?open+' ':''}開診後推估時間`;
   const mine={none:r.pace&&r.started?`<div class="ans"><b class="num">約 ${hm(new Date(+now()+Math.max(1,count(r,'wait'))*r.pace*6e4))} 看完現場的人</b><span>輸入您的號碼，推估幾點輪到</span></div>`:`<div class="ans"><b class="num">${r.off?'這一診還沒有開診':r.started?'看診中':open?open+' 開診':'還沒開始看診'}</b><span>輸入您的號碼，看前面有幾位</span></div>`,closed:'<div class="ans"><b>這一診看完了</b><span>下次門診請看醫師門診</span></div>',bad:'<div class="ans"><b>名單上沒有這一號</b><span>請確認診間和號碼</span></div>',now:'<div class="ans hot"><b>輪到您了</b><span>請進診間</span></div>',done:'<div class="ans"><b>這一號看完了</b></div>',missed:'<div class="ans hot"><b>已經過號</b><span>請到診間報到</span></div>',
