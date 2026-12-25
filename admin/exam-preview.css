@@ -2,7 +2,7 @@
    exam editor's note preview (admin/exam-editor.js). */
 :root{--ink:#262523;--ink-2:#4d4a45;--line:#e8e4dc;--border:#e0dbd1;--muted:#6b675f;--teal-deep:#46607a;--ac:#46607a;--ac-fill:#46607a;--on-ac:#fff;--ac-soft:#f5f2ec}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;padding:16px 20px 32px;background:#fff;color:var(--ink);font-family:Inter,'Noto Sans TC','PingFang TC','Microsoft JhengHei',-apple-system,system-ui,sans-serif;font-size:15px;line-height:1.7}
+body{margin:0;padding:16px 20px 32px;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif;font-size:15px;line-height:1.7}
 .ex-main{max-width:60rem;overflow-wrap:anywhere}
 .ex-main table{display:block;overflow-x:auto}
 mark[data-q]{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inherit;padding:0 1px}

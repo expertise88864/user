@@ -61,5 +61,16 @@ class HeadingFontTests(unittest.TestCase):
             self.assertNotRegex(source, r"Noto Serif", file.name)
 
 
+    def test_pages_download_no_font_for_their_text(self):
+        """The author chose the reader's own fonts for text on 2026-12-25 (D-39)."""
+        for file in [*ROOT.glob("*.html"), *ROOT.glob("blog/*.html"), *ROOT.glob("exam/*.html")]:
+            if file.name == "admin.html":
+                continue
+            source = file.read_text(encoding="utf-8")
+            for family in re.findall(r"fonts\.googleapis\.com/css2\?family=([^:&\"]+)", source):
+                self.assertRegex(family, r"^Noto\+Serif\+(TC|SC|KR|JP)$", file.name)
+            self.assertNotRegex(source, r"font-family[=:]\s*[\"']*Inter\b", file.name)
+
+
 if __name__ == "__main__":
     unittest.main()

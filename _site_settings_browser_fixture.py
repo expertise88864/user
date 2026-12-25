@@ -13,7 +13,7 @@ def main():
     _, catalog = load_settings()
     names = [row['slug'] for row in catalog['articles']]
     order = names[-2:] + names[:-2]
-    font = {'bodyFont':"Georgia,'Noto Serif TC',serif",'headFont':"'Inter','Noto Sans TC',sans-serif",'bodySize':'18px'}
+    font = {'bodyFont':"Georgia,'Noto Serif TC',serif",'headFont':"-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif",'bodySize':'18px'}
     articles = public_catalog(load_catalog(), ROOT)
     overrides = load_overrides(load_catalog())
     pages = {}

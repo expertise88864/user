@@ -28,7 +28,7 @@ module.exports=async function checkPublicSettings(browser){
     assert.equal((await page.goto('https://public-settings.test'+address,{waitUntil:'load'})).status(),200);
     const fonts=await page.evaluate(()=>({body:getComputedStyle(document.body).fontFamily,head:getComputedStyle(document.querySelector('h1')).fontFamily}));
     const firstFamily=value=>value.split(',')[0].replace(/["']/g,'').trim();
-    assert.equal(firstFamily(fonts.body),'Georgia');assert.equal(firstFamily(fonts.head),'Inter');
+    assert.equal(firstFamily(fonts.body),'Georgia');assert.equal(firstFamily(fonts.head),'-apple-system');
     if(address==='/blog/acne-overview'){
      assert.equal(await page.locator('article p').first().evaluate(el=>getComputedStyle(el).fontSize),'18px');
     }else{

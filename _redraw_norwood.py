@@ -83,7 +83,7 @@ def head_svg(stage, x, y):
     # Forehead arrow indicator above head
     parts.append(
         f'<text x="{cx}" y="{y + 12}" text-anchor="middle" '
-        f'font-family="Inter,sans-serif" font-size="10" fill="#94a3b8">前額 ↑</text>'
+        f'font-family="var(--sans)" font-size="10" fill="#94a3b8">前額 ↑</text>'
     )
 
     # Stage badge (rounded rect with Roman numeral)
@@ -93,7 +93,7 @@ def head_svg(stage, x, y):
     )
     parts.append(
         f'<text x="{cx}" y="{y+130}" text-anchor="middle" '
-        f'font-family="Inter,sans-serif" font-size="12" font-weight="800" fill="#fff">{label}</text>'
+        f'font-family="var(--sans)" font-size="12" font-weight="800" fill="#fff">{label}</text>'
     )
 
     # Description label
@@ -125,11 +125,11 @@ def build_svg():
         f'font-family="Noto Serif TC,Georgia,serif" font-size="18" font-weight="700" '
         f'fill="#0c5159">男性雄性禿 Hamilton-Norwood 7 階分級</text>'
         f'<text x="{width/2}" y="40" text-anchor="middle" '
-        f'font-family="Inter,sans-serif" font-size="12" fill="#5e574e">'
+        f'font-family="var(--sans)" font-size="12" fill="#5e574e">'
         f'頭頂俯視 — 深色為頭髮、橘色虛線圓為頂部禿斑</text>'
         + row1 + row2 +
         f'<text x="{width/2}" y="{height-8}" text-anchor="middle" '
-        f'font-family="Inter,sans-serif" font-size="11" fill="#8b8378" '
+        f'font-family="var(--sans)" font-size="11" fill="#8b8378" '
         f'font-style="italic">Source: Hamilton 1951 / Norwood 1975 — male AGA staging</text>'
         f'</svg>'
         f'<figcaption>圖：男性雄性禿 Hamilton-Norwood 7 階分級。'

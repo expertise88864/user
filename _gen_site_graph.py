@@ -188,7 +188,7 @@ def render_svg(articles: list[dict], edges: list[tuple[str, str]],
         if deg >= 8:
             parts.append(
                 f'<text x="{x:.1f}" y="{y - r - 4:.1f}" text-anchor="middle" '
-                f'font-family="Inter,system-ui,sans-serif" font-size="9.5" '
+                f'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,PingFang TC,Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="9.5" '
                 f'fill="#46607a" font-weight="600">'
                 f'{label[:24]}</text>'
             )
@@ -198,7 +198,7 @@ def render_svg(articles: list[dict], edges: list[tuple[str, str]],
     legend_x = width - 200
     legend_y = 60
     parts.append(f'<g transform="translate({legend_x},{legend_y})" '
-                 f'font-family="Inter,system-ui,sans-serif" font-size="11" '
+                 f'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,PingFang TC,Microsoft JhengHei,Noto Sans TC,sans-serif" font-size="11" '
                  f'fill="#262523">')
     parts.append('<text x="0" y="0" font-weight="700">Category</text>')
     legend_items = [

@@ -31,7 +31,7 @@ MAX_CHARS = 700
 BRAND = "ChenDermatologist"  # the site name in the header
 LINK_RE = re.compile(
     r'<link\b[^>]*\bdata-dn-serif=""[^>]*>')
-ANCHOR_RE = re.compile(r'<noscript><link\b[^>]*data-dn-fonts-fallback=""[^>]*></noscript>')
+ANCHOR_RE = re.compile(r'<script\b[^>]*src="/assets/inline/font-loader\.js(?:\?v=\d+)?"[^>]*></script>')
 
 
 class Headings(HTMLParser):

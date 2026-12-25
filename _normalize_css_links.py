@@ -31,12 +31,23 @@ def normalize_text_color_utilities(src: str) -> str:
     return src
 
 
+FONT_LOADER_RE = re.compile(
+    r'<script\b[^>]*src="/assets/inline/font-loader\.js(?:\?v=\d+)?"[^>]*></script>')
+
+
 def normalize_font_loading(src: str) -> str:
-    """Web fonts enhance the system-font page without blocking its first paint."""
+    """Text uses the reader's own fonts; web fonts never block the first paint.
+
+    The loader script also marks where _inject_heading_font.py puts the page's heading
+    font. A page that has neither a Google Fonts link nor the loader stays without both.
+    """
     src = re.sub(r'<noscript><link\b[^>]*data-dn-fonts-fallback[^>]*></noscript>', '', src)
-    src = re.sub(r'<script\b[^>]*src="/assets/inline/font-loader\.js(?:\?v=\d+)?"[^>]*></script>', '', src)
+    loader = f'<script defer src="/assets/inline/font-loader.js?v={ASSET_VERSION}"></script>'
+    found = FONT_LOADER_RE.search(src)
+    loader_added = found is not None
+    if found:
+        src = src[:found.start()] + loader + FONT_LOADER_RE.sub('', src[found.end():])
     edits = []
-    loader_added = False
     for offset, tag in iter_tags(mask_inert_regions(blank_script_style(src))):
         attrs = attributes(tag)
         if tag_name(tag) != 'link' or attrs.get('rel') != 'stylesheet':
@@ -48,13 +59,14 @@ def normalize_font_loading(src: str) -> str:
         if 'data-dn-serif' in attrs:
             continue
         # CJK unicode-range webfont shards caused dozens of downloads and
-        # repeated whole-page layout. Keep the existing system CJK fallbacks;
-        # retain the small Latin family for the site's labels and numerals.
+        # repeated whole-page layout. Inter arrived too late for a first visit and
+        # changed the text from the second page on (D-39). Both are system fonts now.
         parts = urlsplit(url)
         query = [(key, value) for key, value in parse_qsl(parts.query)
-                 if not (key == 'family' and value.split(':')[0] in ('Noto Sans TC', 'Noto Serif TC'))]
+                 if not (key == 'family' and value.split(':')[0] in ('Inter', 'Noto Sans TC', 'Noto Serif TC'))]
         if not any(key == 'family' for key, _ in query):
-            edits.append((offset, offset + len(tag), ''))
+            edits.append((offset, offset + len(tag), '' if loader_added else loader))
+            loader_added = True
             continue
         url = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
         attrs['href'] = url
@@ -68,8 +80,7 @@ def normalize_font_loading(src: str) -> str:
         # Keep the loader beside its stylesheet. Other generators append
         # head entries, so placing it at </head> makes rebuild order drift.
         if not loader_added:
-            rendered = (f'<script defer src="/assets/inline/font-loader.js?v={ASSET_VERSION}"></script>'
-                        + rendered)
+            rendered = loader + rendered
             loader_added = True
         edits.append((offset, offset + len(tag), rendered))
     for start, end, replacement in reversed(edits):

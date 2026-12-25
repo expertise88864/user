@@ -190,7 +190,7 @@ class FragmentTests(unittest.TestCase):
         self.assertEqual(result['snippet'], 'This visible paragraph must still be available to the search index.')
 
     def test_font_loading_is_nonblocking_and_idempotent(self):
-        source = '<head><link href="https://fonts.googleapis.com/css2?family=Inter&amp;display=optional" rel="stylesheet"></head><body>Text</body>'
+        source = '<head><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&amp;display=optional" rel="stylesheet"></head><body>Text</body>'
         result = normalize_font_loading(source)
         self.assertEqual(normalize_font_loading(result), result)
         self.assertIn('media="print"', result)
@@ -199,11 +199,11 @@ class FragmentTests(unittest.TestCase):
         self.assertNotIn('onload=', result)
         self.assertTrue(result.endswith('<body>Text</body>'))
 
-    def test_optional_webfonts_do_not_download_cjk_shards(self):
+    def test_text_uses_the_fonts_already_on_the_device(self):
         source = '<head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Noto+Sans+TC:wght@400;500&amp;family=Noto+Serif+TC:wght@600;700&amp;display=optional"></head>'
         result = normalize_font_loading(source)
-        self.assertIn('family=Inter', result)
-        self.assertNotIn('Noto', result)
+        self.assertNotIn('fonts.googleapis.com', result)
+        self.assertEqual(result.count('font-loader.js?'), 1)
         self.assertEqual(normalize_font_loading(result), result)
 
     def test_font_loader_stays_stable_when_other_generators_append_head_entries(self):
@@ -212,9 +212,12 @@ class FragmentTests(unittest.TestCase):
         appended = result.replace('</head>', '<script defer src="/assets/web-vitals.iife.js"></script><style id="dn-nav-critical">nav{display:flex}</style></head>')
         self.assertEqual(normalize_font_loading(appended), appended)
 
-    def test_cjk_only_stylesheet_does_not_leave_an_unused_font_loader(self):
+    def test_a_removed_stylesheet_leaves_only_the_place_for_the_heading_font(self):
         source = '<head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC"></head>'
-        self.assertEqual(normalize_font_loading(source), '<head></head>')
+        result = normalize_font_loading(source)
+        self.assertRegex(result, r'^<head><script defer src="/assets/inline/font-loader\.js\?v=\d+"></script></head>$')
+        self.assertEqual(normalize_font_loading(result), result)
+        self.assertEqual(normalize_font_loading('<head></head>'), '<head></head>')
 
     def test_language_links_with_markup_in_attributes(self):
         parser = en_links.PageLinks()

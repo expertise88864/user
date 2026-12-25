@@ -164,9 +164,9 @@ article h2[id]{scroll-margin-top:84px}
 /* Keep long scale guides responsive while retaining search and anchor access. */
 /* Match the reader's default M size before the optional controls load.
    16px / 1.85 since the 2026-12 redesign (author approval 2026-12-22; before that 15px /
-   1.8), darker body ink, Inter for Latin text (as on the board-exam pages). Keep in step
+   1.8), darker body ink, the device's own fonts (--sans in tw-mini.css). Keep in step
    with sizeMap.M and lineHeightMap.M in blog/blog-article-reading.js. */
-.prose,.prose-zh,.prose-en,#proseZh,#proseEn,article.prose{font-size:16px!important;line-height:1.85!important;font-family:Inter,'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif}
+.prose,.prose-zh,.prose-en,#proseZh,#proseEn,article.prose{font-size:16px!important;line-height:1.85!important;font-family:var(--sans)}
 .prose p,.prose-zh p,.prose-en p,#proseZh p,#proseEn p,article.prose p,article.prose li,.prose-zh li,.prose-en li,#proseZh li,#proseEn li{font-size:16px!important;line-height:1.85!important}
 :root:not([data-theme="dark"]) :is(.prose,.prose-zh,.prose-en,#proseZh,#proseEn,article.prose){color:#3d3830}
 #proseZh h2,#proseEn h2,article.prose h2{font-size:22px;line-height:1.4;margin:52px 0 14px;padding:0;border:0}
@@ -257,7 +257,7 @@ main{overflow-wrap:break-word}
 /* Journal monthly report: one card per appraised study (2026-11). */
 .jr-entry{background:var(--surface,#fff);border:1px solid var(--border);border-radius:16px;padding:20px 22px 16px;margin:26px 0;box-shadow:0 10px 24px -18px rgba(70,96,122,.35)}
 .jr-head{display:flex;gap:12px;align-items:flex-start}
-.jr-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--teal-deep);color:#fff;font:700 16px/1 Inter,sans-serif;margin-top:3px}
+.jr-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--teal-deep);color:#fff;font:700 16px/1 var(--sans);margin-top:3px}
 .prose-zh .jr-head h3,.prose-en .jr-head h3{margin:0;font-family:inherit;font-size:22px;line-height:1.45;color:var(--ink)}
 .prose-zh .jr-src,.prose-en .jr-src{margin:10px 0 0 46px;font-size:14px;line-height:1.65;color:var(--muted);font-style:italic}
 .jr-src a{font-style:normal;font-weight:600;word-break:break-all}
@@ -308,8 +308,8 @@ main{overflow-wrap:break-word}
 .dn-faq-item+.dn-faq-item{border-top:1px solid var(--line)}
 .dn-faq-item>summary{display:block;list-style:none;cursor:pointer;position:relative;padding:15px 48px 15px 54px}
 .dn-faq-item>summary::-webkit-details-marker{display:none}
-.dn-faq-item>summary::before{content:'Q';position:absolute;left:16px;top:15px;width:26px;height:26px;border-radius:8px;background:var(--dn-faq-badge,#eef1f4);color:var(--teal-deep);font:700 12px/26px Inter,sans-serif;text-align:center}
-.dn-faq-item>summary::after{content:'+';position:absolute;right:18px;top:12px;font:400 22px/1.3 Inter,sans-serif;color:var(--teal-deep);transition:transform .2s}
+.dn-faq-item>summary::before{content:'Q';position:absolute;left:16px;top:15px;width:26px;height:26px;border-radius:8px;background:var(--dn-faq-badge,#eef1f4);color:var(--teal-deep);font:700 12px/26px var(--sans);text-align:center}
+.dn-faq-item>summary::after{content:'+';position:absolute;right:18px;top:12px;font:400 22px/1.3 var(--sans);color:var(--teal-deep);transition:transform .2s}
 .dn-faq-item[open]>summary::after{transform:rotate(45deg)}
 .dn-faq-item>summary:focus-visible{outline:2px solid #46607a;outline-offset:-2px;border-radius:10px}
 :is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) .dn-faq-item>summary h3{margin:0;padding:0;border:0;font-size:16px;line-height:1.6;font-weight:600;color:var(--ink)}

@@ -74,9 +74,8 @@ FONT_SWAPS = (
 )
 HANS_FONT_STYLE = (
     '<style id="dn-hans-fonts">'
-    "body{font-family:Inter,'PingFang SC','Microsoft YaHei','Noto Sans SC',-apple-system,system-ui,sans-serif}"
+    ":root{--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif}"
     ".font-display{font-family:'Noto Serif SC','Microsoft YaHei','PingFang SC',Georgia,'Times New Roman',serif}"
-    ".font-sans{font-family:Inter,'Microsoft YaHei','PingFang SC','Noto Sans SC',-apple-system,system-ui,sans-serif}"
     '</style>'
 )
 NOTICE = (

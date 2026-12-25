@@ -21,16 +21,18 @@
 /* Design tokens (redesign 2026-12): one accent, --ac for text and lines, --ac-fill with
    --on-ac for filled controls, --ac-soft for quiet panels. Type scale: 12 14 16 18 22 28 34
    44 72px; the .text-[…] utilities keep their old names and map to the nearest step. */
+/* Text: the fonts already on the reader's device, so nothing is downloaded and the text never changes. */
+:root{--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif}
 :root{--ac:#46607a;--ac-fill:#46607a;--on-ac:#fff;--ac-soft:#f5f2ec}
 :root[data-theme="dark"]{--ac:#a9bccd;--ac-fill:#a9bccd;--on-ac:#1a1816;--ac-soft:#2b2925}
 :root{--mint-50:#f6f7f8;--mint-100:#eef1f4;--mint-200:#dfe5ea;--mint-300:#b9c7d3;--teal-50:#eef1f4;--teal-100:#e1e8ee;--teal-200:#b9cbdb;--teal-300:#a9bccd;--teal-400:#7c93a8;--teal-500:#7c93a8;--teal-600:#46607a;--teal-700:#46607a;--teal-800:#2f4358;--ink-950:#262523;--ink-900:#262523;--ink-800:#33312e;--ink-700:#4d4a45;--ink-500:#6b675f;--ink-400:#6b675f;--ink-300:#dcd7cc;}
 /* ─── Tailwind Preflight (essential resets) ─── */
 *,*::before,*::after{box-sizing:border-box;border:0 solid #e8e4dc}
 html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4}
-body{margin:0;line-height:inherit;font-family:Inter,'Noto Sans TC','PingFang TC','Microsoft JhengHei',-apple-system,system-ui,sans-serif}
+body{margin:0;line-height:inherit;font-family:var(--sans)}
 /* Tailwind custom font-family classes (from index.html tailwind.config) */
 .font-display{font-family:inherit}
-.font-sans{font-family:Inter,'Microsoft JhengHei','PingFang TC','Noto Sans TC',-apple-system,system-ui,sans-serif}
+.font-sans{font-family:var(--sans)}
 .font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
 /* Inherit color + decoration on links so layout-level styles win */
 a{color:inherit;text-decoration:inherit}

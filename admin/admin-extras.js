@@ -62,7 +62,7 @@
   function injectStyles() {
     if (document.getElementById('admin-extras-css')) return;
     const css = `
-.ax-panel{position:fixed;right:14px;top:auto;bottom:14px;width:316px;max-height:60vh;overflow-y:auto;background:#fff;border:1px solid #dcd5c8;border-radius:14px;box-shadow:0 14px 36px -16px rgba(12,81,89,.32);z-index:60;font-family:'Inter','Noto Sans TC',sans-serif;font-size:13px;color:#2a2620}
+.ax-panel{position:fixed;right:14px;top:auto;bottom:14px;width:316px;max-height:60vh;overflow-y:auto;background:#fff;border:1px solid #dcd5c8;border-radius:14px;box-shadow:0 14px 36px -16px rgba(12,81,89,.32);z-index:60;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif;font-size:13px;color:#2a2620}
 .ax-panel.collapsed{height:42px;overflow:hidden}
 .ax-panel header{padding:10px 14px;border-bottom:1px solid #ebe4d8;display:flex;align-items:center;justify-content:space-between;cursor:pointer;background:#f5fbfa}
 .ax-panel header h3{margin:0;font-size:13px;font-weight:700;color:#0c5159}
@@ -175,7 +175,7 @@
       <label for="axBodyFont">內文字型</label>
       <select id="axBodyFont">
         <option value="">— 網站預設 —</option>
-        <option value="'Inter','Noto Sans TC',sans-serif">Inter + Noto Sans TC（預設）</option>
+        <option value="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">裝置內建字型（預設）</option>
         <option value="'Source Han Sans TC','Noto Sans TC',sans-serif">思源黑體</option>
         <option value="'PingFang TC','Microsoft JhengHei',sans-serif">PingFang / 微軟正黑</option>
         <option value="Georgia,'Noto Serif TC',serif">Georgia + Noto Serif TC</option>
@@ -187,7 +187,7 @@
         <option value="">— 網站預設 —</option>
         <option value="'Noto Serif TC',Georgia,serif">Noto Serif TC（預設）</option>
         <option value="'Source Han Serif TC','Noto Serif TC',serif">思源宋體</option>
-        <option value="'Inter','Noto Sans TC',sans-serif">Inter（無襯線）</option>
+        <option value="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif">裝置內建字型（無襯線）</option>
       </select>
     </div>
     <div class="ax-font-row">

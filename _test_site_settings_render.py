@@ -9,7 +9,7 @@ from _site_settings_render import BEGIN, END, render_theme, theme_css
 from _sync_hub_catalog import CardList, render_card, sync_source
 
 EMPTY = {'bodyFont':'','headFont':'','bodySize':''}
-FONT = {'bodyFont':"Georgia,'Noto Serif TC',serif",'headFont':"'Inter','Noto Sans TC',sans-serif",'bodySize':'18px'}
+FONT = {'bodyFont':"Georgia,'Noto Serif TC',serif",'headFont':"-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif",'bodySize':'18px'}
 
 
 class SettingsRenderTests(unittest.TestCase):
