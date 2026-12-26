@@ -200,6 +200,13 @@ module.exports = async function checkHospitalServices(browser) {
     while (await box.count()) { slow.splice(0).forEach(done => done(LIGHT(MORNING))); await page.clock.runFor(10e3); await page.waitForTimeout(50); }
     assert.match(await page.locator('#t2').innerText(), /王小明/);
   }, MORNING);
+  // 瀏覽器在紐約：開診 0900、現在台灣 10:01，照樣推估幾點輪到。
+  const QUEUE = Date.UTC(2026, 11, 28, 2, 1);
+  await visit('#light', { rooms: [{ room: '101', no: '7' }] }, () => ({ ...LIGHT(QUEUE), light: 5, from: '0900', rows: [...'ddddwww'].map((s, i) => [i + 1, s]) }), async page => {
+    await page.locator('.lampc .ans', { hasText: '前面約 2 位' }).waitFor();
+    assert.match(await page.locator('.lampc .ans').first().innerText(), /最早 10:05，\s*多半在 10:50 前輪到/);
+    assert.match(await page.locator('.lampc dl').first().innerText(), /一位約\s*10\s*分/);
+  }, QUEUE);
   // 國定假日（12/25 週五）照平日的班次；地圖上的字不可以超出框。
   const HOLIDAY = Date.UTC(2026, 11, 25, 2, 2), LATE = Date.UTC(2026, 11, 28, 15, 30);
   for (const [time, words] of [[HOLIDAY, '\\d 分'], [SUNDAY, '今天沒車'], [LATE, '今天開完了']]) {

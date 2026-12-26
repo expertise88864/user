@@ -92,7 +92,7 @@ function before(v,me){const c=v.light,W=v.rows.filter(([n,s])=>s==='w'&&n!==me).
 function keepLight(v){if(v.error){LIGHTS.set(v.room,{room:v.room,error:v.error,at:Date.now()});return}
  const st={};for(const[n,x]of v.rows)st[n]={d:'done',w:'wait'}[x]||'away';const done=v.rows.filter(x=>x[1]==='d').length,started=v.light>0||done>=3;if(v.light&&!v.closed&&st[v.light])st[v.light]='cur';
  const start=v.from?at4(v.from):null,k=KNOWN.find(x=>x.name===v.name);
- LIGHTS.set(v.room,{room:v.room,doc:{name:v.name,dep:k?k.dep.split('、')[0]:''},total:v.rows.length,cur:v.light,st,closed:v.closed,off:v.off,started,start,part:v.part,done,rows:v.rows,pace:paceNow(v,start),at:v.at})}
+ LIGHTS.set(v.room,{room:v.room,doc:{name:v.name,dep:k?k.dep.split('、')[0]:''},total:v.rows.length,cur:v.light,st,closed:v.closed,off:v.off,started,start,part:v.part,done,rows:v.rows,pace:paceNow({...v,at:+tw(v.at)},start),at:v.at})}
 const lightOf=no=>LIGHTS.get(plain(no)),shown=no=>{const x=lightOf(no);return x&&!x.error?x:null};
 /* 伺服器一次只排八個查詢：最多同時問六間，問完再問下一間 */
 const queue=[];let busy=0;const send=()=>{while(busy<6&&queue.length){busy++;queue.shift()().finally(()=>{busy--;send()})}},turnTo=f=>new Promise((ok,no)=>{queue.push(()=>f().then(ok,no));send()});
