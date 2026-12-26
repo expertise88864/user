@@ -92,7 +92,10 @@ class PreparationTests(unittest.TestCase):
         self.assertNotEqual(probe.returncode,0)
         with rebuild.workspace(self.root) as temporary:
             imported = temporary/'imported'
-            subprocess.run(['git','clone','--single-branch','--branch','main','--no-local',
+            # A fetch starts Git's background tidying in this clone while the next fetch writes into it:
+            # the likely cause of "unable to create temporary file" on the hosted runner (CI run
+            # 51969984157; not reproduced on Windows). The throwaway clone does without tidying.
+            subprocess.run(['git','clone','-c','maintenance.auto=false','--single-branch','--branch','main','--no-local',
                             '--no-checkout','--',str(self.root),str(imported)],
                            check=True,capture_output=True)
             unrelated=self.fixture.run_git('rev-parse',self.fixture.head+':api/unrelated.js')
@@ -107,7 +110,7 @@ class PreparationTests(unittest.TestCase):
                                               capture_output=True).returncode,0)
             # Fetch the exact author request separately, as required by the
             # report. The draft code is present only as objects, never executed.
-            # Failed once on the main CI (run 49758546127) with the reason hidden: show it.
+            # Show the reason if this ever fails again.
             fetched = subprocess.run(['git','fetch','--no-write-fetch-head','--',str(self.root),self.fixture.head],
                                      cwd=imported,capture_output=True)
             self.assertEqual(fetched.returncode,0,fetched.stderr.decode('utf8','replace'))

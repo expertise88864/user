@@ -69,7 +69,10 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(json.loads((self.final_output/'report.json').read_bytes()),result)
         with self.runtime.rebuild.workspace(self.root) as temporary:
             imported = temporary/'imported'
-            subprocess.run(['git','clone','--no-local','--single-branch','--branch','main','--no-checkout',
+            # A fetch starts Git's background tidying in this clone while the next fetch writes into it:
+            # the likely cause of "unable to create temporary file" on the hosted runner (CI run
+            # 51969984157; not reproduced on Windows). The throwaway clone does without tidying.
+            subprocess.run(['git','clone','-c','maintenance.auto=false','--no-local','--single-branch','--branch','main','--no-checkout',
                             '--',str(self.root),str(imported)],check=True,capture_output=True)
             subprocess.run(['git','fetch','--no-write-fetch-head','--',str(self.final_output/'objects.bundle'),
                             preparation.RELEASE_REF],cwd=imported,check=True,capture_output=True)
