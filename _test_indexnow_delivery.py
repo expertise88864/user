@@ -287,6 +287,17 @@ class IndexNowWorkflowTests(unittest.TestCase):
             with self.subTest(changes=changes):
                 self.assertFalse(self.allowed(**changes))
 
+    def test_submission_starts_when_the_required_quality_workflow_completes(self):
+        workflows = Path(__file__).resolve().parent / '.github/workflows'
+        trigger = (workflows / 'indexnow.yml').read_text(encoding='utf8').split('  workflow_run:\n', 1)[1]
+        trigger = trigger.split('  workflow_dispatch:\n', 1)[0]
+        self.assertIn('    workflows: ["Quality gate"]\n', trigger)
+        self.assertIn('    types: [completed]\n', trigger)
+        self.assertIn('    branches: [main]\n', trigger)
+        # A renamed quality workflow would silently stop every submission.
+        self.assertTrue((workflows / 'quality.yml').read_text(encoding='utf8').startswith('name: Quality gate\n'))
+        self.assertIn('.github/workflows/quality.yml', [entry['path'] for entry in delivery.policy()['workflows']])
+
     def test_manual_submission_remains_limited_to_main(self):
         self.assertTrue(self.allowed(event='workflow_dispatch'))
         self.assertFalse(self.allowed(event='workflow_dispatch', ref='refs/heads/codex/fixture'))

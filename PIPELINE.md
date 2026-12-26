@@ -179,8 +179,9 @@ zh 文章 HTML 同時是「源頭」也是「被管線就地改寫的對象」:�
   此處記錄工程上線，不宣稱已實際完成作者申請到文章發布的完整操作。
   生成器若改動核可源碼，摘要門檻會拒絕，不能手改摘要或刪除證據以規避；須完成生成內容
   與核可源碼的正式驗證流程。不能把此模式當成直接發布许可或已核可新生成英文內容。
-- **IndexNow**（indexnow.yml + `_submit_indexnow.py`）：Delivery verification 的 main
-  push 成功後，checkout 該完整 SHA，再確認目前 main、六項正式 CI／jobs／steps、
+- **IndexNow**（indexnow.yml + `_submit_indexnow.py`）：Quality gate（最慢的正式檢查，main
+  約 23～43 分鐘）在 main push 成功完成後才啟動；較早啟動會在它完成前用完等待時間而不送出。
+  啟動後 checkout 該完整 SHA，再確認目前 main、六項正式 CI／jobs／steps、
   可信 Vercel Production 及 hosted Production smoke。普通 Quality 綠燈不代表已部署。
   每次 POST／retry 都重新驗證；缺證據、過期版本或取消的部署不能通知搜尋引擎。
   只接受公開 sitemap 的 HTTPS 網址，不送搜尋參數、fragment、私人路徑或外站網址。

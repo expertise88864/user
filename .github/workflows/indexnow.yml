@@ -5,7 +5,9 @@ name: IndexNow submit
 
 on:
   workflow_run:
-    workflows: ["Delivery verification"]
+    # The slowest formal check (23-43 min on main). Starting after an earlier one
+    # used up the evidence wait before this finished, so nothing was submitted.
+    workflows: ["Quality gate"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
