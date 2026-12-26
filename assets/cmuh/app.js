@@ -85,16 +85,14 @@ const BOOKING='https://www.cmuh.cmu.edu.tw/OnlineAppointment/AppointmentByDivisi
 /* 診間燈號。號碼的狀態：done 看完、cur 正在看、wait 已報到、away 還沒報到 */
 const LIGHTS=new Map,looking=new Set,FRESH=25e3;
 const at4=t=>{const d=day0(now());d.setHours(+t.slice(0,2),+t.slice(2));return d};
-/* 一位看多久：先用這台裝置看到的進度，不夠再用開診到現在的平均；開診不到 15 分鐘不估 */
-function paceOf(v,done,start){const day=now().toDateString(),k=v.room+v.part,all=store.get('pace',{}),old=all.day===day?all:{day},l=(old[k]||[]).filter(x=>v.at-x[0]<45*6e4&&x[1]<=done);
- if(!l.length||l.at(-1)[1]!==done)l.push([v.at,done]);old[k]=l.slice(-40);store.set('pace',old);
- const a=l[0],span=(v.at-a[0])/6e4,n=done-a[1];let p=span>=10&&n>=2?span/n:null;
- if(p===null&&start&&done>=3){const m=(now()-start)/6e4;if(m>=15)p=m/done}
- return p===null?null:Math.min(15,Math.max(1,p))}
+/* 一位看多久：開診到現在的時間，除以燈號以前看完的人（燈號後面先看完的多半只是領藥、看報告），再加上六位、每位七分鐘的一般情形。開診不到 15 分鐘不估。
+   前面幾位：正在看的、比我前面已報到的、過號的（大約每兩號插進一位），再加還沒報到的（自己也還沒報到時算一半，已經報到算一成）。2026-12-25、26 兩天 11 個診次實測，比舊算法準。 */
+function paceNow(v,start){const m=start?(v.at-start)/6e4:0,seen=v.rows.filter(([n,s])=>s==='d'&&n<=v.light).length;return v.closed||!v.light||m<15?null:Math.min(15,Math.max(1,(42+m)/(6+seen)))}
+function before(v,me){const c=v.light,W=v.rows.filter(([n,s])=>s==='w'&&n!==me).map(x=>x[0]),late=W.filter(n=>n<c).length,busy=v.rows.some(([n,s])=>n===c&&s==='w'),room=busy||late?1:0,q=Math.max(0,late-(busy?0:1)),between=to=>W.filter(n=>n>c&&n<=to).length;return me>c?room+between(me-1)+Math.min(q,Math.floor((me-c)/2))+(v.rows.some(([n,s])=>n===me&&s==='w')?.1:.5)*v.rows.filter(([n,s])=>s==='a'&&n>c&&n<me).length:room+q/2+between(c+q+2)}
 function keepLight(v){if(v.error){LIGHTS.set(v.room,{room:v.room,error:v.error,at:Date.now()});return}
  const st={};for(const[n,x]of v.rows)st[n]={d:'done',w:'wait'}[x]||'away';const done=v.rows.filter(x=>x[1]==='d').length,started=v.light>0||done>=3;if(v.light&&!v.closed&&st[v.light])st[v.light]='cur';
  const start=v.from?at4(v.from):null,k=KNOWN.find(x=>x.name===v.name);
- LIGHTS.set(v.room,{room:v.room,doc:{name:v.name,dep:k?k.dep.split('、')[0]:''},total:v.rows.length,cur:v.light,st,closed:v.closed,off:v.off,started,start,part:v.part,done,pace:v.closed?null:paceOf(v,done,start),at:v.at})}
+ LIGHTS.set(v.room,{room:v.room,doc:{name:v.name,dep:k?k.dep.split('、')[0]:''},total:v.rows.length,cur:v.light,st,closed:v.closed,off:v.off,started,start,part:v.part,done,rows:v.rows,pace:paceNow(v,start),at:v.at})}
 const lightOf=no=>LIGHTS.get(plain(no)),shown=no=>{const x=lightOf(no);return x&&!x.error?x:null};
 /* 伺服器一次只排八個查詢：最多同時問六間，問完再問下一間 */
 const queue=[];let busy=0;const send=()=>{while(busy<6&&queue.length){busy++;queue.shift()().finally(()=>{busy--;send()})}},turnTo=f=>new Promise((ok,no)=>{queue.push(()=>f().then(ok,no));send()});
@@ -102,10 +100,10 @@ const queue=[];let busy=0;const send=()=>{while(busy<6&&queue.length){busy++;que
 function askLights(rooms){if(now().getHours()<7)return;for(const no of new Set(rooms.map(plain).filter(x=>/^[A-Z]?\d{1,4}$/.test(x)))){const x=LIGHTS.get(no);if(looking.has(no)||x&&Date.now()-(x.seen||0)<FRESH)continue;looking.add(no);
  turnTo(()=>fetch('/api/cmuh?room='+no,{signal:AbortSignal.timeout(3e4)})).then(r=>r.json()).catch(()=>({error:'busy'})).then(v=>{looking.delete(no);const old=LIGHTS.get(no);if(v.error==='busy'&&old&&!old.error)old.late=true;else keepLight({...v,room:no});LIGHTS.get(no).seen=Date.now();if(tick)tick()})}}
 const count=(r,s)=>Object.values(r.st).filter(x=>x===s).length;
-/* 我的號碼：前面幾位、大概幾點 */
+/* 我的號碼：前面幾位、最早和多半在幾點以前。最早的時間抓得早，因為提早叫到最容易錯過 */
 function turn(r,v){if(r.closed)return{k:'closed'};if(!v)return{k:'none'};if(!r.st[v])return{k:'bad'};if(r.st[v]==='cur')return{k:'now'};if(r.st[v]==='done')return{k:'done'};if(r.started&&v<r.cur&&r.st[v]==='away')return{k:'missed'};
- const E=Object.entries(r.st).filter(([k])=>+k!==v),ahead=E.filter(([k,s])=>s==='wait'&&+k<v).length,away=E.filter(([k,s])=>s==='away'&&+k<v&&+k>r.cur).length,t={k:'wait',ahead,away,here:r.st[v]==='wait'};
- if(r.pace)Object.assign(t,{lo:new Date(+now()+(ahead+1)*r.pace*.8*6e4),hi:new Date(+now()+(ahead+1+away*.5)*r.pace*1.2*6e4)});return t}
+ const n=r.started?before({light:r.cur,rows:r.rows},v):Object.entries(r.st).filter(([k,s])=>s==='wait'&&+k<v).length,t={k:'wait',ahead:Math.round(n),here:r.st[v]==='wait'},w=n*(r.pace||0)/5,at=+now()/3e5;
+ if(r.pace)Object.assign(t,{lo:new Date(Math.max(Math.ceil(at),Math.floor(at+.2*w))*3e5),hi:new Date(Math.ceil(at+1.8*w+2)*3e5)});return t}
 /* ---------- 共用 ---------- */
 const ic={home:'<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',doctor:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/>',light:'<path d="M12 7v5.5l3.5 2"/><circle cx="12" cy="12" r="8.5"/>',booking:'<path d="M7 3.5h7l4 4V20a.8.8 0 0 1-.8.8H7a.8.8 0 0 1-.8-.8V4.300a.8.8 0 0 1 .8-.8z"/><path d="M9 12.500l2 2 4-4.200"/>',shuttle:'<rect x="5" y="4" width="14" height="13" rx="2.500"/><path d="M5 11h14M8 17v2.500M16 17v2.500"/><circle cx="8.500" cy="14" r=".6"/><circle cx="15.500" cy="14" r=".6"/>',place:'<path d="M4 20h16M6 20V9h5v11M11 20V4h7v16M13.500 8h2M13.500 12h2M13.500 16h2M8 12.500h1M8 16h1"/>',dx:'<path d="M4 6h9M4 11h6M4 16h5"/><circle cx="15" cy="14" r="4"/><path d="m18 17 3 3"/>'};
 const icon=k=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
@@ -260,7 +258,7 @@ const ROOMS=8;
 V.light=(el,no)=>{let l=slots(),extra=0;l=[...l.slice(0,4),...l.slice(4).filter(s=>s.room)];no=plain(no);if(/^[A-Z]?\d{1,4}$/.test(no)&&!l.some(s=>s.room===no)){/* 空格先補；都滿了就多一格放最前面。已經有八間時，這一格只是暫時看看，不記下來 */const i=l.findIndex(s=>!s.room);extra=+(i<0&&l.length>=ROOMS);i>=0?l[i]={room:no,no:''}:l=[{room:no,no:''},...l];if(!extra)saveSlots(l)}
  const save=()=>saveSlots(l.slice(extra).map(x=>isRoom(x.room)?x:{...x,room:''}));
  el.innerHTML=`<header class="ph"><h1>門診動態</h1><p>輸入診間看現在幾號，再輸入自己的號碼，推估幾點輪到。</p><p class="mu num" id="up"></p></header><p class="mu" id="over" hidden>已經記了八個診間，第一格是暫時看看，下次打開不會留著。</p><div class="lamps" id="lamps"></div><button type="button" class="btn ghost" id="plus">再加一個診間</button>
- <p class="mu note">時間依這一診目前的看診速度推估，僅供參考。過號、加號和檢查後回診都會改變順序，請以現場叫號為準。號碼只記在這台裝置。</p>`;
+ <p class="mu note">時間依這一診目前的看診速度推估，僅供參考，請以現場叫號為準。過號的人和檢查後回診的人會插進來，請提早回到診間。號碼只記在這台裝置。</p>`;
  const isRoom=x=>/^[A-Z]?\d{1,4}$/.test(x);
  const card=i=>`<article class="lampc" data-i="${i}"><div class="in"><label>診間或醫師<input class="rm num" maxlength="6" autocomplete="off" placeholder="102 或姓名" value="${esc(l[i].room)}"></label><label>我的號碼<input class="me num" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="可不填" value="${esc(l[i].no)}"></label></div><div class="out" aria-live="polite"></div></article>`;
  let wait;const all=()=>{$('#lamps').innerHTML=l.map((_,i)=>card(i)).join('');$('#plus').hidden=l.length>=ROOMS;$('#over').hidden=!extra;
@@ -278,9 +276,9 @@ V.light=(el,no)=>{let l=slots(),extra=0;l=[...l.slice(0,4),...l.slice(4).filter(
    if(l.findIndex(y=>!y.room)!==i){o.innerHTML='';return}
    return mine.length?choose(c,o,{t:'您加入的醫師今天有門診',a:mine}):void(o.innerHTML=hint('輸入掛號單上的診間號碼。不知道診間，可以打醫師姓名。'))}
   o.dataset.k='';const t=turn(r,+s.no),p=roomPlace(r.room),done=r.total?r.done/r.total*100:0,old=o.dataset.r===r.room?$('.no b',o)?.textContent:null,open=r.start?hm(r.start):'';
-  const about=t.k==='wait'&&!t.ahead&&r.started?(t.here?'可能就快到您了，請留意叫號':'請先報到'):t.lo?`大約 ${hm(t.lo)}–${hm(t.hi)} 輪到`:r.started?'看診人數還不夠多，稍後會推估時間':`${open?open+' ':''}開診後推估時間`;
-  const mine={none:r.pace&&r.started?`<div class="ans"><b class="num">約 ${hm(new Date(+now()+Math.max(1,count(r,'wait'))*r.pace*6e4))} 看完現場的人</b><span>輸入您的號碼，推估幾點輪到</span></div>`:`<div class="ans"><b class="num">${r.off?'這一診還沒有開診':r.started?'看診中':open?open+' 開診':'還沒開始看診'}</b><span>輸入您的號碼，看前面有幾位</span></div>`,closed:'<div class="ans"><b>這一診看完了</b><span>下次門診請看醫師門診</span></div>',bad:'<div class="ans"><b>名單上沒有這一號</b><span>請確認診間和號碼</span></div>',now:'<div class="ans hot"><b>輪到您了</b><span>請進診間</span></div>',done:'<div class="ans"><b>這一號看完了</b></div>',missed:'<div class="ans hot"><b>已經過號</b><span>請到診間報到</span></div>',
-   wait:`<div class="ans"><b class="num">${t.ahead?`前面${r.started?'還':'已報到的'}有 ${t.ahead} 位`:r.started?'前面沒有人在等':'前面還沒有人報到'}</b><span class="num">${about}${t.here||about==='請先報到'?'':'。您還沒報到'}</span></div>`}[t.k];
+  const about=t.k==='wait'&&!t.ahead&&r.started?(t.here?'可能就快到您了，請留意叫號':'請先報到'):t.lo?`<i>最早 ${hm(t.lo)}，</i><i>多半在 ${hm(t.hi)} 前輪到</i>`:r.started?'開診 15 分鐘後推估時間':`${open?open+' ':''}開診後推估時間`;
+  const mine={none:r.pace&&r.started?`<div class="ans"><b class="num">約 ${hm(new Date(+now()+Math.max(1,r.rows.filter(x=>x[1]==='w').length)*r.pace*6e4))} 看完現場的人</b><span>輸入您的號碼，推估幾點輪到</span></div>`:`<div class="ans"><b class="num">${r.off?'這一診還沒有開診':r.started?'看診中':open?open+' 開診':'還沒開始看診'}</b><span>輸入您的號碼，看前面有幾位</span></div>`,closed:'<div class="ans"><b>這一診看完了</b><span>下次門診請看醫師門診</span></div>',bad:'<div class="ans"><b>名單上沒有這一號</b><span>請確認診間和號碼</span></div>',now:'<div class="ans hot"><b>輪到您了</b><span>請進診間</span></div>',done:'<div class="ans"><b>這一號看完了</b></div>',missed:'<div class="ans hot"><b>已經過號</b><span>請到診間報到</span></div>',
+   wait:`<div class="ans"><b class="num">${t.ahead?`前面${r.started?'約':'已報到的有'} ${t.ahead} 位`:r.started?'前面沒有人在等':'前面還沒有人報到'}</b><span class="num">${about}${t.here||about==='請先報到'?'':'。<i>您還沒報到</i>'}</span></div>`}[t.k];
   o.innerHTML=`<div class="cur"><p class="dr"><span>${esc(r.doc.dep||'總院')}　${r.part}</span><b>${esc(r.doc.name)}</b><span>醫師</span></p><p class="no"><small>${r.closed||!r.cur?'這一診':'現在看到'}</small><b class="num${r.closed||!r.cur?' w':''}">${r.closed?'關診':r.cur?`${r.cur}<i>號</i>`:r.started?`已看 ${r.done}<i>位</i>`:'未開始'}</b></p></div>
   <div class="bar" role="img" aria-label="已看完 ${Math.round(done)}%"><i style="width:${done.toFixed(1)}%"></i></div>
   ${mine}<dl><div><dt>掛號人數</dt><dd class="num">${r.total}<small>人</small></dd></div><div><dt>等待人數</dt><dd class="num">${r.closed?0:count(r,'wait')}<small>人</small></dd></div><div><dt>一位約</dt><dd class="num">${r.pace?`${Math.round(r.pace)}<small>分</small>`:'－'}</dd></div></dl>${p?`<p class="where"><b class="bd">${p.l||p.b.slice(0,2)}<small>${p.l?'棟':''}</small></b><span><b class="num">${p.f}</b><small>${p.b}</small></span></p>`:''}`;o.dataset.r=r.room;

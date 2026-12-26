@@ -82,6 +82,7 @@ def main(program: str) -> None:
     alias = [[name, codes.split()[0]] for table in (catalog.ALIASES, general.ALIASES)
              for codes, names in table.items() for name in names.split("、")
              if re.search("[一-鿿]", name) and re.match(r"[A-Z]\d\w", codes)]  # "@..." opens a chooser in the program; "C" is a chapter
+    alias.append(["蠶豆症", "D75.A"])  # the program keeps this one among its reviewed names, which are not exported
     base = {
         "alias": alias,
         "lines": [{"key": line.key, "name": line.name, "there": way(line.there), "back": way(line.back)}

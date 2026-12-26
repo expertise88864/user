@@ -235,3 +235,27 @@ test('the page and its script keep the limits of D-36', () => {
   const hosts = new Set([...js.matchAll(/https:\/\/([a-z0-9.-]+)/g)].map((m) => m[1]));
   for (const h of hosts) assert.match(h, /(^|\.)cmuh\.(org|cmu\.edu)\.tw$/, `unexpected link to ${h}`);
 });
+
+test('the time to a number counts the people in front once', () => {
+  const js = read('./assets/cmuh/app.js').split('\n');
+  const { paceNow, before } = vm.runInNewContext(`${['paceNow', 'before'].map((f) => js.find((x) => x.startsWith(`function ${f}(`))).join('\n')};({paceNow,before})`);
+  const min = 6e4;
+  const rows = (s) => [...s].map((x, i) => [i + 1, x]);
+  // 看完三位、4 號在看、5 和 6 號報到、7 號還沒來
+  const v = { light: 4, closed: false, at: 30 * min, rows: rows('dddwwwaw') };
+  assert.equal(paceNow(v, 1), Math.min(15, (42 + (30 * min - 1) / min) / 9));
+  assert.equal(before(v, 5), 1);                               // 只有正在看的那位
+  assert.equal(before(v, 8), 3.1);                             // 自己到了：還沒報到的只算一成
+  assert.equal(before({ ...v, rows: rows('dddwwwaa') }, 8), 3.5); // 自己也還沒到：算一半
+  // 燈號已經到 6，正在看的其實是過號的 2 號：只算一次
+  assert.equal(before({ light: 6, rows: rows('dwdddaww') }, 7), 1);
+  // 三位過號：一位在裡面，另外兩位每兩號插一位
+  assert.equal(before({ light: 6, rows: rows('wwwddaw') }, 7), 1);
+  assert.equal(before({ light: 6, rows: rows('wwwddawww') }, 9), 4);
+  // 燈號後面先看完的，不當成看得快
+  assert.equal(paceNow({ light: 2, closed: false, at: 60 * min, rows: rows('dwddddd') }, 0), null);
+  assert.equal(paceNow({ light: 2, closed: false, at: 60 * min + 1, rows: rows('dwddddd') }, 1), 102 / 7);
+  assert.equal(paceNow({ ...v, at: 14 * min }, 1), null);      // 剛開診不估
+  assert.equal(paceNow({ ...v, light: 0 }, 1), null);
+  assert.equal(paceNow({ ...v, closed: true }, 1), null);
+});
