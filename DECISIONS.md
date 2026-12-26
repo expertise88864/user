@@ -30,6 +30,11 @@ Codex review、遠端 CI 與正式交付流程照常適用。重開：使用者�
 標題上方「醫師審閱」照常顯示上線日期（`_review_dates.json` source "published"），與 D-20 相同；使用者 2026-11-18 針對本系列明示「照 JAAD 系列顯示」，不使用「待審」狀態。
 Codex review、遠端 CI 與正式交付流程照常適用。重開：使用者撤回此授權。
 
+**D-40 深色模式一開始就是深色;猴痘頁拿掉帶狀疱疹的皮節圖**(2026-12-26,使用者定案)
+- 深色或亮色由 `<head>` 的 `#dn-theme` 小程式在畫面出現前決定(`_normalize_css_links.py` 放進每個會執行 `DN.initBlog` 的讀者頁面),深色的顏色寫在 `assets/tw-mini.css` 結尾,不再由 `blog-shared.js` 等頁面閒下來才加。為何:用深色的讀者每次開頁都先閃一下亮色,慢的手機約 0.1–0.3 秒。`_test_dark_palette_browser.cjs` 會擋。
+- 猴痘頁(`mpox-care`)原本放的是帶狀疱疹的皮節圖,已拿掉;改放「病灶 5 階段」自繪圖(2026-12-26 經醫師核可,之後改圖內文字仍需醫師核可,D-01)。
+- 猴痘與表皮囊腫頁的「臨床照片 尚未收錄」空白框拿掉。沒有圖就不放,不放未完成的框。
+
 **D-39 開啟速度的把關、內文用裝置內建字型、六張新圖解、停用的 Clarity 不留在瀏覽器安全規則**(2026-12-25,使用者定案)
 - 開啟頁面時只排第一個畫面附近的內容,其餘分段處理(`DN.layoutInSteps`;區塊清單在 `blog/blog-shared.js` 的 `LAZY_BLOCKS` 與 `assets/dn-below-fold.css`,兩邊必須相同)。需要所有區塊都排好才能量的程式用 `DN.afterLayout`,跳到頁內位置前先 `DN.layoutNow`。
 - 每次上線前由 CI 把關:`_test_opening_work_browser.cjs` 限制開啟時在第一個畫面以下排了多少字(字數在每台電腦都一樣,不受機器快慢影響);`.lighthouserc.json` 另限制模擬手機的卡住時間(total-blocking-time)300 ms。超過時先找多排了什麼,不直接調高上限。

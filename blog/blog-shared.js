@@ -71,7 +71,7 @@
   DN.ensureLangBundle = function () {
     return DN._langLoad || (DN._langLoad = new Promise(function (ok, fail) {
       var s = document.createElement('script');
-      s.src = '/blog/blog-lang.min.js?v=202612252345';
+      s.src = '/blog/blog-lang.min.js?v=202612261200';
       s.onload = ok;
       // The zh-Hans recorder (hans-watch.js) is drained by this bundle's
       // converter: release it when the bundle fails.
@@ -240,7 +240,7 @@
     if (!DN._articleVisualBundleLoading) {
       DN._articleVisualBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-visuals.min.js?v=202612252345';
+        s.src = '/blog/blog-article-visuals.min.js?v=202612261200';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -749,7 +749,7 @@
   DN.loadSearch = function () {
     return DN._searchBundle || (DN._searchBundle = new Promise(function (done, fail) {
       var s = document.createElement('script');
-      s.src = '/blog/blog-search.min.js?v=202612252345';
+      s.src = '/blog/blog-search.min.js?v=202612261200';
       s.onload = done;
       s.onerror = function () { DN._searchBundle = 0; fail(); };
       document.head.appendChild(s);
@@ -758,41 +758,13 @@
 
   // -----------------------------------------------------------------------
   // Dark Mode — prefers-color-scheme auto + manual toggle (☀ ↔ 🌙)
-  // Persists choice to localStorage. Overrides --bg/--ink/--surface tokens.
+  // Persists choice to localStorage. The <head> script #dn-theme (_normalize_css_links.py)
+  // sets the theme before the first paint and assets/tw-mini.css holds its colours; this
+  // keeps an open page in step with the system setting.
   // -----------------------------------------------------------------------
   DN.initDarkMode = function () {
-    if (document.getElementById('dn-dark-style')) return;
-    var st = document.createElement('style');
-    st.id = 'dn-dark-style';
-    st.textContent =
-      ':root[data-theme="dark"] { --bg:#1a1816; --surface:#25231f; --ink:#e6e1d8; --ink-2:#c9c3b8; --muted:#a39c90; --teal:#a9bccd; --teal-deep:#a9bccd; --teal-bright:#7c93a8; --mint-soft:#38342e; --border:#38342e; --line:#2e2b26; }' +
-      ':root[data-theme="dark"] body{ background:var(--bg); color:var(--ink); }' +
-      ':root[data-theme="dark"] .card, :root[data-theme="dark"] .cv-card{ background:var(--surface); }' +
-      ':root[data-theme="dark"] header.sticky{ background:rgba(26,24,22,.92) !important; }' +
-      ':root[data-theme="dark"] .hover\\:bg-mint-100:hover{ background:#38342e !important; }' +
-      ':root[data-theme="dark"] .text-ink-700, :root[data-theme="dark"] .text-ink-900{ color:var(--ink) !important; }' +
-      ':root[data-theme="dark"] .text-ink-500{ color:var(--ink-2) !important; }' +
-      ':root[data-theme="dark"] .text-teal-700{ color:var(--teal-deep) !important; }' +
-      ':root[data-theme="dark"] .bg-mint-50, :root[data-theme="dark"] .bg-mint-100{ background:var(--surface) !important; }' +
-      ':root[data-theme="dark"] .bg-white{ background:var(--surface) !important; }' +
-      // Inline white-bg cards — match boundary so #fff7ed / #fff3c7 (warning shades) are NOT caught
-      ':root[data-theme="dark"] [style*="background:#fff;"], :root[data-theme="dark"] [style*="background: #fff;"], :root[data-theme="dark"] [style$="background:#fff"], :root[data-theme="dark"] [style*="background:#FFFFFF;"], :root[data-theme="dark"] [style*="background:white;"], :root[data-theme="dark"] [style*="background: white;"], :root[data-theme="dark"] [style*="background-color:#fff;"], :root[data-theme="dark"] [style$="background-color:#fff"]{ background:var(--surface) !important; color:var(--ink) !important; }' +
-      // Inline color:#262523 / #1f2937 (slate ink for cards) — flip to light text in dark mode
-      ':root[data-theme="dark"] [style*="color:#262523"], :root[data-theme="dark"] [style*="color:#1f2937"], :root[data-theme="dark"] [style*="color:#111827"]{ color:var(--ink) !important; }' +
-      // Tables with white bg + dark text
-      ':root[data-theme="dark"] table[style*="background:#fff"]{ background:var(--surface) !important; color:var(--ink) !important; }' +
-      ':root[data-theme="dark"] th[style*="background:#fff"], :root[data-theme="dark"] td[style*="background:#fff"]{ background:var(--surface) !important; color:var(--ink) !important; }' +
-      // Warning / info / success tinted boxes — keep tint but darken slightly so contrast works
-      ':root[data-theme="dark"] [style*="background:#fff7ed"]{ background:#3a2818 !important; color:#fed7aa !important; border-color:#9a3412 !important; }' +
-      ':root[data-theme="dark"] [style*="background:#fef3c7"], :root[data-theme="dark"] [style*="background:#fef9c3"]{ background:#332a14 !important; color:#fde68a !important; }' +
-      ':root[data-theme="dark"] [style*="background:#fee2e2"], :root[data-theme="dark"] [style*="background:#fef2f2"]{ background:#3a1a1a !important; color:#fca5a5 !important; }' +
-      ':root[data-theme="dark"] [style*="background:#dcfce7"], :root[data-theme="dark"] [style*="background:#ecfdf5"]{ background:#0f2a1a !important; color:#86efac !important; }' +
-      ':root[data-theme="dark"] [style*="background:#e1e8ee"], :root[data-theme="dark"] [style*="background:#eef1f4"]{ background:#222a32 !important; color:#b9cbdb !important; }' +
-      ':root[data-theme="dark"] [style*="background:#e8e4dc"], :root[data-theme="dark"] [style*="background:#ece7de"]{ background:#2e2b26 !important; color:var(--ink) !important; }' +
-      '#dn-theme-toggle{ background:transparent; border:1px solid var(--border); border-radius:9999px; width:32px;height:32px;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1;transition:background .15s,border-color .15s;color:var(--ink) }' +
-      '#dn-theme-toggle:hover{ background:var(--mint-soft); border-color:var(--teal-deep); }' +
-      '@media (prefers-reduced-motion: no-preference){ html { transition:background-color .25s, color .25s } }';
-    document.head.appendChild(st);
+    if (DN._darkMode) return;
+    DN._darkMode = true;
 
     function getPref() {
       try { return localStorage.getItem('dn-theme'); } catch (e) { return null; }
@@ -997,7 +969,7 @@
   // its slug here. Drift is caught by check_diagram_calc_slug_lists() in
   // _check_meta.py.
   // -----------------------------------------------------------------------
-  DN.DIAGRAM_SLUGS = ['acne-overview','acne-scar-treatment','alopecia-areata','atopic-dermatitis-overview','biologics-overview','cutaneous-t-cell-lymphoma','epidermoid-cyst','hairloss-myths','hidradenitis-suppurativa','isotretinoin-clinical','laser-dermatology','melasma-myths','mpox-care','prurigo-nodularis','psoriasis-overview','rosacea-myths','sunscreen-myths','targeted-therapy-skin','tinea-myths','topical-acids-clinical','topical-acids-patient','topical-steroids-guide','vitiligo'];
+  DN.DIAGRAM_SLUGS = ['acne-overview','acne-scar-treatment','alopecia-areata','atopic-dermatitis-overview','biologics-overview','cutaneous-t-cell-lymphoma','hairloss-myths','hidradenitis-suppurativa','isotretinoin-clinical','laser-dermatology','melasma-myths','prurigo-nodularis','psoriasis-overview','rosacea-myths','sunscreen-myths','targeted-therapy-skin','tinea-myths','topical-acids-clinical','topical-acids-patient','topical-steroids-guide','vitiligo'];
   DN.CALC_SLUGS    = ['acne-overview','acne-scar-treatment','alopecia-areata','atopic-dermatitis-overview','biologics-overview','cutaneous-t-cell-lymphoma','dermatology-faq','epidermoid-cyst','hairloss-myths','herpes-zoster-overview','hidradenitis-suppurativa','isotretinoin-clinical','laser-dermatology','melasma-myths','mpox-care','nhi-derm-drugs','prurigo-nodularis','psoriasis-overview','rosacea-myths','skin-whitening-agents','sunscreen-myths','targeted-therapy-skin','tinea-myths','topical-acids-clinical','topical-acids-patient','topical-steroids-guide','urticaria-overview','vitiligo','warts-overview'];
 
   // -----------------------------------------------------------------------
@@ -1235,7 +1207,7 @@
       // CODE_REVIEW — reset promise cache on failure (see ensureArticleVisualBundle).
       DN._articleReadingBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-reading.min.js?v=202612252345';
+        s.src = '/blog/blog-article-reading.min.js?v=202612261200';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1271,7 +1243,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._articleFooterBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-footer.min.js?v=202612252345';
+        s.src = '/blog/blog-article-footer.min.js?v=202612261200';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1301,7 +1273,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._calculatorBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-calculators.min.js?v=202612252345';
+        s.src = '/blog/blog-calculators.min.js?v=202612261200';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1440,7 +1412,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._hubBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-hub.min.js?v=202612252345';
+        s.src = '/blog/blog-hub.min.js?v=202612261200';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1472,7 +1444,7 @@
     if (!DN._supportBundleLoading) {
       DN._supportBundleLoading = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = '/blog/blog-support.min.js?v=202612252345';
+        script.src = '/blog/blog-support.min.js?v=202612261200';
         script.onload = function () {
           if (typeof DN.injectSupportUI === 'function') resolve();
           else reject(new Error('Support bundle unavailable'));

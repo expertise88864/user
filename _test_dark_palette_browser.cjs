@@ -1,5 +1,5 @@
-// Dark theme on real generated pages: every rule of the injected dark sheet must
-// survive parsing (one bad selector used to drop the whole inline-white rule), and
+// Dark theme on real generated pages: it is there at the first paint, without waiting for
+// blog-shared.js (D-40); every rule of the stylesheet that holds it must survive parsing (one bad selector used to drop the whole inline-white rule), and
 // article text must stay readable on the tinted boxes that pages define themselves.
 // Serves files from disk on a fixture origin; nothing leaves the machine.
 const assert = require('node:assert/strict');
@@ -44,7 +44,35 @@ function unreadable() {
   return bad;
 }
 
+// The page as it is first painted: the shared runtime never arrives.
+async function firstPaint(browser, pathname, scheme, saved) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, serviceWorkers: 'block' });
+  try {
+    await context.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== ORIGIN || /blog-shared/.test(url.pathname)) return route.abort();
+      const file = path.join(process.cwd(), path.extname(url.pathname) ? url.pathname : url.pathname + '.html');
+      if (!fs.existsSync(file)) return route.fulfill({ status: 404, body: '' });
+      return route.fulfill({ contentType: TYPES[path.extname(file)] || 'application/octet-stream', body: fs.readFileSync(file) });
+    });
+    const page = await context.newPage();
+    if (saved) await page.addInitScript(value => localStorage.setItem('dn-theme', value), saved);
+    await page.goto(ORIGIN + pathname);
+    return await page.evaluate(() => [document.documentElement.dataset.theme, getComputedStyle(document.body).backgroundColor]);
+  } finally { await context.close(); }
+}
+
 module.exports = async function checkDarkPalette(browser) {
+  const DARK = ['dark', 'rgb(26, 24, 22)'], LIGHT = ['light', 'rgb(253, 252, 250)'];
+  await Promise.all([
+    ...['/index', '/blog/index', '/blog/mpox-care', '/exam/fitz-28', '/en/index', '/ko/blog/mpox-care', '/ja/exam/index', '/zh-hans/index'].map(async pathname =>
+      assert.deepEqual(await firstPaint(browser, pathname, 'dark'), DARK, `${pathname}: dark before the shared runtime`)),
+    (async () => assert.deepEqual(await firstPaint(browser, '/index', 'light', 'dark'), DARK, 'the reader chose dark'))(),
+    (async () => assert.deepEqual(await firstPaint(browser, '/index', 'dark', 'light'), LIGHT, 'the reader chose light'))(),
+    // Its cards have no dark colours, and it has never had the theme.
+    (async () => assert.deepEqual(await firstPaint(browser, '/support', 'dark'), [undefined, LIGHT[1]], 'the support page stays light'))(),
+    (async () => assert.deepEqual(await firstPaint(browser, '/index', 'light'), LIGHT, 'a light system stays light'))(),
+  ]);
   await Promise.all(PAGES.map(async pathname => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'dark', serviceWorkers: 'block' });
     try {
@@ -58,12 +86,13 @@ module.exports = async function checkDarkPalette(browser) {
       const page = await context.newPage();
       await page.goto(ORIGIN + pathname);
       // Measure the finished page: laying it out in steps once changed inline colours on the way.
-      await page.waitForFunction(() => document.getElementById('dn-dark-style') && !document.documentElement.classList.contains('dn-lazy'));
+      await page.waitForFunction(() => window.DN && DN._darkMode && !document.documentElement.classList.contains('dn-lazy'));
       assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark', pathname);
-      const [parsed, written] = await page.evaluate(() => {
-        const el = document.getElementById('dn-dark-style'), count = rules => [...rules].reduce((n, r) => n + 1 + (r.cssRules ? count(r.cssRules) : 0), 0);
-        return [count(el.sheet.cssRules), el.textContent.split('{').length - 1];
+      const parsed = await page.evaluate(() => {
+        const count = rules => [...rules].reduce((n, r) => n + 1 + (r.cssRules ? count(r.cssRules) : 0), 0);
+        return count(document.querySelector('link[href^="/assets/tw-mini.css"]').sheet.cssRules);
       });
+      const written = fs.readFileSync('assets/tw-mini.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').split('{').length - 1;
       assert.equal(parsed, written, `${pathname}: the browser dropped a dark rule with an invalid selector`);
       const accents = await page.evaluate(() => {
         const probe = document.body.appendChild(document.createElement('i'));

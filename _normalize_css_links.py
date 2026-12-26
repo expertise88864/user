@@ -15,7 +15,7 @@ from _regen_fixed_points import FixedPoints
 
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-ASSET_VERSION = "202612252345"
+ASSET_VERSION = "202612261200"
 
 
 def normalize_text_color_utilities(src: str) -> str:
@@ -33,6 +33,27 @@ def normalize_text_color_utilities(src: str) -> str:
 
 FONT_LOADER_RE = re.compile(
     r'<script\b[^>]*src="/assets/inline/font-loader\.js(?:\?v=\d+)?"[^>]*></script>')
+
+
+# The reader's theme, set before anything is painted; same rule as DN.initDarkMode (blog-shared.js).
+THEME_SCRIPT = (
+    '<script id="dn-theme">(function(){var t;try{t=localStorage.getItem(\'dn-theme\')}catch(e){}'
+    "if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';"
+    "document.documentElement.setAttribute('data-theme',t)})();</script>"
+)
+THEME_SCRIPT_RE = re.compile(r'<script id="dn-theme">[^<]*</script>')
+
+
+def normalize_theme_script(src: str) -> str:
+    """Pages that run DN.initBlog follow the reader's theme from the first paint (D-40).
+
+    It stands beside the font loader, which every such page has. The others (404, support,
+    offline) have no theme and stay light, and so does the editor (see the caller).
+    """
+    src = THEME_SCRIPT_RE.sub('', src)
+    if 'DN.initBlog(' not in src and '/assets/inline/dn-init.js' not in src:
+        return src
+    return FONT_LOADER_RE.sub(lambda m: THEME_SCRIPT + m.group(0), src, count=1)
 
 
 def normalize_font_loading(src: str) -> str:
@@ -141,6 +162,8 @@ def normalize_file(path: str, fixed_points: FixedPoints | None = None) -> bool:
     )
     next_src = PRELOAD_GOOGLE_FONTS_RE.sub("", next_src)
     next_src = normalize_font_loading(next_src)
+    if os.path.relpath(path, ROOT).split(os.sep)[0] not in ('admin.html', 'admin'):
+        next_src = normalize_theme_script(next_src)
     tags = list(iter_tags(mask_inert_regions(blank_script_style(next_src))))
     is_article = any(tag_name(tag) == 'article' and not tag.startswith('</') for _, tag in tags)
     has_shared_css = any(tag_name(tag) == 'link' and

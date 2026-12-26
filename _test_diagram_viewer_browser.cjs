@@ -35,7 +35,7 @@ module.exports = async function checkDiagramViewer(browser) {
         assert.equal(await button.count(), 1, 'Repeat initialization keeps a single button');
         assert.equal(await button.textContent(), english ? 'Enlarge diagram' : '放大圖解');
         const before = await figure.locator('svg').evaluate(el => el.outerHTML);
-        if (key === 'laser-wavelength' || key === 'dermatome-map') {
+        if (key === 'laser-wavelength') {
           const clipped = await figure.locator('svg').evaluate(svg => {
             const bounds = svg.getBoundingClientRect();
             return [...svg.querySelectorAll('text')].filter(text => {
@@ -114,7 +114,7 @@ module.exports = async function checkDiagramViewer(browser) {
     } finally { await context.close(); }
     // Exercise the original article HTML, styles, bundles and native lazy
     // initialization as well as the catalogue fixtures above.
-    for (const [slug, key, after] of [['laser-dermatology', 'laser-wavelength', 0], ['mpox-care', 'dermatome-map', 2]]) {
+    for (const [slug, key, after] of [['laser-dermatology', 'laser-wavelength', 0], ['melasma-myths', 'uv-penetration', 2]]) {
       const articleContext = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block' });
       try {
         const page = await articleContext.newPage();
@@ -148,6 +148,7 @@ module.exports = async function checkDiagramViewer(browser) {
         });
         assert.deepEqual(geometry.clipped, [], slug + ': original article labels are not clipped');
         assert.equal(geometry.svgPreserved, true);
+        assert.equal(await page.evaluate(() => 'dermatome-map' in DN.medDiagrams || 'clinical-photo-placeholder' in DN.medDiagrams), false, 'no shingles map on the mpox page, no empty photo boxes');
         assert.equal(geometry.pageOverflow, false, 'Diagram scrolling must stay inside its figure');
         await figure.locator('.dn-med-enlarge').press('Enter');
         await page.waitForFunction(() => document.querySelector('dialog.dn-med-viewer').open);

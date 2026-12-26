@@ -449,3 +449,31 @@ article h2[id], article h3[id], #proseZh h2[id], #proseZh h3[id]{scroll-margin-t
    column of about 40 characters (45rem). Two classes: each page's own critical CSS comes later than this file. */
 @media (min-width:640px){.px-5.sm\:px-8{padding-left:2rem;padding-right:2rem}}
 @media (min-width:1024px){main .max-w-3xl.mx-auto{max-width:45rem}main .max-w-6xl>p,.tool-block :is(p,ul,ol){max-width:46rem}}
+
+/* Dark theme (D-40): here, not added by script, so the first paint already has it. "html" in front
+   keeps these rules ahead of equally specific ones in the stylesheets that load after this file. */
+html:root[data-theme="dark"] { --bg:#1a1816; --surface:#25231f; --ink:#e6e1d8; --ink-2:#c9c3b8; --muted:#a39c90; --teal:#a9bccd; --teal-deep:#a9bccd; --teal-bright:#7c93a8; --mint-soft:#38342e; --border:#38342e; --line:#2e2b26; }
+html:root[data-theme="dark"] body{ background:var(--bg); color:var(--ink); }
+html:root[data-theme="dark"] .card, html:root[data-theme="dark"] .cv-card{ background:var(--surface); }
+html:root[data-theme="dark"] header.sticky{ background:rgba(26,24,22,.92) !important; }
+html:root[data-theme="dark"] .hover\:bg-mint-100:hover{ background:#38342e !important; }
+html:root[data-theme="dark"] .text-ink-700, html:root[data-theme="dark"] .text-ink-900{ color:var(--ink) !important; }
+html:root[data-theme="dark"] .text-ink-500{ color:var(--ink-2) !important; }
+html:root[data-theme="dark"] .text-teal-700{ color:var(--teal-deep) !important; }
+html:root[data-theme="dark"] .bg-mint-50, html:root[data-theme="dark"] .bg-mint-100{ background:var(--surface) !important; }
+html:root[data-theme="dark"] .bg-white{ background:var(--surface) !important; }
+/* Inline white-bg cards — match boundary so #fff7ed / #fff3c7 (warning shades) are NOT caught */
+html:root[data-theme="dark"] [style*="background:#fff;"], html:root[data-theme="dark"] [style*="background: #fff;"], html:root[data-theme="dark"] [style$="background:#fff"], html:root[data-theme="dark"] [style*="background:#FFFFFF;"], html:root[data-theme="dark"] [style*="background:white;"], html:root[data-theme="dark"] [style*="background: white;"], html:root[data-theme="dark"] [style*="background-color:#fff;"], html:root[data-theme="dark"] [style$="background-color:#fff"]{ background:var(--surface) !important; color:var(--ink) !important; }
+/* Inline color:#262523 / #1f2937 (slate ink for cards) — flip to light text in dark mode */
+html:root[data-theme="dark"] [style*="color:#262523"], html:root[data-theme="dark"] [style*="color:#1f2937"], html:root[data-theme="dark"] [style*="color:#111827"]{ color:var(--ink) !important; }
+/* Tables with white bg + dark text */
+html:root[data-theme="dark"] table[style*="background:#fff"]{ background:var(--surface) !important; color:var(--ink) !important; }
+html:root[data-theme="dark"] th[style*="background:#fff"], html:root[data-theme="dark"] td[style*="background:#fff"]{ background:var(--surface) !important; color:var(--ink) !important; }
+/* Warning / info / success tinted boxes — keep tint but darken slightly so contrast works */
+html:root[data-theme="dark"] [style*="background:#fff7ed"]{ background:#3a2818 !important; color:#fed7aa !important; border-color:#9a3412 !important; }
+html:root[data-theme="dark"] [style*="background:#fef3c7"], html:root[data-theme="dark"] [style*="background:#fef9c3"]{ background:#332a14 !important; color:#fde68a !important; }
+html:root[data-theme="dark"] [style*="background:#fee2e2"], html:root[data-theme="dark"] [style*="background:#fef2f2"]{ background:#3a1a1a !important; color:#fca5a5 !important; }
+html:root[data-theme="dark"] [style*="background:#dcfce7"], html:root[data-theme="dark"] [style*="background:#ecfdf5"]{ background:#0f2a1a !important; color:#86efac !important; }
+html:root[data-theme="dark"] [style*="background:#e1e8ee"], html:root[data-theme="dark"] [style*="background:#eef1f4"]{ background:#222a32 !important; color:#b9cbdb !important; }
+html:root[data-theme="dark"] [style*="background:#e8e4dc"], html:root[data-theme="dark"] [style*="background:#ece7de"]{ background:#2e2b26 !important; color:var(--ink) !important; }
+@media (prefers-reduced-motion: no-preference){ html { transition:background-color .25s, color .25s } }
