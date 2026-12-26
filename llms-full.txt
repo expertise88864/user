@@ -1,6 +1,6 @@
 # ChenDermatologist · 陳翊嘉醫師 · 皮膚科衛教筆記
 
-Last updated 2026-12-25 · 50 articles · by Dr. Chen Yi-Jia (R3 Dermatology Resident, Taiwan)
+Last updated 2026-12-26 · 50 articles · by Dr. Chen Yi-Jia (R3 Dermatology Resident, Taiwan)
 
 Bilingual zh-Hant / en. ZH source is authoritative; EN mirror is machine-translated and provided for accessibility only.
 
@@ -7478,7 +7478,7 @@ Methotrexate（MTX，商品名如滅殺除癌錠）：建議先給 5-7.5 mg 試�
 ---
 ## M 痘（猴痘）皮膚照護
 URL: https://chendermatologist.com/blog/mpox-care
-Updated: 2026-11-25
+Updated: 2026-12-26
 Section: Treatment & Therapy
 Reading time: PT5M
 Tags: 猴痘, Mpox
@@ -7515,7 +7515,7 @@ M 痘皮膚病灶簡介
 痂皮形成 → 脫落 → 癒合，可能留下疤痕
 約 7-14 天
 
-從第一個病灶出現到完全結痂脫落，整個病程約 2-4 週。在所有病灶結痂脫落、新皮膚形成前，仍具傳染性。
+M 痘的一顆病灶會依序經過五個階段（皮膚切面示意）。膿皰中央凹陷是典型特徵；天數是大約值。依本文內容整理；本站自繪示意圖。從第一個病灶出現到完全結痂脫落，整個病程約 2-4 週。在所有病灶結痂脫落、新皮膚形成前，仍具傳染性。
 避免搔抓、摳破、擠痘
 M 痘膿皰可能會引起搔癢刺激，但請務必克制搔抓：
 保持指甲剪短，降低意外搔抓造成的皮膚損傷
