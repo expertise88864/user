@@ -1,4 +1,5 @@
-// One manual unit after the article. No ad requests until the reader approaches it.
+// One manual unit at the bottom of an article page, after the related articles (D-42).
+// No ad requests until the reader approaches it.
 (function () {
   'use strict';
 var BOT_RE = /bot|crawl|spider|slurp|mediapartners|adsbot|yandex|bingbot|googlebot|duckduckbot|baiduspider|facebookexternalhit|twitterbot|telegrambot|whatsapp|linkedinbot|applebot|petalbot|ahrefsbot|semrushbot|mj12bot|dotbot|seznambot|gptbot|chatgpt|ccbot|claudebot|claude-web|anthropic-ai|perplexitybot|bytespider|amazonbot|cohere-ai|diffbot|datasforseo|blexbot|zoominfobot|barkrowler|timpibot|omgili|headlesschrome|phantomjs|puppeteer|electron|jsdom/i;
@@ -19,7 +20,8 @@ function load() {
   }
   if (!/^\/(?:(?:en|zh-hans|ja|ko)\/)?blog\/[a-z0-9-]+\/?$/.test(location.pathname)) return;
   const article = document.querySelector('main article.max-w-3xl');
-  if (!article || !window.IntersectionObserver || document.getElementById('dn-article-ad')) return;
+  const main = article && article.closest('main');
+  if (!main || !window.IntersectionObserver || document.getElementById('dn-article-ad')) return;
   if (document.querySelector('meta[name="robots" i][content*="noindex" i]')) return;
   try {
     if (localStorage.getItem('dn-ga-internal') === '1') return;
@@ -28,10 +30,11 @@ function load() {
   const position = document.createElement('aside');
   position.id = 'dn-article-ad';
   const labels = {en: 'Advertisement', ko: '광고', ja: '広告', 'zh-hans': '广告'};
-  position.setAttribute('aria-label', labels[document.documentElement.lang.toLowerCase()] || '廣告');
+  const name = labels[document.documentElement.lang.toLowerCase()] || '廣告';
+  position.setAttribute('aria-label', name);
   position.setAttribute('data-pagefind-ignore', '');
   position.className = 'dn-ad-unit max-w-3xl mx-auto px-5 sm:px-8';
-  article.after(position);
+  main.appendChild(position);
 
   const observer = new IntersectionObserver(entries => {
     if (!entries.some(entry => entry.isIntersecting) || position.clientWidth < 250) return;
@@ -44,6 +47,11 @@ function load() {
     unit.dataset.adSlot = '6895441057';
     unit.dataset.adFormat = 'horizontal';
     unit.dataset.fullWidthResponsive = 'false';
+    // Shown only once an ad has arrived (tw-mini.css).
+    const label = document.createElement('div');
+    label.className = 'dn-ad-label text-ink-500';
+    label.textContent = name;
+    position.appendChild(label);
     position.appendChild(unit);
     const script = document.createElement('script');
     script.async = true;

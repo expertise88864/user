@@ -2,6 +2,10 @@
 /* AdSense audit period — hide ad-slot placeholders site-wide. Remove this rule
    once AdSense approval is granted. The DOM remains intact for fast re-enable. */
 .ad-slot{display:none!important}
+/* The one ad of an article page (D-42): its label stands only over an ad that arrived. */
+.dn-ad-label{display:none;font-size:12px;line-height:1.5;margin-bottom:4px}
+.dn-ad-unit:has(ins[data-ad-status="filled"]) .dn-ad-label{display:block}
+.dn-ad-unit ins[data-ad-status="unfilled"]{display:none!important}
 /* WCAG 2.4.1 "Skip to main content" link — visually hidden until keyboard focus.
    2026-05-17 v2: promoted the article-inline version into the global stylesheet
    (deep-green pill on focus with shadow + larger padding) so we can delete 104

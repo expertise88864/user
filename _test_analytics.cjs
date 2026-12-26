@@ -7,7 +7,7 @@ const loader = fs.readFileSync('assets/inline/analytics-loader.js', 'utf8');
 const shared = fs.readFileSync('blog/blog-shared.js', 'utf8');
 const articleAd = fs.readFileSync('assets/inline/article-ad.js', 'utf8');
 
-test('one lazy ad after a public article, never on private or non-reading routes', () => {
+test('one lazy ad at the bottom of a public article page, never on private or non-reading routes', () => {
   for (const [path, allowed] of [
     ['/blog/example', true], ['/ko/blog/example', true], ['/blog/example?q=private', false],
     ['/blog/example#private', false], ['/exam/example', false], ['/tools', false],
@@ -17,13 +17,14 @@ test('one lazy ad after a public article, never on private or non-reading routes
     f.document.prerendering = path === '/ko/blog/example';
     f.context.location = new URL(path, f.context.location);
     let position, observe;
-    const article = {after(node) { position = node; }};
+    const children = [];
+    const article = {closest: selector => selector === 'main' ? {appendChild(node) { position = node; }} : null};
     f.document.documentElement = {lang: 'en'};
     f.document.querySelector = selector => selector.startsWith('meta')
       ? path.endsWith('noindex') : article;
     f.document.createElement = tag => ({
       tagName: tag.toUpperCase(), style: {}, dataset: {}, setAttribute() {},
-      clientWidth: 360, isConnected: true, appendChild(child) { this.child = child; },
+      clientWidth: 360, isConnected: true, appendChild(child) { children.push(child); this.child = child; },
     });
     f.context.IntersectionObserver = class {
       constructor(callback) { observe = callback; }
@@ -48,6 +49,8 @@ test('one lazy ad after a public article, never on private or non-reading routes
     observe([{isIntersecting: true}]);
     assert.equal(observe, null);
     assert.equal(f.scripts.length, 1);
+    assert.deepEqual(children.map(child => child.tagName), ['DIV', 'INS']);
+    assert.equal(children[0].textContent, 'Advertisement');
     assert.equal(position.child.dataset.adFormat, 'horizontal');
     assert.equal(position.child.dataset.fullWidthResponsive, 'false');
     assert.equal(f.context.adsbygoogle.length, 1);
