@@ -4790,7 +4790,7 @@ Johnston GA, Exton LS, Mohd Mustapa MF, et al. British Association of Dermatolog
 ---
 ## 日光性角化症 AK + 鱗狀細胞癌 SCC 完整衛教
 URL: https://chendermatologist.com/blog/actinic-keratosis-scc
-Updated: 2026-12-18
+Updated: 2026-12-26
 Section: Treatment & Therapy
 Reading time: PT11M
 Tags: 皮膚癌, AK / SCC
@@ -4831,6 +4831,7 @@ Olsen 分級（I / II / III）
 
 鱗狀細胞癌病人中、約 60-80% 的腫瘤旁有日光性角化症病灶 — 兩者連續譜系。
 
+差別在異常細胞長到多深。日光性角化症不一定會變成皮膚癌，有些會自己消失，但容易再長。依本文內容整理；本站自繪示意圖。
 高風險族群（轉化機率上升）：免疫抑制（器官移植、HIV、長期服用免疫抑制劑）、日光性角化症 ≥ 10 顆、頭頸部高曝光區日光性角化症、肥厚型（Olsen III）、唇紅日光性角化症、紫外線治療史、放射線史、著色性乾皮症（xeroderma pigmentosum, XP）等 DNA 修復缺陷疾病。
 
 波文氏症（原位鱗狀細胞癌）
@@ -5688,9 +5689,9 @@ TDA 2024 共識聲明 16：狀態穩定的白斑病灶可使用手術方式治�
 ---
 ## 皮膚科常用藥物健保規範完整整理
 URL: https://chendermatologist.com/blog/nhi-derm-drugs
-Updated: 2026-11-21
+Updated: 2026-12-26
 Section: Treatment & Therapy
-Reading time: PT15M
+Reading time: PT16M
 Tags: 健保規範, NHI rules
 
 外用藥物 — 類固醇、A 酸、TCI、抗生素藥膏
@@ -6412,9 +6413,9 @@ Jfri A, et al. Diagnosis of mycosis fungoides or Sézary syndrome after dupiluma
 ---
 ## 皮膚科 25 個最常見問題
 URL: https://chendermatologist.com/blog/dermatology-faq
-Updated: 2026-11-25
+Updated: 2026-12-26
 Section: Myths & Facts
-Reading time: PT13M
+Reading time: PT14M
 Tags: 常見問題, FAQ
 
 藥物使用
@@ -6463,7 +6464,7 @@ Crisaborole 2%（適健膚）：PDE-4 抑制劑，3 個月以上嬰兒可用
 詳見 外用類固醇完整指南 中的 TCI 比較
 
 保養品搭配
-6. 保養品擦的順序怎麼排？
+原則是質地由稀到稠；早上最後一定要擦防曬。依本文內容整理；本站自繪示意圖。6. 保養品擦的順序怎麼排？
 原則：質地由稀到稠。
 早上：洗臉 → 化妝水 → 維他命 C / 菸鹼醯胺精華 → 保濕乳液 → 防曬（SPF 30+，含氧化鐵更佳）
 晚上：卸妝（若需要）→ 洗臉 → 化妝水 → A 酸/A 醇 / 杜鵑花酸（處方擇一）→ 保濕乳液
@@ -8555,7 +8556,7 @@ F-VASI 75 第 24 週約 30%、第 52 週約 50%(TRuE-V1/V2)
 ---
 ## 美白成分完整解析
 URL: https://chendermatologist.com/blog/skin-whitening-agents
-Updated: 2026-12-17
+Updated: 2026-12-26
 Section: Products & Drugs
 Reading time: PT8M
 Tags: 美白, Whitening agents
@@ -8746,7 +8747,7 @@ Hexylresorcinol
 SkinCeuticals Discoloration Defense
 
 Tranexamic acid 外用
-抑制黑色素細胞活化
+抑制黑色素傳遞
 2-5%
 （見上節）
 
