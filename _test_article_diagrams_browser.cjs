@@ -32,6 +32,11 @@ module.exports = async function checkArticleDiagrams(browser, { report } = {}) {
       const marked = text => (text.split('id="proseEn"')[0].match(/data-cut=/g) || []).length;
       const drawn = marked(read('blog/' + slug + '.html')), own = marked(html) || (html.match(/data-cut=/g) || []).length;
       assert.equal(own, drawn, file + ': the same drawings are marked');
+      // An English page shows both the shared part and its own text: one drawing must not stand in each.
+      if (lang === 'en/') {
+        const names = [...html.matchAll(/<svg\b[^>]*\baria-labelledby="([\w-]+)/g)].map(m => m[1].replace(/-en$/, ''));
+        assert.deepEqual(names.filter((name, i) => names.indexOf(name) !== i), [], file + ': no drawing is shown twice');
+      }
       await page.setViewportSize({ width: 375, height: 812 });
       await page.setContent(html.replace(/<script\b[\s\S]*?<\/script>|<link\b[^>]*>/g, ''));
       for (const content of extra ? [...styles, extra] : styles) await page.addStyleTag({ content });
