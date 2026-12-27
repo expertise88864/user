@@ -426,7 +426,7 @@
       if (!DN._diagramBundleLoading) {
         DN._diagramBundleLoading = new Promise(function (resolve, reject) {
           var s = document.createElement('script');
-          s.src = '/blog/blog-diagrams.min.js?v=202612272100';
+          s.src = '/blog/blog-diagrams.min.js?v=202612272200';
           s.defer = true;
           s.onload = resolve;
           s.onerror = reject;

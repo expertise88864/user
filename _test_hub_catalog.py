@@ -150,6 +150,14 @@ class HubCatalogTests(unittest.TestCase):
         used = set(re.findall(r'#(\w+)"/>', markup)) | set(article_pictures(topics).values())
         self.assertLessEqual(used, drawn)
 
+    def test_english_mirror_drops_chinese_only_blocks_and_refuses_unclear_ones(self):
+        from _gen_en_pages import strip_zh_only
+        band = '<section class="b" data-dn-zh-only=""><h2>給醫師</h2><a href="/exam">看</a></section>'
+        self.assertEqual(strip_zh_only('<p>1</p>' + band + '<section>2</section>'), '<p>1</p><section>2</section>')
+        for bad in ('<section data-dn-zh-only=""><section></section></section>', '<div data-dn-zh-only=""></div>'):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                strip_zh_only(bad)
+
     def test_exam_band_states_the_real_counts(self):
         questions = json.loads((ROOT / 'data/exam/questions.json').read_text(encoding='utf-8'))
         years, notes = {q['year'] for q in questions}, len(list((ROOT / 'data/exam/notes').glob('*.frag')))

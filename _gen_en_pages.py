@@ -314,16 +314,16 @@ def _translate_svg_text(svg_block: str) -> str:
     return svg_block
 
 
-# zh-only links (e.g. the pinned card pointing at the zh-only /exam section) are
-# dropped from the mirror instead of translated. Anchors only: <a> cannot nest,
-# so the first </a> closes the element; any other tag carrying the marker fails.
-ZH_ONLY_ANCHOR_RE = re.compile(r'<a\s[^>]*?\bdata-dn-zh-only(?:="")?[\s>][\s\S]*?</a>', re.I)
+# zh-only links and sections (e.g. the band pointing at the zh-only /exam section) are
+# dropped from the mirror instead of translated. The first closing tag must close the
+# element, so a section with another section inside, or any other tag, fails.
+ZH_ONLY_RE = re.compile(r'<(a|section)\s[^>]*?\bdata-dn-zh-only(?:="")?[\s>](?:(?!<\1\b)[\s\S])*?</\1>', re.I)
 
 
 def strip_zh_only(src: str) -> str:
-    out = ZH_ONLY_ANCHOR_RE.sub('', src)
+    out = ZH_ONLY_RE.sub('', src)
     if 'data-dn-zh-only' in out:
-        raise ValueError('data-dn-zh-only is supported only on <a> elements')
+        raise ValueError('data-dn-zh-only is supported only on <a> and unnested <section> elements')
     return out
 
 

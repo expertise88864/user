@@ -15,7 +15,7 @@ from _regen_fixed_points import FixedPoints
 
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-ASSET_VERSION = "202612272100"
+ASSET_VERSION = "202612272200"
 # Browsers keep the icons for 30 days (vercel.json). Raise this only when _gen_logo.py draws
 # something else; sw.js and manifest.json carry the same number.
 ICON_VERSION = "2"
