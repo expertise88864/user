@@ -61,6 +61,18 @@ class CardSourcesTest(unittest.TestCase):
             self.assertTrue(cards.check_card_sources({**records, slug: without_tag}))
 
 
+    def test_rebrand_runs_alone_and_only_on_cards_that_match_their_record(self):
+        with patch.object(cards, 'rebrand', return_value=0) as redraw:
+            for extra in (['--check'], ['--force'], ['--only', 'prurigo-nodularis'], ['--tag', 'x']):
+                with patch('sys.argv', ['x', '--rebrand', *extra]), patch('sys.stderr'), self.assertRaises(SystemExit):
+                    cards.main()
+            with patch('sys.argv', ['x', '--rebrand']):
+                with patch.object(cards, 'check_card_sources', return_value=['a: png differs']):
+                    self.assertEqual(cards.main(), 1)
+                redraw.assert_not_called()
+                self.assertEqual(cards.main(), 0)
+            redraw.assert_called_once()
+
     def test_headline_survives_case_changing_characters_before_h1(self):
         # "İ".lower() is two characters; an index found in src.lower() used to
         # point past the real "</h1" and left a stray "<" in the card title.

@@ -583,6 +583,8 @@ def main() -> int:
     ap.add_argument("--tag", help="preserve an approved tag when rendering one --only card")
     args = ap.parse_args()
 
+    if args.rebrand and (args.check or args.force or args.only or args.tag is not None):
+        ap.error('--rebrand cannot be combined with other options')
     if args.only and (args.force or args.check):
         ap.error('--only cannot be combined with --force or --check')
     if args.tag is not None and (not args.only or len(args.only) != 1):
@@ -595,6 +597,11 @@ def main() -> int:
             ap.error('--tag differs from the approved label; review the label mapping first')
     records = read_card_sources()
     if args.rebrand:
+        # The new hashes are recorded below, so a wrong card must be found before that.
+        errors = check_card_sources(records)
+        if errors:
+            print("\n".join(f"[FAIL] {error}" for error in errors))
+            return 1
         return rebrand(records)
 
     todo = slugs_needing_cards(args.force)
