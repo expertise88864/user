@@ -1,8 +1,8 @@
 /* ChenDermatologist service worker — cache-first for static, network-first for HTML
  * v4: + new articles, offline.html, LRU runtime cache, fetch retry, broken cache cleanup
  */
-const CACHE = 'cd-v317';
-const RUNTIME = 'cd-runtime-v315';
+const CACHE = 'cd-v318';
+const RUNTIME = 'cd-runtime-v316';
 // 2026-05-17 — bumped 60 → 150 after deep audit showed 48 articles × ≥3
 // lazy bundles each + cache-bust HTMLs were thrashing the previous cap.
 // Popular articles getting evicted after ~5 navigations caused repeat-
@@ -21,9 +21,7 @@ const PAGE_WAIT_MS = 2000;
 const PRECACHE = [
   '/',
   '/offline',
-  '/icon.svg',
-  '/favicon.ico',
-  '/apple-touch-icon.png',
+  '/icon.svg?v=2',
   '/manifest.json',
   // 2026-05-17 — REMOVED '/assets/tw-mini.css' from PRECACHE. The HTML
   // requests it as `tw-mini.css?v=22` (cache-busted), which doesn't

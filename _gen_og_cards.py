@@ -33,6 +33,7 @@ USAGE
     python _gen_og_cards.py             # render only the cards that are missing
     python _gen_og_cards.py --check     # exit 1 if any article has no card
     python _gen_og_cards.py --force     # re-render everything (rebuilds the set)
+    python _gen_og_cards.py --rebrand   # new logo, nothing else changes
     python _gen_og_cards.py --only slug --tag 'Approved tag'
 
 Rendering is local authoring work: cards are committed assets, and CI has no
@@ -111,14 +112,13 @@ CARD_W, CARD_H = 1200, 630
 
 # Measured off the shipped cards (assets/og/acne-myths.png).
 MARGIN_X = 60
-BRAND = "ChenDermatologist"
-BRAND_SUB = "陳翊嘉醫師 · 皮膚科衛教筆記"
+BRAND_LINE = "陳翊嘉醫師 · ChenDermatologist"
 INK_BRAND = (77, 99, 88)        # also the pill stroke and the top/bottom bars
 INK_MUTED = (94, 87, 78)        # subtitle and date
 INK_TITLE = (42, 38, 32)
 
-BRAND_SIZE, BRAND_TOP = 28, 55
-SUB_SIZE, SUB_TOP = 21, 89
+BRAND_BOX = (55, 44, 480, 122)   # the logo, its lettering and the line under it
+MARK_TOP, MARK_SIZE, WORD_X, WORD_TOP, WORD_SIZE, LINE_SIZE, LINE_TOP = 48, 68, 148, 51, 32, 20, 91
 PILL_TOP, PILL_H, PILL_PAD, PILL_TEXT_SIZE = 200, 39, 18, 20
 TITLE_SIZE, TITLE_TOP, TITLE_LEADING = 56, 280, 76
 TITLE_MAX_LINES = 2
@@ -176,7 +176,7 @@ def _band_edges(row: list[tuple[int, int, int]]) -> list[tuple[int, tuple[int, i
     return edges
 
 
-def _repair(plate) -> None:
+def _repair(plate, boxes=VARIABLE_BOXES) -> None:
     """Repaint the variable boxes with backdrop interpolated from clean rows.
 
     The backdrop is four vertical bands whose edges curve slowly, so an edge
@@ -186,7 +186,7 @@ def _repair(plate) -> None:
     """
     px = plate.load()
     width, height = plate.size
-    for x0, y0, x1, y1 in VARIABLE_BOXES:
+    for x0, y0, x1, y1 in boxes:
         above = max(y0 - 6, 1)
         below = min(y1 + 6, height - 2)
         # Scan only as far right as the box reaches: past it sits the document
@@ -241,6 +241,42 @@ def background_plate():
     out.putdata(plate)
     _repair(out)
     return out
+
+
+def draw_brand(card):
+    """The card with the logo (_gen_logo.py) in its corner; the rest of it is not touched."""
+    from PIL import Image, ImageDraw
+
+    import _gen_logo as logo
+
+    im = card.convert("RGB")
+    _repair(im, (BRAND_BOX,))
+    k = 6
+    layer = Image.new("RGBA", (460 * k, 130 * k), (58, 58, 58, 0))
+    logo.draw_mark(layer, MARGIN_X * k, MARK_TOP * k, MARK_SIZE * k, 14)
+    logo.draw_word(layer, WORD_X * k, WORD_TOP * k, WORD_SIZE * k)
+    layer = layer.resize((460, 130), Image.LANCZOS)
+    im.paste(layer, (0, 0), layer)
+    ImageDraw.Draw(im).text((WORD_X, LINE_TOP), BRAND_LINE, font=load_font(LINE_SIZE, "Regular"), fill=INK_MUTED)
+    return im
+
+
+def rebrand(records: dict) -> int:
+    """Redraw the corner of every article card. New cards then get it from the plate."""
+    from PIL import Image
+
+    paths = sorted(OG_DIR.glob("*.png"))
+    for png in paths:
+        with Image.open(png) as card:
+            im = draw_brand(card)
+        im.save(png, format="PNG", optimize=True)
+        im.save(png.with_suffix(".webp"), format="WEBP", quality=88, method=6)
+        if png.stem in records:
+            records[png.stem]["files"] = {ext: hashlib.sha256(png.with_suffix("." + ext).read_bytes()).hexdigest()
+                                          for ext in ("png", "webp")}
+    SOURCES_FILE.write_text(json.dumps(records, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(f"[OK] logo redrawn on {len(paths)} cards; now run python _gen_exam_og.py --force")
+    return 0
 
 
 def wrap_cjk(text: str, font, max_width: int, max_lines: int) -> list[str]:
@@ -541,6 +577,8 @@ def main() -> int:
                     help="report missing cards and exit 1; render nothing")
     ap.add_argument("--force", action="store_true",
                     help="re-render every article's card, not just the missing ones")
+    ap.add_argument("--rebrand", action="store_true",
+                    help="redraw only the logo in the corner of every card (after _gen_logo.py changed)")
     ap.add_argument("--only", nargs='+', help="re-render only these exact card filename stems")
     ap.add_argument("--tag", help="preserve an approved tag when rendering one --only card")
     args = ap.parse_args()
@@ -556,6 +594,8 @@ def main() -> int:
         if approved is not None and args.tag != approved:
             ap.error('--tag differs from the approved label; review the label mapping first')
     records = read_card_sources()
+    if args.rebrand:
+        return rebrand(records)
 
     todo = slugs_needing_cards(args.force)
     if args.only:
