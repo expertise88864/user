@@ -201,19 +201,18 @@ module.exports = async function checkExamToc(browser) {
       const layout = () => page.evaluate(() => {
         const text = document.querySelector('.ex-content').getBoundingClientRect(), side = document.querySelector('.ex-toc-side').getBoundingClientRect();
         const root = document.documentElement, size = s => parseFloat(getComputedStyle(document.querySelector(s)).fontSize);
-        return { off: (side.left + text.right) / 2 - root.clientWidth / 2, width: text.width, gap: text.left - side.right, left: side.left, side: side.width, over: root.scrollWidth - root.clientWidth, body: size('.ex-note li'), table: size('.ex-table td'), cite: size('.ex-note p.ex-cite') };
+        return { off: (side.left + text.right) / 2 - root.clientWidth / 2, width: text.width, gap: text.left - side.right, left: side.left, logo: [...document.querySelectorAll('header a')].find(a => a.offsetWidth).getBoundingClientRect().left - side.left, side: side.width, over: root.scrollWidth - root.clientWidth, body: size('.ex-note li'), table: size('.ex-table td'), cite: size('.ex-note p.ex-cite') };
       });
       for (const width of [1100, 1280, 1366, 1524, 1920, 2560]) {
         await page.setViewportSize({ width, height: 820 });
         const l = await layout();
         assert.ok(Math.abs(l.off) <= 1, width + ': the block is centred, off by ' + l.off);
-        assert.ok(width < 1280 ? l.width >= 760 : l.width === 800, width + ': the text uses the room ' + l.width);
+        assert.ok(width < 1280 ? l.width >= 740 : l.width === 800, width + ': the text uses the room ' + l.width);
         assert.ok(l.left >= 0 && l.gap === 40 && l.side === 240 && l.over <= 0, width + ': the outline fits beside it ' + JSON.stringify(l));
+        // The logo tile has 4px of clear space around the drawing.
+        assert.ok(Math.abs(l.logo) <= 4, width + ': the outline starts under the logo, off by ' + l.logo);
         assert.deepEqual([l.body, l.table, l.cite], [15, 14, 12], width + ': type sizes');
       }
-      const logo = await page.evaluate(() => [...document.querySelectorAll('header a')].find(a => a.offsetWidth).getBoundingClientRect().left - document.querySelector('.ex-toc-side').getBoundingClientRect().left);
-      // The logo tile has 4px of clear space around the drawing.
-      assert.ok(Math.abs(logo) <= 4, 'the outline starts under the logo, off by ' + logo);
       await page.setViewportSize({ width: 1000, height: 820 });
       assert.equal(await page.locator('.ex-note li').first().evaluate(e => getComputedStyle(e).fontSize), '16px', 'phones and tablets keep 16px');
       await page.setViewportSize({ width: 1524, height: 820 });

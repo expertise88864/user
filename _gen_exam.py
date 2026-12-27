@@ -4633,9 +4633,9 @@ body:not(.ex-quiz) .ex-opt input{display:none}
 .ex-layout{max-width:48rem;margin:0 auto;padding:3rem 1.25rem 4rem}
 .ex-content{min-width:0}
 .ex-toc-side{display:none}
-/* Desktop: outline and text are one block as wide as the page header (70rem with its padding), text a step smaller
+/* Desktop: outline and text are one block under the page header (its 72rem and 2rem padding, less the 4px round the logo), text a step smaller
    (user decision 2026-12-28, D-53). */
-@media (min-width:1100px){.ex-layout{max-width:70rem;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px}.ex-toc-side{display:block;position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto}.ex-toc-mobile{display:none}.ex-toc.ex-toc-side{border:0;border-right:1px solid var(--border);border-radius:0;background:none;padding:0 16px 0 0}
+@media (min-width:1100px){.ex-layout{max-width:72rem;padding-inline:2.25rem;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px}.ex-toc-side{display:block;position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto}.ex-toc-mobile{display:none}.ex-toc.ex-toc-side{border:0;border-right:1px solid var(--border);border-radius:0;background:none;padding:0 16px 0 0}
 .ex-content .ex-h1{font-size:30px}.ex-content :is(.ex-h2,.ex-note h2){font-size:20px}.ex-content .ex-h2.ex-h2-sm{font-size:18px}.ex-content h3{font-size:17px}.ex-content :is(.ex-note p,.ex-note li,.ex-stem,.ex-stmts,.ex-opt){font-size:15px;line-height:1.8}.ex-content .ex-note p.ex-cite{font-size:12px}.ex-content .ex-table{line-height:1.6}}
 .ex-toc{border:1px solid var(--border);border-radius:12px;background:#fff;padding:10px 14px;margin-bottom:16px;font-size:14px}
 .ex-toc summary{font-weight:700;cursor:pointer;padding:4px 0}
