@@ -22,7 +22,7 @@ import re
 import sys
 from pathlib import Path
 
-from _sync_hub_catalog import load_catalog, public_catalog
+from _sync_hub_catalog import article_pictures, load_catalog, load_topics, picture, public_catalog
 
 ROOT = Path(__file__).resolve().parent
 DOMAIN = "https://chendermatologist.com"
@@ -153,39 +153,25 @@ def _date_sort_key(date_str: str) -> int:
         return 0
 
 # ─── 4. Build the SSG HTML block (mirrors the JS-injected layout) ────────
-def build_related_html(cur_slug: str, related: list[dict]) -> str:
+def build_related_html(cur_slug: str, related: list[dict], pictures: dict[str, str] | None = None) -> str:
     if not related:
         # Keep the static signal so legacy JS cannot repopulate stale cards.
         return ('\n<nav id="dn-related-static" class="max-w-3xl mx-auto px-5 sm:px-8 my-10" '
                 'aria-label="Related articles"><a href="/blog" data-zh="瀏覽全部文章 →" '
                 'data-en="Browse all →">瀏覽全部文章 →</a></nav>\n')
+    pictures = pictures or {}
     cards = []
-    for i, a in enumerate(related):
-        badge = (
-            '<span style="display:inline-block;padding:2px 7px;border-radius:9999px;'
-            'background:#fef3c7;color:#854d0e;font-size:12px;font-weight:700;margin-left:auto" '
-            'data-zh="最相關" data-en="Top match">最相關</span>'
-        ) if i == 0 else ""
+    for a in related:
         title_escaped = html_lib.escape(a["title"], quote=True)
         title_en_escaped = html_lib.escape(a["title_en"] or a["title"], quote=True)
         tag_en = html_lib.escape(a["tag_en"] or a["tag"] or "")
         tag_zh = html_lib.escape(a["tag"] or "")
         cards.append(
-            f'<a class="dn-related-card" href="/blog/{a["slug"]}" '
-            f'style="display:flex;flex-direction:column;gap:8px;padding:16px;background:#fff;'
-            f'border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--ink);'
-            f'transition:all .15s;box-shadow:0 1px 2px rgba(15,23,42,.04)">'
-            f'<div style="display:flex;align-items:center;gap:6px">'
-            f'<span style="font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--teal-deep);'
-            f'text-transform:uppercase" data-zh="{tag_zh}" data-en="{tag_en}" data-dn-text-only>{tag_zh}</span>{badge}</div>'
-            f'<span data-zh="{title_escaped}" data-en="{title_en_escaped}" data-dn-text-only '
-            f'style="font-size:14px;font-weight:700;line-height:1.4;'
-            f'font-family:Noto Sans TC,sans-serif;color:var(--ink);'
-            f'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">'
-            f'{html_lib.escape(a["title"])}</span>'
-            f'<span style="font-size:12px;color:var(--muted);margin-top:auto">'
-            f'<span data-zh="{tag_zh}" data-en="{tag_en}" data-dn-text-only>{tag_zh}</span> · {html_lib.escape(a["date"])}</span>'
-            f'</a>'
+            f'<a class="dn-related-card" href="/blog/{a["slug"]}">'
+            f'<div class="al-pic">{picture(pictures.get(a["slug"], "plain"))}</div>'
+            f'<span><small data-zh="{tag_zh}" data-en="{tag_en}" data-dn-text-only>{tag_zh}</small>'
+            f'<b data-zh="{title_escaped}" data-en="{title_en_escaped}" data-dn-text-only>'
+            f'{html_lib.escape(a["title"])}</b></span></a>'
         )
 
     # 2026-05-17 — id="dn-related-static" is the signal for
@@ -214,21 +200,9 @@ def build_related_html(cur_slug: str, related: list[dict]) -> str:
     return (
         '\n<nav id="dn-related-static" class="max-w-3xl mx-auto px-5 sm:px-8 my-10" '
         'aria-label="Related articles">'
-        # 2026-05-23 — explicit 2×2 grid (左上/右上/左下/右下) on desktop,
-        # collapses to 1 column under 520px so cards stay readable on
-        # mobile (320-414px typical phone viewport width).
-        '<style>'
-        '.dn-related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}'
-        '@media (max-width:520px){.dn-related-grid{grid-template-columns:1fr}}'
-        '</style>'
-        '<div style="border-top:1px solid var(--line);padding-top:28px">'
-        '<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px">'
-        '<div style="font-size:12px;text-transform:uppercase;letter-spacing:.22em;'
-        'color:var(--teal-deep);font-weight:700" data-zh="你可能也會想看" '
+        '<div><div class="dn-rel-head"><div class="dn-rel-title" data-zh="你可能也會想看" '
         'data-en="You might also like">你可能也會想看</div>'
-        '<a href="/blog" style="font-size:12px;color:var(--teal-deep);text-decoration:none;'
-        'font-weight:600" data-zh="瀏覽全部文章 →" data-en="Browse all →">瀏覽全部文章 →</a>'
-        '</div>'
+        '<a href="/blog" data-zh="瀏覽全部文章 →" data-en="Browse all →">瀏覽全部文章 →</a></div>'
         '<div class="dn-related-grid">'
         + "".join(cards) +
         '</div></div>'
@@ -249,6 +223,7 @@ def inject(catalog: list[dict], TG: dict[str, list[str]], *, public: list[dict] 
     blog_dir = ROOT / "blog"
     public = public_catalog(catalog, ROOT) if public is None else public
     overrides = load_overrides(catalog) if overrides is None else overrides
+    pictures = article_pictures(load_topics())
 
     for fp in sorted(blog_dir.glob("*.html")):
         # Skip listing pages and the home page
@@ -259,7 +234,7 @@ def inject(catalog: list[dict], TG: dict[str, list[str]], *, public: list[dict] 
         if not cur or cur["unpublished"]:
             continue
         related = select_related(cur, public, TG, overrides)
-        block = build_related_html(slug, related)
+        block = build_related_html(slug, related, pictures)
 
         original = fp.read_text(encoding="utf-8")
         # Remove any prior injection (so re-runs are idempotent)

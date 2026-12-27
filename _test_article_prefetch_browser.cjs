@@ -114,9 +114,9 @@ module.exports = async function checkArticlePrefetch(browser) {
         fields[1].textContent='Custom related author wording';DN.applyTextOnly('en');
         result.customTitle=fields[1].textContent;return result;
       });
-      assert.deepEqual(result.texts,Array(3).fill(relatedFixture.payload));
+      assert.deepEqual(result.texts,Array(2).fill(relatedFixture.payload));
       assert.equal(result.images,0);assert.equal(result.injected,false);
-      assert.deepEqual(result.zhTexts,['Fixture topic','Fixture title','Fixture topic']);
+      assert.deepEqual(result.zhTexts,['Fixture topic','Fixture title']);
       assert.equal(result.customTitle,'Custom related author wording');
     }
     for (const block of relatedFixture.jsonldBlocks) {

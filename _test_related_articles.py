@@ -44,6 +44,10 @@ class RelatedArticlesTests(unittest.TestCase):
         self.assertEqual(selected, [])
         self.assertIn('id="dn-related-static"', related.build_related_html('current', selected))
         self.assertNotIn('application/ld+json', related.build_related_html('current', selected))
+        shown = dict(other, title_en='', date='2026-01-01')
+        html = related.build_related_html('current', [shown], {'other': 'zoster'})
+        self.assertIn('#zoster"/>', html)
+        self.assertIn('#plain"/>', related.build_related_html('current', [shown]))
 
     def test_override_typo_self_link_duplicate_or_oversized_list_fails(self):
         catalog = [dict(slug='first'), dict(slug='second')]
@@ -85,12 +89,12 @@ class RelatedArticlesTests(unittest.TestCase):
     def test_existing_bilingual_tags_are_rendered_in_the_selected_language(self):
         article = dict(slug='next', title='原有標題', title_en="Reader's guide", tag='原有標籤', tag_en='Existing topic', date='2026-01-01')
         block = related.build_related_html('current', [article])
-        self.assertIn('data-zh="原有標籤" data-en="Existing topic" data-dn-text-only>原有標籤</span>', block)
+        self.assertIn('data-zh="原有標籤" data-en="Existing topic" data-dn-text-only>原有標籤</small>', block)
         from _gen_en_pages import DataEnRenderer
         mirror = DataEnRenderer().render(block)
-        self.assertIn('>Existing topic</span>', mirror)
+        self.assertIn('>Existing topic</small>', mirror)
         self.assertIn("Reader&#x27;s guide", block)
-        self.assertNotIn('>原有標籤</span>', mirror)
+        self.assertNotIn('>原有標籤</small>', mirror)
 
     def test_related_metadata_remains_plain_in_both_generated_languages(self):
         from html.parser import HTMLParser
@@ -105,7 +109,7 @@ class RelatedArticlesTests(unittest.TestCase):
         fixture = browser_fixture()
         for block in fixture['blocks']:
             parsed = Fields(block)
-            self.assertEqual(len(parsed.fields), 3)
+            self.assertEqual(len(parsed.fields), 2)
             self.assertEqual(parsed.images, 0)
             for values in parsed.fields:
                 self.assertIn('data-dn-text-only', values)

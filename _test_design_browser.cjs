@@ -72,8 +72,9 @@ module.exports = async function checkDesign(browser) {
     })),
     () => visit(ARTICLE, 390, 'light', async page => {
       const [box, lede] = await page.evaluate(() => ['.key-points', 'main p.tldr'].map(q => getComputedStyle(document.querySelector(q)).backgroundColor));
-      assert.equal(box, 'rgb(245, 242, 236)', 'the key points keep the quiet warm box');
-      assert.equal(lede, 'rgba(0, 0, 0, 0)', 'the opening paragraph has none');
+      assert.deepEqual([box, lede], Array(2).fill('rgba(0, 0, 0, 0)'), 'key points and opening paragraph stand on the page itself (D-50)');
+      const rule = await page.evaluate(() => { const s = getComputedStyle(document.querySelector('article h2:not(.dn-pro-h2)')); return [s.borderTopStyle, s.borderLeftWidth]; });
+      assert.deepEqual(rule, ['solid', '0px'], 'a line above each main heading, none beside it');
     }),
     () => visit(ARTICLE, 390, 'dark', async page => {
       assert.notEqual(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(253, 252, 250)');

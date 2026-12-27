@@ -185,7 +185,7 @@
     function crowded() {
       var found = [];
       items.forEach(function (a, i) {
-        if (a.at.x < a.room[0] - 1 || a.at.X > a.room[1] + 1) found.push([a]);
+        if (a.at.x < a.room[0] - 0.8 || a.at.X > a.room[1] + 0.8) found.push([a]);
         for (var j = i + 1; j < items.length; j++) {
           var b = items[j], high = Math.min(a.at.Y - a.at.y, b.at.Y - b.at.y);
           if (Math.min(a.at.Y, b.at.Y) - Math.max(a.at.y, b.at.y) > high * 0.45 &&
@@ -426,7 +426,7 @@
       if (!DN._diagramBundleLoading) {
         DN._diagramBundleLoading = new Promise(function (resolve, reject) {
           var s = document.createElement('script');
-          s.src = '/blog/blog-diagrams.min.js?v=202612272200';
+          s.src = '/blog/blog-diagrams.min.js?v=202612280100';
           s.defer = true;
           s.onload = resolve;
           s.onerror = reject;
@@ -938,7 +938,8 @@
       if (!hasIO) return;
       var io2 = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
-          if (e.isIntersecting) {
+          // Past the anchor (it left at the top) the dark footer comes: stay hidden there too.
+          if (e.isIntersecting || e.boundingClientRect.top < 0) {
             aside.style.opacity = '0';
             aside.style.visibility = 'hidden';
             aside.style.pointerEvents = 'none';
@@ -967,7 +968,7 @@
         if (visible) setActive(visible.id);
         const footer = document.querySelector('#dn-author-bio, footer.mag-footer, footer');
         const rect = footer && footer.getBoundingClientRect();
-        const hidden = rect && rect.bottom > 0 && rect.top < height * 0.6;
+        const hidden = rect && rect.top < height * 0.6;
         aside.style.opacity = hidden ? '0' : '';
         aside.style.visibility = hidden ? 'hidden' : '';
         aside.style.pointerEvents = hidden ? 'none' : '';

@@ -51,7 +51,7 @@
     section.style.cssText = 'text-align:center';
     // Subtle white card matching the rest of the site
     var card = document.createElement('div');
-    card.style.cssText = 'background:#fff;border:1px solid var(--border,#e8e4dc);border-radius:18px;padding:22px 24px;box-shadow:0 1px 2px rgba(15,23,42,.04), 0 14px 30px -18px rgba(70,96,122,.18)';
+    card.style.cssText = 'background:#fff;border:1px solid var(--border,#e8e4dc);border-radius:4px;padding:22px 24px';
     section.appendChild(card);
     textBlock('div', 'font-size:12px;text-transform:uppercase;letter-spacing:.22em;color:#46607a;font-weight:700;margin-bottom:6px', '如果這個網站對您有幫助', 'If this site has helped you', card);
     textBlock('h3', "font-family:inherit;font-size:22px;font-weight:700;color:#262523;margin:0 0 8px", '請我喝杯咖啡', 'Buy me a coffee', card);

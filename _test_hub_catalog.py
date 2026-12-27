@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 from _sync_hub_catalog import (ROOT, CardList, article_pictures, category_chips_by_slug, load_catalog, load_overrides,
                                load_topics, public_catalog, render_topic_index,
-                               render_card, sync_card, sync_source)
+                               render_card, set_article_picture, sync_card, sync_source)
 
 
 class HubCatalogTests(unittest.TestCase):
@@ -313,6 +313,17 @@ class HubCatalogTests(unittest.TestCase):
                 path.write_text(json.dumps(invalid), encoding='utf-8')
                 with self.assertRaises(ValueError):
                     load_overrides([self.first], root)
+
+    def test_article_header_gets_one_drawing_or_none(self):
+        page = ('<main id="main-content">\n<section class="pt-12">\n <div class="max-w-3xl mx-auto px-5 sm:px-8">\n'
+                ' <h1>Title</h1></div></section><div class="al-pic">other</div></main>')
+        once = set_article_picture(page, 'zoster')
+        self.assertIn('<div class="dn-art-head max-w-3xl mx-auto px-5 sm:px-8">\n <div class="al-pic"><svg', once)
+        self.assertEqual(set_article_picture(once, 'zoster'), once)
+        self.assertEqual(set_article_picture(once, 'hand').count('<use '), 1)
+        self.assertEqual(set_article_picture(once, None), page)
+        with self.assertRaises(ValueError):
+            set_article_picture('<main><article></article></main>', 'zoster')
 
     def test_public_dermatitis_cards_never_inherit_psoriasis_topic_labels(self):
         catalog = load_catalog()

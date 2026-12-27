@@ -123,7 +123,7 @@ article h2[id]{scroll-margin-top:84px}
   :root[data-theme="dark"] :is(.tool-meta-chip.scope,.tool-ref a.pmid){background:#222a32;color:#b9cbdb;border-color:#3f5264}
   :root[data-theme="dark"] :is(.alert strong,.myth-card .myth,.sev-card.severe .lbl,.ham-cell.severe .stage,.compare-cell.bad .compare-title){color:#fca5a5}
   :root[data-theme="dark"] :is(.myth-card .truth,.sev-card.mild .lbl,.compare-cell.good .compare-title){color:#86efac}
-  :root[data-theme="dark"] :is(.tldr strong,.insight .lbl,.sev-card.moderate .lbl,.infographic .infographic-title){color:#fde68a}
+  :root[data-theme="dark"] :is(.tldr strong,.insight .lbl,.sev-card.moderate .lbl){color:#fde68a}
   :root[data-theme="dark"] :is(.nhi .lbl){color:#b9cbdb}
   :root[data-theme="dark"] :is(.advanced .lbl){color:var(--ac)}
   :root[data-theme="dark"] :is(.key-points .lbl,.key-fact .lbl,.scar-card .tx,.faq-cat-pill){color:var(--teal-deep)}
@@ -157,7 +157,7 @@ article h2[id]{scroll-margin-top:84px}
   :root[data-theme="dark"] :is([style*="color:#9a3412"],[style*="color:#7c2d12"]){color:#fed7aa!important}
   :root[data-theme="dark"] :is([style*="color:#5b21b6"]){color:#ddd6fe!important}
   :root[data-theme="dark"] :is([style*="color:#1e3a8a"]){color:#bfdbfe!important}
-  :root[data-theme="dark"] :is(#dn-resume-toast,#dn-en-banner,#dn-inline-toc,#dn-font-sizer){background:var(--surface)!important;border-color:#48433b!important;color:var(--ink)!important}
+  :root[data-theme="dark"] :is(#dn-resume-toast,#dn-en-banner,#dn-font-sizer){background:var(--surface)!important;border-color:#48433b!important;color:var(--ink)!important}
   :root[data-theme="dark"] #dn-en-banner a{color:var(--teal-deep)!important}
 }
 
@@ -169,8 +169,10 @@ article h2[id]{scroll-margin-top:84px}
 .prose,.prose-zh,.prose-en,#proseZh,#proseEn,article.prose{font-size:16px!important;line-height:1.85!important;font-family:var(--sans)}
 .prose p,.prose-zh p,.prose-en p,#proseZh p,#proseEn p,article.prose p,article.prose li,.prose-zh li,.prose-en li,#proseZh li,#proseEn li{font-size:16px!important;line-height:1.85!important}
 :root:not([data-theme="dark"]) :is(.prose,.prose-zh,.prose-en,#proseZh,#proseEn,article.prose){color:#3d3830}
-#proseZh h2,#proseEn h2,article.prose h2{font-size:22px;line-height:1.4;margin:52px 0 14px;padding:0;border:0}
-#proseZh>h2:first-child,#proseEn>h2:first-child{margin-top:24px}
+/* A section starts with a rule across the column, like the sections of the home page (D-50). */
+:is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) h2{margin:56px 0 16px;padding:12px 0 0;border:0;border-top:1.5px solid var(--ink);font-size:24px;line-height:1.45}
+:is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en)>h2:first-child{margin-top:8px}
+@media (max-width:639px){:is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) h2{font-size:22px}}
 #proseZh h3,#proseEn h3,article.prose h3{font-size:18px}
 /* The one-sentence conclusion under a title is the lede, not a box; the dates are plain text. */
 .dn-tldr{background:none!important;border:0!important;padding:0!important;font-size:18px!important;line-height:1.8!important;color:var(--ink-2)}
@@ -254,7 +256,7 @@ main{overflow-wrap:break-word}
 @media (min-width:1180px){body:has(> #dn-toc-float) #dn-inline-toc{display:none}}
 
 /* Journal monthly report: one card per appraised study (2026-11). */
-.jr-entry{background:var(--surface,#fff);border:1px solid var(--border);border-radius:16px;padding:20px 22px 16px;margin:26px 0;box-shadow:0 10px 24px -18px rgba(70,96,122,.35)}
+.jr-entry{border-bottom:1px solid var(--border);padding:20px 0 24px}
 .jr-head{display:flex;gap:12px;align-items:flex-start}
 .jr-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--teal-deep);color:#fff;font:700 16px/1 var(--sans);margin-top:3px}
 .prose-zh .jr-head h3,.prose-en .jr-head h3{margin:0;font-family:inherit;font-size:22px;line-height:1.45;color:var(--ink)}
@@ -268,12 +270,12 @@ main{overflow-wrap:break-word}
 .jr-field{margin:18px 0 0}
 .prose-zh .jr-lbl,.prose-en .jr-lbl{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--teal-deep)}
 .prose-zh .jr-field>p:not(.jr-lbl),.prose-en .jr-field>p:not(.jr-lbl){margin:4px 0}
-.jr-take{margin:20px 0 6px;padding:14px 16px;border-radius:12px;background:#eef1f4;border-left:4px solid var(--teal)}
+.jr-take{margin:20px 0 6px;padding:14px 16px;border-radius:4px;background:#eef1f4}
 .prose-zh .jr-take p:not(.jr-lbl),.prose-en .jr-take p:not(.jr-lbl){margin:4px 0;color:var(--ink)}
 .jr-notes{margin:16px 0 0;padding-top:10px;border-top:1px dashed var(--border);font-size:14px;line-height:1.75;color:var(--ink-2)}
 .prose-zh .jr-notes p,.prose-en .jr-notes p{margin:6px 0}
 .prose-zh .jr-more,.prose-en .jr-more{font-size:14px;margin:10px 0 0}
-@media (max-width:640px){.jr-entry{padding:16px 14px 12px}.prose-zh .jr-src,.prose-en .jr-src,.prose-zh .jr-ev,.prose-en .jr-ev{margin-left:0}.prose-zh .jr-head h3,.prose-en .jr-head h3{font-size:18px}}
+@media (max-width:640px){.prose-zh .jr-src,.prose-en .jr-src,.prose-zh .jr-ev,.prose-en .jr-ev{margin-left:0}.prose-zh .jr-head h3,.prose-en .jr-head h3{font-size:18px}}
 :root[data-theme="dark"] .jr-take{background:#222a32}
 :root[data-theme="dark"] .jr-b-high{background:#14532d;color:#bbf7d0}
 :root[data-theme="dark"] .jr-b-mid{background:#422006;color:#fde68a}
@@ -284,10 +286,9 @@ main{overflow-wrap:break-word}
 
 /* "For health professionals" section of two-tier articles (author choice 2026-11-18, option 1):
    a centred divider heading and an audience line instead of a boxed panel. */
-#proseZh h2.dn-pro-h2,#proseEn h2.dn-pro-h2{display:flex;align-items:center;gap:14px;border-left:0;padding-left:0;margin:60px 0 6px;font-size:16px;letter-spacing:.06em;color:var(--teal-deep)}
+#proseZh h2.dn-pro-h2,#proseEn h2.dn-pro-h2{display:flex;align-items:center;gap:14px;border:0;padding:0;margin:60px 0 6px;font-size:16px;letter-spacing:.06em;color:var(--teal-deep)}
 #proseZh h2.dn-pro-h2::before,#proseZh h2.dn-pro-h2::after,#proseEn h2.dn-pro-h2::before,#proseEn h2.dn-pro-h2::after{content:'';flex:1;height:1px;background:var(--border)}
 #proseZh .dn-pro-who,#proseEn .dn-pro-who{text-align:center;font-size:.87em!important;line-height:1.6!important;color:var(--muted);margin:0 0 20px}
-#proseZh .dn-pro h3,#proseEn .dn-pro h3{border-left:3px solid var(--teal);padding-left:10px}
 
 /* Older articles' clinician panels (.advanced) take the same unboxed look (author request 2026-11-18:
    every article outside /exam). A heading directly before the panel becomes the centred divider and the
@@ -295,28 +296,24 @@ main{overflow-wrap:break-word}
 :is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) .advanced{background:none;border:0;border-radius:0;padding:0;margin:10px 0 26px;box-shadow:none}
 :is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) .advanced .lbl{display:flex;align-items:center;gap:14px;margin:30px 0 14px;font-size:14px;letter-spacing:.06em;text-transform:none;font-weight:700;color:var(--teal-deep)}
 :is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) .advanced .lbl::before,:is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) .advanced .lbl::after{content:'';flex:1;height:1px;background:var(--border)}
-:is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) h2:has(+ .advanced){display:flex;align-items:center;gap:14px;border-left:0;padding-left:0;margin:60px 0 6px;font-size:16px;letter-spacing:.06em;color:var(--teal-deep)}
+:is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) h2:has(+ .advanced){display:flex;align-items:center;gap:14px;border:0;padding:0;margin:60px 0 6px;font-size:16px;letter-spacing:.06em;color:var(--teal-deep)}
 :is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) h2:has(+ .advanced)::before,:is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) h2:has(+ .advanced)::after{content:'';flex:1;height:1px;background:var(--border)}
 :is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) h2 + .advanced > .lbl{display:block;text-align:center;margin:0 0 20px;font-size:14px;letter-spacing:normal;font-weight:400;color:var(--muted)}
 :is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) h2 + .advanced > .lbl::before,:is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) h2 + .advanced > .lbl::after{content:none}
-:is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) .advanced h3{border-left:3px solid var(--teal);padding-left:10px}
 /* Numeric citation markers in article prose are small superscripts so they do not interrupt reading (author request 2026-11-18). */
 .dn-cite{font-size:.68em;line-height:0;vertical-align:super;color:var(--muted);font-weight:400;margin-left:1px;white-space:nowrap;letter-spacing:0}
-/* Disease-overview FAQ: one white panel of collapsible questions, thin dividers (author choice 2026-11-19). */
-.dn-faq{background:var(--surface,#fff);border:1px solid var(--border);border-radius:14px;margin:16px 0 26px;box-shadow:0 8px 18px -10px rgba(70,96,122,.12);overflow:hidden}
-.dn-faq-item+.dn-faq-item{border-top:1px solid var(--line)}
-.dn-faq-item>summary{display:block;list-style:none;cursor:pointer;position:relative;padding:15px 48px 15px 54px}
+/* Disease-overview FAQ: collapsible questions between thin rules (white panel 2026-11-19, unboxed 2026-12-27, D-50). */
+.dn-faq{margin:0 0 32px}
+.dn-faq-item{border-bottom:1px solid var(--border)}
+.dn-faq-item>summary{display:block;list-style:none;cursor:pointer;position:relative;padding:15px 40px 15px 0}
 .dn-faq-item>summary::-webkit-details-marker{display:none}
-.dn-faq-item>summary::before{content:'Q';position:absolute;left:16px;top:15px;width:26px;height:26px;border-radius:8px;background:var(--dn-faq-badge,#eef1f4);color:var(--teal-deep);font:700 12px/26px var(--sans);text-align:center}
-.dn-faq-item>summary::after{content:'+';position:absolute;right:18px;top:12px;font:400 22px/1.3 var(--sans);color:var(--teal-deep);transition:transform .2s}
+.dn-faq-item>summary::after{content:'+';position:absolute;right:4px;top:12px;font:400 22px/1.3 var(--sans);color:var(--teal-deep);transition:transform .2s}
 .dn-faq-item[open]>summary::after{transform:rotate(45deg)}
 .dn-faq-item>summary:focus-visible{outline:2px solid #46607a;outline-offset:-2px;border-radius:10px}
 :is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) .dn-faq-item>summary h3{margin:0;padding:0;border:0;font-size:16px;line-height:1.6;font-weight:600;color:var(--ink)}
 :is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) .dn-faq-item>summary:hover h3{color:var(--teal-deep)}
-:is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) .dn-faq-item>:not(summary){margin:0 22px 14px 54px}
+:is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) .dn-faq-item>:not(summary){margin:0 40px 16px 0}
 :is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) .dn-faq-item[open]>summary+*{margin-top:2px}
-@media (max-width:520px){.dn-faq-item>summary{padding:14px 42px 14px 48px}.dn-faq-item>summary::before{left:12px}:is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) .dn-faq-item>:not(summary){margin:0 16px 14px 48px}}
-:root[data-theme="dark"] .dn-faq{--dn-faq-badge:var(--mint-soft)}
 @media print{.dn-faq-item>summary::after{display:none}.dn-faq-item::details-content{content-visibility:visible;display:block;height:auto}}
 /* Legacy fragment targets kept before a heading when a rewritten page changes its section ids. */
 .dn-legacy-anchor{display:block;height:0;scroll-margin-top:84px}
@@ -474,3 +471,100 @@ main>.dn-docband.dn-docband{content-visibility:visible}
 .dn-docband :focus-visible{outline-color:#f3eee6}
 @media (max-width:767px){.dn-docband>div{grid-template-columns:minmax(0,1fr);padding-top:28px;padding-bottom:28px}}
 /* tiles:start (_gen_tiles.py) */:root{--il-ink:#262523;--il-slate:#46607a;--il-air:#e3e9ed;--il-epi:#f7e3d3;--il-derm:#eec9b0;--il-skin:#d9a58a;--il-blush:#dc8470;--il-horn:#fbf6ee;--il-vessel:#b5483a;--il-fat:#f1dba6;--il-pig:#6b4636;--il-fluid:#c3d3de;}:root[data-theme="dark"]{--il-ink:#ece7df;--il-slate:#a9bccd;--il-air:#26323c;--il-epi:#7d5c4b;--il-derm:#5e4438;--il-skin:#b98469;--il-blush:#a85547;--il-horn:#cfc4b4;--il-vessel:#ef9a88;--il-fat:#a88a52;--il-pig:#2c1b14;--il-fluid:#7f98ab;}/* tiles:end */
+/* Article pages, approved 2026-12-27 (D-50): ruled sections on the page itself instead of boxes,
+   the drawing of the topic in the header and beside the related articles. */
+.dn-art-head{position:relative}
+.dn-art-head>.al-pic{float:right;width:88px;margin:0 0 8px 20px}
+@media (min-width:640px){.dn-art-head>.al-pic{width:96px}}
+@media (min-width:1180px){.dn-art-head>.al-pic{float:none;position:absolute;left:calc(100% + 16px);top:36px;width:min(224px,calc(50vw - 408px));margin:0;--lw:1.3}}
+#article-quick-links#article-quick-links{border:solid var(--border)!important;border-width:1.5px 0 1px!important;border-top-color:var(--ink)!important;border-radius:0!important;padding:12px 0 16px!important}
+#article-quick-links#article-quick-links a{text-decoration:none}
+#article-quick-links#article-quick-links a:hover{text-decoration:underline}
+@media (min-width:640px){#article-quick-links ul{columns:2;column-gap:32px}#article-quick-links li{break-inside:avoid}}
+.dn-static-toc{border:0;border-bottom:1px solid var(--border);border-radius:0;padding:0;margin:-24px 0 24px}
+.dn-static-toc>summary{display:flex;align-items:center;min-height:56px;list-style:none;font-size:16px;font-weight:700;color:var(--ink)}
+.dn-static-toc>summary::-webkit-details-marker{display:none}
+.dn-static-toc>summary::after{content:"";width:8px;height:8px;margin:-4px 6px 0 auto;border:solid var(--ac);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.dn-static-toc[open]>summary::after{margin-top:4px;transform:rotate(225deg)}
+/* Sections */
+article.max-w-3xl h3{margin:32px 0 8px;padding-left:0;border-left:0;color:var(--ink)}
+article.max-w-3xl :is(.qa,.qa-card,.myth-card,.acid-card,.card,.jr-head,.scar-card,.protocol-card,.key-fact)>h3:first-child{margin-top:0}
+:lang(zh) article.max-w-3xl :is(h2,h3){word-break:keep-all;overflow-wrap:anywhere}
+/* Key points: ruled lines */
+.max-w-3xl .key-points{background:none;border:0;border-radius:0;padding:0;margin:0 0 32px}
+.max-w-3xl .key-points ul{list-style:none;padding:0;margin:0}
+:is(#proseZh,#proseEn,.prose) .key-points li{position:relative;margin:0;padding:14px 0 14px 22px;border-bottom:1px solid var(--border)}
+.key-points li::before{content:"";position:absolute;left:2px;top:1.65em;width:7px;height:7px;border-radius:50%;background:#d9a07f}
+/* Notes: a tinted slip without a frame. Sand for remarks, blue for coverage, red for danger. */
+.max-w-3xl :is(.insight,.tldr:not(p),.disclaimer,.callout,.pearl,.key-fact,.nhi,.alert,.warn,.dn-patient-answer,blockquote,[style*="border-left:3px"],[style*="border-left:4px"],[style*="background:#eef1f4; border:1px"]):not(nav,.dn-tldr){border:0!important;border-radius:4px!important;box-shadow:none!important}
+.max-w-3xl :is(.insight,.tldr:not(p),.disclaimer,.callout,.nhi,.alert,.dn-patient-answer){padding:18px 24px}
+@media (max-width:639px){.max-w-3xl :is(.insight,.tldr:not(p),.disclaimer,.callout,.nhi,.alert,.dn-patient-answer){padding:16px 18px}}
+.max-w-3xl :is(.insight,.tldr:not(p),.disclaimer:not(.disclaimer--urgent),.callout){background:#f7f1e3;color:var(--ink-2)}
+.max-w-3xl .nhi{background:#eef1f4}
+.max-w-3xl :is(.alert,.warn,.insight.dn-urgent){background:#fbece6}
+.max-w-3xl :is(.alert,.alert strong,.warn){color:#7d2a1c}
+.max-w-3xl :is(.insight,.nhi,.key-points,.key-fact) .lbl{margin-bottom:8px;font-size:16px;line-height:1.6;letter-spacing:0;text-transform:none}
+.max-w-3xl .insight .lbl{color:#7c4a14}
+.max-w-3xl .insight.dn-urgent .lbl{color:#962f1f}
+.max-w-3xl .key-fact .lbl::before{content:none}
+@media screen{
+:root:not([data-theme="dark"]) .max-w-3xl :is(.key-fact:not(.key-fact--urgent),.dn-patient-answer,blockquote,[style*="background:#f5f2ec"],[style*="background:#f8f6f1"]):not(.dn-tldr,nav){background:#f5f2ec!important}
+:root:not([data-theme="dark"]) .max-w-3xl :is([style*="background:#fff7ed"],[style*="background:#fffbeb"],[style*="background:#fef3c7;border-left"]):not(.dn-tldr){background:#f7f1e3!important}
+}
+/* Questions, myths and product cards: rows between rules */
+.max-w-3xl :is(.qa,.qa-card,.myth-card,.acid-card){background:none!important;border:0!important;border-bottom:1px solid var(--border)!important;border-radius:0!important;box-shadow:none!important;padding:20px 0!important;margin:0!important;transform:none!important}
+.max-w-3xl .myth-card :is(.myth,.truth)::before{left:2px;width:auto;height:auto;background:none;font-weight:700}
+.max-w-3xl .myth-card .myth::before{content:"✕";top:0;color:#b5412e}
+.max-w-3xl .myth-card .truth::before{content:"✓";top:10px;color:#2d6e4a}
+.max-w-3xl.max-w-3xl details:is(.faq,.qa){padding:0!important;background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;box-shadow:none;margin:0}
+.max-w-3xl.max-w-3xl details:is(.faq,.qa) summary{padding:15px 40px 15px 0;font-size:16px}
+.max-w-3xl.max-w-3xl details:is(.faq,.qa) summary::before{content:none}
+.max-w-3xl.max-w-3xl details:is(.faq,.qa) summary::after{right:4px}
+.max-w-3xl.max-w-3xl details:is(.faq,.qa) :is(.ans,.a){padding:0 40px 16px 0;margin:0;border:0}
+/* Coloured cells keep their colour, which means something, and lose the bubble shape */
+.max-w-3xl :is(.metric,.scar-card,.sev-card,.compare-cell,.ladder-step,.stat-strip,.protocol-card,.pc-item,.pc-pros,.pc-limits,.type-cell,.trigger-cell,.ham-cell,.wave-card,.card){border-radius:4px;box-shadow:none}
+/* Figures: on the page, between two rules */
+article.max-w-3xl :is(.fig,.figure,.infographic,.dn-med-fig,div[style*="background:linear-gradient(135deg"]){background:none!important;border:solid var(--border)!important;border-width:1px 0!important;border-radius:0!important;box-shadow:none!important;padding:16px 0 12px!important;margin:28px 0!important}
+.max-w-3xl :is(.fig,.figure,.dn-med-fig) :is(figcaption,.figcap){text-align:left;font-size:14px;font-style:normal}
+.max-w-3xl :is(.fig,.figure) .dn-med-enlarge{margin:4px 0 0}
+.max-w-3xl :is(h2,h3)+:is(.fig,.figure,.dn-med-fig){border-top:0!important;padding-top:0!important;margin-top:12px!important}
+article.max-w-3xl :is(.fig,.figure,.infographic,.dn-med-fig) :is(.fig,.figure,.infographic,.dn-med-fig){border:0!important;padding:0!important;margin:0!important}
+/* Tables */
+.dn-table-scroll{--tb:var(--bg);border-radius:0;margin:20px 0 28px}
+.max-w-3xl table.dn{border:0;border-radius:0;box-shadow:none;background:none}
+.max-w-3xl table.dn th:not([style*="background"]){background:none;color:var(--ink);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.max-w-3xl table.dn tbody th:not([style*="background"]){border-top:0;border-bottom:1px solid var(--border)}
+.max-w-3xl table.dn td{border-bottom:1px solid var(--border)}
+/* A short first column (role, design) must not shrink to one character a line on a phone. */
+.max-w-3xl table.dn tr>:first-child:not([colspan]){min-width:4.6em}
+.max-w-3xl table.dn tr:last-child td{border-bottom:1px solid var(--ink)}
+.dn-table-scroll caption{padding:0 0 10px;font-weight:700;color:var(--ink)}
+article.max-w-3xl.max-w-3xl :is(ol.references,#references+ol){background:none;border:0;border-radius:0;box-shadow:none;margin:0;padding:0 0 0 28px}
+/* Physicians' part, author, related articles */
+#dn-related-static>div{border-top:1.5px solid var(--ink);padding-top:12px}
+.dn-rel-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 16px}
+.dn-rel-title{font-size:22px;font-weight:700;line-height:1.5;color:var(--ink)}
+:root:is(:lang(zh-Hant),:lang(en)) :is(.dn-rel-title,.dn-related-card b){font-family:var(--serif)}
+.dn-rel-head a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:var(--ac)}
+.dn-related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.dn-related-card{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--border);color:var(--ink);text-decoration:none}
+.dn-related-card .al-pic{width:96px;height:80px}
+.dn-related-card>span{min-width:0}
+.dn-related-card small{display:block;margin-bottom:2px;font-size:12px;font-weight:700;color:var(--ac)}
+.dn-related-card b{display:block;font-size:16px;font-weight:700;line-height:1.5}
+.dn-related-card:hover b,.dn-rel-head a:hover{color:var(--ac);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:639px){.dn-related-grid{grid-template-columns:minmax(0,1fr)}}
+@media print{.dn-art-head>.al-pic,.dn-related-card .al-pic{display:none}}
+@media screen{
+:root[data-theme="dark"] .max-w-3xl :is(.insight,.tldr:not(p),.disclaimer:not(.disclaimer--urgent),.callout){background:#2e2820;color:var(--ink)}
+:root[data-theme="dark"] .max-w-3xl .insight .lbl{color:#eac58f}
+:root[data-theme="dark"] .max-w-3xl .nhi{background:#222a32;color:var(--ink)}
+:root[data-theme="dark"] .max-w-3xl :is(.alert,.insight.dn-urgent){background:#38241f;color:var(--ink)}
+:root[data-theme="dark"] .max-w-3xl :is(.alert strong,.insight.dn-urgent .lbl){color:#f2b3a3}
+:root[data-theme="dark"] .max-w-3xl .myth-card .myth::before{color:#fca5a5}
+:root[data-theme="dark"] .max-w-3xl .myth-card .truth::before{color:#86efac}
+:root[data-theme="dark"] article.max-w-3xl :is(.fig,.figure,.infographic,.dn-med-fig,div[style*="background:linear-gradient(135deg"]){--ink:#262523;--ink-2:#4d4a45;--muted:#6b675f;--ac:#46607a;--teal-deep:#46607a;background:#fff!important;color:#262523;padding:16px!important}
+:root[data-theme="dark"] .max-w-3xl :is(.dn-tldr,.qa,.qa-card,.myth-card,.acid-card,.dn-static-toc,details.faq,ol.references,#references+ol){background:none!important}
+:root[data-theme="dark"] .max-w-3xl table.dn,:root[data-theme="dark"] .max-w-3xl table.dn tbody tr:nth-child(even){background:none}
+:root[data-theme="dark"] .max-w-3xl table.dn th:not([style*="background"]){background:none!important}
+}

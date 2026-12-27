@@ -110,6 +110,27 @@ def set_picture(card: str, name: str) -> str:
     return f'{opening[0]}<div class="al-pic">{picture(name)}</div>{card[opening.end():].lstrip()}'
 
 
+ARTICLE_HEAD_RE = re.compile(
+    r'(<main\b[^>]*>\s*<section\b[^>]*>\s*)<div class="(?:dn-art-head )?max-w-3xl mx-auto px-5 sm:px-8">'
+    r'(\s*)(?:<div class="al-pic">[\s\S]*?</div>)?')
+
+
+def set_article_picture(source: str, name: str | None) -> str:
+    """The drawing of the article's topic in its header. The plain piece of skin says nothing
+    about an article by itself, so an article without a drawing of its own has none here."""
+    head = ARTICLE_HEAD_RE.search(source)
+    if head is None:
+        if name:
+            raise ValueError("article header not found")
+        return source
+    opening = 'max-w-3xl mx-auto px-5 sm:px-8">' + head[2]
+    if name:
+        markup = f'<div class="dn-art-head {opening}<div class="al-pic">{picture(name)}</div>'
+    else:
+        markup = f'<div class="{opening}'
+    return source[:head.start()] + head[1] + markup + source[head.end():]
+
+
 def ensure_chips(card: str, metadata: dict, language: str = "zh",
                  shared: tuple[str, str, str] | None = None) -> str:
     """Add a missing category/topic chip at the start of the card's meta row."""
@@ -589,6 +610,17 @@ def main() -> int:
                         # Compare decoded markup, not equivalent entity spellings.
                         if html.unescape(card) != html.unescape(normalized):
                             raise ValueError(f"{target.relative_to(ROOT)}: stale card metadata: {slug}")
+    for item in articles:
+        path = ROOT / "blog" / f'{item["slug"]}.html'
+        with path.open(encoding="utf-8", newline="") as stream:
+            source = stream.read()
+        try:
+            updated = set_article_picture(source, pictures.get(item["slug"]))
+        except ValueError as error:
+            raise ValueError(f"{path.relative_to(ROOT)}: {error}") from None
+        if args.check and source != updated:
+            raise ValueError(f"{path.relative_to(ROOT)}: stale header drawing; regenerate hubs")
+        pending.append((path, updated, source != updated))
     # Validate every target before writing any of them.
     if not args.check:
         for path, updated, changed in pending:

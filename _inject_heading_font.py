@@ -5,8 +5,8 @@
 The approved 2026-12-22 design sets titles in Noto Serif. The full CJK family is dozens of
 unicode-range files, which _normalize_css_links.py removed on purpose, and most phones have
 no Chinese serif installed. Google Fonts' ``text=`` parameter returns one small file with
-exactly the requested characters, so each page asks for the characters of its own h1-h3 and
-[data-dn-serif-text] elements. font-loader.js applies it after the first paint; CJK glyphs
+exactly the requested characters, so each page asks for the characters of its own h1-h3,
+related-article titles and [data-dn-serif-text] elements. font-loader.js applies it after the first paint; CJK glyphs
 are full width in both fonts, so the swap does not move the text.
 
 Runs last in the regenerate phase, on every page including the translated mirrors.
@@ -53,7 +53,9 @@ class Headings(HTMLParser):
         if tag in VOID:
             return
         serif, skip = (self.stack[-1][1], self.stack[-1][2]) if self.stack else (False, False)
-        self.stack.append((tag, serif or tag in ("h1", "h2", "h3") or "data-dn-serif-text" in data, skip or tag in SKIP))
+        # The titles under "You might also like" are serif in these two languages only.
+        related = self.lang[:2] in ("en", "zh") and self.lang != "zh-Hans" and re.search(r"\bdn-rel(?:-title|ated-card)\b", data.get("class") or "")
+        self.stack.append((tag, serif or tag in ("h1", "h2", "h3") or "data-dn-serif-text" in data or bool(related), skip or tag in SKIP))
 
     def handle_endtag(self, tag):
         for i in range(len(self.stack) - 1, -1, -1):
