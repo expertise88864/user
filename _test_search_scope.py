@@ -137,6 +137,30 @@ class SearchScopeTest(unittest.TestCase):
                                     '/ko/', '/ko/about.html', '/ko/blog/article.html',
                                     '/ja/exam/', '/ja/exam/fitz-45.html'})
 
+    def test_translated_exam_pages_stay_in_site_search_although_noindex(self):
+        """D-44 keeps them out of search engines, not out of the site's own search."""
+        import _run_pagefind as builder
+        from _gen_exam import PENDING_ATTR
+        def page(robots='', html_attr=''):
+            meta = f'<meta name="robots" content="{robots}">' if robots else ''
+            return f'<html lang="en"{html_attr}><head>{meta}</head><body><main><h1>Exam</h1></main></body></html>'
+        pages = {'exam/index.html': page(), 'exam/fitz-45.html': page(), 'exam/fitz-46.html': page('noindex,follow')}
+        for lang in ('en', 'ko', 'ja', 'zh-hans'):
+            pages[lang + '/exam/fitz-45.html'] = page('noindex,follow')          # finished translation
+            pages[lang + '/exam/index.html'] = page('noindex,follow', PENDING_ATTR)  # pending translation
+            pages[lang + '/exam/fitz-46.html'] = page('noindex,follow')          # hidden zh-Hant source
+            pages[lang + '/exam/fitz-47.html'] = page('noindex,follow')          # no zh-Hant source
+            pages[lang + '/about.html'] = page('noindex,follow')                 # not an exam page
+        with tempfile.TemporaryDirectory(prefix='pagefind-exam-') as folder:
+            root = Path(folder)
+            self.write_catalog(root)
+            for route, html in pages.items():
+                (root / route).parent.mkdir(parents=True, exist_ok=True)
+                (root / route).write_text(html, encoding='utf-8')
+            self.assertEqual(set(builder.indexable_glob(root).strip('{}').split(',')),
+                             {'exam/index.html', 'exam/fitz-45.html', 'en/exam/fitz-45.html',
+                              'ko/exam/fitz-45.html', 'ja/exam/fitz-45.html', 'zh-hans/exam/fitz-45.html'})
+
     def test_author_visibility_and_robots_apply_to_both_languages(self):
         import _run_pagefind as builder
         with tempfile.TemporaryDirectory(prefix='pagefind-visibility-') as folder:

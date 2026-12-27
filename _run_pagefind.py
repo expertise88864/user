@@ -129,6 +129,32 @@ def locked_binary(tool_root: Path | None = None) -> Path:
 EXAM_SEARCHABLE = re.compile(r'index|concepts(?:-p[0-9]+)?|kantor|mckee|fitz-[0-9]+')
 
 
+TRANSLATED_EXAM = re.compile(r'(?:en|ko|ja|zh-hans)/(exam/[a-z0-9-]+\.html)')
+PENDING_PAGE = re.compile(r'<html\b[^>]*\sdata-pending\b')  # _gen_exam.PENDING_ATTR
+
+
+def robots_noindex(html: str) -> bool:
+    parser = VisibleTextExtractor()
+    parser.feed(html)
+    parser.close()
+    return parser.noindex
+
+
+def hidden_from_site_search(root: Path, relative: str) -> bool:
+    """D-44: translated exam pages are noindex for search engines only.
+
+    Readers must still find them in the site's own search, so such a page
+    follows its zh-Hant source instead, and stays out while its translation
+    is pending. Everywhere else noindex also means "not in site search".
+    """
+    html = (root / relative).read_text(encoding='utf-8')
+    translated = TRANSLATED_EXAM.fullmatch(relative)
+    source = root / translated.group(1) if translated else None
+    if source is None or not source.is_file():
+        return robots_noindex(html)
+    return bool(PENDING_PAGE.search(html)) or robots_noindex(source.read_text(encoding='utf-8'))
+
+
 def indexable_glob(root: Path) -> str:
     """Limit the crawler to current public visibility, including EN mirrors.
 
@@ -154,10 +180,7 @@ def indexable_glob(root: Path) -> str:
             # indexing them would only duplicate or add empty hits.
             if target.parent.name == 'exam' and not EXAM_SEARCHABLE.fullmatch(target.stem):
                 continue
-            parser = VisibleTextExtractor()
-            parser.feed(target.read_text(encoding='utf-8'))
-            parser.close()
-            if not parser.noindex:
+            if not hidden_from_site_search(root, relative):
                 paths.append(relative)
     if not paths:
         raise ValueError('No indexable public HTML sources')
