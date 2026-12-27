@@ -195,34 +195,27 @@ module.exports = async function checkExamToc(browser) {
       results.push('desktop labels, typography, scrollspy, dark mode');
     }
 
-    // ============================================================ the text stands in the middle, the outline beside it
+    // ============================================================ outline and text are one block, as wide as the header (D-53)
     {
       const page = await open(desktop, '/exam/fitz-185');
       const layout = () => page.evaluate(() => {
         const text = document.querySelector('.ex-content').getBoundingClientRect(), side = document.querySelector('.ex-toc-side').getBoundingClientRect();
-        const root = document.documentElement;
-        return { off: (text.left + text.right) / 2 - root.clientWidth / 2, width: text.width, gap: text.left - side.right, left: side.left, side: side.width, over: root.scrollWidth - root.clientWidth };
+        const root = document.documentElement, size = s => parseFloat(getComputedStyle(document.querySelector(s)).fontSize);
+        return { off: (side.left + text.right) / 2 - root.clientWidth / 2, width: text.width, gap: text.left - side.right, left: side.left, side: side.width, over: root.scrollWidth - root.clientWidth, body: size('.ex-note li'), table: size('.ex-table td'), cite: size('.ex-note p.ex-cite') };
       });
-      for (const width of [1280, 1366, 1524, 1920, 2560]) {
+      for (const width of [1100, 1280, 1366, 1524, 1920, 2560]) {
         await page.setViewportSize({ width, height: 820 });
         const l = await layout();
-        assert.ok(Math.abs(l.off) <= 1, width + ': the text is centred, off by ' + l.off);
-        assert.equal(l.width, 656, width + ': the measure stays');
-        assert.ok(l.left >= 0 && l.gap >= 32 && l.side >= 220 && l.over <= 0, width + ': the outline fits beside it ' + JSON.stringify(l));
+        assert.ok(Math.abs(l.off) <= 1, width + ': the block is centred, off by ' + l.off);
+        assert.ok(width < 1280 ? l.width >= 760 : l.width === 800, width + ': the text uses the room ' + l.width);
+        assert.ok(l.left >= 0 && l.gap === 40 && l.side === 240 && l.over <= 0, width + ': the outline fits beside it ' + JSON.stringify(l));
+        assert.deepEqual([l.body, l.table, l.cite], [15, 14, 12], width + ': type sizes');
       }
-      await page.setViewportSize({ width: 1100, height: 820 });
-      const narrow = await layout();
-      assert.ok(narrow.gap >= 40 && narrow.left >= 0 && narrow.over <= 0, 'narrower, both still fit ' + JSON.stringify(narrow));
-      // With a small default font 80em is less than 1100px: the wide rule must not apply without the grid.
-      const guarded = await page.evaluate(() => {
-        const found = [], walk = rules => [...rules].forEach(rule => {
-          if (rule.conditionText && /80em/.test(rule.conditionText) && /ex-layout/.test(rule.cssText)) found.push(/1100px/.test(rule.conditionText));
-          else if (rule.cssRules) walk(rule.cssRules);
-        });
-        [...document.styleSheets].forEach(sheet => { try { walk(sheet.cssRules); } catch { /* another origin */ } });
-        return found;
-      });
-      assert.deepEqual(guarded, [true], 'the centred layout needs the grid');
+      const logo = await page.evaluate(() => [...document.querySelectorAll('header a')].find(a => a.offsetWidth).getBoundingClientRect().left - document.querySelector('.ex-toc-side').getBoundingClientRect().left);
+      // The logo tile has 4px of clear space around the drawing.
+      assert.ok(Math.abs(logo) <= 4, 'the outline starts under the logo, off by ' + logo);
+      await page.setViewportSize({ width: 1000, height: 820 });
+      assert.equal(await page.locator('.ex-note li').first().evaluate(e => getComputedStyle(e).fontSize), '16px', 'phones and tablets keep 16px');
       await page.setViewportSize({ width: 1524, height: 820 });
       // The chapter opens on its first section; the image links follow the notes and are in the outline.
       const first = await page.locator('.ex-note h2').first().evaluate(h => h.getBoundingClientRect().bottom);
@@ -233,7 +226,7 @@ module.exports = async function checkExamToc(browser) {
       const top = await page.locator('#links-h').evaluate(h => h.getBoundingClientRect().top);
       assert.ok(top >= 64 && top < 200, 'the links heading is clear of the header: ' + top);
       await page.close();
-      results.push('centred text, notes first, links in the outline');
+      results.push('one block under the header, notes first, links in the outline');
     }
 
     // ============================================================ short window: the sidebar follows, the page does not

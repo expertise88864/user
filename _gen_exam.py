@@ -4633,10 +4633,10 @@ body:not(.ex-quiz) .ex-opt input{display:none}
 .ex-layout{max-width:48rem;margin:0 auto;padding:3rem 1.25rem 4rem}
 .ex-content{min-width:0}
 .ex-toc-side{display:none}
-@media (min-width:1100px){.ex-layout{max-width:76rem;display:grid;grid-template-columns:250px minmax(0,41rem);gap:48px;justify-content:center}.ex-toc-side{display:block;position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto}.ex-toc-mobile{display:none}.ex-toc.ex-toc-side{border:0;border-right:1px solid var(--border);border-radius:0;background:none;padding:0 16px 0 0}}
-/* Wide enough (em: enlarged text counts too): the text stands in the middle of the window and the outline in the space
-   left of it (user decision 2026-12-25). Narrower, the two are centred together as above. */
-@media (min-width:1100px) and (min-width:80em){.ex-layout{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,41rem) minmax(0,1fr);gap:40px}.ex-content{grid-column:2}.ex-toc-side{box-sizing:border-box;width:min(250px,100%);justify-self:end}}
+/* Desktop: outline and text are one block as wide as the page header (70rem with its padding), text a step smaller
+   (user decision 2026-12-28, D-53). */
+@media (min-width:1100px){.ex-layout{max-width:70rem;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px}.ex-toc-side{display:block;position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto}.ex-toc-mobile{display:none}.ex-toc.ex-toc-side{border:0;border-right:1px solid var(--border);border-radius:0;background:none;padding:0 16px 0 0}
+.ex-content .ex-h1{font-size:30px}.ex-content :is(.ex-h2,.ex-note h2){font-size:20px}.ex-content .ex-h2.ex-h2-sm{font-size:18px}.ex-content h3{font-size:17px}.ex-content :is(.ex-note p,.ex-note li,.ex-stem,.ex-stmts,.ex-opt){font-size:15px;line-height:1.8}.ex-content .ex-note p.ex-cite{font-size:12px}.ex-content .ex-table{line-height:1.6}}
 .ex-toc{border:1px solid var(--border);border-radius:12px;background:#fff;padding:10px 14px;margin-bottom:16px;font-size:14px}
 .ex-toc summary{font-weight:700;cursor:pointer;padding:4px 0}
 .ex-toc ol{margin:6px -6px 0;padding-left:0;line-height:1.45;list-style:none}
@@ -4658,7 +4658,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef5f5;padding:0 6px;border-radius:4px}
 :root[data-theme="dark"] .ex-toc{background:#25231f;border-color:#38342e}
-:root[data-theme="dark"] .ex-toc.ex-toc-mobile{background:none}
+:root[data-theme="dark"] .ex-toc:is(.ex-toc-mobile,.ex-toc-side){background:none}
 :root[data-theme="dark"] .ex-toc a{color:#a9bccd}
 :root[data-theme="dark"] .ex-toc a:hover{background:rgba(169,188,205,.1)}
 :root[data-theme="dark"] .ex-toc a[aria-current="location"]{background:rgba(169,188,205,.2);color:#f5f2ec}
