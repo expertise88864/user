@@ -137,7 +137,7 @@ article h2[id]{scroll-margin-top:84px}
   :root[data-theme="dark"] :is(ol.references,#references+ol) a{color:#b9cbdb!important}
   :root[data-theme="dark"] :is(.cite,th .dn-cite){color:var(--ink-2)}
   :root[data-theme="dark"] .jr-num{color:#1a1816}
-  :root[data-theme="dark"] :is(.infographic,article figure[style],article div[style])>svg:has(text){--ink:#262523;--ink-2:#4d4a45;--muted:#6b675f;--ac:#46607a;--teal-deep:#46607a;background:#fff;border-radius:10px}
+  :root[data-theme="dark"] :is(.infographic,article figure[style],article div[style])>:is(svg:has(text),.dn-cut){--ink:#262523;--ink-2:#4d4a45;--muted:#6b675f;--ac:#46607a;--teal-deep:#46607a;background:#fff;border-radius:10px}
   :root[data-theme="dark"] .skin-layer strong{color:inherit}
   :root[data-theme="dark"] #dn-font-sizer button[aria-pressed="false"]{color:var(--ink-2)!important}
   :root[data-theme="dark"] .lang-select{background-color:var(--surface);color:var(--ink);border-color:var(--border)}

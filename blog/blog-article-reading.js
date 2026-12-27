@@ -586,7 +586,9 @@
       if (last && name.y - last[last.length - 1].y < 24) last.push(name); else blocks.push([name]);
     });
     var marks = body.filter(function (leaf) { return names.indexOf(leaf) < 0; });
-    var bars = marks.some(function (leaf) { return leaf.element.tagName === 'rect' && Math.abs(leaf.x - from) < 3 && (leaf.bar = true); });
+    // Every bar is marked, short ones too: they start at the axis and are as long as the scale makes them.
+    marks.forEach(function (leaf) { leaf.bar = leaf.element.tagName === 'rect' && Math.abs(leaf.x - from) < 3; });
+    var bars = marks.some(function (leaf) { return leaf.bar; });
     var ends = bars ? [] : marks.filter(function (leaf) { return leaf.text && leaf.x > to - 2 && (!given || leaf.x > to); });
     var first = below.filter(function (leaf) { return leaf.text && Math.abs(at(leaf) - from) < 5; })[0];
     var left = Math.max(5, first ? wide(first) / 2 + 1 : 0);

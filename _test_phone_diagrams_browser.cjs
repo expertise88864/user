@@ -70,6 +70,27 @@ module.exports = async function checkPhoneDiagrams(browser, { report } = {}) {
         assert.ok(row.label, name + ': keeps its name');
       });
       if (lang) continue;
+      // In the dark theme the narrow layout stands on the same white paper as the drawing it replaces.
+      const paper = await page.evaluate(() => {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        const found = [...document.querySelectorAll('.dn-cut')].filter(stack => stack.offsetWidth).map(stack => {
+          let node = stack;
+          while (node && getComputedStyle(node).backgroundColor === 'rgba(0, 0, 0, 0)') node = node.parentElement;
+          return node ? getComputedStyle(node).backgroundColor : 'none';
+        });
+        document.documentElement.removeAttribute('data-theme');
+        return found.filter(colour => colour !== 'rgb(255, 255, 255)');
+      });
+      assert.deepEqual(paper, [], file + ': white paper in the dark theme');
+      if (slug === 'jaki-switching-alopecia-areata') {
+        // 100% and 1% start at the same axis.
+        const bars = await page.evaluate(() => [...document.querySelectorAll('svg[data-phone*="chart"]')].map(svg => {
+          const rects = [...svg.parentNode.querySelectorAll('.dn-cut svg rect')].map(rect => rect.getBoundingClientRect()).filter(rect => rect.height > 8 && rect.width);
+          return rects.map(rect => Math.round(rect.left * 10) / 10);
+        }));
+        if (report) report('BARS', bars);
+        assert.ok(bars.some(row => row.length >= 5 && row.every(left => Math.abs(left - row[0]) < 0.3)), file + ': every bar starts at the axis ' + JSON.stringify(bars));
+      }
       await page.setViewportSize({ width: 1280, height: 900 });
       assert.equal(await page.evaluate(() => [...document.querySelectorAll('svg[data-phone]')].filter(svg => {
         const stack = svg.parentNode.querySelector('.dn-cut');
