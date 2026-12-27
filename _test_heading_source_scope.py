@@ -15,6 +15,12 @@ DOCUMENT = '<!doctype html><html><body><h1>Fixture</h1><h4 id="visual">Existing 
 
 
 class HeadingSourceScopeTests(unittest.TestCase):
+    def test_cover_card_titles_change_as_a_pair_and_later_sections_are_left_alone(self):
+        card = '<div class="mag-card-body"><span>封面</span><{0} data-en="A">甲</{0}><div class="mag-card-meta">日期</div></div>'
+        band = '<section><div><h3 data-en="B">乙</h3></div></section>'
+        for level in ('h2', 'h3'):
+            self.assertEqual(heading.normalize_content_headings(card.format(level) + band), card.format('h2') + band)
+
     def test_article_title_preserves_classes_across_valid_attribute_syntax(self):
         class Headings(HTMLParser):
             def __init__(self):

@@ -37,7 +37,8 @@ SKIP_DIRS = {".git", "node_modules", "__pycache__", "pagefind"}
 # tracking them would reject valid markup.
 TRACKED_TAGS = {"article", "section", "main", "header", "footer",
                 "nav", "aside", "html", "body",
-                "div", "ul", "ol", "table"}
+                "div", "ul", "ol", "table",
+                "h1", "h2", "h3", "h4", "h5", "h6"}
 
 # Tags that are self-closing / void per HTML5 (don't expect close tag)
 VOID_TAGS = {"br", "hr", "img", "input", "link", "meta", "area",

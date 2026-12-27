@@ -26,7 +26,8 @@ def snapshot(root: Path = ROOT, version: str = ASSET_VERSION) -> dict:
     if not re.fullmatch(r"\d{12}", version):
         raise ValueError("Asset release needs a 12-digit version")
     paths = sorted([*root.glob("blog/*.min.js"), *root.glob("assets/inline/*.js"),
-                    *root.glob("assets/*.css"), root / "assets/web-vitals.iife.js"])
+                    *root.glob("assets/*.css"), root / "assets/web-vitals.iife.js",
+                    root / "assets/tiles.svg"])
     if not list(root.glob("blog/*.min.js")) or not list(root.glob("assets/inline/*.js")):
         raise ValueError("Missing browser asset families")
     worker = (root / "sw.js").read_text(encoding="utf-8")

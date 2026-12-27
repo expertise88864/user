@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from _gen_asset_release import text_hash, validate_transition
+from _gen_asset_release import snapshot, text_hash, validate_transition
 from _normalize_css_links import ASSET_VERSION, normalize_file, normalize_text_color_utilities
 from _normalize_analytics import KEEPER, normalize
 import _check_third_party as third_party
@@ -90,6 +90,18 @@ class AssetReleaseTests(unittest.TestCase):
                 self.assertIn('media="screen"', result)
                 self.assertEqual(result.count('/assets/tw-mini.css'), 1)
                 self.assertFalse(normalize_file(str(page)))
+
+    def test_new_drawings_reach_returning_readers(self):
+        self.assertIn('assets/tiles.svg', snapshot()['assets'])
+        with tempfile.TemporaryDirectory() as directory:
+            page = Path(directory) / 'index.html'
+            page.write_text('<html><head></head><body><svg><use href="/assets/tiles.svg?v=202612270000#body"/></svg>'
+                            '<svg><use href="/assets/tiles.svg#hand"/></svg></body></html>', encoding='utf-8')
+            self.assertTrue(normalize_file(str(page)))
+            result = page.read_text(encoding='utf-8')
+            for name in ('body', 'hand'):
+                self.assertIn(f'/assets/tiles.svg?v={ASSET_VERSION}#{name}"', result)
+            self.assertFalse(normalize_file(str(page)))
 
     def test_windows_checkout_and_ubuntu_have_identical_release_digests(self):
         with tempfile.TemporaryDirectory() as directory:

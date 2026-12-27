@@ -99,8 +99,10 @@ def normalize_content_headings(html: str) -> str:
 
     html = ARTICLE_CARD_RE.sub(article_card_repl, html)
 
-    html = re.sub(r'(<div class="mag-card-body"[^>]*>.*?)<h3\b', r"\1<h2", html, flags=re.S)
-    html = html.replace("</h3><div class=\"mag-card-meta\"", "</h2><div class=\"mag-card-meta\"")
+    # Both tags of the card's own title, never a heading after the card: an unbounded
+    # match once turned only the opening tag of a later section's <h3> into <h2>.
+    html = re.sub(r'(<div class="mag-card-body"[^>]*>(?:(?!</?div\b|<h3\b).)*)<h3\b((?:(?!</?div\b).)*?)</h3>',
+                  r"\1<h2\2</h2>", html, flags=re.S)
     html = re.sub(r'(<div class="topic-card"[^>]*>)<h3\b', r"\1<h2", html)
     # Only match topic-desc paragraph; the previous |style= alternative was
     # too broad and mangled regular articles (e.g. laser-dermatology had

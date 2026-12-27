@@ -143,6 +143,7 @@ ARTICLE_AD_RE = re.compile(r'<script defer src="/assets/inline/article-ad\.js[^"
 BLOG_SHARED_SRC_RE = re.compile(r'(/blog/blog-shared\.min\.js)(?:\?v=\d+)?')
 TW_MINI_SRC_RE = re.compile(r"(/assets/tw-mini\.css)(?:\?v=\d+)?(?=[\"'])")
 SHARED_CSS_SRC_RE = re.compile(r'(/assets/dn-(?:below-fold|print)\.css)(?:\?v=\d+)?')
+DRAWINGS_SRC_RE = re.compile(r'(/assets/tiles\.svg)(?:\?v=\d+)?(?=#)')
 INLINE_SCRIPT_SRC_RE = re.compile(r'(/assets/inline/[a-z0-9-]+\.js)(?:\?v=\d+)?', re.I)
 
 
@@ -181,6 +182,7 @@ def normalize_file(path: str, fixed_points: FixedPoints | None = None) -> bool:
     next_src = BLOG_SHARED_SRC_RE.sub(rf"\1?v={ASSET_VERSION}", next_src)
     next_src = TW_MINI_SRC_RE.sub(rf"\1?v={ASSET_VERSION}", next_src)
     next_src = SHARED_CSS_SRC_RE.sub(rf"\1?v={ASSET_VERSION}", next_src)
+    next_src = DRAWINGS_SRC_RE.sub(rf"\1?v={ASSET_VERSION}", next_src)
     next_src = ICON_RE.sub(rf'\1?v={ICON_VERSION}"', next_src)
     next_src = INLINE_SCRIPT_SRC_RE.sub(rf"\1?v={ASSET_VERSION}", next_src)
     # No ads (D-43): an article written while they were on loses its script tag.
