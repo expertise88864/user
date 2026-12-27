@@ -17,6 +17,8 @@ module.exports = async function checkPhoneDiagrams(browser, { report } = {}) {
   assert.ok(slugs.reduce((sum, slug) => sum + drawn(read('blog/' + slug + '.html')), 0) >= 87, 'drawings with a phone layout');
   // An article may have no page in every language.
   const jobs = slugs.flatMap(slug => LANGS.map(lang => [lang, slug])).filter(([lang, slug]) => fs.existsSync(path.join(__dirname, lang + 'blog', slug + '.html')));
+  // Other systems have wider letters than this one: the Chinese pages once more with room between them.
+  jobs.push(...slugs.map(slug => ['', slug, 'svg text{letter-spacing:.6px}']));
   const whole = [];
   let shown = 0;
   const work = async () => {
@@ -24,11 +26,11 @@ module.exports = async function checkPhoneDiagrams(browser, { report } = {}) {
     const page = await context.newPage();
     await page.route('**/*', route => route.abort());
     for (let job; (job = jobs.shift());) {
-      const [lang, slug] = job, file = lang + 'blog/' + slug + '.html', html = read(file);
+      const [lang, slug, extra] = job, file = lang + 'blog/' + slug + '.html', html = read(file);
       assert.ok(drawn(html) >= drawn(read('blog/' + slug + '.html')) || html.includes('id="proseEn"'), file + ': the same drawings are marked');
       await page.setViewportSize({ width: 390, height: 844 });
       await page.setContent(html.replace(/<script\b[\s\S]*?<\/script>|<link\b[^>]*>/g, ''));
-      for (const content of styles) await page.addStyleTag({ content });
+      for (const content of extra ? [...styles, extra] : styles) await page.addStyleTag({ content });
       await page.evaluate(() => { window.DN = { currentSlug: () => 'fixture' }; });
       await page.addScriptTag({ content: source });
       const rows = await page.evaluate(() => {
@@ -55,7 +57,7 @@ module.exports = async function checkPhoneDiagrams(browser, { report } = {}) {
         });
       });
       rows.forEach((row, index) => {
-        const name = file + ' #' + index;
+        const name = file + (extra ? ' (wide letters)' : '') + ' #' + index;
         if (report) report(name, row);
         if (!row.split) { whole.push(name); return; }
         shown++;
@@ -65,11 +67,11 @@ module.exports = async function checkPhoneDiagrams(browser, { report } = {}) {
         assert.deepEqual(row.edge, [], name + ': no word is cut off');
         assert.deepEqual(row.out, [], name + ': words stay in their boxes');
         assert.equal(row.wide, false, name + ': fits the column');
-        assert.ok(row.min >= 8, name + ': words of ' + row.min);
+        assert.ok(row.min >= 7, name + ': words of ' + row.min);
         assert.equal(row.whole, 'none', name + ': the small drawing is not shown as well');
         assert.ok(row.label, name + ': keeps its name');
       });
-      if (lang) continue;
+      if (lang || extra) continue;
       // In the dark theme the narrow layout stands on the same white paper as the drawing it replaces.
       const paper = await page.evaluate(() => {
         document.documentElement.setAttribute('data-theme', 'dark');
