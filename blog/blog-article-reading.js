@@ -426,7 +426,7 @@
       if (!DN._diagramBundleLoading) {
         DN._diagramBundleLoading = new Promise(function (resolve, reject) {
           var s = document.createElement('script');
-          s.src = '/blog/blog-diagrams.min.js?v=202612262300';
+          s.src = '/blog/blog-diagrams.min.js?v=202612271500';
           s.defer = true;
           s.onload = resolve;
           s.onerror = reject;
@@ -822,7 +822,8 @@
       if (!document.getElementById('dn-resume-style')) {
         var st = document.createElement('style');
         st.id = 'dn-resume-style';
-        st.textContent = '@keyframes dn-toast-in{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}';
+        st.textContent = '@media (max-width:767px){#dn-resume-toast{bottom:calc(76px + env(safe-area-inset-bottom)) !important}}' +  // above the bottom bar
+          '@keyframes dn-toast-in{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}';
         document.head.appendChild(st);
       }
       document.body.appendChild(toast);

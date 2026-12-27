@@ -41,6 +41,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from _gen_en_pages import set_noindex
 from _inject_heading_font import inject as heading_font
 from _hans_routes import (HANS_DIR, ROOT, has_hans_mirror, hans_file_for,
                           hans_route_for, source_files, zh_route_for_file)
@@ -362,6 +363,8 @@ def finish_page(src: str, zh_route: str) -> str:
     s = re.sub(r'(<meta\s+property="og:locale:alternate"\s+content=")[^"]*(")',
                lambda m: m.group(1) + 'zh_TW' + m.group(2), s, count=1, flags=re.I)
     s = rewrite_jsonld_urls(s, zh_route)
+    if zh_route == '/exam' or zh_route.startswith('/exam/'):
+        s = set_noindex(s)  # D-44: search engines list only the zh-Hant exam pages
     # The language toggle, the notice's own link and the hreflang cluster keep
     # their zh-Hant targets; every other mirrored page link stays on zh-Hans.
     s = rewrite_internal_links(s)

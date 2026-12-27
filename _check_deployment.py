@@ -445,13 +445,12 @@ def main() -> int:
                 # It allows WebAssembly compilation only, not eval() of JavaScript.
                 "'wasm-unsafe-eval'",
                 "https://www.googletagmanager.com",
-                "https://pagead2.googlesyndication.com",
             ],
             "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
             # 2026-05-25 — img-src tightened: was `'self' data: https: blob:`
             # (wildcard https: = any host could serve images, real
             # exfiltration vector via injected <img>). Now explicit allow-
-            # list: 'self' + data: + blob: + GA/AdSense/doubleclick
+            # list: 'self' + data: + blob: + GA/doubleclick
             # tracking pixels + Giscus avatars. Wildcard `https:` is FORBIDDEN.
             "img-src": [
                 "'self'",
@@ -459,8 +458,6 @@ def main() -> int:
                 "blob:",
                 "https://www.google-analytics.com",
                 "https://www.googletagmanager.com",
-                "https://pagead2.googlesyndication.com",
-                "https://googleads.g.doubleclick.net",
                 "https://stats.g.doubleclick.net",
                 "https://avatars.githubusercontent.com",
             ],
@@ -476,29 +473,8 @@ def main() -> int:
                 "https://www.google-analytics.com",
                 "https://stats.g.doubleclick.net",
             ],
-            "frame-src": ["https://www.google.com", "https://googleads.g.doubleclick.net", "https://www.youtube.com"],
+            "frame-src": ["https://www.google.com", "https://www.youtube.com"],
         }
-        # Manual AdSense runtime, ad frames and traffic-quality checks (public policy only).
-        required_sources["script-src"].extend([
-            "https://ep2.adtrafficquality.google",
-            "https://tpc.googlesyndication.com",
-            "https://googleads.g.doubleclick.net",
-        ])
-        required_sources["connect-src"].extend([
-            "https://pagead2.googlesyndication.com",
-            "https://googleads.g.doubleclick.net",
-            "https://ep1.adtrafficquality.google",
-            "https://csi.gstatic.com",
-        ])
-        required_sources["img-src"].extend([
-            "https://ep1.adtrafficquality.google",
-            "https://tpc.googlesyndication.com",
-        ])
-        required_sources["frame-src"].extend([
-            "https://pagead2.googlesyndication.com",
-            "https://ep2.adtrafficquality.google",
-            "https://tpc.googlesyndication.com",
-        ])
         for name, sources in required_sources.items():
             for source in sources:
                 require_csp_source(errors, directives, name, source)
@@ -517,6 +493,12 @@ def main() -> int:
         # Clarity is switched off (privacy page, section 2-2): no policy may let it back in.
         for directive in ("script-src", "img-src", "connect-src"):
             for source in ("https://www.clarity.ms", "https://*.clarity.ms"):
+                forbid_csp_source(errors, directives, directive, source)
+        # No ads (D-43): bringing them back starts with the owner, then this list.
+        for directive in ("script-src", "img-src", "connect-src", "frame-src"):
+            for source in ("https://pagead2.googlesyndication.com", "https://tpc.googlesyndication.com",
+                           "https://googleads.g.doubleclick.net", "https://ep1.adtrafficquality.google",
+                           "https://ep2.adtrafficquality.google"):
                 forbid_csp_source(errors, directives, directive, source)
         # 'wasm-unsafe-eval' is the narrow WebAssembly permission; JavaScript eval stays blocked.
         forbid_csp_source(errors, directives, "script-src", "'unsafe-eval'")

@@ -70,6 +70,65 @@ test('a language without published exam notes never asks for their index', async
   assert.deepEqual(asked, []);
 });
 
+test('a mistyped name is searched under the right one, and the reader is told', async () => {
+  const index = [{ title: '異位性皮膚炎', url: '/blog/atopic-dermatitis-overview', search: '異位性皮膚炎' },
+    { title: '圓禿', url: '/blog/alopecia-areata', search: '圓禿' }, { title: '痘痘', url: '/blog/acne-overview', search: '痘痘' },
+    { title: 'Dupilumab', url: '/blog/dupilumab-long-term-maintenance', search: 'dupilumab' },
+    { title: '帶狀疱疹', url: '/blog/herpes-zoster-overview', search: '帶狀疱疹' }];
+  for (const [typed, name, url] of [
+    ['異味性皮膚炎', '異位性皮膚炎', '/blog/atopic-dermatitis-overview'], ['異位皮膚炎', '異位性皮膚炎', '/blog/atopic-dermatitis-overview'],
+    ['異味性皮膚炎可以打疫苗嗎', '異位性皮膚炎可以打疫苗嗎', '/blog/atopic-dermatitis-overview'],
+    ['圓型禿', '圓形禿', '/blog/alopecia-areata'], ['羅克坦', '羅可坦', '/blog/acne-overview'],
+    ['dupixnet', 'dupixent', '/blog/dupilumab-long-term-maintenance'], ['dupixant', 'dupixent', '/blog/dupilumab-long-term-maintenance'],
+  ]) for (const pagefind of [null, pf([])]) {
+    const x = setup({ index, exam: [], pagefind });
+    x.run(typed); await tick(); await tick(); await tick();
+    assert.match(x.S.results.innerHTML, new RegExp('沒有找到「' + typed + '」，以下是「' + name + '」的結果'), typed);
+    assert.equal(x.S.matches[0].url, url, typed);
+  }
+  // Another writing of the same word needs no correction.
+  for (const typed of ['帶狀泡疹', '帶狀皰疹']) {
+    const x = setup({ index, exam: [] });
+    x.run(typed);
+    assert.equal(x.S.matches[0].url, '/blog/herpes-zoster-overview', typed);
+    assert.doesNotMatch(x.S.results.innerHTML, /沒有找到/);
+  }
+  // A short name one character away is another disease, and a found query is never replaced.
+  for (const typed of ['口腔癌', '皮膚癢', 'qqqzzz']) {
+    const x = setup({ index, exam: [] });
+    x.run(typed);
+    assert.doesNotMatch(x.S.results.innerHTML, /沒有找到「/, typed);
+  }
+  const x = setup({ index, exam: [], pagefind: pf([{ url: '/blog/x.html', meta: { title: 'X' }, excerpt: '圓型禿', sub_results: [] }]) });
+  x.run('圓型禿'); await tick(); await tick(); await tick();
+  assert.equal(x.S.matches[0].url, '/blog/x', 'the full text holds the words as typed');
+});
+
+test('pages that share only single characters or a shorter word are not results', async () => {
+  const page = (url, title, excerpt) => ({ url, meta: { title }, excerpt, sub_results: [] });
+  let x = setup({ exam: [], pagefind: pf([page('/blog/a.html', '必要的發炎', '<mark>必</mark>要時<mark>炎</mark>症<mark>緩</mark>解')]) });
+  x.run('炎必緩'); await tick(); await tick(); await tick();
+  assert.equal(x.S.matches.length, 0);
+  assert.match(x.S.results.innerHTML, /找不到符合的內容/);
+  x = setup({ exam: [], pagefind: pf([page('/blog/q.html', 'Q-switched laser', 'the <mark>q</mark> switched laser')]) });
+  x.run('qqqzzz'); await tick(); await tick(); await tick();
+  assert.equal(x.S.matches.length, 0);
+  x = setup({ exam: [], pagefind: pf([page('/blog/b.html', '切片', '<mark>切片</mark>當天可以<mark>洗澡</mark>')]) });
+  x.run('切片後可以洗澡嗎'); await tick(); await tick(); await tick();
+  assert.equal(x.S.matches[0].url, '/blog/b');
+  assert.match(x.S.results.innerHTML, /沒有完全符合的內容，以下可能相關/);
+});
+
+test('the sections shown under a page are the ones that answer the query', async () => {
+  const section = (id, title, excerpt) => ({ url: '/blog/c.html#' + id, title, excerpt });
+  const x = setup({ exam: [], pagefind: pf([{ url: '/blog/c.html', meta: { title: 'C' }, excerpt: '乾癬', sub_results: [
+    section('one', '前言', '其他'), section('two', '其他', '其他'), section('three', '治療', '乾癬的藥'), section('four', '乾癬的照顧', '乾癬')] }]) });
+  x.run('乾癬'); await tick(); await tick(); await tick();
+  const html = x.S.results.innerHTML;
+  assert.ok(html.indexOf('#four') > 0 && html.indexOf('#four') < html.indexOf('#three'));
+  assert.doesNotMatch(html, /#one|#two/);
+});
+
 test('results escape titles and excerpts but keep Pagefind highlights', async () => {
   const x = setup({ pagefind: pf([{ url: '/blog/acne.html', meta: { title: '<img src=x onerror=alert(1)>痘痘' },
     excerpt: 'A & B <mark>痘痘</mark><script>alert(1)</script>', sub_results: [] }]) });
@@ -237,12 +296,12 @@ test('everyday words, spacing and variant characters find the article that answe
   assert.equal(x.S.matches.length, 0, 'a short Latin word counts only as a whole word');
 });
 
-test('pages that only list articles come after the pages that answer the query', async () => {
-  const x = setup({ exam: [], pagefind: pf([{ url: '/blog/index.html', meta: { title: '文章' }, excerpt: '<mark>汗管瘤</mark>' },
-    { url: '/blog/some-guide.html', meta: { title: '指南' }, excerpt: '<mark>汗管瘤</mark>' }]) });
+test('the home page and the article list are never results; the glossary comes after the articles', async () => {
+  const x = setup({ exam: [], pagefind: pf(['/blog/index.html', '/', '/glossary.html', '/blog/some-guide.html']
+    .map(url => ({ url, meta: { title: url }, excerpt: '<mark>汗管瘤</mark>' }))) });
   x.run('汗管瘤');
   for (let i = 0; i < 6; i += 1) await tick();
-  assert.equal(JSON.stringify(x.S.matches.map(m => m.url)), JSON.stringify(['/blog/some-guide', '/blog']));
+  assert.equal(JSON.stringify(x.S.matches.map(m => m.url)), JSON.stringify(['/blog/some-guide', '/glossary']));
 });
 
 test('a Simplified or spaced-out query finds the Traditional article', async () => {

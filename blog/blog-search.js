@@ -33,15 +33,19 @@
   // Labels of the result list in the page's language.
   var LABEL = {
     zh: { article: '衛教文章', pending: '全文搜尋中…', none: '找不到符合的內容',
+      related: '沒有完全符合的內容，以下可能相關。', instead: '沒有找到「{q}」，以下是「{w}」的結果。', count: '{n} 筆結果',
       symptom: '依症狀找到的文章，只供參考，不能代替看診。',
       uncovered: '站上還沒有專門談這個問題的文章。症狀持續、變嚴重或不放心時，請找皮膚科醫師看診。' },
     en: { article: 'Articles', pending: 'Searching full text…', none: 'No matching content found',
+      related: 'Nothing matches exactly. These may be related.', instead: 'Nothing found for “{q}”. Showing results for “{w}”.', count: '{n} results',
       symptom: 'Articles found by symptom, for reference only. They do not replace a doctor’s visit.',
       uncovered: 'No article here is about this problem yet. If it lasts, gets worse or worries you, please see a dermatologist.' },
     ko: { article: '건강 정보 글', pending: '전문 검색 중…', none: '일치하는 내용이 없습니다',
+      related: '정확히 일치하는 내용이 없습니다. 관련될 수 있는 글입니다.', instead: '‘{q}’에 대한 결과가 없어 ‘{w}’의 결과를 표시합니다.', count: '결과 {n}개',
       symptom: '증상으로 찾은 글이며 참고용입니다. 진료를 대신할 수 없습니다.',
       uncovered: '아직 이 문제를 다룬 글이 없습니다. 증상이 계속되거나 심해지거나 걱정되면 피부과 진료를 받으세요.' },
     ja: { article: '健康情報の記事', pending: '全文検索中…', none: '一致する内容が見つかりません',
+      related: '完全に一致する内容はありません。関連しそうなページです。', instead: '「{q}」は見つかりませんでした。「{w}」の結果を表示しています。', count: '{n} 件の結果',
       symptom: '症状から見つかった記事です。参考用であり、診察の代わりにはなりません。',
       uncovered: 'この症状を専門に扱う記事はまだありません。症状が続く、悪化する、心配なときは皮膚科を受診してください。' }
   };
@@ -152,7 +156,9 @@
   // Words around a symptom that change nothing: 腳「很」癢, 頭髮「一直」掉.
   var FILLER = /很|超|非常|一直|有[點点]|突然|常常|最近|怎[麼么][辦办]|是什[麼么]|怎[麼么]了|[為为]什[麼么]|的|了|[嗎吗]|好(?=[癢痛紅红乾干])/g;
   // Lists of articles match almost any query: after the pages that answer it.
-  var LISTS = /^(?:\/en)?\/(?:blog|glossary|dashboard)?$/;
+  var LISTS = /^(?:\/en)?\/(?:glossary|dashboard)$/;
+  // The home page and the list of articles name every topic and answer none.
+  var HUBS = /^(?:\/en)?\/(?:blog)?$|^\/en$/;
   var EXAM = null;
   var examLoading = null;
   var lastSearch = null;
@@ -209,7 +215,8 @@
 
   // Pagefind excerpts are raw text plus <mark> tags: escape all, then restore marks.
   function excerptHtml(value) {
-    var text = String(value || '').replace(/\u200b/g, '').replace(/<(\/?)mark>/gi, '\u0001$1\u0002');
+    var text = String(value || '').replace(/\u200b/g, '').replace(/^(?:-\d\d){1,2}\.?\s*/, '')  // the tail of a cut date
+      .replace(/<(\/?)mark>/gi, '\u0001$1\u0002');
     return escapeHtml(text.replace(/<[^>]*>/g, '')).replace(/\u0001(\/?)\u0002/g, '<$1mark>');
   }
 
@@ -246,10 +253,11 @@
       .catch(function () { examLoading = null; });
   }
 
-  // The site writes both 疱/皰 and 麻/痲 (帶狀疱疹, 帶狀皰疹); match either.
-  var VARIANT = { '皰': '疱', '痲': '麻', '週': '周', '痒': '癢' };
+  // The site writes both 疱/皰 and 麻/痲 (帶狀疱疹, 帶狀皰疹), and readers 水泡, 乾蘚, 尋麻疹; match either.
+  var VARIANT = { '皰': '疱', '泡': '疱', '痲': '麻', '週': '周', '痒': '癢', '蘚': '癬', '廯': '癬', '藓': '癣' };
   function fold(text) {
-    return String(text || '').replace(/[皰痲週痒]/g, function (c) { return VARIANT[c]; })
+    return String(text || '').replace(/[皰泡痲週痒蘚廯藓]/g, function (c) { return VARIANT[c]; })
+      .replace(/尋(?=麻)/g, '蕁').replace(/寻(?=麻)/g, '荨')
       .replace(/([\u3400-\u9fff]) +(?=[a-z0-9])|([a-z0-9]) +(?=[\u3400-\u9fff])/g, '$1$2');
   }
 
@@ -338,6 +346,45 @@
       });
     });
     return best;
+  }
+
+  // Characters typed for one another by sound or shape. Only for a query that found nothing.
+  var ALIKE = { '型': '形', '克': '可', '味': '位', '班': '斑', '創': '瘡', '姓': '性', '胞': '疱' };
+  function alike(text) { return text.replace(/[型克味班創姓胞]/g, function (c) { return ALIKE[c]; }); }
+
+  // One letter or character wrong, missing, extra or swapped with its neighbour.
+  function oneSlip(a, b) {
+    var i = 0, n = a.length, m = b.length;
+    if (a === b || Math.abs(n - m) > 1) return false;
+    while (i < n && a[i] === b[i]) i++;
+    if (n !== m) return n > m ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+    return a.slice(i + 1) === b.slice(i + 1) ||
+      (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  }
+
+  // The query with a mistyped name put right (異味性皮膚炎, 羅克坦, dupixant), or ''. Names come from
+  // the word tables. A short name counts only for the pairs above: one other character makes
+  // another disease of it (皮膚癌, 皮膚炎). Two possible names: none.
+  function corrected(S, q) {
+    var hans = DN.isHansMirror && DN.isHansMirror() && window.DNHans, names = {}, found = '', size = 0, close = {};
+    q = q.replace(/([\u3400-\u9fff]) (?=[\u3400-\u9fff])/g, '$1');
+    function add(list, about) {
+      list.split(',').forEach(function (raw) {
+        [raw].concat(hans ? window.DNHans.convert(raw) : []).forEach(function (w) { names[fold(S.norm(w))] = about; });
+      });
+    }
+    SYMPTOMS.concat(UNCOVERED).forEach(function (row) { add(row[0], row[0]); });
+    Object.keys(WORDS).forEach(function (slug) { add(WORDS[slug], slug); });
+    var said = alike(q);
+    Object.keys(names).forEach(function (w) {
+      if (CJK.test(w)) {
+        var at = w.length > 2 ? said.indexOf(alike(w)) : -1;
+        if (at >= 0 && w.length > size) { size = w.length; found = q.slice(0, at) + w + q.slice(at + w.length); }
+        if (w.length > 4 && q.length > 4 && oneSlip(q, w)) close[names[w]] = close[names[w]] || w;
+      } else if (w.length > 5 && q.length > 5 && w[0] === q[0] && oneSlip(q, w)) close[names[w]] = close[names[w]] || w;
+    });
+    var one = Object.keys(close);
+    return found && found !== q ? found : one.length === 1 ? close[one[0]] : '';
   }
 
   // The article finder on the home and article pages (blog-hub.js) uses the same everyday words.
@@ -430,9 +477,26 @@
   }
 
   // Pagefind matches Chinese character by character even for the exact query,
-  // so a Chinese hit only counts when its excerpt holds the whole query.
+  // so a Chinese hit only counts when its excerpt holds the whole query. For a Latin
+  // word it does not know, it answers with pages of the nearest shorter word: the
+  // excerpt must hold the beginning of a word of the query (urticaria, urticarial).
+  function plainText(S, value) { return fold(S.norm(String(value || '').replace(/<[^>]*>|\u200b/g, ''))); }
   function whole(S, q, excerpt) {
-    return !CJK.test(q) || fold(S.norm(String(excerpt || '').replace(/<[^>]*>|\u200b/g, ''))).indexOf(fold(q)) >= 0;
+    var text = plainText(S, excerpt);
+    if (CJK.test(q)) return text.indexOf(fold(q)) >= 0;
+    var list = fold(q).split(/[^a-z0-9\u00c0-\uffff]+/).filter(function (w) { return w.length > 1; });
+    return !list.length || list.some(function (w) { return text.indexOf(w.length > 5 ? w.slice(0, -2) : w) >= 0; });
+  }
+
+  // Whether a page found character by character shares enough of the query to be offered as
+  // related: two in five of its neighbouring character pairs (切片後可以洗澡嗎: 切片, 洗澡).
+  function related(S, q, text) {
+    var pairs = [];
+    text = plainText(S, text);
+    (fold(q).match(/[\u3400-\u9fff]{2,}/g) || []).forEach(function (run) {
+      for (var i = 0; i < run.length - 1; i++) pairs.push(run.substr(i, 2));
+    });
+    return pairs.length > 0 && pairs.filter(function (p) { return text.indexOf(p) >= 0; }).length >= pairs.length * 0.4;
   }
 
   function merge(S, q, local, datas) {
@@ -442,10 +506,14 @@
     (datas || []).forEach(function (d) {
       if (!d || !d.url) return;
       var key = pageKey(d.url);
+      if (HUBS.test(key)) return;
       if (byKey[key]) byKey[key].score += Math.min(d.rank || 0, 12);
+      // The sections that answer the query: named after it first, then those that hold it.
+      function fit(s) { return plainText(S, s.title).indexOf(fold(q)) >= 0 ? 2 : whole(S, q, s.excerpt) ? 1 : 0; }
       var subs = (d.sub_results || []).filter(function (s) {
         return s && s.url && s.url.indexOf('#') > 0 && !GENERIC_SUBS[s.title] && s.title !== (d.meta && d.meta.title);
-      }).slice(0, 2).map(function (s) { return { url: cleanUrl(s.url), title: s.title }; });
+      }).map(function (s, i) { return [s, fit(s), i]; }).sort(function (a, b) { return b[1] - a[1] || a[2] - b[2]; })
+        .map(function (pair) { return pair[0]; }).slice(0, 2).map(function (s) { return { url: cleanUrl(s.url), title: s.title }; });
       var row = byKey[key];
       if (row) {
         // The translated page's own URL wins over the catalog's zh one (exam
@@ -470,12 +538,11 @@
     rows = rows.map(function (row, i) { return [row, i]; }).sort(function (a, b) {
       return b[0].score - a[0].score || a[1] - b[1];
     }).map(function (pair) { return pair[0]; });
-    // Character-split Pagefind hits (score 0) are only a last resort: one
-    // shared character such as 樣 is enough for them to match.
-    if (rows.some(function (row) { return row.score > 0; })) {
-      rows = rows.filter(function (row) { return row.score > 0; });
-    }
-    var groups = { article: [], exam: [] };
+    // Character-split Pagefind hits (score 0) are only a last resort, and only when they
+    // share more than a character such as 樣; paint() says they are not exact.
+    var answered = rows.some(function (row) { return row.score > 0; });
+    rows = rows.filter(function (row) { return answered ? row.score > 0 : related(S, q, row.title + ' ' + (row.excerpt || '')); });
+    var groups = { article: [], exam: [], answered: answered };
     rows.forEach(function (row) {
       var group = groups[kindOf(pageKey(row.url))];
       if (group.length < (group === groups.exam ? MAX_EXAM : MAX_ARTICLES)) group.push(row);
@@ -494,7 +561,15 @@
       (subs ? '<span class="subs">' + subs + '</span>' : '') + '</div>';
   }
 
-  function paint(S, q, words, local, datas, pending) {
+  // A label in the page's language ({q}: what was typed, {w}: what was searched instead, {n}: how many).
+  function label(S, name, values) {
+    var text = (LABEL[pageLang(S)] || LABEL.zh)[name];
+    if (DN.isHansMirror && DN.isHansMirror() && window.DNHans) text = window.DNHans.convert(text);
+    return text.replace(/\{([qwn])\}/g, function (m, key) { return values[key]; });
+  }
+
+  // `typed`: the reader's own words when `q` is the corrected query. Returns whether anything answers it.
+  function paint(S, q, words, local, datas, pending, typed) {
     var groups = merge(S, q, local, datas);
     var text = LABEL[pageLang(S)] || LABEL.zh;
     var order = [
@@ -517,8 +592,13 @@
     if (pending) html += '<div class="dn-sp">' + text.pending + '</div>';
     else if (!matches.length) html = '<div id="dn-cmdk-empty">' + text.none + '</div>';
     var note = symptomNote(S, fold(S.norm(q)));
+    if (!note && !pending && matches.length && !groups.answered) note = label(S, 'related');
     if (note) html = '<div class="dn-sp dn-sn">' + note + '</div>' + html;
+    if (typed) html = '<div class="dn-sp dn-sn">' + escapeHtml(label(S, 'instead', { q: typed, w: q })) + '</div>' + html;
     S.results.innerHTML = html;
+    // Screen readers hear how many results a finished search has.
+    var status = document.getElementById('dn-cmdk-status');
+    if (status && !pending) status.textContent = matches.length ? label(S, 'count', { n: matches.length }) : text.none;
     // Repainting the same query (Pagefind arriving, exam index loaded) keeps
     // the row picked with the arrow keys. A row that now carries its translated
     // page's URL is still the same page: the shared runtime matches the
@@ -530,6 +610,7 @@
     S.set(matches, keep);
     lastPainted = q;
     lastMatches = matches;
+    return groups.answered;
   }
 
   function injectStyle() {
@@ -555,8 +636,8 @@
 
   // Called by initCmdK.render for a non-empty query; true = handled here.
   DN.searchRender = function (S, q, epoch) {
-    var term = traditional(S, q), words = term.split(' ').filter(Boolean);
-    if (!words.length) return false;
+    var term = traditional(S, q);
+    if (!term.split(' ').filter(Boolean).length) return false;
     injectStyle();
     loadExam(S);
     lastSearch = { S: S, q: q, epoch: epoch };
@@ -568,13 +649,26 @@
         if (e.target && e.target.closest && e.target.closest('a[href]') && DN.closeSearch) DN.closeSearch();
       });
     }
-    var fq = fold(term);
+    search(S, q, epoch, term, '');
+    return true;
+  };
+
+  // `typed` is set on the second search, of the corrected query.
+  function search(S, q, epoch, term, typed) {
+    var words = term.split(' ').filter(Boolean), fq = fold(term);
     // A single Latin letter (口服 A 酸) would match nearly every page, so such a query stays joined.
     var joined = fq.split(' ').filter(Boolean), apart = words.map(fold);
     var local = localHits(S, fq, joined, apart.length > joined.length && !apart.some(function (w) { return /^[a-z0-9]$/.test(w); }) ? apart : null);
     var pf = S.pagefind();
-    paint(S, term, words, local, null, !!pf);
-    if (!pf) return true;
+    function correct() {
+      var name = typed || symptomOf(S, fq) ? '' : corrected(S, fq);
+      if (name) search(S, q, epoch, name, term);
+    }
+    var answered = paint(S, term, words, local, null, !!pf, typed);
+    if (!pf) {
+      if (!answered) correct();
+      return;
+    }
     // Local matches are already shown; when Pagefind settles, repaint only if
     // no result link has keyboard focus (repainting would remove it). The next
     // keystroke shows the full-text matches.
@@ -586,9 +680,8 @@
         if (sp && sp.parentNode) sp.parentNode.removeChild(sp);
         return;
       }
-      paint(S, term, words, local, datas, false);
+      if (!paint(S, term, words, local, datas, false, typed)) correct();
     }
     pagefindData(pf, term).then(settle, function () { settle([]); });
-    return true;
-  };
+  }
 })();

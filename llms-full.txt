@@ -1,6 +1,6 @@
 # ChenDermatologist · 陳翊嘉醫師 · 皮膚科衛教筆記
 
-Last updated 2026-12-26 · 50 articles · by Dr. Chen Yi-Jia (R3 Dermatology Resident, Taiwan)
+Last updated 2026-12-27 · 50 articles · by Dr. Chen Yi-Jia (R3 Dermatology Resident, Taiwan)
 
 Bilingual zh-Hant / en. ZH source is authoritative; EN mirror is machine-translated and provided for accessibility only.
 
@@ -900,7 +900,7 @@ DPP-4 抑制劑：以色列一項病例對照研究（82 位類天疱瘡糖尿�
 ---
 ## 打玻尿酸後皮膚發白、發紫、越來越痛：血管栓塞的警訊與緊急處理
 URL: https://chendermatologist.com/blog/filler-vascular-occlusion
-Updated: 2026-11-18
+Updated: 2026-12-27
 Section: Research Summary
 Reading time: PT16M
 Tags: 填充物併發症, Filler complications
@@ -1070,7 +1070,7 @@ CMAC 指引的分期：發白（blanching）→ 網狀青斑 → 約第 3 天出
 ---
 ## 裝避孕器會掉頭髮嗎？荷爾蒙環和銅環比一比（2026 JAAD 研究）
 URL: https://chendermatologist.com/blog/iud-hair-loss
-Updated: 2026-11-18
+Updated: 2026-12-27
 Section: Research Summary
 Reading time: PT14M
 Tags: 避孕器與落髮, IUD and hair loss
@@ -1849,7 +1849,7 @@ Tags: 類天疱瘡, Pemphigoid
 ---
 ## 化膿性汗腺炎打 bimekizumab 有效嗎？IL-17A/F 雙抑制與 BE-HEARD I/II 三期試驗的嚴格評讀
 URL: https://chendermatologist.com/blog/bimekizumab-hidradenitis-suppurativa
-Updated: 2026-10-16
+Updated: 2026-12-27
 Section: Research Summary
 Reading time: PT18M
 Tags: 化膿性汗腺炎生物製劑, HS biologic (bimekizumab)
@@ -2322,7 +2322,7 @@ Spironolactone 劑量：OR 1.01（95% CI 0.99-1.02，P=.349）。每增加 1 mg 
 ---
 ## 第一種 JAK 抑制劑治圓禿失敗，換第二種有用嗎？2026 JAAD 108 人換藥真實數據
 URL: https://chendermatologist.com/blog/jaki-switching-alopecia-areata
-Updated: 2026-10-16
+Updated: 2026-12-27
 Section: Research Summary
 Reading time: PT19M
 Tags: 圓禿 JAK 換藥, JAKi switching
@@ -2470,7 +2470,7 @@ Q3. 換哪一種 JAK 抑制劑最好？
 ---
 ## AI 現在能幫皮膚科醫師看病嗎？2026 三篇 JAAD 研究的綜合解答
 URL: https://chendermatologist.com/blog/ai-dermatology-roles
-Updated: 2026-10-16
+Updated: 2026-12-27
 Section: Research Summary
 Reading time: PT22M
 Tags: AI 與皮膚科, AI in dermatology
@@ -2602,7 +2602,7 @@ Mahajan 等人（Brigham & Women's Hospital, Harvard）2026 年 6 月發表的�
 ---
 ## 白斑停藥後會復發嗎？維持治療與復發風險評估
 URL: https://chendermatologist.com/blog/vitiligo-maintenance-clinical
-Updated: 2026-12-17
+Updated: 2026-12-27
 Section: Research Summary
 Reading time: PT20M
 Tags: 白斑復發, Vitiligo relapse
@@ -2863,12 +2863,12 @@ Hill 配對族群 1,171 對的特徵：
 ---
 ## 光動力治療（PDT）皮膚科完整指南 — 從 AK、BCC 到痘痘的 2026 JAAD 雙篇 Review 整合
 URL: https://chendermatologist.com/blog/photodynamic-therapy-overview
-Updated: 2026-11-19
+Updated: 2026-12-27
 Section: Research Summary
 Reading time: PT24M
 Tags: 光動力治療, Photodynamic therapy
 
-最新研究 · 光動力治療 內容更新 2026-11-19 · 醫師審閱 2026-05-23
+最新研究 · 光動力治療 內容更新 2026-12-27 · 醫師審閱 2026-05-23
 
 光動力治療（PDT）皮膚科完整指南從 AK、BCC 到痘痘的 2026 JAAD 雙篇 Review 整合
 
@@ -2876,11 +2876,11 @@ Tags: 光動力治療, Photodynamic therapy
 
 一頁速覽 — 三個你最該知道的數字
 
-1. 對「光化性角化症（AK、actinic keratosis）」的清除率：5-ALA + 藍光（BL）治療臉部與頭皮、3 個月清除率 77-89%、和冷凍、Imiquimod、5-FU 相當或更佳；同時帶來更佳美觀結果。FDA 自 1999 起核可此適應症。
+1. 對「光化性角化症（AK、actinic keratosis）」的清除率：5-ALA + 藍光（BL）治療臉部與頭皮、3 個月清除率 77-89%、與冷凍治療的清除率相近，美觀結果較好。FDA 自 1999 起核可此適應症。
 
-2. 對「淺層 / 低風險基底細胞癌（superficial / low-risk BCC）」的清除率：MAL 或 BF-200 ALA + 紅光（RL）兩次治療、3 個月清除率 92-97%、1 年復發率 9%、5 年復發率 22%。比手術復發率略高、但美觀勝於手術。
+2. 對「淺層 / 低風險基底細胞癌（superficial / low-risk BCC）」的清除率：MAL 或 BF-200 ALA + 紅光（RL）兩次治療、3 個月清除率 92-97%、1 年復發率 9%、5 年復發率 22%。復發率明顯高於手術（一年約 10 倍；RR 10.43），但美觀勝於手術。
 
-3. 對「中重度痘痘」：ALA + 紅光治療效果與口服 A 酸（isotretinoin 0.5 mg/kg/day × 6 個月）相當、起效更快；治療後 6 個月復發率 24% vs 口服 A 酸 38%（無統計顯著差異）。
+3. 對「中重度痘痘」：ALA + 紅光（每週 1 次、最多 5 次）比口服 A 酸（isotretinoin 0.5 mg/kg/day × 6 個月）更快見效；但療程結束 1 個月後，口服 A 酸的有效率較高（97.44% vs 75.81%）。
 
 為什麼皮膚科會用光？百年歷史簡述
 
@@ -3063,7 +3063,7 @@ BCC / Bowen 氏病：2 次、間隔 1 週（標準歐洲方案）、3 個月評�
 
 酒紅斑（PWS）：Hemoporfin 方案 2 次、間隔 2 個月（中國上市方案）
 
-痘痘 PDT 跟口服 A 酸（isotretinoin）比較很有趣：一個 RCT 發現 ALA + RL 兩次治療、抗發炎與抑制皮脂效果與 isotretinoin 0.5 mg/kg/day 治療 6 個月「相當」、但 PDT 起效更快、且 6 個月復發率較低（24% vs 38%、未達統計顯著）。對於不能口服 A 酸（如懷孕計劃中、有肝功能問題、無法配合避孕者）的病人、PDT 是值得考慮的替代方案。
+痘痘 PDT 跟口服 A 酸（isotretinoin）比較很有趣：一個多中心 RCT（Zhang 2023）比較 ALA + RL（每週 1 次、最多 5 次）與 isotretinoin 0.5 mg/kg/day 治療 6 個月：PDT 較快見效，但療程結束 1 個月後，isotretinoin 的有效率較高（97.44% vs 75.81%）。對於不能口服 A 酸（如懷孕計劃中、有肝功能問題、無法配合避孕者）的病人、PDT 是值得考慮的替代方案。
 
 Q7. 我這種狀況適不適合？什麼狀況不能做？
 
@@ -3118,8 +3118,6 @@ Type I 反應（次要）：PS 直接與受質分子反應、產生超氧自由�
 ¹O₂ 與 ROS 觸發下游細胞效應：(a) 粒線體內路徑誘導凋亡（caspase 3/7/8、BAX、BAK 上調、BCL-2 下調）；(b) 死亡受體（Fas/CD95）外路徑；(c) 血管內皮損傷與微血管栓塞、切斷腫瘤血流；(d) 釋放損傷相關分子模式（DAMPs）與發炎細胞因子、活化免疫反應、產生長期抗腫瘤免疫記憶。
 
 圖 1 — PDT 三要素「光敏劑 + 光源 + 氧氣」於組織內反應產生 ROS（主要為 ¹O₂、半衰期 40 ns、影響半徑 20 nm）、觸發三大下游效應：細胞凋亡、血管損傷、免疫活化。整理自 Austin EJ et al. JAAD 2026;94:1619-32 Fig 1。
-
-光敏劑：ALA vs MAL — 為什麼癌細胞累積更多 PpIX
 
 
 [... truncated; fetch canonical URL for full text ...]
@@ -3249,7 +3247,7 @@ HBV 狀態
 ---
 ## 杜避炎要打多久？停藥、減量與維持治療的研究整理
 URL: https://chendermatologist.com/blog/dupilumab-long-term-maintenance
-Updated: 2026-11-18
+Updated: 2026-12-27
 Section: Research Summary
 Reading time: PT24M
 Tags: dupilumab, Dupilumab
@@ -3647,19 +3645,19 @@ JAAD 綜論列為相關的物理性因素；但國外文獻指出與光照的關
 ---
 ## 腳趾甲變形 12 種型態完整圖鑑 — 從鞋子、腳型、關節到糖尿病
 URL: https://chendermatologist.com/blog/toenail-mechanical-disorders
-Updated: 2026-12-17
+Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT19M
+Reading time: PT18M
 Tags: 趾甲與足部, Toenail disorders
 
 診間情境：那雙不對勁的腳趾甲
 「醫師，我穿鞋很久了，趾甲就黃黃厚厚的，是灰指甲嗎？要吃藥嗎？」
 「我大拇趾外翻很多年，趾甲老是裂、變形，每次剪都很痛。」
 「糖尿病的我，可不可以自己修剪嵌甲？」
-這些都是診間最常遇到的問題。先講結論：研究顯示，腳趾甲變形最常見的原因不是黴菌，是「鞋子壓迫 + 腳型」造成的機械性傷害。超過 9 成的趾甲變形可以找到合併的腳型異常或鞋子壓迫的證據。但機械性傷害本身又會讓黴菌容易感染，所以兩者常常合併存在——只治療其中一邊，往往效果不持久。
+這些都是診間最常遇到的問題。先講結論：腳趾甲變形不一定是黴菌，「鞋子壓迫 + 腳型」造成的機械性傷害也很常見。機械性傷害本身又會讓黴菌容易感染，所以兩者常常合併存在——只治療其中一邊，往往效果不持久。
 這篇文章前半段用最白話的方式告訴你怎麼辨識、怎麼處理；後半段給對醫學有興趣的讀者完整的解剖、機轉與治療深度。
 先講結論：你最需要知道的幾件事
-30 秒重點趾甲變形最常見的原因不是黴菌，是鞋子壓迫 + 腳型異常造成的機械性傷害
+30 秒重點趾甲變形不一定是黴菌，鞋子壓迫 + 腳型異常造成的機械性傷害也很常見
 機械性傷害會讓灰指甲容易感染進來——所以兩者常合併存在。
 Morton 氏趾（Morton's toe）、拇趾外翻（hallux valgus）、扁平足（pes planus）、開張足（splayfoot）都會讓趾甲變樣，常被誤診為灰指甲
 腳趾甲要「平剪不剪圓」——剪太圓最容易嵌甲（onychocryptosis，俗稱凍甲）
@@ -3668,7 +3666,7 @@ Morton 氏趾（Morton's toe）、拇趾外翻（hallux valgus）、扁平足（
 看醫師前可以準備：常穿的鞋子（或照片）、變化的時間軸、糖尿病/血液循環/關節炎病史
 民眾常見問題 Q&A
 Q1：腳趾甲變黃變厚一定是灰指甲嗎？
-不一定，而且機率比你想的低很多。研究顯示，超過 90% 的趾甲變形其實是鞋子壓迫和腳型問題造成的，最常被誤診為灰指甲（甲黴菌病，onychomycosis）。要確認，最好做真菌培養或甲片病理切片。即使真的是灰指甲，如果腳型問題沒處理，治療後還是容易復發。
+不一定。鞋子壓迫和腳型問題造成的趾甲變形也很常見，而且常被誤認為灰指甲（甲黴菌病，onychomycosis）。要確認，最好做真菌培養或甲片病理切片。即使真的是灰指甲，如果腳型問題沒處理，治療後還是容易復發。
 Q2：拇趾外翻會讓趾甲怎樣？
 拇趾外翻是常見的腳型問題，盛行率 23-36%，女性比例較高。會造成大拇趾甲增厚、向外側偏、不透明、甲下角化過度（subungual hyperkeratosis）、甲剝離（onycholysis）——看起來很像灰指甲。第二趾常被擠到蓋到大拇趾上面，跟著也受傷。一份觀察性研究指出，185 位灰指甲患者中約 90% 合併有拇趾錯位，腳型問題不處理，趾甲問題會反覆。
 Q3：Morton 趾是什麼？需要治療嗎？
@@ -3854,7 +3852,7 @@ Efinaconazole（更新型外用）
 確認的灰指甲積極治療避免潰瘍、骨髓炎、截肢風險
 糖尿病人灰指甲治療要特別注意：藥物-藥物交互作用較多（尤其 itraconazole 與 statin、warfarin、心律不整藥）、復發率較高、酚甲母去除術因血管病變傷口癒合慢、感染風險較高。
 5 大常見迷思
-「腳趾甲變黃變厚一定是灰指甲，要趕快擦藥。」超過 9 成趾甲變形其實是鞋子和腳型造成的。先確認真菌培養或切片，再決定要不要吃藥。如果腳型沒處理，再怎麼治療都會反覆。「嵌甲（凍甲）自己用剪刀挑就好。」自己挑容易造成感染，糖尿病人尤其危險（可能演變成蜂窩性組織炎、骨髓炎、截肢）。輕度可先用 taping 或棉花減壓，嚴重請就醫處理。「擦外用灰指甲藥就會好，不用吃藥。」外用藥（樂指利、易黴樂）對 < 50% 甲面積的輕度灰指甲才適合，治癒率約 10-30%。中重度多半需要口服藥才有效。但如果腳型沒處理，藥物效果仍會打折。「Morton 趾沒有疼痛就不用管。」Morton 趾長期會逐漸惡化成鎚狀趾、拇趾外翻，並讓第二趾甲反覆受傷。早期換寬深鞋頭的鞋子 + 鞋墊就能預防大部分問題。「趾甲長黑線一定是黑色素瘤，要馬上切。」不一定。摩擦也會引起黑線（frictional LM），常見於拇趾內側或小趾外側。但單側、變寬、顏色不均、合併周圍皮膚色素的黑線確實需要切片排除黑色素瘤。請皮膚科醫師親自評估。進階補充：給想了解更多的讀者
+「腳趾甲變黃變厚一定是灰指甲，要趕快擦藥。」趾甲變形不一定是黴菌，鞋子壓迫和腳型也很常見。先確認真菌培養或切片，再決定要不要吃藥。如果腳型沒處理，再怎麼治療都會反覆。「嵌甲（凍甲）自己用剪刀挑就好。」自己挑容易造成感染，糖尿病人尤其危險（可能演變成蜂窩性組織炎、骨髓炎、截肢）。輕度可先用 taping 或棉花減壓，嚴重請就醫處理。「擦外用灰指甲藥就會好，不用吃藥。」外用藥（樂指利、易黴樂）對 < 50% 甲面積的輕度灰指甲才適合，治癒率約 10-30%。中重度多半需要口服藥才有效。但如果腳型沒處理，藥物效果仍會打折。「Morton 趾沒有疼痛就不用管。」Morton 趾長期會逐漸惡化成鎚狀趾、拇趾外翻，並讓第二趾甲反覆受傷。早期換寬深鞋頭的鞋子 + 鞋墊就能預防大部分問題。「趾甲長黑線一定是黑色素瘤，要馬上切。」不一定。摩擦也會引起黑線（frictional LM），常見於拇趾內側或小趾外側。但單側、變寬、顏色不均、合併周圍皮膚色素的黑線確實需要切片排除黑色素瘤。請皮膚科醫師親自評估。進階補充：給想了解更多的讀者
 本段醫學深度較高，民眾可選擇略過AGNUS（不對稱步態趾甲症候群）的機轉
 Zaias 等人提出 AGNUS 假說：兩腳長度或結構不對稱會破壞正常步態 → 落地壓力不均 → 趾甲反覆受重複摩擦 → 甲下角化 + 甲剝離 + 內側甲板彎曲，看起來和灰指甲幾乎一模一樣。常伴隨間歇性下背痛。拇趾外翻與 hallux rigidus 特別容易誘發 AGNUS。
 關節疾病的指甲表現
@@ -3867,13 +3865,14 @@ Zaias 等人提出 AGNUS 假說：兩腳長度或結構不對稱會破壞正常�
 白甲、紅甲、縱向溝紋、囊腫性指甲變化（黏液樣囊腫 myxoid cyst，74.5% 合併甲變形）
 
 類風濕性關節炎
+62.3% 有甲變形（122 人 cohort）
 
 [... truncated; fetch canonical URL for full text ...]
 
 ---
 ## 嘴破、白斑、牙齦剝離 — 什麼時候該找皮膚科？口腔黏膜檢查與切片完整指南
 URL: https://chendermatologist.com/blog/dermatologic-oral-examination
-Updated: 2026-11-18
+Updated: 2026-12-27
 Section: Treatment & Therapy
 Reading time: PT27M
 Tags: 口腔黏膜, Oral mucosa
@@ -3888,7 +3887,7 @@ Tags: 口腔黏膜, Oral mucosa
 
 嘴破超過 2–3 週不癒、變硬、出血、長越來越大——務必就醫並可能切片。
 
-台灣口腔扁平苔癬（OLP）女男約 4:1，盛行率 18 年間上升 10 倍。OLP 是慢性自體免疫疾病，需定期追蹤。
+台灣口腔扁平苔癬（OLP）女性約為男性的 2 倍，盛行率 18 年間上升 10 倍。OLP 是慢性自體免疫疾病，需定期追蹤。
 
 嚼檳榔者口腔白斑風險是非嚼者的 17 倍。白斑是癌前病變——戒檳榔可降低 62% 的白斑與 26% 的口腔癌化機率。
 
@@ -3981,20 +3980,20 @@ WHO 定義為「口腔內無法擦掉、且無法由臨床或病理上歸因於�
 主要參考來源
 
 口腔扁平苔癬（OLP）
-健保資料庫顯示盛行率由 1996 年的每 10 萬人 1.3 上升到 2013 年的每 10 萬人 12.8（18 年間約 10 倍）。台灣女男比約 4:1（全球平均約 2:1），平均診斷年齡 52–57 歲。
-Lee CH et al. 2018 J Dent Sci11
+健保資料庫顯示盛行率由 1996 年的每 10 萬人 1.3 上升到 2013 年的每 10 萬人 12.8（18 年間約 10 倍）。台灣女性盛行率約為男性的 2 倍（RR 2.13），平均診斷年齡 52–57 歲。
+Chen YT et al. 2018 J Dent Sci11
 
 口腔白斑（Leukoplakia）
 嚼檳榔者白斑風險為非嚼者的 17.43 倍（95% CI 1.94–156.27）；重度嚼食者風險可達 32 倍。嚼檳榔者癌化風險亦顯著增加（OR 4.59）。原住民族群盛行率高達 24.4%。戒檳榔可預防 62% 的白斑與 26% 的口腔癌化。
-Hsue SS et al. 2007 J Oral Pathol Med12; Yang YH 200113
+Hsue SS et al. 2007 J Oral Pathol Med12; Yang YH 200513; Yang YH 200119
 
 口腔癌與檳榔
 台灣口腔癌約 53.7% 可歸因於嚼檳榔。男性檳榔嚼食率由 16.5% 下降至 2018 年的 6.2%，但仍是亞洲最高之一。台灣男性口腔癌標準化發生率位居全球前列。
-Yang SF et al. 202314
+Chou CW et al. 202314
 
 復發性口瘡（RAS）
 健保資料庫病例對照研究發現 RAS 病人合併高血脂（差 2.9%）、頭痛（6.9%）、肝病（2.8%）、消化性潰瘍（5.4%）的比例顯著較高。也有研究提示與血鐵、B12、葉酸不足相關。
-Wang YP et al. 2018; Lin HP et al. 201915,16
+Qin L et al. 2018; Chiang CP et al. 201915,16
 
 關鍵訊息：戒檳榔可預防 62% 的白斑與 26% 的口腔癌化（Hsue SS 2007）。如果你嚼檳榔，這是你能為自己做的最重要的事——比任何外用藥膏、雷射、自費療程都更能降低口腔癌風險。
 
@@ -4023,8 +4022,6 @@ Wang YP et al. 2018; Lin HP et al. 201915,16
 舌側：用沾濕紗布抓住舌尖，輕輕拉到一側，看舌側（舌癌最好發處）。對側同。任何潰瘍要「觸診」感受有無硬結（induration） — 這是非常重要的惡性線索。
 
 舌腹與口底：請病人用舌尖頂上顎，露出舌腹與口底；觀察舌下靜脈、唾腺開口、舌下硬塊。
-
-硬顎、軟顎、扁桃柱：請病人張口、頭略後仰，看硬顎與軟顎；以壓舌板輕壓舌中央，看扁桃柱與咽喉後壁。
 
 
 [... truncated; fetch canonical URL for full text ...]
@@ -4397,7 +4394,7 @@ SPF ≥ 30、寬邊帽、傷口癒合後可貼 UV cut 醫療膠帶
 ---
 ## 乾癬完整介紹：症狀、類型、共病、治療選擇、日常照護與健保給付
 URL: https://chendermatologist.com/blog/psoriasis-overview
-Updated: 2026-11-21
+Updated: 2026-12-27
 Section: Treatment & Therapy
 Reading time: PT72M
 Tags: 乾癬, Psoriasis
@@ -5286,7 +5283,7 @@ A 醇 / 視黃醛（Retinol, Retinaldehyde）
 ---
 ## 痘疤完整治療指引
 URL: https://chendermatologist.com/blog/acne-scar-treatment
-Updated: 2026-11-19
+Updated: 2026-12-27
 Section: Treatment & Therapy
 Reading time: PT8M
 Tags: 痘疤, Acne scars
@@ -5431,9 +5428,9 @@ Paasch U, et al. S2k guideline: Laser therapy of the skin (atrophic scar section
 Boen M, Jacob C. A review and update of treatment options using the acne scar classification system. Dermatol Surg. 2019;45(3):411-422. 「來源」
 Gozali MV, Zhou B. Effective treatments of atrophic acne scars. J Clin Aesthet Dermatol. 2015;8(5):33-40. 「來源」
 Connolly D, et al. Acne scarring — pathogenesis, evaluation, and treatment options. J Clin Aesthet Dermatol. 2017;10(9):12-23. 「來源」
-Hession MT, et al. Atrophic acne scarring — comparative review of energy-based devices.Dermatol Surg. 2015;41(11):1226-1234. 「來源」
-Ogawa R. International consensus on the treatment of hypertrophic scars and keloids 2014 (updated 2020).Plast Reconstr Surg. 2014;134(4 Suppl 1):S82. Update: Plast Reconstr Surg Glob Open. 2020;8(8):e3088. 「來源」
-UpToDate: Treatment of acne scars. Accessed 2026. 「來源」
+Hession MT, Graber EM. Atrophic acne scarring: a review of treatment options. J Clin Aesthet Dermatol. 2015;8(1):50-58. 「來源」
+Ogawa R. The most current algorithms for the treatment and prevention of hypertrophic scars and keloids: a 2020 update of the algorithms published 10 years ago. Plast Reconstr Surg. 2022;149(1):79e-94e. 「來源」
+UpToDate: Management of acne scars. Accessed 2026. 「來源」
 
 ---
 ## 白斑（Vitiligo）完整衛教
@@ -5689,7 +5686,7 @@ TDA 2024 共識聲明 16：狀態穩定的白斑病灶可使用手術方式治�
 ---
 ## 皮膚科常用藥物健保規範完整整理
 URL: https://chendermatologist.com/blog/nhi-derm-drugs
-Updated: 2026-12-26
+Updated: 2026-12-27
 Section: Treatment & Therapy
 Reading time: PT16M
 Tags: 健保規範, NHI rules
@@ -5945,7 +5942,7 @@ Baricitinib（愛滅炎 Olumiant）
 
 詳細請看 異位性皮膚炎 6 大迷思 與 生物製劑總覽。
 乾癬生物製劑與小分子藥
-乾癬生物製劑統一健保條件（依 115/9/22 版給付規定；本節最近修訂 115/5/1）PASI ≥ 10（或膿疱性等不適用 PASI 者改用 BSA ≥ 10%）+「照光治療 PUVA / nb-UVB 每週 ≥ 2 次達 12 週」+「以下五種傳統治療中至少 二種各使用 ≥ 3 個月仍失敗」：MTX、acitretin、環孢素、apremilast、deucravacitinib（apremilast 與 deucravacitinib 已列入此清單，該款最近修訂 114/6/1）。需事前審查（PASS）通過。12 週評估需達 PASI 25（ustekinumab、risankizumab、bimekizumab 於 16 週評估、risankizumab 須達 PASI 75）才能續用；續用每 6 個月需達 PASI 50（risankizumab 需 PASI 75）。暫緩續用：生物製劑使用 2 年後若 PASI ≤ 10 須暫停。新增藥物：Bimekizumab（115/5/1）；Spesolimab（113/7/1）限全身型急性膿疱性乾癬。注意：「PASI 10／10／10 三 10 標準」中 DLQI ≥ 10 是 BAD/AAD 臨床口訣，並非健保條文的硬性要求。
+乾癬生物製劑統一健保條件（依 115/9/22 版給付規定；本節最近修訂 115/5/1）PASI ≥ 10（或膿疱性等不適用 PASI 者改用 BSA ≥ 10%）+「照光治療 PUVA / nb-UVB 每週 ≥ 2 次達 12 週」+「以下五種傳統治療中至少 二種各使用 ≥ 3 個月仍失敗」：MTX、acitretin、環孢素、apremilast、deucravacitinib（apremilast 與 deucravacitinib 已列入此清單，該款最近修訂 114/6/1）。需事前審查（PASS）通過。12 週評估需達 PASI 25（ustekinumab、risankizumab、bimekizumab 於 16 週評估、risankizumab 須達 PASI 75）才能續用；續用每 6 個月需達 PASI 50（risankizumab 需 PASI 75）。暫緩續用：生物製劑使用 2 年後若 PASI ≤ 10 須暫停（115/9/22 版規定）。115/12/1 起新增乾癬生物製劑「2 年減量療程」，並取消使用生物製劑 6 個月後須回歸免疫抑制劑的限制，詳細條件以健保署公告為準。新增藥物：Bimekizumab（115/5/1）；Spesolimab（113/7/1）限全身型急性膿疱性乾癬。注意：「PASI 10／10／10 三 10 標準」中 DLQI ≥ 10 是 BAD/AAD 臨床口訣，並非健保條文的硬性要求。
 乾癬性關節炎（周邊關節）：原經事前審查符合 apremilast 給付規定且已接受治療者，apremilast 可視同疾病修飾藥物（DMARDs）第一線藥物（§8.2.4.4，115/8/1）。
 藥物
 劑量 / 頻率
@@ -6032,19 +6029,13 @@ Ritlecitinib（立服樂 Litfulo）
 Omalizumab 給付條文（§6.2.6）僅列「重度持續性氣喘」（12 歲以上，或 6 歲以上未滿 13 歲兒童），慢性自發性蕁麻疹至 115/9/22 版仍未列入給付，CSU 使用須自費。日後若有修訂，以健保署公告為準。
 
 臨床常用條件（依國際指引；健保未給付 CSU）
-慢性自發性蕁麻疹 ≥ 6 週、UAS7 ≥ 28、抗組織胺（包括加量到 4 倍劑量）≥ 4 週仍未改善（健保無 CSU 事前審查途徑，須自費）
-
-劑量
-每 4 週皮下 300 mg（成人）；兒童體重調整
-
-療程
 
 [... truncated; fetch canonical URL for full text ...]
 
 ---
 ## 結節性癢疹是什麼？Prurigo nodularis 中文、症狀與治療
 URL: https://chendermatologist.com/blog/prurigo-nodularis
-Updated: 2026-12-17
+Updated: 2026-12-27
 Section: Treatment & Therapy
 Reading time: PT10M
 Tags: 結節性癢疹, Prurigo Nodularis
@@ -6413,7 +6404,7 @@ Jfri A, et al. Diagnosis of mycosis fungoides or Sézary syndrome after dupiluma
 ---
 ## 皮膚科 25 個最常見問題
 URL: https://chendermatologist.com/blog/dermatology-faq
-Updated: 2026-12-26
+Updated: 2026-12-27
 Section: Myths & Facts
 Reading time: PT14M
 Tags: 常見問題, FAQ
@@ -6587,7 +6578,7 @@ A 酸隔天輪用（中間夜晚改杜鵑花酸或菸鹼醯胺）
 健保覆蓋：依病情所需的看診、抽血檢驗、皮膚切片（屬醫療服務給付項目）；傳統處方藥（類固醇、抗生素、抗組織胺）在健保藥品給付規定中多無額外限制條文，是否給付以處方當下的健保收載品項為準；口服 A 酸（需事前審查，§13.4）、生物製劑（需條件）
 自費：醫美雷射（皮秒、飛梭、IPL）、肝斑雷射 / 美白療程、除毛、肉毒、玻尿酸、植髮等美容項目；外用 Ruxolitinib 乳膏（Opzelura）亦為自費（健保不給付）
 需向醫師確認：HQ 4%、Tri-Luma、口服傳明酸（用於肝斑屬仿單適應症以外的使用） — 健保藥品給付規定對這些藥沒有相關條文，是否給付以處方當下的健保收載品項為準
-有些藥物兩種都有：adalimumab（復邁）健保有條件給付乾癬；化膿性汗腺炎（HS）的健保生物製劑給付目前為 secukinumab（可善挺）；Dupilumab 健保有條件給付異膚。診斷不確定先看健保，有美容需求才考慮自費。
+有些藥物兩種都有：adalimumab（復邁）健保有條件給付乾癬；化膿性汗腺炎（HS）自 115/12/1 起也有條件給付（詳細條件以健保署公告為準）；Dupilumab 健保有條件給付異膚。診斷不確定先看健保，有美容需求才考慮自費。
 
 孕婦 / 哺乳
 21. 孕婦哺乳可以擦什麼皮膚科藥？
@@ -6624,7 +6615,7 @@ A 酸隔天輪用（中間夜晚改杜鵑花酸或菸鹼醯胺）
 ---
 ## 粉瘤完整衛教
 URL: https://chendermatologist.com/blog/epidermoid-cyst
-Updated: 2026-11-19
+Updated: 2026-12-27
 Section: Treatment & Therapy
 Reading time: PT8M
 Tags: 粉瘤, Epidermoid cyst
@@ -6707,7 +6698,7 @@ Tags: 粉瘤, Epidermoid cyst
 留下不規則疤痕（凹疤 / 蟹足腫）
 反覆刺激 → 囊袋變大 → 之後手術切除困難 + 切口更大
 迷思 2：發炎了直接切開引流就根治
-「就直接把它切一刀放膿出來，跟發炎的痘痘一樣處理。」急性期切開引流（I&D）只解決發炎，不切除囊袋。約 70% 會復發，需消炎後 2-3 個月再做完整切除。正確順序：
+「就直接把它切一刀放膿出來，跟發炎的痘痘一樣處理。」急性期切開引流（I&D）只解決發炎，不切除囊袋。囊袋沒拿乾淨可能復發，需消炎後 2-3 個月再做完整切除。正確順序：
 急性發炎期：口服抗生素、有膿瘍就切開引流（暫時減壓）— 不要在發炎期做完整切除（組織水腫、囊袋邊界不清，切不乾淨）
 消炎後 2-3 個月：囊袋邊界清楚後，再做完整橢圓形切除術把囊袋連同表面皮膚一起取下
 處置原則（穩定期 vs 發炎期）
@@ -6759,11 +6750,11 @@ Tags: 粉瘤, Epidermoid cyst
 
 橢圓形切除術（標準）
 所有粉瘤
-< 5%（囊袋完整取出）
+囊袋完整取出，較不易復發
 
 Punch 打洞術
 小於 0.5 cm 早期粉瘤
-較高（囊袋可能殘留）
+一項 60 人的隨機試驗：與橢圓形切除的復發率無顯著差異（Lee 2006）；囊袋沒拿乾淨可能復發
 
 微創切除（minimal excision）
 0.5-1 cm，要求疤痕小
@@ -6771,7 +6762,7 @@ Punch 打洞術
 
 單純切開引流（I&D）
 急性化膿
-~70%（只是減壓，不算治療）
+囊袋還在，可能復發（只是減壓，不算治療）
 
 健保給付條件
 粉瘤切除屬健保醫療服務給付項目，依部位與大小申報：
@@ -6839,20 +6830,20 @@ Punch 打洞術
 粉瘤跟痘痘不同，核心是「有囊袋」。處置三原則：
 不要自己擠 — 反覆刺激、發炎、留疤
 急性發炎時先消炎，不要急著完整切除
-穩定期才做完整橢圓形切除，確保囊袋完整取出 → 復發率 < 5%
+穩定期才做完整橢圓形切除，確保囊袋完整取出；囊袋沒拿乾淨可能復發
 如果你身上有反覆發炎或變大的腫塊，別再嘗試擠它了 — 一次完整的手術切除可明顯降低復發機會，切除手術屬健保醫療服務給付項目。
 延伸閱讀：跟粉瘤鑑別的常見發炎性腫塊看 化膿性汗腺炎（皺褶處反覆膿瘍）；類似但機轉不同的痤瘡看 痘痘常見迷思；術後減疤看 痘疤完整治療指引 中的肥厚疤 / 蟹足腫處置。
 
 參考資料
 Hoang VT, et al. Overview of epidermoid cyst. Eur J Radiol Open. 2019;6:291-301. 「來源」
 Zuber TJ. Minimal excision technique for epidermoid (sebaceous) cysts. Am Fam Physician. 2002;65(7):1409-1412. 「來源」
-Karaman E, et al. Treatment of epidermoid cysts: surgical approach. Plast Reconstr Surg Glob Open. 2018. 「來源」
+Lee HE, Yang CH, Chen CH, Hong HS, Kuan YZ. Comparison of the surgical outcomes of punch incision and elliptical excision in treating epidermal inclusion cysts: a prospective, randomized study. Dermatol Surg. 2006;32(4):520-525. 「來源」
 UpToDate: Cutaneous cysts overview — Epidermoid, pilar, and other cysts. Accessed 2026.
 
 ---
 ## 皮膚科雷射完整對照
 URL: https://chendermatologist.com/blog/laser-dermatology
-Updated: 2026-10-18
+Updated: 2026-12-27
 Section: Treatment & Therapy
 Reading time: PT12M
 Tags: 雷射 / 光電, Laser dermatology
@@ -7281,7 +7272,7 @@ Fitzpatrick V-VI 型膚色：1064 nm Nd:YAG 為較安全選擇；532 / 694 / 755
 ---
 ## 圓禿（鬼剃頭）完整衛教
 URL: https://chendermatologist.com/blog/alopecia-areata
-Updated: 2026-12-25
+Updated: 2026-12-27
 Section: Treatment & Therapy
 Reading time: PT22M
 Tags: 圓禿, Alopecia areata
@@ -7454,7 +7445,7 @@ ALLEGRO 2b/3(n = 718)：24 週 SALT ≤ 20 達成率 31%(200/50 mg 組）、23%(
 使用前必須篩檢：結核(IGRA / 胸部 X 光，3 個月內）、B / C 型肝炎、HIV、CBC（若 ALC<500、ANC<1000、Hb<8 不可使用或暫停）、肝腎功能、血脂。禁忌：活動性嚴重感染、孕婦、深部靜脈栓塞史或基因高風險、惡性腫瘤病史（個別評估）。
 ⚠ MHRA / FDA / EMA 安全警示（JAK inhibitor class warning，BAD 2025 R47 強調）基於 ORAL Surveillance（風濕性關節炎、tofacitinib vs TNFi）研究，FDA 已對所有口服 JAK 抑制劑加上「黑框警示（black box warning）」，英國 MHRA 與歐洲 EMA 也發出對等的安全建議。BAD 2025 living guideline 明確要求醫師在開立藥物前，應與病人充分討論下列風險訊號 （BAD 2025 R47, GPP）：
 VTE（venous thromboembolism，靜脈血栓栓塞—就是腿部深部靜脈或肺部血管被血塊堵住，可能引起腿腫、胸痛、呼吸困難）
-MACE（major adverse cardiovascular events，重大心血管事件—包括心肌梗塞、中風、心因性死亡）
+MACE（major adverse cardiovascular events，重大心血管事件—包括心肌梗塞、中風、心源性死亡）
 癌症風險（特別是淋巴瘤與肺癌；目前或曾吸菸者風險更高）
 嚴重感染與死亡風險增加
 下列族群應特別謹慎使用 （BAD 2025 R47）：> 65 歲、目前或曾吸菸、有心血管事件風險（高血壓 / 糖尿病 / 心衰 / 過去心肌梗塞或中風 / 家族史）、惡性腫瘤病史、VTE 高風險（肥胖 / 凝血疾病 / 口服避孕藥 / 重大手術 / 長時間臥床）。
@@ -7581,7 +7572,7 @@ UpToDate: Mpox (Monkeypox) virus infection: Clinical manifestations and diagnosi
 ---
 ## 化膿性汗腺炎（HS）完整衛教
 URL: https://chendermatologist.com/blog/hidradenitis-suppurativa
-Updated: 2026-11-19
+Updated: 2026-12-27
 Section: Treatment & Therapy
 Reading time: PT12M
 Tags: 化膿性汗腺炎, HS
@@ -7737,10 +7728,10 @@ Adalimumab（復邁 Humira）是 2015 年 FDA / TFDA 核准的第一個 HS 適�
 結核、B 肝、C 肝、HIV、CBC、肝功能
 
 健保
-目前健保未列入 HS 適應症（仿單為 ≥ 12 歲中重度 HS，但 NHI 給付清單並未涵蓋 HS 用於 Adalimumab）。HS 健保藥物已改為 Secukinumab（見下節）。Adalimumab 若用於 HS 須全自費。
+2026/12/1（115/12/1）起健保有條件給付 HS，詳細條件以健保署公告為準（仿單為 ≥ 12 歲中重度 HS）。Secukinumab 也有條件給付（見下節）；不符合條件者須自費。
 
-重點：Secukinumab（可善挺）— 目前 HS 唯一健保藥物
-自 2025/7/1 起，Secukinumab 是 HS 在台灣健保唯一給付的生物製劑（§8.2.4.14）。也是繼 Adalimumab 之後 FDA 第二款 HS 生物製劑（2023）。
+重點：Secukinumab（可善挺）— 健保有條件給付
+自 2025/7/1 起，台灣健保有條件給付 Secukinumab 用於 HS（§8.2.4.14）；Adalimumab 則自 2026/12/1 起有條件給付。Secukinumab 是繼 Adalimumab 之後 FDA 第二款 HS 生物製劑（2023）。
 項目
 內容
 
@@ -7765,8 +7756,8 @@ Adalimumab（復邁 Humira）是 2015 年 FDA / TFDA 核准的第一個 HS 適�
 自費
 若不符合健保條件須自費，費用依醫療院所而定
 
-其他在 HS 有實證的生物製劑（目前皆需自費）：
-Adalimumab（復邁，anti-TNF-α）：2015 年 FDA 第一款 HS 生物製劑，仿單適應症與療效仍最完整，但 NHI 目前不給付 HS（見上節）
+其他在 HS 有實證的生物製劑（除 Adalimumab 外，目前皆需自費）：
+Adalimumab（復邁，anti-TNF-α）：2015 年 FDA 第一款 HS 生物製劑，仿單適應症與療效仍最完整，2026/12/1 起健保有條件給付（見上節）
 Bimekizumab（本能適 Bimzelx，IL-17A/F 雙重抑制劑）：2024 年美國 FDA 核准用於中重度 HS；臺灣仿單目前尚無 HS 適應症
 Infliximab（Remicade，靜脈注射 anti-TNF-α）：5 mg/kg 每 8 週靜脈輸注；BAD 弱建議（↑）給對 Adalimumab 反應不佳的中重度 HS (Ingram 2019, BJD)
 ustekinumab（仿單適應症外使用，部分病人有效）
@@ -7805,7 +7796,7 @@ CO2 雷射消融
 心理支持：HS 對心理衝擊大，主動尋求心理治療或加入病友社群
 常見問題
 HS 健保有給付什麼？
-健保給付規定：口服 Doxycycline、Minocycline 列於健保第一線抗微生物製劑品名表（藥品給付規定附表一）；口服 Acitretin 依 §13.5 須檢具病患同意書與確定診斷病歷；外用 Clindamycin 健保有給付（依醫師處方）；口服 Lymecycline、口服 Spironolactone、複方口服避孕藥在藥品給付規定沒有額外限制條文，是否給付以醫師處方當下的健保收載品項為準。切開引流屬醫療服務給付項目（如 48007C 小膿瘍切開、51020C 切開排膿）。自 2025/7/1 起 Secukinumab（可善挺）依 NHI 有條件給付中重度 HS（需符合 PASS 條件）。Adalimumab 仿單有 HS 適應症但目前 NHI 未給付 HS。不給付：Adalimumab（HS 用途需全自費）、雷射除毛（不在醫療服務給付項目內，屬自費）。廣泛切除與重建手術的健保給付與否，請依醫療院所當下說明。
+健保給付規定：口服 Doxycycline、Minocycline 列於健保第一線抗微生物製劑品名表（藥品給付規定附表一）；口服 Acitretin 依 §13.5 須檢具病患同意書與確定診斷病歷；外用 Clindamycin 健保有給付（依醫師處方）；口服 Lymecycline、口服 Spironolactone、複方口服避孕藥在藥品給付規定沒有額外限制條文，是否給付以醫師處方當下的健保收載品項為準。切開引流屬醫療服務給付項目（如 48007C 小膿瘍切開、51020C 切開排膿）。自 2025/7/1 起 Secukinumab（可善挺）依 NHI 有條件給付中重度 HS（需符合 PASS 條件）。Adalimumab 自 2026/12/1 起健保有條件給付 HS，詳細條件以健保署公告為準。不給付：雷射除毛（不在醫療服務給付項目內，屬自費）。廣泛切除與重建手術的健保給付與否，請依醫療院所當下說明。
 HS 會不會自己好？要治多久？
 
 [... truncated; fetch canonical URL for full text ...]
@@ -8245,7 +8236,7 @@ Eichenfield LF, et al. AAD Guidelines of care for atopic dermatitis. J Am Acad D
 ---
 ## 皮膚科生物製劑與小分子標靶藥物總覽
 URL: https://chendermatologist.com/blog/biologics-overview
-Updated: 2026-11-21
+Updated: 2026-12-27
 Section: Treatment & Therapy
 Reading time: PT12M
 Tags: 生物製劑, Biologics
@@ -8516,7 +8507,7 @@ Adalimumab（復邁 Humira）
 皮下
 第 0 週 160 mg → 第 2 週 80 mg → 之後每週40 mg
 HiSCR 第 12 週約 41-59%(PIONEER I/II)
-目前 NHI 未給付 HS（仿單仍有 HS 適應症，須自費）
+115/12/1 起健保有條件給付，詳細條件以健保署公告為準
 
 Secukinumab（可善挺 Cosentyx）
 抗 IL-17A
@@ -8556,7 +8547,7 @@ F-VASI 75 第 24 週約 30%、第 52 週約 50%(TRuE-V1/V2)
 ---
 ## 美白成分完整解析
 URL: https://chendermatologist.com/blog/skin-whitening-agents
-Updated: 2026-12-26
+Updated: 2026-12-27
 Section: Products & Drugs
 Reading time: PT8M
 Tags: 美白, Whitening agents
@@ -8842,9 +8833,9 @@ OTC 弱：熊果素、麴酸 — 輔助使用
 Bala HR, et al. Oral Tranexamic Acid for the Treatment of Melasma: A Review. Dermatol Surg. 2018;44(6):814-825. 「來源」
 Schulte BC, et al. Azelaic acid: evidence-based update. J Drugs Dermatol. 2015;14(9):964-968. 「來源」
 Hakozaki T, et al. The effect of niacinamide on reducing cutaneous pigmentation. Br J Dermatol. 2002;147(1):20-31. 「來源」
-Kang HY, et al. Tranexamic acid in melasma: systematic review. Br J Dermatol. 2017;177(4):1030-1041. 「來源」
+Kim HJ, Moon SH, Cho SH, Lee JD, Kim HS. Efficacy and safety of tranexamic acid in melasma: a meta-analysis and systematic review. Acta Derm Venereol. 2017;97(7):776-781. 「來源」
 Pinnell SR. Cutaneous photodamage, oxidative stress, and topical antioxidant protection. J Am Acad Dermatol. 2003;48(1):1-19. 「來源」
-Sarkar R, et al. Melasma update. Indian J Dermatol. 2014;59(5):488. 「來源」
+Sarkar R, Arora P, Garg VK, et al. Melasma update. Indian Dermatol Online J. 2014;5(4):426-435. 「來源」
 Mansouri P, et al. Evaluation of the efficacy of cysteamine 5% cream in the treatment of epidermal melasma: a randomized double-blind placebo-controlled trial. Br J Dermatol. 2015;173(1):209-217. 「來源」
 Lima PB, et al. A comparative study of topical 5% cysteamine versus 4% hydroquinone in the treatment of facial melasma in women.Int J Dermatol. 2020;59(12):1531-1536. 「來源」
 FDA. CARES Act 2020 — removal of hydroquinone from OTC monograph; only 4% hydroquinone by Rx. 2020. [FDA]
@@ -8854,7 +8845,7 @@ UpToDate: Melasma — Management. Accessed 2026.
 ---
 ## 防曬 8 大迷思
 URL: https://chendermatologist.com/blog/sunscreen-myths
-Updated: 2026-12-18
+Updated: 2026-12-27
 Section: Myths & Facts
 Reading time: PT7M
 Tags: 防曬, Sunscreen
@@ -8874,7 +8865,7 @@ UVA：造成曬黑、皺紋、肝斑、長期 DNA 損傷，能穿透一般玻璃
 化學（有機）防曬：Avobenzone、Tinosorb、Mexoryl 等。質地清爽、透明、防護廣譜。少數成分（如 oxybenzone、octinoxate）對珊瑚礁不友善，夏威夷與某些國家已禁用，但近年新一代化學防曬劑（Tinosorb S/M、Mexoryl SX/XL、Uvinul A Plus）安全性與穩定性都很好。
 「化學防曬被吸收進身體」是 2019–2020 年 FDA 兩篇研究後的網路恐慌，研究證實能在血中驗到防曬成分，但並未證實有任何健康危害；FDA 目前仍允許這些化學防曬劑販售，只是要求廠商補充安全性資料，2026 年也新增了 bemotrizinol（Tinosorb S）為可用成分。對絕大多數使用者來說，兩種都安全有效，挑你皮膚耐受、會持續使用的就好。
 迷思 5：一天擦一次就夠
-「早上出門擦了，撐一整天沒問題。」流汗、擦臉、流油、口罩摩擦都會讓防曬掉，需要補擦。研究顯示，防曬擦在皮膚上 2-4 小時後，實際保護力降低 50% 以上（因為被汗 / 油 / 摩擦帶走）。下午仍在戶外或靠窗位置者，建議：
+「早上出門擦了，撐一整天沒問題。」流汗、擦臉、流油、口罩摩擦都會讓防曬掉，需要補擦。防曬擦上之後，保護力會隨時間下降（因為被汗 / 油 / 摩擦帶走）。下午仍在戶外或靠窗位置者，建議：
 用防曬噴霧、棒狀防曬、防曬粉、防曬蜜粉來補擦，不會破壞底妝
 每 2-3 小時補一次
 下水或大量流汗後立刻補擦
@@ -8907,20 +8898,20 @@ ASPF 30 已擋掉 97% UVB，SPF 50 擋 98% — 邊際效益 1%。實際擦的厚
 A沒有絕對贏家。物理性（氧化鋅、二氧化鈦）穩定、敏感肌可用、孕婦較安心，但傳統質地較厚白。化學性（Octinoxate、Avobenzone、Octisalate、Tinosorb）質地較佳，但部分舊款成分（Oxybenzone、Octinoxate）有環境疑慮、極少數人接觸過敏。新款混合型（Tinosorb S/M、Mexoryl）質地與穩定性都好。Q防曬乳要不要卸妝？
 A純化學性防曬通常溫和洗面乳就能洗掉。物理性、含氧化鐵、防水抗汗款、有色防曬建議用潔顏油或卸妝乳輕柔卸除。簡單判斷：擦了之後皮膚摸起來「卡卡」、洗完還有殘留感，就需要卸妝。Q小孩、孕婦防曬怎麼挑？
 A6 個月以下嬰兒避免擦防曬，以遮蔽和避光為主。6 個月以上+孕婦建議用純物理性防曬（氧化鋅、二氧化鈦），避開 Oxybenzone、Octinoxate（內分泌干擾疑慮）。孕婦肝斑活化，室內也要擦含氧化鐵的防曬。參考資料
-Lim HW, et al. AAD position statement on sun protection.J Am Acad Dermatol. 2018;78(2):e25-e26. 「來源」
+Agbai ON, Buster K, Sanchez M, et al. Skin cancer and photoprotection in people of color: a review and recommendations for physicians and the public. J Am Acad Dermatol. 2014;70(4):748-762. 「來源」
 Matta MK, et al. Effect of sunscreen application on plasma concentration of sunscreen active ingredients (FDA MUsT study).JAMA. 2020;323(3):256-267. 「來源」
 FDA. Final Rule on Sunscreen Drug Products for OTC Human Use (Deemed Final Order, 2021).[FDA]
 Lyons AB, et al. Photoprotection beyond ultraviolet radiation: A review of tinted sunscreens.J Am Acad Dermatol. 2021;84(5):1393-1397. 「來源」
 Schalka S, Steiner D. Brazilian consensus on photoprotection. An Bras Dermatol. 2014;89(6 Suppl 1):1-74. 「來源」
-Lim HW, et al. Adverse effects of ultraviolet radiation. J Am Acad Dermatol. 2017;76(5):866-875. 「來源」
+Young AR, Claveau J, Rossi AB. Ultraviolet radiation and the skin: photobiology and sunscreen photoprotection. J Am Acad Dermatol. 2017;76(3S1):S100-S109. 「來源」
 Castanedo-Cazares JP, et al. Near-visible light and UV photoprotection in the treatment of melasma: a double-blind randomized trial. Photodermatol Photoimmunol Photomed. 2014;30(1):35-42. 「來源」
-Pasquali P, et al. Iron oxide-containing sunscreens are effective for melasma in real-world conditions.J Cosmet Dermatol. 2020;19(3):671-675. 「來源」
+Dumbuya H, Grimes PE, Lynch S, et al. Impact of iron-oxide containing formulations against visible light-induced skin pigmentation in skin of color individuals. J Drugs Dermatol. 2020;19(7):712-717. 「來源」
 UpToDate: Selection of sunscreen and sun-protective measures. 「來源」
 
 ---
 ## 肝斑 7 大迷思
 URL: https://chendermatologist.com/blog/melasma-myths
-Updated: 2026-12-18
+Updated: 2026-12-27
 Section: Myths & Facts
 Reading time: PT8M
 Tags: 肝斑, Melasma
@@ -9027,10 +9018,10 @@ A肝斑是慢性疾病無法根治，可控制不可斷根。完整治療 6-12 �
 A部分產後肝斑會在 6-12 個月內自然淡化（若哺乳結束、停止口服避孕藥）。但已存在多年的肝斑、有家族史的、停經期再起的，通常不會自然消退。哺乳期可使用「物理性防曬+杜鵑花酸」溫和方案，生完哺乳結束再考慮三合一藥膏或雷射。Q男生會不會有肝斑？
 A會。男性約佔肝斑病人 10–20%，各研究差異大（波多黎各約 10%，印度兩篇約 20–26%）；亞洲（尤其印度）男性比例更高。臨床表現相同，治療相同。男性肝斑常被誤認為曬斑而錯誤雷射造成反黑加重。Q肝斑健保有給付嗎？
 A肝斑雷射 toning 以改善外觀為目的，屬自費項目，健保不給付。三合一藥膏（如 Tri-Luma）在健保藥品給付規定中沒有相關條文，是否為健保收載品項以處方當下為準；口服傳明酸用於肝斑屬仿單適應症以外的使用，而健保處方原則上須符合藥品許可證登載之適應症（藥品給付規定通則七），是否給付請依醫師說明。自費費用依醫療院所而定。少數合併嚴重接觸性皮膚炎可能用健保藥處理發炎。參考資料
-Sarkar R, et al. Melasma update. Indian J Dermatol. 2014;59(5):488. 「來源」
-Kang HY, et al. Tranexamic acid in melasma: systematic review. Br J Dermatol. 2017;177(4):1030-1041. 「來源」
+Sarkar R, Arora P, Garg VK, et al. Melasma update. Indian Dermatol Online J. 2014;5(4):426-435. 「來源」
+Kim HJ, Moon SH, Cho SH, Lee JD, Kim HS. Efficacy and safety of tranexamic acid in melasma: a meta-analysis and systematic review. Acta Derm Venereol. 2017;97(7):776-781. 「來源」
 Bala HR, et al. Oral tranexamic acid for the treatment of melasma: a review.Dermatol Surg. 2018;44(6):814-825. 「來源」
-Pasquali P, et al. Iron oxide-containing sunscreens are effective for melasma in real-world conditions.J Cosmet Dermatol. 2020;19(3):671-675. 「來源」
+Grimes PE, et al. Photoprotection efficacy of sun protection factor and iron oxide formulations in diverse skin with melasma and photodamage. J Drugs Dermatol. 2025;24(7):662-667. 「來源」
 Lima PB, et al. A comparative study of topical 5% cysteamine versus 4% hydroquinone in the treatment of facial melasma in women.Int J Dermatol. 2020;59(12):1531-1536. 「來源」
 Ogbechie-Godec OA, Elbuluk N. Melasma: an Up-to-Date Comprehensive Review. Dermatol Ther (Heidelb). 2017;7(3):305-318. 「來源」
 Castanedo-Cazares JP, et al. Near-visible light and UV photoprotection in the treatment of melasma: a double-blind randomized trial. Photodermatol Photoimmunol Photomed. 2014;30(1):35-42. 「來源」
@@ -9040,7 +9031,7 @@ UpToDate: Melasma: Management. Accessed 2026.
 ---
 ## 玫瑰痤瘡 6 大迷思
 URL: https://chendermatologist.com/blog/rosacea-myths
-Updated: 2026-12-25
+Updated: 2026-12-27
 Section: Myths & Facts
 Reading time: PT22M
 Tags: 酒糟肌, Rosacea
@@ -9287,7 +9278,7 @@ UpToDate: Treatment of androgenetic alopecia in men. Accessed 2026. 「來源」
 ---
 ## 香港腳 / 灰指甲 7 大迷思
 URL: https://chendermatologist.com/blog/tinea-myths
-Updated: 2026-12-25
+Updated: 2026-12-27
 Section: Myths & Facts
 Reading time: PT10M
 Tags: 足癬, Tinea
@@ -9405,7 +9396,7 @@ Efinaconazole 油劑 / Amorolfine 油劑 48 週
 
 腳趾甲變形不一定是灰指甲
 
-超過 9 成的腳趾甲變形其實是「鞋子壓迫 + 腳型」造成的機械性傷害，不是黴菌。詳見 腳趾甲變形 12 種型態完整圖鑑。
+腳趾甲變形不一定是黴菌，「鞋子壓迫 + 腳型」造成的機械性傷害也很常見。詳見 腳趾甲變形 12 種型態完整圖鑑。
 
 結語 — 預防 5 招
 保持足部乾燥：洗完澡擦乾趾縫、必要時用吹風機冷風吹乾
@@ -9424,10 +9415,9 @@ A會。最常見是犬小芽孢菌（Microsporum canis）從貓狗（尤其幼�
 A健保：口服 Terbinafine、Itraconazole 都有條件給付（限甲癬，有顆數與療程上限：Terbinafine 手指甲 8 週、腳趾甲 16 週內用完；Itraconazole 手指甲 9 週、腳趾甲 17 週內用完；療程結束後手指甲 6 個月、腳趾甲 12 個月內不得再用同類口服藥）。外用 Amorolfine（羅每樂）：處方藥許可證品項健保限用於甲癬、每年限 1 瓶 5 mL，許可證為指示用藥者不給付（§13.12）；單獨外用的治癒率通常低於口服藥。灰指甲雷射（Nd:YAG）不在醫療服務給付項目內，屬自費；外用 Efinaconazole 在藥品給付規定中沒有條文，是否給付以處方當下健保收載品項為準。健保藥已涵蓋多數需求，自費主要是怕口服肝毒性的特殊族群。參考資料
 Ameen M, et al. British Association of Dermatologists' guidelines for the management of onychomycosis 2014.Br J Dermatol. 2014;171(5):937-958. 「來源」
 Crawford F, Hollis S. Topical treatments for fungal infections of the skin and nails of the foot. Cochrane Database Syst Rev. 2007;(3):CD001434. 「來源」
-Gupta AK, et al. Treatments for onychomycosis. Cochrane Database Syst Rev. 2017;7(7):CD012093. 「來源」
+Kreijkamp-Kaspers S, Hawke K, Guo L, et al. Oral antifungal medication for toenail onychomycosis. Cochrane Database Syst Rev. 2017;7(7):CD010031. 「來源」
 Gupta AK, et al. Onychomycosis: a review.J Eur Acad Dermatol Venereol. 2020;34(9):1972-1990. 「來源」
 Foley K, et al. Topical and device-based treatments for fungal infections of the toenails — Cochrane review (updated 2020).Cochrane Database Syst Rev. 2020;1(1):CD012093. 「來源」
-Gupta AK, et al. Trichophyton indotineae — emerging dermatophyte resistant to terbinafine.JAAD Int. 2023;13:1-3. 「來源」
 Nenoff P, et al. Mycology — an update. Part 1: Dermatomycoses (S2k guideline). J Dtsch Dermatol Ges. 2014;12(3):188-209. 「來源」
 UpToDate: Onychomycosis: Management. Accessed 2026. 「來源」
 

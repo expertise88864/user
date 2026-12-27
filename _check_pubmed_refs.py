@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""Every PubMed link must open the article its citation names.
+"""Every PubMed and DOI link must open the article its citation names.
 
 2026-12-17: more than 50 of the site's PubMed links opened an unrelated article (a right
 citation with a wrong PMID). `data/pubmed_refs.json` holds what PubMed says about
@@ -10,11 +10,13 @@ each linked PMID (first author, year, title), so this check needs no network:
       author and the year (print or online);
   data/exam explanations and timemachine: title and year equal PubMed's.
 
-`known_wrong` in the same file lists links the physician still has to decide on
+DOI links (2026-12-27: 14 opened another article or nothing) are checked the same way against
+Crossref's record (corrected by hand from PubMed or the publisher where Crossref has the author
+or the year wrong, or no record). `known_wrong` in the same file lists links the physician still has to decide on
 ("page pmid": reason). An entry that is no longer needed fails too.
 
   python _check_pubmed_refs.py            # offline, runs in the quality gate
-  python _check_pubmed_refs.py --update   # fetch records for new PMIDs (network)
+  python _check_pubmed_refs.py --update   # fetch records for new PMIDs and DOIs (network)
 """
 from __future__ import annotations
 
@@ -30,22 +32,26 @@ TABLE = ROOT / "data" / "pubmed_refs.json"
 PAGES = ["tools.html", "index.html", "about.html", "glossary.html", "dashboard.html"]
 EXAM = ["data/exam/explanations.json", "data/exam/timemachine.json"]
 LINK_RE = re.compile(r"pubmed\.ncbi\.nlm\.nih\.gov/(\d+)")
+DOI_RE = re.compile(r'href="https?://(?:dx\.)?doi\.org/(10\.[^"]+)"')
 OPENERS = ("<li", "<p", "<td", "<div", "<br", "<dd")
 CLOSERS = ("</li>", "</p>", "</td>", "</div>", "<br", "</dd>")
+# A DOI linked in running text or in a "part 1, part 2" line is not a reference.
+REFERENCE_RE = re.compile(r"(?<![\w./])(?:19|20)\d\d\s*[;.:,()]|\bOnline\b|\bonline\b")
+CROSSREF = "https://api.crossref.org/works/"
 SUMMARY = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id="
 
 
 def fold(text: str) -> str:
-    text = unicodedata.normalize("NFKD", text.replace("ø", "o").replace("ß", "ss").replace("ł", "l"))
+    text = unicodedata.normalize("NFKD", text.replace("ø", "o").replace("ß", "ss").replace("ł", "l").replace("‐", "-"))
     return "".join(c for c in text if not unicodedata.combining(c)).lower()
 
 
-def citations(src: str) -> list[tuple[str, str]]:
-    """(PMID, text of its citation). A citation is the list item, cell or line around
+def citations(src: str, link_re: re.Pattern = LINK_RE) -> list[tuple[str, str]]:
+    """(PMID or DOI, text of its citation). A citation is the list item, cell or line around
     the link; when that holds several links, the text after the previous link. Only a
     bare "[Part 2]" belongs to the citation before it."""
     src = re.sub(r"<script[\s\S]*?</script>", lambda m: " " * len(m[0]), src)
-    links = list(LINK_RE.finditer(src))
+    links = list(link_re.finditer(src))
     found: list[tuple[str, str]] = []
     previous = None
     for at, m in enumerate(links):
@@ -58,7 +64,7 @@ def citations(src: str) -> list[tuple[str, str]]:
         own = plain_text(src[previous if shares else start:end])
         if shares and re.fullmatch(r"\W*Part \d\W*", own):
             own = f"{found[-1][1]} {own}"
-        found.append((m[1], own))
+        found.append((html.unescape(m[1]), own))
         previous = end
     return found
 
@@ -103,7 +109,9 @@ def inventory(root: Path = ROOT) -> list[tuple[str, str, object]]:
     for path in sorted((root / "blog").glob("*.html")) + [root / p for p in PAGES]:
         if path.exists():
             rel = path.relative_to(root).as_posix()
-            found += [(rel, pmid, text) for pmid, text in citations(path.read_text(encoding="utf-8"))]
+            src = path.read_text(encoding="utf-8")
+            found += [(rel, ident, text) for kind in (LINK_RE, DOI_RE) for ident, text in citations(src, kind)
+                      if kind is LINK_RE or REFERENCE_RE.search(text)]
     for rel in EXAM:
         if (root / rel).exists():
             for record in records(json.loads((root / rel).read_text(encoding="utf-8"))):
@@ -116,25 +124,42 @@ def problems(found: list[tuple[str, str, object]], table: dict) -> list[str]:
     for rel, pmid, cited in found:
         ref = refs.get(pmid)
         if ref is None:
-            out.append(f"{rel}: PMID {pmid} is not in data/pubmed_refs.json; run _check_pubmed_refs.py --update")
+            out.append(f"{rel}: {pmid} is not in data/pubmed_refs.json; run _check_pubmed_refs.py --update")
             continue
         problem = record_problem(cited, ref) if isinstance(cited, dict) else page_problem(cited, ref)
         key = f"{rel} {pmid}"
         if problem and key in known:
             used.add(key)
         elif problem:
-            out.append(f"{rel}: PMID {pmid} is {ref['author'] or '(no author)'} {ref['years'][0]}, "
+            out.append(f"{rel}: {pmid} is {ref['author'] or '(no author)'} {ref['years'][0]}, "
                        f"{ref['title'][:90]!r}; {problem}")
     out += [f"known_wrong entry is no longer needed: {key}" for key in sorted(set(known) - used)]
     out += [f"refs entry is no longer linked: {pmid}" for pmid in sorted(set(refs) - {p for _, p, _ in found})]
     return out
 
 
+def crossref(doi: str) -> dict:
+    import urllib.parse
+    import urllib.request
+    with urllib.request.urlopen(CROSSREF + urllib.parse.quote(doi), timeout=90) as reply:  # 404: no such DOI
+        item = json.load(reply)["message"]
+    first = (item.get("author") or [{}])[0]
+    years = [((item.get(k) or {}).get("date-parts") or [[None]])[0][0] for k in ("published-print", "published-online", "issued")]
+    return {"author": first.get("family", ""), "years": sorted({str(y) for y in years if y}, reverse=True),
+            "title": (item.get("title") or [""])[0]}
+
+
 def update(found: list[tuple[str, str, object]], table: dict) -> None:
     import urllib.request
     linked = {pmid for _, pmid, _ in found}
     refs = {pmid: ref for pmid, ref in table["refs"].items() if pmid in linked}
-    need = sorted(linked - set(refs))
+    missing = sorted(linked - set(refs))
+    need = [ident for ident in missing if ident.isdigit()]
+    for doi in (ident for ident in missing if not ident.isdigit()):
+        try:
+            refs[doi] = crossref(doi)
+        except OSError as error:
+            print(f"[ERR] {doi}: {error}")
     for at in range(0, len(need), 100):
         batch = need[at:at + 100]
         with urllib.request.urlopen(SUMMARY + ",".join(batch), timeout=90) as reply:
@@ -147,9 +172,9 @@ def update(found: list[tuple[str, str, object]], table: dict) -> None:
             years = [item.get(k, "")[:4] for k in ("pubdate", "epubdate")]
             refs[pmid] = {"author": authors[0]["name"].rsplit(" ", 1)[0],
                           "years": sorted({y for y in years if y}, reverse=True), "title": item["title"]}
-    table["refs"] = dict(sorted(refs.items(), key=lambda kv: int(kv[0])))
+    table["refs"] = dict(sorted(refs.items(), key=lambda kv: (not kv[0].isdigit(), int(kv[0]) if kv[0].isdigit() else 0, kv[0])))
     TABLE.write_text(json.dumps(table, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
-    print(f"[pubmed-refs] fetched {len(need)} record(s), {len(refs)} in the table")
+    print(f"[pubmed-refs] fetched {len(missing)} record(s), {len(refs)} in the table")
 
 
 def main() -> int:
@@ -162,7 +187,7 @@ def main() -> int:
     for error in errors:
         print("[ERR] " + error)
     if not errors:
-        print(f"[OK] {len(found)} PubMed links match their citation "
+        print(f"[OK] {len(found)} PubMed and DOI links match their citation "
               f"({len(table['known_wrong'])} known wrong ones wait for the physician)")
     return 1 if errors else 0
 

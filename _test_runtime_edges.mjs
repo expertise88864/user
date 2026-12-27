@@ -303,7 +303,7 @@ test('private and both language reset routes bypass worker caches, while similar
     const handlers = {}, waits = [];
     let response, reads = 0;
     vm.runInNewContext(readFileSync(new URL('./sw.js', import.meta.url), 'utf8'), {
-      self:{addEventListener:(name,fn)=>handlers[name]=fn},location:{origin:'https://worker-fixture.invalid'},URL,Response,
+      self:{addEventListener:(name,fn)=>handlers[name]=fn},location:{origin:'https://worker-fixture.invalid'},URL,Response,setTimeout,
       caches:{open:async()=>{reads++;return {match:async()=>new Response('cached page')};}},
       fetch:async()=>new Response('network page'),
     });
@@ -312,7 +312,7 @@ test('private and both language reset routes bypass worker caches, while similar
     const bypass = ['/reset-sw', '/reset-sw.html', '/en/reset-sw', '/en/reset-sw.html',
       '/admin', '/admin.html', '/admin/word-model.bundle.js', '/en/admin', '/en/admin.html', '/api/admin/login'].includes(pathname);
     assert.equal(Boolean(response), !bypass, pathname);
-    assert.equal(reads, bypass ? 0 : 1, pathname);
+    assert.equal(reads > 0, !bypass, pathname);
     if (response) await response;
     await Promise.all(waits);
   }
@@ -337,22 +337,39 @@ test('precache messages never fetch or store private routes, but retain public b
   assert.deepEqual(stored,allowed);
 });
 
-test('navigation ignores a followed redirect in cache and preserves valid cached HTML', async () => {
-  for (const redirected of [true, false]) {
-    const handlers = {}, waits = [];
-    const cached = {redirected}, fresh = {ok:false,status:0,type:'opaqueredirect'};
-    const cache = {match: async () => cached};
-    vm.runInNewContext(readFileSync(new URL('./sw.js', import.meta.url),'utf8'), {
-      self:{addEventListener:(name,fn)=>handlers[name]=fn},
-      caches:{open:async()=>cache},location:{origin:'https://site.test'},URL,
-      fetch:async()=>fresh,
-    });
-    let response;
-    handlers.fetch({request:{method:'GET',url:'https://site.test/blog/',mode:'navigate'},
-      respondWith:p=>response=p,waitUntil:p=>waits.push(p)});
-    assert.equal(await response, redirected ? fresh : cached);
-    await Promise.all(waits);
-  }
+// One navigation through sw.js: `saved` maps cache names to the stored copy, `network` answers fetch.
+async function navigate(saved, network, timer = setTimeout) {
+  const handlers = {}, waits = [];
+  vm.runInNewContext(readFileSync(new URL('./sw.js', import.meta.url),'utf8'), {
+    self:{addEventListener:(name,fn)=>handlers[name]=fn}, setTimeout: timer, Response,
+    caches:{open:async name=>({match:async()=>saved[/runtime/.test(name) ? 'downloaded' : 'opened'],put:async()=>{},keys:async()=>[]})},
+    location:{origin:'https://site.test'},URL,fetch:network,
+  });
+  let response;
+  handlers.fetch({request:{method:'GET',url:'https://site.test/blog/a',mode:'navigate'},
+    respondWith:p=>response=p,waitUntil:p=>waits.push(p)});
+  return {response:await response, settled:()=>Promise.all(waits)};
+}
+
+test('navigation shows the current page, and the saved copy only when the network cannot', async () => {
+  const saved = {redirected:false}, current = {ok:true,status:200,type:'basic',redirected:false,clone:()=>({})};
+  assert.equal((await navigate({opened:saved}, async()=>current)).response, current, 'a corrected article reaches a returning reader');
+  const offline = async()=>{throw Error('network disconnected');};
+  assert.equal((await navigate({opened:saved}, offline)).response, saved);
+  assert.equal((await navigate({downloaded:saved}, offline)).response, saved, 'an article downloaded for offline reading opens');
+  assert.equal((await navigate({opened:saved}, async()=>({ok:false,status:503}))).response, saved);
+  const missing = {ok:false,status:404};
+  assert.equal((await navigate({opened:saved}, async()=>missing)).response, missing, 'a removed page is not kept alive');
+  let answer;
+  const slow = await navigate({opened:saved}, ()=>new Promise(resolve=>answer=resolve), callback=>callback());
+  assert.equal(slow.response, saved, 'a slow network does not hold the reader');
+  answer(current); await slow.settled();
+});
+
+test('navigation ignores a followed redirect in cache', async () => {
+  const fresh = {ok:false,status:0,type:'opaqueredirect'};
+  assert.equal((await navigate({opened:{redirected:true}}, async()=>fresh)).response, fresh);
+  assert.equal((await navigate({opened:{redirected:true},downloaded:{redirected:false}}, async()=>{throw Error('x');})).response.redirected, false);
 });
 
 async function offlineAssetResponse(pathname, cached) {

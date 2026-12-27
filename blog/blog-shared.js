@@ -71,7 +71,7 @@
   DN.ensureLangBundle = function () {
     return DN._langLoad || (DN._langLoad = new Promise(function (ok, fail) {
       var s = document.createElement('script');
-      s.src = '/blog/blog-lang.min.js?v=202612262300';
+      s.src = '/blog/blog-lang.min.js?v=202612271500';
       s.onload = ok;
       // The zh-Hans recorder (hans-watch.js) is drained by this bundle's
       // converter: release it when the bundle fails.
@@ -240,7 +240,7 @@
     if (!DN._articleVisualBundleLoading) {
       DN._articleVisualBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-visuals.min.js?v=202612262300';
+        s.src = '/blog/blog-article-visuals.min.js?v=202612271500';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -366,6 +366,7 @@
       '#dn-cmdk-overlay.open{display:flex}' +
       '#dn-cmdk-modal{width:100%;max-width:640px;background:var(--surface,#fff);border:1px solid var(--border,#e0dbd1);border-radius:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.35);overflow:hidden;font-family:var(--sans)}' +
       '#dn-cmdk-input{width:100%;padding:18px 20px;border:0;border-bottom:1px solid var(--border,#e0dbd1);font-size:16px;outline:none;background:transparent;color:var(--ink,#262523);font-family:inherit}' +
+      '#dn-cmdk-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}' +
       '#dn-cmdk-results{max-height:60vh;overflow:auto;padding:8px 0}' +
       '#dn-cmdk-results .row{display:flex;flex-direction:column;gap:2px;padding:10px 20px;cursor:pointer;border-left:3px solid transparent;text-decoration:none;color:var(--ink,#262523)}' +
       '#dn-cmdk-results .row.active{background:var(--mint-soft,#ece7de);border-left-color:var(--teal-deep,#46607a)}' +
@@ -373,6 +374,7 @@
       '#dn-cmdk-results .row .m{font-size:12px;color:var(--muted,#6b675f);font-family:inherit;letter-spacing:.06em}' +
       '#dn-cmdk-empty{padding:24px;text-align:center;font-size:14px;color:var(--muted,#6b675f)}' +
       '#dn-cmdk-foot{padding:10px 20px;border-top:1px solid var(--border,#e0dbd1);font-size:12px;color:var(--muted,#6b675f);font-family:inherit;letter-spacing:.04em;display:flex;gap:14px;flex-wrap:wrap;background:var(--paper-deep,#f5f2ec)}' +
+      '@media (hover:none) and (pointer:coarse){#dn-cmdk-foot span{display:none}}' +  // no arrow or Esc keys on a phone
       '#dn-cmdk-foot kbd{padding:1px 6px;border:1px solid var(--border,#e0dbd1);border-radius:3px;background:#fff;font-family:inherit;font-size:12px}';
     document.head.appendChild(st);
 
@@ -392,6 +394,7 @@
     overlay.innerHTML =
       '<div id="dn-cmdk-modal">' +
         '<input id="dn-cmdk-input" type="text" aria-label="搜尋 / Search" placeholder="' + ph + '" autocomplete="off" spellcheck="false" data-zh-placeholder="搜尋文章 / 主題 / 量表⋯ （按 Esc 關閉）" data-en-placeholder="Search articles / topics / calculators… (press Esc to close)" />' +
+        '<div id="dn-cmdk-status" role="status"></div>' +
         '<div id="dn-cmdk-results"></div>' +
         '<div id="dn-cmdk-foot">' +
           '<span><kbd>↑</kbd><kbd>↓</kbd> <span data-zh="移動" data-en="navigate">移動</span></span>' +
@@ -749,7 +752,7 @@
   DN.loadSearch = function () {
     return DN._searchBundle || (DN._searchBundle = new Promise(function (done, fail) {
       var s = document.createElement('script');
-      s.src = '/blog/blog-search.min.js?v=202612262300';
+      s.src = '/blog/blog-search.min.js?v=202612271500';
       s.onload = done;
       s.onerror = function () { DN._searchBundle = 0; fail(); };
       document.head.appendChild(s);
@@ -1207,7 +1210,7 @@
       // CODE_REVIEW — reset promise cache on failure (see ensureArticleVisualBundle).
       DN._articleReadingBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-reading.min.js?v=202612262300';
+        s.src = '/blog/blog-article-reading.min.js?v=202612271500';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1243,7 +1246,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._articleFooterBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-footer.min.js?v=202612262300';
+        s.src = '/blog/blog-article-footer.min.js?v=202612271500';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1273,7 +1276,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._calculatorBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-calculators.min.js?v=202612262300';
+        s.src = '/blog/blog-calculators.min.js?v=202612271500';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1412,7 +1415,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._hubBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-hub.min.js?v=202612262300';
+        s.src = '/blog/blog-hub.min.js?v=202612271500';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1444,7 +1447,7 @@
     if (!DN._supportBundleLoading) {
       DN._supportBundleLoading = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = '/blog/blog-support.min.js?v=202612262300';
+        script.src = '/blog/blog-support.min.js?v=202612271500';
         script.onload = function () {
           if (typeof DN.injectSupportUI === 'function') resolve();
           else reject(new Error('Support bundle unavailable'));

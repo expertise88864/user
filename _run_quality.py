@@ -60,6 +60,9 @@ REGEN_STEPS: list[list[str]] = [
     # Refresh 404.html "popular articles" with 6 newest from DN.ARTICLES
     # so the list doesn't drift as new content lands.
     [PY, "_inject_404.py"],
+    # Real-reader speed measurement (Vercel Speed Insights) on every page; the
+    # translations copy it from the zh-Hant page.
+    [PY, "_apply_vercel_insights.py"],
     [PY, "_gen_en_pages.py"],
     [PY, "_normalize_schema.py", "--include-en"],
     # 2026-05-18 — Inject visible reading-time badge under each H1

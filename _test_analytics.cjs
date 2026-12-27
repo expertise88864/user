@@ -5,57 +5,10 @@ const vm = require('node:vm');
 
 const loader = fs.readFileSync('assets/inline/analytics-loader.js', 'utf8');
 const shared = fs.readFileSync('blog/blog-shared.js', 'utf8');
-const articleAd = fs.readFileSync('assets/inline/article-ad.js', 'utf8');
 
-test('one lazy ad at the bottom of a public article page, never on private or non-reading routes', () => {
-  for (const [path, allowed] of [
-    ['/blog/example', true], ['/ko/blog/example', true], ['/blog/example?q=private', false],
-    ['/blog/example#private', false], ['/exam/example', false], ['/tools', false],
-    ['/admin/edit', false], ['/privacy', false], ['/blog/noindex', false],
-  ]) {
-    const f = fixture({search: ''});
-    f.document.prerendering = path === '/ko/blog/example';
-    f.context.location = new URL(path, f.context.location);
-    let position, observe;
-    const children = [];
-    const article = {closest: selector => selector === 'main' ? {appendChild(node) { position = node; }} : null};
-    f.document.documentElement = {lang: 'en'};
-    f.document.querySelector = selector => selector.startsWith('meta')
-      ? path.endsWith('noindex') : article;
-    f.document.createElement = tag => ({
-      tagName: tag.toUpperCase(), style: {}, dataset: {}, setAttribute() {},
-      clientWidth: 360, isConnected: true, appendChild(child) { children.push(child); this.child = child; },
-    });
-    f.context.IntersectionObserver = class {
-      constructor(callback) { observe = callback; }
-      observe(node) { assert.equal(node, position); }
-      disconnect() { observe = null; }
-    };
-    vm.runInContext(articleAd, f.context);
-    f.idle.at(-1)();
-    if (f.document.prerendering) {
-      assert.equal(position, undefined);
-      assert.equal(f.scripts.length, 0);
-      f.document.prerendering = false;
-      assert.equal(f.handlers.prerenderingchange?.length, 1);
-      f.handlers.prerenderingchange[0]();
-    }
-    assert.equal(Boolean(position), allowed, path);
-    assert.equal(f.scripts.length, 0);
-    if (!allowed) continue;
-    assert.match(position.className, /\bdn-ad-unit\b/);
-    observe([{isIntersecting: false}]);
-    assert.equal(f.scripts.length, 0);
-    observe([{isIntersecting: true}]);
-    assert.equal(observe, null);
-    assert.equal(f.scripts.length, 1);
-    assert.deepEqual(children.map(child => child.tagName), ['DIV', 'INS']);
-    assert.equal(children[0].textContent, 'Advertisement');
-    assert.equal(position.child.dataset.adFormat, 'horizontal');
-    assert.equal(position.child.dataset.fullWidthResponsive, 'false');
-    assert.equal(f.context.adsbygoogle.length, 1);
-    assert.equal(f.context.adsbygoogle.requestNonPersonalizedAds, 1);
-  }
+test('no page asks for an ad (D-43)', () => {
+  assert.equal(fs.existsSync('assets/inline/article-ad.js'), false);
+  for (const source of [loader, shared]) assert.doesNotMatch(source, /adsbygoogle|googlesyndication|doubleclick/);
 });
 
 // No browser or network collector: only the documented dataLayer command queue.

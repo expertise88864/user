@@ -62,6 +62,13 @@ class PubmedRefsTest(unittest.TestCase):
         self.assertIn("title", refs.record_problem({**record, "title": "Other"}, TABLE["refs"]["111"]))
         self.assertIn("year", refs.record_problem({**record, "year": 2020}, TABLE["refs"]["111"]))
 
+    def test_doi_link_is_checked_like_a_pubmed_link(self):
+        table = {"refs": {"10.1/a": {"author": "Berth\u2010Jones", "years": ["2019"], "title": "X"}}, "known_wrong": {}}
+        for author, ok in (("Berth-Jones J", True), ("Schreml S", False)):
+            page = f'<li>{author}. X. <em>J</em>. 2019;1:2. <a href="https://doi.org/10.1/a">DOI</a></li>'
+            got = [("blog/a.html", i, t) for i, t in refs.citations(page, refs.DOI_RE)]
+            self.assertEqual(refs.problems(got, table) == [], ok)
+
     def test_site(self):
         self.assertEqual(refs.main(), 0)
 

@@ -345,8 +345,8 @@ class NotesTest(unittest.TestCase):
         self.assertEqual(set(re.findall(r'<section class="ex-note" id="([a-z0-9-]+)"', marked)), pending)
 
 
-def notes_noindex(units, n: int) -> bool:
-    """An English chapter page with notes is noindex until every section is translated."""
+def notes_pending(units, n: int) -> bool:
+    """An English chapter page with notes is pending until every section is translated."""
     unit = f"notes/fitz-{n}"
     ov = _exam_en.load_overlay(unit)
     status = [_exam_en.apply(r, ov.get(k))[1] for k, r in units[unit].items()]
@@ -364,9 +364,9 @@ CONCEPT_ITEM = re.compile(r'<li id="c-([A-Za-z0-9-]+)"')
 CONCEPT_LINK = re.compile(r'href="/en/exam/concepts-p\d+#c-([A-Za-z0-9-]+)"')
 
 
-def concept_noindex(html: str, page: str, pending: set[str]) -> bool:
+def concept_shown_pending(html: str, page: str, pending: set[str]) -> bool:
     """English pages showing a concept (in full, or by name on the hub) whose English is
-    missing or stale are noindex; so is any page showing the counting rule while it is."""
+    missing or stale are pending; so is any page showing the counting rule while it is."""
     shown = set(CONCEPT_LINK.findall(html))  # hub list; a chapter's concepts of other chapters
     if page != "concepts":
         shown |= set(CONCEPT_ITEM.findall(html))
@@ -439,13 +439,13 @@ class PagesTest(unittest.TestCase):
                 if (n, sid) not in pending:
                     self.assertEqual(re.sub(r"^\s*\d+[.)、]\s*", "", head), shown[(n, sid)], (n, sid))
 
-    def test_english_pages_are_indexed_on_their_own(self):
-        # D-26 (supersedes D-17): self canonical, and the zh and English pages
-        # carry the same reciprocal hreflang cluster (no cluster while noindex).
+    def test_english_pages_stay_readable_but_out_of_search(self):
+        # D-44: self canonical, noindex, and version links (no search annotation) both ways.
+        import _gen_exam as g
         units = _exam_en.units()
         notes = {int(u.split("-")[1]) for u in units if u.startswith("notes/")}
         pending = concepts_pending(units)
-        alt = re.compile(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)" />')
+        alt = re.compile(r'<link rel="dn-version" hreflang="([^"]+)" href="([^"]+)" />')
         for page in sorted(EN.glob("*.html")):
             html = page.read_text(encoding="utf-8")
             zh_path = "/exam" if page.stem == "index" else f"/exam/{page.stem}"
@@ -455,34 +455,21 @@ class PagesTest(unittest.TestCase):
                 self.assertIn(f'<link rel="canonical" href="{DOMAIN}/en{zh_path}" />', html)
                 self.assertIn(f'<meta property="og:url" content="{DOMAIN}/en{zh_path}" />', html)
                 self.assertIn(f'<link rel="canonical" href="{DOMAIN}{zh_path}" />', zh_html)
-                cluster = {"x-default": DOMAIN + zh_path, "zh-Hant": DOMAIN + zh_path,
-                           "zh-Hant-TW": DOMAIN + zh_path, "en": f"{DOMAIN}/en{zh_path}"}
-                # D-28: an indexable Korean page joins the cluster (_test_exam_ko.py checks it).
-                ko_page = ROOT / "ko" / "exam" / page.name
-                if ko_page.exists() and 'content="noindex' not in ko_page.read_text(encoding="utf-8"):
-                    cluster["ko"] = f"{DOMAIN}/ko{zh_path}"
-                # D-31: every exam page has a Simplified mirror (_test_hans_pages.py checks the mirror itself).
-                cluster["zh-Hans"] = f"{DOMAIN}/zh-hans{zh_path}"
-                # D-30: so does an indexable Japanese page (_test_exam_ja.py checks it).
-                ja_page = ROOT / "ja" / "exam" / page.name
-                if ja_page.exists() and 'content="noindex' not in ja_page.read_text(encoding="utf-8"):
-                    cluster["ja"] = f"{DOMAIN}/ja{zh_path}"
-                if 'content="noindex' in html:
+                if g.is_pending(html):
                     self.assertEqual(alt.findall(html), [])
                     self.assertNotIn('hreflang="en"', zh_html)
                 else:
-                    self.assertEqual(dict(alt.findall(html)), cluster)
-                    self.assertEqual(dict(alt.findall(zh_html)), cluster)
+                    self.assertEqual(dict(alt.findall(html))["en"], f"{DOMAIN}/en{zh_path}")
+                    self.assertEqual(alt.findall(html), alt.findall(zh_html))
                 # No translation-notice banner on the English exam pages (user 2026-12-09).
                 self.assertNotIn('id="dn-en-banner', html)
                 self.assertNotIn('not yet reviewed by the author', html)
                 title = re.search(r"<title>(.*?)</title>", html).group(1)
                 self.assertFalse(CJK.search(title), title)
-                robots = re.search(r'<meta name="robots" content="([^"]*)"', html).group(1)
                 m = re.fullmatch(r"fitz-(\d+)", page.stem)
-                self.assertEqual("noindex" in robots,
-                                 bool(m and int(m.group(1)) in notes and notes_noindex(units, int(m.group(1))))
-                                 or concept_noindex(html, page.stem, pending))
+                self.assertEqual(g.is_pending(html),
+                                 bool(m and int(m.group(1)) in notes and notes_pending(units, int(m.group(1))))
+                                 or concept_shown_pending(html, page.stem, pending))
                 # Exam links stay inside the English section (the language switch names the zh page).
                 for href in re.findall(r'href="(/exam[^"#?]*)', html):
                     self.assertEqual(href, zh_path)

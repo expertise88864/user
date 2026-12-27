@@ -435,7 +435,7 @@ TRANSLATED_DIRS = ("en", "ko", "ja", "zh-hans")
 
 def check_hreflang_clusters() -> None:
     """DECISIONS D-26 (supersedes D-17): every language version is indexed on
-    its own. Google drops one-way or inconsistent hreflang annotations, so:
+    its own, except the exam section, listed in zh-Hant only (D-44). Google drops one-way or inconsistent hreflang annotations, so:
 
     * an indexable page under en/, ko/, ja/ or zh-hans/ has a self-referencing canonical;
     * every page that carries hreflang links is itself in its cluster;
@@ -459,6 +459,10 @@ def check_hreflang_clusters() -> None:
         rel = fp.relative_to(ROOT).as_posix()
         own = _url_for_file(fp)
         noindex = bool(NOINDEX_RE.search(src))
+        exam_dir = parts[1] if parts[0] in TRANSLATED_DIRS and len(parts) > 2 else parts[0]
+        if exam_dir == "exam" and len(parts) > 1 and noindex != (parts[0] in TRANSLATED_DIRS):
+            err(rel, "D-44: search engines list the zh-Hant exam pages and none of their translations")
+            bad += 1
         canon_m = CANONICAL_RE.search(src)
         canon = canon_m.group(1) if canon_m else ""
         if not noindex and parts[0] in TRANSLATED_DIRS and canon != own:

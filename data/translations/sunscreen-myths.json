@@ -43,7 +43,7 @@
     { "zh": "化學（有機）防曬", "en": "Chemical (organic) sunscreen", "tag": "strong" },
     { "zh": "對珊瑚礁不友善", "en": "harmful to coral reefs", "tag": "strong" },
     { "zh": "未證實有任何健康危害", "en": "no proven health hazard", "tag": "strong" },
-    { "zh": "實際保護力降低 50% 以上", "en": "actual protection drops by 50% or more", "tag": "strong" },
+    { "zh": "保護力會隨時間下降", "en": "protection falls as time passes", "tag": "strong" },
     { "zh": "防曬噴霧、棒狀防曬、防曬粉、防曬蜜粉", "en": "sunscreen sprays, sticks, powders, and pressed-powder sunscreens", "tag": "strong" },
     { "zh": "不會", "en": "No", "tag": "strong" },
     { "zh": "痘痘肌專用", "en": "acne-prone-skin formulations", "tag": "strong" },

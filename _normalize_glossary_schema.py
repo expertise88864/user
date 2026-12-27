@@ -90,8 +90,8 @@ def extract_field(card: str, css_class: str) -> str:
     says so), so the first `</strong>` or `</span>` inside a definition ended
     the capture. Measured on the live file: 48 of 64 `gloss-def` values were
     truncated in the emitted DefinedTerm schema — e.g. "皮膚病生活品質量表"
-    instead of "皮膚病生活品質量表,10 題自評，0-30 分。生物製劑健保申請常見
-    門檻 DLQI ≥ 10。" — so three quarters of the generated definition metadata
+    instead of "皮膚病生活品質量表,10 題自評，0-30 分，分數越高代表
+    生活受影響越大。" — so three quarters of the generated definition metadata
     was truncated. Depth-balanced now, matching
     the technique find_cards() above already uses.
     Class matching is token-aware and quote-agnostic so `class="gloss-def x"`

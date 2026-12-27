@@ -332,8 +332,8 @@
       "injected": true
     },
     {
-      "zh": "皮膚病<strong>生活品質量表</strong>,10 題自評，0-30 分。生物製劑健保申請常見門檻 DLQI ≥ 10。",
-      "en": "<strong>Dermatology Life Quality Index</strong>, 10 self-rated items, 0-30. A common NHI biologic threshold is DLQI ≥ 10.",
+      "zh": "皮膚病<strong>生活品質量表</strong>,10 題自評，0-30 分，分數越高代表生活受影響越大。",
+      "en": "<strong>Dermatology Life Quality Index</strong>, 10 self-rated items, 0-30; a higher score means a greater effect on daily life.",
       "injected": true
     },
     {

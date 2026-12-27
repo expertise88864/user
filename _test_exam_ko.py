@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """Korean exam section (D-28): every generator string has Korean, pending pages stay out of
-the index and out of the hreflang cluster, and the committed ko/exam pages."""
+the language links of the other versions, and the committed ko/exam pages."""
 from __future__ import annotations
 
 import ast
@@ -19,6 +19,7 @@ DOMAIN = "https://chendermatologist.com"
 HAN = re.compile(r"[㐀-鿿豈-﫿]")
 HANGUL = re.compile(r"[가-힯]")
 ROBOTS = re.compile(r'<meta name="robots" content="([^"]*)"')
+VERSION = re.compile(r'<link rel="dn-version" hreflang="([^"]+)" href="([^"]+)" />')
 HREFLANG = re.compile(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)" />')
 
 
@@ -142,14 +143,13 @@ class HreflangTest(unittest.TestCase):
         self.assertEqual(ko, en.replace(en_line, en_line + "\n" + line) + "\n" + LANG_PREF_SCRIPT)
         self.assertNotIn("dn-lang-pref", en)
 
-    def test_add_hreflang_leaves_noindex_korean_pages_out(self):
-        def page(robots: str) -> str:
-            return (f'<head><meta name="robots" content="{robots}" />'
-                    '<link rel="canonical" href="x" /></head>')
-        files = {"a.html": page("index,follow"), "b.html": page("index,follow")}
-        en = {"a.html": page("index,follow"), "b.html": page("index,follow")}
-        ko = {"a.html": page("index,follow"), "b.html": page("noindex,follow")}
-        g.add_hreflang(files, {"en": en, "ko": ko})
+    def test_add_versions_leaves_pending_korean_pages_out(self):
+        def page(attr: str = "") -> str:
+            return f'<html{attr}><head><link rel="canonical" href="x" /></head>'
+        files = {"a.html": page(), "b.html": page()}
+        en = {"a.html": page(), "b.html": page()}
+        ko = {"a.html": page(), "b.html": page(g.PENDING_ATTR)}
+        g.add_versions(files, {"en": en, "ko": ko})
         self.assertIn(f'hreflang="ko" href="{DOMAIN}/ko/exam/a"', files["a.html"])
         self.assertIn(f'hreflang="ko" href="{DOMAIN}/ko/exam/a"', en["a.html"])
         self.assertIn(f'hreflang="ko" href="{DOMAIN}/ko/exam/a"', ko["a.html"])
@@ -158,11 +158,11 @@ class HreflangTest(unittest.TestCase):
         self.assertIn('hreflang="en"', files["b.html"])
         self.assertNotIn("hreflang", ko["b.html"])
 
-    def test_without_korean_files_add_hreflang_is_unchanged(self):
-        html = '<head><meta name="robots" content="index" /><link rel="canonical" href="x" /></head>'
+    def test_without_korean_files_add_versions_is_unchanged(self):
+        html = '<html><head><link rel="canonical" href="x" /></head>'
         one, two = {"a.html": html}, {"a.html": html}
-        g.add_hreflang(one, {"en": {"a.html": html}})
-        g.add_hreflang(two, {"en": {"a.html": html}, "ko": {}})
+        g.add_versions(one, {"en": {"a.html": html}})
+        g.add_versions(two, {"en": {"a.html": html}, "ko": {}})
         self.assertEqual(one, two)
         self.assertNotIn('hreflang="ko"', one["a.html"])
 
@@ -185,35 +185,33 @@ class PagesTest(unittest.TestCase):
             self.assertIn('"name":"Dr. Yi-Jia Chen"', html, path.name)
             self.assertIn('"audienceType":"피부과 전공의"', html, path.name)
 
-    def test_pending_pages_are_noindex_without_a_cluster(self):
+    def test_pending_pages_are_not_offered_as_a_version(self):
         for path in self.pages():
             html = read(path)
-            if g.PENDING_MARK in html:
-                self.assertTrue(noindex(html), path.name)
-            if noindex(html):
+            self.assertTrue(g.PENDING_MARK not in html or g.is_pending(html), path.name)
+            if g.is_pending(html):
                 self.assertNotIn("hreflang", html, path.name)
                 for twin in (ZH / path.name, EN / path.name):
                     self.assertNotIn('hreflang="ko"', read(twin), twin)
 
-    def test_indexable_pages_carry_the_full_cluster_and_their_twins_list_them(self):
-        indexable = [p for p in self.pages() if not noindex(read(p))]
-        self.assertTrue(indexable)
-        for path in indexable:
+    def test_finished_pages_and_their_twins_link_every_language(self):
+        finished = [p for p in self.pages() if not g.is_pending(read(p))]
+        self.assertTrue(finished)
+        for path in finished:
             r = route(path.name)
-            want = [("x-default", DOMAIN + r), ("zh-Hant", DOMAIN + r), ("zh-Hant-TW", DOMAIN + r),
-                    ("en", DOMAIN + "/en" + r), ("ko", DOMAIN + "/ko" + r)]
+            want = [("zh-Hant", DOMAIN + r), ("en", DOMAIN + "/en" + r), ("ko", DOMAIN + "/ko" + r)]
             if (ZH.parent / "ja/exam" / path.name).exists():      # published Japanese twin (D-30)
                 want.append(("ja", DOMAIN + "/ja" + r))
-            for page in (path, ZH / path.name, EN / path.name):
-                got = [(lang, href) for lang, href in HREFLANG.findall(read(page)) if lang != "zh-Hans"]
-                self.assertEqual(got, want, page)
+            want.append(("zh-Hans", DOMAIN + "/zh-hans" + r))
+            for page in (path, ZH / path.name, EN / path.name, ZH.parent / "zh-hans/exam" / path.name):
+                self.assertEqual(VERSION.findall(read(page)), want, page)
 
-    def test_indexable_pages_show_no_chinese(self):
+    def test_finished_pages_show_no_chinese(self):
         keep = re.compile(r'\sdata-(?:zh|en)(?:-[a-z-]+)?="[^"]*"|<!--.*?-->|<option value="zh">中文</option>'
                           r"|<span lang=\"zh-Hant\">[^<]*</span>|'Noto (?:Serif|Sans) TC'", re.S)
         for path in self.pages():
             html = read(path)
-            if noindex(html):
+            if g.is_pending(html):
                 continue
             body = keep.sub("", html)
             self.assertEqual(HAN.findall(body)[:20], [], path.name)

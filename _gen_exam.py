@@ -83,8 +83,9 @@ EN_PENDING_NOTE = ('<p class="ex-en-pending">English translation pending; '
                    'the Chinese original is shown.</p>')
 KO_PENDING_NOTE = '<p class="ex-en-pending">한국어 번역 준비 중입니다. 중국어 원문을 표시합니다.</p>'
 JA_PENDING_NOTE = '<p class="ex-en-pending">日本語訳は準備中です。中国語の原文を表示しています。</p>'
-# Every pending record a page shows carries the note; a translated page showing one is noindex.
+# Every pending record a page shows carries the note; no language menu offers a translated page showing one.
 PENDING_MARK = '<p class="ex-en-pending">'
+PENDING_ATTR = ' data-pending'  # on <html> of a translated page that shows one
 
 
 def pending_note() -> str:
@@ -599,11 +600,11 @@ OG_CARDS: dict[str, dict] = {}  # card name -> text fields, filled by page()
 
 
 def page(shell, *, path, title, description, og_title, crumbs, jsonld_type, body, page_kind, toc="",
-         mock_data=False, card: tuple[str, dict], noindex: bool = False) -> str:
+         mock_data=False, card: tuple[str, dict], pending: bool = False) -> str:
     """One exam page. `path` and the crumb paths are always the zh-Hant paths;
     the English build maps them with ep(); its canonical, og:url and JSON-LD url
     name the English page itself (D-26), and it reuses the zh page's dates and
-    share card. main() adds the hreflang cluster once both builds exist."""
+    share card. main() adds the links to the other languages once all builds exist."""
     head, mid, tail = shell
     home = [(T("首頁", "Home", "홈", "ホーム"), "/"), (T("專科考試", "Board Exam", "전문의 시험", "専門医試験"), "/exam")]
     crumb_items = home + crumbs
@@ -614,8 +615,8 @@ def page(shell, *, path, title, description, og_title, crumbs, jsonld_type, body
     card_name, card_fields = card
     image = f"{OG_URL}{card_name}.png"
     if is_tr():
-        # A translated page showing a pending record (it carries the pending note) is noindex.
-        noindex = noindex or PENDING_MARK in body
+        # A translated page showing a pending record (it carries the pending note) is not offered as a version.
+        pending = pending or PENDING_MARK in body
         # The zh build ran first: same dates and share card as the zh page.
         dates = NEW_LEDGER.get(path) or LEDGER.get(path)
         if not dates:
@@ -640,7 +641,7 @@ def page(shell, *, path, title, description, og_title, crumbs, jsonld_type, body
     out = set_head(head, title=title, description=description, path=ep(path), og_title=og_title,
                    jsonld=jsonld, image=image)
     if is_tr():
-        out, mid, tail = tr_shell(out, mid, tail, noindex=noindex)
+        out, mid, tail = tr_shell(out, mid, tail, pending=pending)
     content = f"{crumbs_html(crumb_items)}{body}"
     if toc:
         inner = f'<div class="ex-layout">{toc}<div class="ex-content">{content}</div></div>'
@@ -675,7 +676,7 @@ def mode_bar() -> str:
     )
 
 
-def tr_shell(head: str, mid: str, tail: str, *, noindex: bool) -> tuple[str, str, str]:
+def tr_shell(head: str, mid: str, tail: str, *, pending: bool) -> tuple[str, str, str]:
     """Translated page shell from the zh one: lang, locale, robots, the pending CSS and the
     text of EXAM_STYLE's labels; English also takes the nav/footer's data-en copy and links
     into the English mirror, Korean and Japanese the _ko_ui / _ja_ui chrome (site_chrome)."""
@@ -684,7 +685,7 @@ def tr_shell(head: str, mid: str, tail: str, *, noindex: bool) -> tuple[str, str
     from _ko_site import ja_fonts
 
     lang, locale = LANG[0], by_lang("en_US", "ko_KR", "ja_JP")
-    head = re.sub(r'<html\s+lang="[^"]*"', f'<html lang="{lang}"', head, count=1)
+    head = re.sub(r'<html\s+lang="[^"]*"', f'<html lang="{lang}"' + (PENDING_ATTR if pending else ""), head, count=1)
     head = re.sub(r'<meta property="og:locale" content="[^"]*" ?/?>',
                   f'<meta property="og:locale" content="{locale}" />', head, count=1)
     if EXAM_STYLE not in head:
@@ -695,8 +696,8 @@ def tr_shell(head: str, mid: str, tail: str, *, noindex: bool) -> tuple[str, str
         if zh not in head:
             raise SystemExit(f"EXAM_STYLE no longer has {zh}")
         head = head.replace(zh, text)
-    if noindex:
-        head = set_noindex(head + "</head>").removesuffix("</head>")
+    # D-44: search engines list only the zh-Hant exam pages.
+    head = set_noindex(head + "</head>").removesuffix("</head>")
     if not is_en():
         return head, site_chrome(strip_zh_only(mid)), site_chrome(strip_zh_only(tail))
     mid, tail = (rewrite_en_internal_links(en_header_attrs(translate_aria_labels(apply_data_en(strip_zh_only(part)))))
@@ -1509,7 +1510,7 @@ def concepts_hub_page(shell, data, by_part: dict[int, list], index_url: str, car
     pending = is_tr() and ("_rule" in EN_PENDING["concepts"] or any(concept_pending(c) for c in top))
     return page(shell, path="/exam/concepts", title=fit_title(title) if is_tr() else f"{title} | 陳翊嘉醫師 · ChenDermatologist",
                 description=desc, og_title=title, crumbs=[(T("考點總覽", "Key concepts", "출제 포인트 총정리", "出題ポイント総覧"), "/exam/concepts")],
-                jsonld_type="CollectionPage", body=body, page_kind="concepts-hub", card=card, noindex=pending)
+                jsonld_type="CollectionPage", body=body, page_kind="concepts-hub", card=card, pending=pending)
 
 
 def concepts_part_page(shell, data, k: int, concepts: list[dict], parts: list[int], card) -> str:
@@ -1569,7 +1570,7 @@ def concepts_part_page(shell, data, k: int, concepts: list[dict], parts: list[in
     return page(shell, path=f"/exam/concepts-p{k}", title=fit_title(title),
                 description=desc, og_title=title,
                 crumbs=[(T("考點總覽", "Key concepts", "출제 포인트 총정리", "出題ポイント総覧"), "/exam/concepts"), (name, f"/exam/concepts-p{k}")],
-                jsonld_type="CollectionPage", body=body, page_kind="concepts", card=card, noindex=pending)
+                jsonld_type="CollectionPage", body=body, page_kind="concepts", card=card, pending=pending)
 
 
 def concepts_index(data, concepts: list[dict]) -> dict:
@@ -1707,7 +1708,7 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
     """Translated (English, Korean) chapter page: the questions and the translated study
     notes (notes batches, user decision 2026-12-07). A section not translated yet, or edited
     in zh since translation, shows the Chinese, marked; this holds for every section of a
-    chapter not translated at all, so its anchors and outline stay. noindex while any
+    chapter not translated at all, so its anchors and outline stay. Pending while any
     section of the chapter is untranslated."""
     n = chapter["chapter"]
     years = Counter(q["year"] for q in qs)
@@ -1772,7 +1773,7 @@ def chapter_page_en(shell, data, chapter: dict, qs: list[dict]) -> str:
     return page(shell, path=zh_path, title=fit_title(title), description=desc, og_title=title,
                 crumbs=[(f"Ch.{n}", zh_path)], jsonld_type="WebPage", body=body, page_kind="chapter",
                 toc=toc_html(note_en, len(qs), concepts=n_concepts, links=bool(links), pending=pending) if note_en else "", card=card,
-                noindex=bool(pending) or concepts_pending)
+                pending=bool(pending) or concepts_pending)
 
 
 def year_page(shell, data, year: int, qs: list[dict]) -> str:
@@ -2073,8 +2074,8 @@ def practice_page_en(shell, data, by_year, by_chapter, n_mock: int, card) -> str
                 description=desc, og_title=title, crumbs=[(TR("Choose / random", "연도 선택 / 무작위", "選択・ランダム"), "/exam/practice")],
                 jsonld_type="WebPage", body=body, page_kind="practice", mock_data=bool(n_mock), card=card,
                 # The mock bank renders at runtime from mock-data.json: while any mock record is
-                # still untranslated the page would show Chinese questions, so it stays noindex.
-                noindex=bool(EN_PENDING["mock"]))
+                # still untranslated the page would show Chinese questions, so it stays pending.
+                pending=bool(EN_PENDING["mock"]))
 
 
 def review_page(shell, card) -> str:
@@ -4990,29 +4991,36 @@ def preview_css() -> str:
 CANONICAL_TAG_RE = re.compile(r'<link rel="canonical" href="[^"]*" />')
 
 
-def add_hreflang(files: dict[str, str], translated: dict[str, dict[str, str]]) -> None:
-    """DECISIONS D-26, D-28, D-30: reciprocal hreflang on every exam page that has a translated page.
+def add_versions(files: dict[str, str], translated: dict[str, dict[str, str]]) -> None:
+    """The other languages of each exam page, for the language menu and the remembered choice.
 
-    Every version of a page carries the same cluster (zh-Hant / zh-Hant-TW / x-default =
-    the zh page, then en, ko, ja = the page in that language); a translated page that is
-    noindex (records still pending translation) is left out of it and gets none itself.
-    Pages without a translated version carry no cluster. The cluster goes right after
-    the canonical link. `translated` is {language: {file name: content}}."""
-    from _gen_en_pages import hreflang_cluster, is_noindex
+    D-44: search engines list only the zh-Hant exam pages, so these are not
+    rel="alternate" hreflang annotations (Google drops those that name a noindex page)
+    but rel="dn-version" links, which only DN.alternatePath and LANG_PREF_SCRIPT read.
+    A translated page with records still pending is left out and carries none itself.
+    Pages without a translated version carry none. The links go right after the
+    canonical link. `translated` is {language: {file name: content}}."""
+    from _gen_en_pages import hreflang_cluster
 
     for name, zh_html in files.items():
         if not name.endswith(".html") or not any(name in pages for pages in translated.values()):
             continue
         zh_route = "/exam" if name == "index.html" else "/exam/" + name[:-len(".html")]
-        listed = [lang for lang, pages in translated.items() if name in pages and not is_noindex(pages[name])]
+        listed = [lang for lang, pages in translated.items() if name in pages and not is_pending(pages[name])]
         routes = {lang: f"/{lang}{zh_route}" for lang in listed}
         cluster = hreflang_cluster(zh_route, routes.get("en"), ko_canonical_path=routes.get("ko"),
                                    ja_canonical_path=routes.get("ja"))
+        links = "\n".join(line.replace('rel="alternate"', 'rel="dn-version"') for line in cluster.split("\n")
+                          if not re.search(r'hreflang="(?:x-default|zh-Hant-TW)"', line))
         for target, html in [(files, zh_html), *((translated[lang], translated[lang][name]) for lang in listed)]:
-            out, n = CANONICAL_TAG_RE.subn(lambda m: m.group(0) + "\n" + cluster, html, count=1)
+            out, n = CANONICAL_TAG_RE.subn(lambda m: m.group(0) + "\n" + links, html, count=1)
             if n != 1:
                 raise SystemExit(f"exam page {name} has no canonical link")
             target[name] = out
+
+
+def is_pending(html: str) -> bool:
+    return bool(re.search(r"<html\b[^>]*" + PENDING_ATTR, html))
 
 
 def pending_summary() -> dict:
@@ -5054,7 +5062,7 @@ def main(argv: list[str] | None = None) -> int:
                                  + "; ".join(sorted(TR_MISSING)[:10]))
     finally:
         LANG[0] = "zh"
-    add_hreflang(files, translated)
+    add_versions(files, translated)
     # The shell carries the font link of notes.html; each page asks for its own characters.
     for pages in (files, *translated.values()):
         pages.update({name: heading_font(content) for name, content in pages.items() if name.endswith(".html")})

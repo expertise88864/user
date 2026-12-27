@@ -224,40 +224,41 @@ class ChromeTest(unittest.TestCase):
     def test_the_site_shell_has_japanese(self):
         head, mid, tail = g.split_template()
         with JaLang():
-            head, mid, tail = g.tr_shell(g.EXAM_STYLE + head, mid, tail, noindex=False)
+            head, mid, tail = g.tr_shell(g.EXAM_STYLE + head, mid, tail, pending=False)
         self.assertIn('<html lang="ja"', head)
         self.assertIn("皮膚科専門医試験", mid + tail)
 
     def test_chinese_font_families_show_japanese_glyphs_on_japanese_pages_only(self):
         template = g.split_template()[0]
         with JaLang():
-            head = g.tr_shell(g.EXAM_STYLE + template, "", "", noindex=False)[0]
+            head = g.tr_shell(g.EXAM_STYLE + template, "", "", pending=False)[0]
         for family in ("Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Noto Serif TC"):
             for weight in (400, 700):
                 self.assertIn(f"@font-face{{font-family:'{family}';font-weight:{weight};src:local(", head)
         g.LANG[0] = "ko"
         try:
-            self.assertNotIn("@font-face{font-family:'Noto Sans TC'", g.tr_shell(g.EXAM_STYLE + template, "", "", noindex=False)[0])
+            self.assertNotIn("@font-face{font-family:'Noto Sans TC'", g.tr_shell(g.EXAM_STYLE + template, "", "", pending=False)[0])
         finally:
             g.LANG[0] = "zh"
 
 
-class HreflangTest(unittest.TestCase):
+class VersionLinksTest(unittest.TestCase):
     def test_japanese_link_follows_the_korean_one(self):
-        page = '<head><meta name="robots" content="index" /><link rel="canonical" href="x" /></head>'
+        page = '<html><head><link rel="canonical" href="x" /></head>'
         files = {"a.html": page}
         tr = {lang: {"a.html": page} for lang in ("en", "ko", "ja")}
-        g.add_hreflang(files, tr)
+        g.add_versions(files, tr)
         for html in (files["a.html"], *(tr[lang]["a.html"] for lang in tr)):
-            self.assertEqual([lang for lang in re.findall(r'hreflang="([^"]+)" href', html)],
-                             ["x-default", "zh-Hant", "zh-Hant-TW", "en", "ko", "ja"])
+            self.assertEqual(re.findall(r'<link rel="dn-version" hreflang="([^"]+)" href', html),
+                             ["zh-Hant", "en", "ko", "ja"])
+            self.assertNotIn('rel="alternate"', html)
         self.assertIn(f'hreflang="ja" href="{DOMAIN}/ja/exam/a"', files["a.html"])
 
-    def test_a_noindex_japanese_page_is_left_out(self):
-        page = '<head><meta name="robots" content="{}" /><link rel="canonical" href="x" /></head>'
-        files = {"a.html": page.format("index")}
-        tr = {"en": {"a.html": page.format("index")}, "ja": {"a.html": page.format("noindex")}}
-        g.add_hreflang(files, tr)
+    def test_a_pending_japanese_page_is_left_out(self):
+        page = '<html{}><head><link rel="canonical" href="x" /></head>'
+        files = {"a.html": page.format("")}
+        tr = {"en": {"a.html": page.format("")}, "ja": {"a.html": page.format(g.PENDING_ATTR)}}
+        g.add_versions(files, tr)
         self.assertNotIn('hreflang="ja"', files["a.html"])
         self.assertNotIn("hreflang", tr["ja"]["a.html"])
 

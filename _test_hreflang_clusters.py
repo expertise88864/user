@@ -52,6 +52,17 @@ class ClusterTests(unittest.TestCase):
         errs = self.run_check({"blog/a.html": page("/blog/a", FULL), "en/blog/a.html": page("/blog/a", FULL)})
         self.assertTrue(any("must canonical to itself" in e for e in errs), errs)
 
+    def test_search_lists_the_zh_exam_pages_and_no_translation_of_them(self):
+        # D-44
+        zh = {k: v for k, v in FULL.items() if k != "en"}
+        zh = {k: "/exam/fitz-1" for k in zh}
+        good = {"exam/fitz-1.html": page("/exam/fitz-1", zh), "ko/exam/fitz-1.html": page("/ko/exam/fitz-1", {}, noindex=True)}
+        self.assertEqual(self.run_check(good), [])
+        for name, text in (("exam/fitz-1.html", page("/exam/fitz-1", {}, noindex=True)),
+                           ("ko/exam/fitz-1.html", page("/ko/exam/fitz-1", {}))):
+            errs = self.run_check({**good, name: text})
+            self.assertTrue(any("D-44" in e for e in errs), errs)
+
     def test_one_way_cluster_fails(self):
         errs = self.run_check({"blog/a.html": page("/blog/a", FULL),
                                "en/blog/a.html": page("/en/blog/a", {k: v for k, v in FULL.items() if k != "zh-Hant"})})

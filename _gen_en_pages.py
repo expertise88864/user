@@ -41,7 +41,7 @@ NO_EN_MIRROR_DIRS: set[str] = set()
 EN_OG_OVERRIDES = {
     'privacy.html': {
         'title': 'Privacy Policy | ChenDermatologist',
-        'desc': 'How ChenDermatologist uses cookies, local storage, Google Analytics 4, Clarity and Speed Insights; privacy choices and contact information.',
+        'desc': 'How ChenDermatologist uses cookies, local storage, Google Analytics 4 and Speed Insights; privacy choices and contact information.',
     },
     'blog/prurigo-nodularis.html': {'title': 'Prurigo Nodularis: Meaning, Symptoms and Treatment', 'desc': 'Prurigo nodularis (PN) is called 結節性癢疹 in Chinese. Read about its definition, itch and nodules, diagnostic assessment, treatment options and references.'},
 
@@ -93,7 +93,7 @@ EN_OG_OVERRIDES = {
     'blog/toenail-mechanical-disorders.html': {
         # SEO_AUDIT B1 — shortened from 76 → 63 chars so SERP doesn't truncate.
         'title': 'Toenail Mechanical Disorders — 12-Type Atlas & Diabetic Foot',
-        'desc': 'Over 90% of toenail dystrophy is mechanical, not fungal. Patient-friendly guide to the 12 most common types (onycholysis, subungual heloma, Beau lines, retronychia, pincer nail, onychocryptosis, etc.), 4 foot deformities (Morton toe, hallux valgus, flat foot, splayfoot), diabetic nail care, and Taiwan NHI coverage. Integrates Ricardo 2026 JAAD review.',
+        'desc': 'Not every deformed toenail is fungal: shoe pressure and foot shape are common causes too. Patient-friendly guide to the 12 most common types (onycholysis, subungual heloma, Beau lines, retronychia, pincer nail, onychocryptosis, etc.), 4 foot deformities (Morton toe, hallux valgus, flat foot, splayfoot), diabetic nail care, and Taiwan NHI coverage. Integrates Ricardo 2026 JAAD review.',
     },
     'blog/dermatologic-oral-examination.html': {
         # SEO_AUDIT B1 — shortened from 83 → 56 chars.
@@ -415,7 +415,7 @@ def prefer_static_english_blocks(src: str) -> str:
 
 
 EN_PRIVACY_ARTICLE = '''<main id="main-content">
-<section class="pt-12 sm:pt-16 pb-6"><div class="max-w-3xl mx-auto px-5 sm:px-8"><div class="text-[11px] uppercase tracking-[.24em] text-teal-700 font-semibold">Site Policy</div><h1 class="font-display font-bold text-[34px] sm:text-[42px] mt-3 leading-tight">Privacy Policy</h1><p class="mt-4 text-[13px] text-ink-500">Last updated: December 21, 2026</p></div></section>
+<section class="pt-12 sm:pt-16 pb-6"><div class="max-w-3xl mx-auto px-5 sm:px-8"><div class="text-[11px] uppercase tracking-[.24em] text-teal-700 font-semibold">Site Policy</div><h1 class="font-display font-bold text-[34px] sm:text-[42px] mt-3 leading-tight">Privacy Policy</h1><p class="mt-4 text-[13px] text-ink-500">Last updated: December 27, 2026</p></div></section>
 <article class="max-w-3xl mx-auto px-5 sm:px-8 mb-16"><div id="proseEn" class="prose">
 <p>Welcome to ChenDermatologist. This policy explains what information may be collected when you use this website, how it is used, and what choices you have.</p>
 <h2>1. Information and Browser Storage</h2>
@@ -424,7 +424,7 @@ EN_PRIVACY_ARTICLE = '''<main id="main-content">
 <h3>1-2 Technical Data</h3>
 <p>Vercel hosts this website. When pages and third-party resources load, providers may receive IP addresses, browser information, page paths, timestamps and other technical data needed to operate, secure and maintain the services. Processing and retention differ by service; see the relevant privacy notices.</p>
 <h3>1-3 Cookies and Local Storage</h3>
-<p>The first-party <code>dn_lang</code> cookie remembers your language choice for 365 days. Browser storage remembers language, theme, font size, read articles and reading position. Author drafts may also be stored locally in the browser used for editing. GA4 may use identifiers and cookies as described below. The Microsoft Clarity script is currently disabled.</p>
+<p>The first-party <code>dn_lang</code> cookie remembers your language choice for 365 days. Browser storage remembers language, theme, font size, read articles, reading position, and your answers and study progress in the exam section. Author drafts may also be stored locally in the browser used for editing. GA4 may use identifiers and cookies as described below. The Microsoft Clarity script is currently disabled.</p>
 <p>You can clear cookies and site storage or block third-party cookies in your browser. Preferences and reading memory may reset; authors should confirm that drafts are saved before clearing local storage.</p>
 <h2>2. Third-Party Services</h2>
 <h3>2-1 Google Analytics 4 (GA4)</h3>
@@ -438,7 +438,7 @@ EN_PRIVACY_ARTICLE = '''<main id="main-content">
 <h3>2-5 Vercel Speed Insights</h3>
 <p>This website uses Speed Insights for loading, interaction and layout-stability measurements. Vercel describes data points such as page paths, device and browser types, country and Web Vitals, without reconstructing browsing sessions across pages. This differs from general hosting logs. See the <a href="https://vercel.com/docs/speed-insights/privacy-policy" target="_blank" rel="noopener noreferrer">Speed Insights privacy documentation</a>.</p>
 <h3>2-6 Advertising Status</h3>
-<p>Public patient education articles may show one Google AdSense ad at the end. As you approach the end, your browser may send the page URL, IP address and device information to Google and its advertising partners. We request non-personalized ads. Google and its partners may still use cookies or other identifiers to limit ad frequency, measure performance and prevent fraud. Ads do not imply endorsement. <a href="https://policies.google.com/technologies/partner-sites">How Google uses data</a> · <a href="https://myadcenter.google.com/">Manage ad personalization</a></p>
+<p>This website currently has no ads and loads no advertising scripts.</p>
 <h2>3. How We Handle Information</h2>
 <ul><li>We do not sell, rent or trade your personal data.</li><li>Reading public articles does not require medical records, symptom descriptions or photographs.</li><li>If you email us, we may reply by email. Reading articles alone does not provide us with your email address.</li></ul>
 <h2>4. Your Choices</h2>
@@ -929,7 +929,7 @@ LANG_PREF_SCRIPT = (
     "d=document.documentElement.lang,h=d==='zh-Hans'?'hans':/^zh/i.test(d)?'zh':/^(ko|ja)$/.test(d)?d:'';"
     "if(!/^(zh|hans|ko|ja)$/.test(c)||!h||c===h)return;var r=document.referrer;"
     "if(r&&new URL(r).host===location.host)return;"
-    "var a=document.querySelector('link[rel=\"alternate\"][hreflang=\"'+(c==='hans'?'zh-Hans':c==='zh'?'zh-Hant':c)+'\"]');"
+    "var a=document.querySelector('link[hreflang=\"'+(c==='hans'?'zh-Hans':c==='zh'?'zh-Hant':c)+'\"]');"
     "if(!a)return;var u=new URL(a.href);"
     "if(u.host!==location.host&&u.host!=='chendermatologist.com')return;"
     "if(u.pathname!==location.pathname)location.replace(u.pathname+location.search+location.hash)"

@@ -30,9 +30,10 @@
     if (!DN.LANG_KEY[code]) return;
     try { localStorage.setItem(DN.LANG_CHOICE_KEY, code); } catch (e) { /* ignore */ }
   };
-  // The page's declared alternate for an hreflang value, as a same-site path.
+  // The page's declared version for an hreflang value, as a same-site path: rel="alternate", or
+  // rel="dn-version" on exam pages, whose translations search engines do not list (D-44).
   DN.alternatePath = function (hreflang) {
-    var link = document.querySelector('link[rel="alternate"][hreflang="' + hreflang + '"]');
+    var link = document.querySelector('link[hreflang="' + hreflang + '"]');
     if (!link) return null;
     try {
       var url = new URL(link.href, location.href);
@@ -338,6 +339,7 @@
       opt.value = code;
       opt.textContent = OWN_LANG[code];
       opt.setAttribute('lang', code);
+      opt.setAttribute('translate', 'no');  // a language's own name is not converted to Simplified
       toggle.appendChild(opt);
     });
     // zh-Hans mirror pages already carry the option (_gen_hans_pages.py).

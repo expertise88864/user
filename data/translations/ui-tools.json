@@ -178,7 +178,7 @@
       "en": ""
     },
     {
-      "zh": "PASI ≥ 10 + BSA ≥ 10% + DLQI ≥ 10 + 雙線失敗",
+      "zh": "PASI ≥ 10，且照光與至少兩種傳統全身性治療失敗",
       "en": ""
     },
     {
@@ -190,7 +190,7 @@
       "en": ""
     },
     {
-      "zh": "生物製劑健保申請門檻",
+      "zh": "了解疾病對生活的影響",
       "en": ""
     },
     {
@@ -234,7 +234,7 @@
       "en": ""
     },
     {
-      "zh": "達生物製劑健保申請門檻",
+      "zh": "對生活影響很大",
       "en": ""
     },
     {
@@ -242,7 +242,7 @@
       "en": ""
     },
     {
-      "zh": "連續 2 次評估",
+      "zh": "不是台灣健保生物製劑的給付門檻",
       "en": ""
     },
     {
@@ -254,7 +254,7 @@
       "en": ""
     },
     {
-      "zh": "單純對 DLQI ≥ 10 申請生物製劑、需配合疾病活動度量表",
+      "zh": "不能只看 DLQI 決定治療，需配合疾病活動度量表",
       "en": ""
     },
     {
@@ -318,7 +318,7 @@
       "en": ""
     },
     {
-      "zh": "Omalizumab 健保 PASS 評估",
+      "zh": "Omalizumab",
       "en": ""
     },
     {
@@ -486,7 +486,7 @@
       "en": ""
     },
     {
-      "zh": "Hurley II/III + DLQI ≥ 10 + 兩線傳統治療失敗",
+      "zh": "Adalimumab 自 115/12/1 起健保有條件給付化膿性汗腺炎",
       "en": ""
     },
     {
@@ -799,8 +799,8 @@
       "injected": true
     },
     {
-      "zh": "<strong>SCORAD ≥ 50</strong> 是台灣健保 Dupilumab 申請參考門檻之一（配合 EASI、DLQI、外用治療失敗）",
-      "en": "<strong>SCORAD ≥ 50</strong> is one of the reference thresholds for a Taiwan NHI dupilumab application (alongside EASI, DLQI and failure of topical therapy)",
+      "zh": "<strong>SCORAD</strong> 不是台灣健保 Dupilumab 的申請門檻；健保看的是 EASI ≥ 16、紅腫面積 ≥ 30%、IGA 3–4，以及照光與傳統全身性治療無效",
+      "en": "<strong>SCORAD</strong> is not a threshold for Taiwan NHI dupilumab; the rules look at EASI ≥ 16, erythema and oedema over ≥ 30% of the body, IGA 3–4, and failure of phototherapy and conventional systemic treatment",
       "injected": true
     },
     {
@@ -854,8 +854,8 @@
       "injected": true
     },
     {
-      "zh": "<strong>台灣健保生物製劑申請門檻</strong>:PASI ≥ 10 + BSA ≥ 10% + DLQI ≥ 10 + 兩線傳統治療(MTX / 光療 / Acitretin)失敗",
-      "en": "<strong>Taiwan NHI biologic threshold</strong>: PASI ≥ 10 + BSA ≥ 10% + DLQI ≥ 10, plus failure of two conventional therapies (methotrexate / phototherapy / acitretin)",
+      "zh": "<strong>台灣健保生物製劑申請門檻</strong>：PASI ≥ 10（不適用 PASI 者改用 BSA ≥ 10%），且照光與至少兩種傳統全身性治療失敗",
+      "en": "<strong>Taiwan NHI biologic threshold</strong>: PASI ≥ 10 (BSA ≥ 10% where PASI does not apply), plus failure of phototherapy and at least two conventional systemic treatments",
       "injected": true
     },
     {
@@ -934,8 +934,8 @@
       "injected": true
     },
     {
-      "zh": "<strong>PASI ≥ 10 + BSA ≥ 10% + DLQI ≥ 10 + 雙線失敗</strong> = 健保生物製劑可申請",
-      "en": "<strong>PASI ≥ 10 + BSA ≥ 10% + DLQI ≥ 10 + two failed conventional therapies</strong> = eligible to apply for an NHI biologic",
+      "zh": "<strong>PASI ≥ 10，且照光與至少兩種傳統全身性治療失敗</strong> = 健保生物製劑可申請",
+      "en": "<strong>PASI ≥ 10, plus failure of phototherapy and at least two conventional systemic treatments</strong> = eligible to apply for an NHI biologic",
       "injected": true
     },
     {
@@ -974,8 +974,8 @@
       "injected": true
     },
     {
-      "zh": "<strong>生物製劑健保申請門檻</strong>：多數疾病 DLQI ≥ 10",
-      "en": "<strong>NHI biologic threshold</strong>: DLQI ≥ 10 for most conditions",
+      "zh": "<strong>了解疾病對生活的影響</strong>，和醫師討論是否需要更積極的治療",
+      "en": "<strong>Seeing how much the disease affects daily life</strong>, to discuss with your doctor whether stronger treatment is needed",
       "injected": true
     },
     {
@@ -1089,8 +1089,8 @@
       "injected": true
     },
     {
-      "zh": "<strong>達生物製劑健保申請門檻</strong>（配合疾病活動度）",
-      "en": "<strong>Meets the NHI biologic threshold</strong> (together with disease activity)",
+      "zh": "<strong>對生活影響很大</strong>，應與醫師討論升階治療（配合疾病活動度）",
+      "en": "<strong>A large effect on daily life</strong>; discuss stepping up treatment with your doctor (together with disease activity)",
       "injected": true
     },
     {
@@ -1109,8 +1109,8 @@
       "injected": true
     },
     {
-      "zh": "用於健保生物製劑申請時通常需要<strong>連續 2 次評估</strong>都 ≥ 10",
-      "en": "An NHI biologic application usually needs <strong>two consecutive assessments</strong> both ≥ 10",
+      "zh": "DLQI <strong>不是台灣健保生物製劑的給付門檻</strong>，但能讓醫師了解生活受影響的程度",
+      "en": "DLQI is <strong>not a Taiwan NHI threshold for biologics</strong>, but it helps your doctor see how much daily life is affected",
       "injected": true
     },
     {
@@ -1124,8 +1124,8 @@
       "injected": true
     },
     {
-      "zh": "<strong>限制：</strong>(1) 主觀、易受情緒、文化差異影響；(2) Q9 性生活在亞洲常被低估；(3) 兒童 / 老年人需替代版本；(4) 不能取代客觀疾病評估；(5) <strong>單純對 DLQI ≥ 10 申請生物製劑、需配合疾病活動度量表</strong>(PASI、SCORAD、UAS7 等）。",
-      "en": "<strong>Limitations:</strong> (1) subjective, and sensitive to mood and cultural differences; (2) Q9 on sexual difficulties is commonly understated in Asia; (3) children and older people need the alternative versions; (4) it cannot replace objective disease assessment; (5) <strong>DLQI ≥ 10 alone does not support a biologic application — it must accompany a disease-activity scale</strong> (PASI, SCORAD, UAS7 and so on).",
+      "zh": "<strong>限制：</strong>(1) 主觀、易受情緒、文化差異影響；(2) Q9 性生活在亞洲常被低估；(3) 兒童 / 老年人需替代版本；(4) 不能取代客觀疾病評估；(5) <strong>不能只看 DLQI 決定治療，需配合疾病活動度量表</strong>(PASI、SCORAD、UAS7 等）。",
+      "en": "<strong>Limitations:</strong> (1) subjective, and sensitive to mood and cultural differences; (2) Q9 on sexual difficulties is commonly understated in Asia; (3) children and older people need the alternative versions; (4) it cannot replace objective disease assessment; (5) <strong>treatment should not be decided on DLQI alone — it must accompany a disease-activity scale</strong> (PASI, SCORAD, UAS7 and so on).",
       "injected": true
     },
     {
@@ -1274,8 +1274,8 @@
       "injected": true
     },
     {
-      "zh": "判定 <strong>Omalizumab 健保 PASS 評估</strong>適應症",
-      "en": "Establishing the indication for <strong>omalizumab under the NHI PASS assessment</strong>",
+      "zh": "評估是否需要 <strong>Omalizumab</strong>（自費；依 115/9/22 版規定，健保未給付慢性自發性蕁麻疹）",
+      "en": "Assessing whether <strong>omalizumab</strong> is needed (self-pay; not NHI-covered for chronic spontaneous urticaria under the 22 September 2026 rules)",
       "injected": true
     },
     {
@@ -1359,8 +1359,8 @@
       "injected": true
     },
     {
-      "zh": "+ Omalizumab 300 mg q4w（健保 PASS 申請）",
-      "en": "+ omalizumab 300 mg q4w (NHI PASS application)",
+      "zh": "+ Omalizumab 300 mg q4w（自費，依 115/9/22 版規定）",
+      "en": "+ omalizumab 300 mg q4w (self-pay under the 22 September 2026 rules)",
       "injected": true
     },
     {
@@ -1669,8 +1669,8 @@
       "injected": true
     },
     {
-      "zh": "判定 <strong>Adalimumab（復邁）健保條件給付</strong>適應症(Hurley II/III)",
-      "en": "Establishing the indication for <strong>conditionally NHI-funded adalimumab</strong> (Hurley II/III)",
+      "zh": "評估是否需要<strong>生物製劑</strong>（健保條件以健保署公告為準）",
+      "en": "Assessing whether a <strong>biologic</strong> is needed (NHI criteria follow the NHI Administration notice)",
       "injected": true
     },
     {
@@ -1734,8 +1734,8 @@
       "injected": true
     },
     {
-      "zh": "長期口服 Clindamycin 300 mg + Rifampicin 600 mg 各 BID × 10-12 週；Acitretin / 抗雄激素；<strong>Adalimumab（健保條件給付）</strong>；局部 deroofing 手術",
-      "en": "Long-course oral clindamycin 300 mg + rifampicin 600 mg, both BID for 10-12 weeks; acitretin or antiandrogens; <strong>adalimumab (conditionally NHI-funded)</strong>; local deroofing",
+      "zh": "長期口服 Clindamycin 300 mg + Rifampicin 300 mg 各 BID × 10-12 週；Acitretin / 抗雄激素；<strong>Adalimumab（健保條件給付）</strong>；局部 deroofing 手術",
+      "en": "Long-course oral clindamycin 300 mg + rifampicin 300 mg, both BID for 10-12 weeks; acitretin or antiandrogens; <strong>adalimumab (conditionally NHI-funded)</strong>; local deroofing",
       "injected": true
     },
     {
@@ -1769,8 +1769,8 @@
       "injected": true
     },
     {
-      "zh": "<strong>Hurley II/III + DLQI ≥ 10 + 兩線傳統治療失敗</strong> = Adalimumab 健保申請門檻",
-      "en": "<strong>Hurley II/III + DLQI ≥ 10 + failure of two conventional therapies</strong> = the NHI threshold for adalimumab",
+      "zh": "<strong>Adalimumab 自 115/12/1 起健保有條件給付化膿性汗腺炎</strong>，詳細條件以健保署公告為準",
+      "en": "<strong>Adalimumab is conditionally NHI-covered for hidradenitis suppurativa from 1 December 2026</strong>; see the NHI Administration notice for the detailed criteria",
       "injected": true
     },
     {

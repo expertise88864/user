@@ -1,8 +1,8 @@
-/* ChenDermatologist service worker — offline-first for static, network-first for HTML
+/* ChenDermatologist service worker — cache-first for static, network-first for HTML
  * v4: + new articles, offline.html, LRU runtime cache, fetch retry, broken cache cleanup
  */
-const CACHE = 'cd-v314';
-const RUNTIME = 'cd-runtime-v312';
+const CACHE = 'cd-v315';
+const RUNTIME = 'cd-runtime-v313';
 // 2026-05-17 — bumped 60 → 150 after deep audit showed 48 articles × ≥3
 // lazy bundles each + cache-bust HTMLs were thrashing the previous cap.
 // Popular articles getting evicted after ~5 navigations caused repeat-
@@ -13,6 +13,7 @@ const RUNTIME_MAX_ENTRIES = 150;
 // unbounded. Cap matches RUNTIME_MAX_ENTRIES rationale — generous
 // enough for the current 50-article catalog + ~50 future articles.
 const HTML_CACHE_MAX_ENTRIES = 150;
+const PAGE_WAIT_MS = 2000;
 
 // R31: Slim precache — only critical shell + offline page + assets that EVERY page uses.
 // Articles are cached on-demand by network-first / runtime cache. Saves ~3 MB initial install
@@ -121,6 +122,16 @@ async function fetchWithRetry(req, retries = 1) {
   }
 }
 
+// A page the reader opened (CACHE) or one downloaded for offline reading (the
+// PRECACHE message stores those in RUNTIME).
+async function savedPage(req, cache) {
+  for (const c of [cache, await caches.open(RUNTIME)]) {
+    const hit = await c.match(req);
+    if (hit && !hit.redirected) return hit;
+  }
+  return undefined;
+}
+
 // Keep author/API/recovery routes out of every worker cache entry point.
 function bypassWorker(url) {
   return url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin') ||
@@ -139,33 +150,19 @@ self.addEventListener('fetch', (e) => {
   // their server/CDN cache policy.
   if (bypassWorker(url)) return;
 
-  // Stale-while-revalidate for HTML navigation.
-  // 2026-05-24 — switched from network-first to SWR to cut Vercel Edge
-  // Requests (was ~31k/day, hitting 75% of free-tier 1M/month at day 24).
-  // Safety against stale HTML referencing old `?v=...` assets: every
-  // deploy that changes asset references MUST bump CACHE_VERSION above —
-  // the `activate` handler purges old caches, so SWR never serves HTML
-  // from a previous deploy generation. Within the same cache generation,
-  // ?v= strings are identical, so SWR cannot cause asset/HTML mismatch.
+  // Pages: the current text first (D-45). A corrected article must reach a
+  // returning reader on this visit, not the next. The saved copy is used only
+  // when the network has not answered within PAGE_WAIT_MS, fails, or returns a
+  // server error; the request still runs to the end and refreshes that copy.
+  // Before 2026-12-27 the saved copy came first with the same request behind
+  // it, so this costs no extra Edge Requests.
   // Redirect responses are NEVER cached (they previously caused
   // redirect-loop ERR_FAILED on /blog/).
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
     e.respondWith((async () => {
       const cache = await caches.open(CACHE);
-      const cached = await cache.match(req);
-
-      // Background revalidate — fires regardless of cache hit so the
-      // NEXT visit gets fresh content. Errors swallowed so offline
-      // visits still resolve to the cached copy.
-      // CODE_REVIEW 2026-05-26 — the cache.put now lives INSIDE the awaited
-      // networkPromise chain, and the whole promise is passed to
-      // event.waitUntil() up-front. Previously, on a fast cache HIT the
-      // handler returned `cached` (resolving respondWith) and only THEN —
-      // when the in-flight fetch settled — called e.waitUntil() inside .then.
-      // Calling waitUntil() after respondWith has already settled can be a
-      // no-op (or throw "called too late"), so SW termination right after a
-      // cache hit could silently kill the revalidation, weakening the
-      // "next visit gets fresh" guarantee that prevents stale HTML.
+      // cache.put lives inside the promise given to waitUntil() up-front:
+      // calling waitUntil() after respondWith has settled can be a no-op.
       const networkPromise = fetchWithRetry(req)
         .then(async (resp) => {
           if (resp && resp.ok && !resp.redirected && resp.type === 'basic') {
@@ -175,17 +172,18 @@ self.addEventListener('fetch', (e) => {
           return resp;
         })
         .catch(() => null);
-      // Keep the SW alive through the background fetch + cache write even if
-      // we return the cached copy immediately below.
       e.waitUntil(networkPromise);
 
-      // Serve cached HTML immediately if we have it (the SWR win).
-      // First-ever visit to this URL waits for network.
-      if (cached && !cached.redirected) return cached;
+      const cached = await savedPage(req, cache);
+      if (cached) {
+        const fresh = await Promise.race([networkPromise,
+          new Promise((resolve) => setTimeout(() => resolve(null), PAGE_WAIT_MS))]);
+        return fresh && fresh.status < 500 ? fresh : cached;
+      }
       const fresh = await networkPromise;
       if (fresh) return fresh;
       // Offline + no cache for this URL → fallback chain.
-          return (await cache.match('/offline')) || (await cache.match('/')) || Response.error();
+      return (await cache.match('/offline')) || (await cache.match('/')) || Response.error();
     })());
     return;
   }
@@ -285,7 +283,7 @@ self.addEventListener('message', (e) => {
   if (e.data && e.data.type === 'PRECACHE' && Array.isArray(e.data.urls)) {
     // CODE_REVIEW 2026-05-25 — same-origin + path-allowlist guard.
     // Previous implementation accepted ANY URL in the message — any
-    // page (or compromised 3rd-party script like adsbygoogle/gtag/Giscus)
+    // page (or compromised 3rd-party script like gtag/Giscus)
     // could ask the SW to fetch + cache attacker-controlled URLs.
     // Cache poisoning primitive. Now: only accept same-origin URLs
     // under /blog/, /en/blog/, /assets/, or root html pages.

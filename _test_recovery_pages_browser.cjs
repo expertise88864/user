@@ -94,7 +94,21 @@ module.exports = async function testRecoveryPages(browser) {
           // harmless query; nothing reaches Google or a real analytics collector.
         } else {
           assert.equal(styles.text,locale==='en'?'↻ Retry connection':'↻ 重新嘗試連線');
-          assert.equal(await page.locator('a[href="'+prefix+'/blog/atopic-dermatitis-overview"]').textContent(),'異位性皮膚炎 6 大迷思','Authored medical label remains exact pending separate disposition');
+          assert.equal(await page.locator('#savedPages').isVisible(),false,'Nothing saved: no list, no promise');
+          // Pages in either worker cache are listed by title, only in the language of the address.
+          await page.evaluate(async () => {
+            const html = title => new Response('<title>'+title+' | site</title>',{headers:{'content-type':'text/html'}});
+            const opened = await caches.open('cd-v1'), downloaded = await caches.open('cd-runtime-v1');
+            await opened.put('/blog/acne-overview',html('痘痘'));await downloaded.put('/blog/warts-overview',html('病毒疣'));
+            await opened.put('/en/blog/acne-overview',html('Acne'));await opened.put('/',html('Home'));
+            await downloaded.put('/assets/tw-mini.css?v=1',new Response('',{headers:{'content-type':'text/css'}}));
+          });
+          await page.reload({waitUntil:'load'});
+          await page.locator('#savedPages').waitFor({state:'visible'});
+          assert.deepEqual(await page.locator('#savedPages a').evaluateAll(links => links.map(a => [a.getAttribute('href'),a.textContent])),
+            locale==='en' ? [['/en/blog/acne-overview','Acne']] : [['/blog/acne-overview','痘痘'],['/blog/warts-overview','病毒疣']]);
+          await page.evaluate(async () => {for (const name of await caches.keys()) await caches.delete(name);});
+          await button.focus();
           const navigation = page.waitForNavigation({waitUntil:'load'});
           await page.keyboard.press('Enter');
           await navigation;

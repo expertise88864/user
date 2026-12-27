@@ -90,7 +90,7 @@ SCRIPT_SRC_RE = re.compile(r"""<script\b[^>]*\bsrc=(["'])([^"']*)\1""", re.I)
 # trackers live in the canonical loader, and the canonical loader is included
 # directly from HTML. Both halves are asserted below, so moving either fails
 # the gate with an explanation instead of quietly reopening the blind spot.
-CANONICAL_TRACKER_FILES = {"assets/inline/analytics-loader.js", "assets/inline/article-ad.js"}
+CANONICAL_TRACKER_FILES = {"assets/inline/analytics-loader.js"}
 
 # Pages that are internal tooling — trackers must never load there at all.
 # PREFIX match, mirroring the runtime contract in analytics-loader.js
