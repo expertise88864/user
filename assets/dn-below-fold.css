@@ -368,7 +368,7 @@ main p.tldr{background:none!important;border:0!important;padding:0!important;bor
 #article-quick-links a{color:var(--ac);text-underline-offset:4px}
 /* The logo (_gen_logo.py): the Chinese pages show its drawn lettering in place of the site name. */
 :root:lang(zh-Hant) header a>img[src*="icon.svg"]+div>.teal-text{font-size:0;line-height:0}
-:root:lang(zh-Hant) header a>img[src*="icon.svg"]+div>.teal-text::before{content:"" / "皮膚筆記";display:block;width:98px;height:20px;margin:1px 0 5px;background:var(--ink);-webkit-mask:url(/assets/wordmark.svg) left/contain no-repeat;mask:url(/assets/wordmark.svg) left/contain no-repeat}
+:root:lang(zh-Hant) header a>img[src*="icon.svg"]+div>.teal-text::before{content:"";display:block;width:98px;height:20px;margin:1px 0 5px;background:var(--ink);-webkit-mask:url(/assets/wordmark.svg) left/contain no-repeat;mask:url(/assets/wordmark.svg) left/contain no-repeat}
 .mag-foot-brand::before{content:"";display:block;width:56px;height:56px;margin:0 0 18px;background:url(/icon.svg?v=2) center/contain no-repeat}
 main .teal-text{background:none;color:var(--ac);-webkit-text-fill-color:currentColor}
 /* 24px pointer targets (WCAG 2.5.8). */
