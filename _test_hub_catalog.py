@@ -146,6 +146,8 @@ class HubCatalogTests(unittest.TestCase):
         self.assertEqual(sorted(re.findall(r'href="/blog/([a-z0-9-]+)"', markup)), sorted(a['slug'] for a in articles))
         first = re.findall(r'<ul><li><a href="/blog/([a-z0-9-]+)">(<small)?', markup)
         self.assertTrue(first[0][1], 'overviews come first')
+        nails = markup.split('頭髮指甲</h3>')[1].split('</section>')[0]
+        self.assertIn('/blog/toenail-mechanical-disorders', nails, 'nails deformed by shoes are not an infection (D-49)')
         drawn = set(re.findall(r'<symbol id="(\w+)"', (ROOT / 'assets/tiles.svg').read_text(encoding='utf-8')))
         used = set(re.findall(r'#(\w+)"/>', markup)) | set(article_pictures(topics).values())
         self.assertLessEqual(used, drawn)

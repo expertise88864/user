@@ -50,8 +50,10 @@ ARTICLE_PICTURES = {
 }
 CATEGORY_PICTURES = {"皮膚炎與過敏": "dermatitis", "痘痘與毛囊": "acne", "感染": "wart", "頭髮指甲": "hair",
                      "色素與腫瘤": "pigment", "治療與用藥": "cream"}
-# Listed once in the index of all articles; these belong to treatment, not to a disease they mention first.
-INDEX_CATEGORY = {"biologics-overview": "治療與用藥", "topical-steroids-guide": "治療與用藥"}
+# Listed once in the index of all articles, by default under the first topic that names them. Exceptions:
+# two belong to treatment, and nails deformed by shoes and foot shape are not an infection (owner, 2026-12-27).
+INDEX_CATEGORY = {"biologics-overview": "治療與用藥", "topical-steroids-guide": "治療與用藥",
+                  "toenail-mechanical-disorders": "頭髮指甲"}
 PICTURE_RE = re.compile(r'<div\b[^>]*\bclass="al-(?:icon|pic)\b[^"]*"[^>]*>[\s\S]*?</div>\s*')
 
 
