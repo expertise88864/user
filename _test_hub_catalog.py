@@ -322,6 +322,7 @@ class HubCatalogTests(unittest.TestCase):
         self.assertEqual(set_article_picture(once, 'zoster'), once)
         self.assertEqual(set_article_picture(once, 'hand').count('<use '), 1)
         self.assertEqual(set_article_picture(once, None), page)
+        self.assertEqual(set_article_picture(once, 'plain'), page)
         with self.assertRaises(ValueError):
             set_article_picture('<main><article></article></main>', 'zoster')
 

@@ -88,7 +88,7 @@
     ensureArticleFooterStyles();
     let html = '<div><div class="dn-rel-head"><div class="dn-rel-title" data-zh="你可能也會想看" data-en="You might also like">你可能也會想看</div><a href="/blog/" data-zh="瀏覽全部文章 →" data-en="Browse all →">瀏覽全部文章 →</a></div><div class="dn-related-grid">';
     scored.forEach(function (a) {
-      html += '<a class="dn-related-card" href="/blog/' + a.slug + '"><span><small>' + (a.tag || a.tag_en) + '</small>' +
+      html += '<a class="dn-related-card" href="/blog/' + a.slug + '"><span><small data-zh="' + (a.tag || '').replace(/"/g, '&quot;') + '" data-en="' + (a.tag_en || a.tag || '').replace(/"/g, '&quot;') + '">' + (a.tag || a.tag_en) + '</small>' +
         '<b data-zh="' + (a.title || '').replace(/"/g, '&quot;') + '" data-en="' + ((a.title_en || a.title) || '').replace(/"/g, '&quot;') + '">' + a.title + '</b></span></a>';
     });
     html += '</div></div>';

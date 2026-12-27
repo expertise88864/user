@@ -118,6 +118,8 @@ ARTICLE_HEAD_RE = re.compile(
 def set_article_picture(source: str, name: str | None) -> str:
     """The drawing of the article's topic in its header. The plain piece of skin says nothing
     about an article by itself, so an article without a drawing of its own has none here."""
+    if name == "plain":
+        name = None
     head = ARTICLE_HEAD_RE.search(source)
     if head is None:
         if name:
