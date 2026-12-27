@@ -241,6 +241,19 @@
       ]
     },
     {
+      "source": "/assets/tiles.svg",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "image/svg+xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
       "source": "/assets/dn-site-graph.svg",
       "headers": [
         {

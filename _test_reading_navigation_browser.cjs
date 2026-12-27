@@ -255,15 +255,15 @@ async function checkPublishedTopicEntry(browser) {
         await page.goto(origin + prefix + '/blog');
         if (javaScriptEnabled) await page.waitForFunction(() => typeof window.DN === 'object');
         const pathname = prefix + '/blog/topical-steroids-guide';
-        // The topic map was merged into this page (D-38): every published article is one card here.
-        const link = page.locator('main a.article-list-item[href="' + pathname + '"]');
+        // Every published article is listed once under its topic (D-49).
+        const link = page.locator('main #dn-topic-index a[href="' + pathname + '"]');
         assert.equal(await link.count(),1,'A published guide needs one visible entry');
         assert.ok(await link.isVisible(),'A published guide must not be hidden');
-        // Not innerText: it is empty while the card waits to be laid out (DN.layoutInSteps).
+        // Not innerText: it is empty while the topic waits to be laid out (DN.layoutInSteps).
         assert.match(await link.textContent(),locale === 'en' ? /steroid/i : /外用類固醇完整指南/);
         await link.focus();
         await Promise.all([page.waitForURL(url => url.pathname === pathname,{waitUntil:'load'}),page.keyboard.press('Enter')]);
-        assert.equal(new URL(page.url()).pathname,pathname,'The focused article card must open its published article');
+        assert.equal(new URL(page.url()).pathname,pathname,'The focused article link must open its published article');
         assert.equal(await page.locator('main h1').count(),1,'The native route must render the actual published guide header');
         assert.deepEqual(errors,[],'Article navigation must work without runtime exceptions');
         results.push({width,javaScriptEnabled,locale,publishedEntry:true,nativeKeyboardNavigation:true});

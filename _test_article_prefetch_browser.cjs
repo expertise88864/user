@@ -62,41 +62,23 @@ module.exports = async function checkArticlePrefetch(browser) {
     assert.equal(new URL(page.url()).pathname,'/','Hints must not navigate or intercept reader clicks');
     await page.goto(origin+'/en/blog/index.html');
     await page.waitForFunction(() => !!window.DN?.bindArticleHub && !!DN.ARTICLES_DESC?.['biologics-overview']);
-    const fallback = await page.evaluate(() => {
-      const cards = () => Array.from(document.querySelectorAll('a.article-list-item'))
-        .filter(card => /\/blog\/biologics-overview\/?$/.test(new URL(card.href).pathname));
-      cards().forEach(card => card.remove());
-      DN.bindArticleHub();DN.bindArticleHub();DN.applyTextOnly('en');
-      return {count:cards().length,text:cards()[0]?.querySelector('p')?.textContent,
-        expected:DN.ARTICLES_DESC['biologics-overview'].desc_en};
+    // The generator writes every card into the page (D-49); the browser only shows them.
+    // The cards' escaping is checked below, on what the generator writes.
+    const listed = await page.evaluate(() => {
+      DN.bindArticleHub();DN.bindArticleHub();
+      document.querySelector('.dn-tag-all').click();DN.applyTextOnly('en');
+      const cards=Array.from(document.querySelectorAll('#dn-hub-list a.article-list-item'));
+      const slugs=cards.map(card => new URL(card.href).pathname.split('/').pop());
+      const card=cards[slugs.indexOf('biologics-overview')];
+      return {slugs,text:card?.querySelector('p')?.textContent,lists:document.querySelectorAll('#dn-hub-list').length,
+        published:DN.ARTICLES.filter(row => !row.unpublished).map(row => row.slug),
+        expected:card?.querySelector('p')?.dataset.en};
     });
-    assert.equal(fallback.count,1,'A missing public card must be recreated once, including repeat binding');
-    assert.equal(fallback.text,fallback.expected,'The recreated card must translate using its generated description');
-    assert.doesNotMatch(fallback.text,/&(?:gt|lt|amp|quot);/,'Generated descriptions must not display double-escaped entities');
-    const safeText = await page.evaluate(() => {
-      const article=DN.ARTICLES.find(row => row.slug==='biologics-overview');
-      const payload='<img src="x" onerror="window.__cardInjected=1"> & "quoted"';
-      Object.assign(article,{title:'Fixture title',title_en:payload,tag:'Fixture tag',tag_en:payload});
-      DN.ARTICLES_DESC[article.slug]={desc:'Fixture description',desc_en:payload};
-      document.querySelectorAll('a.article-list-item').forEach(card => {
-        if (/\/blog\/biologics-overview\/?$/.test(new URL(card.href).pathname)) card.remove();
-      });
-      DN.bindArticleHub();DN.applyTextOnly('en');
-      const card=Array.from(document.querySelectorAll('a.article-list-item'))
-        .find(node => /\/blog\/biologics-overview\/?$/.test(new URL(node.href).pathname));
-      const result={payload,title:card.querySelector('h2').textContent,description:card.querySelector('p').textContent,
-        tag:card.querySelector('.tag').textContent,images:card.querySelectorAll('img').length,
-        injected:!!window.__cardInjected};
-      DN.applyTextOnly('zh');result.zhTitle=card.querySelector('h2').textContent;
-      card.querySelector('h2').textContent='Custom author wording';
-      DN.applyTextOnly('en');result.customTitle=card.querySelector('h2').textContent;
-      return result;
-    });
-    for (const field of ['title','description','tag']) assert.equal(safeText[field],safeText.payload,
-      'Public catalogue strings must remain text through translation');
-    assert.equal(safeText.images,0);assert.equal(safeText.injected,false);
-    assert.equal(safeText.zhTitle,'Fixture title');
-    assert.equal(safeText.customTitle,'Custom author wording','Translation must preserve custom visible wording');
+    assert.equal(listed.lists,1,'Repeat binding must leave one list of results');
+    assert.deepEqual(listed.slugs.slice().sort(),listed.published.sort(),'Every published article needs exactly one card');
+    assert.match(listed.text,/^[ -~\u2013\u2014]{20,}$/,'The English card must have an English description');
+    assert.equal(listed.text,listed.expected,'The card must show its own English description');
+    assert.doesNotMatch(listed.text,/&(?:gt|lt|amp|quot);/,'Generated descriptions must not display double-escaped entities');
     const staticPage=await context.newPage();
     await staticPage.route('**/*',route => route.abort());
     for (const card of staticFixture.cards) {

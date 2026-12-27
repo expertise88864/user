@@ -25,6 +25,8 @@ REGEN_STEPS: list[list[str]] = [
     # wrote: a no-op when every card is current (always so in CI, which has no
     # Pillow); renders a new chapter's card locally, or fails if it cannot.
     [PY, "_gen_exam_og.py"],
+    # The drawings on the home page and the article index (assets/tiles.svg, D-49).
+    [PY, "_gen_tiles.py"],
     # Complete static hub links from the public catalog before EN generation.
     [PY, "_sync_hub_catalog.py"],
     # CODE_REVIEW TD-46 — _normalize_bilingual_attrs.py was removed from
@@ -344,6 +346,7 @@ CHECK_STEPS: list[list[str]] = [
     [PY, "_test_search_index_visibility.py"],
     [PY, "_test_og_card_sources.py"],
     [PY, "_gen_og_cards.py", "--check"],
+    [PY, "_gen_tiles.py", "--check"],
     [PY, "_test_review_fixes.py"],
     [PY, "-m", "unittest", "_test_codex_review_identity"],
     [PY, "_test_legacy_maintenance.py"],
