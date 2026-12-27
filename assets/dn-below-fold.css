@@ -380,3 +380,4 @@ header .teal-text{background:none;color:var(--ink);-webkit-text-fill-color:curre
 :root:is(:lang(zh-Hans),:lang(ko),:lang(ja)) .dn-tag-card-title,:is(.dn-calc-title,#dn-bmc-footer h3){font-family:inherit!important}
 #dn-nav-theme{filter:grayscale(1)}
 @media (max-width:767px){.article-list-item h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}}
+/* tiles:start (_gen_tiles.py) */:root{--il-ink:#262523;--il-slate:#46607a;--il-air:#e3e9ed;--il-epi:#f7e3d3;--il-derm:#eec9b0;--il-skin:#d9a58a;--il-blush:#dc8470;--il-horn:#fbf6ee;--il-vessel:#b5483a;--il-fat:#f1dba6;--il-pig:#6b4636;--il-fluid:#c3d3de;}:root[data-theme="dark"]{--il-ink:#ece7df;--il-slate:#a9bccd;--il-air:#26323c;--il-epi:#7d5c4b;--il-derm:#5e4438;--il-skin:#b98469;--il-blush:#a85547;--il-horn:#cfc4b4;--il-vessel:#ef9a88;--il-fat:#a88a52;--il-pig:#2c1b14;--il-fluid:#7f98ab;}/* tiles:end */
