@@ -282,7 +282,7 @@ jobs:
       # does not absorb the runner's cold start (first Chrome launch, font and
       # disk caches). Same Lighthouse/Chrome as LHCI; the report stays in
       # RUNNER_TEMP, outside .lighthouseci/, so it is never asserted, uploaded
-      # or kept as an artifact. Thresholds and runs in .lighthouserc.json are unchanged.
+      # or kept as an artifact. Thresholds and runs are in .lighthouserc.json.
       - name: Warm up Chrome (not asserted)
         working-directory: ${{ runner.temp }}
         run: |
@@ -312,7 +312,8 @@ jobs:
           import json, glob, os
           summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
           if not summary_path: exit(0)
-          out_lines = ['# Lighthouse Scores', '', '| URL | Perf | A11y | Best | SEO |', '|---|---:|---:|---:|---:|']
+          out_lines = ['# Lighthouse Scores (one row per run)', '', '| URL | Perf | TBT ms | A11y | Best | SEO |', '|---|---:|---:|---:|---:|---:|']
+          rows = []
           # LHCI writes JSON results into .lighthouseci/
           for fp in sorted(glob.glob('.lighthouseci/lhr-*.json')):
               try:
@@ -322,10 +323,13 @@ jobs:
                   def s(k):
                       v = cats.get(k, {}).get('score')
                       return f'{int(v*100)}' if v is not None else 'n/a'
-                  out_lines.append(f'| `{url}` | {s("performance")} | {s("accessibility")} | {s("best-practices")} | {s("seo")} |')
+                  tbt = data.get('audits', {}).get('total-blocking-time', {}).get('numericValue')
+                  tbt = 'n/a' if tbt is None else f'{tbt:.0f}'
+                  rows.append(f'| `{url}` | {s("performance")} | {tbt} | {s("accessibility")} | {s("best-practices")} | {s("seo")} |')
               except Exception as e:
                   print(f'parse fail {fp}: {e}')
-          if len(out_lines) > 4:
+          out_lines += sorted(rows)
+          if rows:
               with open(summary_path, 'a') as f:
                   f.write('\n'.join(out_lines) + '\n\n')
               print('summary written')

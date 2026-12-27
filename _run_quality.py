@@ -306,6 +306,7 @@ CHECK_STEPS: list[list[str]] = [
     ["node", "--test", "_test_editor_artifacts.mjs"],
     ["node", "--test", "_test_article_publication.cjs"],
     [PY, "_test_asset_release.py"],
+    [PY, "_test_lighthouse_config.py"],
     [PY, "_test_csp_source_scope.py"],
     [PY, "_test_heading_source_scope.py"],
     [PY, "_test_performance_migrations.py"],
