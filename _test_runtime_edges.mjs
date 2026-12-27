@@ -338,11 +338,11 @@ test('precache messages never fetch or store private routes, but retain public b
 });
 
 // One navigation through sw.js: `saved` maps cache names to the stored copy, `network` answers fetch.
-async function navigate(saved, network, timer = setTimeout) {
+async function navigate(saved, network, timer = setTimeout, put = async () => {}) {
   const handlers = {}, waits = [];
   vm.runInNewContext(readFileSync(new URL('./sw.js', import.meta.url),'utf8'), {
     self:{addEventListener:(name,fn)=>handlers[name]=fn}, setTimeout: timer, Response,
-    caches:{open:async name=>({match:async()=>saved[/runtime/.test(name) ? 'downloaded' : 'opened'],put:async()=>{},keys:async()=>[]})},
+    caches:{open:async name=>({match:async()=>saved[/runtime/.test(name) ? 'downloaded' : 'opened'],put,keys:async()=>[]})},
     location:{origin:'https://site.test'},URL,fetch:network,
   });
   let response;
@@ -364,6 +364,12 @@ test('navigation shows the current page, and the saved copy only when the networ
   const slow = await navigate({opened:saved}, ()=>new Promise(resolve=>answer=resolve), callback=>callback());
   assert.equal(slow.response, saved, 'a slow network does not hold the reader');
   answer(current); await slow.settled();
+  let copied = 0;
+  const full = await navigate({opened:saved}, async()=>({...current, clone:()=>{copied++;return {};}}), setTimeout, async()=>{throw Error('QuotaExceededError');});
+  assert.equal(full.response.status, 200, 'a full disk does not replace the current page with the saved one');
+  assert.equal(copied, 1);
+  await full.settled();
+  assert.equal((await navigate({}, async()=>current, setTimeout, async()=>{throw Error('QuotaExceededError');})).response, current);
 });
 
 test('navigation ignores a followed redirect in cache', async () => {

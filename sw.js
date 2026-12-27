@@ -1,8 +1,8 @@
 /* ChenDermatologist service worker — cache-first for static, network-first for HTML
  * v4: + new articles, offline.html, LRU runtime cache, fetch retry, broken cache cleanup
  */
-const CACHE = 'cd-v316';
-const RUNTIME = 'cd-runtime-v314';
+const CACHE = 'cd-v317';
+const RUNTIME = 'cd-runtime-v315';
 // 2026-05-17 — bumped 60 → 150 after deep audit showed 48 articles × ≥3
 // lazy bundles each + cache-bust HTMLs were thrashing the previous cap.
 // Popular articles getting evicted after ~5 navigations caused repeat-
@@ -161,18 +161,17 @@ self.addEventListener('fetch', (e) => {
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
     e.respondWith((async () => {
       const cache = await caches.open(CACHE);
-      // cache.put lives inside the promise given to waitUntil() up-front:
-      // calling waitUntil() after respondWith has settled can be a no-op.
-      const networkPromise = fetchWithRetry(req)
-        .then(async (resp) => {
-          if (resp && resp.ok && !resp.redirected && resp.type === 'basic') {
-            await cache.put(req, resp.clone());
-            await maybeTrim(CACHE, HTML_CACHE_MAX_ENTRIES);
-          }
-          return resp;
-        })
-        .catch(() => null);
-      e.waitUntil(networkPromise);
+      const networkPromise = fetchWithRetry(req).catch(() => null);
+      // Storing the page is a separate promise: a full disk must not cost the
+      // reader the answer the network gave. It is handed to waitUntil() up-front
+      // (after respondWith has settled that can be a no-op), and it is the first
+      // to see the response, so the copy is made before the body is read.
+      e.waitUntil(networkPromise.then(async (resp) => {
+        if (resp && resp.ok && !resp.redirected && resp.type === 'basic') {
+          await cache.put(req, resp.clone());
+          await maybeTrim(CACHE, HTML_CACHE_MAX_ENTRIES);
+        }
+      }).catch(() => {}));
 
       const cached = await savedPage(req, cache);
       if (cached) {

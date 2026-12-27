@@ -531,7 +531,7 @@
       // chapter titled only in English, e.g. Ch.52 Pemphigus for 天疱瘡).
       row = { url: cleanUrl(d.url), title: (EXAM_BY_URL[key] && EXAM_BY_URL[key].title) || (d.meta && d.meta.title) || key,
         excerpt: quote || d.excerpt, subs: subs,
-        score: !d.rank || !quote ? 0 : LISTS.test(key) ? 20 : 60 + Math.min(d.rank, 12) };
+        score: !quote ? 0 : LISTS.test(key) ? 20 : 60 + Math.min(d.rank || 0, 12) };
       // A page outside the shared catalog has no local row: its everyday words count here.
       if (d.rank) row.score = Math.max(row.score, wordScore(S, key, fold(S.norm(q))));
       byKey[key] = row;

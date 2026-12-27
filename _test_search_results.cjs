@@ -314,6 +314,15 @@ test('a word that stands only in a later section of the page still finds it, wit
   assert.doesNotMatch(x.S.results.innerHTML, /以下可能相關/);
 });
 
+test('a page that holds the whole query answers it, also when only the character-split retry found it', async () => {
+  const page = { url: '/blog/y.html', meta: { title: 'Y' }, excerpt: '別的段落', sub_results: [{ url: '/blog/y.html#a', title: 'A', excerpt: '又稱圓型禿' }] };
+  const x = setup({ exam: [], index: [{ title: '圓禿', url: '/blog/alopecia-areata', search: '圓禿' }],
+    pagefind: { search: async q => ({ results: q === '圓型禿' ? [] : [{ id: 'r', data: async () => ({ ...page }) }] }) } });
+  x.run('圓型禿'); for (let i = 0; i < 6; i++) await tick();
+  assert.equal(x.S.matches[0].url, '/blog/y');
+  assert.doesNotMatch(x.S.results.innerHTML, /沒有找到|以下可能相關/);
+});
+
 test('everyday names lead to their article', async () => {
   for (const [query, slug] of [['飛蛇', 'herpes-zoster-overview'], ['生蛇', 'herpes-zoster-overview'], ['欣剋疹', 'herpes-zoster-overview'],
     ['切片後可以洗澡嗎', 'skin-biopsy-excision'], ['切片前要注意什麼', 'skin-biopsy-excision'], ['落健', 'hairloss-myths']]) {
