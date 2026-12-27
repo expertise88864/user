@@ -304,6 +304,26 @@ test('the home page and the article list are never results; the glossary comes a
   assert.equal(JSON.stringify(x.S.matches.map(m => m.url)), JSON.stringify(['/blog/some-guide', '/glossary']));
 });
 
+test('a word that stands only in a later section of the page still finds it, with that section quoted', async () => {
+  const x = setup({ exam: [], pagefind: pf([{ url: '/blog/z.html', meta: { title: 'Z' }, excerpt: '疹子好了為什麼還在痛', sub_results: [
+    { url: '/blog/z.html#a', title: '症狀', excerpt: '疹子通常只在單側' },
+    { url: '/blog/z.html#b', title: '疫苗', excerpt: '疫苗<mark>帶狀甲乙</mark>打兩劑' }] }]) });
+  x.run('帶狀甲乙'); await tick(); await tick(); await tick();
+  assert.match(x.S.results.innerHTML, /href="\/blog\/z(?:\.html)?"/);
+  assert.match(x.S.results.innerHTML, /打兩劑/);
+  assert.doesNotMatch(x.S.results.innerHTML, /以下可能相關/);
+});
+
+test('everyday names lead to their article', async () => {
+  for (const [query, slug] of [['飛蛇', 'herpes-zoster-overview'], ['生蛇', 'herpes-zoster-overview'], ['欣剋疹', 'herpes-zoster-overview'],
+    ['切片後可以洗澡嗎', 'skin-biopsy-excision'], ['切片前要注意什麼', 'skin-biopsy-excision'], ['落健', 'hairloss-myths']]) {
+    const x = setup({ exam: [], index: [{ title: 'T', url: '/blog/' + slug, search: 't' }], pagefind: pf([]) });
+    x.run(query); await tick(); await tick(); await tick();
+    assert.equal(x.S.matches[0].url, '/blog/' + slug, query);
+    assert.doesNotMatch(x.S.results.innerHTML, /以下可能相關/, query);
+  }
+});
+
 test('a Simplified or spaced-out query finds the Traditional article', async () => {
   const index = [['psoriasis-overview', '乾癬完整介紹'], ['urticaria-overview', '蕁麻疹完整介紹'], ['hairloss-myths', '落髮 7 大迷思'], ['acne-overview', '痘痘完整介紹']]
     .map(([slug, title]) => ({ slug, title, url: '/blog/' + slug, search: title.toLowerCase(), meta: '' }));

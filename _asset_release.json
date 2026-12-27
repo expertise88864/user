@@ -11,21 +11,21 @@
     "assets/tw-mini.css": "eff3eed083459946cf714779528b3bd1537ff581fe6caf5ee90bc30e0f01b6e0",
     "assets/web-vitals.iife.js": "77b2dfc9e065286d780c87f72b5cad08761346ff564ddd3f79102f4d4027e9a6",
     "blog/blog-article-footer.min.js": "c2a72bed2bec0152eba684f648e755a5c4233792930d2d7e2dc4067b481d02ab",
-    "blog/blog-article-reading.min.js": "bf86aa0ceca8e81b7c2127a5bb111d6fde2763d15aed13c460fc40e730746bd7",
+    "blog/blog-article-reading.min.js": "86bcdf6d0fb844184a2de71b9d9a62ac87e36138ea4156ec27cadc0433cb3a19",
     "blog/blog-article-visuals.min.js": "abf79208bc5b9248873c62c2d37501c0f3279e0ed783473d5fd32eb9968f4645",
     "blog/blog-calculators.min.js": "deb087c5d53778ab8ab0e79601e6357d1e5442007254eac6177c986778b3bed7",
     "blog/blog-diagrams.min.js": "d468fc1931ae4d73f87f5eea321d4fc5c981b19e29b196ffd4a55d25b9d797ec",
     "blog/blog-hub.min.js": "fe0e2f3ef08db0a1a3164f54bdfa5fbbd1467d2fab10764a53492da4d0232f80",
     "blog/blog-lang.min.js": "6fc4b271180911ca3772c7994a46c53f5796854008217dc666c28223deeba8e6",
-    "blog/blog-search.min.js": "e4f53c6705966f7ace808097a6c793708067179d96a536001bc070d15a34a6d7",
-    "blog/blog-shared.min.js": "161baf9bedd484d51d85d774433aa32f61e941f052f57ec8b16bc9f3df1f7216",
+    "blog/blog-search.min.js": "6c6e5f84c1056678c872e2a245ebcf9f3e9b9429f0902fab5c49ca8b47a5a0b0",
+    "blog/blog-shared.min.js": "539099287bcfb953e59c3cb5d02291878f9aa3d5ee88884800114af8ebdc4659",
     "blog/blog-support.min.js": "634ecd4fe4b1bcf9213cb6ac2326c2bfbac1c032d695bd07cbaea64a80fddf87"
   },
   "caches": {
-    "CACHE": "cd-v315",
-    "RUNTIME": "cd-runtime-v313"
+    "CACHE": "cd-v316",
+    "RUNTIME": "cd-runtime-v314"
   },
   "hash_format": "sha256-utf8-lf",
-  "version": "202612271500",
-  "worker_sha256": "4d366c9560d663432804d49e00a9a2c8afb837cdfb59752f86eae3ab7e9e31fb"
+  "version": "202612271600",
+  "worker_sha256": "150e0adf94dffa926f69c3af28097f0c6adb41171fa0e53237a1226f341fc10d"
 }
