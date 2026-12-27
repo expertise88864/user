@@ -426,6 +426,7 @@ CHECK_STEPS: list[list[str]] = [
     [PY, "_check_no_js_render_dependency.py"],
     [PY, "_sync_hub_catalog.py", "--check"],
     [PY, "_test_hub_catalog.py"],
+    [PY, "_test_table_cells.py"],
     [PY, "_test_articles_desc.py"],
     [PY, "_test_related_articles.py"],
 ]

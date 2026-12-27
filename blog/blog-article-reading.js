@@ -134,6 +134,8 @@
       var viewport = diagramViewer.querySelector('.dn-med-viewer-scroll');
       var big = cloneDiagram(svg);
       big.classList.remove('dn-cut-whole');
+      // A width written on the drawing itself would keep it as small as the window.
+      ['width', 'min-width', 'max-width', 'height'].forEach(function (name) { big.style.removeProperty(name); });
       viewport.appendChild(big);
       diagramViewerSource = button;
       diagramViewer.showModal();
@@ -150,7 +152,7 @@
   // Words that run out of the drawing or its box, or into the words beside them (mostly longer
   // translations): the lines of that paragraph are set smaller, together, until they fit. A drawing
   // where that does not help within reason keeps its own sizes.
-  function fitWords(svg) {
+  function fitWords(svg, phone) {
     var frame = svg.viewBox.baseVal, matrix = svg.getScreenCTM && svg.getScreenCTM();
     if (!matrix || !frame.width || svg.dataset.fitted) return;
     svg.dataset.fitted = 'true';
@@ -176,7 +178,8 @@
       var a = item.at, cx = (a.x + a.X) / 2, high = a.Y - a.y, best = Infinity;
       rects.forEach(function (r) {
         var width = r.X - r.x;
-        if (width < 70 || r.Y - r.y < high * 1.3 || cx < r.x || cx > r.X || a.y < r.y - 2 || a.Y > r.Y + 2 || width >= best) return;
+        // In a phone layout cells are narrower, and a high rect is a zone of a chart, not a box of words.
+        if (width < (phone ? 40 : 70) || (phone && r.Y - r.y > high * 6) || r.Y - r.y < high * (phone ? 1 : 1.3) || cx < r.x || cx > r.X || a.y < r.y - 2 || a.Y > r.Y + 2 || width >= best) return;
         if (a.X - a.x > width * 1.75) return;  // a label over a bar, not words in a box
         best = width;
         item.room = [Math.max(frame.x, r.x + 2), Math.min(frame.x + frame.width, r.X - 2)];
@@ -216,21 +219,12 @@
     stuck.forEach(function (group) { set(group, 1); });
   }
 
-  // Phones: a diagram of independent panels side by side is shown panel under panel, so that its
-  // words can be read (10 units of a 680-unit drawing are 5px on a phone). data-cut on the <svg>
-  // names the parts, chosen by eye: "top bottom x x; top bottom x", in viewBox units. Everything
-  // above, between and below those parts keeps its own line. Tables, charts and flow charts have
-  // no data-cut: taken apart they would say something else, so they are only enlarged.
-  var CUT_TEXT = 13.5;  // px: the usual words of a drawing grow no larger than this
-  function cutDiagram(svg) {
-    var spec = svg.getAttribute('data-cut');
-    if (!spec || !svg.getScreenCTM || svg.parentNode.querySelector('.dn-cut')) return;
-    var bands = spec.split(';').map(function (part) { return part.trim().split(/\s+/).map(Number); });
-    var frame = svg.viewBox.baseVal, matrix = svg.getScreenCTM();
-    if (!matrix || !frame.width) return;
-    var back = matrix.inverse(), leaves = [], sizes = [], fits = true;
-    var all = Array.prototype.slice.call(svg.querySelectorAll('*'));
-    all.forEach(function (element, index) {
+  // What a drawing is made of: every shape and line of words, with its place in viewBox units.
+  function drawingLeaves(svg) {
+    var frame = svg.viewBox.baseVal, matrix = svg.getScreenCTM && svg.getScreenCTM(), leaves = [];
+    if (!matrix || !frame.width) return null;
+    var back = matrix.inverse();
+    Array.prototype.forEach.call(svg.querySelectorAll('*'), function (element, index) {
       if (!/^(rect|circle|ellipse|line|path|polygon|polyline|text|image|use)$/.test(element.tagName) ||
         element.closest('defs,marker,clipPath,mask,symbol,pattern')) return;
       var box = element.getBoundingClientRect();
@@ -238,11 +232,46 @@
       var leaf = { index: index, element: element, text: element.tagName === 'text',
         x: back.a * box.left + back.e, y: back.d * box.top + back.f,
         X: back.a * box.right + back.e, Y: back.d * box.bottom + back.f };
-      if (leaf.text) sizes.push(parseFloat(getComputedStyle(element).fontSize) || 12);
+      // Where its own numbers begin; null for a turned or stretched element.
+      var own = leaf.matrix = new DOMMatrix([back.a, back.b, back.c, back.d, back.e, back.f]).multiply(element.getScreenCTM());
+      var moved = Math.abs(own.a - 1) < 0.01 && Math.abs(own.b) < 0.01;
+      leaf.offX = moved ? own.e : null;
+      leaf.offY = moved ? own.f : 0;
+      if (leaf.text) leaf.size = parseFloat(getComputedStyle(element).fontSize) || 12;
       // The drawing's own background belongs to no part.
       leaf.back = leaf.X - leaf.x > frame.width * 0.94 && leaf.Y - leaf.y > frame.height * 0.9;
       leaves.push(leaf);
     });
+    return leaves;
+  }
+  function cutStack(svg) {
+    var title = svg.querySelector('title'), stack = document.createElement('div'), near = svg.closest('figure,.fig,.figure,.infographic');
+    var caption = title || (near && near.querySelector('figcaption,.figcap,.infographic-title')) || svg.querySelector('text');
+    stack.className = 'dn-cut';
+    stack.setAttribute('role', 'img');
+    stack.setAttribute('aria-label', title ? title.textContent : svg.getAttribute('aria-label') || (caption ? caption.textContent.trim() : ''));
+    return stack;
+  }
+  function showCut(svg, stack, phone) {
+    svg.classList.add('dn-cut-whole');
+    svg.parentNode.insertBefore(stack, svg.nextSibling);
+    // Letters are not equally wide at every size: fit the words again at the size they are shown in.
+    Array.prototype.forEach.call(stack.querySelectorAll('svg'), function (part) { fitWords(part, phone); });
+  }
+
+  // Phones: a diagram of independent panels side by side is shown panel under panel, so that its
+  // words can be read (10 units of a 680-unit drawing are 5px on a phone). data-cut on the <svg>
+  // names the parts, chosen by eye: "top bottom x x; top bottom x", in viewBox units. Everything
+  // above, between and below those parts keeps its own line. Tables, charts and flow charts
+  // have data-phone instead (below).
+  var CUT_TEXT = 13.5;  // px: the usual words of a drawing grow no larger than this
+  function cutDiagram(svg) {
+    var spec = svg.getAttribute('data-cut');
+    if (!spec || !svg.getScreenCTM || svg.parentNode.querySelector('.dn-cut')) return;
+    var bands = spec.split(';').map(function (part) { return part.trim().split(/\s+/).map(Number); });
+    var frame = svg.viewBox.baseVal, leaves = drawingLeaves(svg), fits = true;
+    if (!leaves) return;
+    var sizes = leaves.filter(function (leaf) { return leaf.text; }).map(function (leaf) { return leaf.size; });
     // Parts in reading order: [top, bottom, left, right].
     var parts = [], y = frame.y, right = frame.x + frame.width;
     // What stands across the whole drawing between the cut bands: one part for each row of it.
@@ -304,11 +333,7 @@
     if (!fits || leaves.some(function (leaf) { return leaf.text && !leaf.placed; })) return;
     sizes.sort(function (a, b) { return a - b; });
     var scale = CUT_TEXT / (sizes[Math.floor(sizes.length / 2)] || 12);
-    var title = svg.querySelector('title');
-    var stack = document.createElement('div');
-    stack.className = 'dn-cut';
-    stack.setAttribute('role', 'img');
-    stack.setAttribute('aria-label', title ? title.textContent : svg.getAttribute('aria-label') || '');
+    var stack = cutStack(svg);
     shown.forEach(function (part) {
       if (part.words) {
         var note = document.createElement('div');
@@ -332,18 +357,358 @@
       var copy = cloneDiagram(svg);
       var nodes = Array.prototype.slice.call(copy.querySelectorAll('*'));
       leaves.forEach(function (leaf) { if (part.keep.indexOf(leaf.index) < 0) nodes[leaf.index].remove(); });
-      Array.prototype.forEach.call(copy.querySelectorAll('title,desc'), function (node) { node.remove(); });
-      ['role', 'aria-labelledby', 'aria-label', 'data-cut', 'data-fitted', 'width', 'height', 'id'].forEach(function (name) { copy.removeAttribute(name); });
-      copy.setAttribute('aria-hidden', 'true');
       if (part.panel) copy.classList.add('dn-cut-panel');
-      copy.setAttribute('viewBox', part.view.map(function (n) { return Math.round(n * 10) / 10; }).join(' '));
-      copy.style.maxWidth = Math.round(part.view[2] * scale) + 'px';
-      stack.appendChild(copy);
+      stack.appendChild(cleanCopy(copy, part.view, scale));
     });
-    svg.classList.add('dn-cut-whole');
-    svg.parentNode.insertBefore(stack, svg.nextSibling);
-    // Letters are not equally wide at every size: fit the words again at the size they are shown in.
-    Array.prototype.forEach.call(stack.querySelectorAll('svg'), fitWords);
+    showCut(svg, stack);
+  }
+
+  // Phones: data-phone sets the same drawing again in one column, from the drawing's own words and
+  // shapes. Steps are divided by ";" and areas are "left top right bottom" in viewBox units:
+  //   AREA         a box or lines of text (which wrap), or that piece of the drawing
+  //   A | B        side by side;  A > B  the first leads to the second
+  //   v [AREA]     an arrow down, with the words standing beside it
+  //   A + B        one under the other inside one column
+  //   =AREA        words shown a second time (a heading above each of its boxes)
+  //   {AREA}       after ">", the words on that arrow
+  //   box AREA     words in a frame that is no rectangle
+  //   fit AREA L R      squeezed to the width of a phone, words unchanged; L R: the scale beside it
+  //   chart AREA [F T] [- AREA]  bars or ranges with a scale (from F to T): names move above their rows
+  // If one word of the drawing would be missing, the drawing stays as it is.
+  var PHONE = 360;
+  function phoneDiagram(svg) {
+    var spec = svg.getAttribute('data-phone'), leaves = spec && drawingLeaves(svg);
+    if (!leaves || svg.parentNode.querySelector('.dn-cut')) return;
+    function take(area, again, not) {
+      return leaves.filter(function (leaf) {
+        if (leaf.back || (leaf.placed && !again)) return false;
+        if (not && within(leaf, not)) return false;
+        if (!within(leaf, area)) return false;
+        leaf.shown = true;
+        return (leaf.placed = true);
+      });
+    }
+    function within(leaf, area) {
+      var x = placeOf(leaf), y = (leaf.y + leaf.Y) / 2;
+      return leaf.text ? x >= area[0] && x <= area[2] && y >= area[1] && y <= area[3]
+        : leaf.x >= area[0] - 3 && leaf.X <= area[2] + 3 && leaf.y >= area[1] - 3 && leaf.Y <= area[3] + 3;
+    }
+    // The filled shape the words stand on, when it is larger than their box.
+    function behind(inside) {
+      var words = inside.filter(function (leaf) { return leaf.text; });
+      return leaves.filter(function (leaf) {
+        return !leaf.back && /^(ellipse|circle|rect)$/.test(leaf.element.tagName) && getComputedStyle(leaf.element).fill !== 'none' && words.every(function (word) {
+          var x = placeOf(word), y = (word.y + word.Y) / 2;
+          return leaf.index < word.index && x > leaf.x && x < leaf.X && y > leaf.y && y < leaf.Y;
+        });
+      }).pop();
+    }
+    function step(text) {
+      text = text.trim();
+      var kind = (/^(v|chart|fit|box)\b/.exec(text) || [])[0], parts = text.split(' - ');
+      var numbers = (parts[0].match(/[\d.]+/g) || []).map(Number);
+      if (kind === 'v') {
+        var arrow = document.createElement('div');
+        arrow.className = 'dn-cut-arrow';
+        if (numbers.length) arrow.appendChild(wordsBlock(take(numbers)));
+        return arrow;
+      }
+      if (kind === 'fit') return squeezed(svg, leaves, numbers);
+      var not = (parts[1] || '').match(/[\d.]+/g);
+      var inside = take(numbers, text.charAt(0) === '=', not && not.map(Number));
+      if (!inside.length) return null;
+      if (kind === 'chart') return phoneChart(svg, leaves, inside, numbers[4], numbers[5]);
+      var frames = inside.filter(function (leaf) { return !leaf.text; });
+      var solid = frames.filter(function (leaf) { return leaf.element.tagName !== 'line'; });
+      if (inside.length > frames.length && (kind === 'box' || !frames.length || (solid.length === 1 && solid[0].element.tagName === 'rect' && inside.every(function (leaf) { return !leaf.text || (leaf.x > solid[0].x - 9 && (leaf.x + leaf.X) / 2 < solid[0].X); })))) return wordsBlock(inside, solid[0] || (kind === 'box' && behind(inside)));
+      return pieceOf(svg, leaves, inside);
+    }
+    function column(text) {
+      var steps = text.split(' + ').map(step);
+      if (steps.indexOf(null) >= 0) return null;
+      var cell = document.createElement('div'), area = (text.match(/[\d.]+/g) || []).map(Number);
+      cell.className = 'dn-cut-cell';
+      cell.style.flexGrow = area.length > 3 ? Math.max(60, area[2] - area[0]) : 100;
+      steps.forEach(function (node) { cell.appendChild(node); });
+      return cell;
+    }
+    var stack = cutStack(svg), complete = true;
+    spec.split(';').forEach(function (line) {
+      var leads = / > /.test(line), cells = line.split(leads ? ' > ' : ' | ');
+      if (cells.length === 1 && line.indexOf(' + ') < 0) {
+        var only = step(line);
+        if (only) stack.appendChild(only); else complete = false;
+        return;
+      }
+      var row = document.createElement('div');
+      row.className = 'dn-cut-row';
+      cells.forEach(function (text, i) {
+        var on = /\{(.*)\}/.exec(text), cell = column(text.replace(/\{.*\}/, ''));
+        if (!cell) { complete = false; return; }
+        if (leads && i) {
+          var arrow = document.createElement('div');
+          arrow.className = 'dn-cut-arrow dn-cut-across';
+          if (on) arrow.appendChild(wordsBlock(take(on[1].match(/[\d.]+/g).map(Number))));
+          row.appendChild(arrow);
+        }
+        row.appendChild(cell);
+      });
+      stack.appendChild(row);
+    });
+    if (!complete || leaves.some(function (leaf) { return leaf.text && !leaf.placed; })) return;
+    showCut(svg, stack, true);
+    // A translation can be too long for the narrow layout: then the drawing is shown as it was made.
+    if (!readable(stack)) { stack.remove(); svg.classList.remove('dn-cut-whole'); }
+  }
+
+  function readable(stack) {
+    return Array.prototype.every.call(stack.querySelectorAll('svg text'), function (node) {
+      var own = node.closest('svg'), b = own.getBoundingClientRect(), a = node.getBoundingClientRect();
+      if (!b.width || !a.width) return true;
+      return a.left > b.left - 1.5 && a.right < b.right + 1.5 && parseFloat(getComputedStyle(node).fontSize) * b.width / own.viewBox.baseVal.width >= 7.9;
+    });
+  }
+
+  // Where words stand is where they are tied to: a translation is longer, the place is the same.
+  function placeOf(leaf) {
+    var anchor = leaf.text && leaf.offX !== null ? getComputedStyle(leaf.element).textAnchor : 'middle';
+    return anchor === 'start' ? leaf.x + 4 : anchor === 'end' ? leaf.X - 4 : (leaf.x + leaf.X) / 2;
+  }
+  function attr(node, name) { return parseFloat(node.getAttribute(name)); }
+  // Moves one shape or line of words of a copy: across() for x, down for y. Shapes keep their form
+  // unless they are measured by the scale (bars, ranges, curves).
+  function shift(leaf, node, across, down, gap) {
+    var tag = node.tagName, wide = leaf.X - leaf.x, off = leaf.offX;
+    if (off === null || tag === 'path' || tag === 'polygon' || tag === 'polyline' || tag === 'ellipse') {
+      // Turned words and free forms: moved as a whole; free forms are as wide as the scale makes them.
+      var from = across(leaf.x), k = leaf.text || wide < 14 ? 1 : (across(leaf.X) - from) / (wide || 1);
+      if (k === 1) from = across((leaf.x + leaf.X) / 2) - wide / 2;
+      var matrix = leaf.matrix;
+      // In the element's own system: root = matrix * own; wanted = move * root.
+      var own = matrix.inverse().multiply(new DOMMatrix([k, 0, 0, 1, from - leaf.x * k, down])).multiply(matrix);
+      var before = node.getAttribute('transform');
+      node.setAttribute('transform', 'matrix(' + [own.a, own.b, own.c, own.d, own.e, own.f].map(function (n) { return Math.round(n * 1000) / 1000; }).join(' ') + ')' );
+      if (before) node.setAttribute('transform', before + ' ' + node.getAttribute('transform'));
+      if (k !== 1) node.setAttribute('vector-effect', 'non-scaling-stroke');
+      return;
+    }
+    ['y', 'y1', 'y2', 'cy'].forEach(function (name) { if (node.hasAttribute(name)) node.setAttribute(name, attr(node, name) + down); });
+    if (tag === 'rect') {
+      if (!node.hasAttribute('x')) node.setAttribute('x', 0);
+      if (wide < 14 && !leaf.bar) node.setAttribute('x', across((leaf.x + leaf.X) / 2) - wide / 2 - off);
+      else { node.setAttribute('x', across(leaf.x) - off); node.setAttribute('width', Math.max(1, across(leaf.X) - across(leaf.x))); }
+      if (!node.hasAttribute('y') && down) node.setAttribute('y', down);
+      return;
+    }
+    ['x', 'x1', 'x2', 'cx'].forEach(function (name) {
+      if (!node.hasAttribute(name)) return;
+      var x = across(attr(node, name) + off);
+      if (leaf.text) {
+        var anchor = getComputedStyle(leaf.element).textAnchor, left = anchor === 'middle' ? wide / 2 : anchor === 'end' ? wide : 0;
+        if (!left && gap) x += gap;
+        x = Math.max(left + 1, Math.min(PHONE - 1 - (wide - left), x));
+      }
+      node.setAttribute(name, x - off);
+    });
+  }
+  // The widest scale at which every word still ends inside the drawing.
+  function widest(words, from, left, limit, gap) {
+    return words.reduce(function (scale, leaf) {
+      var anchor = getComputedStyle(leaf.element).textAnchor, wide = leaf.X - leaf.x;
+      var at = anchor === 'middle' ? (leaf.x + leaf.X) / 2 : anchor === 'end' ? leaf.X : leaf.x;
+      var after = anchor === 'middle' ? wide / 2 : anchor === 'end' ? 0 : wide + (gap || 0);
+      return at - from > 20 ? Math.min(scale, (PHONE - 2 - after - left) / (at - from)) : scale;
+    }, limit);
+  }
+
+  function squeezed(svg, leaves, area) {
+    var from = area[0], to = area[2], top = area[1], bottom = area[3], scaleLeft = area[4], beside = scaleLeft === undefined ? 0 : area[5] - scaleLeft;
+    var kept = [], words = [];
+    leaves.forEach(function (leaf) {
+      if (leaf.back || (leaf.shown && !leaf.text)) return;
+      var x = placeOf(leaf), y = (leaf.y + leaf.Y) / 2, line = leaf.element.tagName === 'line', straight = line && (leaf.X - leaf.x < 2 || leaf.Y - leaf.y < 2);
+      var side = beside && x >= scaleLeft && x <= area[5];
+      if (leaf.text) {
+        if (y < top || y > bottom || (!side && (leaf.placed || x < from || x > to))) return;
+        leaf.placed = true;
+        if (!side) words.push(leaf);
+      } else if (straight || leaf.element.tagName === 'rect') {
+        // Grid lines and layers go on beyond the part shown here: cut at its edge.
+        if (!side && (leaf.X < from - 1 || leaf.x > to + 1)) return;
+        if (leaf.Y < top - 1 || leaf.y > bottom + 1) return;
+        if (!line && !side && (leaf.y < top - 3 || leaf.Y > bottom + 3)) return;
+      } else if (y < top || y > bottom || (!side && (leaf.x < from - 3 || leaf.X > to + 3))) return;
+      kept.push({ leaf: leaf, side: side });
+    });
+    if (!words.length && kept.length < 2) return null;
+    var left = beside ? beside + 2 : 2, scale = widest(words, from, left, Math.min(1, (PHONE - left - 2) / (to - from)), 8);
+    var copy = cloneDiagram(svg), nodes = Array.prototype.slice.call(copy.querySelectorAll('*'));
+    var across = function (x) { return left + (Math.max(from, Math.min(to, x)) - from) * scale; };
+    kept.forEach(function (item) {
+      var leaf = item.leaf, node = nodes[leaf.index];
+      if (item.side) shift(leaf, node, function (x) { return x > area[5] ? across(x) : x - scaleLeft + 1; }, 0);
+      else shift(leaf, node, leaf.x < from && beside && !leaf.text ? function (x) { return x < from ? Math.max(1, Math.min(left, x - scaleLeft + 1)) : across(x); } : across, 0, 8 * (1 - scale));
+      if (leaf.element.tagName === 'line' && leaf.X - leaf.x < 2) {
+        // An upright line that goes on above or below.
+        var y1 = attr(node, 'y1'), y2 = attr(node, 'y2'), offY = leaf.offY || 0;
+        node.setAttribute('y1', Math.max(top, Math.min(bottom, y1 + offY)) - offY);
+        node.setAttribute('y2', Math.max(top, Math.min(bottom, y2 + offY)) - offY);
+      }
+    });
+    keepOnly(nodes, leaves, kept.map(function (item) { return item.leaf; }));
+    var high = Math.max(top, Math.min.apply(null, kept.map(function (item) { return item.leaf.y; }))) - 5;
+    var low = Math.min(bottom, Math.max.apply(null, kept.map(function (item) { return item.leaf.Y; }))) + 6;
+    var right = words.reduce(function (most, leaf) {
+      var anchor = getComputedStyle(leaf.element).textAnchor, wide = leaf.X - leaf.x;
+      return Math.max(most, anchor === 'middle' ? across((leaf.x + leaf.X) / 2) + wide / 2 : anchor === 'end' ? across(leaf.X) : across(leaf.x) + wide + 8 * (1 - scale));
+    }, across(to));
+    return cleanCopy(copy, [0, high, Math.min(PHONE, right + 3), low - high]);
+  }
+
+  function phoneChart(svg, leaves, inside, from, to) {
+    var given = from !== undefined;
+    var mid = function (leaf) { return (leaf.y + leaf.Y) / 2; }, at = function (leaf) { return (leaf.x + leaf.X) / 2; }, wide = function (leaf) { return leaf.X - leaf.x; };
+    var upright = inside.filter(function (leaf) { return leaf.element.tagName === 'line' && wide(leaf) < 2 && leaf.Y - leaf.y > 30; });
+    if (!upright.length) return null;
+    if (!given) { from = Math.min.apply(null, upright.map(at)); to = Math.max.apply(null, upright.map(at)); }
+    var top = Math.min.apply(null, upright.map(function (leaf) { return leaf.y; })), bottom = Math.max.apply(null, upright.map(function (leaf) { return leaf.Y; }));
+    var rest = inside.filter(function (leaf) { return upright.indexOf(leaf) < 0; });
+    var key = rest.filter(function (leaf) { return mid(leaf) < top; }), below = rest.filter(function (leaf) { return mid(leaf) > bottom - (given ? 8 : 0); });
+    var body = rest.filter(function (leaf) { return key.indexOf(leaf) < 0 && below.indexOf(leaf) < 0; });
+    var middle = function (leaf) { return getComputedStyle(leaf.element).textAnchor === 'middle'; };
+    var notes = below.filter(function (leaf) { return leaf.text && !middle(leaf); });
+    var names = body.filter(function (leaf) { return leaf.text && (given ? leaf.x < from - 20 && leaf.X < from + 40 : leaf.X <= from + 2); }).sort(function (a, b) { return a.y - b.y; });
+    if (!names.length) return null;
+    // A name and the smaller line under it belong together.
+    var blocks = [];
+    names.forEach(function (name) {
+      var last = blocks[blocks.length - 1];
+      if (last && name.y - last[last.length - 1].y < 24) last.push(name); else blocks.push([name]);
+    });
+    var marks = body.filter(function (leaf) { return names.indexOf(leaf) < 0; });
+    var bars = marks.some(function (leaf) { return leaf.element.tagName === 'rect' && Math.abs(leaf.x - from) < 3 && (leaf.bar = true); });
+    var ends = bars ? [] : marks.filter(function (leaf) { return leaf.text && leaf.x > to - 2 && (!given || leaf.x > to); });
+    var first = below.filter(function (leaf) { return leaf.text && Math.abs(at(leaf) - from) < 5; })[0];
+    var left = Math.max(5, first ? wide(first) / 2 + 1 : 0);
+    var spread = marks.concat(below).filter(function (leaf) { return leaf.text && ends.indexOf(leaf) < 0 && notes.indexOf(leaf) < 0 && !(middle(leaf) && wide(leaf) > 60); });
+    var scale = widest(spread, from, left, (PHONE - 4 - left) / (Math.max.apply(null, [to].concat(marks.filter(function (leaf) { return !leaf.text; }).map(function (leaf) { return leaf.X; }))) - from));
+    var across = function (x) { return left + (x - from) * scale; };
+    var copy = cloneDiagram(svg), nodes = Array.prototype.slice.call(copy.querySelectorAll('*'));
+    var node = function (leaf) { return nodes[leaf.index]; };
+    var grown = 0, fits = true;
+    if (given) key.forEach(function (leaf) { shift(leaf, node(leaf), across, 0); });
+    else {
+      // The key: one sign and its words after the other, on a new line where the line is full.
+      var x = left;
+      key.filter(function (leaf) { return leaf.text; }).sort(function (a, b) { return a.x - b.x; }).forEach(function (word) {
+        var sign = key.filter(function (leaf) { return !leaf.text && leaf.X <= word.x + 1 && word.x - leaf.X < 14; })[0];
+        var start = sign ? sign.x : word.x;
+        if (x > left && x + word.X - start > PHONE - 2) { x = left; grown += 18; }
+        [word, sign].forEach(function (leaf) { if (leaf) node(leaf).setAttribute('transform', 'translate(' + (x - start) + ' ' + grown + ')'); });
+        x += word.X - start + 16;
+      });
+    }
+    var keyRows = grown, center = function (block) { return (block[0].y + block[block.length - 1].Y) / 2; }, lowest = top;
+    blocks.forEach(function (block, i) {
+      var next = blocks[i + 1];
+      var row = marks.filter(function (leaf) {
+        if (given) return (i === 0 || mid(leaf) >= block[0].y - 5) && (!next || mid(leaf) < next[0].y - 5);
+        return blocks.every(function (other) { return Math.abs(center(other) - mid(leaf)) >= Math.abs(center(block) - mid(leaf)); });
+      });
+      var plain = row.filter(function (leaf) { return ends.indexOf(leaf) < 0; });
+      if (!plain.length) { fits = false; return; }
+      var head = Math.min.apply(null, plain.map(function (leaf) { return leaf.y; }));
+      var line = given ? block[0].y + grown : head + grown + 4, last = 0;
+      block.forEach(function (name) {
+        var y = line + (name.y - block[0].y);
+        node(name).setAttribute('x', 3 - (name.offX || 0));
+        node(name).setAttribute('y', attr(node(name), 'y') + y - name.y);
+        node(name).setAttribute('text-anchor', 'start');
+        node(name).style.cssText += ';paint-order:stroke;stroke:#fff;stroke-width:4px';
+        last = y + name.Y - name.y;
+      });
+      row.filter(function (leaf) { return ends.indexOf(leaf) >= 0; }).forEach(function (leaf) {
+        node(leaf).setAttribute('x', PHONE - 3 - (leaf.offX || 0));
+        node(leaf).setAttribute('y', attr(node(leaf), 'y') + line - leaf.y);
+        node(leaf).setAttribute('text-anchor', 'end');
+        if (wide(leaf) + wide(block[0]) > PHONE - 16) fits = false;
+      });
+      if (block.some(function (name) { return wide(name) > PHONE - 6; })) fits = false;
+      grown = Math.max(grown, last + 5 - head);
+      if (!bars) plain.forEach(function (leaf) { if (leaf.text) node(leaf).style.cssText += ';paint-order:stroke;stroke:#fff;stroke-width:4px'; });
+      plain.forEach(function (leaf) { shift(leaf, node(leaf), across, grown); lowest = Math.max(lowest, leaf.Y); });
+    });
+    if (!fits) return null;
+    // Nothing between the last row and the scale (another box stood there): no empty room.
+    var room = Math.max(0, bottom - lowest - 12), foot = grown - room;
+    upright.forEach(function (leaf) {
+      var line = node(leaf), offY = leaf.offY || 0;
+      ['x1', 'x2'].forEach(function (name) { line.setAttribute(name, across(attr(line, name) + leaf.offX) - leaf.offX); });
+      var up = attr(line, 'y1') < attr(line, 'y2') ? 'y1' : 'y2';
+      line.setAttribute(up, leaf.y - offY + keyRows);
+      line.setAttribute(up === 'y1' ? 'y2' : 'y1', leaf.Y - offY + foot);
+    });
+    below.forEach(function (leaf) { if (notes.indexOf(leaf) < 0) shift(leaf, node(leaf), across, foot); });
+    keepOnly(nodes, leaves, inside.filter(function (leaf) { return notes.indexOf(leaf) < 0; }));
+    var high = Math.min.apply(null, key.concat(upright).map(function (leaf) { return leaf.y; })) - 4;
+    cleanCopy(copy, [0, high, PHONE, Math.max.apply(null, below.filter(function (leaf) { return notes.indexOf(leaf) < 0; }).concat(upright).map(function (leaf) { return leaf.Y; })) + foot + 5 - high]);
+    if (!notes.length) return copy;
+    var both = document.createElement('div');
+    both.appendChild(copy);
+    both.appendChild(wordsBlock(notes));
+    return both;
+  }
+
+  function keepOnly(nodes, leaves, kept) {
+    leaves.forEach(function (leaf) { if (kept.indexOf(leaf) < 0) nodes[leaf.index].remove(); });
+  }
+  function cleanCopy(copy, view, scale) {
+    Array.prototype.forEach.call(copy.querySelectorAll('title,desc'), function (node) { node.remove(); });
+    ['role', 'aria-labelledby', 'aria-label', 'data-cut', 'data-phone', 'data-fitted', 'width', 'height', 'id'].forEach(function (name) { copy.removeAttribute(name); });
+    copy.setAttribute('aria-hidden', 'true');
+    copy.setAttribute('viewBox', view.map(function (n) { return Math.round(n * 10) / 10; }).join(' '));
+    copy.style.maxWidth = Math.round(view[2] * (scale || 1.12)) + 'px';
+    return copy;
+  }
+  function pieceOf(svg, leaves, inside) {
+    var copy = cloneDiagram(svg), sizes = inside.filter(function (leaf) { return leaf.text; }).map(function (leaf) { return leaf.size; }).sort(function (a, b) { return a - b; });
+    keepOnly(Array.prototype.slice.call(copy.querySelectorAll('*')), leaves, inside);
+    var edge = inside.reduce(function (b, leaf) { return [Math.min(b[0], leaf.x), Math.min(b[1], leaf.y), Math.max(b[2], leaf.X), Math.max(b[3], leaf.Y)]; }, [Infinity, Infinity, -Infinity, -Infinity]);
+    var high = edge[3] - edge[1] + 12;
+    return cleanCopy(copy, [edge[0] - 6, edge[1] - 6, edge[2] - edge[0] + 12, high], sizes.length ? CUT_TEXT / sizes[sizes.length >> 1] : Math.min(1.12, 330 / high));
+  }
+  // The colour of a frame; of a shaded one, the shade its words are read on best.
+  function plainColour(svg, paint, words) {
+    var shade = /url\(["']?#([^"')]+)/.exec(paint);
+    if (!shade) return paint;
+    var light = function (colour) { var c = colour.match(/[\d.]+/g) || [0, 0, 0]; return c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11; };
+    return Array.prototype.map.call(svg.querySelectorAll('[id="' + shade[1] + '"] stop'), function (stop) { return getComputedStyle(stop).stopColor; })
+      .sort(function (a, b) { return Math.abs(light(b) - light(words)) - Math.abs(light(a) - light(words)); })[0] || 'transparent';
+  }
+  function wordsBlock(inside, frame) {
+    var note = document.createElement('div'), words = inside.filter(function (leaf) { return leaf.text; });
+    // As drawn, before a long line was set smaller.
+    var drawn = function (leaf) { return attr(leaf.element, 'font-size') || leaf.size; };
+    var usual = words.map(drawn).sort(function (a, b) { return a - b; })[words.length >> 1] || 12;
+    note.className = 'dn-cut-note';
+    words.sort(function (a, b) { return Math.abs(a.y - b.y) > 3 ? a.y - b.y : a.x - b.x; }).forEach(function (leaf) {
+      var line = document.createElement('div'), look = getComputedStyle(leaf.element);
+      line.textContent = leaf.element.textContent;
+      if (!line.textContent.trim()) return;
+      line.style.color = look.fill;
+      line.style.fontWeight = look.fontWeight;
+      if (drawn(leaf) > usual * 1.4) line.style.fontSize = '22px';
+      if (words.length > 1 && look.textAnchor === 'start') line.style.textAlign = 'left';
+      note.appendChild(line);
+    });
+    if (frame) {
+      var skin = getComputedStyle(frame.element), root = frame.element.ownerSVGElement;
+      note.classList.add('dn-cut-box');
+      if (skin.fill !== 'none') note.style.backgroundColor = plainColour(root, skin.fill, getComputedStyle(words[0].element).fill);
+      if (skin.stroke !== 'none') note.style.borderColor = plainColour(root, skin.stroke, 'rgb(255,255,255)');
+      if (skin.strokeDasharray !== 'none') note.style.borderStyle = 'dashed';
+    }
+    return note;
   }
 
   function diagramCss() {
@@ -359,6 +724,17 @@
       '@media screen and (max-width:640px){.dn-cut-whole{display:none!important}.dn-cut{display:block}' +
       '.dn-cut-note{margin:0 0 12px;padding:0 4px;font-size:13px;line-height:1.6;text-align:center}.dn-cut-note>div+div{margin-top:4px}' +
       '.dn-cut-box{padding:10px 12px;border:1.5px solid transparent;border-radius:10px}' +
+      '.dn-cut-row{display:flex;gap:8px;margin:0 0 12px;align-items:stretch}.dn-cut-cell{flex:1 1 0;min-width:0;display:flex;flex-direction:column}' +
+      '.dn-cut-row .dn-cut-note{margin:0;padding:0 2px;font-size:13px}.dn-cut-row .dn-cut-box{padding:9px 5px;flex:0 0 auto}.dn-cut-row .dn-cut-cell>:last-child:not(svg):not(.dn-cut-arrow){flex:1 0 auto}' +
+      '.dn-cut-row svg{margin:0 auto!important}.dn-cut-note{overflow-wrap:anywhere}' +
+      '.dn-cut-box{display:flex;flex-direction:column;justify-content:center}' +
+      '.dn-cut-arrow{position:relative;min-height:30px;margin:-8px 0 4px;display:flex;align-items:center;justify-content:center;flex:1 0 auto;color:#5e574e}' +
+      '.dn-cut-row .dn-cut-arrow{margin:4px 0}' +
+      '.dn-cut-arrow:before{content:"";position:absolute;left:50%;top:2px;bottom:7px;border-left:1.6px solid}' +
+      '.dn-cut-arrow:after{content:"";position:absolute;left:50%;bottom:1px;margin-left:-4.2px;border:5px solid transparent;border-top:8px solid;border-bottom:0}' +
+      '.dn-cut-arrow>.dn-cut-note{margin:0 0 0 50%!important;padding:2px 0 8px 10px!important;text-align:left;font-size:13px;width:50%}' +
+      '.dn-cut-across{flex:0 0 22px;min-height:0;margin:0!important}.dn-cut-across:before{left:0;right:7px;top:50%;bottom:auto;border:0;border-top:1.6px solid}' +
+      '.dn-cut-across:after{left:auto;right:0;top:50%;bottom:auto;margin:-4.2px 0 0;border:5px solid transparent;border-left:8px solid;border-right:0}' +
       '.dn-cut svg{display:block;width:100%!important;min-width:0!important;height:auto;margin:0 auto 14px!important}}' +
       '@media print{.dn-med-enlarge{display:none}}';
     document.head.appendChild(st);
@@ -405,7 +781,7 @@
         if (!window.matchMedia) return;
         // Measured only where it is used: a tablet turned to a narrow window cuts it then.
         var phone = window.matchMedia('(max-width: 640px)');
-        var cut = function () { if (phone.matches) keepPlace(function () { cutDiagram(svg); }); };
+        var cut = function () { if (phone.matches) keepPlace(function () { (svg.hasAttribute('data-phone') ? phoneDiagram : cutDiagram)(svg); }); };
         cut();
         if (phone.addEventListener) phone.addEventListener('change', cut);
       }
@@ -426,7 +802,7 @@
       if (!DN._diagramBundleLoading) {
         DN._diagramBundleLoading = new Promise(function (resolve, reject) {
           var s = document.createElement('script');
-          s.src = '/blog/blog-diagrams.min.js?v=202612280100';
+          s.src = '/blog/blog-diagrams.min.js?v=202612280200';
           s.defer = true;
           s.onload = resolve;
           s.onerror = reject;

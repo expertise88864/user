@@ -31,7 +31,10 @@ module.exports = async function checkArticleDiagrams(browser, { report } = {}) {
       // A Chinese page with an English text of its own keeps that text, and its drawings, hidden at the end.
       const marked = text => (text.split('id="proseEn"')[0].match(/data-cut=/g) || []).length;
       const drawn = marked(read('blog/' + slug + '.html')), own = marked(html) || (html.match(/data-cut=/g) || []).length;
-      assert.equal(own, drawn, file + ': the same drawings are marked');
+      const kept = text => [...(text.split('id="proseEn"')[1] || '').matchAll(/<svg\b(?=[^>]*data-cut=)[^>]*\baria-labelledby="([\w-]+)/g)].map(m => m[1]);
+      // An article with an English text of its own shows the drawings of that text.
+      if (lang === 'en/' && kept(html).length) assert.deepEqual(kept(html), kept(read('blog/' + slug + '.html')), file + ': the drawings of the English text');
+      else assert.equal(own, drawn, file + ': the same drawings are marked');
       // An English page shows both the shared part and its own text: one drawing must not stand in each.
       if (lang === 'en/') {
         const names = [...html.matchAll(/<svg\b[^>]*\baria-labelledby="([\w-]+)/g)].map(m => m[1].replace(/-en$/, ''));
@@ -79,7 +82,7 @@ module.exports = async function checkArticleDiagrams(browser, { report } = {}) {
       }
       if (lang || extra) continue;
       // A tap on the drawing opens it enlarged; a wide window shows the drawing as it was made.
-      const button = page.locator('.dn-med-enlarge').first();
+      const button = page.locator('.dn-med-enlarge:visible').first();
       await button.scrollIntoViewIfNeeded();
       await button.click();
       const big = await page.locator('dialog.dn-med-viewer[open] svg').evaluate(svg => svg.getBoundingClientRect().width / svg.viewBox.baseVal.width);
