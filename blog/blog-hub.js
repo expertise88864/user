@@ -3,15 +3,6 @@
   'use strict';
   var DN = window.DN = window.DN || {};
 
-  function escapeHtml(value) {
-    return String(value || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
   // Keep query preparation and scoring independent of the DOM. All matching
   // uses the catalog plus its generated descriptions, not a second keyword list.
   DN.normalizeSearchText = function (value) {
@@ -229,7 +220,6 @@
     if (!hub) return;
     // Exclude unpublished articles from hub topic filters.
     var articles = (DN.ARTICLES || []).filter(function (a) { return !a.unpublished; });
-    var mode = hub.dataset.hubMode || 'full';
 
       if (!document.getElementById('dn-hub-css')) {
       var st = document.createElement('style');
@@ -257,15 +247,14 @@
         '.dn-tag-more{ margin-top:16px; border-top:1px solid var(--border); }' +
         '.dn-tag-more>summary{ display:none; min-height:44px; align-items:center; border-bottom:1px solid var(--border); font-size:16px; font-weight:600; color:var(--ac); cursor:pointer; }' +
         '@media (max-width:767px){ .dn-tag-more>summary{ display:flex; } }' +
-        '.dn-tag-cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(max(220px,30%),1fr)); gap:0 40px; }' +
+        '.dn-tag-cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,max(220px,30%)),1fr)); gap:0 40px; }' +
         '.dn-tag-card{ border-bottom:1px solid var(--border); padding:16px 0; }' +
         '.dn-tag-card-title{ margin:0 0 6px; font-size:16px; font-weight:700; color:var(--ink); }' +
         '.dn-tag-card .dn-tag-chips-row{ gap:2px 16px; }' +
         '.dn-tag-card .dn-tag-chip{ padding:4px 0; border:0; border-radius:4px; text-align:left; }' +
         '.dn-tag-card .dn-tag-chip:hover,.dn-tag-card .dn-tag-chip.active{ background:none; color:var(--ac); text-decoration:underline; text-underline-offset:4px; }' +
         '.dn-tag-card .dn-tag-chip.active{ font-weight:700; }' +
-        '.dn-show-more{ display:flex; align-items:center; justify-content:center; min-height:44px; margin:16px 0 0; border:1px solid var(--border); border-radius:10px; font-size:14px; font-weight:600; color:var(--ac); }' +
-        '.dn-show-more:hover{ border-color:var(--ac); }';
+        '';
       document.head.appendChild(st);
     }
 
@@ -410,8 +399,7 @@
       });
     }
 
-    var showingAll = (mode === 'full');
-    var showMoreBtn = null;
+    var showingAll = false;
     // A pinned card (data-dn-pinned, e.g. the board-exam entry) sits outside the
     // article list: it is never filtered, searched, ranked or counted.
     var HUB_CARD_SELECTOR = '.article-list-item:not([data-dn-pinned])';
@@ -437,50 +425,39 @@
       link.after(next);
     }
 
-    // The list that filters and searches change. The homepage keeps its latest articles where
-    // they are and gets a second list, made on first use from copies of those cards plus the
-    // remaining authored ones. The article index moves its only list here and back.
+    // The list that filters and searches change. The latest articles of the page stay where they
+    // are; a second list is made on first use from copies of them plus the remaining cards.
     var pageList = document.getElementById('dn-article-list') || document.querySelector('.article-list');
-    var pageSpot = document.createComment('article list');
     var hubList = null;
     function openResults(searching) {
       if (!pageList) return;
       if (!hubList) {
-        hubList = pageList;
-        var rest = mode === 'homepage' && document.getElementById('dn-home-card-rest');
-        if (rest) {
-          hubList = pageList.cloneNode(false);
-          hubList.id = 'dn-hub-list';
-          pageList.querySelectorAll(HUB_CARD_SELECTOR).forEach(function (card) { hubList.appendChild(card.cloneNode(true)); });
-          hubList.appendChild(document.importNode(rest.content, true));
-          results.appendChild(hubList);
-          coverHeadings(hubList);
-          allCards = Array.prototype.slice.call(hubList.querySelectorAll(HUB_CARD_SELECTOR));
-          try { DN.markNewArticles(); } catch (e) { /* ignore */ }
-        }
-      }
-      if (hubList === pageList && !pageSpot.parentNode) {
-        pageList.before(pageSpot);
-        results.appendChild(pageList);
+        var rest = document.getElementById('dn-home-card-rest');
+        hubList = pageList.cloneNode(false);
+        hubList.id = 'dn-hub-list';
+        hubList.classList.remove('dn-latest');
+        pageList.querySelectorAll(HUB_CARD_SELECTOR).forEach(function (card) { hubList.appendChild(card.cloneNode(true)); });
+        if (rest) hubList.appendChild(document.importNode(rest.content, true));
+        results.appendChild(hubList);
+        coverHeadings(hubList);
+        allCards = Array.prototype.slice.call(hubList.querySelectorAll(HUB_CARD_SELECTOR));
+        try { DN.markNewArticles(); } catch (e) { /* ignore */ }
       }
       hubList.hidden = false;
       // Search results follow the search box, a topic's articles follow the topics.
-      var spot = searching ? tagsDiv : (showMoreBtn || null);
+      var spot = searching ? tagsDiv : null;
       if (results.nextSibling !== spot) hub.insertBefore(results, spot);
       hub.classList.add('dn-hub-on');
       clearBtn.hidden = false;
-      if (showMoreBtn) showMoreBtn.style.display = 'none';
     }
     function closeResults() {
-      if (hubList === pageList && pageSpot.parentNode) pageSpot.replaceWith(pageList);
-      else if (hubList) hubList.hidden = true;
-      if (results.nextSibling !== showMoreBtn) hub.insertBefore(results, showMoreBtn);
+      if (hubList) hubList.hidden = true;
+      if (results.nextSibling) hub.appendChild(results);
       hub.classList.remove('dn-hub-on');
       clearBtn.hidden = true;
-      if (showMoreBtn) showMoreBtn.style.display = '';
     }
     function reset() {
-      showingAll = mode === 'full';
+      showingAll = false;
       applyFilter('__all__');
     }
 
@@ -575,12 +552,12 @@
       if (tag !== '__search__') inp.value = '';
 
       if (tag === '__all__') {
-        if (mode === 'homepage' && !showingAll) {
+        if (!showingAll) {
           // Nothing chosen: the page's own latest articles are left as they are.
           closeResults();
           setStatus('', '');
         } else {
-          if (mode === 'homepage') openResults(); else closeResults();
+          openResults();
           showBySlugs(null);
           // Count visible cards (skipping unpublished, which CSS hides)
           var unpubAll = (DN.unpublishedSlugs && DN.unpublishedSlugs()) || [];
@@ -653,136 +630,10 @@
     searchInput.addEventListener('compositionstart', function () { clearTimeout(searchTimer); });
     searchInput.addEventListener('compositionend', function () { search(searchInput.value); });
 
-    if (mode === 'homepage') {
-      showMoreBtn = document.createElement('a');
-      showMoreBtn.href = document.documentElement.lang.startsWith('en') ? '/en/blog' : '/blog';
-      showMoreBtn.className = 'dn-show-more';
-      showMoreBtn.textContent = '瀏覽全部文章 →';
-      hub.appendChild(showMoreMakeAccessibility(showMoreBtn));
-    }
-
-    // 2026-05-17 — On /blog/ (mode='full'), sort existing cards by
-    // DN.ARTICLES date desc AND inject minimal cards for any published
-    // article that isn't in the static HTML yet. Fixes:
-    //   (a) Random order ("文章排序依據要用更新日期")
-    //   (b) /blog/ static HTML missed psoriasis-biologic-monitoring,
-    //       dupilumab-long-term-maintenance, perioral-dermatitis-guide,
-    //       toenail-mechanical-disorders, dermatologic-oral-examination
-    //       (newest 5 were written after this listing was last hand-edited)
-    if (mode === 'full') {
-      try { sortAndCompleteFullList(); } catch (e) { /* ignore */ }
-      allCards = Array.prototype.slice.call(document.querySelectorAll(HUB_CARD_SELECTOR));
-    }
-
     applyFilter('__all__');
     try { DN.markNewArticles(); } catch (e) { /* ignore */ }
   };
 
-  // Accessibility passthrough — kept inline so the click handler binding
-  // above stays a one-liner. Returns the same element.
-  function showMoreMakeAccessibility(btn) {
-    btn.setAttribute('data-zh', '瀏覽全部文章 →');
-    btn.setAttribute('data-en', 'Browse all articles →');
-    btn.setAttribute('data-zh-aria-label', '瀏覽全部文章');
-    btn.setAttribute('data-en-aria-label', 'Browse all articles');
-    btn.setAttribute('aria-label', document.documentElement.lang.startsWith('en') ? 'Browse all articles' : '瀏覽全部文章');
-    return btn;
-  }
-
-  // For /blog/ index: reorder existing .article-list-item cards by date
-  // (newest first) and inject minimal cards for slugs in DN.ARTICLES that
-  // have no static markup yet.
-  function sortAndCompleteFullList() {
-    var listEl = document.getElementById('dn-article-list')
-      || document.querySelector('.article-list');
-    if (!listEl) return;
-    // Trusted SSG already emitted the complete approved order, including cards
-    // in the homepage template. Do not replace it with a runtime date sort.
-    if (listEl.getAttribute('data-dn-settings-order') === 'custom') return;
-    var articles = (DN.ARTICLES || []).slice().filter(function (a) {
-      return !a.unpublished;
-    });
-    if (articles.length === 0) return;
-    var dateBySlug = {};
-    // A rewritten article keeps its first-publication date (feeds, JSON-LD) and lists by its
-    // revision date, so a substantially rewritten overview sorts with new work (author request 2026-11-19).
-    articles.forEach(function (a) { dateBySlug[a.slug] = a.revised || a.date || '1970-01-01'; });
-
-    // Gather existing cards by slug
-    var existing = {};
-    var cards = Array.prototype.slice.call(listEl.querySelectorAll('a.article-list-item'));
-    cards.forEach(function (c) {
-      var m = (c.getAttribute('href') || '').match(/\/blog\/([a-z0-9-]+)/);
-      if (m) existing[m[1]] = c;
-    });
-
-    // Build minimal card for any article missing from DOM
-    var generic_svg = '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none">'
-      + '<rect x="6" y="6" width="28" height="28" rx="6" fill="#f5f2ec" stroke="#46607a" stroke-width="1.4"/>'
-      + '<line x1="11" y1="14" x2="29" y2="14" stroke="#46607a" stroke-width="1.4" stroke-linecap="round"/>'
-      + '<line x1="11" y1="20" x2="29" y2="20" stroke="#46607a" stroke-width="1.4" stroke-linecap="round"/>'
-      + '<line x1="11" y1="26" x2="22" y2="26" stroke="#46607a" stroke-width="1.4" stroke-linecap="round"/>'
-      + '</svg>';
-    // Same names and chip classes as _sync_hub_catalog.py CATEGORY_CHIPS.
-    var catLabelZh = { rx: '處方用藥', myth: '迷思澄清', product: '產品介紹', research: '最新研究', note: '學習筆記' };
-    var catLabelEn = { rx: 'Prescription', myth: 'Myth-busting', product: 'Products', research: 'Latest Research', note: 'Study notes' };
-    var catChipClass = { rx: 'cat-rx', myth: 'cat-myth', product: 'cat-product', research: 'cat-rx', note: 'cat-rx' };
-    articles.forEach(function (a) {
-      if (existing[a.slug]) return;
-      var card = document.createElement('a');
-      card.href = '/blog/' + a.slug;
-      card.className = 'article-list-item';
-      card.dataset.cat = a.cat || 'note';
-      if (a.tag_en) card.dataset.tagEn = a.tag_en;
-      var clz = catLabelZh[a.cat || 'note'] || '文章';
-      var cle = catLabelEn[a.cat || 'note'] || 'Article';
-      // CODE_REVIEW — descriptions live in DN.ARTICLES_DESC (defined at
-      // the bottom of THIS file via build-side _normalize_articles_desc.py)
-      // instead of DN.ARTICLES to avoid bloating the shared runtime.
-      // Cards on /blog/ + homepage need desc; article pages don't.
-      var descRec = (DN.ARTICLES_DESC && DN.ARTICLES_DESC[a.slug]) || {};
-      var descZh = descRec.desc || '';
-      var descEn = descRec.desc_en || descRec.desc || '';
-      var cat = escapeHtml(a.cat || 'note');
-      var tagZh = escapeHtml(a.tag || '');
-      var tagEn = escapeHtml(a.tag_en || a.tag || '');
-      var titleZh = escapeHtml(a.title || '');
-      var titleEn = escapeHtml(a.title_en || a.title || '');
-      var date = escapeHtml(a.revised || a.date || '');
-      var catZh = escapeHtml(clz);
-      var catEn = escapeHtml(cle);
-      descZh = escapeHtml(descZh);
-      descEn = escapeHtml(descEn);
-      card.innerHTML =
-        '<div class="al-icon cat-' + cat + '">' + generic_svg + '</div>' +
-        '<div class="al-body"><div class="al-meta">' +
-          '<span class="chip ' + (catChipClass[a.cat || 'note'] || 'cat-rx') + '" data-dn-text-only data-zh="' + catZh + '" data-en="' + catEn + '">' + catZh + '</span>' +
-          (tagZh ? '<span class="chip tag" data-dn-text-only data-zh="' + tagZh + '" data-en="' + tagEn + '">' + tagZh + '</span>' : '') +
-          '<time>' + date + '</time>' +
-        '</div>' +
-        '<h2 data-dn-text-only data-zh="' + titleZh + '" data-en="' + titleEn + '">' + titleZh + '</h2>' +
-        (descZh ? '<p data-dn-text-only data-zh="' + descZh + '" data-en="' + descEn + '">' + descZh + '</p>' : '') +
-        '</div><div class="al-arrow">→</div>';
-      listEl.appendChild(card);
-      existing[a.slug] = card;
-    });
-
-    // Sort: descending by date (newest first), tie-break by slug for stability
-    var ordered = Array.prototype.slice.call(listEl.querySelectorAll('a.article-list-item'))
-      .sort(function (a, b) {
-        var sa = (a.getAttribute('href') || '').match(/\/blog\/([a-z0-9-]+)/);
-        var sb = (b.getAttribute('href') || '').match(/\/blog\/([a-z0-9-]+)/);
-        var da = sa ? (dateBySlug[sa[1]] || '0000-00-00') : '0000-00-00';
-        var db = sb ? (dateBySlug[sb[1]] || '0000-00-00') : '0000-00-00';
-        if (da !== db) return db < da ? -1 : 1;
-        return (sa ? sa[1] : '') < (sb ? sb[1] : '') ? -1 : 1;
-      });
-    var focused = document.activeElement;
-    var preserveFocus = focused && listEl.contains(focused);
-    ordered.forEach(function (c) { listEl.appendChild(c); }); // re-append = move to end in new order
-    // The bundle may arrive after a keyboard reader has already focused a card.
-    if (preserveFocus && focused.isConnected && document.activeElement === document.body && focused.getClientRects().length) focused.focus({ preventScroll: true });
-  }
 
 // dn-articles-desc:start
   DN.ARTICLES_DESC = {

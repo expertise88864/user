@@ -32,6 +32,27 @@ CATEGORY_CHIPS = {
 CATEGORY_CHIP_RE = re.compile(r'<span\b[^>]*\bclass="chip (cat-[a-z]+)"[^>]*>([\s\S]*?)</span>', re.I)
 TOPIC_CHIP_RE = re.compile(r'<span\b[^>]*class="chip tag"[^>]*>[\s\S]*?</span>', re.I)
 META_OPEN_RE = re.compile(r'<div\b[^>]*\bclass="al-meta"[^>]*>', re.I)
+# The approved drawings (assets/tiles.svg, D-49). An article takes the drawing of the first
+# topic listed here that it belongs to; a topic without a fitting drawing shows plain skin
+# rather than another disease. ARTICLE_PICTURES overrides single articles.
+TOPIC_PICTURES = {
+    "帶狀疱疹 / 皮蛇": "zoster", "病毒疣 / HPV": "wart", "蕁麻疹": "urticaria", "手部濕疹": "hand",
+    "口周皮膚炎": "mouth", "類天疱瘡": "blister", "指甲": "nail", "香港腳 / 灰指甲": "tinea",
+    "落髮 / 圓禿": "hair", "肝斑 / 美白": "pigment", "痘痘 / 痘疤": "acne", "生物製劑": "biologics",
+    "乾癬": "psoriasis", "接觸性皮膚炎": "dermatitis", "異位性皮膚炎 / 濕疹": "dermatitis",
+    "類固醇藥膏": "cream", "酸類 / A 酸": "cream", "防曬": "cream",
+}
+ARTICLE_PICTURES = {
+    "warts-overview": "plantar", "tinea-myths": "tinea", "psoriasis-overview": "psoriasis",
+    "atopic-dermatitis-overview": "dermatitis", "contact-dermatitis": "dermatitis",
+    "topical-steroids-guide": "cream", "psoriasis-biologic-monitoring": "lab",
+    "hidradenitis-suppurativa": "plain",
+}
+CATEGORY_PICTURES = {"皮膚炎與過敏": "dermatitis", "痘痘與毛囊": "acne", "感染": "wart", "頭髮指甲": "hair",
+                     "色素與腫瘤": "pigment", "治療與用藥": "cream"}
+# Listed once in the index of all articles; these belong to treatment, not to a disease they mention first.
+INDEX_CATEGORY = {"biologics-overview": "治療與用藥", "topical-steroids-guide": "治療與用藥"}
+PICTURE_RE = re.compile(r'<div\b[^>]*\bclass="al-(?:icon|pic)\b[^"]*"[^>]*>[\s\S]*?</div>\s*')
 
 
 def attribute(tag: str, name: str) -> str | None:
@@ -63,6 +84,28 @@ def topic_chip(metadata: dict, language: str = "zh") -> str:
     display = tag_en if language == "en" else tag
     return (f'<span class="chip tag" data-zh="{html.escape(tag, quote=True)}" '
             f'data-en="{html.escape(tag_en, quote=True)}" data-dn-text-only="">{html.escape(display)}</span>')
+
+
+def picture(name: str) -> str:
+    from _normalize_css_links import ASSET_VERSION
+    return ('<svg viewBox="0 0 240 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+            f'<use href="/assets/tiles.svg?v={ASSET_VERSION}#{name}"/></svg>')
+
+
+def article_pictures(topics: list[dict]) -> dict[str, str]:
+    groups = {tag: slugs for topic in topics for tag, slugs in topic["tags"].items()}
+    found = dict(ARTICLE_PICTURES)
+    for tag, name in TOPIC_PICTURES.items():
+        for slug in groups[tag]:
+            found.setdefault(slug, name)
+    return found
+
+
+def set_picture(card: str, name: str) -> str:
+    """One drawing at the start of the card, in place of any older inline icon."""
+    card = PICTURE_RE.sub("", card, count=1)
+    opening = re.match(r"<a\b[^>]*>", card, flags=re.I)
+    return f'{opening[0]}<div class="al-pic">{picture(name)}</div>{card[opening.end():].lstrip()}'
 
 
 def ensure_chips(card: str, metadata: dict, language: str = "zh",
@@ -139,14 +182,14 @@ def sync_card(card: str, item: dict, overrides: dict, language: str = "zh",
     return card
 
 
-def load_catalog(root: Path = ROOT) -> list[dict]:
+def read_literal(path: Path, name: str) -> list:
     # Parse the trusted repository's JS literal with JS string semantics, so
     # escaped apostrophes and Unicode are not truncated by a regex field parser.
     script = """
 const fs = require('node:fs'), vm = require('node:vm');
 const source = fs.readFileSync(process.argv[1], 'utf8');
-const match = source.match(/DN\\.ARTICLES\\s*=\\s*(\\[[\\s\\S]*?\\]);/);
-if (!match) throw Error('Missing DN.ARTICLES');
+const match = source.match(new RegExp('DN\\\\.' + process.argv[2] + '\\\\s*=\\\\s*(\\\\[[\\\\s\\\\S]*?\\\\]);'));
+if (!match) throw Error('Missing DN.' + process.argv[2]);
 process.stdout.write(JSON.stringify(vm.runInNewContext('(' + match[1] + ')', {}, {timeout: 1000})));
 """
     # The reader needs only the system toolchain and locale. Inherited Node
@@ -155,10 +198,21 @@ process.stdout.write(JSON.stringify(vm.runInNewContext('(' + match[1] + ')', {},
     allowed = {'PATH', 'PATHEXT', 'SYSTEMROOT', 'WINDIR', 'COMSPEC', 'LANG', 'LC_ALL'}
     env = {key.upper(): value for key, value in os.environ.items() if key.upper() in allowed}
     result = subprocess.run(
-        ["node", "-e", script, str(root / "blog/blog-shared.js")],
+        ["node", "-e", script, str(path), name],
         check=True, capture_output=True, encoding="utf-8", timeout=10, env=env,
     )
-    catalog = json.loads(result.stdout)
+    return json.loads(result.stdout)
+
+
+def load_topics(root: Path = ROOT) -> list[dict]:
+    """The topics of the hub (blog/blog-hub.js) that list their articles by name."""
+    topics = read_literal(root / "blog/blog-hub.js", "TAG_CATEGORIES")
+    return [{**topic, "tags": {tag: slugs for tag, slugs in topic["tags"].items() if isinstance(slugs, list)}}
+            for topic in topics]
+
+
+def load_catalog(root: Path = ROOT) -> list[dict]:
+    catalog = read_literal(root / "blog/blog-shared.js", "ARTICLES")
     if not isinstance(catalog, list) or not catalog:
         raise ValueError("Empty or invalid article catalog")
     seen = set()
@@ -301,7 +355,44 @@ def render_card(item: dict, shared: tuple[str, str, str] | None = None) -> str:
     )
 
 
-def sync_homepage_limit(source: str) -> str:
+def render_topic_index(articles: list[dict], topics: list[dict], overrides: dict) -> str:
+    """Every public article once, under its topic: disease overviews first, then the newest."""
+    by_slug = {item["slug"]: {**item, **overrides.get(item["slug"], {})} for item in articles}
+    overview = {slug for topic in topics for slug in topic["tags"].get("疾病總覽", [])}
+    topics = [topic for topic in topics if topic.get("card")]
+    place = dict(INDEX_CATEGORY)
+    for topic in topics:
+        for slugs in topic["tags"].values():
+            for slug in slugs:
+                place.setdefault(slug, topic["label"])
+    rank = {slug: i for i, slug in enumerate(by_slug)}
+    text = lambda zh, en: (f'data-zh="{html.escape(zh, quote=True)}" data-en="{html.escape(en, quote=True)}" '
+                           f'data-dn-text-only="">{html.escape(zh)}')
+    out = []
+    for topic in [*topics, {"label": "其他", "label_en": "Other"}]:
+        slugs = sorted((slug for slug in by_slug if place.get(slug, "其他") == topic["label"]), reverse=True,
+                       key=lambda s: (s in overview, by_slug[s].get("revised") or by_slug[s].get("date") or "", rank[s]))
+        if not slugs:
+            continue
+        rows = "".join(
+            f'<li><a href="/blog/{slug}">'
+            + (f'<small {text("疾病總覽", "Disease overview")}</small>' if slug in overview else "")
+            + f'<span {text(by_slug[slug]["title"], by_slug[slug]["title_en"])}</span></a></li>' for slug in slugs)
+        out.append(f'<section class="dn-topic"><div class="dn-topic-head"><div class="al-pic">'
+                   f'{picture(CATEGORY_PICTURES.get(topic["label"], "plain"))}</div>'
+                   f'<h3 {text(topic["label"], topic["label_en"])}</h3></div><ul>{rows}</ul></section>')
+    return "".join(out)
+
+
+def sync_topic_index(source: str, markup: str) -> str:
+    updated, count = re.subn(r'(<div id="dn-topic-index">)[\s\S]*?(</div><!-- /dn-topic-index -->)',
+                             lambda m: m[1] + markup + m[2], source)
+    if count != 1:
+        raise ValueError("Missing or duplicate topic index")
+    return updated
+
+
+def sync_list_limit(source: str, element_id: str = 'dn-article-list') -> str:
     """Match the enhanced hub's initial limit before its deferred JS runs.
 
     Keep every card's markup and artwork in the HTML. Only the initial cards
@@ -342,16 +433,16 @@ def sync_homepage_limit(source: str) -> str:
         raise ValueError('Duplicate remaining-home-card template')
     if templates:
         match = templates[0]
-        parsed = CardList(source, 'dn-article-list')
+        parsed = CardList(source, element_id)
         if not parsed.start <= match.start() < match.end() <= parsed.end:
             raise ValueError('Remaining home cards must be inside their list')
         source = source[:match.start()] + match[1] + source[match.end():]
-    if not config.hubs or config.hubs[0].get('data-hub-mode') != 'homepage':
+    if not config.hubs or config.hubs[0].get('data-hub-mode') not in ('homepage', 'index'):
         return re.sub(r'<style data-home-card-limit>[\s\S]*?</style>', '', source)
     count = config.hubs[0].get('data-show-count', '6')
     if not re.fullmatch(r'[1-9][0-9]{0,3}', count) or len(config.head_ends) != 1:
         raise ValueError('Missing head or invalid homepage card limit')
-    parsed = CardList(source, 'dn-article-list')
+    parsed = CardList(source, element_id)
     if len(parsed.cards) > int(count):
         start, end = parsed.cards[int(count)][1], parsed.cards[-1][2]
         source = (source[:start] + '<template id="dn-home-card-rest">' + source[start:end] +
@@ -361,9 +452,10 @@ def sync_homepage_limit(source: str) -> str:
     config = HomeConfig()
     config.feed(source)
     existing = list(re.finditer(r'<style data-home-card-limit>[\s\S]*?</style>', source))
-    rule = (f'<style data-home-card-limit>#dn-article-list>.article-list-item:'
+    rule = (f'<style data-home-card-limit>#{element_id}>.article-list-item:'
             f'nth-of-type(n+{int(count) + 1}){{display:none}}'
-            'main>section:not(.mag-hero){content-visibility:auto;contain-intrinsic-size:auto 1000px}</style>')
+            + ('main>section:not(.mag-hero){content-visibility:auto;contain-intrinsic-size:auto 1000px}'
+               if config.hubs[0].get('data-hub-mode') == 'homepage' else '') + '</style>')
     if existing:
         match = existing[0]
         if match.end() > config.head_ends[0]:
@@ -386,7 +478,8 @@ def category_chips_by_slug(sources: list[tuple[str, str]]) -> dict:
 
 
 def sync_source(source: str, element_id: str, articles: list[dict], overrides: dict | None = None,
-                *, order: list[str] | None = None, shared_chips: dict | None = None) -> str:
+                *, order: list[str] | None = None, shared_chips: dict | None = None,
+                pictures: dict | None = None) -> str:
     shared_chips = shared_chips or {}
     parsed = CardList(source, element_id)
     existing = set()
@@ -411,39 +504,40 @@ def sync_source(source: str, element_id: str, articles: list[dict], overrides: d
         if (start, end) not in removals:
             card = sync_card(source[start:end], catalog[slug], overrides.get(slug, {}),
                              shared=shared_chips.get(slug))
+            if pictures is not None:
+                card = set_picture(card, pictures.get(slug, 'plain'))
             replacements.append((start, end, card))
-    additions = "".join(render_card({**item, **overrides.get(item["slug"], {})}, shared_chips.get(item["slug"]))
-                        for item in articles if item["slug"] not in existing)
+    additions = [render_card({**item, **overrides.get(item["slug"], {})}, shared_chips.get(item["slug"]))
+                 for item in articles if item["slug"] not in existing]
+    if pictures is not None:
+        additions = [set_picture(card, pictures.get(re.search(r'/blog/([a-z0-9-]+)', card)[1], 'plain')) for card in additions]
+    additions = "".join(additions)
     updated = source[:parsed.end] + additions + source[parsed.end:]
     for start, end, card in sorted(replacements, reverse=True):
         updated = updated[:start] + card + updated[end:]
-    if order or element_id == 'dn-article-list':
-        # Homepage previously moved every card at parse time. Emit that order
-        # directly; catalog position breaks date ties without oscillating on
-        # repeated builds or relying on the previously generated DOM order.
-        parsed = CardList(updated, element_id)
-        # Authored cards may display dates different from the catalog. Preserve
-        # their visible date ordering without rewriting published content.
-        rank = {item['slug']: (parsed.dates[item['slug']] or item.get('date') or '', i)
-                for i, item in enumerate(articles)}
-        cards = parsed.cards
-        if order:
-            positions = {slug: index for index, slug in enumerate(order)}
-            ordered = sorted(cards, key=lambda card: positions[card[0]])
-        else:
-            ordered = sorted(cards, key=lambda card: rank[card[0]], reverse=True)
-        markup = [updated[start:end] for _, start, end in ordered]
-        for (_, start, end), card_html in reversed(list(zip(cards, markup))):
-            updated = updated[:start] + card_html + updated[end:]
+    # Emit the visible order directly; catalog position breaks date ties without oscillating on
+    # repeated builds or relying on the previously generated DOM order.
+    parsed = CardList(updated, element_id)
+    # Authored cards may display dates different from the catalog. Preserve
+    # their visible date ordering without rewriting published content.
+    rank = {item['slug']: (parsed.dates[item['slug']] or item.get('date') or '', i)
+            for i, item in enumerate(articles)}
+    cards = parsed.cards
+    if order:
+        positions = {slug: index for index, slug in enumerate(order)}
+        ordered = sorted(cards, key=lambda card: positions[card[0]])
+    else:
+        ordered = sorted(cards, key=lambda card: rank[card[0]], reverse=True) if element_id in HUBS.values() else cards
+    markup = [updated[start:end] for _, start, end in ordered]
+    for (_, start, end), card_html in reversed(list(zip(cards, markup))):
+        updated = updated[:start] + card_html + updated[end:]
     parsed = CardList(updated, element_id)
     opening = updated[parsed.open_start:parsed.start]
     opening = re.sub(r'''\s+data-dn-settings-order\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)''', '', opening, flags=re.I)
     if order:
         opening = set_attribute(opening, 'data-dn-settings-order', 'custom')
     updated = updated[:parsed.open_start] + opening + updated[parsed.start:]
-    if element_id == 'dn-article-list':
-        updated = sync_homepage_limit(updated)
-    return updated
+    return sync_list_limit(updated, element_id)
 
 
 def main() -> int:
@@ -462,19 +556,23 @@ def main() -> int:
         with (ROOT / relative).open(encoding="utf-8", newline="") as stream:
             sources[relative] = stream.read()
     shared_chips = category_chips_by_slug([(sources[relative], element_id) for relative, element_id in HUBS.items()])
+    topics = load_topics()
+    pictures = article_pictures(topics)
     for relative, element_id in HUBS.items():
         path = ROOT / relative
         source = sources[relative]
         updated = sync_source(source, element_id, articles, overrides.get(relative), order=settings['order'],
-                              shared_chips=shared_chips)
+                              shared_chips=shared_chips, pictures=pictures)
+        if relative == 'blog/index.html':
+            updated = sync_topic_index(updated, render_topic_index(articles, topics, overrides.get(relative, {})))
         pending.append((path, updated, source != updated))
         if args.check:
             if source != updated:
                 raise ValueError(f"{relative}: stale public card metadata; regenerate hubs")
             for target in (path, ROOT / "en" / relative):
                 target_source = target.read_text(encoding="utf-8")
-                if element_id == 'dn-article-list' and sync_homepage_limit(target_source) != target_source:
-                    raise ValueError(f"{target.relative_to(ROOT)}: stale homepage card limit")
+                if sync_list_limit(target_source, element_id) != target_source:
+                    raise ValueError(f"{target.relative_to(ROOT)}: stale card limit")
                 parsed = CardList(target_source, element_id)
                 slugs = [slug for slug, _, _ in parsed.cards]
                 if set(slugs) != expected or len(slugs) != len(expected):

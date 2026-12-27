@@ -45,22 +45,24 @@ module.exports = async function checkDesign(browser) {
   const jobs = [
     () => visit('/', 390, 'light', async page => {
       const box = selector => page.locator(selector).first().evaluate(el => { const r = el.getBoundingClientRect(); return { top: r.top + scrollY, width: r.width, height: r.height }; });
-      const cover = await box('.mag-card-cover:visible'), list = await box('#articles .article-list'), hub = await box('#dn-hub');
+      const cover = await box('.mag-card-cover:visible'), list = await box('#articles .article-list'), hub = await box('#dn-hub'), band = await box('.dn-docband');
       assert.ok(cover.width > 330 && cover.height > 220, 'the cover picture fills the phone width');
-      assert.ok(cover.top < list.top && list.top < hub.top, 'cover, then articles, then topics');
-      const pinned = await box('#articles [data-dn-pinned]');
-      assert.ok(cover.top < pinned.top && pinned.top + pinned.height <= list.top, 'the pinned card stands above the article list');
-      const pills = await page.locator('#articles .article-list ~ div a:visible').evaluateAll(links => links.map(link => { const r = link.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom) }; }));
-      assert.ok(pills.length === 5 && pills.every(one => pills.every(two => two.top <= one.top || two.top - one.bottom >= 6)), 'wrapped links keep a gap between rows');
-      assert.equal(await page.locator('#dn-article-list > .article-list-item:visible').count(), 5);
+      assert.ok(cover.top < list.top && list.top < hub.top && hub.top < band.top, 'cover, then articles, topics and the band for physicians');
+      const first = await box('#dn-article-list .al-pic'), rest = await box('#dn-article-list > a:nth-of-type(2) .al-pic');
+      assert.ok(first.width > 330 && rest.width < 120, 'the newest article has the large drawing');
+      assert.equal(await page.locator('.dn-body details').evaluate(el => el.open), false, 'the body map is folded');
+      await page.locator('.dn-body summary').click();
+      assert.equal(await page.locator('.dn-body-map a:visible').count(), 11);
+      assert.equal(await page.locator('.dn-more-links a:visible').count(), 4);
+      assert.equal(await page.locator('#dn-article-list > .article-list-item:visible').count(), 7);
       assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(253, 252, 250)');
     }),
     () => visit('/', 1440, 'light', async page => {
-      const [title, cover, hub] = await page.evaluate(() => ['.mag-title', '.mag-feature', '#dn-hub'].map(q => { const r = document.querySelector(q).getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top }; }));
+      const [title, cover, list, hub, body] = await page.evaluate(() => ['.mag-title', '.mag-feature', '#dn-article-list', '#dn-hub', '.dn-body-map'].map(q => { const r = document.querySelector(q).getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top }; }));
       assert.ok(cover.left >= title.right, 'text left, picture right');
-      assert.ok(Math.abs(title.left - hub.left) <= 1, 'one left edge');
+      assert.ok(Math.abs(title.left - list.left) <= 1 && Math.abs(title.left - body.left) <= 1 && body.right < hub.left, 'one left edge, body map beside the topics');
       const rows = await page.locator('#dn-article-list > .article-list-item:visible').evaluateAll(items => items.map(item => Math.round(item.getBoundingClientRect().left)));
-      assert.ok(rows.length === 5 && new Set(rows).size === 1, 'one article a row');
+      assert.ok(rows.length === 7 && rows[0] === rows[1] && rows[2] > rows[1] && new Set(rows).size === 2, 'the newest article, then two columns');
     }),
     // A topic chip adds the other article titles: the heading font must follow.
     ...['', '/en', '/zh-hans', '/ko', '/ja'].map(prefix => () => visit(prefix + '/', 1280, 'light', async page => {

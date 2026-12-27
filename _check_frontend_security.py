@@ -42,8 +42,8 @@ def main() -> int:
     # renderer must restore equivalent checks, so its entry point is forbidden.
     forbid(errors, "blog/blog-hub.js", "DN.injectSpotlight", "Retired homepage spotlight must not return without its escaping and class-styling checks")
     forbid(errors, "blog/blog-hub.js", "DN.injectReadProgress", "Retired homepage reading-progress widget must not return without review")
-    require(errors, "blog/blog-hub.js", "function escapeHtml(value)", "Hub card text should be escaped before template insertion")
-    require(errors, "blog/blog-hub.js", "var tagEn = escapeHtml(a.tag_en || a.tag || '');", "Hub card tags should be escaped")
+    # Hub cards come ready-made from _sync_hub_catalog.py (2026-12-27); the script only moves them.
+    forbid(errors, "blog/blog-hub.js", "card.innerHTML", "Hub cards must not be built from strings in the browser")
     forbid(errors, "blog/blog-hub.js", "onmouseover=", "Hub cards should not inject inline event attributes")
     forbid(errors, "blog/blog-hub.js", "onmouseout=", "Hub cards should not inject inline event attributes")
     forbid(errors, "blog/blog-hub.js", 'href="/blog/\' + a.slug', "Hub card hrefs should not interpolate raw slugs")

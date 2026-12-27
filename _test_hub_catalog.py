@@ -7,7 +7,8 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from _sync_hub_catalog import (CardList, category_chips_by_slug, load_catalog, load_overrides, public_catalog,
+from _sync_hub_catalog import (ROOT, CardList, article_pictures, category_chips_by_slug, load_catalog, load_overrides,
+                               load_topics, public_catalog, render_topic_index,
                                render_card, sync_card, sync_source)
 
 
@@ -137,6 +138,24 @@ class HubCatalogTests(unittest.TestCase):
         self.assertNotIn('nth-child(n+7)', changed)
         rest = changed.split('<template id="dn-home-card-rest">')[1].split('</template>')[0]
         self.assertEqual(rest.count('class="article-list-item"'), 1)
+
+    def test_article_index_lists_every_article_once_under_a_topic(self):
+        articles = public_catalog(load_catalog(), ROOT)
+        topics = load_topics()
+        markup = render_topic_index(articles, topics, {})
+        self.assertEqual(sorted(re.findall(r'href="/blog/([a-z0-9-]+)"', markup)), sorted(a['slug'] for a in articles))
+        first = re.findall(r'<ul><li><a href="/blog/([a-z0-9-]+)">(<small)?', markup)
+        self.assertTrue(first[0][1], 'overviews come first')
+        drawn = set(re.findall(r'<symbol id="(\w+)"', (ROOT / 'assets/tiles.svg').read_text(encoding='utf-8')))
+        used = set(re.findall(r'#(\w+)"/>', markup)) | set(article_pictures(topics).values())
+        self.assertLessEqual(used, drawn)
+
+    def test_exam_band_states_the_real_counts(self):
+        questions = json.loads((ROOT / 'data/exam/questions.json').read_text(encoding='utf-8'))
+        years, notes = {q['year'] for q in questions}, len(list((ROOT / 'data/exam/notes').glob('*.frag')))
+        text = f'{min(years)}–{max(years)} 年考古題 {len(questions)} 題 · {notes} 章重點整理'
+        for page in ('index.html', 'blog/index.html'):
+            self.assertIn(text, (ROOT / page).read_text(encoding='utf-8'), page)
 
     def test_initial_limit_never_applies_to_full_index_or_invalid_home_config(self):
         card = render_card(self.first)

@@ -33,7 +33,7 @@ module.exports = async function checkTopicResults(browser) {
     return { cards: cards.length, first: cards.length ? box(cards[0]).top : null, status: box(document.getElementById('dn-search-status')).top,
       text: document.getElementById('dn-search-status').textContent, height: innerHeight,
       chips: box(document.getElementById('dn-tag-chips')), input: box(document.getElementById('dn-search-input')).bottom,
-      latest: seen('#dn-article-list:not(#dn-hub-results *) .article-list-item').map(el => el.getAttribute('href')) };
+      latest: seen('.dn-latest .article-list-item').map(el => el.getAttribute('href')) };
   });
   // Scrolling and the phone's folding list settle within a frame or two.
   const settle = page => page.waitForTimeout(250);
@@ -47,7 +47,8 @@ module.exports = async function checkTopicResults(browser) {
       const near = (now, what) => {
         assert.ok(now.cards > 0, `${label}: ${what} lists articles`);
         assert.ok(now.status >= 0 && now.first < now.height * .85, `${label}: ${what} is on screen (${now.first} of ${now.height})`);
-        if (home) assert.deepEqual(now.latest, before.latest, `${label}: the latest articles stay as they are`);
+        assert.equal(now.latest.length, 7);
+        assert.deepEqual(now.latest, before.latest, `${label}: the latest articles stay as they are`);
       };
       await page.locator('.dn-tag-chips-row-primary .dn-tag-chip').nth(1).click();
       await settle(page);
@@ -73,7 +74,7 @@ module.exports = async function checkTopicResults(browser) {
       assert.equal((await state(page)).cards, 0, `${label}: the filter can be closed`);
       assert.equal(await page.locator('#dn-search-input').inputValue(), '');
       assert.equal(await page.locator('.dn-hub-clear').isVisible(), false);
-      if (!home) assert.ok(await page.locator('.article-list .article-list-item:visible').count() > 40, `${label}: the whole index is back in its place`);
+      if (!home) assert.ok(await page.locator('#dn-topic-index li a:visible').count() > 40, `${label}: every article is listed by topic`);
     }));
   }
   // On a short window a topic chosen with the keyboard scrolls out of sight: Tab goes on from the results.
