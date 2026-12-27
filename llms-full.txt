@@ -10,9 +10,9 @@ For citation rules and structural metadata, see https://chendermatologist.com/ll
 ---
 ## 病毒疣完整介紹：類型、傳染、冷凍與水楊酸、足底疣與雞眼、何時看醫師
 URL: https://chendermatologist.com/blog/warts-overview
-Updated: 2026-12-17
+Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT66M
+Reading time: PT67M
 Tags: 病毒疣, Warts
 
 30 秒重點
@@ -217,9 +217,9 @@ RR 1.56（95% 信賴區間 1.20–2.03）[2]
 ---
 ## 帶狀疱疹（皮蛇）完整介紹：症狀、急診警訊、抗病毒藥、神經痛與疫苗
 URL: https://chendermatologist.com/blog/herpes-zoster-overview
-Updated: 2026-11-25
+Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT69M
+Reading time: PT70M
 Tags: 帶狀疱疹, Herpes zoster
 
 30 秒重點
@@ -356,7 +356,7 @@ Tags: 帶狀疱疹, Herpes zoster
 ---
 ## 手部濕疹與汗皰疹完整介紹：成因、類型、貼膚試驗、護手與治療
 URL: https://chendermatologist.com/blog/hand-eczema-overview
-Updated: 2026-11-21
+Updated: 2026-12-27
 Section: Treatment & Therapy
 Reading time: PT62M
 Tags: 手部濕疹, Hand eczema
@@ -416,6 +416,8 @@ Tags: 手部濕疹, Hand eczema
 蛋白質接觸性皮膚炎／接觸性蕁麻疹（protein contact dermatitis / contact urticaria）：較少見，多見於處理生肉、魚、蔬果的餐飲人員或戴乳膠手套的人；接觸後先很快起蕁麻疹，之後變成濕疹樣 [1][3]。
 
 依外觀分
+
+依外觀分的四種樣子，只幫助理解；外觀不能可靠反映原因，診斷仍要由醫師判斷。依本文內容整理；本站自繪示意圖。
 
 角化型（hyperkeratotic）：掌心中央變厚、龜裂，沒有水泡，不太癢但裂口痛；男性較多，與吸菸的關聯比其他類型強，和乾癬（見乾癬完整衛教）不容易分辨 [1][2][4]。
 
@@ -481,19 +483,15 @@ Tags: 手部濕疹, Hand eczema
 
 誰會得：較少見，約占慢性手部濕疹的 5–20%；年輕成人與女性較多；70–80% 只有手 [8]。臺灣 2013 年健保門診 1/500 抽樣中，皮膚科就診有 775 人次（2.5%）的診斷是汗皰疹 [22]；臺灣沒有汗皰疹盛行率的全文研究資料。
 
-相關因素：大多數找不到原因 [8]。文獻列出的相關因素有：異位性皮膚炎、接觸過敏原或刺激物、吃進鎳或鈷、遠處的黴菌感染（例如香港腳引起的「id 反應」）、靜脈或皮下注射免疫球蛋白、乾癬用藥 secukinumab、多汗、吸菸與紫外線 [8]。新發作或惡化在一年中最熱的月份較常見，部分人和情緒或身體壓力有關 [8]；另一篇描述春夏加重、秋冬緩解 [9]。
-
-好消息：發作通常隨年齡變少，大多數人最後會完全緩解 [8]。
-
 
 [... truncated; fetch canonical URL for full text ...]
 
 ---
 ## 蕁麻疹完整介紹：急性與慢性、誘發因素、檢查、抗組織胺與生物製劑、日常照護
 URL: https://chendermatologist.com/blog/urticaria-overview
-Updated: 2026-11-21
+Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT60M
+Reading time: PT61M
 Tags: 蕁麻疹, Urticaria
 
 30 秒重點
@@ -511,6 +509,8 @@ Tags: 蕁麻疹, Urticaria
 蕁麻疹是什麼？有多常見？
 
 蕁麻疹（urticaria，俗稱「起風疹塊」）的定義是出現風疹塊（wheal）、血管性水腫（angioedema），或兩者都有 [1]。主角是皮膚裡的肥大細胞（mast cell）：它被活化後釋放組織胺（histamine）等介質，刺激神經產生癢、讓血管擴張發紅、液體滲出而腫起來 [1][14]。
+
+蕁麻疹會換地方冒，所以要看的是「單顆」疹子多久消失。依本文內容整理；本站自繪示意圖。
 
 風疹塊：表淺、邊界清楚的隆起，周圍常有一圈紅暈，很癢（有時是灼熱感），單顆通常 30 分鐘到 24 小時內消退，皮膚恢復正常；形狀大小不一，會融合成片，按壓會變白 [1][14]。在膚色較深的人，紅色不一定明顯 [4]。
 
@@ -618,9 +618,9 @@ AAS 與 AECT：給有血管性水腫的人記錄腫脹活性與控制；AECT 滿
 ---
 ## 痘痘（痤瘡）完整介紹：成因、分級、擦藥吃藥、A 酸、痘疤與日常照護
 URL: https://chendermatologist.com/blog/acne-overview
-Updated: 2026-11-21
+Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT61M
+Reading time: PT62M
 Tags: 痘痘, Acne
 
 30 秒重點
@@ -747,11 +747,9 @@ Tags: 痘痘, Acne
 
 外用藥通常在 12 週內會看到改善，但不一定完全清光 [4]。在認定「這個藥沒效」之前，文獻建議先確認下面三件事 [4]：
 
+很多痘痘藥要規律擦 8–12 週才能判斷有沒有效；太早停藥是常見的失敗原因。每個人的反應不同，臉上的痘痘數量只是示意。依本文內容整理；本站自繪示意圖。
+
 有沒有規律、用夠久：常見的失敗原因是沒有持續用夠久，或因為刺激而太早停藥；很多痘痘藥要規律用 8–12 週才能判斷 [4][7]。回診時直接描述自己每天實際怎麼用藥，比只回答「有沒有每天擦」更能找出問題 [4]。
-
-診斷對不對：皮屑芽孢菌毛囊炎、毛囊蟲（Demodex）毛囊炎等可能被誤認為痘痘，擦痘痘藥自然效果不好 [4]。
-
-有沒有潛在疾病：例如雄性素過多，可能讓痘痘難以控制 [4]。
 
 
 [... truncated; fetch canonical URL for full text ...]
@@ -759,9 +757,9 @@ Tags: 痘痘, Acne
 ---
 ## 類天疱瘡完整介紹：長輩全身癢、起水泡的原因、診斷、治療與照護
 URL: https://chendermatologist.com/blog/bullous-pemphigoid
-Updated: 2026-11-21
+Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT25M
+Reading time: PT26M
 Tags: 類天疱瘡, Pemphigoid
 
 30 秒重點
@@ -797,6 +795,8 @@ Tags: 類天疱瘡, Pemphigoid
 症狀：先癢，再長紅疹，最後起水泡
 
 很多人在起水泡之前，會有幾週到幾個月的「前驅期」：全身很癢、抓痕，或長出像濕疹、像蕁麻疹的紅色斑塊。和真正的蕁麻疹不同，這些斑塊不是短暫出現、很快就消的 [3]。
+
+水泡可以長在紅腫的皮膚上，也可以長在看起來正常的皮膚上。依本文內容整理；本站自繪示意圖。
 
 典型水泡：約 1–3 公分、緊繃，可以長在紅腫的皮膚上，也可以長在看起來正常的皮膚上；常見於軀幹、手腳彎曲處、腋下和鼠蹊 [3]。
 
@@ -839,6 +839,8 @@ Tags: 類天疱瘡, Pemphigoid
 台灣健保資料庫研究（2000–2015 年；研究對象平均 58.4 歲，並排除了有癌症或神經、精神疾病的糖尿病人）中，使用 DPP-4 抑制劑的人 6 年內每 1,000 人有 0.74 人發生類天疱瘡，沒有使用的人是 0.38 人：風險較高，但仍然少見；而且這是觀察到的「關聯」，不代表一定是藥物引起 [15]。如果懷疑是藥物誘發（例如正在吃 DPP-4 抑制劑），皮膚科醫師會和開藥的醫師討論能否換藥；糖尿病藥、利尿劑或癌症治療都不要自行停用 [1][4][5]。
 
 居家照顧：水泡、傷口與藥物副作用
+
+皮膚的側面圖，淡黃色是水泡裡的水。大水泡請交給醫護人員或學過的照護者處理。依本文內容整理；本站自繪示意圖。
 
 小水泡不要弄破；大水泡可由醫護人員或學過的照護者用消毒過的針，在水泡最低的地方刺破引流，保留上面的皮當天然敷料 [1][5]。
 
@@ -892,8 +894,6 @@ Tags: 類天疱瘡, Pemphigoid
 
 台灣死亡率資料：中國醫藥大學附設醫院單一醫學中心配對世代研究（2007–2017；252 位經病理加 DIF，或臨床表現加抗基底膜抗體加類固醇 ≥28 天確認的病人，vs 1,008 位年齡、性別、就診日配對的同院皮膚科病人；死因取自全國死因登記）：1、3、5 年全死因死亡率 29.0%、46.0%、52.4%（對照 6.2%、12.3%、16.9%），完整校正後 HR 4.59、4.56、4.33；心血管死亡 1 年 HR 5.29（95% CI 2.40–11.68）、3 年 5.79、5 年 4.95；完整校正後未見癌症死亡增加 [22]。作者指出單一醫學中心可能有選樣偏差、死因登記可能誤碼，且心血管死亡的 CI 很寬、效應大小仍不確定 [22]。此研究的對照是同院皮膚科病人，不是一般人口，不能直接和上面「同年齡一般人口的 2–3 倍」相比。
 
-DPP-4 抑制劑：以色列一項病例對照研究（82 位類天疱瘡糖尿病人 vs 328 位配對糖尿病對照）發現使用 DPP-4 抑制劑的校正後 OR 3.2（95% CI 1.9–5.4），以 vildagliptin（OR 10.7）與 linagliptin（OR 6.7）最高，sitagliptin 未達顯著；70 歲以下與男性關聯最強，黏膜侵犯較常見，停用者對標準治療反應似乎較好 [2][12]。gliptin 與免疫檢查點抑制劑從開始用藥到發病可能超過 1 年 [1]。統合分析（病例對照）合併 OR 1.92（95% CI 1.55–2.38）[13]。台灣健保資料庫世代研究（LHID，2009–2015；6,340 位使用者 vs 25,360 位未使用者，BP 12 vs 20 例）：DPP-4 抑制劑使用者 aHR 2.382（95% CI 1.163–4.883）；各藥中 vildagliptin 的點估計最高（aHR 2.849），但每種藥只有 1–4 例，alogliptin 未達顯著 [14]。另一項 NHIRD 世代研究（2000–2015；124,619 位使用者與未使用者依年齡、性別、糖尿病病程、胰島素使用與共病傾向分數 1:1 配對；排除癌症與神經、精神疾病者；BP 44 vs 47 例）：HR 2.15（95% CI 1.18–3.91，模型含 DPP-4 抑制劑×胰島素交互作用項；不含時為 1.75，95% CI 1.14–2.67），6 年累積發生率每千人 0.74 vs 0.38；從開始用藥到 BP 的中位潛伏期 2.5 年（73 天至 6.2 年）；依性別分層時，男性達顯著、女性未達顯著；作者認為已發生 BP 的病人可考慮改用其他降血糖藥 [15]。兩者皆為觀察性研究，作者提到編碼誤差與殘餘干擾的可能 [14][15]。以色列 1,458 位病人的研究顯示開始用藥後 1–2 年風險最高（OR 2.66），6 年以上仍偏高 [16]。日本全國回溯性研究中，DPP-4 抑制劑相關病例較常為「非發炎型」（33.3% vs 14.6%），17.6% 停藥後未用全身性治療即自行緩解 [17]。
-
 
 [... truncated; fetch canonical URL for full text ...]
 
@@ -902,7 +902,7 @@ DPP-4 抑制劑：以色列一項病例對照研究（82 位類天疱瘡糖尿�
 URL: https://chendermatologist.com/blog/filler-vascular-occlusion
 Updated: 2026-12-27
 Section: Research Summary
-Reading time: PT16M
+Reading time: PT17M
 Tags: 填充物併發症, Filler complications
 
 30 秒重點
@@ -930,6 +930,8 @@ Tags: 填充物併發症, Filler complications
 警訊時間表：從注射當下到幾天後
 
 CMAC 指引指出，缺血變化通常在注射當下或幾小時內出現，少數會延遲到幾天後才出現[2]。下表依時間整理文獻描述的表現：
+
+示意圖，畫的是鼻唇溝旁的皮膚；實際的位置、順序和快慢每個人不同，也很難自己分辨是不是瘀青，不確定就提早給醫師看。依本文內容整理；本站自繪示意圖。
 
 填充物血管栓塞的警訊時間表
 時間
@@ -985,6 +987,8 @@ CMAC 指引指出，缺血變化通常在注射當下或幾小時內出現，少
 注射前，可以先問的 5 個問題
 
 本文不是在建議或推廣任何醫美療程。如果你已經決定接受填充物注射，下面這些問題有助於在萬一發生狀況時爭取時間：
+
+圖中標出文獻回顧裡，發生視力併發症最多的四個注射部位；其他部位也不是沒有風險。依本文內容整理；本站自繪示意圖。
 
 我打的是什麼產品？是玻尿酸嗎？只有玻尿酸類填充物可以用玻尿酸酶分解[3]。
 
@@ -1072,7 +1076,7 @@ CMAC 指引的分期：發白（blanching）→ 網狀青斑 → 約第 3 天出
 URL: https://chendermatologist.com/blog/iud-hair-loss
 Updated: 2026-12-27
 Section: Research Summary
-Reading time: PT14M
+Reading time: PT15M
 Tags: 避孕器與落髮, IUD and hair loss
 
 30 秒重點
@@ -1110,6 +1114,8 @@ Tags: 避孕器與落髮, IUD and hair loss
 2026 年新研究發現了什麼？
 
 美國紐約大學皮膚科團隊在 2026 年 11 月號《美國皮膚科醫學會期刊》（JAAD）發表了一篇短篇研究 [1]。他們使用 TriNetX——一個彙整多家醫療院所電子病歷的研究資料庫——找出放置荷爾蒙環或銅環的病人，先排除有癌症或曾接受化學治療的人，再用「傾向分數配對（propensity score matching）」讓兩組的背景條件盡量相近，最後兩組各 28,837 人。
+
+每一格畫 1,000 個點，紅色大點是照研究比例畫的落髮人數。研究每組 28,837 人，只算病歷上有落髮診斷的人。資料：Maas 等，JAAD 2026；本站自繪示意圖。
 
 研究看的是置放後約 30 天至 24 個月的追蹤期間（原文用語不夠明確），病歷上是否出現落髮診斷，包括「非疤痕性落髮」（毛囊仍在、有機會長回來）和「疤痕性禿髮」（毛囊被破壞）。
 
@@ -1163,6 +1169,8 @@ Tags: 避孕器與落髮, IUD and hair loss
 掉頭髮還有哪些常見原因？
 
 放避孕器後發現掉髮變多，避孕器不一定是原因。以下情況常需要一起考慮：
+
+時間是日本一項產後問卷（331 份有效問卷，回收率約 21%）的平均值；曲線高低與放避孕器的位置只是示意。依本文內容整理；本站自繪示意圖。
 
 產後落髮：日本一項問卷研究（回收 331 份有效問卷，回收率約 21%，受訪者可能偏向有掉髮的人）中，約 92% 的受訪者曾有產後掉髮，平均約在產後 2.9 個月開始、5.1 個月最明顯、8.1 個月結束 [6]。如果避孕器是在產後不久放的，時間點可能剛好重疊。
 
@@ -1253,14 +1261,6 @@ IUD 置放後落髮的評估
 處置：休止期落髮多數會緩解 [4]，矯正誘因並追蹤；女性型落髮治療以外用 minoxidil 為起點，嚴重或合併雄性素過多者再考慮其他藥物 [8]，請依個別適應症與仿單判斷。延伸閱讀：雄性禿考點、休止期落髮考點、落髮迷思。
 
 何時轉介皮膚科
-
-疑似疤痕性禿髮（紅斑、鱗屑、疼痛、灼熱感或毛囊開口消失），需及早評估以減少永久性脫髮；詳見疤痕性禿髮考點。
-
-斑塊性脫髮、診斷不明（可能需頭皮切片 [9]）、快速進展，或矯正誘因後落髮仍持續。
-
-合併雄性素過多表現時，視情況會同婦產科或內分泌科評估。
-
-參考資料
 
 
 [... truncated; fetch canonical URL for full text ...]
@@ -2001,9 +2001,9 @@ DLQI 生活品質（自基準變化）
 ---
 ## 指甲乾癬怎麼治？擦藥、病灶內注射到雷射輔助穿透：2026 JAAD 評論的局部治療整理
 URL: https://chendermatologist.com/blog/nail-psoriasis-topical-intralesional
-Updated: 2026-10-16
+Updated: 2026-12-27
 Section: Research Summary
-Reading time: PT19M
+Reading time: PT20M
 Tags: 指甲乾癬治療, Nail psoriasis therapy
 
 30 秒重點
@@ -2027,6 +2027,8 @@ Key Points
 指甲乾癬是什麼？跟灰指甲怎麼分？
 
 指甲乾癬是乾癬（psoriasis）侵犯到指甲的表現。乾癬患者中約有一半在病程中會出現指甲變化；若有乾癬性關節炎，比例更高。指甲乾癬可以單獨出現，也可能在皮膚還沒明顯病灶時就先表現在指甲上，所以常被誤認成灰指甲（甲癬）。
+
+外觀只是線索；懷疑時醫師會做黴菌鏡檢或培養，必要時切片。別自己長期擦抗黴菌藥卻一直沒效。依本文內容整理；本站自繪示意圖。
 
 指甲乾癬的表現依「侵犯甲基質還是甲床」而不同。常見的幾種徵象：
 
@@ -2053,6 +2055,8 @@ Key Points
 第一線：局部治療（擦的、貼的、雷射輔助）
 
 對輕度、或不想接受注射的人，局部治療是合理的起點。重點是「怎麼讓藥滲進去」，因為前面提過——甲板是藥物最大的障礙。Elston 的評論整理了幾種局部策略：
+
+手指側面剖面圖，右邊是指尖。藥膏塗在近端甲褶（指甲根部的皮膚）與甲下緣，不是只塗在指甲表面。依本文內容整理；本站自繪示意圖。
 
 維生素 D 衍生物藥膏（calcipotriol，可加類固醇）
 
@@ -2156,10 +2160,6 @@ Tazarotene 外用、Calcitriol（如 Silkis，限 < 35% 體表面積）：同屬
 但本文討論的進階選項，在健保藥品給付規定中都沒有「指甲乾癬」的專屬條文，多屬 off-label 使用，是否給付需個別確認：
 
 病灶內注射（intralesional MTX / triamcinolone / 5-FU）治療指甲乾癬：藥品給付規定沒有指甲乾癬的專屬條文；醫療服務給付項目的「皮膚病灶內部注射」（51009C–51011C）限用於蟹足腫、囊腫、圓禿、結節性癢疹及其他經公認病灶內注射治療有效之皮症，用於指甲乾癬是否給付，請依醫療院所當下說明。
-
-分次 CO2 雷射輔助給藥：屬醫療處置，醫療服務給付項目中沒有針對指甲乾癬雷射輔助給藥的項目，健保給付與否請依醫療院所當下說明。
-
-局部 MTX 1% 凝膠：屬 off-label 使用，健保藥品給付規定沒有相關條文；是否有健保品項或需自費，請依醫療院所當下說明。
 
 
 [... truncated; fetch canonical URL for full text ...]
@@ -2781,7 +2781,7 @@ BSA < 5% / 5–10% / > 10%
 ---
 ## 打瘦瘦針會掉頭髮嗎？2026 兩篇 TriNetX 大型研究的雙向解答
 URL: https://chendermatologist.com/blog/semaglutide-hair-loss
-Updated: 2026-11-18
+Updated: 2026-12-27
 Section: Research Summary
 Reading time: PT24M
 Tags: GLP-1 與落髮, GLP-1 & hair loss
@@ -2796,6 +2796,8 @@ Q1. 我打瘦瘦針（胰妥讚 Ozempic / 猛健樂 Mounjaro）真的會掉頭�
 會有較高機率、但不是每個人都會。Herrera 2026 JAAD 在 100 萬人規模的 PSM 配對下、發現使用 semaglutide / tirzepatide 1 年後、新發休止期掉髮 + 生長期掉髮(TE + AE)風險為對照組的 1.77 倍(95% CI 1.45-2.16)、其他非疤痕性掉髮 1.98 倍、雄性禿(AGA)1.96 倍、圓禿(AA)1.53 倍。把時間軸拉長到整個追蹤期間、雄性禿風險甚至到 2.41 倍。也就是說「有可能掉、且風險逐步累積」、但絕對數字仍是少數 — 例如雄性禿在對照組中本來就是常見、絕對風險上升 ~1.5-2 倍代表多數人不會、但有家族史 / 雄性禿體質的人風險明顯放大。
 Q2. 掉了會長回來嗎？是休止期掉髮（telogen effluvium）還是雄性禿（AGA）？
 分兩種：(a) 休止期掉髮 (telogen effluvium, TE) 佔大部分、是毛囊集體進入休止期、3-6 個月後通常會自行回復、新長的頭髮跟原本一樣濃密；(b) 雄性禿 (AGA) 的加速顯化則比較棘手 — GLP-1RA 可能不是「直接造成 AGA」、而是讓本來基因有的雄性禿提早 / 加重表現、這部分不會自己長回來、可能需要 Minoxidil / Finasteride / Dutasteride / PRP 等正規 AGA 治療。所以掉髮如果停藥幾個月內回復大多是 TE；若停藥仍漸進性稀疏、家族有禿髮史、可能是 AGA 顯化、要找皮膚科評估。
+
+掉髮的機率會提高，但不是每個人都會掉。依本文內容整理；本站自繪示意圖。
 Q3. 多久會掉、多久會穩定？
 Herrera 的時間軸資料很重要：6 個月時 TE+AE 風險還未到顯著(RR 1.30、CI 跨 1)、但1 年時 RR 1.77 已顯著、整個追蹤期間可達 2.42。雄性禿則 6 個月就顯著(RR 1.79)、1 年 1.96、整個追蹤期間 2.41。掉髮通常開始於用藥後 3-6 個月、1 年累積到高峰、之後若繼續用藥仍會持續累積。建議用藥前 3 個月內若有明顯掉髮、紀錄頭頂照片或回診評估、不要拖到「整片變稀」才求助。
 Q4. 是因為瘦太快嗎？
@@ -2856,7 +2858,6 @@ Hill MA 等人(Case Western Reserve + Cleveland Clinic)2026 年 6 月發表於�
 研究結果指標：5 年內使用各種疤痕性禿髮治療藥物的相對風險(RR)。
 主要結果 — 各種治療使用率顯著下降
 圖 2 — Hill 2026 JAAD：GLP-1 / GIP agonist 使用者 vs 對照（皆已罹患疤痕性禿髮）之 5 年治療使用率 RR。前 6 項(calcineurin inhibitor、HCQ、抗生素、外用類固醇、病灶內 triamcinolone、抗組織胺)均顯著下降(綠色)；methotrexate 與 TNF-α 抑制劑因高難治病例族群太小 CI 過寬未達顯著(灰色)、不代表無效。資料來自 PSM 1,171 對。族群特徵與 PSM 平衡性
-Hill 配對族群 1,171 對的特徵：
 
 [... truncated; fetch canonical URL for full text ...]
 
@@ -2865,7 +2866,7 @@ Hill 配對族群 1,171 對的特徵：
 URL: https://chendermatologist.com/blog/photodynamic-therapy-overview
 Updated: 2026-12-27
 Section: Research Summary
-Reading time: PT24M
+Reading time: PT25M
 Tags: 光動力治療, Photodynamic therapy
 
 最新研究 · 光動力治療 內容更新 2026-12-27 · 醫師審閱 2026-05-23
@@ -2891,6 +2892,8 @@ Tags: 光動力治療, Photodynamic therapy
 Q1. 光動力治療（PDT）是什麼？跟雷射有什麼不同？
 
 PDT 是「光敏劑 + 光 + 氧氣」三者組合的治療方式。流程是：醫師先在病灶塗一種叫做「光敏劑」的藥膏（最常用的是 5-ALA 或 MAL）、等待 1-3 小時讓藥膏被異常細胞吸收、然後用特定波長的光（紅光或藍光）照射病灶、藥膏在光的觸發下產生「活性氧（reactive oxygen species、ROS）」、把異常細胞破壞掉。
+
+光動力治療要「藥膏加上光」才會作用，所以塗完藥要等一段時間才照光。日光光動力等其他方案的流程不同。依本文內容整理；本站自繪示意圖。
 
 跟雷射差別在於：
 
@@ -2977,6 +2980,8 @@ ALA 比 MAL 略痛、但證據尚不一致
 Q4. 治療後皮膚會怎麼樣？多久復原？
 
 PDT 是發炎性反應、治療後皮膚會經歷可預期的變化：
+
+照完光以後，皮膚裡還留著一些會被光啟動的藥，所以連車窗邊和很亮的室內燈都要避開。依本文內容整理；本站自繪示意圖。
 
 ⏱ 0-2 小時：光毒性反應達高峰、紅腫、灼熱、刺痛
 
@@ -3116,8 +3121,6 @@ Type II 反應（主要路徑）：能量轉移給 ³O₂、產生「單態氧�
 Type I 反應（次要）：PS 直接與受質分子反應、產生超氧自由基（superoxide）、羥基自由基（hydroxyl radical）、過氧化氫（H₂O₂）等 ROS（reactive oxygen species）。Austin 等人的研究顯示，ALA-PDT + BL 在人類皮膚纖維母細胞主要產生超氧自由基、未測到羥基自由基或 H₂O₂。
 
 ¹O₂ 與 ROS 觸發下游細胞效應：(a) 粒線體內路徑誘導凋亡（caspase 3/7/8、BAX、BAK 上調、BCL-2 下調）；(b) 死亡受體（Fas/CD95）外路徑；(c) 血管內皮損傷與微血管栓塞、切斷腫瘤血流；(d) 釋放損傷相關分子模式（DAMPs）與發炎細胞因子、活化免疫反應、產生長期抗腫瘤免疫記憶。
-
-圖 1 — PDT 三要素「光敏劑 + 光源 + 氧氣」於組織內反應產生 ROS（主要為 ¹O₂、半衰期 40 ns、影響半徑 20 nm）、觸發三大下游效應：細胞凋亡、血管損傷、免疫活化。整理自 Austin EJ et al. JAAD 2026;94:1619-32 Fig 1。
 
 
 [... truncated; fetch canonical URL for full text ...]
@@ -3454,9 +3457,9 @@ classic → 較低復發；其他表現型 → 較高復發
 ---
 ## 口周皮膚炎完整介紹：成因、症狀、診斷、治療與日常照護
 URL: https://chendermatologist.com/blog/perioral-dermatitis-guide
-Updated: 2026-11-21
+Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT41M
+Reading time: PT42M
 Tags: 口周皮膚炎, Perioral dermatitis
 
 30 秒重點
@@ -3570,6 +3573,8 @@ JAAD 綜論列為相關的物理性因素；但國外文獻指出與光照的關
 
 和痘痘、酒糟、濕疹怎麼分？
 
+看唇緣旁有沒有空一圈、有沒有粉刺、癢不癢，可以先有個概念。紅點與範圍是示意，不是實際比例。依本文內容整理；本站自繪示意圖。
+
 容易和口周皮膚炎混淆的疾病（本站整理 [1][2][3][8]）
 疾病
 和口周皮膚炎不同的地方
@@ -3647,7 +3652,7 @@ JAAD 綜論列為相關的物理性因素；但國外文獻指出與光照的關
 URL: https://chendermatologist.com/blog/toenail-mechanical-disorders
 Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT18M
+Reading time: PT19M
 Tags: 趾甲與足部, Toenail disorders
 
 診間情境：那雙不對勁的腳趾甲
@@ -3774,6 +3779,8 @@ Q8：趾甲長黑線一定是癌症嗎？
 單側、不明原因的甲剝離要懷疑甲下腫瘤，切片排除 黑色素瘤
 治療三階梯與台灣健保現況
 第 1 層：所有人都要做的「機械性處理」
+
+趾甲剪成一直線，鞋子選寬深鞋頭、低跟、有足弓支撐、可以調整的。依本文內容整理；本站自繪示意圖。
 換鞋：寬深鞋頭、低跟（< 30-35 mm）、足弓支撐、可調綁帶
 鞋墊 / 矯正墊片 / 趾間分隔器：減少摩擦、矯正壓力分布
 趾甲平剪不剪圓：避免嵌甲（尤其糖尿病人）
@@ -3874,7 +3881,7 @@ Zaias 等人提出 AGNUS 假說：兩腳長度或結構不對稱會破壞正常�
 URL: https://chendermatologist.com/blog/dermatologic-oral-examination
 Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT27M
+Reading time: PT28M
 Tags: 口腔黏膜, Oral mucosa
 
 30 秒重點
@@ -4011,6 +4018,8 @@ Qin L et al. 2018; Chiang CP et al. 201915,16
 
 皮膚科口腔檢查不需要特別的設備——一個壓舌板、紗布、頭燈或診間照明就夠了。整個流程約 3–5 分鐘，分為「外觀檢查（extraoral）」與「口內檢查（intraoral）」。
 
+先知道每一步要做什麼，檢查時比較好配合。這是醫師檢查的順序，不能取代就醫。依本文內容整理；本站自繪示意圖。
+
 外觀檢查：正面看臉部、嘴唇、人中、唇紅交界、嘴角；側面看下頷、腮腺、頸部淋巴結是否對稱、有無腫塊。
 
 唇與牙齦：請病人翻開上唇、下唇，看唇內側黏膜、牙齦邊緣是否有水皰、潰瘍、剝離、白斑。
@@ -4021,17 +4030,15 @@ Qin L et al. 2018; Chiang CP et al. 201915,16
 
 舌側：用沾濕紗布抓住舌尖，輕輕拉到一側，看舌側（舌癌最好發處）。對側同。任何潰瘍要「觸診」感受有無硬結（induration） — 這是非常重要的惡性線索。
 
-舌腹與口底：請病人用舌尖頂上顎，露出舌腹與口底；觀察舌下靜脈、唾腺開口、舌下硬塊。
-
 
 [... truncated; fetch canonical URL for full text ...]
 
 ---
 ## 皮膚切片與腫瘤切除手術完整衛教 — 為什麼要切？怎麼切？術後怎麼照顧？
 URL: https://chendermatologist.com/blog/skin-biopsy-excision
-Updated: 2026-10-16
+Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT15M
+Reading time: PT16M
 Tags: 處置 / 手術, Skin biopsy & excision
 
 切片 vs 切除：差別在哪？
@@ -4284,6 +4291,8 @@ SK、皮垂、汗管瘤；通常自費
 
 術後完整衛教（這段最重要）
 
+從手術當天到疤痕穩定，每個階段要做的事不同；洗澡防水採較保險的做法，請以你的醫師說明為準。依本文內容整理；本站自繪示意圖。
+
 ① 立即敷料與壓力
 
 術後立即在傷口放抗生素軟膏 + 不沾紗布 + 透氣膠帶、必要時加壓 24-48 小時防血腫（最常見併發症、發生率 0-7%、Bode 2026）。臉部血流豐富、可加冰敷 10-15 分鐘 / 次降腫。
@@ -4317,6 +4326,8 @@ SK、皮垂、汗管瘤；通常自費
 拆線後仍應持續用 surgical tape／3M Steri-Strip 支持 2-4 週降低疤痕張力（Bode 2026）。
 
 ④ 紅腫熱痛 vs 感染怎麼分？
+
+剛開完有一點紅腫是正常的；過了幾天才變紅、範圍越來越大、越來越痛，就要回診。依本文內容整理；本站自繪示意圖。
 
 特徵
 正常術後反應
@@ -4385,9 +4396,6 @@ SPF ≥ 30、寬邊帽、傷口癒合後可貼 UV cut 醫療膠帶
 有給付（51001C–51003C 皮膚切片、穿片與縫合）
 
 診斷性切除送病理（懷疑惡性）
-有給付（切除依部位與腫瘤直徑分級：顏面 62001C–62003C、臉部以外 62010C–62012C；病理檢查另依外科病理分級給付）
-
-已知惡性腫瘤或癌前病變（基底細胞癌 BCC、鱗狀細胞癌 SCC、日光性角化症 AK）
 
 [... truncated; fetch canonical URL for full text ...]
 
@@ -4396,7 +4404,7 @@ SPF ≥ 30、寬邊帽、傷口癒合後可貼 UV cut 醫療膠帶
 URL: https://chendermatologist.com/blog/psoriasis-overview
 Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT72M
+Reading time: PT73M
 Tags: 乾癬, Psoriasis
 
 30 秒重點
@@ -4525,9 +4533,9 @@ Tazarotene（外用 A 酸類）：每晚擦一次，只擦在病灶上，避免�
 ---
 ## 接觸性皮膚炎(過敏 vs 刺激)完整衛教
 URL: https://chendermatologist.com/blog/contact-dermatitis
-Updated: 2026-12-25
+Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT13M
+Reading time: PT14M
 Tags: 接觸性皮膚炎, Contact dermatitis
 
 什麼是接觸性皮膚炎？
@@ -4637,6 +4645,8 @@ PPD（對苯二胺）
 手不髒的時候，用酒精乾洗手取代肥皂洗手，對皮膚的刺激反而比較小（Thyssen 2022, Contact Dermatitis；濕工作定義依 Bissonnette 2025, JAAD）。
 
 如何診斷？Patch Test 貼膚試驗
+
+貼膚試驗是找出過敏型接觸性皮膚炎過敏原的標準方法。回診日期與可做的項目依醫院安排。依本文內容整理；本站自繪示意圖。
 
 台灣現況提醒 ─ 目前台灣只有少數醫學中心 / 教學醫院的皮膚科有提供 patch test 服務；皮膚貼布試驗屬健保醫療服務給付項目（30508C），實際提供的過敏原項目與是否另需自費，請依醫院當下說明。建議疑似嚴重 ACD 或職業相關的病人、就診前先電話詢問醫院是否有此服務、避免白跑一趟。
 Patch test 是 ACD 的金標準診斷工具（Johnston 2017, BJD ）。流程：
@@ -4758,6 +4768,8 @@ BAD 2017 強調：確認職業相關後、應同時做工作場所評估（workp
 常見問題（PTT / Dcard 上常被問的）
 
 Q乳膠手套過敏怎麼辦？
+
+手套過敏分兩種，外觀和該換的手套不同；是哪一種要由醫師判斷。依本文內容整理；本站自繪示意圖。
 A手套過敏分兩種：對天然乳膠蛋白過敏屬第 I 型（立即性、IgE），會造成蕁麻疹甚至嚴重過敏反應，要改用不含天然乳膠的手套；對橡膠手套裡的化學促進劑過敏屬第 IV 型（遲發性接觸性皮膚炎），會反覆紅疹脫屑，可改用不含促進劑（accelerator-free）的手套。
 Q染髮膏會引起接觸性皮膚炎嗎？該換哪種？
 APPD（對苯二胺）是永久性染髮膏中最常見過敏原、約 30% 染髮過敏可追溯至 PPD。可改用不含 PPD 的配方或半永久性染髮品（semi-permanent）、洗 4-6 次褪。指甲花（henna）若標榜純天然應檢查成分；市售『黑 henna』常摻 PPD、風險更高、避免使用。染髮前 48 小時做測試貼是基本要求。
@@ -4779,22 +4791,22 @@ A『敏感肌』、『不致敏』在台灣不是法定詞彙、各品牌定義�
 
 參考資料
 
-Johnston GA, Exton LS, Mohd Mustapa MF, et al. British Association of Dermatologists' guidelines for the management of contact dermatitis 2017. Br J Dermatol. 2017;176(2):317-329. 「來源」
-
 
 [... truncated; fetch canonical URL for full text ...]
 
 ---
 ## 日光性角化症 AK + 鱗狀細胞癌 SCC 完整衛教
 URL: https://chendermatologist.com/blog/actinic-keratosis-scc
-Updated: 2026-12-26
+Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT11M
+Reading time: PT12M
 Tags: 皮膚癌, AK / SCC
 
 什麼是日光性角化症（actinic keratosis, AK）？
 
 日光性角化症是表皮角質細胞因長期紫外線傷害而產生的不典型增生、限於表皮、尚未穿過基底膜。臨床上是粗糙、紅色或淡褐色的扁平斑塊、表面常有小鱗屑、用手摸像砂紙（sandpaper）。常見好發部位：臉（額頭、太陽穴、鼻子、頰部）、頭皮（禿頭男性）、耳廓、唇紅（日光性唇炎，actinic cheilitis）、手背、前臂。
+
+日光性角化症是長期曬太陽累積的傷害，多長在臉、頭皮、耳朵、嘴唇、手背和前臂。依本文內容整理；本站自繪示意圖。
 
 流行病學：歐美 60 歲以上白人日光性角化症盛行率達 40-60%；台灣較低、但長期戶外工作或熱愛日光浴者風險顯著上升。男性 > 女性、Fitzpatrick 第 I-II 型（白皙皮膚）風險最高。
 
@@ -4899,6 +4911,8 @@ Olsen 分級（I / II / III）
 日光性角化症治療階梯
 
 日光性角化症治療策略分兩大類：病灶導向治療（lesion-directed，處理可見單顆病灶）與全區域治療（field-directed，處理整片日曬皮膚）。多發或頭頸日光性角化症應 field-directed (Eisen 2021, JAAD)。
+
+顆數少可以一顆一顆冷凍；多顆時建議整片治療，連看不到的日曬傷害一起處理。用哪一種由醫師評估。依本文內容整理；本站自繪示意圖。
 
 Lesion-directed （單顆病灶）
 
@@ -5066,58 +5080,57 @@ AAAD 2021 + BAD 強烈建議：（1）每日使用 SPF ≥ 30 + UVA 廣效防曬
 英國 BAD 與美國 AAD 五大指引整合自：
 BAD 2017 actinic keratosis (de Berker et al.)
 AAD/JAAD 2021 actinic keratosis (Eisen et al.)
-BAD 2022 SCC in situ / Bowen disease (Sharma et al.)
-BAD 2020 cutaneous SCC (Keohane et al.)
-AAD JAAD cutaneous SCC management
-
 
 [... truncated; fetch canonical URL for full text ...]
 
 ---
 ## A酸、A醇、杜鵑花酸怎麼選？五大酸類差別與搭配
 URL: https://chendermatologist.com/blog/topical-acids-patient
-Updated: 2026-10-16
+Updated: 2026-12-27
 Section: Products & Drugs
-Reading time: PT8M
+Reading time: PT10M
 Tags: 酸類, Topical acids
 
 五大酸類速覽表
 酸類
 主要做什麼
 常見成分
-強度
+強度（4 最強）
 處方/開架
 孕期
 
 外用 A 酸
 痘痘、抗老、淡斑
 Tretinoin / Adapalene / Tazarotene / Trifarotene
-
+4
 處方
+避免
 
 A 醇 / 視黃醛
 抗老、初老淡紋
 Retinol / Retinaldehyde / Retinyl palmitate
-~
+2–3
 開架
+避免
 
 杜鵑花酸
 痘痘 + 泛紅 + 美白
 Azelaic acid 15-20%
-
+2
 處方/開架皆有
+可用
 
 果酸（AHA）
 角質代謝、淡斑、暗沉
 Glycolic / Lactic / Mandelic / Citric
-~
+1–3
 開架（高濃度需診所）
 低濃度可
 
 水楊酸（BHA）
 粉刺、毛孔、油痘
 Salicylic acid 0.5-2%
-
+2
 開架（高濃度需診所）
 低濃度小範圍可
 
@@ -5170,6 +5183,8 @@ A 醇 / 視黃醛 — Retinol / Retinaldehyde
 順帶一提：PHA（多元羥基酸）
 葡萄糖酸內酯（gluconolactone）、乳糖酸（lactobionic acid）等，分子比果酸更大、更溫和、有抗氧化作用。適合敏感肌、玫瑰痤瘡、酒糟肌、屏障受損的人入門。
 怎麼開始？新手的入門劑量階梯
+
+打勾是有擦的日子，星期幾只是舉例；淺色勾表示可擦可不擦。依本文內容整理；本站自繪示意圖。
 第 1-2 週：每週 1-2 次，只用一點點（豆子大小）。臉洗乾淨完全乾燥後再擦（濕的時候擦會增加刺激）。早上一定要防曬。
 第 3-4 週：每週 3 次。如果適應好可以拉到隔日。
 第 1-2 個月後：每天 1 次（晚上）。仍要防曬。
@@ -5219,34 +5234,38 @@ pH 不同、刺激加成
 說明
 
 外用 A 酸（Tretinoin / Adapalene / Tazarotene / Trifarotene）
-
+避免
+避免
 致畸風險；雖然外用全身吸收極低，但仍建議避免
 
 A 醇 / 視黃醛（Retinol, Retinaldehyde）
-（建議避免）
-（建議避免）
+建議避免
+建議避免
 同上；雖實證有限，出於謹慎
 
 杜鵑花酸（Azelaic acid）
-
+可用
+可用
 孕期常用選擇之一 — 對痘痘、玫瑰痤瘡、淡斑都有用
 
 果酸(AHA, 5-10% 居家）
-（低濃度小範圍）
-
+可用（低濃度小範圍）
+可用
 全身吸收極低
 
 水楊酸(2% 以下、小範圍）
-️
-️
+小心使用
+小心使用
 避免大面積、高濃度；局部點狀塗抹可
 
 補骨脂酚（bakuchiol）
-（目前資料）
-
+可用（目前資料）
+可用
 植物來源，被推為「孕婦版 retinol」，但長期資料有限
 
 副作用、爆痘、反黑、刺癢
+
+三種狀況的處理方式不同；分不清楚時，請讓醫師看。依本文內容整理；本站自繪示意圖。
 1. 「A 酸皮膚炎（retinoid dermatitis）」— 用 A 酸的脫皮紅腫
 第 1-2 週最明顯：乾、紅、刺、脫皮、緊繃。對策：減頻率、加保濕（神經醯胺、玻尿酸、角鯊烷、凡士林）、暫停其他活性成分、夾三明治。
 2. 「爆痘期（purging）」
@@ -5285,11 +5304,13 @@ A 醇 / 視黃醛（Retinol, Retinaldehyde）
 URL: https://chendermatologist.com/blog/acne-scar-treatment
 Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT8M
+Reading time: PT9M
 Tags: 痘疤, Acne scars
 
 5 大痘疤分類
 痘疤不是同一種東西。先分清楚，治療才不會白花錢。
+
+紅疤和黑疤是平的，多半會慢慢淡掉；凹疤和凸疤是皮膚結構改變，處理方法不同。依本文內容整理；本站自繪示意圖。
 紅疤 PIE發炎後紅斑（post-inflammatory erythema）痘痘消退後表面殘留紅色印記。沒有凹凸，只是發炎後微血管擴張。自己會退，平均 6-12 個月。防曬 + 抗發炎保養為主。急著淡可考慮脈衝染料雷射（PDL）/ 皮秒。黑疤 PIH發炎後色素沉著過度（post-inflammatory hyperpigmentation）褐色 / 灰黑色色素沉著。深膚色、亞洲人、頻繁日曬者更容易出現。沒凹凸。也會自然淡化（6-18 個月）。嚴格防曬是基本盤，加上 A 酸 / 杜鵑花酸 / 對苯二酚淡化，皮秒可加速。凹疤（萎縮性疤痕，atrophic scar）真正的「疤」— 真皮膠原損失分 3 亞型（冰鑿型 ice pick、廂車型 boxcar、滾動型 rolling）。屬於結構性破壞，不可逆，但可改善 50-70%。多療程組合：飛梭、皮秒、三氯乙酸點狀化學重建（TCA CROSS）、皮下分離、玻尿酸填補、射頻（RF）微針。肥厚疤 / 蟹足腫肥厚性瘢痕（hypertrophic scar）／蟹足腫（keloid）突起、紅腫、可能會癢痛。下顎、肩、胸、耳朵特別常見。蟹足腫會「長過原本傷口範圍」。不能雷射磨平，會更糟。類固醇注射（triamcinolone）± 5-FU、冷凍治療（cryotherapy）、脈衝染料雷射（PDL）、矽膠片、放射治療（術後）紅疤（PIE）— 別急著雷射
 痘痘消退後紅紅一塊塊，很多人以為要雷射。其實 PIE 會自己消，平均 6-12 個月淡化。急著淡可考慮：
 嚴格防曬（SPF 30+ 廣譜，室內也擦）
@@ -5346,6 +5367,8 @@ Tags: 痘疤, Acne scars
 建議組合 4-6 次，間隔 6-8 週。
 凹疤 3：滾動型 → 皮下分離
 特徵：寬（>4 mm）、淺、邊界平滑波浪狀，皮下有「纖維束牽絆」把表皮往下拉。手指拉開皮膚時凹會「展開」變淺。
+
+滾動型凹疤的重點在皮膚底下：先切斷往下拉的纖維束，凹陷才會浮起來。依本文內容整理；本站自繪示意圖。
 常用治療：皮下分離（Subcision）+ 玻尿酸填補
 皮下分離：用尖針（Nokor）或鈍針從旁邊切入皮下，把牽絆組織切斷，讓凹陷彈起來
 切斷後皮下會形成暫時性血腫，促進膠原新生
@@ -5435,9 +5458,9 @@ UpToDate: Management of acne scars. Accessed 2026. 「來源」
 ---
 ## 白斑（Vitiligo）完整衛教
 URL: https://chendermatologist.com/blog/vitiligo
-Updated: 2026-12-25
+Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT12M
+Reading time: PT13M
 Tags: 白斑, Vitiligo
 
 什麼是白斑？跟其他色素疾病怎麼分？
@@ -5561,6 +5584,8 @@ BAD 2021 vitiligo R20(↑↑)+ BAD 2022 NB-UVB R14(↑↑)雙重強建議：對�
 
 合併治療（TDA 2024 強調）
 「合併治療優於單一治療」 — TDA 共識聲明 14 強調：若可能、應考慮包含光療的多種治療方式合併、以提升療效。常見組合：
+
+治療怎麼走，取決於白斑目前是不是還在擴大；穩定後再追求長回顏色。依本文內容整理；本站自繪示意圖。
 外用 Ruxolitinib + NB-UVB（臉部、軀幹）
 外用 Tacrolimus + 308-nm Excimer（局限型）
 口服 OMP + NB-UVB（快速進展型）
@@ -5591,6 +5616,8 @@ VIDA 量表（Vitiligo Disease Activity Score） 醫師於門診以單一分數�
 ⚠ 不要在活動期動手術 ─ 科伯納現象會讓「供皮區」也跟著變白、白斑面積反而擴大。
 影響治療反應的關鍵因素
 同樣的療法、不同病人結果差很多。以下因素左右色素再生的機會與速度：
+
+綠色是比較容易長回顏色的部位，斜線是比較難的部位（生殖器也屬於比較難的）。手腳末端和嘴唇反應慢，不是治療失敗，是這些部位本來就難。依本文內容整理；本站自繪示意圖。
 因素
 預後較好
 預後較差（難治）
@@ -5678,8 +5705,6 @@ TDA 2024 共識聲明 16：狀態穩定的白斑病灶可使用手術方式治�
 白斑可以曬太陽嗎？
 白斑區域沒有黑色素保護，容易曬傷且 UV 反而可能誘發更多病灶（科伯納現象）。建議：白斑區域嚴格防曬（SPF 50+ 物理性）；治療型 UVB 是另一回事 — 在皮膚科精準控制下使用。
 白斑跟異位性皮膚炎或乾癬有關嗎？
-不直接相關、但都是免疫失調家族。共病風險：甲狀腺疾病、第 1 型糖尿病、紅斑性狼瘡、惡性貧血、Addison 病（腎上腺皮質功能不全）。建議白斑病人篩檢甲狀腺功能。
-白斑可以化妝遮蓋嗎？
 
 [... truncated; fetch canonical URL for full text ...]
 
@@ -5688,7 +5713,7 @@ TDA 2024 共識聲明 16：狀態穩定的白斑病灶可使用手術方式治�
 URL: https://chendermatologist.com/blog/nhi-derm-drugs
 Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT16M
+Reading time: PT17M
 Tags: 健保規範, NHI rules
 
 外用藥物 — 類固醇、A 酸、TCI、抗生素藥膏
@@ -5813,6 +5838,8 @@ terbinafine 1%（Lamisil）
 2-4 週
 
 口服 A 酸 Isotretinoin（Roaccutane / Acnotin / 羅可坦）
+
+口服 A 酸健保申請要準備的東西，以及用藥期間抽血、回診與避孕的時間；療程長短由醫師決定，圖以 6 個月為例。依本文內容整理；本站自繪示意圖。
 項目
 內容
 
@@ -6026,9 +6053,6 @@ Ritlecitinib（立服樂 Litfulo）
 ✗ CSU 適應症健保未給付（自費）
 
 115/9/22 版給付規定
-Omalizumab 給付條文（§6.2.6）僅列「重度持續性氣喘」（12 歲以上，或 6 歲以上未滿 13 歲兒童），慢性自發性蕁麻疹至 115/9/22 版仍未列入給付，CSU 使用須自費。日後若有修訂，以健保署公告為準。
-
-臨床常用條件（依國際指引；健保未給付 CSU）
 
 [... truncated; fetch canonical URL for full text ...]
 
@@ -6037,7 +6061,7 @@ Omalizumab 給付條文（§6.2.6）僅列「重度持續性氣喘」（12 歲�
 URL: https://chendermatologist.com/blog/prurigo-nodularis
 Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT10M
+Reading time: PT11M
 Tags: 結節性癢疹, Prurigo Nodularis
 
 重點數據 (TDA 2024)盛行率全球 ~50/100,000（亞洲略低、但常被低估診斷）
@@ -6047,11 +6071,15 @@ Tags: 結節性癢疹, Prurigo Nodularis
 2022-2024 治療突破：Dupilumab + Nemolizumab 兩款生物製劑相繼獲 FDA 核准
 什麼是結節性癢疹？
 結節性癢疹（Prurigo Nodularis, PN）是慢性癢疹（chronic prurigo）之代表型。特徵：
+
+結節常長在前臂、小腿、肩部、臀部等抓得到的地方；背部上方抓不到而沒長，稱為「蝴蝶徵象」。診斷仍要由醫師判斷。依本文內容整理；本站自繪示意圖。
 頑固性搔癢 ≥ 6 週（多數病人困擾數年）
 多發性、對稱分布、堅硬、邊緣清楚的結節，直徑 0.5-3 cm
 好發部位：四肢伸側（尤其前臂與小腿）、軀幹、肩部、臀部 — 「能搔抓得到的地方」。「蝴蝶徵象（butterfly sign）」：背部上方因手搔不到而留下未受波及的三角形區域
 常因抓癢、摩擦造成色素沉著、結節中央潰瘍 / 結痂、苔癬化
 核心病理：癢-抓循環（itch-scratch cycle）。神經發炎(IL-31、IL-4/13、TSLP、神經肽）+ 表皮神經纖維增生 + Th2 偏差 → 慢性搔癢 → 抓 → 結節形成 → 更癢。
+
+癢了就抓，抓出結節後更癢。剪短指甲、戴棉手套、保濕可以減少搔抓；是否用藥由醫師決定。依本文內容整理；本站自繪示意圖。
 診斷標準(2018 EADV / TDA 2024 共識）
 PN 為臨床診斷、須同時符合下列 3 項：
 慢性搔癢 ≥ 6 週
@@ -6086,6 +6114,8 @@ DLQI
 
 共病評估與篩檢(TDA 2024 強烈建議）
 PN 病人應系統性篩檢以找出可治療的根本誘因：
+
+這些是醫師會留意的共病，不代表每個人都有；異位性皮膚炎也很常合併。依本文內容整理；本站自繪示意圖。
 基本檢查：CBC、CMP（肝腎功能）、TSH、HbA1c、HBV / HCV、HIV（若高風險）、鐵蛋白
 合併皮膚病：異膚(30-50% 合併）、乾癬、扁平苔癬
 系統性疾病：慢性腎病（尿毒搔癢）、肝病（膽汁鬱積）、糖尿病、副甲狀腺亢進、淋巴瘤（CTCL、何杰金氏淋巴瘤）、骨髓增生疾病
@@ -6215,16 +6245,15 @@ Berth-Jones J, Exton LS, Ladoyanni E, et al. British Association of Dermatologis
 臺灣皮膚科醫學會。 結節性癢疹診斷與管理共識(TDA Consensus for Diagnosis and Management of Prurigo Nodularis). 2024 年 9 月。
 Pereira MP, et al. European Academy of Dermatology and Venereology European Prurigo Project: expert consensus on the definition, classification and terminology of chronic prurigo.J Eur Acad Dermatol Venereol. 2018;32(7):1059-1065. 「來源」
 Yosipovitch G, et al. Efficacy and safety of dupilumab in adults with prurigo nodularis (LIBERTY-PN PRIME / PRIME 2).Nat Med. 2023;29(5):1180-1190. 「來源」
-Kwatra SG, et al. Phase 3 trial of nemolizumab in patients with prurigo nodularis (OLYMPIA 2).N Engl J Med. 2023;389(17):1579-1589. 「來源」
 
 [... truncated; fetch canonical URL for full text ...]
 
 ---
 ## 皮膚 T 細胞淋巴瘤(CTCL/MF)完整衛教
 URL: https://chendermatologist.com/blog/cutaneous-t-cell-lymphoma
-Updated: 2026-10-16
+Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT9M
+Reading time: PT10M
 Tags: 皮膚淋巴瘤, CTCL / MF
 
 重點摘要（TDA + HST 2024）皮膚 T 細胞淋巴瘤（cutaneous T-cell lymphoma, CTCL）是非何杰金氏 T 細胞淋巴瘤之一、佔皮膚淋巴瘤約 75-80%
@@ -6235,6 +6264,8 @@ SS / 紅皮症型 MF / 結節期 / 內臟轉移屬進展期、預後較差但仍
 近年新藥：Mogamulizumab（抗 CCR4，美國 FDA 2018 年核准）對 SS、Brentuximab vedotin（抗 CD30，美國 FDA 2017 年核准）對 CD30+ MF / 原發性皮膚未分化大細胞淋巴瘤（primary cutaneous anaplastic large cell lymphoma, pcALCL）
 CTCL 是什麼？
 皮膚 T 細胞淋巴瘤是一群來源於皮膚的成熟 T 細胞惡性腫瘤。WHO-EORTC 2018 / 2022 分類涵蓋：
+
+標色的地方是早期斑塊好發的位置。斑塊長得很像濕疹、體癬，診斷要靠醫師評估和切片。依本文內容整理；本站自繪示意圖。
 蕈狀肉芽腫（MF） — 最常見、占 CTCL ~60%
 Sézary 症候群（SS） — MF 的紅皮症 + 血液 T 細胞侵犯型，~3%
 CD30+ 原發性皮膚淋巴增生疾病 — 占 ~25%
@@ -6243,6 +6274,8 @@ CD30+ 原發性皮膚淋巴增生疾病 — 占 ~25%
 
 其他罕見型：皮下脂膜炎樣 T 細胞淋巴瘤、γδ T 細胞淋巴瘤、原發性皮膚 CD8+ 侵襲性親表皮性 T 細胞淋巴瘤等
 MF 臨床分期（經典三期）
+
+蕈狀肉芽腫是最常見的皮膚 T 細胞淋巴瘤。早期看起來很像濕疹或乾癬，要靠切片檢查分辨。依本文內容整理；本站自繪示意圖。
 期別
 特徵
 誤診常為
@@ -6373,6 +6406,8 @@ CD30+ 原發性皮膚淋巴增生疾病
 淋巴樣丘疹病（LyP）：反覆出現的紅色丘疹結節、自行消退留疤；組織學似惡性但臨床良性；5 年存活率 100%，但 5-20% 發展為其他淋巴瘤。觀察為主，反覆發作可低劑量 MTX、外用類固醇、UV 治療
 原發性皮膚未分化大細胞淋巴瘤（pcALCL）：單一或多發大紅腫塊，CD30 強陽性；局部切除 + 放療 → 5 年存活率 90%。多發或結節外擴散考慮 brentuximab vedotin
 Dupilumab / TNF-α 抑制劑與 MF 鑑別
+
+長期治不好的濕疹或乾癬，準備用生物製劑之前，有這些線索就要先切片，看是不是蕈狀肉芽腫。依本文內容整理；本站自繪示意圖。
 ⚠ TDA 2024 共識重點：啟動生物製劑前的鑑別近年文獻陸續報告：
 Dupilumab 治療「異膚」後出現 MF / SS — 目前認為是「未診斷的 MF 在使用 dupilumab 後表型加重 / 顯現」，而非單純誘發。約 2023 系統綜述納入 14 個案（Jfri 等）
 TNF-α 抑制劑（乾癬或發炎性腸道疾病 IBD 治療）亦有類似報告
@@ -6397,7 +6432,6 @@ Olsen E, et al. Revisions to the staging and classification of mycosis fungoides
 Pimpinelli N, et al. Defining early mycosis fungoides — ISCL algorithm. J Am Acad Dermatol. 2005;53(6):1053-1063. 「來源」
 Prince HM, et al. Brentuximab vedotin or physician's choice in CD30+ CTCL (ALCANZA).Lancet. 2017;390(10094):555-566. 「來源」
 Kim YH, et al. Mogamulizumab vs vorinostat in previously treated CTCL (MAVORIC).Lancet Oncol. 2018;19(9):1192-1204. 「來源」
-Jfri A, et al. Diagnosis of mycosis fungoides or Sézary syndrome after dupilumab use: a systematic review. J Am Acad Dermatol. 2023;88(5):1164-1166. 「來源」
 
 [... truncated; fetch canonical URL for full text ...]
 
@@ -6420,6 +6454,8 @@ A 酸讓皮膚對 UV 敏感：加速角質代謝，新生表皮較薄、防護�
 
 2. 類固醇藥膏到底可以擦多久？會不會皮膚變薄？
 急性期每天 1-2 次連用 7-14 天，改善後改週末療法（週六、日各擦 1 次）。連續使用一般不超過 4 週。
+
+不同部位適合的類固醇強度，以及急性期與改善後的擦法；實際用哪一種由醫師決定。依本文內容整理；本站自繪示意圖。
 選對強度與部位是關鍵：
 臉、眼周、外陰、皺褶處：Class V-VII 弱效（Hydrocortisone 1%、Desonide 0.05%）
 軀幹、四肢：Class III-IV 中強（Triamcinolone、Mometasone）
@@ -6499,6 +6535,8 @@ A 酸隔天輪用（中間夜晚改杜鵑花酸或菸鹼醯胺）
 痘痘 / 痘疤
 11. 痘痘可以擠嗎？
 白頭粉刺：可用消毒過的粉刺棒輕壓（不要用指甲擠）。
+
+白頭粉刺、發炎紅腫痘與大顆囊腫的皮膚剖面示意；注射要由醫師評估。依本文內容整理；本站自繪示意圖。
 發炎中紅腫痘：絕對不要擠 — 會把感染推到更深、破壞真皮層、留下永久凹疤。多數凹疤（冰鑿、廂車、滾動疤）都是「年輕時擠過的痘」。
 大顆囊腫痘：皮膚科可注射稀釋類固醇（Triamcinolone 5-10 mg/mL），24 小時內顯著消腫且不留疤。
 詳見 痘痘常見迷思
@@ -6604,11 +6642,6 @@ A 酸隔天輪用（中間夜晚改杜鵑花酸或菸鹼醯胺）
 詳見 肝斑 7 大迷思
 
 23. 異膚寶寶可以擦類固醇嗎？
-可以。台灣 TDA 異膚 2020 共識認可類固醇藥膏是嬰幼兒異膚第一線治療。安全使用：
-選弱效（Hydrocortisone 1%、Desonide）
-急性期每天 1-2 次連用 7-14 天
-緩解後改週末療法（週六、日各 1 次）
-避開大面積、長期、高強度
 
 [... truncated; fetch canonical URL for full text ...]
 
@@ -6617,7 +6650,7 @@ A 酸隔天輪用（中間夜晚改杜鵑花酸或菸鹼醯胺）
 URL: https://chendermatologist.com/blog/epidermoid-cyst
 Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT8M
+Reading time: PT9M
 Tags: 粉瘤, Epidermoid cyst
 
 什麼是粉瘤？粉瘤跟痘痘怎麼分？
@@ -6692,12 +6725,16 @@ Tags: 粉瘤, Epidermoid cyst
 受傷部位
 
 迷思 1：擠出來就好
+
+粉瘤的關鍵是那個「囊袋」：只擠掉裡面的東西，囊袋還在就會再長。依本文內容整理；本站自繪示意圖。
 「我用力擠把那個臭東西全部擠出來，就消下去了。」擠出內容物只是暫時消腫。囊袋還在，新角質會繼續累積，1-3 個月後再次腫起來，而且因為發炎刺激會越長越大、越多疤。自己擠的後果：
 囊袋破裂 → 內容物外漏到周圍組織 → 強烈發炎反應（化學性蜂窩性組織炎）
 細菌進入 → 真正的細菌感染 / 化膿
 留下不規則疤痕（凹疤 / 蟹足腫）
 反覆刺激 → 囊袋變大 → 之後手術切除困難 + 切口更大
 迷思 2：發炎了直接切開引流就根治
+
+發炎時先處理發炎，等穩定了才把整個囊袋拿掉。依本文內容整理；本站自繪示意圖。
 「就直接把它切一刀放膿出來，跟發炎的痘痘一樣處理。」急性期切開引流（I&D）只解決發炎，不切除囊袋。囊袋沒拿乾淨可能復發，需消炎後 2-3 個月再做完整切除。正確順序：
 急性發炎期：口服抗生素、有膿瘍就切開引流（暫時減壓）— 不要在發炎期做完整切除（組織水腫、囊袋邊界不清，切不乾淨）
 消炎後 2-3 個月：囊袋邊界清楚後，再做完整橢圓形切除術把囊袋連同表面皮膚一起取下
@@ -6735,6 +6772,8 @@ Tags: 粉瘤, Epidermoid cyst
 不能根治，囊袋仍在
 手術切除完整流程
 標準術式：橢圓形切除術（elliptical excision）
+
+手術的重點是把整個囊袋完整取出，沒拿乾淨可能復發。依本文內容整理；本站自繪示意圖。
 術前評估：超音波或觸診判斷囊袋大小、深度、邊界
 局部麻醉：利多卡因（lidocaine）+ 腎上腺素（epinephrine）浸潤麻醉，5-10 分鐘起效
 橢圓形切口：沿皮膚張力線（Langer's lines）劃開，長軸 = 囊袋直徑 × 3
@@ -6845,11 +6884,13 @@ UpToDate: Cutaneous cysts overview — Epidermoid, pilar, and other cysts. Acces
 URL: https://chendermatologist.com/blog/laser-dermatology
 Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT12M
+Reading time: PT13M
 Tags: 雷射 / 光電, Laser dermatology
 
 雷射怎麼選 — 顯色團與選擇邏輯
 雷射的核心物理原理是「選擇性光熱解（selective photothermolysis）」：不同波長的光被不同顯色團（chromophore）吸收，把光能轉成熱能精準破壞目標，周邊組織不受傷：
+
+目標吸收雷射光之後變成熱，才會被破壞；目標不同，用的波長就不同。每一格只舉一個波長當例子。依本文內容整理；本站自繪示意圖。
 黑色素（melanin）：吸收 532-1064 nm 範圍，波長越短吸收越強（但穿透越淺）
 血紅素（hemoglobin / oxyhemoglobin）：強吸收於 418、542、577 nm 三個峰；臨床用 PDL(585-595 nm)、KTP(532 nm)、Nd:YAG(1064 nm)
 水（water）：強吸收於 1450、1927、2940、10600 nm；這是「磨皮」與「飛梭」雷射的原理
@@ -7256,6 +7297,8 @@ CO₂ 磨皮（頑固型，小面積）
 S2k 不建議用雷射單獨治療灰指甲（↓）；只有「合併外用 / 口服抗黴菌藥」時可考慮（○）。坊間「雷射根治灰指甲」訴求不符合實證，效果不如口服 itraconazole / terbinafine。
 
 雷射絕對禁忌與重要警示(Paasch 2022 S2k)
+
+皮膚剖面圖：雷射只能氣化表層，深處的痣細胞還在。先確認是不是良性，比怎麼除掉更重要。依本文內容整理；本站自繪示意圖。
 S2k 100% 共識：色素性黑色素細胞痣（melanocytic nevus）不建議用雷射處理 — 雷射只能氣化表層、深部黑色素細胞與惡性細胞仍在、可能掩蓋黑色素瘤之早期變化、延誤診斷。正確流程：先以皮膚鏡（dermoscopy）觀察、可疑者切片送病理排除惡性、確認良性後若仍想處理才考慮雷射或手術切除縫合
 多項適應症 IPL 不建議(Paasch 2022)：雀斑、咖啡牛奶斑、太田 / 顴骨母斑、刺青除色、白斑(308 nm 準分子）、菜花、色素性脂漏性角化症 — 應改用對應波長之 Q-switched 或皮秒雷射；IPL 為「廣譜」非「精準」，適合大面積輕度病灶
 近期(6 個月內）使用口服 A 酸（Isotretinoin）者：傳統建議停藥 6 個月後再做磨皮 / 飛梭（疤痕風險）；近年指引已放寬（2017 ASDS 共識：服藥中或近期停藥者，表淺換膚與非破壞性雷射〔含除毛、血管雷射、非破壞性飛梭〕並無足夠證據需要延後），但須個別評估、深層磨皮仍建議 6 個月
@@ -7279,6 +7322,8 @@ Tags: 圓禿, Alopecia areata
 
 什麼是圓禿？跟一般落髮怎麼分？
 圓禿（Alopecia areata，AA）是一種自體免疫疾病 — 免疫系統錯誤攻擊毛囊，造成邊界清楚的圓形 / 橢圓形禿斑，通常突然出現，患者常常是「洗頭時發現頭皮一塊光」或被理髮師告知。
+
+圓禿是一塊一塊的禿斑；雄性禿從髮線和頭頂慢慢變稀；休止期落髮是整頭一起變稀。依本文內容整理；本站自繪示意圖。
 跟其他常見禿髮的差別：
 
 圓禿
@@ -7330,6 +7375,8 @@ Tags: 圓禿, Alopecia areata
 持續超過半年定義為慢性圓禿，治療反應較差。
 如何診斷？需要切片嗎？
 多數情況下理學檢查 + 皮膚鏡（trichoscopy）就能確診，看到：
+
+多數情況檢查頭皮、用皮膚鏡看就能確診，少數才需要切片。依本文內容整理；本站自繪示意圖。
 驚嘆號狀斷髮（exclamation-mark hairs） — 圓禿特徵
 黑點（black dots） — 斷在頭皮的髮幹
 邊界清楚的禿斑，皮膚光滑、無發紅、無鱗屑
@@ -7463,16 +7510,15 @@ MACE（major adverse cardiovascular events，重大心血管事件—包括心�
 實務上，口服類固醇仍常作為「橋接治療」（快速壓制活動期），再轉為 JAK 抑制劑長期維持。環孢素與 MTX 在 JAK 不可使用、不可取得時為 off-label 替代方案。BAD 2025 R37 也將 環孢素 / azathioprine（AZA）/ methotrexate（MTX）列為當口服 JAK 抑制劑無法取得時的系統性替代選項，使用前後須遵循各自的 BAD prescribing guideline 進行安全監測 (BAD 2025 R37)。
 使用前的關鍵安全步驟：
 Azathioprine（AZA、硫唑嘌呤）：開始前必須檢測 TPMT（thiopurine methyltransferase，一種代謝酵素—檢測值低的人用 AZA 容易嚴重血球抑制）；中度活性者劑量減半，缺乏者禁用；劑量 1-3 mg/kg/day，前 8 週每 2 週 FBC + LFT、之後每 3 個月一次 (Meggitt 2011, BJD)。
-Methotrexate（MTX，商品名如滅殺除癌錠）：建議先給 5-7.5 mg 試驗劑量（test dose），再每週 7.5-25 mg；同時補充葉酸（folic acid）≥ 5 mg/週（避開 MTX 當天）；基線與每 1-3 個月查 FBC、LFT、U&E、Cr，注意肝纖維化（PIIINP / FibroScan / FIB-4）與罕見肺纖維化；懷孕為絕對禁忌，男性停藥 ≥ 3 個月、女性 ≥ 6 個月才可受孕；避免併用 NSAID、trimethoprim 與大量酒精 (Warren 2016, BJD)。
 
 [... truncated; fetch canonical URL for full text ...]
 
 ---
 ## M 痘（猴痘）皮膚照護
 URL: https://chendermatologist.com/blog/mpox-care
-Updated: 2026-12-26
+Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT5M
+Reading time: PT6M
 Tags: 猴痘, Mpox
 
 M 痘皮膚病灶簡介
@@ -7528,6 +7574,8 @@ M 痘膿皰可能會引起搔癢刺激，但請務必克制搔抓：
 避免性接觸與皮膚密切接觸，直到所有病灶結痂脫落、新皮膚形成
 傷口照護 - 預防續發細菌感染
 TDA 官方建議的處置原則：
+
+膿皰和還沒癒合的傷口，每天照這個順序照顧；不要摳、不要擠。依本文內容整理；本站自繪示意圖。
 原則上不需常規塗抹抗生素藥膏 — 除非出現細菌感染徵象
 對膿皰和未癒合傷口，每天 1-2 次定期消毒清潔後，塗抹凡士林或優碘藥膏後覆蓋紗布並用膠帶固定
 覆蓋紗布可減少和衣物摩擦破皮與不適感
@@ -7537,6 +7585,8 @@ TDA 官方建議的處置原則：
 局部區域觸摸時溫度較高且疼痛增加
 局部流膿或滲液增加
 發燒重新升高（超過初期病毒性發燒）
+
+換藥時順便看一下有沒有這四種變化。依本文內容整理；本站自繪示意圖。
 預防疤痕與色素沉澱
 疤痕預防最關鍵的時期是急性期到痂皮脫落前（約一個月內）：
 良好傷口照護 + 避免抓破 + 預防續發細菌感染是最重要的
@@ -7574,11 +7624,13 @@ UpToDate: Mpox (Monkeypox) virus infection: Clinical manifestations and diagnosi
 URL: https://chendermatologist.com/blog/hidradenitis-suppurativa
 Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT12M
+Reading time: PT13M
 Tags: 化膿性汗腺炎, HS
 
 什麼是化膿性汗腺炎？
 化膿性汗腺炎（hidradenitis suppurativa, HS）名字有「汗腺」兩字，但真正的問題不在汗腺，而在毛囊。其核心病理：
+
+毛囊塞住後破裂、發炎，一再反覆就會在皮膚底下形成通道；越早治療越好。依本文內容整理；本站自繪示意圖。
 毛囊阻塞（像痘痘的粉刺，但發生在皺褶處）
 毛囊破裂，內容物外流到真皮
 慢性發炎，形成腫痛結節 / 膿瘍
@@ -7614,6 +7666,8 @@ BMI 過高 / 肥胖 — 強相關，減重可改善
 HS 不是「衛生問題」，跟「不洗澡」無關。是免疫與毛囊微環境失衡。
 如何診斷？常見誤診
 HS 是臨床診斷，不需切片或抽血。三大條件：
+
+常長在皮膚互相摩擦的皺褶處；同一個地方一直反覆，要想到不只是單純的膿包。依本文內容整理；本站自繪示意圖。
 典型病灶：腋下、鼠蹊、臀部等部位的反覆紅腫膿痛結節 / 膿瘍 / 通道
 典型部位：頂漿腺（apocrine gland）分布區（腋下、鼠蹊、臀部、乳下、會陰）
 慢性反覆性：每 6 個月 ≥ 2 次發作
@@ -7623,6 +7677,8 @@ HS 是臨床診斷，不需切片或抽血。三大條件：
 皮脂腺囊腫 — 切除後仍復發
 性病（性傳染病，STI）膿包 — 性器官部位被誤判
 Hurley 嚴重度分期
+
+醫師用 Hurley 分期看嚴重度，以最嚴重的部位為準。依本文內容整理；本站自繪示意圖。
 分期
 表現
 治療策略
@@ -7796,17 +7852,15 @@ CO2 雷射消融
 心理支持：HS 對心理衝擊大，主動尋求心理治療或加入病友社群
 常見問題
 HS 健保有給付什麼？
-健保給付規定：口服 Doxycycline、Minocycline 列於健保第一線抗微生物製劑品名表（藥品給付規定附表一）；口服 Acitretin 依 §13.5 須檢具病患同意書與確定診斷病歷；外用 Clindamycin 健保有給付（依醫師處方）；口服 Lymecycline、口服 Spironolactone、複方口服避孕藥在藥品給付規定沒有額外限制條文，是否給付以醫師處方當下的健保收載品項為準。切開引流屬醫療服務給付項目（如 48007C 小膿瘍切開、51020C 切開排膿）。自 2025/7/1 起 Secukinumab（可善挺）依 NHI 有條件給付中重度 HS（需符合 PASS 條件）。Adalimumab 自 2026/12/1 起健保有條件給付 HS，詳細條件以健保署公告為準。不給付：雷射除毛（不在醫療服務給付項目內，屬自費）。廣泛切除與重建手術的健保給付與否，請依醫療院所當下說明。
-HS 會不會自己好？要治多久？
 
 [... truncated; fetch canonical URL for full text ...]
 
 ---
 ## 標靶藥物（TKI）皮膚副作用
 URL: https://chendermatologist.com/blog/targeted-therapy-skin
-Updated: 2026-11-19
+Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT7M
+Reading time: PT9M
 Tags: 標靶藥物, Targeted therapy skin
 
 常見的 TKI / 標靶藥物有哪些？
@@ -7859,6 +7913,8 @@ Grade 3（重度）：無法自理，需協助 → 暫停 TKI，積極處理，�
 Grade 4（危及生命）：住院、急救 → 立即停藥
 痤瘡樣皮疹（acneiform rash）
 EGFR 抑制劑最常見、最具代表性的副作用。發生率 50-90%，通常用藥 1-2 週開始出現，3-4 週達高峰。表現：
+
+標靶藥引起的痤瘡樣皮疹沒有粉刺；藥膏與口服藥要由醫師依嚴重度開立。依本文內容整理；本站自繪示意圖。
 類似青春痘的紅色丘疹和膿皰，但沒有粉刺（這是與一般痤瘡的關鍵差異）
 分布：臉部（尤其鼻部、額頭）、頸部、上胸、上背
 常伴隨刺痛、發癢、乾燥
@@ -7908,6 +7964,8 @@ EGFR 抑制劑會抑制皮脂腺與皮膚屏障功能，造成嚴重乾燥（發
 多數變化在停藥後可逆。可考慮外用 Minoxidil 5% 促進毛髮再生（需與醫師討論）。
 手足皮膚反應（Hand-Foot Skin Reaction, HFSR）
 VEGF / 多激酶抑制劑（Sorafenib、Sunitinib、Regorafenib）最常見的副作用，發生率 30-60%。表現：
+
+標靶藥的手足皮膚反應集中在受壓的部位，化療的手足症候群是瀰漫性紅斑；圖只幫助理解，實際由醫師判斷。依本文內容整理；本站自繪示意圖。
 手掌 / 腳掌受壓部位（指腹、足跟）起角化斑塊、水泡、疼痛、皸裂
 不同於化療造成的「手足症候群」（那是 5-FU、Capecitabine 引起的瀰漫性紅斑）
 處置：
@@ -7934,6 +7992,8 @@ Grade 4
 飲食建議：軟、淡、不刺激，避酒精、菸、辛辣、酸性食物。使用無酒精漱口水。
 預防策略 — 開始用藥前後該做的事
 TDA 2024 共識強調「主動預防」優於「被動處理」：
+
+開始用藥後常見皮膚變化的大概時間；每個人和每種藥不一樣，痤瘡樣皮疹是 EGFR 抑制劑最常見的副作用。依本文內容整理；本站自繪示意圖。
 用藥前評估：皮膚狀況基準照、教育皮膚副作用預期、轉介皮膚科建立合作
 第 1 天起每日保濕：厚塗保濕霜，即使還沒出現乾燥
 嚴格防曬：SPF 50+ 物理性防曬，EGFR 抑制劑會增加光敏感
@@ -7974,9 +8034,9 @@ UpToDate: Acneiform eruption secondary to epidermal growth factor receptor (EGFR
 ---
 ## 外用類固醇完整指南
 URL: https://chendermatologist.com/blog/topical-steroids-guide
-Updated: 2026-12-17
+Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT11M
+Reading time: PT13M
 Tags: 外用類固醇, Topical steroids
 
 為什麼皮膚科常開類固醇藥膏？
@@ -8026,6 +8086,8 @@ Hydrocortisone 1%（部分為指示用藥）
 
 不同部位該用哪一級？
 皮膚厚度與穿透率不同，部位決定強度選擇：
+
+顏色越深，代表那個部位通常需要越強的類固醇；外陰、肛門周圍等其他部位請看下表。依本文內容整理；本站自繪示意圖。
 部位
 建議等級
 原因
@@ -8068,6 +8130,8 @@ Class I-III 液劑 / 洗髮精
 
 指尖單位（Fingertip Unit, FTU）— 擦多少才夠？
 1 FTU = 從成人食指指尖到第一指節擠出的藥膏量（約 0.5 g），可以塗 2 個成人手掌的面積（約佔身體 2%）。各部位約需：
+
+1 個指尖單位約 0.5 克，可以擦 2 個成人手掌的面積；其他部位與兒童的用量看下表。依本文內容整理；本站自繪示意圖。
 部位
 FTU（成人）
 FTU（2-5 歲兒童）
@@ -8103,6 +8167,8 @@ FTU（2-5 歲兒童）
 實務：擠出長度 ≈ 一個指節，薄塗即可，不要厚抹。「擦了油亮的一層」就是太多了 — 應該是按摩進去後皮膚摸起來幾乎沒有殘留。
 擦多久？週末療法是什麼？
 大多數情況下：
+
+先每天擦把發炎壓下來，好轉後改成週末擦藥，減少復發。每個人的時間由醫師決定。依本文內容整理；本站自繪示意圖。
 急性期（剛發作）每天 1-2 次連用 7-14 天，病灶 80% 改善後減量
 進入維持期：改「週末療法（Weekend therapy）」 — 一週只在週六、週日塗 2 次，平日改用保濕
 急性期超過 4 週仍未改善 → 重新評估診斷，或升級到 TCI / 光療 / 全身性藥
@@ -8229,7 +8295,6 @@ Triamcinolone 0.5% 是 Class III（中強），mometasone 0.1% 乳膏是 Class I
 參考資料
 Werfel T, et al. S3 Guideline Atopic Dermatitis Part 1 — General aspects, topical and non-drug therapies (2024).J Dtsch Dermatol Ges. 2024;22(1):137-153. 「來源」
 Wollenberg A, et al. ETFAD/EADV Eczema task force 2020 position paper. J Eur Acad Dermatol Venereol. 2020. 「來源」
-Eichenfield LF, et al. AAD Guidelines of care for atopic dermatitis. J Am Acad Dermatol. 2014;70(2):338-351. 「來源」
 
 [... truncated; fetch canonical URL for full text ...]
 
@@ -8238,11 +8303,13 @@ Eichenfield LF, et al. AAD Guidelines of care for atopic dermatitis. J Am Acad D
 URL: https://chendermatologist.com/blog/biologics-overview
 Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT12M
+Reading time: PT14M
 Tags: 生物製劑, Biologics
 
 什麼是生物製劑？跟一般藥不同？
 傳統小分子藥物，如類固醇、methotrexate、環孢素（cyclosporine），透過「廣泛抑制免疫」達到效果，副作用較多。生物製劑與新一代小分子標靶藥物則是「精準擊中特定發炎路徑」：
+
+傳統藥把免疫反應廣泛壓低；生物製劑和小分子標靶藥只擋特定的發炎路徑。圖中不同形狀代表不同的發炎訊號，只是示意。依本文內容整理；本站自繪示意圖。
 生物製劑（Biologics）：大分子蛋白質（通常是單株抗體)，需注射（皮下或靜脈）。例：Dupilumab、Adalimumab、Secukinumab、Guselkumab
 小分子標靶藥（Small molecules）：小分子化學合成，可口服。例：JAK 抑制劑（Upadacitinib、Abrocitinib）、PDE-4 抑制劑（Apremilast）、TYK2 抑制劑（Deucravacitinib）
 兩類都比傳統藥物更專一、副作用更輕、療效更強，但價格較高，且許多有健保條件給付。
@@ -8252,6 +8319,8 @@ Tags: 生物製劑, Biologics
 
 使用前必要篩檢（共通）
 幾乎所有生物製劑與 JAK 抑制劑使用前都需：
+
+幾乎所有生物製劑與 JAK 抑制劑使用前都需要這些檢查，開始後也要定期追蹤；實際項目由醫師決定。依本文內容整理；本站自繪示意圖。
 結核病（IGRA / X 光） — 最重要，潛伏結核需先治療
 B 型肝炎、C 型肝炎（HBsAg、anti-HBc、anti-HCV）— 帶原者需評估抗病毒
 HIV
@@ -8536,11 +8605,6 @@ Ruxolitinib 1.5%（Opzelura）
 JAK1/2 抑制劑
 外用乳霜
 每天 2 次，持續 ≥ 24 週
-F-VASI 75 第 24 週約 30%、第 52 週約 50%(TRuE-V1/V2)
-自費（健保不給付）；健保給付規定中的 ruxolitinib 為口服 Jakavi，不含外用乳霜
-
-詳細看 白斑（Vitiligo）完整衛教。
-健保 vs 自費
 
 [... truncated; fetch canonical URL for full text ...]
 
@@ -8549,7 +8613,7 @@ F-VASI 75 第 24 週約 30%、第 52 週約 50%(TRuE-V1/V2)
 URL: https://chendermatologist.com/blog/skin-whitening-agents
 Updated: 2026-12-27
 Section: Products & Drugs
-Reading time: PT8M
+Reading time: PT9M
 Tags: 美白, Whitening agents
 
 氫醌（Hydroquinone，對苯二酚）— 黃金標準
@@ -8749,6 +8813,8 @@ Hydroquinone 衍生物
 
 如何搭配？早 C 晚 A 與其他組合
 實務常見搭配：
+
+剛開始用的人，先從保濕、防曬、菸鹼醯胺和維他命 C 開始就好。依本文內容整理；本站自繪示意圖。
 早：洗臉 → 維他命 C 精華 → 菸鹼醯胺 → 保濕 → 防曬 SPF 50+（含氧化鐵更佳）
 晚：洗臉 → A 酸 / A 醇（隔天）或氫醌（若處方中）→ 保濕
 非「早 C 晚 A」夜晚：用杜鵑花酸或菸鹼醯胺替代
@@ -8802,6 +8868,8 @@ Tri-Luma 三合一
 常見問題
 美白藥膏多久看到效果？
 多數需連續使用 8-12 週才看明顯改變，完整療效要 4-6 個月。心急會反黑 — 黑色素代謝週期就是 28-40 天，沒有「7 天淨白」這回事。
+
+上圖是大多數成分見效的時間；下圖紅線是最晚要停的時間，實際由醫師決定。依本文內容整理；本站自繪示意圖。
 網路上「神級美白藥膏」可以買嗎？
 強烈不建議。台灣食藥署歷年抽查不合格美白藥膏中，常驗出違法添加汞、超強效類固醇、未登記 Hydroquinone 高濃度。短期看似有效是因為皮膚發炎被類固醇壓住或汞抑制黑色素，長期傷腎、傷神經、皮膚萎縮、戒斷反彈。有效美白成分都是處方藥，合法管道才安全。
 美白藥膏會反黑嗎？
@@ -8858,6 +8926,8 @@ UVA：造成曬黑、皺紋、肝斑、長期 DNA 損傷，能穿透一般玻璃
 迷思 2：陰天 / 下雨可以省防曬
 「今天又陰又冷，擦防曬太浪費了。」陰天 UVA 仍可達晴天的 80%。雲層擋住的是部分 UVB（讓你不那麼容易曬傷），但UVA 穿透雲層的能力很強，陰天 UVA 強度可達晴天 80%。如果你只在「曬到太陽很燙」才擦防曬，等於只防了一半的紫外線傷害。長期累積下來會看到老化、斑點、紋路加重。
 迷思 3：SPF 越高效果越好
+
+SPF 是用標準厚度測出來的；擦得薄，保護力就跟著變低。皮膚剖面的厚度與光線是示意，不是實際比例。依本文內容整理；本站自繪示意圖。
 「SPF 100 是 SPF 50 的兩倍效果吧？」SPF 30 已擋掉 ~ 97% 的 UVB，SPF 50 擋 ~ 98%，SPF 100 擋 ~ 99% — 邊際效益很小。SPF 是對 UVB 的防護指數，不代表 UVA 防護（UVA 看 PA / PPD / 廣譜標示）。SPF 30 與 SPF 100 之間的實際差別只有 2-3 個百分點，但是使用習慣的影響遠大於 SPF 數字 — 大多數人實際擦的厚度只有實驗室測試厚度的 1/3，等於你的 SPF 50 在臉上實際大概只有 SPF 17。
 關鍵不是 SPF 數字，是「擦夠厚 + 規律補擦」。日常臉部建議 SPF 30+ 廣譜防曬，擦約一個 5 元硬幣大小的量。
 迷思 4：物理防曬一定比化學防曬好
@@ -8865,6 +8935,8 @@ UVA：造成曬黑、皺紋、肝斑、長期 DNA 損傷，能穿透一般玻璃
 化學（有機）防曬：Avobenzone、Tinosorb、Mexoryl 等。質地清爽、透明、防護廣譜。少數成分（如 oxybenzone、octinoxate）對珊瑚礁不友善，夏威夷與某些國家已禁用，但近年新一代化學防曬劑（Tinosorb S/M、Mexoryl SX/XL、Uvinul A Plus）安全性與穩定性都很好。
 「化學防曬被吸收進身體」是 2019–2020 年 FDA 兩篇研究後的網路恐慌，研究證實能在血中驗到防曬成分，但並未證實有任何健康危害；FDA 目前仍允許這些化學防曬劑販售，只是要求廠商補充安全性資料，2026 年也新增了 bemotrizinol（Tinosorb S）為可用成分。對絕大多數使用者來說，兩種都安全有效，挑你皮膚耐受、會持續使用的就好。
 迷思 5：一天擦一次就夠
+
+早上擦一次撐不了一整天，什麼時候補，看你人在哪裡、有沒有流汗或下水。依本文內容整理；本站自繪示意圖。
 「早上出門擦了，撐一整天沒問題。」流汗、擦臉、流油、口罩摩擦都會讓防曬掉，需要補擦。防曬擦上之後，保護力會隨時間下降（因為被汗 / 油 / 摩擦帶走）。下午仍在戶外或靠窗位置者，建議：
 用防曬噴霧、棒狀防曬、防曬粉、防曬蜜粉來補擦，不會破壞底妝
 每 2-3 小時補一次
@@ -8913,10 +8985,12 @@ UpToDate: Selection of sunscreen and sun-protective measures. 「來源」
 URL: https://chendermatologist.com/blog/melasma-myths
 Updated: 2026-12-27
 Section: Myths & Facts
-Reading time: PT8M
+Reading time: PT9M
 Tags: 肝斑, Melasma
 
 迷思 1：肝斑就是曬斑，不過比較深
+
+位置、邊緣和顏色是分辨的線索；分錯就會治錯，要請皮膚科醫師當面看。依本文內容整理；本站自繪示意圖。
 「我臉頰兩邊有一塊一塊深色的，應該就是曬斑吧？」肝斑跟曬斑、雀斑、顴骨母斑、發炎後色素沉澱是不同疾病，治療方式天差地遠。常見色素病灶的快速辨別：
 肝斑（Melasma）分布：對稱、額頭、雙頰、上唇、下巴
 邊界：模糊、片狀
@@ -8957,6 +9031,8 @@ Tags: 肝斑, Melasma
 氫醌停藥不會「反黑」，但不防曬會曬黑 — 民眾常誤會這兩件事
 美國 FDA 將非處方（OTC）氫醌下架後，合法的途徑是皮膚科處方
 迷思 4：停藥就會反黑，所以乾脆不要用
+
+藥膏慢慢減，同時換上維持期的藥膏（例如杜鵑花酸、外用傳明酸），防曬從頭到尾都不能停。每一步要多久由你的醫師決定。依本文內容整理；本站自繪示意圖。
 「我聽說一停藥就反黑回去，還更嚴重，那不如不要碰。」研究顯示，妥善停藥（逐漸減量 + 改用維持期藥物)不會反黑；真正的「反黑」幾乎都是沒做防曬。停藥後的標準作法：
 不要直接停：從每天 1 次，改成每週 3 次，再改成每週 1-2 次
 同時轉用維持期成分：杜鵑花酸 15-20%（孕婦也可用）、傳明酸外用、菸鹼醯胺（niacinamide）5-10%、維他命 C(L-AA) 10-20%
@@ -8972,16 +9048,21 @@ UVB
 備註
 
 純化學防曬
-
+有擋
+有擋
+擋不住
 對肝斑保護不夠
 
 純物理（白色）
-
+有擋
+有擋
 有限
 白白厚厚
 
 有色物理 + 氧化鐵
-
+有擋
+有擋
+有擋
 可阻擋可見光，適合肝斑
 
 BB / CC 霜
@@ -9033,7 +9114,7 @@ UpToDate: Melasma: Management. Accessed 2026.
 URL: https://chendermatologist.com/blog/rosacea-myths
 Updated: 2026-12-27
 Section: Myths & Facts
-Reading time: PT22M
+Reading time: PT23M
 Tags: 酒糟肌, Rosacea
 
 什麼是玫瑰痤瘡（酒糟肌）？
@@ -9154,9 +9235,9 @@ Brimonidine 0.33% gel（R11 ↑、德國 S2k ↑↑）、Oxymetazoline 1% cream�
 ---
 ## 落髮 / 雄性禿 7 大迷思
 URL: https://chendermatologist.com/blog/hairloss-myths
-Updated: 2026-12-17
+Updated: 2026-12-27
 Section: Myths & Facts
-Reading time: PT9M
+Reading time: PT10M
 Tags: 落髮, Hair loss
 
 迷思 1：每天掉一點頭髮就是要禿了
@@ -9167,6 +9248,8 @@ Tags: 落髮, Hair loss
 頭皮明顯透出？：陽光下從上往下拍能看到頭皮
 真正要警覺的是「掉得多 + 長不回來」；單純掉得多但新冒同步補（休止期落髮）通常 3-6 個月會自行恢復。
 迷思 2：染髮 / 燙髮會讓我掉髮
+
+染燙會讓頭髮分岔、斷裂，但不會傷到皮膚裡的毛囊。依本文內容整理；本站自繪示意圖。
 「我染了一次頭髮，然後就一直掉，一定是染髮害的！」染燙會「傷髮絲」（分岔、斷裂），但不會傷毛囊、不會造成真正的「掉髮」。區分兩件事：
 頭髮從中間斷裂（染燙傷害）：看起來像掉，但實際是斷髮。可改善護髮、降低燙染頻率即可。
 頭髮從毛囊脫落（真正落髮）：這是雄性禿、休止期、圓禿等疾病。染髮不會造成。
@@ -9186,6 +9269,8 @@ Tags: 落髮, Hair loss
 何首烏在中醫古籍是「補肝腎、益精血」用，但無實證對雄性禿有效；反而 2018 年起多國衛生機關陸續發出何首烏導致急性肝炎的警示。
 
 迷思 5:Minoxidil 副作用很多，我不要用
+
+初期掉髮是正常過程，不要在這時候放棄。圖中頭髮多寡只是示意。依本文內容整理；本站自繪示意圖。
 「聽說 Minoxidil 一停就掉光，而且會長毛在臉上。」有依賴性沒錯，但「停藥就掉光」是恐嚇。多數人副作用很輕，長毛問題有解。常見副作用與處理：
 頭皮癢 / 頭皮屑：有些對丙二醇（propylene glycol）過敏 → 改泡沫（foam）劑型，沒這成分
 初期掉髮（shedding）：頭 4-6 週會看到掉髮量增加 — 這是「把休止期的舊髮推出去，讓新髮長出來」的正常過程，堅持下去
@@ -9290,6 +9375,8 @@ Tags: 足癬, Tinea
 同樣穿不透氣的鞋，有的人得有的人不得 — 跟是否曾接觸過菌、皮膚屏障狀態、免疫力都有關
 所以預防策略是「避免接觸 + 保持乾燥」雙管齊下，不只是「換透氣鞋」就完事。
 迷思 2：灰指甲塗藥膏每天擦就會好
+
+指甲側面剖開的樣子。黴菌躲在指甲下面，一般藥膏穿不過去。用哪一種治療由醫師評估。依本文內容整理；本站自繪示意圖。
 「藥師推薦這條灰指甲藥膏，我每天擦一定會好。」多數中重度灰指甲塗藥膏無效。指甲太厚、藥膏無法穿透 → 真正治療常需要口服或專門設計的指甲油劑型。灰指甲（甲癬）治療的關鍵理解：
 一般皮膚藥膏（克黴速、療黴舒霜等）塗在指甲上幾乎無效 — 指甲是緻密角質，藥膏無法穿透到指甲下感染處
 專門設計的「指甲油劑型」（如 Efinaconazole 灰甲淨 Jublia、Tavaborole)：有特殊穿透劑，療效尚可，但每天 1 次連續用 48 週，治癒率約 18-55%
@@ -9297,6 +9384,8 @@ Tags: 足癬, Tinea
 嚴重者可考慮：雷射、化學去甲、外科拔甲（僅嚴重感染拒絕口服者）
 越早治越好。一根感染指甲幾年內會傳到其他指甲、傳到對腳、再傳給家人 — 拖到全部 10 根都灰，療程拖更久、費用更貴。
 迷思 3：香港腳跟家人住一起一定會傳染
+
+一起住不一定會傳染，做好這三件事可以大幅降低風險。依本文內容整理；本站自繪示意圖。
 「我有香港腳，以後跟家人共用拖鞋他們一定會被感染。」會傳染但不像想像中容易。注意 3 件事就能大幅降低風險。傳染管道：
 共用拖鞋、襪子、毛巾、指甲剪
 共用浴室地板（尤其潮濕磁磚）、地毯
@@ -9424,9 +9513,9 @@ UpToDate: Onychomycosis: Management. Accessed 2026. 「來源」
 ---
 ## 異位性皮膚炎完整介紹：症狀、診斷、治療、日常照護與健保給付
 URL: https://chendermatologist.com/blog/atopic-dermatitis-overview
-Updated: 2026-11-21
+Updated: 2026-12-27
 Section: Treatment & Therapy
-Reading time: PT71M
+Reading time: PT72M
 Tags: 異位性皮膚炎, Atopic dermatitis
 
 30 秒重點
@@ -9467,7 +9556,7 @@ Tags: 異位性皮膚炎, Atopic dermatitis
 
 癢—抓—發炎的惡性循環，以及打斷循環的方法。依臺灣共識 [1] 與國外研究文獻 [15]；本站自繪示意圖。
 
-異位性皮膚炎在不同年齡常出現的位置（整理自臺灣共識與國外研究文獻 [1][13]）。本站自繪示意圖。
+粉紅色＝常見的位置，每個人不一定相同；成人也常長在眼皮。約 60% 在 1 歲內發病。依本文內容整理；本站自繪示意圖。
 
 嬰幼兒（0–2 歲）：臉頰、頭皮和手腳外側的紅色、脫屑、結痂病灶，嚴重時會滲液；範圍可以很廣，但尿布區通常比較少長 [13]。
 
@@ -9541,6 +9630,8 @@ Tags: 異位性皮膚炎, Atopic dermatitis
 
 皮膚看起來好了，底下其實還有輕微發炎和屏障問題。對常常發作的部位，好了之後繼續每週擦 1–2 次外用類固醇或 tacrolimus 軟膏，再加上每天的潤膚劑，比只擦潤膚劑更能預防復發 [1][12]。美國過敏學會聯合工作小組（JTF）整理的試驗中，主動維持組有 38% 復發，只在發作時才擦的一組則是 69% [11]。
 
+圓點是示意，不是固定的擦藥日；臉、脖子、皺褶處的類固醇要用得更短。抗發炎藥指外用類固醇或 tacrolimus 軟膏，依醫師指示使用。依本文內容整理；本站自繪示意圖。
+
 主動維持 vs 只在發作時擦藥的復發比例。資料來源：AAAAI/ACAAI 聯合工作小組 2023 指引摘要 [11]；本站依原文數據重繪。
 
 發作時怎麼辦？「發作」是指症狀變差到需要加強治療。這時恢復每天擦抗發炎藥（照醫師給的強度與次數），並增加潤膚次數；連續治療約 2–4 週後，再減回醫師安排的維持用法（臺灣共識為每週 1–2 次 [1]，國外文獻為每週 2–3 天 [15]）。最好和醫師事先討論一份自己的「行動計畫」[11]；加強照顧後仍不好、或一年發作多次，請回診（見「什麼時候要盡快就醫」）[15]。
@@ -9548,8 +9639,6 @@ Tags: 異位性皮膚炎, Atopic dermatitis
 非類固醇外用藥
 
 外用鈣調磷酸酶抑制劑（tacrolimus 軟膏、pimecrolimus 乳膏）：不會讓皮膚變薄，適合臉、眼皮、脖子、皺褶處、生殖器，或需要長期擦的地方 [1][15]。剛開始幾天常有灼熱、刺癢感，通常會慢慢減輕；急性發作時先用類固醇壓下來再換，可以減少不適 [1]。美國仿單仍有根據少數淋巴瘤報告而加註的警語；AAD 成人指引認為淋巴瘤絕對風險很低，兒童指引、JTF 與臺灣共識認為現有資料不支持兩者有關，加拿大已在 2021 年移除這個警語 [1][4][8][11]。小提醒：剛擦會灼熱時，可先把藥管冷藏 15–20 分鐘 [15]；除非醫師指示，不要用保鮮膜等封閉包覆 [1]；擦藥期間注意防曬 [2]。
-
-crisaborole 軟膏（PDE4 抑制劑）：用於輕度到中度，臺灣許可證適用成人及 3 個月以上兒童 [28]；擦藥處刺痛較常見 [15]。健保藥品給付規定未列此藥的專條 [27]。
 
 
 [... truncated; fetch canonical URL for full text ...]
