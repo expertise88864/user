@@ -17,7 +17,7 @@
   var WIDE = /[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]/;
   var ATTRS = ['title', 'aria-label', 'placeholder', 'alt'];
   var PUNCT = { '\uff08': ' (', '\uff09': ')', '\uff1a': ': ', '\uff1b': '; ', '\u3001': ', ',
-                '\uff0c': ', ', '\u3002': '. ' };
+                '\uff0c': ', ', '\u3002': '. ', '\u300c': '\u201c', '\u300d': '\u201d' };
 
   function has(key) { return Object.prototype.hasOwnProperty.call(T, key); }
 
@@ -72,13 +72,14 @@
     // Chinese needs no space beside inline markup; English words do.
     if (inline(node.previousSibling) && /^[A-Za-z0-9(+\u2014\u00b1]/.test(next)) next = ' ' + next;
     if (inline(node.nextSibling) && next && !/[\s(]$/.test(next)) next += ' ';
-    node.nodeValue = next;
+    // Writing the same text back would notify the observer again, without end.
+    if (next !== node.nodeValue) node.nodeValue = next;
   }
 
   function fixElement(el) {
     for (var i = 0; i < ATTRS.length; i++) {
-      var next = translate(el.getAttribute(ATTRS[i]));
-      if (next) el.setAttribute(ATTRS[i], next);
+      var value = el.getAttribute(ATTRS[i]), next = translate(value);
+      if (next && next !== value) el.setAttribute(ATTRS[i], next);
     }
     // A calculator's guide link opens the English guide.
     if (el.classList.contains('dn-calc-tools-link')) {

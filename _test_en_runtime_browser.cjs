@@ -58,6 +58,35 @@ module.exports = async function checkEnglishRuntime(browser) {
       rows.push({ lang, slug, figures: result.keys.length });
       await page.close();
     }
+    // A saved reading position: the prompt quotes an English heading in Chinese quotation
+    // marks. Rewriting a text with itself would notify the observer again without end.
+    const page = await context.newPage();
+    await page.route('**/*', route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="en"><body><article class="max-w-3xl"><div id="proseZh" class="prose"><h2 id="a">Treatment Options</h2><p style="height:9000px">Text</p></div></article></body></html>' }));
+    await page.goto('https://en-runtime.test/en/blog/fixture');
+    await page.evaluate(() => {
+      localStorage.setItem('dn:scroll:fixture', JSON.stringify({ y: 4000, pct: 40, ts: Date.now() - 1000, h2: 'Treatment Options' }));
+      window.DN = { currentSlug: () => 'fixture' };
+    });
+    await page.addScriptTag({ content: runtime });
+    await page.addScriptTag({ content: sources[1] });
+    const resumed = await Promise.race([
+      page.evaluate(async () => {
+        DN.bindScrollMemory();
+        await new Promise(done => setTimeout(done, 900));
+        const odd = document.createElement('p');
+        odd.innerHTML = '<i title="〔x〕">〔x〕</i>';  // full-width marks without an English form
+        document.body.appendChild(odd);
+        await new Promise(done => setTimeout(done, 100));
+        const toast = document.getElementById('dn-resume-toast');
+        return { toast: toast && toast.innerText, odd: odd.textContent + odd.firstChild.title };
+      }),
+      new Promise(done => setTimeout(done, 15000, 'the page froze')),
+    ]);
+    assert.notEqual(resumed, 'the page froze');
+    assert.match(resumed.toast, /40%[\s\S]*\u201cTreatment Options\u201d/);
+    assert.doesNotMatch(resumed.toast, /[\u3000-\u303f\u3400-\u9fff]/, 'the prompt reads English');
+    assert.equal(resumed.odd, '〔x〕〔x〕');
+    await page.close();
     assert.equal(keys.size, 17, 'every older drawing was checked');
   } finally { await context.close(); }
   return { checked: rows.length, rows };
