@@ -2,109 +2,109 @@
   "scope": "Existing valid UI output identity, not approval of medical correctness",
   "snapshots": {
     "SCORAD": {
-      "initial": "25cd3464db99bccd69f9b5eebd4801b221e1d636feb91c3a3d7fee64298da4a3",
+      "initial": "485d81a0796f8a989d401cb4527d5320165eb1a7c30fbd7d8cff5703fca9d268",
       "min": "edc73be51d63be1d01bce4a081da8286a4e2568b450e7175c77bddab0ac75b2b",
       "max": "73cc6c7403c5fb76352bbcd4ee1b8febadd65bb8eb52593e0b6edb862851bbeb",
       "middle": "c73934bd0506d658539d49dec9070dad7cea0380fa72bda5acaeddd6c6827abb"
     },
     "SALT": {
-      "initial": "063d051cfea213617c9bd6fc7dd6d6fbe126f72ce9e5260bcbbe790d11865e33",
+      "initial": "877ea70575b034e61aa7a87992bb466bcf198d942e5ae1e8435a0645256723a3",
       "min": "063d051cfea213617c9bd6fc7dd6d6fbe126f72ce9e5260bcbbe790d11865e33",
       "max": "e806ee6e320de6187483e60f06f85de96d9e1b0ef7a074ff9a89932b554b127f",
       "middle": "0e4c92f36fc9b8c4e72d9a3731700deddfd3c16417e205b1251bd2ba14e6bc3c"
     },
     "UAS7": {
-      "initial": "fb81806a995ed50d1823ed44207bacf920e58a598781d076631765add17b861b",
+      "initial": "4f1df1d7f48f5ff1ef2b775c747a14d515d911e64fa2f3b0c7e5b29988e1e187",
       "min": "fb81806a995ed50d1823ed44207bacf920e58a598781d076631765add17b861b",
       "max": "17a23219b84b89281dc597a8cb38dfa9992a77c04e6714e0bb4844167a9cb69c",
       "middle": "2325f907b3c17b58137f60693fb4cc988a669927e1ba80c0d13a6dc964381456"
     },
     "PASI": {
-      "initial": "4ce684327112be95fa148c5605b6a6fc83cbd5ff508bfff1fe4bbd58b8245fa8",
+      "initial": "cd982bf263c832d7f506d6d4fb48b553f5cf48c8fad20055485318947a2f60cd",
       "min": "4ce684327112be95fa148c5605b6a6fc83cbd5ff508bfff1fe4bbd58b8245fa8",
       "max": "ed8cca58083d72ba0d630eb34a5791a9d8b55b4bfe771359052e2be026d1a8ce",
       "middle": "36df5a2faf55fba0fd3715d3b9976fc8f437b89d70d1ddd4b4a1671851dc041f"
     },
     "DLQI": {
-      "initial": "7513cfe628d765ba6fb516f24a010b412bcb1cf912cff54791189331b47231bc",
+      "initial": "bad0c4b30e4682597ac57f19dfb708733b5d737e15607de42e75ef98072cf077",
       "min": "7513cfe628d765ba6fb516f24a010b412bcb1cf912cff54791189331b47231bc",
       "max": "aadbfc33b8f8227bcc190223bc951c5783fc7f1190e5b6ef1e0fddb4c8dfa271",
       "middle": "cd9623ad3a2e4547688d114570db68e5d4499c8621f097294c01a04cda37eeba"
     },
     "Hurley": {
-      "initial": "a0e10e0b1a8957bc5d75890c7a2d125eb72e041dfc015d6e61e5bf4feeb13c04",
+      "initial": "16b83933dd9973c0a8824119af6ed36da85a9d48b3ad2978c1790a6ee1a2e0c6",
       "min": "a0e10e0b1a8957bc5d75890c7a2d125eb72e041dfc015d6e61e5bf4feeb13c04",
       "max": "044c342a3c417309381680083b23afb742ca85207a7a96b271b4a990ac2889df",
       "middle": "9a6636083be355bb6e0f4b529b21ee1a37ff44c5fae388807321c53d00c73264"
     },
     "HairScale": {
-      "initial": "6778f18b19decd3b42efeb4e6439cf4b970988936defead41887413309c27ab4",
+      "initial": "4321eba7706b478bf1db45c2d9a9862896f1f6c7b8ce2295c23131cfc7d9cb86",
       "min": "6778f18b19decd3b42efeb4e6439cf4b970988936defead41887413309c27ab4",
       "max": "aa1e01f95a4423974286415276e1cc4ad190ef033a28954513fcdd931dad3771",
       "middle": "2acdce5b528037498e4eda59530240426ec6e276ac34222bd3928ea70413b210"
     },
     "Fitzpatrick": {
-      "initial": "b463bec452f354e83b1c1da8057f10de489f48e5bb8e217f1438553ec4e41859",
+      "initial": "04b88fc4e29f2886b7e13ea9b465136636055f4c6017a89c174b4f2d9fe11ad9",
       "min": "b463bec452f354e83b1c1da8057f10de489f48e5bb8e217f1438553ec4e41859",
       "max": "d8d81b71657857da8755539196e88843ca02fa57cfd0a9a5bd4f630e8d2eda39",
       "middle": "d3e8fc451f56849bc734e5bdc4ec8a2b92a266e8865123853c729a6465ecf127"
     },
     "GAGS": {
-      "initial": "9839ad46ad0c4a16f90c2caa6bc5ee564057e0d40c13e4d2bf682655b2b4fff6",
+      "initial": "9ef2632506b68e254c62d78ac2753a6b64a993ce8ea5d11b9ae0c0c688b39bc2",
       "min": "9839ad46ad0c4a16f90c2caa6bc5ee564057e0d40c13e4d2bf682655b2b4fff6",
       "max": "6791fc79abd4849a84f072c7d11ba35bb034da14d050c311abc4875a05603f7f",
       "middle": "1cf5914d0c5f7c1a98aa31639dcf6c0a30269635c158f5ed3d0c4732fedde39c"
     },
     "MASI": {
-      "initial": "2059d26ab35a8852e519cf0f15c46381de7216013269a9145e8790514f5cadfe",
+      "initial": "aacb9d2c241d2a0ee0a0907020a7ab4d35bb1dd06611132a74abb8a10ac32b1d",
       "min": "2059d26ab35a8852e519cf0f15c46381de7216013269a9145e8790514f5cadfe",
       "max": "26efe58cad0c05e496d4aee39d4f5d357da3e20eb8c00958c6d8ad2e6a4a1950",
       "middle": "4230cd8a605bfb0712f48ec19ca73074132289a9581d9d8ae5f5d873ad4f360f"
     },
     "POEM": {
-      "initial": "704ac8c179dc3dc42efc8abb6335b14a0981f856602abb0ea9b02cc0f76f16b3",
+      "initial": "925fc32b3cb0f5590c75648494e8d3edea5a8d2271331014b00451e5b79ca235",
       "min": "704ac8c179dc3dc42efc8abb6335b14a0981f856602abb0ea9b02cc0f76f16b3",
       "max": "283a769abe15c68a9379e4e5b4c3efbf04b4cb7a487d7961b04eb0eacd08dc38",
       "middle": "b4cab49368b9474bebfce73582b0e90505a9fa3c2a1a555ebb78beba306c6b38"
     },
     "IHS4": {
-      "initial": "846291e8fd0d4f4732be5501ec873dbea552d7bd44a87171cd3525ae524bd70e",
+      "initial": "b8ac2f7c9529f924443f62abd8961efd9c617fc8929cb1f7e7480d99b6d3c885",
       "min": "846291e8fd0d4f4732be5501ec873dbea552d7bd44a87171cd3525ae524bd70e",
       "max": "390de0aa8f73c614d3fb6d35d2ee37cb35c336f8a01e3203c0caae8325ba4325",
       "middle": "e6b3a06661f1f3f52dd96b5a863df31dfb968789c5398ef3669cc91757fba1da"
     },
     "NAPSI": {
-      "initial": "56c1c2d7dc780413077d1ce23246a64a2dea8d26d9f3f2e214aa98b211397fd8",
+      "initial": "058f1bed412cde8ccc7a804fbb4de950839f270d3ba46d255c1796033256263e",
       "min": "56c1c2d7dc780413077d1ce23246a64a2dea8d26d9f3f2e214aa98b211397fd8",
       "max": "8be88b1f0bd5ca380547074bbd1ee1abfadc36342dd2d8a9deaf0283c20f5dda",
       "middle": "1a688a4829e6cf3f6abd68c11dc8dc772acf6da39aa98572b6593c884362364f"
     },
     "VASPruritus": {
-      "initial": "df6c2b2f641e4dd65b92a7aa7e91816c3e776763f396b98a9c0f32b939dc6742",
+      "initial": "817da1739d6d89888fb1d92e66ce3b182e55c420f299f6adad168125d02e0818",
       "min": "378178b4289fa400330955edfdf19b2560d216e6e86281ddee9a16ac523e03b4",
       "max": "f3f863ac8843d6133836e920ba59ad4dcc72138f81c4465298bf2f4d9c57f502",
       "middle": "df6c2b2f641e4dd65b92a7aa7e91816c3e776763f396b98a9c0f32b939dc6742"
     },
     "IGA": {
-      "initial": "3f53b017547c79f66c528f5ca781492fef3289e2561c8fef52af584da172c945",
+      "initial": "6119a96d46278d3322aee996c26a2a56415eebdc75ba5c027416d09c1df9b269",
       "min": "3f53b017547c79f66c528f5ca781492fef3289e2561c8fef52af584da172c945",
       "max": "354384766f2f0f90fe2153cbc588da5d9a211bd826c6a0c4ea9ea516c276e769",
       "middle": "cf800564d22c416e6290e783c1f86ce5adaade5706c8f2278e30db8b8ced420e"
     },
     "ASIS": {
-      "initial": "889b83e0aa608ce90fea231b05c66781481a0b5a86391c6d83a523a19b5bbbc3",
-      "min": "889b83e0aa608ce90fea231b05c66781481a0b5a86391c6d83a523a19b5bbbc3",
-      "max": "dee35d7210922162ad04a31c1d66fa91be9fcf57c2082ac7ada783a8704c014f",
-      "middle": "e548bbd9809041e1dce8e12a9c82d1a823ac6772d72e1bb03f524315db084baa"
+      "initial": "884124f7a0121ca44f269a5d2a347c39f50461b1c0dbc11af26aa42f5729cd10",
+      "min": "82f17d9b2cf64f7d416832d096f600897a331296a8dd22019a46a52fff2f8a7e",
+      "max": "4c7466bd618ea6dfdc1a1f16d36e5efa150dd9b08aae630dcf5c6238bd8be7b2",
+      "middle": "06ab4e892a067e7c8b9013065201921ca04d3e6ef3b3b9ce3acfffdf5b04ce20"
     },
     "VASI": {
-      "initial": "1f8addc7bf5014ec6a89dc46b4b22c578134757f75de1e54056a0423be6456eb",
-      "min": "1f8addc7bf5014ec6a89dc46b4b22c578134757f75de1e54056a0423be6456eb",
-      "max": "76c701f54297de7978d1f395b2ac6d9b91a3ccd6e80e230f816f39acc7cc2197",
-      "middle": "36739d5361aa81e494b3c0aeff55b9f4786b8ed4972dc1f7e7b406fd9aecc633"
+      "initial": "61ff1b4999dbf434751fa0df6e0a29c9d8f403ed3cf5079ac0d8f2d84e9b8021",
+      "min": "ea59f143228aab7208aba712be96523d0614d053060abf3facb7c1fd4df4a470",
+      "max": "195ff936432de1b628793806338832db85e6e8ada3b3ca89e1b0a4974ab5b47d",
+      "middle": "542563a6def8b4a15734152d3f94143581abafc12e21da5eb3331fcbaff4197b"
     },
     "EASI": {
-      "initial": "5b0641e90b0fde3e8a734ee5ac9f85692994ef2c8849b85762735222a7d21bab",
+      "initial": "856a9b02f95c2c7984ef17d363c1041b37a67bda49fcc533064dd68da2e79f4e",
       "min": "5b0641e90b0fde3e8a734ee5ac9f85692994ef2c8849b85762735222a7d21bab",
       "max": "e85deed561d21de19563c67b336fb8efeb71ddadca483dd40ad180db938cb8df",
       "middle": "151e473342ea85acd29c3ef23d149a99a7cf45ad20f269a991785bbd31148029"

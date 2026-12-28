@@ -626,6 +626,8 @@
  "訓練": "Training",
  "調整字級": "Change text size",
  "請我喝杯咖啡": "Buy me a coffee",
+ "請選擇": "Choose",
+ "填完所有欄位後，這裡會顯示結果。": "Fill in every field to see the result here.",
  "請檢查標示的欄位與可輸入範圍；有效資料填齊後才會顯示結果。": "Please check the marked fields and their allowed ranges. The result appears once every field holds a valid value.",
  "請輸入有效 email": "Please enter a valid email address",
  "變化中": "Evolving",

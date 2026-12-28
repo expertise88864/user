@@ -374,6 +374,7 @@
   //   box AREA     words in a frame that is no rectangle
   //   fit AREA L R      squeezed to the width of a phone, words unchanged; L R: the scale beside it
   //   chart AREA [F T] [- AREA]  bars or ranges with a scale (from F to T): names move above their rows
+  // data-phone-left: every line of a box starts at the left (a table row with a right-hand column).
   // If one word of the drawing would be missing, the drawing stays as it is.
   var PHONE = 360;
   function phoneDiagram(svg) {
@@ -701,7 +702,7 @@
       line.style.color = look.fill;
       line.style.fontWeight = look.fontWeight;
       if (drawn(leaf) > usual * 1.4) line.style.fontSize = '22px';
-      if (words.length > 1 && look.textAnchor === 'start') line.style.textAlign = 'left';
+      if (words.length > 1 && (look.textAnchor === 'start' || (frame && leaf.element.ownerSVGElement.hasAttribute('data-phone-left')))) line.style.textAlign = 'left';
       note.appendChild(line);
     });
     if (frame) {
@@ -763,6 +764,24 @@
     requestAnimationFrame(function () { root.style.overflowAnchor = ''; });
   }
 
+  // Measured only where it is used: a tablet turned to a narrow window cuts it then.
+  function cutOnPhones(svg) {
+    if (!window.matchMedia) return;
+    var phone = window.matchMedia('(max-width: 640px)');
+    var cut = function () { if (phone.matches) keepPlace(function () { (svg.hasAttribute('data-phone') ? phoneDiagram : cutDiagram)(svg); }); };
+    cut();
+    if (phone.addEventListener) phone.addEventListener('change', cut);
+  }
+
+  // An older drawing that says how it stands on a phone. Other languages translate its words as
+  // soon as it is added, so it is cut after that.
+  function cutAdded(figure) {
+    var svg = figure.querySelector('svg[data-phone]');
+    if (!svg) return;
+    diagramCss();
+    setTimeout(function () { cutOnPhones(svg); }, 0);
+  }
+
   // The drawings written into the article itself.
   DN.enhanceArticleDiagrams = function () { keepPlace(enhanceDrawings); };
   function enhanceDrawings() {
@@ -781,12 +800,7 @@
         done = true;
         if (near) near.disconnect();
         fitWords(svg);
-        if (!window.matchMedia) return;
-        // Measured only where it is used: a tablet turned to a narrow window cuts it then.
-        var phone = window.matchMedia('(max-width: 640px)');
-        var cut = function () { if (phone.matches) keepPlace(function () { (svg.hasAttribute('data-phone') ? phoneDiagram : cutDiagram)(svg); }); };
-        cut();
-        if (phone.addEventListener) phone.addEventListener('change', cut);
+        cutOnPhones(svg);
       }
       if (!DN.afterLayout) return measure();
       DN.afterLayout(measure);
@@ -856,6 +870,7 @@
           fig.dataset.diagramKey = key;
           ph.parentNode.replaceChild(fig, ph);
           enhanceDiagram(fig);
+          cutAdded(fig);
         }
         observer.unobserve(ph);
       });
@@ -889,6 +904,7 @@
           fig.dataset.diagramKey = item.key;
           anchor.parentNode.insertBefore(fig, anchor.nextSibling);
           enhanceDiagram(fig);
+          cutAdded(fig);
         }
       }
     });

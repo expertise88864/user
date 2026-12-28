@@ -27,7 +27,8 @@ async function profile(page, id, mode) {
     const controls = [...box.querySelectorAll('input[type="number"],select')];
     controls.forEach((input, index) => {
       if (input.tagName === 'SELECT') {
-        input.selectedIndex = mode === 'min' ? 0 : mode === 'max' ? input.options.length - 1 : Math.floor(input.options.length / 2);
+        const answers = [...input.options].filter(option => option.value !== '');
+        input.value = answers[mode === 'min' ? 0 : mode === 'max' ? answers.length - 1 : Math.floor(answers.length / 2)].value;
       } else {
         // step="any" fields keep the historical 1-unit profile so contract hashes are stable.
         const min = Number(input.min), max = Number(input.max), step = input.step === 'any' ? 1 : Number(input.step || 1);
@@ -91,6 +92,22 @@ async function checkCalculators(browser) {
         await mount(page, source, item);
         assert.equal(await clinicalHash(page, id), expected.snapshots[name].initial, name + ' initial');
         const box = page.locator('#' + id);
+        // No sample values: a reader must never see a severity or a treatment that is not theirs.
+        const untouched = await box.evaluate(box => ({
+          filled: [...box.querySelectorAll('input[type="number"],select')].filter(input => input.value !== '').length,
+          red: box.querySelectorAll('[aria-invalid="true"]').length,
+          result: ['score', 'band', 'interp'].map(part => box.querySelector('.dn-calc-' + part).textContent),
+          notice: box.querySelector('.dn-calc-input-notice.dn-calc-waiting').textContent,
+        }));
+        assert.deepEqual(untouched, { filled: 0, red: 0, result: ['—', '', ''], notice: '填完所有欄位後，這裡會顯示結果。' }, name + ' opens empty');
+        const all = await box.locator('input[type="number"],select').count();
+        for (let index = 0; index < all - 1; index++) await box.locator('input[type="number"],select').nth(index).evaluate(input => {
+          input.value = input.tagName === 'SELECT' ? input.options[1].value : input.min;
+          input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        assert.deepEqual(await box.evaluate(box => [box.querySelector('.dn-calc-score').textContent, box.querySelector('.dn-calc-interp').textContent,
+          box.querySelector('.dn-calc-band').textContent, box.querySelectorAll('[aria-invalid="true"]').length]),
+          ['—', '', all > 3 ? (all - 1) + ' / ' + all : '', 0], name + ' waits for the last field');
         assert.equal(await box.locator('input,select').evaluateAll(inputs => inputs.filter(input => !input.labels.length && !input.getAttribute('aria-label') && !input.getAttribute('aria-labelledby')).length), 0, name + ' labels');
         for (const mode of ['min', 'max', 'middle']) {
           await profile(page, id, mode);
