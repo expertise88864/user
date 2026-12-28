@@ -303,6 +303,7 @@ CHECK_STEPS: list[list[str]] = [
     [PY, "_inject_heading_font.py", "--check"],
     [PY, "_normalize_table_scroll.py", "--check"],
     [PY, "-m", "unittest", "_test_ko_site"],
+    [PY, "-m", "unittest", "_test_en_runtime"],
     # Every PubMed link opens the article its citation names (offline table).
     [PY, "-m", "unittest", "_test_pubmed_refs"],
     ["node", "--test", "_test_hans_core.mjs"],

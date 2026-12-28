@@ -805,7 +805,7 @@
       if (!DN._diagramBundleLoading) {
         DN._diagramBundleLoading = new Promise(function (resolve, reject) {
           var s = document.createElement('script');
-          s.src = '/blog/blog-diagrams.min.js?v=202612281000';
+          s.src = '/blog/blog-diagrams.min.js?v=202612282000';
           s.defer = true;
           s.onload = resolve;
           s.onerror = reject;
@@ -1328,7 +1328,7 @@
             aside.style.pointerEvents = '';
           }
         });
-      }, { rootMargin: '0px 0px -40% 0px' });
+      }, { rootMargin: target.tagName === 'FOOTER' ? '0px' : '0px 0px -40% 0px' });  // no overlap with the dark footer
       io2.observe(target);
     }
 

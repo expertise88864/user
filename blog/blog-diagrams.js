@@ -177,7 +177,7 @@
         '<text x="200" y="220" text-anchor="middle" font-family="var(--sans)" font-size="13" fill="#5e574e">SPF 30</text>' +
         '<text x="300" y="220" text-anchor="middle" font-family="var(--sans)" font-size="13" fill="#5e574e">SPF 50</text>' +
         '<text x="400" y="220" text-anchor="middle" font-family="var(--sans)" font-size="13" fill="#5e574e">SPF 100</text>' +
-        '<text x="250" y="245" text-anchor="middle" font-family="var(--sans)" font-size="13" font-weight="700" fill="#46607a">SPF 數字</text>' +
+        '<text x="500" y="220" text-anchor="end" font-family="var(--sans)" font-size="13" font-weight="700" fill="#46607a">SPF 數字</text>' +
         // Y labels
         '<text x="-20" y="0" text-anchor="end" font-family="var(--sans)" font-size="13" fill="#5e574e">100%</text>' +
         '<text x="-20" y="50" text-anchor="end" font-family="var(--sans)" font-size="13" fill="#5e574e">99%</text>' +
@@ -347,7 +347,7 @@
           '<g transform="translate(0 192)"><rect x="0" y="0" width="600" height="58" fill="#dcfce7" stroke="#14532d" stroke-width="1.2" rx="3"/>' +
             '<text x="14" y="22" font-family="var(--sans)" font-size="13" font-weight="700" fill="#14532d">Class VI–VII  弱(low potency)</text>' +
             '<text x="14" y="46" font-family="var(--sans)" font-size="13" fill="#5e574e">Hydrocortisone 1–2.5% · Desonide 0.05%</text>' +
-            '<text x="586" y="22" text-anchor="end" font-family="var(--sans)" font-size="13" font-weight="700" fill="#14532d">長期亦安全</text>' +
+            '<text x="586" y="22" text-anchor="end" font-family="var(--sans)" font-size="13" font-weight="700" fill="#14532d">較適合長期使用</text>' +
             '<text x="586" y="46" text-anchor="end" font-family="var(--sans)" font-size="13" fill="#14532d">臉 / 眼周 / 嬰兒</text>' +
           '</g>' +
         '</g>' +

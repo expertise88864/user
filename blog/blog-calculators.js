@@ -772,7 +772,7 @@
   // ─────────────────────────────────────────────────────────────────────
   // ASIS (Acne Symptom and Impact Scale) — patient-reported acne outcomes
   // 17 items: 9 symptom + 8 impact. Simplified 12-item version here.
-  // Alexis 2014. FDA-qualified PRO endpoint for acne trials.
+  // Alexis 2014. Patient-reported outcome for acne trials.
   // ─────────────────────────────────────────────────────────────────────
   DN.injectASIS = function () {
     if (!DN._forceInject && !['acne-overview','acne-scar-treatment','topical-acids-patient'].includes(DN.currentSlug())) return;
@@ -802,7 +802,7 @@
     DN._buildCalc({
       id: 'dn-asis', tool: 'ASIS',
       title: 'ASIS 痤瘡症狀與生活影響量表（精簡 12 題）',
-      sub: '患者自評痤瘡的「症狀」+「心理 / 社交衝擊」。原版 17 題(Alexis 2014, FDA-qualified PRO)，本版精簡為 12 題，評估口服 A 酸 / 雷射前後變化最常用。0-48 分。',
+      sub: '患者自評痤瘡的「症狀」+「心理 / 社交衝擊」。原版 17 題(Alexis 2014)，本版精簡為 12 題，評估口服 A 酸 / 雷射前後變化最常用。0-48 分。',
       rows: rows,
       calc: function (v) {
         var s = 0;
@@ -849,7 +849,7 @@
     DN._buildCalc({
       id: 'dn-vasi', tool: 'VASI',
       title: 'VASI 白斑面積評分 — 全身白斑嚴重度',
-      sub: 'VASI = Σ （各區手單位 × 該區去色素化%)。1 個「手單位」（整個手掌 + 五指）≈ 全身體表 1%。VASI 50 是 JAK 抑制劑(Ruxolitinib cream)主要終點。',
+      sub: 'VASI = Σ （各區手單位 × 該區去色素化%)。1 個「手單位」（整個手掌 + 五指）≈ 全身體表 1%。Ruxolitinib cream（外用 JAK 抑制劑）試驗的主要終點是第 24 週臉部 F-VASI 改善 ≥75%。',
       rows: rows,
       calc: function (v) {
         var total = 0;
@@ -866,7 +866,7 @@
         else { band='極重度'; bg='#fee2e2'; fg='#991b1b'; interp='VASI > 25 — 全身大範圍白斑。除全身治療外可考慮 <strong>反向去色素治療</strong>(MBEH 4-Hydroquinone monobenzyl ether)；需專科醫師深入評估生活品質與治療目標。'; }
         return { score: total.toFixed(1) + ' / ~100', band: band, bg: bg, fg: fg, interp: interp };
       },
-      disclaimer: '* VASI: Hamzavi I, et al. Arch Dermatol 2004;140(6):677-83. T-VASI 5（改善 50%)是 Ruxolitinib cream 試驗(TRuE-V)主要終點。'
+      disclaimer: '* VASI: Hamzavi I, et al. Arch Dermatol 2004;140(6):677-83. Ruxolitinib cream 試驗(TRuE-V)主要終點：第 24 週 F-VASI75(Rosmarin D, et al. N Engl J Med 2022)。'
     });
   };
 

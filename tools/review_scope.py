@@ -32,7 +32,7 @@ FIXED = {
     "robots.txt": 5, "admin/exam-preview.css": 0,
     "assets/hans/hans.bundle.js": 8, "assets/hans/hans.LICENSE.txt": 8,
     "zh-hans/exam/nav-search.json": 7,
-    "assets/ko/ko-runtime.js": 9, "assets/ja/ja-runtime.js": 9,
+    "assets/ko/ko-runtime.js": 9, "assets/ja/ja-runtime.js": 9, "assets/en/en-runtime.js": 1,
 }
 # (name, generator and its tracked sources)
 GROUPS = (

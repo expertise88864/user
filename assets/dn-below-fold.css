@@ -206,7 +206,7 @@ main{overflow-wrap:break-word}
 @keyframes mag-steam { 0% { translate: 0 6px; opacity: 0; } 40% { opacity: 1; } 100% { translate: 0 -10px; opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .home-faq > details, #dn-bmc-footer > * {
+    .home-faq > details {
       animation: dn-rise linear both; animation-timeline: view(); animation-range: entry 0px entry 140px;
     }
   }
@@ -224,8 +224,6 @@ main{overflow-wrap:break-word}
 /* Homepage dark mode: dark panels instead of white boxes */
 :root[data-theme="dark"] #dn-search-input { background-color: var(--surface); }
 :root[data-theme="dark"] .home-faq details.hf { background: var(--surface); border-color: var(--border); }
-:root[data-theme="dark"] #dn-bmc-footer [style*="background: rgb(255, 255, 255)"], :root[data-theme="dark"] #dn-bmc-footer [style*="background:#fff"] { background: var(--surface) !important; border-color: var(--border) !important; box-shadow: none !important; }
-:root[data-theme="dark"] #dn-bmc-footer :is(h3, p, strong, span, time, div)[style*="color"] { color: #d8d2c7 !important; }
 :root[data-theme="dark"] .mag-hero .btn-ghost { background: transparent !important; color: var(--ink) !important; border-color: var(--border) !important; }
 
 /* Article lists: rows with hairlines, one definition for every page that lists articles. */
@@ -459,6 +457,24 @@ header .teal-text{background:none;color:var(--ink);-webkit-text-fill-color:curre
 .dn-topic .al-pic{width:84px}
 .dn-topic h3{margin:0;font-size:20px}
 }
+/* On a wide screen an older drawing fits the text column; only phones scroll it sideways */
+@media (min-width:768px){article .dn-med-fig svg{min-width:0;width:100%}}
+/* Support note: the band's columns on list pages, the text column on an article */
+.dn-coffee{box-sizing:border-box;max-width:720px;margin:24px auto;padding:0 20px}
+.dn-coffee-wide{max-width:1152px}
+.dn-coffee>div{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 40px;align-items:center;padding:28px 0;border-top:1px solid var(--border)}
+.dn-coffee-wide>div{border-top:0}
+.dn-coffee>div>div>div{font-size:12px;font-weight:600;line-height:1.6;color:var(--teal-deep)}
+:root .dn-coffee h3{margin:2px 0 0;font-size:20px;font-weight:700;line-height:1.5;color:var(--ink)}
+.dn-coffee p{margin:0;font-size:14px;line-height:1.85;color:var(--ink-2)}
+.dn-coffee a{display:inline-flex;align-items:center;justify-self:start;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;background:#46607a;color:#fff;font-size:14px;font-weight:600;text-decoration:none}
+.dn-coffee a:hover{background:#2c4055}
+@media (min-width:640px){.dn-coffee{padding:0 32px}.dn-coffee>div{grid-template-columns:minmax(0,1fr) auto}.dn-coffee>div>div{grid-column:1/-1}}
+@media (min-width:900px){.dn-coffee-wide>div{grid-template-columns:200px minmax(0,1fr) auto}.dn-coffee-wide>div>div{grid-column:auto}}
+/* The footer keeps to the header's and the page's width */
+footer.mag-footer{padding-left:20px;padding-right:20px}
+@media (min-width:640px){footer.mag-footer{padding-left:32px;padding-right:32px}}
+footer.mag-footer :is(.mag-foot-top,.mag-foot-disclaimer,.mag-foot-bot){max-width:1088px}
 .dn-docband{background:#2c4055;color:#f3eee6}
 main>.dn-docband.dn-docband{content-visibility:visible}
 :root[data-theme="dark"] .dn-docband{background:#24323f}

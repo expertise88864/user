@@ -39,6 +39,7 @@ const FIXTURES = [
   '_test_topic_results_browser.cjs',
   '_test_patient_journeys_browser.cjs',
   '_test_en_locale_browser.cjs',
+  '_test_en_runtime_browser.cjs',
   '_test_hans_browser.cjs',
   '_test_draft_media_browser.cjs',
   '_test_editor_drafts_browser.cjs',
