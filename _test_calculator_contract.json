@@ -8,10 +8,10 @@
       "middle": "c73934bd0506d658539d49dec9070dad7cea0380fa72bda5acaeddd6c6827abb"
     },
     "SALT": {
-      "initial": "23a05ce7a83b7b334e35099b8850d9760c9fbe5a0f638e2517f6989a392b79ad",
-      "min": "23a05ce7a83b7b334e35099b8850d9760c9fbe5a0f638e2517f6989a392b79ad",
-      "max": "bb3d8bc893a2ece84dc45457c1865f2a2a957aa9c0d5d5cd3df0e83dec4cbd48",
-      "middle": "4ddd272812a165d805f5121c49477b3bee4eca5d4a8b3c13ddee9e28c6020613"
+      "initial": "063d051cfea213617c9bd6fc7dd6d6fbe126f72ce9e5260bcbbe790d11865e33",
+      "min": "063d051cfea213617c9bd6fc7dd6d6fbe126f72ce9e5260bcbbe790d11865e33",
+      "max": "e806ee6e320de6187483e60f06f85de96d9e1b0ef7a074ff9a89932b554b127f",
+      "middle": "0e4c92f36fc9b8c4e72d9a3731700deddfd3c16417e205b1251bd2ba14e6bc3c"
     },
     "UAS7": {
       "initial": "fb81806a995ed50d1823ed44207bacf920e58a598781d076631765add17b861b",

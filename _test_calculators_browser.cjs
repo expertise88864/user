@@ -154,6 +154,12 @@ async function checkCalculators(browser) {
         assert.ok(events.every(event => event[0] === 'event' && event[1] === 'calculator_view' && Object.keys(event[2]).sort().join(',') === 'page_path,tool'), 'no input/result telemetry');
       }
     }
+    // SALT bands at the edges the articles name: mild up to 20, moderate 21-49, severe from 50.
+    await mount(page, source, cases.find(item => item[0] === 'SALT'));
+    for (const [zones, band] of [[[50, 0, 0, 0], '輕度'], [[20, 20, 20, 20], '輕度'], [[21, 21, 21, 21], '中度'], [[49, 49, 49, 49], '中度'], [[50, 50, 50, 50], '重度']]) {
+      for (const [index, zone] of ['V', 'B', 'L', 'R'].entries()) await page.locator('#dn-salt-' + zone).fill(String(zones[index]));
+      assert.equal(await page.locator('#dn-salt-band').textContent(), band, 'SALT ' + zones.join('/'));
+    }
     console.log('Calculator UI passed: 18 components, 390/800/1440, preserved valid medical text/results, ' + invalidCases + ' invalid input cases, ' + decimalCases + ' decimal area cases, correction/keyboard/labels, isolated collectors');
     // SCORAD A + SALT V/B/L/R, at each of the three viewport widths: the
     // decimal check must actually run (5 fields x 3 widths).

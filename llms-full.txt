@@ -2484,7 +2484,7 @@ SALT（Severity of Alopecia Tool，頭皮掉髮 % 評分，0 = 不掉、100 = �
 
 台灣藥物現況（沿用本站圓禿主文整理，依食藥署 / 健保署最新公告為準）
 
-baricitinib（Olumiant 愛滅炎）：JAK1/2 抑制劑，台灣核准用於 ≥12 歲重度圓禿（SALT > 50%），常用 4 mg/day（≥75 歲或有感染史者 2 mg/day）。本研究中最常被當作「第二種」。
+baricitinib（Olumiant 愛滅炎）：JAK1/2 抑制劑，台灣核准用於 ≥12 歲重度圓禿（SALT ≥ 50%），常用 4 mg/day（≥75 歲或有感染史者 2 mg/day）。本研究中最常被當作「第二種」。
 
 ritlecitinib（Litfulo 立服樂）：JAK3/TEC 抑制劑，台灣核准用於 ≥12 歲重度圓禿（含青少年），50 mg/day。本研究中是常見的第二、三線換藥對象。
 
@@ -7474,8 +7474,8 @@ SALT (Severity of Alopecia Tool) 是國際標準評估工具，以頭皮 4 個�
 
 百分比是每一區占整個頭皮的比例。SALT 只算頭皮；眉毛、睫毛掉落，醫師會另外考慮。依本文與 JAAD 2018 文獻整理；本站自繪示意圖。
 輕度（Mild）：SALT ≤ 20%
-中度（Moderate）：SALT 20-50%
-重度（Severe）：SALT > 50%
+中度（Moderate）：SALT 21–49%
+重度（Severe）：SALT ≥ 50%
 TDA 2024 共識建議，出現以下情況其中一項時提高一級嚴重度：
 對心理社交功能產生負面影響（壓力、焦慮、憂鬱、社交退縮）
 眉毛或睫毛受影響而脫落
@@ -7500,11 +7500,11 @@ TDA 2024 共識建議，出現以下情況其中一項時提高一級嚴重度�
 第一線
 第二線 / 慢性
 
-輕至中度（SALT ≤ 50%）
+輕至中度（SALT < 50%）
 強效 / 超強效外用皮質類固醇或病灶內類固醇注射（Triamcinolone acetonide）± 外用 5% Minoxidil
 ± 外用 DPCP 免疫療法± 紫外線 / 準分子雷射
 
-重度（SALT > 50%）
+重度（SALT ≥ 50%）
 口服 JAK 抑制劑（BAD 2025 ↑↑ 強烈建議）（台灣核准用於 ≥ 12 歲重度圓禿） （BAD 2025 R40、R41）或 口服 / 靜脈注射皮質類固醇（Prednisolone，常作活動期橋接）± 外用 / 病灶內注射皮質類固醇
 口服 methotrexate（MTX）或環孢素（cyclosporine）紫外線 / 準分子雷射 / 光± 外用 DPCP
 
@@ -7552,7 +7552,7 @@ Baricitinib（Olumiant 愛滅炎）
 Ritlecitinib（Litfulo 立服樂）
 
 適用
-≥12 歲重度圓禿（SALT > 50%）
+≥12 歲重度圓禿（SALT ≥ 50%）
 ≥12 歲重度圓禿
 
 機轉
