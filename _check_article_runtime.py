@@ -70,6 +70,7 @@ PROSE_WRAPPER_RE = re.compile(
 PROSE_UL_RE = re.compile(
     r'\.prose-zh\s+ul[^{]*\{[^}]*\}', re.IGNORECASE
 )
+PROSE_CLASS_RE = re.compile(r'<(?:div|article)\b[^>]*\bclass="(?:[^"]*\s)?prose(?:\s[^"]*)?"')
 PROSE_UL_LIST_STYLE_RE = re.compile(
     r'\.prose-zh\s+ul[^{]*\{[^}]*\blist-style\b', re.IGNORECASE
 )
@@ -107,6 +108,11 @@ def check_article(path: Path) -> list[str]:
     # styling and look like body text.
     if rel not in PROSE_WRAPPER_LEGACY_SKIP and not PROSE_WRAPPER_RE.search(text):
         errs.append(f"{rel}: missing <div id=\"proseZh\" class=\"prose-zh\"> (or proseEn/prose-en) wrapper")
+    # blog-shared.js starts the reading features (phone drawings, text size,
+    # outline) only for #proseZh or a "prose" block. 2026-12-28: two English
+    # pages had neither, and their drawings stayed small on phones.
+    if 'id="proseEn"' in text and 'id="proseZh"' not in text and not PROSE_CLASS_RE.search(text):
+        errs.append(f"{rel}: #proseEn needs the class \"prose\", or the reading features never start")
     # If the article defines its own .prose-zh ul rule, it MUST also set
     # list-style (otherwise Tailwind preflight wins and bullets vanish).
     # Articles that don't define any .prose-zh ul rule fall through to the

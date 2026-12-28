@@ -393,6 +393,10 @@ def prefer_static_english_blocks(src: str) -> str:
             count=1,
             flags=re.I,
         )
+        # Step 3: the shared reading script (phone drawings, text size,
+        # outline) looks for class "prose". Keep prose-en too: the article's
+        # own styles (bullets, headings) are written for it.
+        src = re.sub(r'(<div\s+id="proseEn"\s+class=")prose-en"', r'\1prose prose-en"', src, count=1, flags=re.I)
     src = re.sub(r'(<div\s+class="ad-slot"[^>]*>)廣告位(</div>)', r'\1Ad slot\2', src)
     src = re.sub(r'(<div\s+class="ad-slot"[^>]*>)廣告位 · AdSense(</div>)', r'\1Ad slot · AdSense\2', src)
     src = src.replace('aria-label="主導覽"', 'aria-label="Main navigation"')
