@@ -178,7 +178,7 @@
     { "zh": "女 0.625-1.25 mg/day,男 1.25-2.5 mg/day", "en": "Women 0.625–1.25 mg/day; men 1.25–2.5 mg/day", "tag": "td" },
     { "zh": "不單獨使用，作為毛髮再生輔助", "en": "Not used alone — adjunct to hair regrowth therapy", "tag": "td" },
     { "zh": "適用", "en": "Indication", "tag": "td" },
-    { "zh": "≥18 歲成人重度圓禿（SALT &gt; 50%）", "en": "Adults ≥ 18 yr with severe AA (SALT > 50%)", "tag": "td" },
+    { "zh": "≥18 歲成人重度圓禿（SALT ≥ 50%）", "en": "Adults ≥ 18 yr with severe AA (SALT ≥ 50%)", "tag": "td" },
     { "zh": "≥12 歲重度圓禿", "en": "Severe AA in patients ≥ 12 yr", "tag": "td" },
     { "zh": "JAK1 / JAK2 抑制", "en": "JAK1 / JAK2 inhibition", "tag": "td" },
     { "zh": "JAK3 / TEC 雙抑制", "en": "Dual JAK3 / TEC inhibition", "tag": "td" },

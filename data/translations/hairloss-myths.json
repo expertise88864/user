@@ -128,7 +128,7 @@
     { "zh": "輕度圓禿", "en": "Mild alopecia areata", "tag": "td" },
     { "zh": "局部類固醇注射 / 外用類固醇", "en": "Intralesional / topical corticosteroids", "tag": "td" },
     { "zh": "外用 Ruxolitinib、JAK 短期口服", "en": "Topical ruxolitinib, short-course oral JAK inhibitors", "tag": "td" },
-    { "zh": "嚴重圓禿(>50% 頭皮）", "en": "Severe alopecia areata (>50% scalp)", "tag": "td" },
+    { "zh": "嚴重圓禿(≥50% 頭皮）", "en": "Severe alopecia areata (≥50% scalp)", "tag": "td" },
     { "zh": "口服 JAK inhibitor(Baricitinib / Ritlecitinib)", "en": "Oral JAK inhibitor (baricitinib / ritlecitinib)", "tag": "td" },
     { "zh": "+ DPCP 接觸免疫療法", "en": "+ DPCP contact immunotherapy", "tag": "td" },
     { "zh": "拉扯性 / 化學傷害", "en": "Traction / chemical damage", "tag": "td" },
