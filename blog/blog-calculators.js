@@ -185,7 +185,7 @@
       var band, bg, fg, interp;
       if (score < 20) { band = '輕度'; bg = '#dcfce7'; fg = '#14532d'; interp = '輕度圓禿(SALT &lt; 20) — 多數可用<strong>病灶內類固醇注射 ± 外用 5% Minoxidil ± DPCP</strong>。'; }
       else if (score < 50) { band = '中度'; bg = '#fef9c3'; fg = '#854d0e'; interp = '中度圓禿(SALT 20-50)— 可考慮口服類固醇橋接、Methotrexate 或<strong>低劑量 oral Minoxidil 輔助</strong>。'; }
-      else { band = '重度'; bg = '#fee2e2'; fg = '#991b1b'; interp = '重度圓禿(SALT ≥ 50)— Rudnicka 2024 EU 共識：<strong>Baricitinib（成人）或 Ritlecitinib(≥12 歲）</strong>為首選 JAK 抑制劑。'; }
+      else { band = '重度'; bg = '#fee2e2'; fg = '#991b1b'; interp = '重度圓禿(SALT ≥ 50)— Rudnicka 2024 EU 共識：<strong>Baricitinib 或 Ritlecitinib（都是 ≥12 歲）</strong>為首選 JAK 抑制劑。'; }
       document.getElementById('dn-salt-score').textContent = score.toFixed(1);
       var bEl = document.getElementById('dn-salt-band');
       bEl.textContent = band; bEl.style.background = bg; bEl.style.color = fg;

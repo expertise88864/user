@@ -40,7 +40,7 @@
  "<strong>4 個臉部區域權重</strong>：前額 ×0.3、右臉頰 ×0.3、左臉頰 ×0.3、下巴 ×0.1": "<strong>4つの顔の領域の重み</strong>：額 ×0.3、右頬 ×0.3、左頬 ×0.3、あご ×0.1",
  "<strong>4 個身體區域權重</strong>：頭頸 ×0.1、上肢 ×0.2、軀幹 ×0.3、下肢 ×0.4（總和 = 1.0)": "<strong>4つの身体領域の重み</strong>：頭頸部 ×0.1、上肢 ×0.2、体幹 ×0.3、下肢 ×0.4（合計 = 1.0)",
  "<strong>A · 受影響面積(0-100%)</strong>：依「<strong>九分法</strong>」估算": "<strong>A · 病変のある面積(0-100%)</strong>：「<strong>9の法則</strong>」で推定します",
- "<strong>Baricitinib（成人）或 Ritlecitinib(≥ 12 歲）</strong>—Rudnicka 2024 EU 共識首選": "<strong>Baricitinib（成人）または Ritlecitinib(≥ 12歳）</strong>— Rudnicka 2024 EU コンセンサスで第一選択",
+ "<strong>Baricitinib 或 Ritlecitinib（都是 ≥ 12 歲）</strong>—Rudnicka 2024 EU 共識首選": "<strong>Baricitinib または Ritlecitinib（いずれも≥ 12歳）</strong>— Rudnicka 2024 EU コンセンサスで第一選択",
  "<strong>D · 鱗屑(Desquamation)</strong>：無 / 細鱗 / 粗鱗 / 厚鱗 / 黏附": "<strong>D · 鱗屑(Desquamation)</strong>：なし / 細かい鱗屑 / 粗い鱗屑 / 厚い鱗屑 / 付着性の鱗屑",
  "<strong>DLQI ≥ 10</strong> 在多數慢性皮膚病代表「<strong>非常大或極大的負面影響</strong>」": "<strong>DLQI ≥ 10</strong> は、多くの慢性皮膚疾患で「<strong>非常に大きい、または極めて大きい悪影響</strong>」を意味します",
  "<strong>E · 紅斑(Erythema)</strong>：無 / 淡紅 / 中紅 / 深紅 / 暗紅": "<strong>E · 紅斑(Erythema)</strong>：なし / 淡い赤 / 中程度の赤 / 濃い赤 / 暗赤色",

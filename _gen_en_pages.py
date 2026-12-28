@@ -111,7 +111,7 @@ EN_OG_OVERRIDES = {
     },
     'blog/spironolactone-dermatology-safety.html': {
         'title': 'Spironolactone in Dermatology: Hyperkalemia & LDOM Safety (JAAD 2026)',
-        'desc': 'Two June-2026 JAAD studies from Mass General Brigham synthesized: Gregoire et al. (n=398) — in women ≥45 on spironolactone for dermatologic indications, overall hyperkalemia 10.1%, rising to 28.1% in ≥65 with ≥1 comorbidity, but 97.5% mild and 62.5% required no management change; mean onset 20 months, not the 1-4 week label window. Dewey et al. (n=432) — spironolactone + low-dose oral minoxidil combination: 37.7% adverse-event rate, hypertrichosis 12.3%, orthostasis 12.0%; simultaneous initiation reduced hypertrichosis by 64.8% vs sequential, concurrent BP-lowering drug raised orthostatic risk 3.29-fold. Includes stratified monitoring suggestions and Taiwan off-label out-of-pocket context.',
+        'desc': 'Two June-2026 JAAD studies from Mass General Brigham synthesized: Gregoire et al. (n=398) — in women ≥45 on spironolactone for dermatologic indications, overall hyperkalemia 10.1%, rising to 28.1% in ≥65 with ≥1 comorbidity, but 97.5% mild and 62.5% required no management change; mean onset 20 months, not the 1-4 week label window. Dewey et al. (n=432) — spironolactone + low-dose oral minoxidil combination: 37.7% adverse-event rate, hypertrichosis 12.3%, orthostasis 12.0%; simultaneous initiation was linked to lower odds of hypertrichosis than sequential (OR 0.35), concurrent BP-lowering drug raised orthostatic risk 3.29-fold. Includes stratified monitoring suggestions and Taiwan off-label out-of-pocket context.',
     },
     'blog/jaki-switching-alopecia-areata.html': {
         'title': 'Switching JAK Inhibitors for Alopecia Areata (JAAD 2026)',
