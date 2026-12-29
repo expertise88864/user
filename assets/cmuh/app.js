@@ -105,8 +105,8 @@ function turn(r,v){if(r.closed)return{k:'closed'};if(!v)return{k:'none'};if(!r.s
  const n=r.started?before({light:r.cur,rows:r.rows},v):Object.entries(r.st).filter(([k,s])=>s==='wait'&&+k<v).length,t={k:'wait',ahead:Math.round(n),here:r.st[v]==='wait'},w=n*(r.pace||0)/5,at=+now()/3e5;
  if(r.pace)Object.assign(t,{lo:new Date(Math.max(Math.ceil(at),Math.floor(at+.2*w))*3e5),hi:new Date(Math.ceil(at+1.8*w+2)*3e5)});return t}
 /* ---------- 共用 ---------- */
-const ic={home:'<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',doctor:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4M8 14h2.5M13.5 14H16M8 17h2.5"/>',light:'<path d="M12 7v5.5l3.5 2"/><circle cx="12" cy="12" r="8.5"/>',booking:'<path d="M7 3.5h7l4 4V20a.8.8 0 0 1-.8.8H7a.8.8 0 0 1-.8-.8V4.300a.8.8 0 0 1 .8-.8z"/><path d="M9 12.500l2 2 4-4.200"/>',shuttle:'<rect x="5" y="4" width="14" height="13" rx="2.500"/><path d="M5 11h14M8 17v2.500M16 17v2.500"/><circle cx="8.500" cy="14" r=".6"/><circle cx="15.500" cy="14" r=".6"/>',place:'<path d="M4 20h16M6 20V9h5v11M11 20V4h7v16M13.500 8h2M13.500 12h2M13.500 16h2M8 12.500h1M8 16h1"/>',dx:'<path d="M4 6h9M4 11h6M4 16h5"/><circle cx="15" cy="14" r="4"/><path d="m18 17 3 3"/>'};
-const icon=k=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
+const ic={home:'<path d="M12 3 3 11v9.500h6.500v-6h5v6H21V11z"/>',doctor:'<path d="M5.500 4.500H7V3h2.400v1.500h5.200V3H17v1.500h1.500a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2zM5.700 10v1.300h12.600V10zM7 13.500V16h2.500v-2.500zm4 0V16h2.500v-2.500z"/>',light:'<path d="M12 2.800a9.200 9.200 0 1 0 0 18.400 9.200 9.200 0 0 0 0-18.400zm-1.100 4.400h2.100v4.700l3.200 2-1.100 1.800-4.200-2.600z"/>',booking:'<path d="M6.500 3H14l5 5v11.500a1.500 1.500 0 0 1-1.500 1.500h-11A1.500 1.500 0 0 1 5 19.500v-15A1.500 1.500 0 0 1 6.500 3zm9.300 8.300-4.500 4.700-2.100-2.100-1.400 1.400 3.500 3.500 5.900-6.100z"/>',shuttle:'<path d="M7 3h10a3 3 0 0 1 3 3v11.500a1 1 0 0 1-1 1h-.500V20a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1.500h-7V20a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1.500H5a1 1 0 0 1-1-1V6a3 3 0 0 1 3-3zm-.800 3.800V12h11.600V6.800zM7.500 14a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600zm9 0a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600z"/>',place:'<path d="M11 3h9v18h-9zM4 9h6v12H4zm9-3v2h1.800V6zm3.300 0v2H18V6zM13 10v2h1.800v-2zm3.300 0v2H18v-2zM13 14v2h1.800v-2zm3.300 0v2H18v-2zM6 12v2h2v-2zm0 4v2h2v-2z"/>',dx:'<path d="M3 5h11v2.200H3zm0 5h6.500v2.200H3zm0 5h5v2.200H3zM15 9.500a5 5 0 0 1 4.200 7.700l2.600 2.600-1.700 1.700-2.600-2.600A5 5 0 1 1 15 9.500zm0 2.200a2.800 2.800 0 1 0 0 5.600 2.800 2.800 0 0 0 0-5.600z"/>'};
+const icon=k=>`<svg class="i" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true">${ic[k]}</svg>`;
 const PAGES=[['','總覽','home'],['doctor','醫師門診','doctor'],['light','門診動態','light'],['shuttle','接駁車','shuttle'],['place','院內位置','place'],['booking','掛號與取消','booking'],['dx','診斷碼','dx']];
 const ext='target="_blank" rel="noopener"',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const V={};let tick=null;
@@ -149,21 +149,22 @@ const upcoming=d=>schedule(d).filter(x=>x.st!=='past');
 const stateOf=x=>x.say;
 const when=x=>`<b class="num">${md(x.d)}</b> ${wdName(x.d)}${x.part}`;
 
-/* ---------- 總覽：一個按鈕一件事 ---------- */
+/* ---------- 總覽 ---------- */
+const links=a=>`<p>${a.map(([h,s,x])=>`<a href="${h}" ${x?ext:''}>${s}</a>`).join('')}</p>`;
 V['']=el=>{
  const quick=(a)=>`<p class="quick">${a.map(([h,t,x])=>`<a href="${h}" ${x?ext:''}>${t}</a>`).join('')}</p>`;
  el.innerHTML=`<header class="hero"><h1>中國醫便民工具</h1><p id="day" class="num"></p></header>
  <div class="find-all home"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><input id="all" type="search" autocomplete="off" aria-label="查醫師、診間、地點或診斷碼" placeholder="查醫師、診間、地點、診斷碼"><div class="drop" id="alls" hidden></div></div>
  <div class="big3">
-  <section class="tile"><h2><a class="go" href="#doctor">醫師門診</a></h2><p class="cap">最近可以掛的門診</p><ul class="rows" id="t1"></ul></section>
-  <section class="tile"><h2><a class="go" href="#light">門診動態</a></h2><p class="cap">現在看到幾號</p><ul class="rows" id="t2"></ul></section>
-  <section class="tile t-bus"><h2><a class="go" href="#shuttle">接駁車</a></h2><p class="cap">下一班還有多久</p><ul class="rows" id="t3"></ul></section>
+  <section class="tile"><h2><a class="go" href="#doctor">醫師門診</a></h2><ul class="rows" id="t1"></ul></section>
+  <section class="tile"><h2><a class="go" href="#light">門診動態</a></h2><ul class="rows" id="t2"></ul></section>
+  <section class="tile t-bus"><h2><a class="go" href="#shuttle">接駁車</a></h2><ul class="rows" id="t3"></ul></section>
  </div>
- <div class="small3">
-  <section class="tile q"><h2><a class="go" href="#place">院內位置</a></h2><p>輸入病房代號、診間或地點，看在哪一棟、幾樓。</p>${quick(QUICK.map(x=>['#place/'+encodeURIComponent(x),x]))}</section>
-  <section class="tile q"><h2><a class="go" href="#booking">掛號與取消</a></h2><p>都在院方頁面辦理，這裡不收個人資料。</p>${quick([[BOOKING,'院方掛號網站',1],[RECORDS,'查詢或取消掛號',1]])}</section>
-  <section class="tile q"><h2><a class="go" href="#dx">診斷碼</a></h2><p>輸入代碼或病名，看是什麼意思。</p>${quick([['#dx/L30.9','濕疹'],['#dx/B02.9','帶狀疱疹'],['#dx/I10','高血壓']])}</section>
- </div>
+ <ul class="index">
+  <li><h2><a href="#place">院內位置</a></h2>${links([...QUICK.map(x=>['#place/'+encodeURIComponent(x),x]),['#place','其他病房、診間']])}</li>
+  <li><h2><a href="#booking">掛號與取消</a></h2>${links([[BOOKING,'院方掛號網站',1],[RECORDS,'查詢或取消掛號',1]])}</li>
+  <li><h2><a href="#dx">診斷碼</a></h2>${links([['#dx/L30.9','濕疹'],['#dx/B02.9','帶狀疱疹'],['#dx/I10','高血壓'],['#dx','查別的病名或代碼']])}</li>
+ </ul>
  <section class="tile app"><div class="ah"><div><h2>中國醫常用程式與院內小工具</h2><p>需使用院內網路，適用 <span class="nw">Windows 10、11</span>。</p></div><a class="btn" href="${SETUP}" download="中國醫常用程式安裝檔.zip">下載安裝檔</a></div>
   <dl>${APPS.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
   <p>軟體以 Python 寫成，由作者一人開發與維護，有新版會自動更新。</p>
@@ -255,14 +256,15 @@ V.doctor=(el,arg,group)=>{const picked={},wide={};
 
 /* ---------- 門診動態：四個診間並排 ---------- */
 const ROOMS=8;
-V.light=(el,no)=>{let l=slots(),extra=0;l=[...l.slice(0,4),...l.slice(4).filter(s=>s.room)];no=plain(no);if(/^[A-Z]?\d{1,4}$/.test(no)&&!l.some(s=>s.room===no)){/* 空格先補；都滿了就多一格放最前面。已經有八間時，這一格只是暫時看看，不記下來 */const i=l.findIndex(s=>!s.room);extra=+(i<0&&l.length>=ROOMS);i>=0?l[i]={room:no,no:''}:l=[{room:no,no:''},...l];if(!extra)saveSlots(l)}
+V.light=(el,no)=>{let l=slots().filter(s=>s.room),extra=0;if(l.length<ROOMS)l.push({room:'',no:''});/* 只留一格空的可以填 */no=plain(no);if(/^[A-Z]?\d{1,4}$/.test(no)&&!l.some(s=>s.room===no)){/* 空格先補；都滿了就多一格放最前面。已經有八間時，這一格只是暫時看看，不記下來 */const i=l.findIndex(s=>!s.room);extra=+(i<0&&l.length>=ROOMS);i>=0?l[i]={room:no,no:''}:l=[{room:no,no:''},...l];if(!extra)saveSlots(l)}
  const save=()=>saveSlots(l.slice(extra).map(x=>isRoom(x.room)?x:{...x,room:''}));
  el.innerHTML=`<header class="ph"><h1>門診動態</h1><p>輸入診間看現在幾號，再輸入自己的號碼，推估幾點輪到。</p><p class="mu num" id="up"></p></header><p class="mu" id="over" hidden>已經記了八個診間，第一格是暫時看看，下次打開不會留著。</p><div class="lamps" id="lamps"></div><button type="button" class="btn ghost" id="plus">再加一個診間</button>
  <p class="mu note">時間依這一診目前的看診速度推估，僅供參考，請以現場叫號為準。過號的人和檢查後回診的人會插進來，請提早回到診間。號碼只記在這台裝置。</p>`;
  const isRoom=x=>/^[A-Z]?\d{1,4}$/.test(x);
  const card=i=>`<article class="lampc" data-i="${i}"><div class="in"><label>診間或醫師<input class="rm num" maxlength="6" autocomplete="off" placeholder="102 或姓名" value="${esc(l[i].room)}"></label><label>我的號碼<input class="me num" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="可不填" value="${esc(l[i].no)}"></label></div><div class="out" aria-live="polite"></div></article>`;
- let wait;const all=()=>{$('#lamps').innerHTML=l.map((_,i)=>card(i)).join('');$('#plus').hidden=l.length>=ROOMS;$('#over').hidden=!extra;
-  $$('.lampc').forEach(c=>{const i=+c.dataset.i,put=()=>{l[i]={room:plain($('.rm',c).value),no:$('.me',c).value.replace(/\D/g,'')};save();one(c);clearTimeout(wait);wait=setTimeout(()=>askLights(l.map(x=>x.room)),500)};$$('input',c).forEach(x=>x.oninput=put);one(c)});askLights(l.map(x=>x.room))};
+ const full=()=>{$('#plus').hidden=l.length>=ROOMS||l.some(s=>!s.room)};
+ let wait;const all=()=>{$('#lamps').innerHTML=l.map((_,i)=>card(i)).join('');full();$('#over').hidden=!extra;
+  $$('.lampc').forEach(c=>{const i=+c.dataset.i,put=()=>{l[i]={room:plain($('.rm',c).value),no:$('.me',c).value.replace(/\D/g,'')};save();full();one(c);clearTimeout(wait);wait=setTimeout(()=>askLights(l.map(x=>x.room)),500)};$$('input',c).forEach(x=>x.oninput=put);one(c)});askLights(l.map(x=>x.room))};
  const hint=t=>`<p class="hint">${t}</p>`;
  const set=(c,room)=>{$('.rm',c).value=room;$('.rm',c).oninput();$('.me',c).focus()};
  /* 打姓名：找到醫師再查今天在哪一診 */
@@ -287,8 +289,12 @@ V.light=(el,no)=>{let l=slots(),extra=0;l=[...l.slice(0,4),...l.slice(4).filter(
  $('#plus').onclick=()=>{l.push({room:'',no:''});save();all();$$('.rm').at(-1).focus()};tick=()=>{askLights(l.map(x=>x.room));$$('.lampc').forEach(c=>one(c));stampit()};all();stampit();names.then(()=>{if($('#lamps'))tick()})};
 /* ---------- 掛號與取消 ---------- */
 V.booking=el=>{el.innerHTML=`<header class="ph"><div><h1>掛號與取消</h1><p>都在院方頁面辦理，這個網站不會收到身分證號碼和生日。</p></div></header>
- <div class="g2 do"><section class="card"><h2>我要掛號</h2><div class="two"><a class="btn" href="#doctor">打開門診表</a><a class="btn ghost" href="${BOOKING}" ${ext}>院方掛號網站</a></div></section>
- <section class="card"><h2>查詢或取消掛號</h2><a class="btn" href="${RECORDS}" ${ext}>開啟院方查詢頁</a></section></div>`};
+ <section class="ruled"><h2>您加入的醫師，最近可以掛的門診</h2><ul id="mine"></ul></section>
+ <section class="ruled"><h2>院方網頁</h2><ul><li class="w"><b>掛號</b><span class="to"><a href="${BOOKING}" ${ext}>掛號網站</a></span></li><li class="w"><b>查詢或取消掛號</b><span class="to"><a href="${RECORDS}" ${ext}>查詢頁</a></span></li></ul></section>`;
+ let was='';const draw=()=>{const ds=myDocs(),h=ds.map(d=>{const ok=fresh(d),x=ok&&upcoming(d).find(canBook),say=x?`${md(x.d)} ${wdName(x.d)}${x.part}　${x.room} 診`:ok?upcoming(d).length?'九週內都滿了':'九週內沒有門診':d.miss||!d.at?'門診時間在院方網頁':'正在更新…';
+   return`<li><small>${deptName(d)}</small><b>${esc(d.name)}</b><span class="num when">${say}</span><em class="num">${x&&x.n!==null?`${x.n} 人`:''}</em><span class="to"><a href="${official(d.id)}" ${ext} aria-label="${esc(d.name)}，${x?'到院方頁面掛號':'到院方頁面看門診'}">${x?'去掛號':'看院方'}</a></span></li>`}).join('')+`<li class="w"><b>${ds.length?'找別的醫師':'還沒有加入醫師'}</b><span class="to"><a href="#doctor">${ds.length?'醫師門診':'選科別，加入醫師'}</a></span></li>`;
+  if(h!==was&&$('#mine')){was=h;const at=document.activeElement?.closest?.('#mine')&&document.activeElement.getAttribute('href');$('#mine').innerHTML=h;if(at)$$('#mine a').find(a=>a.getAttribute('href')===at)?.focus({preventScroll:true})}};
+ const again=age=>renew(myDocs(),age,draw);draw();again(3e5);names.then(draw);tick=()=>{draw();again(18e5)}};
 
 /* ---------- 接駁車 ---------- */
 const CAMPUS={'第一醫療':[[280,150],'第一醫療'],'眼耳鼻喉':[[190,216],'眼耳鼻喉'],'立夫醫療':[[280,216],'立夫'],'兒童醫院':[[366,216],'兒童醫院'],'急重症':[[400,270],'']};
@@ -334,7 +340,8 @@ V.place=(el,q0)=>{let bld=null,chosen=null,hits=[];const nameOf=k=>D.P.find(p=>p
  const paint=()=>{const hs=chosen?[chosen]:hits;$('#sky').innerHTML=skyline(hs);const k=bld||(hs[0]&&(hs[0].l||hs[0].b))||'C';$$('#sky g').forEach(g=>g.classList.toggle('sel',g.dataset.b===k));
   $$('#sky rect').forEach(r=>r.onclick=()=>{bld=r.dataset.b;const v=+r.dataset.v;box.value='';hits=onLevel(v,D.P.filter(p=>(p.l||p.b)===bld));chosen=null;list(`${label(bld)||nameOf(bld)} ${floorName(v)}`);paint()});$$('#sky .bn').forEach(t=>t.onclick=()=>{bld=t.parentNode.dataset.b;paint()});
   const ps=D.P.filter(p=>(p.l||p.b)===k),lit=new Set(hs.filter(p=>(p.l||p.b)===k).flatMap(p=>p.v)),fl=[];for(const p of ps){let r=fl.find(x=>x.f===p.f);if(!r)fl.push(r={f:p.f,v:p.v,n:[]});r.n.push(p.n)}fl.sort((a,b)=>Math.max(...b.v)-Math.max(...a.v));
-  $('#dir2').innerHTML=`<h2>${label(k)} ${nameOf(k)}</h2><dl>${fl.map(x=>`<div class="${x.v.some(v=>lit.has(v))?'lit':''}"><dt class="num">${x.f}</dt><dd>${x.n.map(esc).join('、')}</dd></div>`).join('')}</dl>`;const li=$('#dir2 .lit'),dl=$('#dir2 dl');if(li)dl.scrollTop=li.offsetTop-dl.offsetTop-40};
+  $('#dir2').innerHTML=`<h2>${label(k)} ${nameOf(k)}</h2><dl>${fl.map(x=>`<div class="${x.v.some(v=>lit.has(v))?'lit':''}"><dt class="num">${x.f}</dt><dd>${x.n.map(esc).join('、')}</dd></div>`).join('')}</dl>`;const li=$('#dir2 .lit'),dl=$('#dir2 dl');if(!li)return;/* 停在整行的開頭；捲到底時把清單縮短一點，最上面才不會露出半行 */
+  const y=r=>r.offsetTop-dl.offsetTop,end=dl.scrollHeight-dl.clientHeight;let to=y(li.previousElementSibling||li);if(to>end){to=y([...dl.children].find(r=>y(r)>=end)||li);dl.style.maxHeight=dl.scrollHeight-to+'px'}dl.scrollTop=to};
  const list=t=>{$('#pc').textContent=t;const s=hits.slice(0,40);$('#pl').innerHTML=s.map((p,i)=>`<li><button type="button" data-i="${i}"><b class="num">${short(p)}</b><span>${esc(p.n)}<small>${p.b}</small></span></button></li>`).join('');$$('#pl button').forEach(b=>b.onclick=()=>{const p=s[b.dataset.i];chosen=chosen===p?null:p;bld=null;$$('#pl button').forEach(x=>x.setAttribute('aria-pressed',x===b&&!!chosen));paint()})};
  const run=()=>{const q=box.value.trim(),c=clean(q);bld=chosen=null;hits=q?findPlace(q):[];list(!q?'':hits.length?`找到 ${hits.length} 個地方`:D.unplaced.includes(c)?`${c} 的位置還沒有資料，請洽服務台。`:'找不到。可以試試中文名稱，例如「內視鏡」。');paint()};
  box.oninput=run;$$('[data-t]',el).forEach(b=>b.onclick=()=>{box.value=b.dataset.t;run()});if(q0)box.value=q0;run()};

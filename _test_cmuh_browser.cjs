@@ -249,6 +249,30 @@ module.exports = async function checkHospitalServices(browser) {
     assert.equal(await before.evaluate(old => old === document.activeElement), true);
   }, noon);
 
+  // 只留一格空的可以填；填了才出現「再加一個診間」。
+  await visit('#light', { rooms: [{ room: '101', no: '' }, { room: '', no: '' }, { room: '', no: '' }] }, down, async page => {
+    assert.equal(await page.locator('.lampc').count(), 2);
+    assert.equal(await page.locator('#plus').isVisible(), false);
+    await page.locator('.lampc .rm').nth(1).fill('102');
+    await page.locator('#plus').click();
+    assert.deepEqual(await page.locator('.lampc .rm').evaluateAll(all => all.map(one => one.value)), ['101', '102', '']);
+  });
+
+  // 掛號與取消：列出加入的醫師最近一節可以掛的門診，連到院方頁面；查不到時不說哪一診可以掛。
+  await visit('#booking', { docs: ['D00001'], live: { D00001: doctor(SUNDAY) } }, () => doctor(SUNDAY), async page => {
+    const row = page.locator('#mine li').first();
+    assert.match(await row.innerText(), /皮膚科\s*王小明\s*12\/29 週二上午\s*101 診\s*12 人\s*去掛號/);
+    assert.match(await row.locator('a').getAttribute('href'), /^https:\/\/appointment\.cmuh\.org\.tw\/cgi-bin\/reg52\.cgi\?DocNo=D00001$/);
+  });
+  await visit('#booking', old, down, async page => {
+    await page.locator('#mine li', { hasText: '門診時間在院方網頁' }).waitFor();
+    assert.doesNotMatch(await page.locator('#mine').innerText(), /去掛號|12\/29/);
+  });
+  await visit('#booking', {}, down, async page => {
+    assert.match(await page.locator('#mine').innerText(), /還沒有加入醫師\s*選科別，加入醫師/);
+    assert.equal(await page.locator('.ruled').nth(1).locator('a').count(), 2);
+  });
+
   // 八間都記滿了：再點進別的診間只是看看，原本的都還在，也不會越積越多。
   const rooms = Array.from({ length: 8 }, (_, i) => ({ room: String(101 + i), no: String(i + 1) }));
   await visit('#light/201', { rooms }, down, async page => {
