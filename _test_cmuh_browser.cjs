@@ -249,6 +249,23 @@ module.exports = async function checkHospitalServices(browser) {
     assert.equal(await before.evaluate(old => old === document.activeElement), true);
   }, noon);
 
+  // 總覽每個地方點下去，都到自己那一頁：整塊可以點的連結不能蓋住別的東西。
+  await visit('', old, down, async page => {
+    const goes = async (what, hash) => {
+      await what.click({ timeout: 5000 });
+      await page.waitForFunction(to => location.hash === to, hash);
+      await page.goto(ORIGIN + '/cmuh');
+      await page.locator('#view[data-page] .big3').waitFor();
+    };
+    for (const [width, height] of [[1280, 900], [375, 1400]]) {
+      await page.setViewportSize({ width, height });
+      await page.locator('#all').click({ timeout: 5000 });
+      assert.equal(await page.evaluate(() => document.activeElement.id + location.hash), 'all');
+      for (const hash of ['#doctor', '#light', '#shuttle']) await goes(page.locator('.big3 h2 a[href="' + hash + '"]'), hash);
+      for (const hash of ['#booking', '#dx']) await goes(page.locator('.index a[href="' + hash + '"]').first(), hash);
+    }
+  });
+
   // 只留一格空的可以填；填了才出現「再加一個診間」。
   await visit('#light', { rooms: [{ room: '101', no: '' }, { room: '', no: '' }, { room: '', no: '' }] }, down, async page => {
     assert.equal(await page.locator('.lampc').count(), 2);
