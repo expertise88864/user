@@ -376,7 +376,7 @@
       '#dn-cmdk-foot{padding:10px 20px;border-top:1px solid var(--border,#e0dbd1);font-size:12px;color:var(--muted,#6b675f);font-family:inherit;letter-spacing:.04em;display:flex;gap:14px;flex-wrap:wrap;background:var(--paper-deep,#f5f2ec)}' +
       '@media (hover:none) and (pointer:coarse){#dn-cmdk-foot span{display:none}}' +  // no arrow or Esc keys on a phone
       // Phones: the whole screen, with 關閉 at the top, clear of the keyboard.
-      '@media (max-width:767px){#dn-cmdk-overlay{padding:0}#dn-cmdk-modal{display:flex;flex-direction:column;height:100vh;height:100dvh;border:0;border-radius:0}#dn-cmdk-foot{order:-1;justify-content:flex-end;padding:0 20px;border:0;background:none}#dn-cmdk-close{min-height:48px;margin:0}#dn-cmdk-input{padding:14px 20px;border-top:1px solid var(--border,#e0dbd1)}#dn-cmdk-results{flex:1;max-height:none}}' +
+      '@media (max-width:767px){#dn-cmdk-overlay{padding:0}#dn-cmdk-modal{display:flex;flex-direction:column;max-width:none;height:100vh;height:100dvh;border:0;border-radius:0}#dn-cmdk-foot{order:-1;justify-content:flex-end;padding:0 20px;border:0;background:none}#dn-cmdk-close{min-height:48px;margin:0}#dn-cmdk-input{padding:14px 20px;border-top:1px solid var(--border,#e0dbd1)}#dn-cmdk-results{flex:1;max-height:none}}' +
       '#dn-cmdk-foot kbd{padding:1px 6px;border:1px solid var(--border,#e0dbd1);border-radius:3px;background:#fff;font-family:inherit;font-size:12px}';
     document.head.appendChild(st);
 

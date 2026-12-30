@@ -109,6 +109,24 @@ module.exports = async function checkArticleFolds(browser) {
       assert.equal(await spare() > 300, true, 'large after a tap');
     }, phone),
 
+    // A tall drawing on a desktop is shrunk to the window's height: a click still makes it large.
+    visit('/blog/sunscreen-myths', 1440, async page => {
+      const tall = page.locator('.dn-fig-zoom:has(svg[viewBox="0 0 400 560"])');
+      await tall.locator('.dn-med-enlarge').click();
+      const view = page.locator('.dn-med-viewer-scroll'), below = () => view.evaluate(box => box.scrollHeight - box.clientHeight);
+      assert.equal(await below() <= 1, true, 'the whole drawing fits');
+      await view.locator('svg').click();
+      assert.equal(await below() > 300, true, 'large after a click');
+      await view.locator('svg').click();
+      assert.equal(await below() <= 1, true, 'whole again');
+    }),
+    // The search fills every window narrower than 768px.
+    visit('/', 740, async page => {
+      await page.locator('.mag-find').click();
+      const box = await page.locator('#dn-cmdk-modal').boundingBox();
+      assert.ok(box.width >= 739 && box.height >= 799, 'the search fills a phone held sideways');
+    }, phone),
+
     // A link to the part, and a page without scripts.
     visit(ARTICLE + '#pro', 390, async page => {
       await page.waitForSelector('.dn-fold', { state: 'attached' });

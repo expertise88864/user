@@ -106,11 +106,18 @@
         var viewport = document.createElement('div');
         viewport.className = 'dn-med-viewer-scroll';
         viewport.tabIndex = 0;
-        // Where the drawing is wider than the window: whole first, large around the point tapped.
+        // The drawing itself: a tall one stands narrower than its box in the window.
+        function drawn(svg) {
+          var box = svg.getBoundingClientRect(), view = svg.viewBox.baseVal;
+          var width = view && view.height ? Math.min(box.width, box.height * view.width / view.height) : box.width;
+          return { left: box.left + (box.width - width) / 2, top: box.top, width: width, height: box.height };
+        }
+        // Where the drawing is larger than the window: whole first, large around the point tapped.
         function zoom(event) {
           var box = viewport.getBoundingClientRect(), big = viewport.firstElementChild;
-          if (!big || (viewport.classList.contains('dn-whole') && big.getBoundingClientRect().width >= 960)) return;
-          var was = big.getBoundingClientRect();
+          if (!big) return;
+          var was = drawn(big);
+          if (viewport.classList.contains('dn-whole') && was.width >= 959) return;
           var x = ((event ? event.clientX : box.left + box.width / 2) - was.left) / was.width;
           var y = ((event ? event.clientY : box.top + box.height / 2) - was.top) / was.height;
           if (viewport.classList.toggle('dn-whole')) return;
