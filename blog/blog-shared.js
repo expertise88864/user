@@ -71,7 +71,7 @@
   DN.ensureLangBundle = function () {
     return DN._langLoad || (DN._langLoad = new Promise(function (ok, fail) {
       var s = document.createElement('script');
-      s.src = '/blog/blog-lang.min.js?v=202612282000';
+      s.src = '/blog/blog-lang.min.js?v=202612302000';
       s.onload = ok;
       // The zh-Hans recorder (hans-watch.js) is drained by this bundle's
       // converter: release it when the bundle fails.
@@ -240,7 +240,7 @@
     if (!DN._articleVisualBundleLoading) {
       DN._articleVisualBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-visuals.min.js?v=202612282000';
+        s.src = '/blog/blog-article-visuals.min.js?v=202612302000';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -375,6 +375,8 @@
       '#dn-cmdk-empty{padding:24px;text-align:center;font-size:14px;color:var(--muted,#6b675f)}' +
       '#dn-cmdk-foot{padding:10px 20px;border-top:1px solid var(--border,#e0dbd1);font-size:12px;color:var(--muted,#6b675f);font-family:inherit;letter-spacing:.04em;display:flex;gap:14px;flex-wrap:wrap;background:var(--paper-deep,#f5f2ec)}' +
       '@media (hover:none) and (pointer:coarse){#dn-cmdk-foot span{display:none}}' +  // no arrow or Esc keys on a phone
+      // Phones: the whole screen, with 關閉 at the top, clear of the keyboard.
+      '@media (max-width:767px){#dn-cmdk-overlay{padding:0}#dn-cmdk-modal{display:flex;flex-direction:column;height:100vh;height:100dvh;border:0;border-radius:0}#dn-cmdk-foot{order:-1;justify-content:flex-end;padding:0 20px;border:0;background:none}#dn-cmdk-close{min-height:48px;margin:0}#dn-cmdk-input{padding:14px 20px;border-top:1px solid var(--border,#e0dbd1)}#dn-cmdk-results{flex:1;max-height:none}}' +
       '#dn-cmdk-foot kbd{padding:1px 6px;border:1px solid var(--border,#e0dbd1);border-radius:3px;background:#fff;font-family:inherit;font-size:12px}';
     document.head.appendChild(st);
 
@@ -389,11 +391,11 @@
       overlay.setAttribute('aria-label', isEn ? 'Search' : '搜尋');
     }
     var ph = isEn
-      ? 'Search articles / topics / calculators… (press Esc to close)'
-      : '搜尋文章 / 主題 / 量表⋯ （按 Esc 關閉）';
+      ? 'Search symptoms, conditions or medicines…'
+      : '搜尋症狀、疾病或藥名...';
     overlay.innerHTML =
       '<div id="dn-cmdk-modal">' +
-        '<input id="dn-cmdk-input" type="text" aria-label="搜尋 / Search" placeholder="' + ph + '" autocomplete="off" spellcheck="false" data-zh-placeholder="搜尋文章 / 主題 / 量表⋯ （按 Esc 關閉）" data-en-placeholder="Search articles / topics / calculators… (press Esc to close)" />' +
+        '<input id="dn-cmdk-input" type="text" aria-label="搜尋 / Search" placeholder="' + ph + '" autocomplete="off" spellcheck="false" data-zh-placeholder="搜尋症狀、疾病或藥名..." data-en-placeholder="Search symptoms, conditions or medicines…" />' +
         '<div id="dn-cmdk-status" role="status"></div>' +
         '<div id="dn-cmdk-results"></div>' +
         '<div id="dn-cmdk-foot">' +
@@ -448,6 +450,7 @@
           title: (isEn ? a.title_en : a.title) || a.title || a.slug,
           meta: ((isEn ? a.tag_en : a.tag) || a.tag || '') + ' · ' + (a.date || ''),
           url: (isEn ? '/en' : '') + '/blog/' + slug,
+          date: a.date || '',
           search: normalizeSearch((a.title || '') + ' ' + (a.title_en || '') + ' ' + (a.tag || '') + ' ' + (a.tag_en || '') + ' ' + slug)
         });
       });
@@ -641,7 +644,7 @@
       var matches;
       var words = q.split(' ');
       if (!q) {
-        matches = INDEX.slice(0, 8);
+        matches = INDEX.filter(it => it.slug).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0).slice(0, 8);
       } else {
         matches = INDEX
           .map(function (it) {
@@ -752,7 +755,7 @@
   DN.loadSearch = function () {
     return DN._searchBundle || (DN._searchBundle = new Promise(function (done, fail) {
       var s = document.createElement('script');
-      s.src = '/blog/blog-search.min.js?v=202612282000';
+      s.src = '/blog/blog-search.min.js?v=202612302000';
       s.onload = done;
       s.onerror = function () { DN._searchBundle = 0; fail(); };
       document.head.appendChild(s);
@@ -1210,7 +1213,7 @@
       // CODE_REVIEW — reset promise cache on failure (see ensureArticleVisualBundle).
       DN._articleReadingBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-reading.min.js?v=202612282000';
+        s.src = '/blog/blog-article-reading.min.js?v=202612302000';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1246,7 +1249,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._articleFooterBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-article-footer.min.js?v=202612282000';
+        s.src = '/blog/blog-article-footer.min.js?v=202612302000';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1276,7 +1279,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._calculatorBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-calculators.min.js?v=202612282000';
+        s.src = '/blog/blog-calculators.min.js?v=202612302000';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1415,7 +1418,7 @@
       // CODE_REVIEW — reset promise cache on failure.
       DN._hubBundleLoading = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
-        s.src = '/blog/blog-hub.min.js?v=202612282000';
+        s.src = '/blog/blog-hub.min.js?v=202612302000';
         s.defer = true;
         s.onload = resolve;
         s.onerror = reject;
@@ -1447,7 +1450,7 @@
     if (!DN._supportBundleLoading) {
       DN._supportBundleLoading = new Promise(function (resolve, reject) {
         var script = document.createElement('script');
-        script.src = '/blog/blog-support.min.js?v=202612282000';
+        script.src = '/blog/blog-support.min.js?v=202612302000';
         script.onload = function () {
           if (typeof DN.injectSupportUI === 'function') resolve();
           else reject(new Error('Support bundle unavailable'));
@@ -1814,6 +1817,8 @@
       // Reading UI is article-only and split out of the shared runtime.
       DN.ensureArticleReadingBundle().then(function () {
         DN.addReadingMeta && DN.addReadingMeta();
+        DN.foldArticle && DN.foldArticle();
+        DN.stackTables && DN.stackTables();
         DN.enhanceArticleDiagrams && DN.enhanceArticleDiagrams();
         DN.addInlineTOC && DN.addInlineTOC();
         // 2026-05-08 ? ?? TOC (left-side fixed) disabled per user. The inline
@@ -1823,6 +1828,7 @@
         DN.addFontSizer && DN.addFontSizer();
         try { DN.applyTextOnly(curLang); } catch (e) {}
         idle(function () { DN.bindScrollMemory && DN.bindScrollMemory(); }, { timeout: 1500 });
+        idle(function () { DN.linkCitations && DN.linkCitations(); }, { timeout: 2500 });
       }).catch(function () {});
       idle(function () {
         DN.ensureArticleVisualBundle().then(function () {

@@ -63,6 +63,16 @@ module.exports = async function checkTopicResults(browser) {
       near(chosen, 'a condition');
       assert.ok(chosen.text.includes(name), `${label}: the heading names ${name}: ${chosen.text}`);
       assert.equal(await page.locator('.dn-tag-more').evaluate(el => el.open), !phone, `${label}: the phone's list folds after a choice`);
+      if (home && phone) {
+        // The phone home page has its search field under the slogan; the hub's own is not shown twice.
+        assert.equal(await page.locator('#dn-search-input').isVisible(), false, label);
+        await page.locator('.dn-hub-clear').click();
+        await settle(page);
+        assert.equal((await state(page)).cards, 0, `${label}: the filter can be closed`);
+        await page.locator('.mag-find').click();
+        await page.locator('#dn-cmdk-input').waitFor({ state: 'visible' });
+        return;
+      }
       await page.locator('#dn-search-input').fill('psoriasis');
       await settle(page);
       const found = await state(page);

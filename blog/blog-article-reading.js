@@ -23,8 +23,11 @@
     '.dn-med-viewer-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}' +
     '.dn-med-viewer-header h2{margin:0;font-size:18px;line-height:1.5}' +
     '.dn-med-close{flex-shrink:0}' +
+    '.dn-med-hint{display:none;margin:0 0 10px;font-size:14px;line-height:1.5;color:#6b675f}' +
     '.dn-med-viewer-scroll{overflow:auto;max-height:calc(100vh - 180px)}' +
-    '.dn-med-viewer-scroll svg{display:block;width:960px;max-width:none;height:auto}';
+    '.dn-med-viewer-scroll svg{display:block;width:960px;max-width:none;height:auto;cursor:zoom-out}' +
+    '.dn-med-viewer-scroll.dn-whole svg{width:100%;max-height:calc(100vh - 180px);cursor:zoom-in}' +
+    '@media (max-width:640px){.dn-med-hint{display:block}.dn-med-viewer{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;margin:0;padding:12px;border:0;border-radius:0}.dn-med-viewer-header h2{font-size:16px}.dn-med-viewer-scroll{max-height:calc(100dvh - 122px)}}';
 
   var diagramViewer;
   var diagramViewerSource;
@@ -103,7 +106,28 @@
         var viewport = document.createElement('div');
         viewport.className = 'dn-med-viewer-scroll';
         viewport.tabIndex = 0;
+        // Where the drawing is wider than the window: whole first, large around the point tapped.
+        function zoom(event) {
+          var box = viewport.getBoundingClientRect(), big = viewport.firstElementChild;
+          if (!big || (viewport.classList.contains('dn-whole') && big.getBoundingClientRect().width >= 960)) return;
+          var was = big.getBoundingClientRect();
+          var x = ((event ? event.clientX : box.left + box.width / 2) - was.left) / was.width;
+          var y = ((event ? event.clientY : box.top + box.height / 2) - was.top) / was.height;
+          if (viewport.classList.toggle('dn-whole')) return;
+          viewport.scrollLeft = x * viewport.scrollWidth - box.width / 2;
+          viewport.scrollTop = y * viewport.scrollHeight - box.height / 2;
+        }
+        viewport.addEventListener('click', zoom);
+        viewport.addEventListener('keydown', function (event) {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          zoom();
+        });
+        var hint = document.createElement('p');
+        hint.className = 'dn-med-hint';
+        diagramLabel(hint, '點圖可放大或縮小', 'Tap the drawing to enlarge or shrink it');
         dialog.appendChild(header);
+        dialog.appendChild(hint);
         dialog.appendChild(viewport);
         dialog.addEventListener('keydown', function (event) {
           if (event.key !== 'Tab') return;
@@ -137,6 +161,7 @@
       // A width written on the drawing itself would keep it as small as the window.
       ['width', 'min-width', 'max-width', 'height'].forEach(function (name) { big.style.removeProperty(name); });
       viewport.appendChild(big);
+      viewport.classList.add('dn-whole');
       diagramViewerSource = button;
       diagramViewer.showModal();
       viewport.scrollTop = 0;
@@ -819,7 +844,7 @@
       if (!DN._diagramBundleLoading) {
         DN._diagramBundleLoading = new Promise(function (resolve, reject) {
           var s = document.createElement('script');
-          s.src = '/blog/blog-diagrams.min.js?v=202612282000';
+          s.src = '/blog/blog-diagrams.min.js?v=202612302000';
           s.defer = true;
           s.onload = resolve;
           s.onerror = reject;
@@ -888,6 +913,7 @@
       var anchor = h2s[item.after];
       if (!anchor) anchor = h2s[h2s.length - 1] || prose.firstElementChild;
       if (!anchor) return;
+      if (anchor.parentNode.tagName === 'SUMMARY') anchor = anchor.parentNode;
       if (hasIO) {
         // Insert lightweight placeholder, lazy-render on scroll
         var ph = document.createElement('figure');
@@ -910,6 +936,227 @@
     });
   };
 
+
+  // -----------------------------------------------------------------------
+  // Long articles: the part for professionals and the list of references start folded (approved
+  // 2026-12-30). The HTML itself stays open, so a page without this script, a search engine and
+  // the printer get all of it.
+  // -----------------------------------------------------------------------
+  function unfold(target) {
+    var fold = target && target.closest && target.closest('details.dn-fold');
+    if (fold && !fold.open) fold.open = true;
+  }
+
+  function foldSection(h2, note) {
+    if (!h2 || h2.closest('details')) return;
+    var fold = document.createElement('details'), row = document.createElement('summary');
+    fold.className = 'dn-fold';
+    // A reader who is already there (a link into it, the back button) finds it open.
+    var target = null;
+    try { target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* not an id */ }
+    var part = [], next = h2.nextElementSibling;
+    while (next && next.tagName !== 'H2') { part.push(next); next = next.nextElementSibling; }
+    if (!part.length) return;
+    fold.open = (window.pageYOffset > 0 && h2.getBoundingClientRect().top < window.innerHeight) ||
+      !!target && (target === h2 || part.some(function (node) { return node.contains(target); }));
+    h2.parentNode.insertBefore(fold, h2);
+    row.appendChild(h2);
+    if (note) {
+      var hint = document.createElement('span');
+      hint.className = 'dn-fold-note';
+      hint.textContent = note;
+      row.appendChild(hint);
+    }
+    fold.appendChild(row);
+    part.forEach(function (node) { fold.appendChild(node); });
+  }
+
+  DN.foldArticle = function () {
+    var prose = outlineProse();
+    if (!prose || prose.querySelector('details.dn-fold')) return;
+    prose.querySelectorAll('h2').forEach(function (h2) {
+      var after = h2.nextElementSibling;
+      if (!h2.classList.contains('dn-pro-h2') && !(after && after.classList.contains('advanced'))) return;
+      var topics = [];
+      for (; after && after.tagName !== 'H2'; after = after.nextElementSibling) {
+        (after.tagName === 'H3' ? [after] : Array.from(after.querySelectorAll('h3'))).forEach(function (h3) { topics.push(h3.textContent.trim()); });
+      }
+      foldSection(h2, topics.slice(0, 4).join('　'));
+    });
+    prose.querySelectorAll('ol.references').forEach(function (list) {
+      var h2 = list.previousElementSibling;
+      while (h2 && h2.tagName !== 'H2') h2 = h2.previousElementSibling;
+      // Only a section that is the list itself, not a list at the end of another section.
+      for (var between = h2 && h2.nextElementSibling; between && between !== list && between.tagName === 'P';) between = between.nextElementSibling;
+      if (between === list) foldSection(h2, String(list.children.length));
+    });
+    // 計算 …: the calculator of this page once it is there; before that, or without scripts, the one in /tools.
+    prose.addEventListener('click', function (event) {
+      var jump = event.target.closest('a[data-calc]');
+      var tool = jump && document.getElementById(jump.getAttribute('data-calc'));
+      if (!tool || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      if (DN.layoutNow) DN.layoutNow();
+      history.pushState(history.state, '', '#' + tool.id);
+      tool.scrollIntoView();
+    });
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest && event.target.closest('a[href^="#"]');
+      if (!link || link.classList.contains('dn-cite-a')) return;
+      try { unfold(document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)))); } catch (e) { /* not an id */ }
+    }, true);
+    window.addEventListener('hashchange', function () {
+      try { unfold(document.getElementById(decodeURIComponent(location.hash.slice(1)))); } catch (e) { /* not an id */ }
+    });
+    var closed = [];
+    window.addEventListener('beforeprint', function () {
+      closed = Array.from(prose.querySelectorAll('details.dn-fold:not([open])'));
+      closed.forEach(function (fold) { fold.open = true; });
+    });
+    window.addEventListener('afterprint', function () { closed.forEach(function (fold) { fold.open = false; }); });
+  };
+
+  // A citation number opens its sources beside the sentence, so the reader keeps the place.
+  DN.linkCitations = function () {
+    var prose = outlineProse();
+    var list = prose && prose.querySelector('ol.references');
+    if (!list) return;
+    var marks = prose.querySelectorAll('sup.dn-cite'), card = null, from = null;
+    if (!marks.length) return;
+    function numbers(text) {
+      var found = [];
+      (text.match(/\d+(?:[-\u2013]\d+)?/g) || []).forEach(function (part) {
+        var ends = part.split(/[-\u2013]/).map(Number);
+        for (var n = ends[0]; n <= (ends[1] || ends[0]) && found.length < 40; n++) if (list.children[n - 1]) found.push(n);
+      });
+      return found;
+    }
+    marks.forEach(function (mark) {
+      if (mark.closest('a') || !numbers(mark.textContent).length) return;
+      var link = document.createElement('a');
+      link.className = 'dn-cite-a';
+      link.href = '#refs';
+      link.setAttribute('aria-haspopup', 'dialog');
+      while (mark.firstChild) link.appendChild(mark.firstChild);
+      mark.appendChild(link);
+    });
+    function hide(focus) {
+      if (!card || card.hidden) return;
+      card.hidden = true;
+      if (from) from.classList.remove('on');
+      if (focus && from) from.focus({ preventScroll: true });
+      from = null;
+    }
+    function show(link) {
+      if (!card) {
+        card = document.createElement('div');
+        card.id = 'dn-cite-card';
+        card.setAttribute('role', 'dialog');
+        card.tabIndex = -1;
+        card.innerHTML = '<div class="dn-cite-head"><a href="#refs" data-dn-text-only></a><button type="button"></button></div><ol></ol>';
+        diagramLabel(card.querySelector('a'), '參考資料', 'References');
+        diagramLabel(card.querySelector('button'), '關閉', 'Close');
+        card.setAttribute('aria-label', card.querySelector('a').textContent);
+        card.querySelector('button').addEventListener('click', function () { hide(true); });
+        card.querySelector('a').addEventListener('click', function (event) {
+          event.preventDefault();
+          var first = list.children[card.querySelector('li').value - 1];
+          hide(false);
+          unfold(list);
+          first.scrollIntoView({ block: 'center' });
+        });
+        document.addEventListener('keydown', function (event) { if (event.key === 'Escape') hide(true); });
+        document.addEventListener('pointerdown', function (event) {
+          if (!card.contains(event.target) && !event.target.closest('.dn-cite-a')) hide(false);
+        });
+        document.body.appendChild(card);
+      }
+      var entries = card.querySelector('ol');
+      entries.textContent = '';
+      numbers(link.textContent).forEach(function (n) {
+        var item = document.createElement('li');
+        item.value = n;
+        item.innerHTML = list.children[n - 1].innerHTML;
+        entries.appendChild(item);
+      });
+      hide(false);
+      from = link;
+      link.classList.add('on');
+      card.hidden = false;
+      card.style.left = card.style.top = '';
+      if (window.innerWidth > 767) {
+        var at = link.getBoundingClientRect(), box = card.getBoundingClientRect();
+        var under = at.bottom + 10 + box.height < window.innerHeight;
+        card.style.left = Math.max(16, Math.min(at.left - 40, window.innerWidth - box.width - 16)) + 'px';
+        card.style.top = Math.max(76, under ? at.bottom + 10 : at.top - box.height - 10) + 'px';
+      }
+      card.focus({ preventScroll: true });
+    }
+    prose.addEventListener('click', function (event) {
+      var link = event.target.closest('.dn-cite-a');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      if (from === link) hide(true); else show(link);
+    });
+    var y = 0;
+    window.addEventListener('scroll', function () {
+      if (!from) { y = window.pageYOffset; return; }
+      if (window.innerWidth > 767 && Math.abs(window.pageYOffset - y) > 160) hide(false);
+    }, { passive: true });
+  };
+
+  // A table of sentences leaves a phone four characters to a line: there each row becomes a block
+  // that names every column. Short values stay a table that scrolls sideways.
+  DN.stackTables = function () {
+    var prose = outlineProse();
+    if (!prose || !window.matchMedia) return;
+    var phone = window.matchMedia('(max-width:640px)');
+    var done = false;
+    function weight(text) {
+      var wide = (text.match(/[\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uff00-\uffef]/g) || []).length;
+      return wide + (text.length - wide) / 2;
+    }
+    function run() {
+      if (done || !phone.matches) return;
+      done = true;
+      prose.querySelectorAll('.dn-table-scroll>table.dn').forEach(function (table) {
+        var head = table.tHead && table.tHead.rows.length === 1 && table.tHead.rows[0];
+        if (!head || head.cells.length < 3 || table.tHead.querySelector('[colspan]') || table.querySelector('[rowspan]') || table.tFoot) return;
+        var rows = Array.from(table.tBodies).reduce(function (all, body) { return all.concat(Array.from(body.rows)); }, []);
+        // A row that is one cell across the table names the group under it.
+        rows = rows.filter(function (row) {
+          var group = row.cells.length < head.cells.length && Array.from(row.cells).every(function (cell, i) { return !i || !cell.textContent.trim(); });
+          if (group) row.classList.add('dn-group');
+          return !group;
+        });
+        var total = 0, cells = 0, longest = 0;
+        if (!rows.length || rows.some(function (row) { return row.cells.length !== head.cells.length; })) return;
+        rows.forEach(function (row) {
+          for (var i = 1; i < row.cells.length; i++) {
+            var size = weight(row.cells[i].textContent.trim());
+            total += size; cells++; longest = Math.max(longest, size);
+          }
+        });
+        // Room for one line of a column, in characters, on a 390px phone.
+        if (total / cells < 48 / head.cells.length && longest < 40) return;
+        table.classList.add('dn-stack');
+        table.setAttribute('role', 'table');
+        head.parentNode.setAttribute('role', 'rowgroup');
+        head.setAttribute('role', 'row');
+        Array.from(head.cells).forEach(function (cell) { cell.setAttribute('role', 'columnheader'); });
+        Array.from(table.tBodies).forEach(function (body) { body.setAttribute('role', 'rowgroup'); });
+        rows.forEach(function (row) {
+          row.setAttribute('role', 'row');
+          Array.from(row.cells).forEach(function (cell, i) {
+            cell.setAttribute('role', i || cell.tagName === 'TD' ? 'cell' : 'rowheader');
+            if (i) cell.setAttribute('data-label', head.cells[i].textContent.trim());
+          });
+        });
+      });
+    }
+    run();
+    if (phone.addEventListener) phone.addEventListener('change', run);
+  };
 
   // Reading-information bar (article number, reading time, author link, word
   // count) removed by the author's decision 2026-11-20: only the cover stays
@@ -1225,6 +1472,7 @@
 
       function dismiss() { if (toast.parentNode) toast.parentNode.removeChild(toast); }
       toast.querySelector('[data-resume-yes]').addEventListener('click', function () {
+        unfold(proseEl.querySelectorAll('h2[id]')[data.h2i]);
         window.scrollTo({ top: data.y, behavior: 'smooth' });
         dismiss();
         if (typeof window.gtag === 'function') {
@@ -1293,6 +1541,11 @@
     function setActive(id) {
       links.forEach(function (l) {
         const active = l.dataset.toc === id;
+        // Keep the marked entry inside the outline's own window.
+        if (active && !l.hasAttribute('aria-current')) {
+          const top = l.offsetTop, room = aside.clientHeight;
+          if (top < aside.scrollTop + 24 || top + l.offsetHeight > aside.scrollTop + room - 24) aside.scrollTop = top - room / 3;
+        }
         l.style.color = active ? 'var(--ac)' : 'var(--muted)';
         l.style.fontWeight = active ? '700' : '';
         if (active) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
@@ -1300,10 +1553,14 @@
     }
     const hasIO = typeof window.IntersectionObserver === 'function';
     if (hasIO) {
+      // Everything above the upper quarter of the window counts as passed, so a jump over
+      // several sections is noticed too, whichever way it goes.
+      const passed = new Set();
       const io = new IntersectionObserver(function (entries) {
-        const visible = entries.filter(function (e) { return e.isIntersecting; });
-        if (visible.length) setActive(visible[0].target.id);
-      }, { rootMargin: '-30% 0px -50% 0px' });
+        entries.forEach(function (e) { passed[e.isIntersecting ? 'add' : 'delete'](e.target); });
+        const now = Array.from(h2s).filter(function (h) { return passed.has(h); }).pop();
+        setActive(now ? now.id : '');
+      }, { rootMargin: '1000000px 0px -75% 0px' });
       h2s.forEach(function (h) { io.observe(h); });
     }
 
@@ -1356,11 +1613,10 @@
       function updateOutline() {
         scheduled = false;
         const height = window.innerHeight;
-        const visible = fallbackHeadings.find(function (heading) {
-          const rect = heading.getBoundingClientRect();
-          return rect.bottom > height * 0.3 && rect.top < height * 0.5;
-        });
-        if (visible) setActive(visible.id);
+        const passed = fallbackHeadings.filter(function (heading) {
+          return heading.getClientRects().length && heading.getBoundingClientRect().top < height * 0.25;
+        }).pop();
+        setActive(passed ? passed.id : '');
         const footer = document.querySelector('#dn-author-bio, footer.mag-footer, footer');
         const rect = footer && footer.getBoundingClientRect();
         const hidden = rect && rect.top < height * 0.6;
@@ -1421,9 +1677,11 @@
     var savedSize = 'M';
     try { savedSize = localStorage.getItem('dn-font-size') || 'M'; } catch (e) {}
     // H8 — added XL (大型字體模式) for elderly / low-vision users.
-    var sizeMap = { 'S': '14px', 'M': '16px', 'L': '18px', 'XL': '22px' };
+    var sizeMap = { 'S': '15px', 'M': '17px', 'L': '19px', 'XL': '22px' };
+    // Tables and the words under the drawings grow with the text.
+    var tableSizeMap = { 'L': '16px', 'XL': '19px' };
     if (!Object.prototype.hasOwnProperty.call(sizeMap, savedSize)) savedSize = 'M';
-    var lineHeightMap = { 'S': '1.8', 'M': '1.85', 'L': '1.9', 'XL': '1.9' };
+    var lineHeightMap = { 'S': '1.8', 'M': '1.8', 'L': '1.85', 'XL': '1.9' };
     // Reference lists are compact on screen (12px at M, assets/tw-mini.css);
     // scale them with the chosen size, never below 12px.
     var referenceSizeMap = { 'S': '12px', 'M': '12px', 'L': '14px', 'XL': '16px' };
@@ -1450,6 +1708,7 @@
         (s === 'XL'
           ? 'article h2 { font-size: 1.55em !important; } article h3 { font-size: 1.28em !important; } article h4 { font-size: 1.12em !important; }'
           : '') +
+        (tableSizeMap[s] ? '@media screen { article table.dn :is(th,td), article figcaption { font-size: ' + tableSizeMap[s] + ' !important; } }' : '') +
         '@media screen { ol.references li, article ol.references li, .prose-zh ol.references li, .prose-en ol.references li, #proseZh ol.references li, #proseEn ol.references li, #references+ol li { font-size: ' + (referenceSizeMap[s] || referenceSizeMap.M) + ' !important; line-height: 1.5 !important; } }';
       try { localStorage.setItem('dn-font-size', s); } catch (e) {}
     }

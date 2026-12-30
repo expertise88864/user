@@ -92,7 +92,9 @@ module.exports = async function checkNavSearch(browser, {sharedSource} = {}) {
           assert.equal(await page.evaluate(()=>document.activeElement.id),width<900?'dn-nav-burger':'dn-nav-search');
           if(width<900)await page.locator('#dn-nav-burger').click();
           await search.click();
-          await page.mouse.click(5,5);
+          // On phones the search fills the window: there is nothing beside it to click.
+          if(width<768)await page.locator('#dn-cmdk-close').click();
+          else await page.mouse.click(5,5);
           assert.equal(await overlay.isVisible(),false,'Background click closes search');
           assert.deepEqual(errors,[],'Search navigation has no page errors');
           results.push({address,width,initialized,helperAvailable,nativeDialogAvailable,passed:true});

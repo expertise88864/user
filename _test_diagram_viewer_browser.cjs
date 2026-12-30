@@ -85,6 +85,8 @@ module.exports = async function checkDiagramViewer(browser) {
         const viewport = dialog.locator('.dn-med-viewer-scroll');
         if (width === 390) {
           await viewport.focus();
+          assert.ok(await viewport.evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'The whole diagram first');
+          await page.keyboard.press('Enter'); // large, as with a tap
           await page.keyboard.press('End');
           await viewport.evaluate(el => { el.scrollLeft = el.scrollWidth; });
           assert.ok(await viewport.evaluate(el => el.scrollLeft) > 0, 'Large diagram can be panned on mobile');

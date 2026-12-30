@@ -43,9 +43,19 @@ if (!nav.classList.contains('open')) return;
 if (event.key === 'Escape') { closeMenu(true); event.preventDefault(); }
 else if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) closeMenu(false);
 });
+// A tap beside the open menu only closes it. Focus moves to a link under the finger before the
+// click does, and closes the menu first, so the press itself is what is remembered.
+var closingPress = false;
+document.addEventListener('pointerdown', function (event) {
+closingPress = nav.classList.contains('open') && !(header || nav).contains(event.target);
+}, true);
 document.addEventListener('click', function (event) {
+if (closingPress && event.detail) { event.preventDefault(); event.stopPropagation(); }
+closingPress = false;
 if (!nav.contains(event.target) && !burger.contains(event.target)) closeMenu(false);
-});
+// The home page's own search field on phones opens the same search.
+if (search && event.target.closest('[data-open-search]')) search.click();
+}, true);
 document.addEventListener('focusin', function (event) {
 if (!nav.contains(event.target) && !burger.contains(event.target)) closeMenu(false);
 });

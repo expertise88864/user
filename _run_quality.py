@@ -48,6 +48,8 @@ REGEN_STEPS: list[list[str]] = [
     [PY, "_inject_related.py"],
     # Wide article tables scroll in their own frame; before the mirrors copy the source.
     [PY, "_normalize_table_scroll.py"],
+    # Citation numbers sit against the word they support; also before the mirrors.
+    [PY, "_normalize_cite_marks.py"],
     # Freeze source-generated heading identities before copying the source to
     # EN. Mirrors derive their own legacy fragments from explicit provenance.
     [PY, "_normalize_reading_shell.py"],
@@ -302,6 +304,7 @@ CHECK_STEPS: list[list[str]] = [
     [PY, "_gen_ko_pages.py", "--check"],
     [PY, "_inject_heading_font.py", "--check"],
     [PY, "_normalize_table_scroll.py", "--check"],
+    [PY, "_normalize_cite_marks.py", "--check"],
     [PY, "-m", "unittest", "_test_ko_site"],
     [PY, "-m", "unittest", "_test_en_runtime"],
     # Every PubMed link opens the article its citation names (offline table).

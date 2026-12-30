@@ -56,7 +56,7 @@
   // that is, holds or begins one of them lists that article first. Only names of the same
   // condition, drug or procedure: these are search words, never text shown on the site.
   var WORDS = {
-    'acne-overview': '痘痘,青春痘,痤瘡,粉刺,閉鎖性粉刺,acne,口服 A 酸,羅可坦,isotretinoin,accutane',
+    'acne-overview': '痘痘,青春痘,痤瘡,粉刺,閉鎖性粉刺,acne,口服 A 酸,羅可坦,isotretinoin,accutane,A 酸懷孕,A 酸可以懷孕,A 酸能懷孕,A 酸避孕,A 酸備孕,懷孕 A 酸,懷孕吃 A 酸,懷孕可以吃 A 酸',
     'acne-scar-treatment': '痘疤,凹疤,acne scar',
     'actinic-keratosis-scc': '日光性角化,日光角化,光化性角化,波文氏症,波文氏病,鱗狀細胞癌,皮膚癌,actinic keratosis',
     'alopecia-areata': '圓禿,圓形禿,鬼剃頭,斑禿,alopecia areata',

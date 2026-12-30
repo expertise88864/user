@@ -74,7 +74,7 @@ module.exports = async function checkReadingNavigation(browser, {readingSource, 
           // hide/restore through the native browser, including the no-IO path.
           await page.evaluate(() => {
             const heading = document.getElementById('second');
-            window.scrollTo(0, heading.getBoundingClientRect().top + window.scrollY - innerHeight * 0.4);
+            window.scrollTo(0, heading.getBoundingClientRect().top + window.scrollY - innerHeight * 0.2);
           });
           if (missingIO) await page.waitForFunction(() => document.querySelector('#dn-toc-float a[data-toc="second"]').style.fontWeight === '700');
           await page.evaluate(() => window.scrollTo(0, document.querySelector('footer').offsetTop));

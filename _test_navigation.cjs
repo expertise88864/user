@@ -72,6 +72,13 @@ test('outside pointer/focus and followed links close the disclosure',()=>{
   h.open();h.handlers.focusin({target:h.outside});assert.equal(h.isOpen(),false);
   h.open();h.nav.listeners.click({target:h.link});assert.equal(h.isOpen(),false);
 });
+test('a tap beside the open menu closes it without opening what is under the finger',()=>{
+  const h=fixture();let stopped=0;
+  const click=(target,detail=1)=>({target,detail,preventDefault(){stopped++;},stopPropagation(){}});
+  h.open();h.handlers.pointerdown({target:h.outside});h.handlers.focusin({target:h.outside});
+  assert.equal(h.isOpen(),false);h.handlers.click(click(h.outside));assert.equal(stopped,1);
+  h.handlers.pointerdown({target:h.outside});h.handlers.click(click(h.outside));assert.equal(stopped,1);
+});
 test('breakpoint changes reset state and never leave desktop links focused while hidden',()=>{
   const h=fixture();h.open();h.media.matches=false;h.media.change();assert.equal(h.isOpen(),false);
   h.doc.activeElement=h.link;h.media.matches=true;h.media.change();assert.equal(h.doc.activeElement,h.burger);

@@ -85,6 +85,10 @@ module.exports = async function checkArticleDiagrams(browser, { report } = {}) {
       const button = page.locator('.dn-med-enlarge:visible').first();
       await button.scrollIntoViewIfNeeded();
       await button.click();
+      // The whole drawing first; a tap on it makes it as large as it was made.
+      const view = page.locator('dialog.dn-med-viewer[open] .dn-med-viewer-scroll');
+      assert.ok(await view.evaluate(box => box.scrollWidth <= box.clientWidth + 1), file + ': the whole drawing first');
+      await view.locator('svg').click();
       const big = await page.locator('dialog.dn-med-viewer[open] svg').evaluate(svg => svg.getBoundingClientRect().width / svg.viewBox.baseVal.width);
       assert.ok(big >= 0.95, file + ': enlarged ' + big);
       await page.keyboard.press('Escape');
