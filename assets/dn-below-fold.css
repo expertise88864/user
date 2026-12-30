@@ -651,7 +651,7 @@ article.max-w-3xl.max-w-3xl :is(ol.references,#references+ol){background:none;bo
 @media (min-width:640px){.pg-wrap{padding:0 32px 48px}}
 .pg-head{padding:28px 0 32px;max-width:46rem}
 .pg .crumbs{margin:0 0 20px;font-size:14px;color:var(--muted)}
-.pg .crumbs a{color:var(--ac);text-decoration:none}.pg .crumbs a:hover{text-decoration:underline}
+.pg .crumbs a{color:var(--ac);text-decoration:underline;text-decoration-color:var(--teal-bright,#a9bccd);text-underline-offset:4px}.pg .crumbs a:hover{text-decoration-color:currentColor}
 .pg h1{margin:0;color:var(--ink);font-weight:700}
 .pg-lede{margin:18px 0 0;font-size:18px;line-height:1.8}
 .pg strong{color:var(--ink)}

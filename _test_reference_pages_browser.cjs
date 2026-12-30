@@ -48,6 +48,7 @@ module.exports = async function checkReferencePages(browser) {
           headings: [...document.querySelectorAll('main h2')].flatMap(el => el.innerText.split('\n')).filter(line => /^\s*(?:\d\d\S|—)/.test(line)),
           labels: document.documentElement.lang.startsWith('en') ? [...document.querySelectorAll('main [aria-label]')].map(el => el.getAttribute('aria-label')).filter(label => /[\u4e00-\u9fff]/.test(label)) : [],
           emoji: getComputedStyle(document.getElementById('dn-nav-theme')).fontSize,
+          plain: [...document.querySelectorAll('.pg .crumbs a')].filter(el => !getComputedStyle(el).textDecorationLine.includes('underline')).length,
         }));
         assert.equal(found.over, 0, `${at}: nothing scrolls sideways`);
         assert.deepEqual(found.headings, [], `${at}: no leftover number or dash before a heading`);
@@ -56,6 +57,7 @@ module.exports = async function checkReferencePages(browser) {
         assert.deepEqual(found.small, [], `${at}: text is at least 13px`);
         assert.match(found.moon, /svg/, `${at}: the theme button shows a line icon`);
         assert.equal(found.emoji, '0px', `${at}: and no emoji`);
+        assert.equal(found.plain, 0, `${at}: a link beside plain text is not told apart by colour alone`);
       })));
     }
   }
