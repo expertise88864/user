@@ -40,7 +40,7 @@ OUTPUT = 'dist'
 PUBLIC_DIRS = frozenset({'.well-known', 'admin', 'ai', 'assets', 'blog', 'en', 'exam', 'ja', 'ko', 'pagefind', 'zh-hans'})
 PUBLIC_ROOT_FILES = frozenset({
     '404.html', 'about.html', 'admin.html', 'cmuh.html', 'dashboard.html', 'glossary.html', 'index.html',
-    'notes.html', 'offline.html', 'privacy.html', 'reset-sw.html', 'support.html', 'tools.html',
+    'offline.html', 'privacy.html', 'reset-sw.html', 'support.html', 'tools.html',
     'ads.txt', 'humans.txt', 'llms.txt', 'llms-full.txt', 'robots.txt', 'sitemap.xml',
     'manifest.json', 'opensearch.xml', 'sw.js', 'favicon.ico', 'apple-touch-icon.png', 'icon.svg',
     'icon-16.png', 'icon-32.png', 'icon-48.png', 'icon-64.png', 'icon-96.png', 'icon-128.png',

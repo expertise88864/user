@@ -99,22 +99,17 @@ class DashboardTests(unittest.TestCase):
             for phrase in self.GONE:
                 self.assertNotIn(phrase, text, rel)
 
-    def test_the_longer_labels_of_chart_1_are_smaller(self):
-        rule = 'html:is([lang="en"],[lang="ja"]) svg[aria-labelledby="chart1-title"] text[y="335"]{font-size:10px}'
-        for rel in self.PAGES:
-            text = (ko.ROOT / rel).read_text(encoding='utf-8')
-            self.assertIn(rule, text, rel)
-            self.assertEqual(len(re.findall(r'<text[^>]* y="335"', text)), 8, rel)
-
     def test_the_reading_record_is_described_as_it_works(self):
         tracker = (ko.ROOT / 'blog' / 'blog-article-reading.js').read_text(encoding='utf-8')
         self.assertIn('THRESHOLD_PCT = 0.70;', tracker)
         self.assertIn('MIN_DWELL_MS = 30000;', tracker)
         for rel in self.PAGES:
             text = (ko.ROOT / rel).read_text(encoding='utf-8')
-            source = re.findall(r'>([^<>]*ARTICLES catalog[^<>]*localStorage[^<>]*)<', text)[0]
-            self.assertRegex(source, r'30(?: seconds| 秒|초|秒)', rel)
-            self.assertIn('70%', source, rel)
+            record = text[text.index('id="dn-reading-bar"'):text.index('id="dn-reading-map-reset"')]
+            around = text[text.index('id="dn-reading-bar"') - 1500:text.index('id="dn-reading-map-reset"') + 600]
+            self.assertIn('id="dn-reading-map-stats"', record, rel)
+            self.assertRegex(around, r'30(?: seconds| 秒|초|秒)', rel)
+            self.assertRegex(around, r'70%|70 per cent|七成|7割', rel)
 
     def test_english_text_of_the_page_script(self):
         # Every Chinese string the page's own script writes has an English twin.

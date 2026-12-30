@@ -217,7 +217,7 @@ def main() -> int:
         is_noindex = bool(re.search(r'<meta\s+name="robots"\s+content="[^"]*\bnoindex\b', src, re.I))
         if script_count > 1:
             errors.append(f"{rel}: blog-shared runtime is loaded {script_count} times")
-        if is_noindex and "blog-shared.min.js" in src and "DN.initBlog" not in src:
+        if is_noindex and "blog-shared.min.js" in src and "DN.initBlog" not in src and "/assets/inline/dn-init.js" not in src:
             errors.append(f"{rel}: noindex page references blog-shared without using DN.initBlog")
 
     # CODE_REVIEW 2026-08-01 — every per-page rule above lives inside that one

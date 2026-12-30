@@ -175,14 +175,8 @@ def main() -> int:
     forbid(errors, "reset-sw.html", ".innerHTML = `<span", "Reset tool should not insert status markup with innerHTML")
     forbid(errors, "reset-sw.html", "${e.message}", "Reset tool should not display raw exception messages")
 
-    require(errors, "dashboard.html", "function dnDashEscapeHtml(value)", "Dashboard dynamic chart labels should have HTML escaping")
-    require(errors, "dashboard.html", "function dnDashSafeSlug(value)", "Dashboard dynamic article links should validate slugs")
-    require(errors, "dashboard.html", "var slug = dnDashSafeSlug(a.slug);", "Dashboard reading map should derive node links from validated slugs")
-    require(errors, "dashboard.html", "var label = dnDashEscapeHtml(a.title || '');", "Dashboard reading map SVG titles should escape article titles")
-    require(errors, "dashboard.html", "dnDashEscapeHtml(catLabels[c]||c)", "Dashboard pie legend labels should be escaped before insertion")
-    forbid(errors, "dashboard.html", "data-href=\"/blog/' + a.slug", "Dashboard reading map should not interpolate raw article slugs")
-    forbid(errors, "dashboard.html", "var label = (a.title || '').replace(/[<>&\"']/g, '');", "Dashboard reading map should use shared HTML escaping for article titles")
-    forbid(errors, "dashboard.html", "<strong>' + (catLabels[c]||c)", "Dashboard pie legend should not insert raw category labels")
+    forbid(errors, "dashboard.html", "innerHTML", "The page of disease figures writes its reading record as text")
+    require(errors, "dashboard.html", "mapStats.textContent =", "The reading record is rendered as text")
 
     if errors:
         print("[FAIL] Frontend security audit found issues:")

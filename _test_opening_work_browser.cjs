@@ -9,8 +9,10 @@ const path = require('node:path');
 
 const ORIGIN = 'https://opening.test';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
+// /tools: since D-58 a list of the scales comes first and the long explanations are folded, so two
+// short sections (not one long one) lie within the margin the browser prepares ahead of scrolling.
 const LIMITS = {
-  '/': 700, '/blog/index': 1300, '/glossary': 1100, '/tools': 700, '/exam/index': 4000, '/exam/fitz-28': 1200,
+  '/': 700, '/blog/index': 1300, '/glossary': 1100, '/tools': 1300, '/exam/index': 4000, '/exam/fitz-28': 1200,
   '/blog/psoriasis-overview': 1400, '/blog/acne-overview': 1400, '/blog/photodynamic-therapy-overview': 2000, '/blog/topical-acids-patient': 1200,
 };
 

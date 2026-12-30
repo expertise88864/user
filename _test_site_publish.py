@@ -1,6 +1,7 @@
 """Regression tests: Vercel serves only the staged public site."""
 import contextlib
 import io
+import json
 import os
 from pathlib import Path
 import tempfile
@@ -133,6 +134,14 @@ class AuditTests(unittest.TestCase):
         self.assertTrue(any('newdir/: unclassified top-level directory' in e for e in errors))
         self.assertTrue(any('thing.webp: unclassified root file' in e for e in errors))
         self.assertTrue(any('blog/x.md: tracked file in a public directory is not deployed' in e for e in errors))
+
+    def test_the_retired_notes_page_only_redirects(self):
+        # D-58: notes.html stays in the repository as the header and footer of the exam pages.
+        self.assertFalse(publish.is_published('notes.html'))
+        config = json.loads((publish.ROOT / 'vercel.json').read_text(encoding='utf-8'))
+        moved = {r['source']: (r['destination'], r.get('permanent')) for r in config['redirects']}
+        for source in ('/notes', '/notes.html'):
+            self.assertEqual(moved[source], ('/exam', True))
 
     def test_local_server_and_deployment_share_one_public_site(self):
         self.assertEqual(exposure.config_errors(), [])

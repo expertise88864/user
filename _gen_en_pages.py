@@ -72,8 +72,8 @@ EN_OG_OVERRIDES = {
                 'MASI, Hurley, Norwood and Fitzpatrick — instant scoring with score interpretation.',
     },
     'dashboard.html': {
-        'title': 'Skin Disease Data Dashboard: Prevalence, Age, NHI Coverage',
-        'desc': 'Skin disease data for Taiwan in charts: prevalence and age distribution of psoriasis, atopic dermatitis, alopecia areata, urticaria, acne and rosacea, and NHI coverage.',
+        'title': 'Skin Disease in Taiwan, in Numbers: Prevalence, Age, NHI',
+        'desc': 'How common skin diseases are in Taiwan, the age they usually start, and which newer medicines NHI covers, each figure with its year and how it was counted.',
     },
     'glossary.html': {
         'title': 'Dermatology Glossary in Plain Mandarin and English',
@@ -1002,7 +1002,7 @@ def localize_jsonld(src: str, title: str, desc: str) -> str:
                     if item.get('position') == 1:
                         item['name'] = 'Home'
                     elif item_url.endswith('/dashboard'):
-                        item['name'] = 'Disease Data Dashboard'
+                        item['name'] = 'Skin disease in numbers'
                     elif item_url.endswith('/blog/') or item.get('position') == 2:
                         item['name'] = 'Articles'
                     else:

@@ -19,7 +19,7 @@ module.exports = async function testRecoveryPages(browser) {
         const request = route.request(), url = new URL(request.url());
         if (url.origin !== origin || request.method() !== 'GET') {await route.abort();return;}
         const rel = decodeURIComponent(url.pathname).replace(/^\/+/, '');
-        if (!recoveryRoutes[url.pathname] && !rel.startsWith('assets/')) {await route.abort();return;}
+        if (!recoveryRoutes[url.pathname] && !/^(?:assets|blog)\//.test(rel)) {await route.abort();return;}
         const file = path.resolve(root, recoveryRoutes[url.pathname] || rel);
         const fromRoot = path.relative(root,file);
         if (fromRoot.startsWith('..') || path.isAbsolute(fromRoot) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
@@ -37,9 +37,9 @@ module.exports = async function testRecoveryPages(browser) {
         assert.equal(await page.locator('html').getAttribute('lang'),locale==='en'?'en':'zh-Hant-TW');
         assert.equal(await page.locator('.skip-to-main').textContent(),locale==='en'?'Skip to main content':'跳至主要內容');
         assert.equal(await page.title(),(utility==='404' ? locale==='en'?'Page not found':'找不到頁面' : locale==='en'?'Offline':'離線中')+' · ChenDermatologist');
-        assert.equal(await page.locator('a[href="'+prefix+'/blog"]').count(),1);
-        assert.equal(await page.locator('a[href="'+prefix+'/"]').count(),1);
-        const button = page.locator(utility==='404' ? 'form button[type="submit"]' : '#retryConnection');
+        assert.equal(await page.locator('main a[href="'+prefix+'/blog"]').count(),1);
+        assert(await page.locator('a[href="'+prefix+'/"]').count()>=1);
+        const button = page.locator(utility==='404' ? 'main [data-open-search]' : '#retryConnection');
         assert.equal(await button.count(),1);
         const styles = await button.evaluate(el => {
           const s=getComputedStyle(el);
@@ -57,41 +57,18 @@ module.exports = async function testRecoveryPages(browser) {
         const a=luminance(styles.color),b=luminance(styles.background);
         const ratio=(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
         assert(ratio>=4.5, utility+' '+width+' button contrast '+ratio);
-        for (let i=0;i<10 && !(await button.evaluate(el=>el===document.activeElement));i++) await page.keyboard.press('Tab');
+        for (let i=0;i<20 && !(await button.evaluate(el=>el===document.activeElement));i++) await page.keyboard.press('Tab');
         assert(await button.evaluate(el=>el===document.activeElement), 'Keyboard can reach the recovery button');
         assert(await button.evaluate(el=>getComputedStyle(el).outlineStyle!=='none'), 'Keyboard focus remains visible');
         if (utility==='404') {
-          assert.equal(styles.text,locale==='en'?'Search':'Google 搜尋');
-          assert.equal(await page.getByRole('searchbox').getAttribute('placeholder'),locale==='en'?'Search the site…':'搜尋本站文章…');
-          assert.equal(await page.getByRole('searchbox').getAttribute('aria-label'),locale==='en'?'Search the site':'搜尋本站文章 / Search the site','The accessible search name follows the rendered URL locale');
-          assert.equal(await page.locator('a[href="mailto:expertise88864@gmail.com"]').count(),1,'Locale changes retain the usable contact link');
-          const notice=page.locator('p.mt-10');
-          assert.equal(await notice.count(),1);
-          assert(await notice.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=13.5));
-          const color=await notice.evaluate(el=>getComputedStyle(el).color);
-          const background=await page.locator('body').evaluate(el=>getComputedStyle(el).backgroundColor);
-          const x=luminance(color),y=luminance(background);
-          assert((Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)>=4.5, 'Recovery notice contrast');
-          const query = 'UI test 中文 & literal=1';
-          await page.getByRole('searchbox').fill(query);
-          const entries = await page.locator('form').evaluate(form => Array.from(new FormData(form).entries()));
-          const params = new URLSearchParams(entries);
-          assert.equal(params.getAll('q').length, 0, 'No duplicated Google search parameter');
-          assert.deepEqual(params.getAll('as_q'), [query]);
-          assert.deepEqual(params.getAll('as_sitesearch'), ['chendermatologist.com']);
-          const [request] = await Promise.all([
-            context.waitForEvent('request', {predicate: request => {
-              const url = new URL(request.url());
-              return url.origin === 'https://www.google.com' && url.pathname === '/search';
-            }}),
-            button.press('Enter'),
-          ]);
-          const submitted = new URL(request.url());
-          assert.equal(request.method(), 'GET');
-          assert.deepEqual(submitted.searchParams.getAll('as_q'), [query]);
-          assert.deepEqual(submitted.searchParams.getAll('as_sitesearch'), ['chendermatologist.com']);
-          // The fixture router aborts every external request, including this
-          // harmless query; nothing reaches Google or a real analytics collector.
+          assert.equal(styles.text,locale==='en'?'Search symptoms, conditions or medicines':'搜尋症狀、疾病或藥名');
+          assert.equal(await page.locator('main a[href="mailto:expertise88864@gmail.com"]').count(),1,'Locale changes retain the usable contact link');
+          assert((await page.locator('main ul.popular a').evaluateAll(links=>links.map(a=>a.getAttribute('href')))).every(href=>href.startsWith(prefix+'/blog/')),'Articles in the language of the address');
+          assert.equal(await page.locator('main ul.popular a').count(),6);
+          // The site's own search opens; nothing is sent to another search engine.
+          assert.equal(await page.locator('main form').count(),0);
+          await button.press('Enter');
+          await page.locator('#dn-cmdk-input').waitFor({state:'visible'});
         } else {
           assert.equal(styles.text,locale==='en'?'↻ Retry connection':'↻ 重新嘗試連線');
           assert.equal(await page.locator('#savedPages').isVisible(),false,'Nothing saved: no list, no promise');

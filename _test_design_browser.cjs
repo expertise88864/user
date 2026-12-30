@@ -53,7 +53,7 @@ module.exports = async function checkDesign(browser) {
       assert.equal(await page.locator('.dn-body details').evaluate(el => el.open), false, 'the body map is folded');
       await page.locator('.dn-body summary').click();
       assert.equal(await page.locator('.dn-body-map a:visible').count(), 11);
-      assert.equal(await page.locator('.dn-more-links a:visible').count(), 4);
+      assert.equal(await page.locator('.dn-more-links a:visible').count(), 3);
       assert.equal(await page.locator('#dn-article-list > .article-list-item:visible').count(), 7);
       assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(253, 252, 250)');
     }),

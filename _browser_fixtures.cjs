@@ -28,6 +28,7 @@ const FIXTURES = [
   '_test_reading_meta_browser.cjs',
   '_test_reading_engagement_browser.cjs',
   '_test_recovery_pages_browser.cjs',
+  '_test_reference_pages_browser.cjs',
   '_test_reading_navigation_browser.cjs',
   '_test_reader_controls_browser.cjs',
   '_test_dark_palette_browser.cjs',

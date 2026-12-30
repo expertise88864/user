@@ -33,9 +33,7 @@ PUBLIC_STATIC_ROUTES = {
     "/dashboard",
     "/glossary",
     "/cmuh",
-    # /notes intentionally omitted — page is noindex while content is
-    # being drafted (SEO_AUDIT A1). Re-add when content ships and the
-    # robots meta flips back to index,follow.
+    # /notes is a redirect to /exam since D-58; notes.html is only a template.
     "/privacy",
     "/support",
     "/tools",

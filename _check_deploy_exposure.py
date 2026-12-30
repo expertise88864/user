@@ -39,7 +39,8 @@ BUILD_COMMAND = ('node _vercel_gate.cjs --build && npm run build:deploy && node 
 # serverless functions, which Vercel deploys from the project root.
 INTERNAL_DIRS = frozenset({'.claude', '.githooks', '.github', '_pdf_extracts', 'api', 'astro-rewrite',
                            'data', 'styles', 'tools'})
-INTERNAL_ROOT_FILES = frozenset({'vercel.json', 'middleware.js', 'package.json', 'package-lock.json'})
+# notes.html: the header and footer the exam pages copy; its address redirects to /exam (D-58).
+INTERNAL_ROOT_FILES = frozenset({'notes.html', 'vercel.json', 'middleware.js', 'package.json', 'package-lock.json'})
 # Each of these returned HTTP 200 from production on 2026-10-15/16.
 MUST_STAY_PRIVATE = (
     '_delivery.py', '_delivery_policy.json', '_run_ci.py', '_test_delivery.py', '_vercel_gate.cjs',
@@ -193,12 +194,15 @@ def reference_errors(published: list[str]) -> tuple[list[str], int]:
     # Request-time code is not static output, but what it points at must still be served.
     scanned += ['vercel.json', 'middleware.js'] + sorted(name for name in source
                                                          if name.startswith('api/') and name.endswith('.js'))
+    # A redirect's own source is an address that is no longer served, not a reference.
+    config = json.loads((ROOT / 'vercel.json').read_text(encoding='utf-8'))
+    retired = {rule['source'] for rule in config.get('redirects', [])}
     errors, checked = [], 0
     for name in scanned:
         text = (ROOT / name).read_text(encoding='utf-8', errors='replace')
         for path in sorted(references(name, text)):
             target = resolve(path, source)
-            if target is None:
+            if target is None or (name == 'vercel.json' and path in retired):
                 continue  # dynamic or function route, or not in the checkout at all
             checked += 1
             if resolve(path, served) is None:

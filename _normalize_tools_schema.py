@@ -58,7 +58,8 @@ SUB_PARA_RE = re.compile(
     r'<p[^>]*class="[^"]*tool-sub[^"]*"[^>]*>([\s\S]*?)</p>',
     re.IGNORECASE,
 )
-ANY_PARA_RE = re.compile(r'<p[^>]*>([\s\S]{0,400})</p>', re.IGNORECASE)
+# .pg-meta is a row of labels (score range, disease, source), not a sentence.
+ANY_PARA_RE = re.compile(r'<p(?![^>]*\bpg-meta\b)[^>]*>([\s\S]{0,400})</p>', re.IGNORECASE)
 
 
 def parse_tools(src: str) -> list[dict]:

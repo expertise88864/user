@@ -15,7 +15,7 @@ from _regen_fixed_points import FixedPoints
 
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-ASSET_VERSION = "202612302000"
+ASSET_VERSION = "202612302200"
 # Browsers keep the icons for 30 days (vercel.json). Raise this only when _gen_logo.py draws
 # something else; sw.js and manifest.json carry the same number.
 ICON_VERSION = "2"
@@ -51,8 +51,8 @@ THEME_SCRIPT_RE = re.compile(r'<script id="dn-theme">[^<]*</script>')
 def normalize_theme_script(src: str) -> str:
     """Pages that run DN.initBlog follow the reader's theme from the first paint (D-40).
 
-    It stands beside the font loader, which every such page has. The others (404, support,
-    offline) have no theme and stay light, and so does the editor (see the caller).
+    It stands beside the font loader, which every such page has. The offline page
+    has no theme and stays light, and so does the editor (see the caller).
     """
     src = THEME_SCRIPT_RE.sub('', src)
     if 'DN.initBlog(' not in src and '/assets/inline/dn-init.js' not in src:

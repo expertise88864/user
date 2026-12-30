@@ -9,7 +9,7 @@ const path = require('node:path');
 const ORIGIN = 'https://dark-palette.test';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
 // Between them these pages use every box family in assets/dn-below-fold.css.
-const PAGES = ['/blog/perioral-dermatitis-guide', '/blog/melasma-myths', '/blog/laser-dermatology', '/blog/topical-acids-patient', '/tools', '/exam/fitz-28', '/en/about', '/blog/acne-scar-treatment', '/blog/dermatology-faq', '/blog/ai-dermatology-roles',
+const PAGES = ['/blog/perioral-dermatitis-guide', '/blog/melasma-myths', '/blog/laser-dermatology', '/blog/topical-acids-patient', '/tools', '/glossary', '/dashboard', '/support', '/404', '/exam/fitz-28', '/en/about', '/blog/acne-scar-treatment', '/blog/dermatology-faq', '/blog/ai-dermatology-roles',
   '/blog/rosacea-myths', '/blog/alopecia-areata'];
 
 function unreadable() {
@@ -66,12 +66,12 @@ async function firstPaint(browser, pathname, scheme, saved) {
 module.exports = async function checkDarkPalette(browser) {
   const DARK = ['dark', 'rgb(26, 24, 22)'], LIGHT = ['light', 'rgb(253, 252, 250)'];
   await Promise.all([
-    ...['/index', '/blog/index', '/blog/mpox-care', '/exam/fitz-28', '/en/index', '/ko/blog/mpox-care', '/ja/exam/index', '/zh-hans/index'].map(async pathname =>
+    ...['/index', '/blog/index', '/blog/mpox-care', '/exam/fitz-28', '/en/index', '/ko/blog/mpox-care', '/ja/exam/index', '/zh-hans/index', '/support', '/404', '/dashboard'].map(async pathname =>
       assert.deepEqual(await firstPaint(browser, pathname, 'dark'), DARK, `${pathname}: dark before the shared runtime`)),
     (async () => assert.deepEqual(await firstPaint(browser, '/index', 'light', 'dark'), DARK, 'the reader chose dark'))(),
     (async () => assert.deepEqual(await firstPaint(browser, '/index', 'dark', 'light'), LIGHT, 'the reader chose light'))(),
-    // Its cards have no dark colours, and it has never had the theme.
-    (async () => assert.deepEqual(await firstPaint(browser, '/support', 'dark'), [undefined, LIGHT[1]], 'the support page stays light'))(),
+    // It has no dark colours, and it has never had the theme.
+    (async () => assert.deepEqual(await firstPaint(browser, '/offline', 'dark'), [undefined, 'rgb(246, 247, 248)'], 'the offline page stays light'))(),
     (async () => assert.deepEqual(await firstPaint(browser, '/index', 'light'), LIGHT, 'a light system stays light'))(),
   ]);
   await Promise.all(PAGES.map(async pathname => {
