@@ -65,6 +65,10 @@ module.exports = async function testRecoveryPages(browser) {
           assert.equal(await page.locator('main a[href="mailto:expertise88864@gmail.com"]').count(),1,'Locale changes retain the usable contact link');
           assert((await page.locator('main ul.popular a').evaluateAll(links=>links.map(a=>a.getAttribute('href')))).every(href=>href.startsWith(prefix+'/blog/')),'Articles in the language of the address');
           assert.equal(await page.locator('main ul.popular a').count(),6);
+          // Header and footer: Chinese-only links and labels are gone in English, the feeds keep their one address.
+          assert.equal(await page.locator('[data-dn-zh-only]').count(),locale==='en'?0:1);
+          assert.deepEqual(await page.locator('footer a[href$=".xml"]').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['/blog/feed.xml','/blog/atom.xml']);
+          if (locale==='en') assert.deepEqual(await page.locator('header [aria-label], header [title]').evaluateAll(els=>els.flatMap(el=>[el.getAttribute('aria-label'),el.getAttribute('title')]).filter(text=>/[\u4e00-\u9fff]/.test(text||''))),[],'Header labels in English');
           // The site's own search opens; nothing is sent to another search engine.
           assert.equal(await page.locator('main form').count(),0);
           await button.press('Enter');

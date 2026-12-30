@@ -36,15 +36,22 @@ module.exports = async function checkReferencePages(browser) {
     for (let i = 0; i < pages.length; i += 5) {
       await Promise.all(pages.slice(i, i + 5).map(pathname => visit(pathname, width, scheme, async page => {
         const at = `${pathname} at ${width}px`;
+        // Blocks further down are laid out only when reached, and long parts are folded: measure them too.
+        await page.addStyleTag({ content: '*{content-visibility:visible!important}' });
+        await page.evaluate(() => document.querySelectorAll('main details').forEach(el => { el.open = true; }));
         const found = await page.evaluate(() => ({
           over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           h1: document.querySelectorAll('main h1').length,
           small: [...document.querySelectorAll('.pg-wrap *')].filter(el => el.getClientRects().length && !el.closest('.pg-sr') &&
             [...el.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && parseFloat(getComputedStyle(el).fontSize) < 13).map(el => el.textContent.trim().slice(0, 30)),
           moon: getComputedStyle(document.getElementById('dn-nav-theme'), '::before').maskImage,
+          headings: [...document.querySelectorAll('main h2')].flatMap(el => el.innerText.split('\n')).filter(line => /^\s*(?:\d\d\S|—)/.test(line)),
+          labels: document.documentElement.lang.startsWith('en') ? [...document.querySelectorAll('main [aria-label]')].map(el => el.getAttribute('aria-label')).filter(label => /[\u4e00-\u9fff]/.test(label)) : [],
           emoji: getComputedStyle(document.getElementById('dn-nav-theme')).fontSize,
         }));
         assert.equal(found.over, 0, `${at}: nothing scrolls sideways`);
+        assert.deepEqual(found.headings, [], `${at}: no leftover number or dash before a heading`);
+        assert.deepEqual(found.labels, [], `${at}: labels in the page's language`);
         assert.equal(found.h1, 1, `${at}: one title`);
         assert.deepEqual(found.small, [], `${at}: text is at least 13px`);
         assert.match(found.moon, /svg/, `${at}: the theme button shows a line icon`);

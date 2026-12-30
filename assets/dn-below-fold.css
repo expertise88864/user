@@ -683,7 +683,8 @@ article.max-w-3xl.max-w-3xl :is(ol.references,#references+ol){background:none;bo
 .pg-main .tool-table{width:100%;margin:8px 0 20px;border-collapse:collapse;font-size:15px;line-height:1.7}
 .pg-main .tool-table :is(th,td){padding:10px 16px 10px 0;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
 .pg-main .tool-table th{font-size:14px;font-weight:600;color:var(--muted)}
-.pg-main .tool-table :is(th,td:first-child){white-space:nowrap}
+.pg-main .tool-table :is(th,td):first-child{white-space:nowrap}
+@media (max-width:767px){.pg-main .tool-table :is(th,td){padding-right:10px;overflow-wrap:anywhere}.pg-main .tool-table :is(th,td):last-child{padding-right:0}}
 .pg-main .tool-table td:first-child{font-variant-numeric:tabular-nums;color:var(--ink)}
 .pg-sev{white-space:nowrap;font-weight:700;color:var(--ink)}
 .pg-nowrap{white-space:nowrap}

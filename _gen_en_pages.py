@@ -1037,6 +1037,7 @@ def localize_jsonld(src: str, title: str, desc: str) -> str:
 # users. Only translates aria-label values that exactly match a key here;
 # unrecognized ZH aria-labels are left as-is (better than a wrong gloss).
 ARIA_LABEL_TRANSLATIONS: dict[str, str] = {
+    "健保給付表": "NHI coverage table",
     "手腳病灶 × 甲狀腺疾病 2x2 風險矩陣":
         "2x2 risk matrix: hand/foot lesions × thyroid disease — adjusted hazard ratios for vitiligo relapse",
     "患者篩選流程圖":
