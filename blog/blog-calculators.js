@@ -249,7 +249,7 @@
           '<div class="dn-calc-interp" id="dn-uas7-interp"></div>' +
         '</div>' +
         '<a href="/tools#uas7" class="dn-calc-tools-link" data-zh="查看完整 UAS7 使用指南 →" data-en="View full UAS7 guide →">查看完整 UAS7 使用指南 →</a>' +
-        '<div class="dn-calc-disclaimer" data-zh="* UAS7: EAACI/GA²LEN 2022 蕁麻疹指引；Kolkhir 2024 JAMA. 控制目標 UAS7 ≤ 6，理想 0。" data-en="* UAS7: EAACI/GA²LEN 2022 guideline. Target UAS7 ≤ 6, ideal 0.">* UAS7: EAACI/GA²LEN 2022 蕁麻疹指引；Kolkhir 2024 JAMA. 控制目標 UAS7 ≤ 6，理想 0。</div>' +
+        '<div class="dn-calc-disclaimer" data-zh="* 治療目標：2026 國際蕁麻疹指引為 UAS7 = 0；臺灣 2021 共識為 UAS7 ≤ 5。" data-en="* Treatment goal: UAS7 = 0 in the 2026 international urticaria guideline; UAS7 ≤ 5 in the 2021 Taiwanese consensus.">* 治療目標：2026 國際蕁麻疹指引為 UAS7 = 0；臺灣 2021 共識為 UAS7 ≤ 5。</div>' +
       '</div>';
     box.innerHTML = html;
     anchor.parentNode.insertBefore(box, anchor.nextSibling);
@@ -262,11 +262,11 @@
         total += v;
       });
       var band, bg, fg, interp;
-      if (total === 0) { band = '完全控制'; bg = '#dcfce7'; fg = '#14532d'; interp = '完全控制(UAS7 = 0)— <strong>理想治療目標</strong>已達成，維持當前治療。'; }
-      else if (total <= 6) { band = '良好控制'; bg = '#dcfce7'; fg = '#14532d'; interp = '良好控制(UAS7 ≤ 6)— 維持當前治療，定期回診評估。'; }
-      else if (total <= 15) { band = '輕度活動'; bg = '#fef9c3'; fg = '#854d0e'; interp = '輕度活動(UAS7 7-15)— 評估抗組織胺<strong>加量至 4 倍標準劑量</strong>。'; }
-      else if (total <= 27) { band = '中度活動'; bg = '#fed7aa'; fg = '#9a3412'; interp = '中度活動(UAS7 16-27)— 高劑量抗組織胺仍無效，考慮加用 <strong>Omalizumab 300mg q4w</strong>。'; }
-      else { band = '重度活動'; bg = '#fee2e2'; fg = '#991b1b'; interp = '重度活動(UAS7 ≥ 28)— 應盡快加用 <strong>Omalizumab 或 cyclosporine</strong>(EAACI 2022)。'; }
+      if (total === 0) { band = '完全控制'; bg = '#dcfce7'; fg = '#14532d'; interp = '完全控制(UAS7 = 0)— 達到國際指引的治療目標。後續用藥請和醫師討論。'; }
+      else if (total <= 6) { band = '良好控制'; bg = '#dcfce7'; fg = '#14532d'; interp = '良好控制(UAS7 ≤ 6)— 症狀很少。請和醫師討論是否調整治療。'; }
+      else if (total <= 15) { band = '輕度活動'; bg = '#fef9c3'; fg = '#854d0e'; interp = '輕度活動(UAS7 7-15)— 請和醫師討論是否調整治療。'; }
+      else if (total <= 27) { band = '中度活動'; bg = '#fed7aa'; fg = '#9a3412'; interp = '中度活動(UAS7 16-27)— 請和醫師討論是否調整治療。'; }
+      else { band = '重度活動'; bg = '#fee2e2'; fg = '#991b1b'; interp = '重度活動(UAS7 ≥ 28)— 請盡快回診，和醫師討論是否調整治療。'; }
       document.getElementById('dn-uas7-score').textContent = total + ' / 42';
       var bEl = document.getElementById('dn-uas7-band');
       bEl.textContent = band; bEl.style.background = bg; bEl.style.color = fg;
