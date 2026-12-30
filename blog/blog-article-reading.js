@@ -789,11 +789,20 @@
     requestAnimationFrame(function () { root.style.overflowAnchor = ''; });
   }
 
+  // Older Safari does not lay out what a closed fold holds: such a drawing waits until it is opened.
+  function whenShown(svg, run) {
+    var fold = svg.closest('details:not([open])');
+    if (!fold || svg.getBoundingClientRect().width) return run();
+    fold.addEventListener('toggle', function () { whenShown(svg, run); }, { once: true });
+  }
+
   // Measured only where it is used: a tablet turned to a narrow window cuts it then.
   function cutOnPhones(svg) {
     if (!window.matchMedia) return;
     var phone = window.matchMedia('(max-width: 640px)');
-    var cut = function () { if (phone.matches) keepPlace(function () { (svg.hasAttribute('data-phone') ? phoneDiagram : cutDiagram)(svg); }); };
+    var cut = function () {
+      if (phone.matches) whenShown(svg, function () { keepPlace(function () { (svg.hasAttribute('data-phone') ? phoneDiagram : cutDiagram)(svg); }); });
+    };
     cut();
     if (phone.addEventListener) phone.addEventListener('change', cut);
   }
@@ -824,8 +833,10 @@
         if (done) return;
         done = true;
         if (near) near.disconnect();
-        fitWords(svg);
-        cutOnPhones(svg);
+        whenShown(svg, function () {
+          fitWords(svg);
+          cutOnPhones(svg);
+        });
       }
       if (!DN.afterLayout) return measure();
       DN.afterLayout(measure);
@@ -947,6 +958,9 @@
     if (fold && !fold.open) fold.open = true;
   }
 
+  // Older addresses of a heading stand right before it and belong to it, not to the part above.
+  var ANCHOR = '.dn-legacy-anchor,.dn-locale-anchor';
+
   function foldSection(h2, note) {
     if (!h2 || h2.closest('details')) return;
     var fold = document.createElement('details'), row = document.createElement('summary');
@@ -956,11 +970,15 @@
     try { target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* not an id */ }
     var part = [], next = h2.nextElementSibling;
     while (next && next.tagName !== 'H2') { part.push(next); next = next.nextElementSibling; }
+    while (next && part.length && part[part.length - 1].matches(ANCHOR)) part.pop();
     if (!part.length) return;
+    var anchors = [];
+    for (var above = h2.previousElementSibling; above && above.matches(ANCHOR); above = above.previousElementSibling) anchors.push(above);
     fold.open = (window.pageYOffset > 0 && h2.getBoundingClientRect().top < window.innerHeight) ||
-      !!target && (target === h2 || part.some(function (node) { return node.contains(target); }));
+      !!target && (target === h2 || anchors.indexOf(target) >= 0 || part.some(function (node) { return node.contains(target); }));
     h2.parentNode.insertBefore(fold, h2);
     row.appendChild(h2);
+    anchors.forEach(function (anchor) { row.appendChild(anchor); });
     if (note) {
       var hint = document.createElement('span');
       hint.className = 'dn-fold-note';

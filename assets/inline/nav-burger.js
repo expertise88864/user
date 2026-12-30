@@ -50,8 +50,9 @@ document.addEventListener('pointerdown', function (event) {
 closingPress = nav.classList.contains('open') && !(header || nav).contains(event.target);
 }, true);
 document.addEventListener('click', function (event) {
-if (closingPress && event.detail) { event.preventDefault(); event.stopPropagation(); }
+var onlyCloses = closingPress && event.detail;
 closingPress = false;
+if (onlyCloses) { event.preventDefault(); event.stopPropagation(); closeMenu(false); return; }
 if (!nav.contains(event.target) && !burger.contains(event.target)) closeMenu(false);
 // The home page's own search field on phones opens the same search.
 if (search && event.target.closest('[data-open-search]')) search.click();

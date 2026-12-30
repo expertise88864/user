@@ -331,6 +331,7 @@ main{overflow-wrap:break-word}
 :root :is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) .dn-fold>summary>h2{display:block;margin:0;padding:0;border:0;font-size:20px;line-height:1.5;letter-spacing:0;color:var(--ink)}
 :root :is(#proseZh,#proseEn,.prose,.prose-zh,.prose-en) .dn-fold>summary>h2:is(::before,::after){content:none}
 .dn-fold-note{min-width:0;max-width:100%;overflow:hidden;font-size:14px;line-height:1.6;color:var(--muted);text-overflow:ellipsis;white-space:nowrap}
+.dn-fold>summary>:is(.dn-legacy-anchor,.dn-locale-anchor){position:absolute;top:0}
 .dn-fold[open]>:nth-child(2){margin-top:20px}
 .dn-fold[open]{margin-bottom:28px}
 @media (prefers-reduced-motion:reduce){.dn-fold>summary::after{transition:none}}

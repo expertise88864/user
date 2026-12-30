@@ -12,7 +12,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 module.exports = async function checkArticleFolds(browser) {
   const csp = JSON.parse(fs.readFileSync('vercel.json', 'utf8')).headers.find(entry => entry.source === '/(.*)')
     .headers.find(header => header.key === 'Content-Security-Policy').value;
-  async function visit(pathname, width, check, options = {}) {
+  async function visit(pathname, width, check, { oldSafari, ...options } = {}) {
     const context = await browser.newContext({ viewport: { width, height: 800 }, serviceWorkers: 'block', ...options });
     try {
       await context.route('**/*', route => {
@@ -25,6 +25,11 @@ module.exports = async function checkArticleFolds(browser) {
       });
       const page = await context.newPage(), errors = [];
       page.on('pageerror', error => errors.push(error.message));
+      if (oldSafari) await page.addInitScript(() => {
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync('details:not([open])>:not(summary){display:none!important}');
+        document.adoptedStyleSheets = [sheet];
+      });
       await page.goto(ORIGIN + pathname);
       if (options.javaScriptEnabled !== false) await page.waitForFunction(() => window.DN && window.DN.langReady);
       await check(page);
@@ -36,6 +41,25 @@ module.exports = async function checkArticleFolds(browser) {
   const ARTICLE = '/blog/urticaria-overview';
 
   await Promise.all([
+    // Older addresses before a heading open that heading's part, on arrival and from the page itself.
+    ...[['/blog/perioral-dermatitis-guide', 'en-refs', 'refs'], ['/blog/perioral-dermatitis-guide', 'en-advanced', 'advanced'],
+      ['/en/blog/sunscreen-myths', 'refs', 'refs-en']].map(([address, old]) => visit(address, 1280, async page => {
+      await page.waitForSelector('.dn-fold', { state: 'attached' });
+      const own = page.locator('#' + old);
+      assert.equal(await own.evaluate(anchor => anchor.parentElement.tagName + anchor.parentElement.parentElement.className), 'SUMMARYdn-fold', address + '#' + old);
+      await page.evaluate(id => { document.querySelectorAll('.dn-fold').forEach(fold => { fold.open = false; }); location.hash = id; }, old);
+      await page.waitForFunction(id => document.getElementById(id).closest('.dn-fold').open, old);
+      assert.equal((await folds(page)).filter(Boolean).length, 1, 'only that part opens');
+    })),
+    // Older Safari lays out nothing inside a closed fold: the drawing there still gets its phone form.
+    visit(ARTICLE, 390, async page => {
+      await page.waitForSelector('.dn-fold', { state: 'attached' });
+      await page.waitForTimeout(1500);
+      assert.equal(await page.locator('.dn-fold .dn-cut').count(), 0);
+      await page.locator('.dn-fold summary').first().click();
+      await page.waitForSelector('.dn-fold .dn-cut');
+      assert.ok(await page.locator('.dn-fold .dn-cut svg').first().evaluate(part => part.getBoundingClientRect().width > 200));
+    }, { ...phone, oldSafari: true }),
     visit(ARTICLE, 390, async page => {
       await page.waitForSelector('.dn-fold', { state: 'attached' });
       assert.deepEqual(await folds(page), [false, false], 'the professional part and the references start folded');

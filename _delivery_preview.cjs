@@ -7,6 +7,22 @@ function previewHeaders(url, origin, secret) {
   return secret && new URL(url).origin === origin
     ? { 'x-vercel-protection-bypass': secret } : {};
 }
+// Phones: the field under the slogan opens the full-window search; the hub's own field is not shown (D-57).
+async function checkPhoneSearch(page) {
+  assert.equal(await page.locator('#dn-search-input').isVisible(), false, 'Phones show one search field, not two');
+  const dialog = page.locator('#dn-cmdk-overlay');
+  await page.locator('.mag-find').click();
+  await dialog.waitFor();
+  const box = await page.locator('#dn-cmdk-modal').boundingBox(), size = page.viewportSize();
+  assert.ok(box.width >= size.width - 1 && box.height >= size.height - 1, 'Phone search must fill the window');
+  const input = page.locator('#dn-cmdk-input');
+  await input.fill('杜避炎 打多久');
+  await page.locator('#dn-cmdk-results a[href$="/dupilumab-long-term-maintenance"]').first().waitFor();
+  await input.fill('zzzznomatchingarticlezzzz');
+  await page.waitForFunction(() => !document.querySelector('#dn-cmdk-results a[href*="/blog/"]'));
+  await page.locator('#dn-cmdk-close').click();
+  await dialog.waitFor({ state: 'hidden' });
+}
 async function checkHubStatus(page) {
   const status = page.locator('#dn-search-status');
   await page.locator('#dn-tag-chips .dn-tag-all').waitFor();  // the status line is empty until something is chosen
@@ -28,14 +44,18 @@ async function checkHubStatus(page) {
   const initialOrder = await page.locator('#dn-article-list > .article-list-item:visible').evaluateAll(
     nodes => nodes.map(node => node.getAttribute('href')));
   const input = page.locator('#dn-search-input');
-  // Search first: revealing the full catalog beforehand would mask lazy-load failures.
-  await input.fill('杜避炎 打多久');
-  await assertStatus(english ? /^\d+ results?$/ : /^找到 \d+ 篇文章$/);
-  // Results open under the search box; the page's own latest articles above stay as they are.
+  const phone = page.viewportSize().width < 768;
   const found = page.locator('#dn-hub-list > .article-list-item:visible');
-  assert.ok(await page.locator('#dn-hub-list > a[href$="/dupilumab-long-term-maintenance"]').isVisible());
-  assert.equal(await page.locator('#dn-article-list > .article-list-item:visible').count(), initialOrder.length);
-  await input.fill('');
+  // Search first: revealing the full catalog beforehand would mask lazy-load failures.
+  if (phone) await checkPhoneSearch(page);
+  else {
+    await input.fill('杜避炎 打多久');
+    await assertStatus(english ? /^\d+ results?$/ : /^找到 \d+ 篇文章$/);
+    // Results open under the search box; the page's own latest articles above stay as they are.
+    assert.ok(await page.locator('#dn-hub-list > a[href$="/dupilumab-long-term-maintenance"]').isVisible());
+    assert.equal(await page.locator('#dn-article-list > .article-list-item:visible').count(), initialOrder.length);
+    await input.fill('');
+  }
   await assertStatus(/^$/);
   assert.equal(await found.count(), 0, 'Clearing the search closes its results');
   assert.deepEqual(await page.locator('#dn-article-list > .article-list-item:visible').evaluateAll(
@@ -47,7 +67,6 @@ async function checkHubStatus(page) {
     'All topics must reveal the complete catalog despite the initial CSS limit');
   // Phones show the articles first and fold the topic list; readers open it to pick one.
   const fold = page.locator('#dn-hub details.dn-tag-more');
-  const phone = page.viewportSize().width < 768;
   assert.equal(await fold.evaluate(el => el.open), !phone, 'The topic list must start folded on phones only');
   const topics = page.locator('.dn-tag-chip:not(.dn-tag-all)');
   for (const topic of await topics.all()) {
@@ -59,6 +78,7 @@ async function checkHubStatus(page) {
     await topic.click();
     assert.equal(await status.textContent(), english ? 'Articles about ' + label : label + ' 相關文章');
   }
+  if (phone) return;
   await input.fill('杜避炎 打多久');
   await assertStatus(english ? /^\d+ results?$/ : /^找到 \d+ 篇文章$/);
   assert.ok(await page.locator('#dn-hub-list > a[href$="/dupilumab-long-term-maintenance"]').isVisible(),

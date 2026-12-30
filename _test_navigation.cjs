@@ -78,6 +78,12 @@ test('a tap beside the open menu closes it without opening what is under the fin
   h.open();h.handlers.pointerdown({target:h.outside});h.handlers.focusin({target:h.outside});
   assert.equal(h.isOpen(),false);h.handlers.click(click(h.outside));assert.equal(stopped,1);
   h.handlers.pointerdown({target:h.outside});h.handlers.click(click(h.outside));assert.equal(stopped,1);
+  // The search field on the phone home page is no exception; without the menu it opens the search.
+  h.search.click=()=>h.search.listeners.click();
+  const field={closest:selector=>selector==='[data-open-search]'?field:null};
+  h.open();h.handlers.pointerdown({target:field});h.handlers.click(click(field));
+  assert.equal(h.isOpen(),false);assert.equal(h.searches(),0);
+  h.handlers.pointerdown({target:field});h.handlers.click(click(field));assert.equal(h.searches(),1);
 });
 test('breakpoint changes reset state and never leave desktop links focused while hidden',()=>{
   const h=fixture();h.open();h.media.matches=false;h.media.change();assert.equal(h.isOpen(),false);
