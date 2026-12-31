@@ -1,6 +1,6 @@
 # ChenDermatologist · 陳翊嘉醫師 · 皮膚科衛教筆記
 
-Last updated 2026-12-28 · 50 articles · by Dr. Chen Yi-Jia (R3 Dermatology Resident, Taiwan)
+Last updated 2026-12-31 · 50 articles · by Dr. Chen Yi-Jia (R3 Dermatology Resident, Taiwan)
 
 Bilingual zh-Hant / en. ZH source is authoritative; EN mirror is machine-translated and provided for accessibility only.
 
@@ -4468,7 +4468,7 @@ SPF ≥ 30、寬邊帽、傷口癒合後可貼 UV cut 醫療膠帶
 ---
 ## 乾癬完整介紹：症狀、類型、共病、治療選擇、日常照護與健保給付
 URL: https://chendermatologist.com/blog/psoriasis-overview
-Updated: 2026-12-28
+Updated: 2026-12-31
 Section: Treatment & Therapy
 Reading time: PT76M
 Tags: 乾癬, Psoriasis
@@ -5808,7 +5808,7 @@ TDA 2024 共識聲明 16：狀態穩定的白斑病灶可使用手術方式治�
 ---
 ## 皮膚科常用藥物健保規範完整整理
 URL: https://chendermatologist.com/blog/nhi-derm-drugs
-Updated: 2026-12-28
+Updated: 2026-12-31
 Section: Treatment & Therapy
 Reading time: PT20M
 Tags: 健保規範, NHI rules
@@ -6072,7 +6072,7 @@ Baricitinib（愛滅炎 Olumiant）
 乾癬生物製劑與小分子藥
 
 膿疱性等不適用 PASI 的乾癬改看面積。依 115/12/1 起的給付規定整理；新增的 2 年減量療程只限健保指定的 adalimumab、etanercept 生物相似藥。實際以健保署最新公告為準。依本文內容整理；本站自繪示意圖。
-乾癬生物製劑統一健保條件（依 115/12/1 起的給付規定）PASI ≥ 10（或膿疱性等不適用 PASI 者改用 BSA ≥ 10%）+「照光治療 PUVA / nb-UVB 每週 ≥ 2 次、至少 3 個月」+「以下五種傳統治療中至少 二種各使用 ≥ 3 個月仍失敗」：MTX、acitretin、環孢素、apremilast、deucravacitinib（apremilast 與 deucravacitinib 已列入此清單，該款最近修訂 114/6/1）。需事前審查（PASS）通過。12 週評估需達 PASI 25（ustekinumab、risankizumab、bimekizumab 於 16 週評估、risankizumab 須達 PASI 75）才能續用；續用每 6 個月需達 PASI 50（risankizumab 需 PASI 75）。暫緩續用：生物製劑使用 2 年後若 PASI ≤ 10 須暫停（115/9/22 版規定）。115/12/1 起新增乾癬生物製劑「2 年減量療程」（只限健保指定的 adalimumab、etanercept 生物相似藥，用滿 2 年且病情穩定者），並取消使用生物製劑 6 個月後須回歸免疫抑制劑的限制，詳細條件以健保署公告為準。新增藥物：Bimekizumab（115/5/1）；Spesolimab（113/7/1）限全身型急性膿疱性乾癬。注意：「PASI 10／10／10 三 10 標準」中 DLQI ≥ 10 是 BAD/AAD 臨床口訣，並非健保條文的硬性要求。
+乾癬生物製劑統一健保條件（依 115/12/1 起的給付規定）PASI ≥ 10（或膿疱性等不適用 PASI 者改用 BSA ≥ 10%）+「照光治療 PUVA / nb-UVB 每週 ≥ 2 次、至少 3 個月」+「以下五種傳統治療中至少 二種各使用 ≥ 3 個月仍失敗」：MTX、acitretin、環孢素、apremilast、deucravacitinib（apremilast 與 deucravacitinib 已列入此清單，該款最近修訂 114/6/1）。需事前審查（PASS）通過。12 週評估需達 PASI 25（ustekinumab、risankizumab、bimekizumab 於 16 週評估、risankizumab 須達 PASI 75）才能續用；續用每 6 個月需達 PASI 50（risankizumab 需 PASI 75）。暫緩續用：生物製劑使用 2 年後若 PASI ≤ 10 須暫停（115/9/22 版規定）。使用 Erelzi 或 Yuflyma 者，治療 2 年並接續減量治療 2 年後，PASI ≤ 10 才暫緩。115/12/1 起新增乾癬生物製劑「2 年減量療程」（只限健保指定的 adalimumab、etanercept 生物相似藥，用滿 2 年且病情穩定者），並取消使用生物製劑 6 個月後須回歸免疫抑制劑的限制，詳細條件以健保署公告為準。新增藥物：Bimekizumab（115/5/1）；Spesolimab（113/7/1）限全身型急性膿疱性乾癬。注意：「PASI 10／10／10 三 10 標準」中 DLQI ≥ 10 是 BAD/AAD 臨床口訣，並非健保條文的硬性要求。
 乾癬性關節炎（周邊關節）：原經事前審查符合 apremilast 給付規定且已接受治療者，apremilast 可視同疾病修飾藥物（DMARDs）第一線藥物（§8.2.4.4，115/8/1）。
 藥物
 劑量 / 頻率
@@ -6103,7 +6103,7 @@ Risankizumab（喜開悅）
 ▲ 有條件給付（§8.2.4.6，需事前審查）
 
 Ustekinumab（喜達諾，IL-12/23）
-第 0、4 週 → 每 12 週（體重決定 45 或 90 mg)
+第 0、4 週，之後每 12 週。仿單依體重使用 45 或 90 mg；健保規定先用 45 mg，反應不完全才改 90 mg。
 ▲ 有條件給付（§8.2.4.6，需事前審查）
 
 TNF 抑制劑（較早上市）
@@ -6130,15 +6130,6 @@ Acitretin(Neotigason)
 25-50 mg/day，口服育齡女性需簽署知情同意書 + 每月驗孕；停藥後須避孕 3 年（須完全戒酒）；定期追蹤 ALT/AST、空腹三酸甘油酯/膽固醇
 健保 ✓（申報時需檢具病患同意書，並檢送含確定診斷之病歷資料）
 
-詳細請看 乾癬完整介紹。
-圓禿用 JAK 抑制劑
-藥物
-健保
-條件
-劑量
-
-Baricitinib（愛滅炎 Olumiant）
-✗（全自費）
 
 [... truncated; fetch canonical URL for full text ...]
 
@@ -7753,7 +7744,7 @@ UpToDate: Mpox (Monkeypox) virus infection: Clinical manifestations and diagnosi
 ---
 ## 化膿性汗腺炎（HS）完整衛教
 URL: https://chendermatologist.com/blog/hidradenitis-suppurativa
-Updated: 2026-12-28
+Updated: 2026-12-31
 Section: Treatment & Therapy
 Reading time: PT15M
 Tags: 化膿性汗腺炎, HS
@@ -7921,7 +7912,7 @@ Adalimumab（復邁 Humira）是 2015 年 FDA / TFDA 核准的第一個 HS 適�
 結核、B 肝、C 肝、HIV、CBC、肝功能
 
 健保
-2026/12/1（115/12/1）起健保有條件給付 HS，只限健保指定的生物相似藥（原廠不適用），詳細條件以健保署公告為準（仿單為 ≥ 12 歲中重度 HS）。Secukinumab 也有條件給付（見下節）；不符合條件者須自費。
+2026/12/1（115/12/1）起健保有條件給付 HS，只限健保指定的生物相似藥（原廠不適用），詳細條件以健保署公告為準（仿單為 ≥ 12 歲中重度 HS）。Secukinumab 也有條件給付（見下節），但 adalimumab 與 secukinumab 不得併用。不符合條件者須自費。
 
 重點：Secukinumab（可善挺）— 健保有條件給付
 自 2025/7/1 起，台灣健保有條件給付 Secukinumab 用於 HS（§8.2.4.14）；Adalimumab 則自 2026/12/1 起有條件給付。Secukinumab 是繼 Adalimumab 之後 FDA 第二款 HS 生物製劑（2023）。
@@ -7992,7 +7983,6 @@ CO2 雷射消融
 鋅補充：只有小型研究，證據有限；不要自己長期吃高劑量，先問醫師
 心理支持：HS 對心理衝擊大，主動尋求心理治療或加入病友社群
 常見問題
-HS 健保有給付什麼？
 
 [... truncated; fetch canonical URL for full text ...]
 
@@ -8457,7 +8447,7 @@ Triamcinolone 0.5% 是 Class III（中強），mometasone 0.1% 乳膏是 Class I
 ---
 ## 皮膚科生物製劑與小分子標靶藥物總覽
 URL: https://chendermatologist.com/blog/biologics-overview
-Updated: 2026-12-28
+Updated: 2026-12-31
 Section: Treatment & Therapy
 Reading time: PT17M
 Tags: 生物製劑, Biologics
@@ -8615,7 +8605,7 @@ IL-12/23 抑制劑
 Ustekinumab（喜達諾 Stelara）
 抗 IL-12/23 p40
 皮下
-第 0、4 週 → 每 12 週（體重決定劑量）
+第 0、4 週，之後每 12 週。仿單依體重使用 45 或 90 mg；健保規定先用 45 mg，反應不完全才改 90 mg。
 PASI 75 第 12 週約 67%(PHOENIX-1)
 健保有條件給付（§8.2.4.6.1）
 

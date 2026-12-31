@@ -168,7 +168,7 @@
     { "zh": "第 0、4 週 150 mg → 每 12 週 150 mg", "en": "Weeks 0 and 4: 150 mg → 150 mg every 12 weeks", "tag": "td" },
     { "zh": "第 0、4 週 100 mg → 每 12 週 100 mg", "en": "Weeks 0 and 4: 100 mg → 100 mg every 12 weeks", "tag": "td" },
     { "zh": "Ustekinumab(喜達諾,IL-12/23)", "en": "Ustekinumab (Stelara, IL-12/23)", "tag": "td" },
-    { "zh": "第 0、4 週 → 每 12 週(體重決定 45 或 90 mg)", "en": "Weeks 0 and 4 → every 12 weeks (45 or 90 mg by weight)", "tag": "td" },
+    { "zh": "第 0、4 週，之後每 12 週。仿單依體重使用 45 或 90 mg；健保規定先用 45 mg，反應不完全才改 90 mg。", "en": "Weeks 0 and 4, then every 12 weeks. The label uses 45 or 90 mg by body weight; NHI rules start with 45 mg and allow 90 mg only after an incomplete response.", "tag": "td" },
     { "zh": "Adalimumab(復邁)", "en": "Adalimumab (Humira)", "tag": "td" },
     { "zh": "第 0 週 80 mg → 每 2 週 40 mg", "en": "Week 0: 80 mg → 40 mg every 2 weeks", "tag": "td" },
     { "zh": "Etanercept(恩博)", "en": "Etanercept (Enbrel)", "tag": "td" },

@@ -160,7 +160,7 @@
     { "zh": "PASI 75 第 12 週約 64-74%(reSURFACE)", "en": "PASI 75 at week 12: ~64–74% (reSURFACE)", "tag": "td" },
     { "zh": "Ustekinumab（喜達諾 Stelara）", "en": "Ustekinumab (Stelara)", "tag": "td" },
     { "zh": "抗 IL-12/23 p40", "en": "Anti-IL-12/23 p40", "tag": "td" },
-    { "zh": "第 0、4 週 → 每 12 週（體重決定劑量）", "en": "Weeks 0 and 4 → every 12 weeks (weight-based dosing)", "tag": "td" },
+    { "zh": "第 0、4 週，之後每 12 週。仿單依體重使用 45 或 90 mg；健保規定先用 45 mg，反應不完全才改 90 mg。", "en": "Weeks 0 and 4, then every 12 weeks. The label uses 45 or 90 mg by body weight; NHI rules start with 45 mg and allow 90 mg only after an incomplete response.", "tag": "td" },
     { "zh": "PASI 75 第 12 週約 67%(PHOENIX-1)", "en": "PASI 75 at week 12: ~67% (PHOENIX-1)", "tag": "td" },
     { "zh": "抗 TNF-α", "en": "Anti-TNF-α", "tag": "td" },
     { "zh": "第 0 週 80 mg → 每 2 週 40 mg", "en": "Week 0: 80 mg → 40 mg every 2 weeks", "tag": "td" },

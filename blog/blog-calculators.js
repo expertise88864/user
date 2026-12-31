@@ -151,9 +151,9 @@
       var C = Math.max(0, Math.min(20, parseFloat(document.getElementById('dn-scorad-C').value) || 0));
       var score = A / 5 + 7 * B / 2 + C;
       var band, bg, fg, interp;
-      if (score < 25) { band = '輕度'; bg = '#dcfce7'; fg = '#14532d'; interp = '輕度異膚 — 多數可用<strong>外用類固醇 + 保濕 + TCI</strong>控制。'; }
-      else if (score < 50) { band = '中度'; bg = '#fef9c3'; fg = '#854d0e'; interp = '中度異膚 — 建議搭配 <strong>NB-UVB 光療或主動式類固醇/TCI proactive therapy</strong>。'; }
-      else { band = '重度'; bg = '#fee2e2'; fg = '#991b1b'; interp = '重度異膚 — 應與皮膚科討論 <strong>Dupilumab、JAK 抑制劑、Tralokinumab 或 Lebrikizumab</strong>(Werfel 2024 S3)。'; }
+      if (score < 25) { band = '輕度'; bg = '#dcfce7'; fg = '#14532d'; interp = '輕度異膚(SCORAD 未滿 25)— 治療方式請和醫師討論。'; }
+      else if (score < 50) { band = '中度'; bg = '#fef9c3'; fg = '#854d0e'; interp = '中度異膚(SCORAD 25 以上、未滿 50)— 治療方式請和醫師討論。'; }
+      else { band = '重度'; bg = '#fee2e2'; fg = '#991b1b'; interp = '重度異膚(SCORAD 50 以上)— 治療方式請和醫師討論。'; }
       var sEl = document.getElementById('dn-scorad-score');
       var bEl = document.getElementById('dn-scorad-band');
       var iEl = document.getElementById('dn-scorad-interp');
@@ -207,9 +207,9 @@
       // Bands follow the shown one-decimal score: mild up to 20, moderate 21-49, severe from 50 (Asia-Pacific consensus 2026).
       var score = Math.round((V * 0.40 + B * 0.24 + L * 0.18 + R * 0.18) * 10) / 10;
       var band, bg, fg, interp;
-      if (score <= 20) { band = '輕度'; bg = '#dcfce7'; fg = '#14532d'; interp = '輕度圓禿(SALT ≤ 20) — 多數可用<strong>病灶內類固醇注射 ± 外用 5% Minoxidil ± DPCP</strong>。'; }
-      else if (score < 50) { band = '中度'; bg = '#fef9c3'; fg = '#854d0e'; interp = '中度圓禿(SALT 超過 20、未滿 50)— 可考慮口服類固醇橋接、Methotrexate 或<strong>低劑量 oral Minoxidil 輔助</strong>。'; }
-      else { band = '重度'; bg = '#fee2e2'; fg = '#991b1b'; interp = '重度圓禿(SALT ≥ 50)— Rudnicka 2024 EU 共識：<strong>Baricitinib 或 Ritlecitinib（都是 ≥12 歲）</strong>為首選 JAK 抑制劑。'; }
+      if (score <= 20) { band = '輕度'; bg = '#dcfce7'; fg = '#14532d'; interp = '輕度圓禿(SALT 20 以下)— 治療方式請和醫師討論。'; }
+      else if (score < 50) { band = '中度'; bg = '#fef9c3'; fg = '#854d0e'; interp = '中度圓禿(SALT 超過 20、未滿 50)— 治療方式請和醫師討論。'; }
+      else { band = '重度'; bg = '#fee2e2'; fg = '#991b1b'; interp = '重度圓禿(SALT 50 以上)— 治療方式請和醫師討論。'; }
       document.getElementById('dn-salt-score').textContent = score.toFixed(1);
       var bEl = document.getElementById('dn-salt-band');
       bEl.textContent = band; bEl.style.background = bg; bEl.style.color = fg;
@@ -366,10 +366,10 @@
         var leg  = (v.leg_E + v.leg_I + v.leg_D) * v.leg_A * 0.4;
         var s = head + arm + trunk + leg;
         var band, bg, fg, interp;
-        if (s < 5) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度乾癬(PASI &lt; 5) — 通常以<strong>外用治療</strong>(Daivobet、Calcipotriol、外用類固醇）即可。'; }
-        else if (s < 10) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度乾癬(PASI 5-10) — 加 <strong>NB-UVB 光療 / Acitretin / Methotrexate</strong>；準備生物製劑申請條件。'; }
-        else if (s < 20) { band='中重度'; bg='#fed7aa'; fg='#9a3412'; interp='中重度(PASI 10-20) — <strong>健保生物製劑可申請</strong>(IL-17/23 inhibitor)，需 PASI ≥ 10 + 兩線傳統治療失敗。'; }
-        else { band='重度'; bg='#fee2e2'; fg='#991b1b'; interp='重度(PASI ≥ 20) — 生物製劑優先；<strong>Bimekizumab / Risankizumab / Guselkumab</strong> 三線最強；考慮乾癬性關節炎共病評估。'; }
+        if (s < 5) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度乾癬(PASI 未滿 5)— 治療方式請和醫師討論。'; }
+        else if (s < 10) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度乾癬(PASI 5 以上、未滿 10)— 治療方式請和醫師討論。'; }
+        else if (s < 20) { band='中重度'; bg='#fed7aa'; fg='#9a3412'; interp='中重度乾癬(PASI 10 以上、未滿 20)— 治療方式請和醫師討論。'; }
+        else { band='重度'; bg='#fee2e2'; fg='#991b1b'; interp='重度乾癬(PASI 20 以上)— 治療方式請和醫師討論。'; }
         return { score: s.toFixed(1), band: band, bg: bg, fg: fg, interp: interp };
       },
       disclaimer: '* PASI: Fredriksson &amp; Pettersson 1978；台灣健保生物製劑申請門檻：PASI ≥ 10（不適用 PASI 者改用 BSA ≥ 10%），且照光與至少兩種傳統全身性治療失敗。'
@@ -408,10 +408,10 @@
         for (var i = 1; i <= 10; i++) s += parseFloat(v['q'+i]) || 0;
         var band, bg, fg, interp;
         if (s <= 1) { band='無影響'; bg='#dcfce7'; fg='#14532d'; interp='皮膚病對生活品質<strong>無影響</strong>(DLQI 0-1)。'; }
-        else if (s <= 5) { band='輕度影響'; bg='#dcfce7'; fg='#14532d'; interp='輕度影響(DLQI 2-5)— 一般治療即可。'; }
-        else if (s <= 10) { band='中度影響'; bg='#fef9c3'; fg='#854d0e'; interp='中度影響(DLQI 6-10) — 應與醫師討論升階治療。'; }
-        else if (s <= 20) { band='重度影響'; bg='#fed7aa'; fg='#9a3412'; interp='重度影響(DLQI 11-20) — <strong>應與醫師討論升階治療</strong>（配合疾病活動度）。'; }
-        else { band='極重度'; bg='#fee2e2'; fg='#991b1b'; interp='極重度影響(DLQI ≥ 21) — 生物製劑優先；同時建議<strong>心理共病評估</strong>(PHQ-9/GAD-7)。'; }
+        else if (s <= 5) { band='輕度影響'; bg='#dcfce7'; fg='#14532d'; interp='對生活有輕度影響(DLQI 2-5)— 治療方式請和醫師討論。'; }
+        else if (s <= 10) { band='中度影響'; bg='#fef9c3'; fg='#854d0e'; interp='對生活有中度影響(DLQI 6-10)— 治療方式請和醫師討論。'; }
+        else if (s <= 20) { band='重度影響'; bg='#fed7aa'; fg='#9a3412'; interp='對生活有重度影響(DLQI 11-20)— 治療方式請和醫師討論。'; }
+        else { band='極重度'; bg='#fee2e2'; fg='#991b1b'; interp='對生活有極重度影響(DLQI 21-30)— 治療方式請和醫師討論，也建議評估心理狀況。'; }
         return { score: s + ' / 30', band: band, bg: bg, fg: fg, interp: interp };
       },
       disclaimer: '* DLQI: Finlay &amp; Khan 1994；DLQI 不是台灣健保生物製劑的給付門檻。本工具僅作病人自評，不取代專科診斷。'
@@ -433,12 +433,12 @@
       calc: function (v) {
         var s = parseInt(v.stage) || 1;
         var band, bg, fg, interp;
-        if (s === 1) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='Stage I — <strong>外用 Clindamycin + 短期口服抗生素</strong>(Doxycycline 50-100 mg BID × 12 週）；生活調整（減重、戒菸、寬鬆衣物）；切開引流。'; }
-        else if (s === 2) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='Stage II — <strong>長期口服 Clindamycin + Rifampicin</strong>;Acitretin / 抗雄激素藥；<strong>生物製劑 Adalimumab（已健保條件給付）</strong>；局部 deroofing 手術。'; }
-        else { band='重度'; bg='#fee2e2'; fg='#991b1b'; interp='Stage III — <strong>Adalimumab</strong> + 廣泛切除手術 + 皮瓣重建；<strong>Secukinumab(2023 FDA 核准）</strong>為新選項。'; }
+        if (s === 1) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度化膿性汗腺炎(Stage I)— 治療方式請和醫師討論。'; }
+        else if (s === 2) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度化膿性汗腺炎(Stage II)— 治療方式請和醫師討論。'; }
+        else { band='重度'; bg='#fee2e2'; fg='#991b1b'; interp='重度化膿性汗腺炎(Stage III)— 治療方式請和醫師討論。'; }
         return { score: 'Stage ' + s, band: band, bg: bg, fg: fg, interp: interp };
       },
-      disclaimer: '* Hurley 1989;TDA HS 共識；Adalimumab 自 115/12/1 起健保有條件給付化膿性汗腺炎，詳細條件以健保署公告為準。'
+      disclaimer: '* Hurley 1989;TDA HS 共識。'
     });
   };
 
@@ -484,7 +484,7 @@
           '<div class="dn-calc-interp" id="dn-hair-interp"></div>' +
         '</div>' +
         '<a href="/tools#norwood" class="dn-calc-tools-link" data-zh="查看完整 Norwood-Ludwig 使用指南 →" data-en="View full guide →">查看完整 Norwood-Ludwig 使用指南 →</a>' +
-        '<div class="dn-calc-disclaimer" data-zh="* Norwood 1975 / Ludwig 1977;Olsen 2025 JAAD LDOM 共識；治療需專科醫師個別評估。" data-en="* Norwood 1975 / Ludwig 1977. Treatment requires specialist evaluation.">* Norwood 1975 / Ludwig 1977;Olsen 2025 JAAD LDOM 共識；治療需專科醫師個別評估。</div>' +
+        '<div class="dn-calc-disclaimer" data-zh="* Norwood 1975 / Ludwig 1977。治療需專科醫師個別評估。" data-en="* Norwood 1975 / Ludwig 1977. Treatment requires specialist evaluation.">* Norwood 1975 / Ludwig 1977。治療需專科醫師個別評估。</div>' +
       '</div>';
     anchor.parentNode.insertBefore(box, anchor.nextSibling);
 
@@ -511,16 +511,16 @@
       var band, bg, fg, interp;
       if (tier === 1) { band='輕度'; bg='#dcfce7'; fg='#14532d';
         interp = sex === 'M'
-          ? '輕度雄性禿 — <strong>外用 Minoxidil 5%</strong>（每日 2 次）± <strong>口服 Finasteride 1 mg/day</strong>（需專科處方）；生活型態調整。'
-          : '輕度女性禿 — <strong>外用 Minoxidil 2-5%</strong>（每日 1-2 次）;<strong>低劑量口服 Minoxidil 0.5-1.25 mg/day</strong>(Olsen 2025);Spironolactone 100 mg。';
+          ? '輕度雄性禿(Norwood I-II)— 治療方式請和醫師討論。'
+          : '輕度女性禿(Ludwig I)— 治療方式請和醫師討論。';
       }
       else if (tier === 2) { band='中度'; bg='#fef9c3'; fg='#854d0e';
         interp = sex === 'M'
-          ? '中度 — <strong>Finasteride 1 mg/day + Minoxidil 5%</strong> 雙標準；考慮 PRP 注射；規劃植髮諮詢。'
-          : '中度 — Minoxidil + Spironolactone 為主軸；考慮 <strong>低劑量 oral Minoxidil</strong> 與 PRP。';
+          ? '中度雄性禿(Norwood III-IV)— 治療方式請和醫師討論。'
+          : '中度女性禿(Ludwig II)— 治療方式請和醫師討論。';
       }
       else { band='重度'; bg='#fee2e2'; fg='#991b1b';
-        interp = '重度 — <strong>需植髮搭配藥物維持</strong>(FUE / FUT);Finasteride / Minoxidil 必須持續以避免後方續發禿髮。';
+        interp = sex === 'M' ? '重度雄性禿(Norwood V-VII)— 治療方式請和醫師討論。' : '重度女性禿(Ludwig III)— 治療方式請和醫師討論。';
       }
       document.getElementById('dn-hair-score').textContent = scaleName + roman[s - 1];
       var bEl = document.getElementById('dn-hair-band');
@@ -571,7 +571,7 @@
         var band, bg, fg, interp;
         if (t <= 2) { band='I-II 型'; bg='#fee2e2'; fg='#991b1b'; interp='淺膚色 — <strong>每天 SPF 50+、PA++++ 強烈建議</strong>；高風險皮膚癌族群，建議定期皮膚科自我檢查 ABCDE。'; }
         else if (t <= 4) { band='III-IV 型'; bg='#fef9c3'; fg='#854d0e'; interp='中等膚色（亞洲多數人）— <strong>SPF 30-50、PA+++</strong>；雷射 / 化學換膚後容易反黑，需嚴格防曬 4 週以上。'; }
-        else { band='V-VI 型'; bg='#dcfce7'; fg='#14532d'; interp='深膚色 — <strong>仍需 SPF 30+ 防曬</strong>（避免 PIH 反黑）;1064 nm Nd:YAG 為較安全雷射選擇；532/694/755 nm 易引起色素沉著。'; }
+        else { band='V-VI 型'; bg='#dcfce7'; fg='#14532d'; interp='深膚色 — 仍需 SPF 30+ 防曬，避免反黑。做雷射前請先由醫師評估膚色。'; }
         return { score: 'Type ' + roman[t-1], band: band, bg: bg, fg: fg, interp: interp };
       },
       disclaimer: '* Fitzpatrick 1975；本工具為簡易自評(依膚色與曬後反應估算)、非正式分型；確切分型與雷射參數請由皮膚科醫師判定。膚色分型主要用於評估光療 / 雷射 / 防曬需求，不代表絕對皮膚癌風險。'
@@ -604,13 +604,13 @@
                 (parseInt(v.nose)||0)*1 + (parseInt(v.chin)||0)*1 + (parseInt(v.chest)||0)*3;
         var band, bg, fg, interp;
         if (s === 0) { band='無'; bg='#dcfce7'; fg='#14532d'; interp='目前無痘痘 — 維持規律保養與防曬。'; }
-        else if (s <= 18) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度(GAGS 1-18) — 外用 BPO + retinoid 為主(2024 AAD 強建議）；可選用 Adapalene + BPO 固定複方。'; }
-        else if (s <= 30) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度(GAGS 19-30) — 加口服 Doxycycline 100 mg BID × 8-12 週；考慮 oral 避孕藥 / Spironolactone（女性）;Clascoterone 外用為新選項。'; }
-        else if (s <= 38) { band='重度'; bg='#fed7aa'; fg='#9a3412'; interp='重度(GAGS 31-38) — <strong>口服 Isotretinoin 為首選</strong>（健保條件：重度發炎或標準治療失敗）。'; }
-        else { band='極重度'; bg='#fee2e2'; fg='#991b1b'; interp='極重度(GAGS ≥ 39) — Isotretinoin 必要 + 病灶內類固醇 + 早期介入避免疤痕。'; }
+        else if (s <= 18) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度痤瘡(GAGS 1-18)— 治療方式請和醫師討論。'; }
+        else if (s <= 30) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度痤瘡(GAGS 19-30)— 治療方式請和醫師討論。'; }
+        else if (s <= 38) { band='重度'; bg='#fed7aa'; fg='#9a3412'; interp='重度痤瘡(GAGS 31-38)— 治療方式請和醫師討論。'; }
+        else { band='極重度'; bg='#fee2e2'; fg='#991b1b'; interp='極重度痤瘡(GAGS 39 以上)— 治療方式請和醫師討論。'; }
         return { score: s + ' / 44', band: band, bg: bg, fg: fg, interp: interp };
       },
-      disclaimer: '* Doshi-Zaheer-Stiller 1997 GAGS。AAD 2024 (Reynolds) 痘痘指引。'
+      disclaimer: '* GAGS: Doshi, Zaheer, Stiller 1997.'
     });
   };
 
@@ -641,12 +641,12 @@
         var ch = 0.1 * v.chin_A * (v.chin_D + v.chin_H);
         var s = fh + rc + lc + ch;
         var band, bg, fg, interp;
-        if (s < 8) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度肝斑 — <strong>嚴格防曬(SPF 50+ 含氧化鐵）+ Azelaic acid 15-20% / Niacinamide</strong>。'; }
-        else if (s < 24) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度肝斑 — <strong>Tri-Luma（對苯二酚 4% + Tretinoin + Fluocinolone)8-12 週</strong> + 維持治療；考慮口服 Tranexamic acid。'; }
-        else { band='重度'; bg='#fee2e2'; fg='#991b1b'; interp='重度肝斑 — 多管道治療：Tri-Luma + 口服 TXA + 低能量 Q-switched 1064 nm toning;<strong>Cysteamine 5% (Lima 2020)</strong>為新選項。'; }
+        if (s < 8) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度肝斑(MASI 未滿 8)— 治療方式請和醫師討論。'; }
+        else if (s < 24) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度肝斑(MASI 8 以上、未滿 24)— 治療方式請和醫師討論。'; }
+        else { band='重度'; bg='#fee2e2'; fg='#991b1b'; interp='重度肝斑(MASI 24 以上)— 治療方式請和醫師討論。'; }
         return { score: s.toFixed(1), band: band, bg: bg, fg: fg, interp: interp };
       },
-      disclaimer: '* Kimbrough-Green 1994;Cysteamine: Lima IJD 2020。Tri-Luma 連續使用 ≤ 12 週後改維持治療。'
+      disclaimer: '* MASI: Kimbrough-Green 1994.'
     });
   };
 
@@ -677,11 +677,11 @@
         var s = 0;
         for (var i = 1; i <= 7; i++) s += parseFloat(v['q'+i]) || 0;
         var band, bg, fg, interp;
-        if (s <= 2) { band='清除 / 接近清除'; bg='#dcfce7'; fg='#14532d'; interp='疾病幾乎完全控制(POEM 0-2)— 維持目前保濕 + 主動式治療即可。'; }
-        else if (s <= 7) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度異膚(POEM 3-7)— 外用類固醇 + TCI 即可控制。'; }
-        else if (s <= 16) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度(POEM 8-16)— 加 NB-UVB 光療、Proactive therapy 主動式維持。'; }
-        else if (s <= 24) { band='重度'; bg='#fed7aa'; fg='#9a3412'; interp='重度(POEM 17-24)— 評估生物製劑(Dupilumab、JAK 抑制劑）健保申請。'; }
-        else { band='極重度'; bg='#fee2e2'; fg='#991b1b'; interp='極重度(POEM 25-28)— Dupilumab / JAK 抑制劑優先，可考慮短期 cyclosporine 橋接。'; }
+        if (s <= 2) { band='清除 / 接近清除'; bg='#dcfce7'; fg='#14532d'; interp='症狀幾乎完全控制(POEM 0-2)。'; }
+        else if (s <= 7) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度異膚(POEM 3-7)— 治療方式請和醫師討論。'; }
+        else if (s <= 16) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度異膚(POEM 8-16)— 治療方式請和醫師討論。'; }
+        else if (s <= 24) { band='重度'; bg='#fed7aa'; fg='#9a3412'; interp='重度異膚(POEM 17-24)— 治療方式請和醫師討論。'; }
+        else { band='極重度'; bg='#fee2e2'; fg='#991b1b'; interp='極重度異膚(POEM 25-28)— 治療方式請和醫師討論。'; }
         return { score: s + ' / 28', band: band, bg: bg, fg: fg, interp: interp };
       },
       disclaimer: '* POEM: Charman CR et al, Arch Dermatol 2004. POEM-50 / POEM-90 = 治療後降幅，代表臨床顯著反應。'
@@ -703,9 +703,9 @@
       calc: function (v) {
         var s = (v.nodule || 0) + (v.abscess || 0) * 2 + (v.tunnel || 0) * 4;
         var band, bg, fg, interp;
-        if (s <= 3) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度活動(IHS4 ≤ 3)— 外用 Clindamycin + 短期口服抗生素。'; }
-        else if (s <= 10) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度(IHS4 4-10)— 長期口服 Clindamycin + Rifampicin；考慮 Adalimumab（健保條件）。'; }
-        else { band='重度'; bg='#fee2e2'; fg='#991b1b'; interp='重度(IHS4 ≥ 11)— Adalimumab + 廣泛切除手術；<strong>Secukinumab(2023 FDA)</strong>為新選項。'; }
+        if (s <= 3) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度化膿性汗腺炎(IHS4 3 以下)— 治療方式請和醫師討論。'; }
+        else if (s <= 10) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度化膿性汗腺炎(IHS4 4-10)— 治療方式請和醫師討論。'; }
+        else { band='重度'; bg='#fee2e2'; fg='#991b1b'; interp='重度化膿性汗腺炎(IHS4 11 以上)— 治療方式請和醫師討論。'; }
         return { score: s + ' 分', band: band, bg: bg, fg: fg, interp: interp };
       },
       disclaimer: '* IHS4: Zouboulis CC et al, Br J Dermatol 2017. HiSCR（降幅 ≥ 50% 且通道未增加）是試驗反應指標。'
@@ -728,9 +728,9 @@
         var s = (parseInt(v.matrix) || 0) + (parseInt(v.bed) || 0);
         var band, bg, fg, interp;
         if (s === 0) { band='無病灶'; bg='#dcfce7'; fg='#14532d'; interp='本指甲無乾癬病灶。'; }
-        else if (s <= 3) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度指甲乾癬(NAPSI 1-3)— 外用 Calcipotriol / Clobetasol 6 個月以上。'; }
-        else if (s <= 5) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度(NAPSI 4-5)— 加病灶內類固醇注射 0.5-1 ml；考慮口服 Methotrexate / Acitretin。'; }
-        else { band='重度'; bg='#fee2e2'; fg='#991b1b'; interp='重度(NAPSI 6-8)— 全身性治療(Methotrexate、Apremilast)或<strong>生物製劑</strong>對指甲乾癬效果最好(IL-17、IL-23 系列）。'; }
+        else if (s <= 3) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度指甲乾癬(NAPSI 1-3)— 治療方式請和醫師討論。'; }
+        else if (s <= 5) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度指甲乾癬(NAPSI 4-5)— 治療方式請和醫師討論。'; }
+        else { band='重度'; bg='#fee2e2'; fg='#991b1b'; interp='重度指甲乾癬(NAPSI 6-8)— 治療方式請和醫師討論。'; }
         return { score: s + ' / 8', band: band, bg: bg, fg: fg, interp: interp };
       },
       disclaimer: '* NAPSI: Rich P, Scher RK, JAAD 2003. 指甲乾癬常合併乾癬性關節炎，應評估關節症狀。'
@@ -753,10 +753,10 @@
       calc: function (v) {
         var s = parseFloat(v.vas) || 0;
         var band, bg, fg, interp;
-        if (s < 3) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度搔癢(<3)— 保濕 + 避免熱水熱風 + 環境抗過敏原。多數可由非藥物 / 單一抗組織胺處理。'; }
-        else if (s < 7) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度搔癢(3-7)— 影響生活、可能影響睡眠。<strong>外用類固醇或 TCI 短期</strong>；考慮第二代抗組織胺 + 冷敷；原發疾病（異膚 / 蕁麻疹）需積極控制。'; }
-        else if (s < 9) { band='重度'; bg='#fed7aa'; fg='#9a3412'; interp='重度搔癢(7-8)— 顯著影響睡眠 / 抓傷。應全身治療（口服 / 注射）；若異膚考慮 <strong>Dupilumab</strong>、若 CSU 考慮 <strong>Omalizumab</strong>。'; }
-        else { band='極重度'; bg='#fee2e2'; fg='#991b1b'; interp='極重度搔癢(≥9)— <strong>建議盡快就醫</strong>。皮膚已可能因抓傷續發感染、苔癬化。需積極系統治療。'; }
+        if (s < 3) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度搔癢(VAS 未滿 3)— 治療方式請和醫師討論。'; }
+        else if (s < 7) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度搔癢(VAS 3 以上、未滿 7)— 治療方式請和醫師討論。'; }
+        else if (s < 9) { band='重度'; bg='#fed7aa'; fg='#9a3412'; interp='重度搔癢(VAS 7 以上、未滿 9)— 治療方式請和醫師討論。'; }
+        else { band='極重度'; bg='#fee2e2'; fg='#991b1b'; interp='極重度搔癢(VAS 9 以上)— 建議盡快就醫。'; }
         return { score: s.toFixed(1) + ' / 10', band: band, bg: bg, fg: fg, interp: interp };
       },
       disclaimer: '* VAS-Pruritus: Reich A, Heisig M, Phan NQ, et al. Acta Derm Venereol 2012;92(5):497-501. 為主觀工具，需配合臨床表徵綜合判斷。'
@@ -786,11 +786,11 @@
         var s = parseInt(v.iga);
         var band, bg, fg, interp;
         var labels = ['Clear','Almost clear','Mild','Moderate','Severe'];
-        if (s === 0) { band='完全清除'; bg='#dcfce7'; fg='#14532d'; interp='IGA 0 — 治療成功。維持期保養；可考慮減量或拉長間隔。'; }
-        else if (s === 1) { band='幾乎清除'; bg='#dcfce7'; fg='#14532d'; interp='IGA 1 — <strong>治療目標已達</strong>（臨床試驗以 IGA 0/1 為主要終點）。維持治療，逐步進入 proactive maintenance。'; }
-        else if (s === 2) { band='輕度'; bg='#fef9c3'; fg='#854d0e'; interp='IGA 2 — 輕度。一線治療（外用類固醇 + TCI / Crisaborole)持續使用。'; }
-        else if (s === 3) { band='中度'; bg='#fed7aa'; fg='#9a3412'; interp='IGA 3 — 中度。考慮全身治療：光療、Methotrexate、CsA、或<strong>生物製劑</strong>（乾癬 / 異膚 / CSU 各有適應症）。'; }
-        else { band='重度'; bg='#fee2e2'; fg='#991b1b'; interp='IGA 4 — 重度。<strong>建議盡快全身治療</strong> 或 <strong>生物製劑</strong>(Dupilumab、IL-17、IL-23、JAK 抑制劑）；需專科醫師評估。'; }
+        if (s === 0) { band='完全清除'; bg='#dcfce7'; fg='#14532d'; interp='IGA 0 — 完全清除。'; }
+        else if (s === 1) { band='幾乎清除'; bg='#dcfce7'; fg='#14532d'; interp='IGA 1 — 幾乎清除。臨床試驗通常以 IGA 0/1 為治療目標。'; }
+        else if (s === 2) { band='輕度'; bg='#fef9c3'; fg='#854d0e'; interp='IGA 2 — 輕度。治療方式請和醫師討論。'; }
+        else if (s === 3) { band='中度'; bg='#fed7aa'; fg='#9a3412'; interp='IGA 3 — 中度。治療方式請和醫師討論。'; }
+        else { band='重度'; bg='#fee2e2'; fg='#991b1b'; interp='IGA 4 — 重度。治療方式請和醫師討論。'; }
         return { score: 'IGA ' + s + ' (' + labels[s] + ')', band: band, bg: bg, fg: fg, interp: interp };
       },
       disclaimer: '* IGA 為醫師臨床評估工具，本自評僅供參考。各疾病（乾癬 / 異膚 / 玫瑰斑）IGA 定義略不同，請以主治醫師為準。'
@@ -836,11 +836,11 @@
         var s = 0;
         for (var i = 1; i <= 12; i++) s += parseInt(v['q'+i]) || 0;
         var band, bg, fg, interp;
-        if (s <= 8) { band='極輕度'; bg='#dcfce7'; fg='#14532d'; interp='整體影響極輕(0-8)。OTC 保養 + 規律生活作息即可。'; }
-        else if (s <= 18) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度影響(9-18)。一線外用治療(BPO / Adapalene / Azelaic acid)即可。'; }
-        else if (s <= 30) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度(19-30)— 影響日常與社交。建議升級治療：加上口服抗生素 / 口服 A 酸評估。'; }
-        else if (s <= 42) { band='重度'; bg='#fed7aa'; fg='#9a3412'; interp='重度(31-42)— <strong>顯著影響生活品質</strong>。應考慮 <strong>口服 isotretinoin</strong>；同時評估心理狀況。'; }
-        else { band='極重度'; bg='#fee2e2'; fg='#991b1b'; interp='極重度(43-48)— 痤瘡嚴重影響身心。<strong>建議皮膚科 + 心理 / 精神科</strong>同步評估。'; }
+        if (s <= 8) { band='極輕度'; bg='#dcfce7'; fg='#14532d'; interp='整體影響極輕(ASIS 0-8)。'; }
+        else if (s <= 18) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度影響(ASIS 9-18)— 治療方式請和醫師討論。'; }
+        else if (s <= 30) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度影響(ASIS 19-30)— 治療方式請和醫師討論。'; }
+        else if (s <= 42) { band='重度'; bg='#fed7aa'; fg='#9a3412'; interp='重度影響(ASIS 31-42)— 治療方式請和醫師討論，也建議評估心理狀況。'; }
+        else { band='極重度'; bg='#fee2e2'; fg='#991b1b'; interp='極重度影響(ASIS 43-48)— 建議皮膚科與心理或精神科一起評估。'; }
         return { score: s + ' / 48', band: band, bg: bg, fg: fg, interp: interp };
       },
       disclaimer: '* ASIS: Alexis A, et al. J Drugs Dermatol 2014. 本為精簡版(12/17 題），完整版另含「家庭關係」「治療負擔」5 題。分級為相對嚴重度參考、主要用於追蹤治療前後變化，非原量表之正式分級。'
@@ -887,11 +887,11 @@
           total += hu * dp;
         });
         var band, bg, fg, interp;
-        if (total < 1) { band='極輕度'; bg='#dcfce7'; fg='#14532d'; interp='VASI < 1 — 病灶極輕。外用類固醇 / TCI(Tacrolimus 0.1%)+ 嚴格防曬即可。'; }
-        else if (total < 5) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='VASI 1-5 — 輕度。一線治療（外用 + Excimer 308 nm 光療）;<strong>新藥 Ruxolitinib cream(2022 FDA)</strong>對非節段型有效。'; }
-        else if (total < 10) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='VASI 5-10 — 中度。考慮全身光療(NB-UVB)+ 外用治療；若快速進展可加口服 mini-pulse Dexamethasone。'; }
-        else if (total < 25) { band='重度'; bg='#fed7aa'; fg='#9a3412'; interp='VASI 10-25 — 重度。需<strong>系統治療</strong>(NB-UVB + Methotrexate / 口服 JAK 抑制劑）。穩定 1 年以上可考慮表皮移植 / 自體黑色素細胞移植。'; }
-        else { band='極重度'; bg='#fee2e2'; fg='#991b1b'; interp='VASI > 25 — 全身大範圍白斑。除全身治療外可考慮 <strong>反向去色素治療</strong>(MBEH 4-Hydroquinone monobenzyl ether)；需專科醫師深入評估生活品質與治療目標。'; }
+        if (total < 1) { band='極輕度'; bg='#dcfce7'; fg='#14532d'; interp='極輕度白斑(VASI 未滿 1)— 治療方式請和醫師討論。'; }
+        else if (total < 5) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度白斑(VASI 1 以上、未滿 5)— 治療方式請和醫師討論。'; }
+        else if (total < 10) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度白斑(VASI 5 以上、未滿 10)— 治療方式請和醫師討論。'; }
+        else if (total < 25) { band='重度'; bg='#fed7aa'; fg='#9a3412'; interp='重度白斑(VASI 10 以上、未滿 25)— 治療方式請和醫師討論。'; }
+        else { band='極重度'; bg='#fee2e2'; fg='#991b1b'; interp='極重度白斑(VASI 25 以上)— 治療方式請和醫師討論。'; }
         return { score: total.toFixed(1) + ' / ~100', band: band, bg: bg, fg: fg, interp: interp };
       },
       disclaimer: '* VASI: Hamzavi I, et al. Arch Dermatol 2004;140(6):677-83. Ruxolitinib cream 試驗(TRuE-V)主要終點：第 24 週 F-VASI75(Rosmarin D, et al. N Engl J Med 2022)。'
@@ -928,11 +928,11 @@
         var leg   = (v.leg_E + v.leg_I + v.leg_X + v.leg_L) * v.leg_A * 0.4;
         var s = head + arm + trunk + leg;
         var band, bg, fg, interp;
-        if (s < 1.1) { band='清除'; bg='#dcfce7'; fg='#14532d'; interp='幾乎清除(EASI &lt; 1.1)— 維持治療。'; }
-        else if (s <= 7) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度(EASI 1.1-7)— 外用類固醇 + TCI。'; }
-        else if (s <= 21) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度(EASI 7.1-21)— 加 NB-UVB / Proactive therapy。'; }
-        else if (s <= 50) { band='重度'; bg='#fed7aa'; fg='#9a3412'; interp='重度(EASI 21.1-50)— <strong>達健保的 EASI 門檻</strong>(EASI ≥ 16)；另須符合紅腫面積、IGA 與先前治療條件。'; }
-        else { band='極重度'; bg='#fee2e2'; fg='#991b1b'; interp='極重度(EASI &gt; 50)— Dupilumab / JAK 抑制劑優先。'; }
+        if (s < 1.1) { band='清除'; bg='#dcfce7'; fg='#14532d'; interp='幾乎清除(EASI 未滿 1.1)。'; }
+        else if (s <= 7) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度異膚(EASI 1.1-7)— 治療方式請和醫師討論。'; }
+        else if (s <= 21) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度異膚(EASI 7.1-21)— 治療方式請和醫師討論。'; }
+        else if (s <= 50) { band='重度'; bg='#fed7aa'; fg='#9a3412'; interp='重度異膚(EASI 21.1-50)— 治療方式請和醫師討論。'; }
+        else { band='極重度'; bg='#fee2e2'; fg='#991b1b'; interp='極重度異膚(EASI 超過 50)— 治療方式請和醫師討論。'; }
         return { score: s.toFixed(1), band: band, bg: bg, fg: fg, interp: interp };
       },
       disclaimer: '* EASI: Hanifin JM et al, Exp Dermatol 2001. 試驗常用 EASI-75（降幅 ≥ 75%)為療效指標。'
