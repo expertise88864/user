@@ -178,6 +178,35 @@ async function checkCalculators(browser) {
       assert.equal(await page.locator('#dn-salt-band').textContent(), band, 'SALT ' + zones.join('/'));
       if (band === '中度') assert.match(await page.locator('#dn-salt-interp').textContent(), /超過 20、未滿 50/);
     }
+    // At a cut-off the shown score, the band and the sentence must agree (weights such as 0.1 are inexact in binary).
+    const spread = (sum, count, top) => Array.from({ length: count }, (_, i) => Math.max(0, Math.min(top, sum - i * top)));
+    const sites = { PASI: [['head', 'arm', 'trunk', 'leg'], 'EID', 4], EASI: [['head', 'arm', 'trunk', 'leg'], 'EIXL', 3], MASI: [['forehead', 'rcheek', 'lcheek', 'chin'], 'DH', 4] };
+    for (const [name, grid, score, band] of [
+      ['PASI', [[3, 5], [0, 6], [3, 3], [1, 2]], '5.0', '中度'], ['PASI', [[8, 5], [1, 4], [2, 6], [1, 4]], '10.0', '中重度'], ['PASI', [[5, 5], [12, 6], [3, 3], [1, 1]], '20.0', '重度'],
+      ['MASI', [[3, 3], [1, 5], [1, 1], [7, 5]], '8.0', '中度'], ['MASI', [[8, 6], [7, 3], [1, 4], [7, 3]], '24.0', '重度'],
+      ['EASI', [[1, 2], [0, 6], [1, 3], [0, 6]], '1.1', '輕度'], ['EASI', [[11, 1], [7, 4], [1, 1], [0, 6]], '7.0', '輕度'],
+      ['EASI', [[11, 5], [11, 6], [1, 1], [1, 5]], '21.0', '中度'], ['EASI', [[10, 5], [11, 6], [7, 6], [8, 6]], '50.0', '重度'],
+    ]) {
+      const item = cases.find(item => item[0] === name), [parts, signs, top] = sites[name];
+      await mount(page, source, item);
+      for (const [index, part] of parts.entries()) {
+        const [sum, area] = grid[index], values = spread(sum, signs.length, top);
+        for (const [at, sign] of [...signs].entries()) await page.locator('#' + item[2] + '-' + part + '_' + sign).fill(String(values[at]));
+        await page.locator('#' + item[2] + '-' + part + '_A').fill(String(area));
+      }
+      assert.deepEqual(await page.locator('#' + item[2]).evaluate(box => ['score', 'band'].map(x => box.querySelector('.dn-calc-' + x).textContent)), [score, band], name + ' at ' + score);
+    }
+    await mount(page, source, cases.find(item => item[0] === 'SCORAD'));
+    for (const [A, B, C, score, band] of [[19.9, 6, 0, '24.98', '輕度'], [20, 6, 0, '25.0', '中度'], [24.9, 12, 3, '49.98', '中度'], [25, 12, 3, '50.0', '重度'], [19.4, 6, 0, '24.9', '輕度']]) {
+      for (const [key, value] of Object.entries({ A, B, C })) await page.locator('#dn-scorad-' + key).fill(String(value));
+      assert.deepEqual([await page.locator('#dn-scorad-score').textContent(), await page.locator('#dn-scorad-band').textContent()], [score, band], 'SCORAD ' + score);
+    }
+    await mount(page, source, cases.find(item => item[0] === 'VASI'));
+    for (const part of ['hands', 'trunk', 'legs', 'feet']) { await page.locator('#dn-vasi-' + part + '_hu').fill('0'); await page.locator('#dn-vasi-' + part + '_dp').selectOption('0'); }
+    for (const [units, share, score, band] of [['10', '0.1', '1.0 / ~100', '輕度'], ['5.5', '0.9', '4.95 / ~100', '輕度'], ['5', '1', '5.0 / ~100', '中度']]) {
+      await page.locator('#dn-vasi-face_hu').fill(units); await page.locator('#dn-vasi-face_dp').selectOption(share);
+      assert.deepEqual(await page.locator('#dn-vasi').evaluate(box => ['score', 'band'].map(x => box.querySelector('.dn-calc-' + x).textContent)), [score, band], 'VASI ' + score);
+    }
     console.log('Calculator UI passed: 18 components, 390/800/1440, preserved valid medical text/results, ' + invalidCases + ' invalid input cases, ' + decimalCases + ' decimal area cases, correction/keyboard/labels, isolated collectors');
     // SCORAD A + SALT V/B/L/R, at each of the three viewport widths: the
     // decimal check must actually run (5 fields x 3 widths).

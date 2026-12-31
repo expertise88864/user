@@ -12,6 +12,17 @@
   // Nothing is filled in for the reader: a sample value would show a severity and a treatment
   // that are not theirs. Until every field is answered the result says so, without an error;
   // a field counts as wrong only after the reader has changed it.
+  // Weights such as 0.1 and 0.3 have no exact binary form: a score of exactly 10 can come out as
+  // 9.999999999999998 and land in the band below. Take that noise away before comparing.
+  DN.calcExact = function (score) { return Math.round(score * 1e6) / 1e6; };
+  // One decimal, unless rounding would show a score on the other side of a cut-off ("25.0, under 25").
+  DN.calcShown = function (score, cuts) {
+    for (var digits = 1; digits < 6; digits++) {
+      var text = score.toFixed(digits);
+      if (cuts.every(function (cut) { return (score < cut) === (Number(text) < cut); })) return text;
+    }
+    return String(score);
+  };
   DN.calcBlank = function (box) {
     box.querySelectorAll('select').forEach(function (select) { DN.calcChoose(select); });
     function changed(event) { event.target.setAttribute('data-touched', ''); }
@@ -149,7 +160,7 @@
       var A = Math.max(0, Math.min(100, parseFloat(document.getElementById('dn-scorad-A').value) || 0));
       var B = Math.max(0, Math.min(18, parseFloat(document.getElementById('dn-scorad-B').value) || 0));
       var C = Math.max(0, Math.min(20, parseFloat(document.getElementById('dn-scorad-C').value) || 0));
-      var score = A / 5 + 7 * B / 2 + C;
+      var score = DN.calcExact(A / 5 + 7 * B / 2 + C);
       var band, bg, fg, interp;
       if (score < 25) { band = '輕度'; bg = '#dcfce7'; fg = '#14532d'; interp = '輕度異膚(SCORAD 未滿 25)— 治療方式請和醫師討論。'; }
       else if (score < 50) { band = '中度'; bg = '#fef9c3'; fg = '#854d0e'; interp = '中度異膚(SCORAD 25 以上、未滿 50)— 治療方式請和醫師討論。'; }
@@ -157,7 +168,7 @@
       var sEl = document.getElementById('dn-scorad-score');
       var bEl = document.getElementById('dn-scorad-band');
       var iEl = document.getElementById('dn-scorad-interp');
-      sEl.textContent = score.toFixed(1);
+      sEl.textContent = DN.calcShown(score, [25, 50]);
       bEl.textContent = band;
       bEl.style.background = bg;
       bEl.style.color = fg;
@@ -364,7 +375,7 @@
         var arm  = (v.arm_E + v.arm_I + v.arm_D) * v.arm_A * 0.2;
         var trunk= (v.trunk_E + v.trunk_I + v.trunk_D) * v.trunk_A * 0.3;
         var leg  = (v.leg_E + v.leg_I + v.leg_D) * v.leg_A * 0.4;
-        var s = head + arm + trunk + leg;
+        var s = DN.calcExact(head + arm + trunk + leg);
         var band, bg, fg, interp;
         if (s < 5) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度乾癬(PASI 未滿 5)— 治療方式請和醫師討論。'; }
         else if (s < 10) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度乾癬(PASI 5 以上、未滿 10)— 治療方式請和醫師討論。'; }
@@ -639,7 +650,7 @@
         var rc = 0.3 * v.rcheek_A * (v.rcheek_D + v.rcheek_H);
         var lc = 0.3 * v.lcheek_A * (v.lcheek_D + v.lcheek_H);
         var ch = 0.1 * v.chin_A * (v.chin_D + v.chin_H);
-        var s = fh + rc + lc + ch;
+        var s = DN.calcExact(fh + rc + lc + ch);
         var band, bg, fg, interp;
         if (s < 8) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度肝斑(MASI 未滿 8)— 治療方式請和醫師討論。'; }
         else if (s < 24) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度肝斑(MASI 8 以上、未滿 24)— 治療方式請和醫師討論。'; }
@@ -886,13 +897,14 @@
           var dp = parseFloat(v[r.key+'_dp']) || 0;
           total += hu * dp;
         });
+        total = DN.calcExact(total);
         var band, bg, fg, interp;
         if (total < 1) { band='極輕度'; bg='#dcfce7'; fg='#14532d'; interp='極輕度白斑(VASI 未滿 1)— 治療方式請和醫師討論。'; }
         else if (total < 5) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度白斑(VASI 1 以上、未滿 5)— 治療方式請和醫師討論。'; }
         else if (total < 10) { band='中度'; bg='#fef9c3'; fg='#854d0e'; interp='中度白斑(VASI 5 以上、未滿 10)— 治療方式請和醫師討論。'; }
         else if (total < 25) { band='重度'; bg='#fed7aa'; fg='#9a3412'; interp='重度白斑(VASI 10 以上、未滿 25)— 治療方式請和醫師討論。'; }
         else { band='極重度'; bg='#fee2e2'; fg='#991b1b'; interp='極重度白斑(VASI 25 以上)— 治療方式請和醫師討論。'; }
-        return { score: total.toFixed(1) + ' / ~100', band: band, bg: bg, fg: fg, interp: interp };
+        return { score: DN.calcShown(total, [1, 5, 10, 25]) + ' / ~100', band: band, bg: bg, fg: fg, interp: interp };
       },
       disclaimer: '* VASI: Hamzavi I, et al. Arch Dermatol 2004;140(6):677-83. Ruxolitinib cream 試驗(TRuE-V)主要終點：第 24 週 F-VASI75(Rosmarin D, et al. N Engl J Med 2022)。'
     });
@@ -926,7 +938,7 @@
         var arm   = (v.arm_E + v.arm_I + v.arm_X + v.arm_L) * v.arm_A * 0.2;
         var trunk = (v.trunk_E + v.trunk_I + v.trunk_X + v.trunk_L) * v.trunk_A * 0.3;
         var leg   = (v.leg_E + v.leg_I + v.leg_X + v.leg_L) * v.leg_A * 0.4;
-        var s = head + arm + trunk + leg;
+        var s = DN.calcExact(head + arm + trunk + leg);
         var band, bg, fg, interp;
         if (s < 1.1) { band='清除'; bg='#dcfce7'; fg='#14532d'; interp='幾乎清除(EASI 未滿 1.1)。'; }
         else if (s <= 7) { band='輕度'; bg='#dcfce7'; fg='#14532d'; interp='輕度異膚(EASI 1.1-7)— 治療方式請和醫師討論。'; }
