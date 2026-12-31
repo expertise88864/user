@@ -205,7 +205,13 @@ module.exports = async function checkHospitalServices(browser) {
   await visit('#light', { rooms: [{ room: '101', no: '7' }] }, () => ({ ...LIGHT(QUEUE), light: 5, from: '0900', rows: [...'ddddwww'].map((s, i) => [i + 1, s]) }), async page => {
     await page.locator('.lampc .ans', { hasText: '前面約 2 位' }).waitFor();
     assert.match(await page.locator('.lampc .ans').first().innerText(), /最早 10:05，\s*多半在 10:50 前輪到/);
-    assert.match(await page.locator('.lampc dl').first().innerText(), /一位約\s*10\s*分/);
+    assert.match(await page.locator('.lampc dl').first().innerText(), /一位約\s*9\s*分/);
+  }, QUEUE);
+  // 還沒報到：最晚的時間抓得近一些。沒有輸入號碼：現場兩位大約 17 分鐘看完。
+  await visit('#light', { rooms: [{ room: '101', no: '7' }, { room: '102', no: '' }] }, () => ({ ...LIGHT(QUEUE), light: 5, from: '0900', rows: [...'ddddwwa'].map((s, i) => [i + 1, s]) }), async page => {
+    await page.locator('.lampc .ans', { hasText: '您還沒報到' }).waitFor();
+    assert.match(await page.locator('.lampc .ans').first().innerText(), /最早 10:05，\s*多半在 10:40 前輪到/);
+    assert.match(await page.locator('.lampc .ans').nth(1).innerText(), /約 10:18 看完現場的人/);
   }, QUEUE);
   // 國定假日（12/25 週五）照平日的班次；地圖上的字不可以超出框。
   const HOLIDAY = Date.UTC(2026, 11, 25, 2, 2), LATE = Date.UTC(2026, 11, 28, 15, 30);

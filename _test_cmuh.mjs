@@ -238,7 +238,7 @@ test('the page and its script keep the limits of D-36', () => {
 
 test('the time to a number counts the people in front once', () => {
   const js = read('./assets/cmuh/app.js').split('\n');
-  const { paceNow, before } = vm.runInNewContext(`${['paceNow', 'before'].map((f) => js.find((x) => x.startsWith(`function ${f}(`))).join('\n')};({paceNow,before})`);
+  const { paceNow, eachNow, before } = vm.runInNewContext(`${['paceNow', 'eachNow', 'before'].map((f) => js.find((x) => x.startsWith(`function ${f}(`))).join('\n')};({paceNow,eachNow,before})`);
   const min = 6e4;
   const rows = (s) => [...s].map((x, i) => [i + 1, x]);
   // 看完三位、4 號在看、5 和 6 號報到、7 號還沒來
@@ -255,7 +255,11 @@ test('the time to a number counts the people in front once', () => {
   // 燈號後面先看完的，不當成看得快
   assert.equal(paceNow({ light: 2, closed: false, at: 60 * min, rows: rows('dwddddd') }, 0), null);
   assert.equal(paceNow({ light: 2, closed: false, at: 60 * min + 1, rows: rows('dwddddd') }, 1), 102 / 7);
-  assert.equal(paceNow({ ...v, at: 14 * min }, 1), null);      // 剛開診不估
+  assert.equal(paceNow({ ...v, at: 4 * min }, 1), null);       // 剛開診不估
+  assert.ok(paceNow({ ...v, at: 6 * min }, 1) > 0);
+  // 看完現場的人：看完的全部算，打 85 折；不能估的時候一起不估
+  assert.equal(eachNow({ light: 2, closed: false, at: 60 * min + 1, rows: rows('dwddddd') }, 1), .85 * (102 / 12));
+  for (const no of [{ at: 4 * min }, { light: 0 }, { closed: true }]) assert.equal(eachNow({ ...v, ...no }, 1), null);
   assert.equal(paceNow({ ...v, light: 0 }, 1), null);
   assert.equal(paceNow({ ...v, closed: true }, 1), null);
 });
