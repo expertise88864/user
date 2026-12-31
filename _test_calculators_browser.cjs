@@ -197,7 +197,7 @@ async function checkCalculators(browser) {
       assert.deepEqual(await page.locator('#' + item[2]).evaluate(box => ['score', 'band'].map(x => box.querySelector('.dn-calc-' + x).textContent)), [score, band], name + ' at ' + score);
     }
     await mount(page, source, cases.find(item => item[0] === 'SCORAD'));
-    for (const [A, B, C, score, band] of [[19.9, 6, 0, '24.98', '輕度'], [20, 6, 0, '25.0', '中度'], [24.9, 12, 3, '49.98', '中度'], [25, 12, 3, '50.0', '重度'], [19.4, 6, 0, '24.9', '輕度']]) {
+    for (const [A, B, C, score, band] of [[19.9, 6, 0, '24.98', '輕度'], [19.999999, 6, 0, '24.9999998', '輕度'], [24.999999, 12, 3, '49.9999998', '中度'], [20, 6, 0, '25.0', '中度'], [24.9, 12, 3, '49.98', '中度'], [25, 12, 3, '50.0', '重度'], [19.4, 6, 0, '24.9', '輕度']]) {
       for (const [key, value] of Object.entries({ A, B, C })) await page.locator('#dn-scorad-' + key).fill(String(value));
       assert.deepEqual([await page.locator('#dn-scorad-score').textContent(), await page.locator('#dn-scorad-band').textContent()], [score, band], 'SCORAD ' + score);
     }
