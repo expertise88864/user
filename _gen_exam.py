@@ -1117,8 +1117,16 @@ def zh_note_weights(note: str, chapter: int, on_page: set[str]) -> dict[str, int
     return {m.group(1): section_weight(m.group(2)) for m in NOTE_SECTION.finditer(rendered)}
 
 
+def _free_long_value(match: re.Match) -> str:
+    """A value keeps to one line ("10 mg"), but one longer than a phone is wide must be able to break."""
+    text = html.unescape(re.sub(r"<[^>]+>", "", match.group(1)))
+    wide = sum(2 if ord(c) > 0x2E7F else 1 for c in text)
+    return f'<strong class="ex-n ex-n-long">{match.group(1)}</strong>' if wide > 24 else match.group(0)
+
+
 def wrap_tables(fragment: str) -> str:
     """Note tables scroll inside their own box so a wide table never widens the page."""
+    fragment = re.sub(r'<strong class="ex-n">(.*?)</strong>', _free_long_value, fragment, flags=re.S)
     return re.sub(r'(<table\b[^>]*>.*?</table>)', r'<div class="ex-table-wrap">\1</div>', fragment, flags=re.S)
 
 
@@ -4510,7 +4518,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -4532,7 +4540,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -4653,6 +4661,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}

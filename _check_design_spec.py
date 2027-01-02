@@ -82,6 +82,36 @@ def check_css(css: str, spec: dict[str, set[str]]) -> list[str]:
     return bad
 
 
+def _assigned_text(text: str, start: int) -> str:
+    """Every string literal from start to the end of that statement, one after the other."""
+    parts, i, listed = [], start, False
+    while i < len(text) and text[i] != ";":
+        if text.startswith("//", i):
+            i = text.find("\n", i) if "\n" in text[i:] else len(text)
+        elif text[i] in "'\"`":
+            end = i + 1
+            while end < len(text) and text[end] != text[i]:
+                end += 2 if text[end] == "\\" else 1
+            parts.append(text[i + 1:end])
+            i = end + 1
+        else:
+            listed = listed or text[i] == "["
+            if text[i] == ":":  # the other half of a ? b : c does not continue the first
+                parts.append(";")
+            i += 1
+    return (";" if listed else "").join(parts)
+
+
+def script_styles(text: str) -> list[str]:
+    """Styles a script sets: cssText, style attributes in markup, and element.style.name."""
+    found = [_assigned_text(text, m.end()) for m in re.finditer(r"cssText\s*\+?=(?!=)", text)]
+    joined = re.sub(r"'\s*\+\s*'", "", text)
+    found += re.findall(r"style=\\?\"([^\"\\{}]*)", joined)
+    for name, value in re.findall(r"\.style\.(?!cssText)(\w+)\s*=\s*['\"]([^'\"]*)['\"]", text):
+        found.append(re.sub(r"[A-Z]", lambda m: "-" + m.group(0).lower(), name) + ":" + value)
+    return [style.replace('"', "").replace("'", "") for style in found]
+
+
 def check_source(name: str, text: str, spec: dict[str, set[str]]) -> list[str]:
     if name.endswith(".html"):
         bad = []
@@ -94,7 +124,7 @@ def check_source(name: str, text: str, spec: dict[str, set[str]]) -> list[str]:
     # A drawing inside a script closes on its own line; matching further would hide real rules.
     text = re.sub(SVG, "", text)
     bad = check_css(text, spec)
-    for style in re.findall(r"(?:style=\\?\"|cssText\s*=\s*')([^\"'\\{}]*)", text):
+    for style in script_styles(text):
         bad += _declarations(style, spec, colours=True)
     return bad
 

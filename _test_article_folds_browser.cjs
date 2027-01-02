@@ -158,6 +158,27 @@ module.exports = async function checkArticleFolds(browser) {
       });
       assert.deepEqual(moved, [60, 0]);
     }, phone),
+    // A table of short words slides sideways; its words never stand on end. Numbers get no extra room.
+    visit('/blog/topical-acids-patient', 390, async page => {
+      await page.waitForFunction(() => document.querySelector('.dn-table-scroll th[style*="min-width"]'));
+      await page.addStyleTag({ content: '*{content-visibility:visible!important}' });
+      const narrow = await page.locator('.dn-table-scroll>table.dn:not(.dn-stack) tbody td').evaluateAll(cells => cells.filter(cell => {
+        const box = getComputedStyle(cell), room = cell.clientWidth - parseFloat(box.paddingLeft) - parseFloat(box.paddingRight);
+        return cell.getClientRects().length && cell.textContent.trim().length >= 5 && room < 4.5 * parseFloat(box.fontSize);
+      }).map(cell => cell.textContent.trim()));
+      assert.deepEqual(narrow, []);
+    }, phone),
+    visit('/blog/bimekizumab-hidradenitis-suppurativa', 390, async page => {
+      await page.waitForFunction(() => document.querySelector('.dn-table-scroll th[style*="min-width"]'));
+      assert.equal(await page.locator('.dn-table-scroll').first().evaluate(box => box.scrollWidth - box.clientWidth), 0);
+    }, phone),
+    // Nothing wider than the screen on the smallest phones, with every fold open.
+    ...['/index', '/en/index', '/ja/index', '/ko/blog/urticaria-overview', '/en/blog/psoriasis-overview', '/blog/alopecia-areata', '/exam/fitz-28', '/exam/fitz-161', '/ja/exam/fitz-3', '/blog/vitiligo', '/about']
+      .flatMap(pathname => [280, 320].map(width => visit(pathname, width, async page => {
+        await page.evaluate(() => document.querySelectorAll('main details').forEach(el => { el.open = true; }));
+        await page.addStyleTag({ content: '*{content-visibility:visible!important}' });
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, `${pathname} at ${width}px`);
+      }, phone))),
 
     // The outline beside the text marks the section that was opened.
     visit(ARTICLE, 1440, async page => {

@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -662,7 +663,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <thead><tr><th scope="col">Serum 25-hydroxyvitamin D</th><th scope="col">Interpretation（解釈）</th></tr></thead>
 <tbody>
 <tr><td><mark class="ex-key"><strong class="ex-n">≥50 nmol/L（≥20 ng/mL）</strong></mark><span class="ex-qref">107-49</span></td><td>Normal</td></tr>
-<tr><td><strong class="ex-n">30–50 nmol/L（12–20 ng/mL）</strong></td><td>Inadequate for bone health</td></tr>
+<tr><td><strong class="ex-n ex-n-long">30–50 nmol/L（12–20 ng/mL）</strong></td><td>Inadequate for bone health</td></tr>
 <tr><td><strong class="ex-n">&lt;30 nmol/L（&lt;12 ng/mL）</strong></td><td>Deficiency</td></tr>
 </tbody>
 </table></div>
@@ -694,7 +695,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>Polished rice は thiamine を含む外皮が除かれるため欠乏しやすい。小児の危険因子：補充のない parenteral nutrition、thiamine 欠乏のある母親に授乳される乳児、congestive heart failure など。成人では慢性アルコール依存のほか、bariatric surgery、congestive heart failure（furosemide による吸収抑制が関与する可能性が高い）なども関連する。<span class="ex-ref">p.2212</span></li>
 <li>早期には irritability、apathy、restlessness、vomiting がみられる。進行すると Wernicke encephalopathy（ophthalmoplegia、ataxia、nystagmus）が出現しうる。<strong>laryngeal nerve paralysis → aphonia</strong> は infantile beriberi の古典的な症状である。<span class="ex-ref">p.2212</span></li>
 <li>Adult：<strong>dry beriberi</strong> = 対称性の遠位感覚運動性 peripheral neuropathy。<strong>wet beriberi</strong> = neuropathy + 心臓の障害（cardiomegaly、CHF、peripheral edema、tachycardia）で、red burning tongue がみられる。<span class="ex-ref">p.2212</span></li>
-<li>診断は erythrocyte thiamine transketolase（thiamine pyrophosphate effect、正常 <strong class="ex-n">≤15%</strong>）がより信頼できる。治療：通常は IV または IM で <strong class="ex-n">50–100 mg/day × 7–14 days</strong>、その後は完全に回復するまで経口投与する。<span class="ex-ref">p.2212</span></li>
+<li>診断は erythrocyte thiamine transketolase（thiamine pyrophosphate effect、正常 <strong class="ex-n">≤15%</strong>）がより信頼できる。治療：通常は IV または IM で <strong class="ex-n ex-n-long">50–100 mg/day × 7–14 days</strong>、その後は完全に回復するまで経口投与する。<span class="ex-ref">p.2212</span></li>
 </ul>
 <h3>Riboflavin deficiency（Ariboflavinosis）</h3>
 <ul>

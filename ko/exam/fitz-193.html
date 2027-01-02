@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -701,7 +702,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <div class="ex-table-wrap"><table class="ex-table">
 <thead><tr><th scope="col">Drug</th><th scope="col">Structure</th><th scope="col">FDA indications(적응증)</th><th scope="col">Psoriasis dose(용량)</th></tr></thead>
 <tbody>
-<tr><td>Etanercept</td><td><mark class="ex-key">Fusion protein：IgG1 Fc + soluble TNFR2（p75）extracellular domain</mark><span class="ex-qref">103-11</span></td><td>RA、polyarticular JIA、<mark class="ex-key">PsA</mark><span class="ex-qref">103-11</span>、AS、<mark class="ex-key">plaque psoriasis</mark><span class="ex-qref">103-11 104-08</span></td><td><strong class="ex-n">50 mg twice weekly × 3 months</strong> → 50 mg once weekly</td></tr>
+<tr><td>Etanercept</td><td><mark class="ex-key">Fusion protein：IgG1 Fc + soluble TNFR2（p75）extracellular domain</mark><span class="ex-qref">103-11</span></td><td>RA、polyarticular JIA、<mark class="ex-key">PsA</mark><span class="ex-qref">103-11</span>、AS、<mark class="ex-key">plaque psoriasis</mark><span class="ex-qref">103-11 104-08</span></td><td><strong class="ex-n ex-n-long">50 mg twice weekly × 3 months</strong> → 50 mg once weekly</td></tr>
 <tr><td>Adalimumab</td><td>Recombinant humanized mAb，<strong>human variable domain</strong></td><td><mark class="ex-key">Plaque psoriasis</mark><span class="ex-qref">104-08</span>, Crohn disease, UC, uveitis, <mark class="ex-key"><strong>hidradenitis suppurativa</strong>(FDA 승인됨)</mark><span class="ex-qref">102-32 103-11 107-30</span></td><td><strong class="ex-n">80 mg</strong> initial → <strong class="ex-n">40 mg every 2 weeks</strong>(초회 용량 1주 후부터 시작)</td></tr>
 <tr><td>Infliximab</td><td><strong>Chimeric</strong> mAb，<strong>mouse variable domain</strong></td><td><mark class="ex-key">Plaque psoriasis</mark><span class="ex-qref">104-08</span>、PsA、Crohn disease、UC、AS、RA</td><td><strong class="ex-n">5 mg/kg IV</strong> at weeks 0, 2, 6, 이후 <strong>every 8 weeks</strong></td></tr>
 </tbody>
@@ -744,7 +745,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <ul>
 <li>Th1 cytokine으로, CD4+ lymphocytes가 생성함; helper T cells와 <strong>regulatory T cells</strong>의 증식을 촉진하고 NK cell cytotoxicity와 lymphokine-activated cell activity를 증강함. <span class="ex-ref">p.3539</span></li>
 <li>melanoma에 사용됨(최초의 진정한 immunotherapy로 불림); 단독 사용은 checkpoint inhibitors(anti-CTLA4, anti-PD1/PD-L1)와 vemurafenib, dabrafenib로 대부분(largely) 대체됨; <strong>adoptive cell transfer</strong>와 함께 사용할 수 있음; metastatic melanoma에 FDA 승인. <span class="ex-ref">p.3539</span></li>
-<li>Dose(metastatic melanoma): <strong class="ex-n">600,000 IU/kg every 8 hours</strong>, <strong class="ex-n">14</strong> doses를 넘지 않음; <strong class="ex-n">9 days</strong> 휴지 후 반복하며, course당 최대 <strong class="ex-n">28</strong> doses. <span class="ex-ref">p.3549</span></li>
+<li>Dose(metastatic melanoma): <strong class="ex-n ex-n-long">600,000 IU/kg every 8 hours</strong>, <strong class="ex-n">14</strong> doses를 넘지 않음; <strong class="ex-n">9 days</strong> 휴지 후 반복하며, course당 최대 <strong class="ex-n">28</strong> doses. <span class="ex-ref">p.3549</span></li>
 <li>High-dose SE：fever、chills、hypotension、thrombocytopenia、<strong>vascular leak syndrome</strong>、pulmonary edema、cardiac arrhythmias、renal compromise、<strong>exfoliative erythroderma</strong>。<span class="ex-ref">p.3539</span></li>
 </ul>
 <h3>Interferons</h3>

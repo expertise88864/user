@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -552,7 +553,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>SCC は immunocompetent な白人で BCC に次ぐ <strong>second most common skin cancer</strong> であり、immunosuppressed organ transplant recipients（OTRs）では世界的に <strong>most common skin cancer</strong> である。<span class="ex-ref">p.1901</span></li>
 <li>正確な incidence は不明である（多くの cancer registry は NMSC を登録しない）。NMSC の <strong class="ex-n">20%</strong> が SCC と仮定すると、米国で年間約 <strong class="ex-n">700,000</strong> 例となる。過去 3 つの十年間に <strong class="ex-n">50–200%</strong> の増加が報告されている（主に長寿化、ozone depletion、積極的な日光浴による生涯の UVR 曝露の増加に起因する）。<span class="ex-ref">p.1901</span></li>
 <li>Immunosuppressed な集団では SCC incidence が <strong class="ex-n">65–250 倍</strong>に増加するとの報告がある。<span class="ex-ref">p.1901</span></li>
-<li>Geography：緯度と逆相関する。Australia は <strong class="ex-n">387 / 100,000 person-years</strong>。altitude も影響する（Switzerland はヨーロッパ本土で最も標高が高く、SCC incidence が最も高く、最も速く上昇していると報告されている）。<span class="ex-ref">p.1902</span></li>
+<li>Geography：緯度と逆相関する。Australia は <strong class="ex-n ex-n-long">387 / 100,000 person-years</strong>。altitude も影響する（Switzerland はヨーロッパ本土で最も標高が高く、SCC incidence が最も高く、最も速く上昇していると報告されている）。<span class="ex-ref">p.1902</span></li>
 <li>Age：多くは <strong class="ex-n">≥60 歳</strong>。Sex：男 &gt; 女（生涯の UVR 曝露が多い）。<span class="ex-ref">p.1902</span></li>
 <li>Race：赤毛、青い目、色白の皮膚はリスクが高い。<mark class="ex-key">SCC は American blacks で最も多い皮膚癌だが、incidence は白人より <strong class="ex-n">30 倍</strong>低い</mark><span class="ex-qref">107-28</span>。通常は <strong>non–sun-exposed skin</strong> の predisposing skin conditions（SCC を起こしやすい皮膚の状態）の部位に生じる。albinism は黒人でも高リスクである（eumelanin の保護作用）。<span class="ex-ref">p.1902</span></li>
 <li>McKee：濃い肌の人々では incidence が低いが、SCC はそれでも African-Americans で最も多い皮膚癌であり、多くは日光非曝露部位に生じ予後不良であることが多い。小児と青年ではまれで、その場合は多くが XP、EB、または pansclerotic morphea of childhood を合併する。<span class="ex-ref ex-ref-mckee">McKee p.1198</span></li>

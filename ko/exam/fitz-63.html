@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -547,7 +548,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>Incidence는 <strong class="ex-n">0.6에서 16</strong> per million inhabitants, prevalence는 <strong class="ex-n">2에서 233</strong> per million per year까지 증가(case definition과 통계 기간에 따라 다름); 경증이 흔히 진단되지 않으므로 수치가 과소평가되었을 수 있음.<span class="ex-ref">p.1086</span></li>
 <li>AT-A-GLANCE 요점: Raynaud phenomenon, circulating autoantibodies, skin sclerosis는 거의 반드시 존재하며 조기 진단에 중요함; 피부 경화 범위에 따라 2개의 주요 subtype(diffuse, limited)으로 나뉨; 소화관, 폐, 신장, 심장의 내장 침범은 심각한 기능 장애를 일으키고 예후를 결정함.<span class="ex-ref">p.1086</span></li>
 <li>SSc는 자가면역 류마티스 질환 중 case-specific mortality가 가장 높음; 사망률은 인구집단, 장기 침범 정도, subset, 진단 연령과 성별에 따라 다름.<span class="ex-ref">p.1086</span></li>
-<li><span class="ex-ref ex-ref-mckee">McKee p.797</span> 보충: 추정 incidence는 약 <strong class="ex-n">20 new cases per million per year</strong>; 여성 <strong class="ex-n">3–4 : 1</strong>; 대개 fourth, fifth, sixth decades에 발병; 가족력이 알려진 가장 강한 위험 인자로 여겨지나(regarded as the strongest risk factor) 가족 구성원 각각의 absolute risk는 낮음; juvenile SSc는 약 <strong class="ex-n">3%</strong>이며 성인에 비해 overlap syndromes가 더 많고 생존이 더 좋음; 전체 5-year survival <strong class="ex-n">34%–73%</strong>.</li>
+<li><span class="ex-ref ex-ref-mckee">McKee p.797</span> 보충: 추정 incidence는 약 <strong class="ex-n ex-n-long">20 new cases per million per year</strong>; 여성 <strong class="ex-n">3–4 : 1</strong>; 대개 fourth, fifth, sixth decades에 발병; 가족력이 알려진 가장 강한 위험 인자로 여겨지나(regarded as the strongest risk factor) 가족 구성원 각각의 absolute risk는 낮음; juvenile SSc는 약 <strong class="ex-n">3%</strong>이며 성인에 비해 overlap syndromes가 더 많고 생존이 더 좋음; 전체 5-year survival <strong class="ex-n">34%–73%</strong>.</li>
 <li>McKee는 또한 기술: 대규모 시리즈에서 diffuse와 limited가 비슷하게 흔하며 약 <strong class="ex-n">10%</strong>가 overlap syndromes임.<span class="ex-ref ex-ref-mckee">McKee p.797</span></li>
 </ul>
 </section>
@@ -904,7 +905,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li><mark class="ex-key">RP의 약물치료: <strong>calcium channel blockers(e.g. nifedipine)</strong>와 angiotensin II receptor antagonists를 <strong>first-line</strong>으로 고려해야 함</mark><span class="ex-qref">109-31</span>; diltiazem과 ACE inhibitors는 결과가 서로 상충함.<span class="ex-ref">p.1099</span> 대안(Table 63-7): SSRIs, α-blockers, sympathectomy(botulinum toxin injection 추가 가능).</li>
 <li>Digital ulcers 국소 관리: nonpharmacologic care, 감염 시 항생제, 진통, 개별화된 wound dressings(hydrocolloid membrane, Mepilex).<span class="ex-ref">p.1099</span></li>
 <li><strong>Parenteral prostacyclin(e.g. iloprost)</strong>이 널리 사용되며 digital ulcers의 치유를 돕고 재발을 예방할 수 있음; IV prostacyclin은 <strong>critical digital ischemia</strong>의 mainstay임; antiplatelet agents(aspirin, clopidogrel)도 critical digital ischemia에 흔히 사용됨.<span class="ex-ref">p.1100</span></li>
-<li><mark class="ex-key"><strong>Bosentan</strong>(oral dual-specificity endothelin receptor antagonist)은 <strong class="ex-n">2개의 대규모 controlled trials</strong>에서 <strong>새로운 digital ulcers를 유의하게 감소</strong>시켰으나(vs placebo) 이미 있는 궤양의 치유에는 긍정적 효과가 <strong>없음</strong></mark><span class="ex-qref">109-31</span>.<span class="ex-ref">p.1100</span></li>
+<li><mark class="ex-key"><strong>Bosentan</strong>(oral dual-specificity endothelin receptor antagonist)은 <strong class="ex-n ex-n-long">2개의 대규모 controlled trials</strong>에서 <strong>새로운 digital ulcers를 유의하게 감소</strong>시켰으나(vs placebo) 이미 있는 궤양의 치유에는 긍정적 효과가 <strong>없음</strong></mark><span class="ex-qref">109-31</span>.<span class="ex-ref">p.1100</span></li>
 <li>Phosphodiesterase type 5 inhibitors(sildenafil, tadalafil)가 RP와 digital ulcers에 사용된 적이 있으나 전향적 임상시험 자료는 없음(off-label).</li>
 <li>수술: digital microarteriolysis는 한 손가락의 난치성 궤양에 도움이 될 수 있음; amputation은 가능한 한 피함; lumbar sympathectomy는 하지 RP나 궤양에 도움이 될 수 있음(보통 먼저 일시적 시술로 효과를 평가).</li>
 </ul>

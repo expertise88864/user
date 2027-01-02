@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -721,7 +722,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <div class="ex-table-wrap"><table class="ex-table">
 <thead><tr><th scope="col">Disease</th><th scope="col">Topical</th><th scope="col">Systemic（adults）</th><th scope="col">Systemic（children）</th></tr></thead>
 <tbody>
-<tr><td>Tinea capitis（<strong>requires systemic</strong>）</td><td>Only as adjuvant: selenium sulfide 1% or 2.5%, zinc pyrithione 1% or 2%, povidone-iodine 2.5%, ketoconazole 2%</td><td>Griseofulvin <strong class="ex-n">20–25 mg/kg/day × 6–8 weeks</strong>；terbinafine 250 mg/day × 2–8 weeks；itraconazole 5 mg/kg/day × 2–4 weeks；fluconazole 6 mg/kg/day × 3–6 weeks</td><td><mark class="ex-key">Griseofulvin daily × <strong class="ex-n">6–8 weeks</strong>: 1 month–2 years 10 mg/kg/day; ≥2 years <strong class="ex-n">20–25 mg/kg/day</strong> (micro) or 10–15 mg/kg/day (ultramicro)</mark><span class="ex-qref">104-31</span>; terbinafine × 2–4 weeks (&lt;20 kg 62.5 mg, 20–40 kg 125 mg, &gt;40 kg 250 mg/day); itraconazole 3–5 mg/kg/day × 2–4 weeks or 5 mg/kg/day × 1 week/month × 2–3 months; fluconazole (not standard) 6 mg/kg/day × 3–6 weeks or 6 mg/kg weekly × 8–12 weeks</td></tr>
+<tr><td>Tinea capitis（<strong>requires systemic</strong>）</td><td>Only as adjuvant: selenium sulfide 1% or 2.5%, zinc pyrithione 1% or 2%, povidone-iodine 2.5%, ketoconazole 2%</td><td>Griseofulvin <strong class="ex-n ex-n-long">20–25 mg/kg/day × 6–8 weeks</strong>；terbinafine 250 mg/day × 2–8 weeks；itraconazole 5 mg/kg/day × 2–4 weeks；fluconazole 6 mg/kg/day × 3–6 weeks</td><td><mark class="ex-key">Griseofulvin daily × <strong class="ex-n">6–8 weeks</strong>: 1 month–2 years 10 mg/kg/day; ≥2 years <strong class="ex-n">20–25 mg/kg/day</strong> (micro) or 10–15 mg/kg/day (ultramicro)</mark><span class="ex-qref">104-31</span>; terbinafine × 2–4 weeks (&lt;20 kg 62.5 mg, 20–40 kg 125 mg, &gt;40 kg 250 mg/day); itraconazole 3–5 mg/kg/day × 2–4 weeks or 5 mg/kg/day × 1 week/month × 2–3 months; fluconazole (not standard) 6 mg/kg/day × 3–6 weeks or 6 mg/kg weekly × 8–12 weeks</td></tr>
 <tr><td>Tinea barbae（<strong>requires systemic</strong>）</td><td>Only as adjuvant：zinc pyrithione、povidone-iodine</td><td>Row not labeled adults/children in the original table: griseofulvin 1 g/day × 6 weeks; terbinafine 250 mg/day × 2–4 weeks; itraconazole 200 mg/day × 2–4 weeks; fluconazole 200 mg/day × 4–6 weeks</td><td>— (not split in the original table; see left column)</td></tr>
 <tr><td>Tinea corporis/cruris</td><td><mark class="ex-key">Allylamines、imidazoles、tolnaftate、butenafine、ciclopirox</mark><span class="ex-qref">107-18</span>、gentian violet</td><td>Terbinafine 250 mg/day × 2–4 weeks；itraconazole 100 mg/day × 1 week；fluconazole 150–300 mg/day × 4–6 weeks；griseofulvin 500 mg/day × 2–4 weeks</td><td>Terbinafine 3–6 mg/kg/day × 2 weeks；itraconazole 5 mg/kg/day × 1 week；griseofulvin 10–20 mg/kg/day × 2–4 weeks</td></tr>
 <tr><td>Tinea pedis/manuum</td><td><mark class="ex-key">Allylamine、imidazoles、ciclopirox</mark><span class="ex-qref">107-18</span>、benzylamine、<mark class="ex-key">tolnaftate</mark><span class="ex-qref">107-18</span>、undecenoic acid</td><td>Terbinafine 250 mg/day × 2 weeks；itraconazole 200 mg bid × 1 week；fluconazole 150 mg/week × 3–4 weeks</td><td>Terbinafine 3–6 mg/kg/day × 2 weeks；itraconazole 5 mg/kg/day × 2 weeks</td></tr>
@@ -960,7 +961,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <ul>
 <li>Organisms that have penetrated the follicle are typically "out of reach" of topical agents → <strong>topical therapy alone is not recommended</strong>; empirical oral therapy may be started according to local epidemiology while awaiting mycologic confirmation.<span class="ex-ref">p.2943</span></li>
 <li><mark class="ex-key">Children: griseofulvin (microsize) ≥2 years <strong class="ex-n">20–25 mg/kg/day</strong>, ultramicro 10–15 mg/kg/day, duration <strong class="ex-n">6–8 weeks</strong></mark><span class="ex-qref">104-31</span>; full dosing in Table 160-9 (general management section). Griseofulvin is first-line for <em>Microsporum</em>.<span class="ex-ref">p.2934–2935</span></li>
-<li>Adjuvant shampoos: selenium sulfide 1%, 2.5%, zinc pyrithione 1%, 2%, povidone-iodine 2.5%, ketoconazole 2%; <strong class="ex-n">2–4 times weekly × 2–4 weeks</strong>; use of ketoconazole 2% or selenium sulfide 2.5% three times weekly by <strong>all household members</strong> can reduce spore shedding and transmission.<span class="ex-ref">p.2943–2944</span></li>
+<li>Adjuvant shampoos: selenium sulfide 1%, 2.5%, zinc pyrithione 1%, 2%, povidone-iodine 2.5%, ketoconazole 2%; <strong class="ex-n ex-n-long">2–4 times weekly × 2–4 weeks</strong>; use of ketoconazole 2% or selenium sulfide 2.5% three times weekly by <strong>all household members</strong> can reduce spore shedding and transmission.<span class="ex-ref">p.2943–2944</span></li>
 <li>Oral glucocorticoids may reduce scarring in severe inflammatory forms and appear to relieve pain and swelling, but there is no consistent evidence that they raise cure rates; prednisone <strong class="ex-n">1–2 mg/kg</strong> each morning for the first week of treatment is commonly used.<span class="ex-ref">p.2944</span></li>
 </ul>
 </section>

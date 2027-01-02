@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -592,7 +593,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <h3>Cutaneous findings（皮膚表現）</h3>
 <ul>
 <li>暴露於日光或人工光源的部位迅速出現 erythema 與 itchy wheals；先是 diffuse erythema，接著 whealing，伴 itch，較少為 burning 與 stinging。<span class="ex-ref">p.1650</span></li>
-<li>Wheals 一般在暴露後 <strong class="ex-n">a few minutes up to 1 hour</strong> 內出現；停止暴露後通常 <strong class="ex-n">1 hour</strong> 內、最多 <strong class="ex-n">24 hours</strong> 消退，不留可見皮膚變化。<span class="ex-ref">p.1650</span></li>
+<li>Wheals 一般在暴露後 <strong class="ex-n ex-n-long">a few minutes up to 1 hour</strong> 內出現；停止暴露後通常 <strong class="ex-n">1 hour</strong> 內、最多 <strong class="ex-n">24 hours</strong> 消退，不留可見皮膚變化。<span class="ex-ref">p.1650</span></li>
 <li><mark class="ex-key">SolU 典型侵犯<strong>平常被衣物遮蔽</strong>的部位，而不侵犯常曝光的 <strong>hands 與 face</strong>，推測是長期曝光部位有 “hardening” 或 tolerance</mark><span class="ex-qref">112-32</span>。<span class="ex-ref">p.1650</span></li>
 <li>病人典型在春天第一批晴天、長時間曬太陽後出現第一次症狀。<span class="ex-ref">p.1650</span></li>
 <li>Rare variants：<strong>fixed SolU</strong>（光誘發 whealing 反覆出現在同一位置）；<strong>delayed SolU</strong>（UV 暴露後延遲最多數小時才發作）。<span class="ex-ref">p.1650</span></li>
@@ -640,7 +641,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>測試前不可使用 sunscreens、photoactive medications 或 urticaria treatments；antihistamines 與 immunosuppressive medication 需有足夠 washout。<span class="ex-ref">p.1652</span></li>
 <li>工具：solar simulators（加 UVA、UVB filters）或 monochromators（UVA、UVB、visible light），分別測 UVA <strong class="ex-n">6 J/cm²</strong>、UVB <strong class="ex-n">60 mJ/cm²</strong> 與 visible light。<span class="ex-ref">p.1652</span></li>
 <li><strong>Positive</strong>：照射後 <strong class="ex-n">10 minutes</strong> 測試部位出現 palpable 且清楚可見的 itchy wheal and flare reaction。<span class="ex-ref">p.1652</span></li>
-<li>Threshold testing：陽性者以一系列劑量測試，例如 UVA <strong class="ex-n">2.4、3.3、4.2、5.1、6.0 J/cm²</strong>、UVB <strong class="ex-n">24、33、42、51、60 mJ/cm²</strong>；得到 <strong>minimal urticarial dose</strong>，是 disease activity 與治療反應的指標。<span class="ex-ref">p.1652</span></li>
+<li>Threshold testing：陽性者以一系列劑量測試，例如 UVA <strong class="ex-n ex-n-long">2.4、3.3、4.2、5.1、6.0 J/cm²</strong>、UVB <strong class="ex-n ex-n-long">24、33、42、51、60 mJ/cm²</strong>；得到 <strong>minimal urticarial dose</strong>，是 disease activity 與治療反應的指標。<span class="ex-ref">p.1652</span></li>
 <li>Phototest 陰性但 history 很典型時，不應排除 SolU，建議做 <strong>sunlight phototesting</strong>。<span class="ex-ref">p.1652</span></li>
 <li>偽陰性原因：disease activity 輕微（部分病人症狀時有時無、只有 erythema）、事先服用 antihistamines 或其他抑制 wheal 的藥物、測試部位先前光照造成 refractoriness。<span class="ex-ref">p.1652</span></li>
 </ul>
@@ -701,7 +702,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>標準劑量 second-generation antihistamine 反應不足時，劑量應增加至最多 <strong class="ex-n">4-fold</strong>（此建議主要依據其他 inducible urticaria 的研究）。Antihistamines 有效但不是對所有病人有效，許多人需要加量。<span class="ex-ref">p.1653</span></li>
 <li><strong>Omalizumab</strong>（anti-IgE monoclonal antibody）：sunscreens 加 antihistamine 仍控制不佳時建議使用。<span class="ex-ref">p.1653</span>
 <ul>
-<li>多篇 case studies 報告劑量最多 <strong class="ex-n">450 mg every 4 to 8 weeks</strong> 有 complete 或 partial response。</li>
+<li>多篇 case studies 報告劑量最多 <strong class="ex-n ex-n-long">450 mg every 4 to 8 weeks</strong> 有 complete 或 partial response。</li>
 <li>The best evidence：法國 open-label multicentric Phase II study（<strong class="ex-n">10</strong> 位病人），<strong class="ex-n">300 mg every 4 weeks</strong> 對半數病人有益；另有兩篇報告無改善。</li>
 </ul></li>
 <li>其他報告對部分（但非全部）病人有效：<strong>ciclosporin</strong>、<strong>intravenous high-dose immunoglobulins</strong>。<span class="ex-ref">p.1653</span></li>

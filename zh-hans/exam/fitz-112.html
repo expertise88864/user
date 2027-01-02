@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -543,7 +544,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>SCC 是 immunocompetent 白人中仅次于 BCC 的 <strong>second most common skin cancer</strong>；在 immunosuppressed organ transplant recipients（OTRs）则是全世界 <strong>most common skin cancer</strong>。<span class="ex-ref">p.1901</span></li>
 <li>确切 incidence 不明（多数 cancer registry 不登录 NMSC）；假设 NMSC 中 <strong class="ex-n">20%</strong> 是 SCC，美国每年约 <strong class="ex-n">700,000</strong> 例；过去 3 个十年报告增加 <strong class="ex-n">50–200%</strong>（主要归因于长寿、ozone depletion、主动晒太阳造成的终生 UVR 暴露增加）。<span class="ex-ref">p.1901</span></li>
 <li>Immunosuppressed 族群有 SCC incidence 增加 <strong class="ex-n">65–250 倍</strong>的报告。<span class="ex-ref">p.1901</span></li>
-<li>Geography：与纬度呈反比；Australia <strong class="ex-n">387 / 100,000 person-years</strong>；altitude 也有影响（Switzerland 为欧洲本土最高海拔，据报 SCC incidence 最高、上升最快）。<span class="ex-ref">p.1902</span></li>
+<li>Geography：与纬度呈反比；Australia <strong class="ex-n ex-n-long">387 / 100,000 person-years</strong>；altitude 也有影响（Switzerland 为欧洲本土最高海拔，据报 SCC incidence 最高、上升最快）。<span class="ex-ref">p.1902</span></li>
 <li>Age：多为 <strong class="ex-n">≥60 岁</strong>；Sex：男 &gt; 女（终生 UVR 暴露较多）。<span class="ex-ref">p.1902</span></li>
 <li>Race：红发、蓝眼、白皙肤色风险高。<mark class="ex-key">SCC 是 American blacks 最常见的皮肤癌，但 incidence 比白人低 <strong class="ex-n">30 倍</strong></mark><span class="ex-qref">107-28</span>，且通常发生在 <strong>non–sun-exposed skin</strong> 上 predisposing skin conditions（易致 SCC 的皮肤状况）处；albinism 即使在黑人也高风险（eumelanin 的保护作用）。<span class="ex-ref">p.1902</span></li>
 <li>McKee：深肤色族群 incidence 低，但 SCC 仍是 African-Americans 最常见的皮肤癌，多在非日晒部位且常预后差；儿童与青少年罕见，此时多合并 XP、EB 或 pansclerotic morphea of childhood。<span class="ex-ref ex-ref-mckee">McKee p.1198</span></li>

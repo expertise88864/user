@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -607,7 +608,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>HA 是 polysaccharide，为多数哺乳类组织（包括 dermis）的正常细胞外成分；biocompatibility 极佳。<span class="ex-ref">p.3912</span></li>
 <li>FDA 核准的来源：bacterial fermentation 制成的 non–animal-derived stabilized HA，以及从 cocks' combs 萃取的 avian-derived HA。<span class="ex-ref">p.3912</span></li>
 <li>Native HA 寿命短；<strong>crosslinking</strong> 增加持久度，交联比例与程度越高越像固体、越能抵抗酵素与 free radicals 分解。Crosslinked HA 打在 deep dermis 也被证实可经 fibroblast stretching 增加 de novo collagen synthesis。<span class="ex-ref">p.3912</span></li>
-<li>Biphasic gel（crosslinked + uncrosslinked particles）：biphasic non–animal-derived stabilized HA 产品先整块制成再过筛，颗粒 <strong class="ex-n">10,000 per mL 到 100,000 per mL</strong>，HA 浓度 <strong class="ex-n">20 mg/mL</strong>；小颗粒可用较细针打细纹，大颗粒最适合 volumetric filling。<span class="ex-ref">p.3912</span></li>
+<li>Biphasic gel（crosslinked + uncrosslinked particles）：biphasic non–animal-derived stabilized HA 产品先整块制成再过筛，颗粒 <strong class="ex-n ex-n-long">10,000 per mL 到 100,000 per mL</strong>，HA 浓度 <strong class="ex-n">20 mg/mL</strong>；小颗粒可用较细针打细纹，大颗粒最适合 volumetric filling。<span class="ex-ref">p.3912</span></li>
 <li>Monophasic gel（只有 crosslinked particles）：有 <strong class="ex-n">24 mg/mL</strong> 与 <strong class="ex-n">30 mg/mL</strong> 两种。两者的 crosslinking agent 都是 <strong>BDDE（1,4-butanediol diglycidyl ether）</strong>。<span class="ex-ref">p.3912</span></li>
 <li>Avian-derived HA 含 <strong class="ex-n">6 mg/mL</strong> HA，以 <strong>divinyl sulfide</strong> 高度交联。<span class="ex-ref">p.3912</span></li>
 <li>HA 亲水，能以较少质量创造较大体积；tolerability 极佳，<strong>不需 skin testing</strong>。<span class="ex-ref">p.3912–3913</span></li>

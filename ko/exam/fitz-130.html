@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -543,7 +544,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <ul>
 <li>Genome instability는 뚜렷한 피부 이상을 보이는 유전성 질환 다수에 공통되는 특징이며, 이 중 다수에서(전부는 아님) increased cancer risk가 있음; 원인은 DNA의 repair 및/또는 maintenance 손상임.<span class="ex-ref">p.2342</span></li>
 <li>Malignant transformation에는 한 세포 안에 여러 특정 유전자의 돌연변이가 축적되어야 하므로 <strong>mutator phenotype</strong>이 흔히 발암의 전제 조건으로 여겨짐. 같은 유전자가 후천적 돌연변이로 손상되어도 개별 세포에서 genome instability가 나타날 수 있음.<span class="ex-ref">p.2342</span></li>
-<li>이 질환들은 드물지만(<strong class="ex-n">1 in 100,000 to 1 in 1,000,000</strong>) heterozygous carriers는 더 흔하며 일반 인구의 several percent를 차지할 수 있음; 대부분 autosomal recessive이고 carriers는 보통 임상 증상이 없으며, 역학 연구에서는 carriers도 종양 위험이 더 높을 수 있다고 시사함.<span class="ex-ref">p.2342</span></li>
+<li>이 질환들은 드물지만(<strong class="ex-n ex-n-long">1 in 100,000 to 1 in 1,000,000</strong>) heterozygous carriers는 더 흔하며 일반 인구의 several percent를 차지할 수 있음; 대부분 autosomal recessive이고 carriers는 보통 임상 증상이 없으며, 역학 연구에서는 carriers도 종양 위험이 더 높을 수 있다고 시사함.<span class="ex-ref">p.2342</span></li>
 <li>Spontaneous genome instability(primary blood 또는 skin cells의 chromosome breakage 증가)는 <strong>Bloom syndrome(BS), ataxia telangiectasia(AT), Fanconi anemia(FA)</strong>에서 볼 수 있음; XP 세포는 UV 또는 benzo[a]pyrene(cigarette smoke 내) 등 DNA-damaging agents에 노출된 후에야 genome instability가 나타남.<span class="ex-ref">p.2342</span></li>
 <li><mark class="ex-key">Nucleotide excision repair(NER)는 bulky DNA lesions(UV-induced DNA photoproducts 포함)를 처리하며 XP, Cockayne syndrome(CS), trichothiodystrophy(TTD)에서 손상됨</mark><span class="ex-qref">103-20</span>; 이 세 질환의 세포는 cell death와 mutagenesis가 증가하나, 원문은 only XP patients have an increased cancer risk라고 쓰고 있으며 그 이유는 불명임.<span class="ex-ref">p.2342</span></li>
 <li>XP, CS, TTD의 일부 원인 유전자의 단백질은 DNA repair 외에도 transcription 및 cellular DNA damage responses에 관여하므로, 같은 유전자의 서로 다른 기능에 영향을 주는 돌연변이가 DNA repair와 직접 관련 없는 일부 표현형에 관여하는 것으로 보이며(appear to) 세 질환 사이에 여러 overlap syndromes가 생김(Table 130-3); TTD의 multisystem 이상은 NER pathway proteins의 transcription 기능 상실에서 비롯될 수 있음.<span class="ex-ref">p.2342</span></li>
@@ -787,7 +788,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <h3>Definition &amp; epidemiology</h3>
 <ul>
 <li>1936년 E. A. Cockayne이 기술함: cachectic dwarfism, deafness, pigmentary retinal degeneration(retina가 “salt-and-pepper” 양상).<span class="ex-ref">p.2355</span></li>
-<li>CS는 매우 드문 autosomal recessive degenerative disease로 피부, 눈, 신경 및 somatic 이상이 있음. Incidence는 West European native population에서 <strong class="ex-n">1.8 per million</strong>, 전체로는 <strong class="ex-n">2.7 per million live births</strong>로 추정됨.<span class="ex-ref">p.2355</span></li>
+<li>CS는 매우 드문 autosomal recessive degenerative disease로 피부, 눈, 신경 및 somatic 이상이 있음. Incidence는 West European native population에서 <strong class="ex-n">1.8 per million</strong>, 전체로는 <strong class="ex-n ex-n-long">2.7 per million live births</strong>로 추정됨.<span class="ex-ref">p.2355</span></li>
 <li>McKee: male predominance(4 : 1), 보고된 증례의 대부분은 British ancestry; premature aging과 관련된 multisystem disease로 skin, teeth, eyes, skeleton, CNS에 영향을 줌.<span class="ex-ref ex-ref-mckee">McKee p.272</span></li>
 </ul>
 <h3>Clinical features</h3>
@@ -997,7 +998,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <h2>14. Fanconi Anemia（FA）</h2>
 <ul>
 <li>FA는 autosomal recessive이며(Fanconi anemia complementation group B는 X-linked), progressive pancytopenia, growth retardation, heart, kidney, limbs의 여러 congenital abnormalities, 그리고 cancer predisposition이 특징임. <span class="ex-ref">p.2364</span></li>
-<li>Epidemiology: International Fanconi Anemia Registry에 &gt;1200명의 환자가 등록되어 있음; 추정 incidence는 <strong class="ex-n">1 in 200,000 to 1 in 400,000</strong>이며, Afrikaners에서 더 높고(1 in 22,000), Ashkenazi Jews에서도 더 높음(1 in 30,000). <span class="ex-ref">p.2364</span></li>
+<li>Epidemiology: International Fanconi Anemia Registry에 &gt;1200명의 환자가 등록되어 있음; 추정 incidence는 <strong class="ex-n ex-n-long">1 in 200,000 to 1 in 400,000</strong>이며, Afrikaners에서 더 높고(1 in 22,000), Ashkenazi Jews에서도 더 높음(1 in 30,000). <span class="ex-ref">p.2364</span></li>
 <li><strong>피부</strong>: 환자의 거의 <strong class="ex-n">80%</strong>에서 피부 이상이 있음; hyperpigmentation은 출생 시 또는 소아 초기부터 나타나며 diffuse하고 neck, joints, trunk에서 더 심함; café-au-lait spots와 achromic lesions도 있음. <span class="ex-ref">p.2364</span></li>
 <li><strong>비피부</strong>: hematopoietic 표현은 대개 <strong class="ex-n">10세 이전</strong>에 발병하며 소아과 의사가 가장 흔히 진단함: hypocellular bone marrow와 함께 순환하는 platelets, granulocytes, erythrocytes가 점차 감소함. 골격 기형이 흔하며 thumb, metacarpals 또는 radius의 aplasia 또는 hypoplasia가 흔함; 그 외 short stature, renal deformities, strabismus, microphthalmia, hypogonadism과 CNS 이상(hyperreflexia, mild mental retardation)이 있음. <span class="ex-ref">p.2364</span></li>
 <li><strong>합병증</strong>: acute myelogenous leukemia의 빈도가 <strong class="ex-n">500-fold</strong> 증가한다고 보고됨; aplastic anemia 또는 leukemia에서 생존한 환자(예: 골수이식 후)는 <strong class="ex-n">fifth decade</strong> 이전에 solid tumors가 흔히 발생하며, 대부분 head and neck과 anogenital area의 squamous cell carcinomas임. <span class="ex-ref">p.2365</span></li>

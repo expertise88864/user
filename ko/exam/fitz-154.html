@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -962,7 +963,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>전신 증상: 일부 환자에서 fever, chills, malaise, headache, weight loss, nausea, vomiting 또는 splenomegaly가 있을 수 있음. 드문 extranodal 양상은 전형적인 lymphadenitis와 접종 부위 구진이 없는 경우가 많아 진단이 특히 어려우며, granulomatous hepatitis 또는 splenitis, neuroretinitis, encephalitis, myelitis, peripheral neuropathy, facial nerve palsy, arthritis, osteomyelitis, mediastinal masses, atypical pneumonia 등이 있음.<span class="ex-ref">p.2800</span></li>
 <li>간 및/또는 비장 CSD: granulomatous inflammation; 증상으로 발열, 복통, 체중 감소가 있을 수 있고 간과 비장이 커지며 압통이 있을 수 있음, 간기능이 경도로 이상일 수 있고 ESR과 CRP가 흔히 상승; BA와 관련된 peliosis hepatis 또는 splenic peliosis와 혼동해서는 안 됨(후자는 보통 HIV 감염 또는 다른 면역저하 환자에서 나타남).<span class="ex-ref">p.2801</span></li>
 <li>CSD neuroretinitis: optic nerve edema로 인한 급성 일측성 시야 흐림, 흔히 afferent pupillary defect가 있음; 안저검사에서 출혈, cotton wool spots, stellate macular exudate(“macular star”)가 보일 수 있음(may).<span class="ex-ref">p.2801</span></li>
-<li>McKee: 원발 피부 병변(macule, papule, vesicle, pustule 또는 nodule)은 팔이나 손에 가장 흔하고, 그다음 머리, 다리, conjunctiva, 몸통 또는 목; 환자는 예외 없이(invariably) 배액 영역에 림프절 종대가 나타나며, 보통 첫 병변 후 <strong class="ex-n">1–3 weeks</strong>에 생기고 2개월 이상 지속될 수 있음; <strong class="ex-n">suppuration is not uncommon</strong>. Atypical manifestations는 증례의 최대 <strong class="ex-n">25%</strong>에서 나타날 수 있음.<span class="ex-ref ex-ref-mckee">McKee p.872</span></li>
+<li>McKee: 원발 피부 병변(macule, papule, vesicle, pustule 또는 nodule)은 팔이나 손에 가장 흔하고, 그다음 머리, 다리, conjunctiva, 몸통 또는 목; 환자는 예외 없이(invariably) 배액 영역에 림프절 종대가 나타나며, 보통 첫 병변 후 <strong class="ex-n">1–3 weeks</strong>에 생기고 2개월 이상 지속될 수 있음; <strong class="ex-n ex-n-long">suppuration is not uncommon</strong>. Atypical manifestations는 증례의 최대 <strong class="ex-n">25%</strong>에서 나타날 수 있음.<span class="ex-ref ex-ref-mckee">McKee p.872</span></li>
 </ul>
 <h3>Trench fever</h3>
 <ul>

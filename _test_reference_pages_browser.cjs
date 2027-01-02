@@ -62,6 +62,33 @@ module.exports = async function checkReferencePages(browser) {
     }
   }
 
+  // DESIGN.md (D-61): one breadcrumb, one search box and one fold mark on every kind of page.
+  for (const [pathname, search, fold] of [
+    ['/about', null, null], ['/tools', null, '.pg-fold'], ['/glossary', '.gloss-search input', null],
+    ['/blog/index', '#dn-search-input', null], ['/exam/index', '.ex-search-input', '.ex-more-info'],
+    ['/exam/fitz-28', null, '.ex-toc-mobile'], ['/blog/alopecia-areata', null, '.dn-fold'],
+    ['/blog/dermatology-faq', null, '.faq:not([open])'], ['/en/blog/urticaria-overview', null, '.dn-faq-item:not([open])'],
+  ]) {
+    await visit(pathname, 390, 'light', async page => {
+      if (search) await page.locator(search).first().waitFor({ state: 'attached' });
+      if (fold) await page.locator(`${fold} > summary`).first().waitFor({ state: 'attached' });
+      const found = await page.evaluate(([box, mark]) => {
+        const style = (el, pseudo) => el && getComputedStyle(el, pseudo);
+        const crumb = document.querySelector('.crumbs a, nav[aria-label="breadcrumb" i] a');
+        const input = box && style(document.querySelector(box));
+        const after = mark && style(document.querySelector(`${mark} > summary`), '::after');
+        return {
+          crumb: crumb && [style(crumb).fontSize, style(crumb).textDecorationLine],
+          input: input && [input.height, input.borderTopWidth, input.borderTopColor, input.borderTopLeftRadius],
+          mark: after && [after.content, after.borderRightWidth, after.borderBottomWidth],
+        };
+      }, [search, fold]);
+      if (pathname !== '/blog/index') assert.deepEqual(found.crumb, ['14px', 'underline'], `${pathname}: breadcrumb`);
+      if (search) assert.deepEqual(found.input, ['52px', '1px', 'rgb(38, 37, 35)', '8px'], `${pathname}: search box`);
+      if (fold) assert.deepEqual(found.mark, ['""', '2px', '2px'], `${pathname}: chevron`);
+    });
+  }
+
   // Each scale in the list leads to its own section on the page and to a calculator that exists.
   await visit('/tools', 390, 'light', async page => {
     const broken = await page.evaluate(() => [...document.querySelectorAll('.pg-index li')].filter(li =>

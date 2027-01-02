@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -614,7 +615,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li><mark class="ex-key">Weaponized anthrax 可能对上述抗生素有耐药性，因此确诊或疑似 bioterrorism-associated anthrax 的初始治疗建议 <strong>fluoroquinolone</strong>，即使是孕妇与儿童；取得药敏后可依临床改用其他抗生素（may be switched）</mark><span class="ex-qref">102-43</span>。<span class="ex-ref">p.2828</span></li>
 <li>抗生素会杀死 activated bacilli，但不改变 toxins 已造成的组织伤害；中和 toxins 方面，CDC 备有 human antianthrax immunoglobulin；FDA 已核准 humanized monoclonal antibody <strong>raxibacumab</strong>（针对 protective antigen，用于 inhalational anthrax）。<span class="ex-ref">p.2828</span></li>
 <li>Cutaneous anthrax 通常 uncomplicated 且易治，但因公共卫生考量建议住院；standard universal precautions 适用，不需特别防范 secondary respiratory transmission，因为 anthrax 不会 person-to-person 传染。<span class="ex-ref">p.2828</span></li>
-<li>2001 bioterrorism outbreak 之前，treatment of choice 是 parenteral crystalline penicillin G <strong class="ex-n">2 million units every 6 hours</strong>；一项研究中，开始 penicillin 后 <strong class="ex-n">6 hours</strong> 内 vesicles 或 eschar 下坏死组织的 smears 与 cultures 转阴。<span class="ex-ref">p.2828</span></li>
+<li>2001 bioterrorism outbreak 之前，treatment of choice 是 parenteral crystalline penicillin G <strong class="ex-n ex-n-long">2 million units every 6 hours</strong>；一项研究中，开始 penicillin 后 <strong class="ex-n">6 hours</strong> 内 vesicles 或 eschar 下坏死组织的 smears 与 cultures 转阴。<span class="ex-ref">p.2828</span></li>
 <li>原发性 cutaneous anthrax 持续 parenteral therapy 直到 local edema 消失或病灶在 1 至 2 周内干燥；edema 消退后可改口服完成 <strong class="ex-n">60-day</strong> 疗程。<span class="ex-ref">p.2828</span></li>
 <li>除了取材做 culture 或 histopathology，<strong>不需要 incision and debridement</strong>：病灶没有需引流的脓，且在没有有效抗生素时，这些处置会增加 bacteremic spread 的风险。<span class="ex-ref">p.2828</span></li>
 </ul>

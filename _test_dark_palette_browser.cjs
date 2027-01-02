@@ -71,7 +71,7 @@ module.exports = async function checkDarkPalette(browser) {
     (async () => assert.deepEqual(await firstPaint(browser, '/index', 'light', 'dark'), DARK, 'the reader chose dark'))(),
     (async () => assert.deepEqual(await firstPaint(browser, '/index', 'dark', 'light'), LIGHT, 'the reader chose light'))(),
     // It has no dark colours, and it has never had the theme.
-    (async () => assert.deepEqual(await firstPaint(browser, '/offline', 'dark'), [undefined, 'rgb(246, 247, 248)'], 'the offline page stays light'))(),
+    (async () => assert.deepEqual(await firstPaint(browser, '/offline', 'dark'), [undefined, 'rgb(253, 252, 250)'], 'the offline page stays light'))(),
     (async () => assert.deepEqual(await firstPaint(browser, '/index', 'light'), LIGHT, 'a light system stays light'))(),
   ]);
   await Promise.all(PAGES.map(async pathname => {

@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -730,7 +731,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <h2>8. Mutation Burden &amp; AK Progression（突變負荷與 AK 進展）</h2>
 <ul>
 <li>1996 年起已在 whole-mounted skin 中發現表現 stable（可能突變）p53 的 keratinocyte clones。<span class="ex-ref">p.317</span></li>
-<li>慢性日曬但臨床與組織學外觀正常的表皮約有 <strong class="ex-n">five mutations per megabase</strong>，高於許多人類癌症；<strong>皮膚癌的突變負荷是人類癌症中最高</strong>，可能的例外是 mismatch repair-deficient colon carcinomas。<span class="ex-ref">p.317</span></li>
+<li>慢性日曬但臨床與組織學外觀正常的表皮約有 <strong class="ex-n ex-n-long">five mutations per megabase</strong>，高於許多人類癌症；<strong>皮膚癌的突變負荷是人類癌症中最高</strong>，可能的例外是 mismatch repair-deficient colon carcinomas。<span class="ex-ref">p.317</span></li>
 <li>TP53 突變雖損害 apoptosis，但需<strong>持續 UV 暴露</strong>才會表現出選擇優勢而形成擴張的 clones。<span class="ex-ref">p.317</span></li>
 <li>Fig. 19-6：<strong class="ex-n">1-cm²</strong> 表皮內可見數百個帶有癌症相關基因（NOTCH1–3、FAT1、TP53 等）重複突變的 clones。<span class="ex-ref">p.318</span></li>
 <li>AK 進展為 SCC 的估計：<strong class="ex-n">0.6% at 1 year</strong> 到 <strong class="ex-n">2.6% in 4 years</strong>。<span class="ex-ref">p.317</span></li>
@@ -831,7 +832,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>DMBA 造成 activating <strong>Hras</strong> mutations，最常在 <strong>Q61</strong>（頻率超過 <strong class="ex-n">90%</strong>），再反覆塗 tumor promoter（最常為 phorbol ester TPA）。<span class="ex-ref">p.322</span></li>
 <li>與人類 SCC 的重要差異：此模型 ras 突變早、Trp53 突變晚；<strong>人類 TP53 突變很早發生，RAS 突變較少見</strong>。<span class="ex-ref">p.322</span></li>
 <li>UV 模型最常用 immunocompetent <strong>Hairless mouse</strong>（缺功能性 Hr gene）；就腫瘤後天突變而言比 DMBA/TPA 模型更接近人類；SENCAR strain 是最敏感者之一。<span class="ex-ref">p.323</span></li>
-<li>UV 模型 Trp53 突變早發；18 例 SCC 的 median 為 <strong class="ex-n">155 mutations per megabase</strong>；ras 突變相對罕見。<span class="ex-ref">p.323</span></li>
+<li>UV 模型 Trp53 突變早發；18 例 SCC 的 median 為 <strong class="ex-n ex-n-long">155 mutations per megabase</strong>；ras 突變相對罕見。<span class="ex-ref">p.323</span></li>
 </ul>
 </section>
 

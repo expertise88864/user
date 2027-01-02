@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -551,7 +552,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <h3>Introduction(개요)</h3>
 <ul>
 <li>ICD는 때로 primary diagnosis로 나타나지만, 가장 중요한 것은 <strong>predisposing to atopic and allergic contact dermatitis</strong>에서의 역할임.<span class="ex-ref">p.414</span></li>
-<li>급성 ICD가 유일한 진단일 때 환자는 흔히 스스로 진단할 수 있음: <mark class="ex-key">irritant dermatitis는 원인 노출 후 <strong class="ex-n">수 시간 이내(within hours)</strong>에 나타나며, 노출을 중단하면 수일 내에 호전됨</mark><span class="ex-qref">112-36</span>; 반면 ACD는 노출 후 수일이 지나서 나타나 수 주간 지속될 수 있음. 따라서 ICD는 피부과에 의뢰되는 경우가 비교적 적음.<span class="ex-ref">p.414</span></li>
+<li>급성 ICD가 유일한 진단일 때 환자는 흔히 스스로 진단할 수 있음: <mark class="ex-key">irritant dermatitis는 원인 노출 후 <strong class="ex-n ex-n-long">수 시간 이내(within hours)</strong>에 나타나며, 노출을 중단하면 수일 내에 호전됨</mark><span class="ex-qref">112-36</span>; 반면 ACD는 노출 후 수일이 지나서 나타나 수 주간 지속될 수 있음. 따라서 ICD는 피부과에 의뢰되는 경우가 비교적 적음.<span class="ex-ref">p.414</span></li>
 <li>AD와 ACD의 염증은 T cells가 adaptive immune response로서 일으키며, adaptive response는 상위의 innate immune response의 영향을 받음; irritant dermatitis는 ACD와 AD에 대한 감수성을 높이는 innate immune signals를 제공함.<span class="ex-ref">p.414</span></li>
 </ul>
 <aside class="ex-trap"><strong>혼동 주의</strong>At-a-Glance의 설명: irritants에 대한 접촉의 지속 시간과 빈도를 줄이면 ICD 증상이 호전될 수 있는 반면, ACD는 완전히 피해야 좋아짐(p.414). Emollients는 회복을 앞당기고 영아의 allergic dermatitis 합병증 예방에 도움이 될 수 있으나; emollients를 정상 피부에 장기간 사용하면 irritant dermatitis에 걸리기 쉬워질 수 있음(p.414). Hardening은 지속적인 irritant 노출 중에도 증상이 흔히 저절로 사라지는 것임(p.414).</aside>
@@ -834,7 +835,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <h2>12. Prevention &amp; Screening(예방과 선별검사)</h2>
 <ul>
 <li>2010년의 한 systematic review는 gloves, barrier creams, emollients 또는 worker education programs가 occupational irritant hand dermatitis를 예방한다는 <strong>유의한 근거를 찾지 못했음</strong>.<span class="ex-ref">p.425</span></li>
-<li>일부 연구에서는 일부 emollients를 피부염이 생기기 전에(피부염에 대한 개입으로서가 아니라) 사용하면 어느 정도의 예방 효과가 있을 수 있다고 보임: 정상 지원자가 의료 종사자를 모사하여 매일 antiseptic soap으로 손을 15번 씻었을 때, <strong class="ex-n">5가지 emollients 중 3가지</strong>가 emollient를 사용하지 않았을 때보다 가시적 자극과 TEWL을 줄였음.<span class="ex-ref">p.425</span></li>
+<li>일부 연구에서는 일부 emollients를 피부염이 생기기 전에(피부염에 대한 개입으로서가 아니라) 사용하면 어느 정도의 예방 효과가 있을 수 있다고 보임: 정상 지원자가 의료 종사자를 모사하여 매일 antiseptic soap으로 손을 15번 씻었을 때, <strong class="ex-n ex-n-long">5가지 emollients 중 3가지</strong>가 emollient를 사용하지 않았을 때보다 가시적 자극과 TEWL을 줄였음.<span class="ex-ref">p.425</span></li>
 <li>Emollient를 SLS 노출 <strong class="ex-n">15 minutes</strong> 전에 적용하면 자극을 예방할 수 있었으나(TEWL로 측정), 같은 emollient를 매일 사용하면 오히려 SLS 노출 후 자극이 증가했음; 이는 수화된 피부가 irritants에 더 취약할 수 있고 emollients의 장기 사용이 실제로 ICD의 위험을 높일 수 있음을 시사함.<span class="ex-ref">p.425</span></li>
 </ul>
 <h3>Prevention of complications(합병증 예방)</h3>

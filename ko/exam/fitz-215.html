@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -608,7 +609,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>HA는 polysaccharide로, dermis를 포함한 대부분의 포유류 조직에 정상적으로 존재하는 세포외 성분임; biocompatibility가 매우 우수함.<span class="ex-ref">p.3912</span></li>
 <li>FDA 승인 출처: bacterial fermentation으로 만든 non–animal-derived stabilized HA와 cocks' combs에서 추출한 avian-derived HA.<span class="ex-ref">p.3912</span></li>
 <li>Native HA는 수명이 짧음; <strong>crosslinking</strong>으로 지속성이 늘어나며, 가교 비율과 정도가 높을수록 고체에 가까워지고 효소와 free radicals에 의한 분해에 더 잘 저항함. Crosslinked HA를 deep dermis에 주입하면 fibroblast stretching을 통해 de novo collagen synthesis가 증가함도 입증되었음.<span class="ex-ref">p.3912</span></li>
-<li>Biphasic gel(crosslinked + uncrosslinked particles): biphasic non–animal-derived stabilized HA 제품은 먼저 덩어리로 만든 뒤 체로 걸러 입자를 만들며 입자 수는 <strong class="ex-n">10,000 per mL 에서 100,000 per mL</strong>, HA 농도는 <strong class="ex-n">20 mg/mL</strong>임; 작은 입자는 더 가는 바늘로 잔주름에 주입할 수 있고, 큰 입자는 volumetric filling에 가장 적합함.<span class="ex-ref">p.3912</span></li>
+<li>Biphasic gel(crosslinked + uncrosslinked particles): biphasic non–animal-derived stabilized HA 제품은 먼저 덩어리로 만든 뒤 체로 걸러 입자를 만들며 입자 수는 <strong class="ex-n ex-n-long">10,000 per mL 에서 100,000 per mL</strong>, HA 농도는 <strong class="ex-n">20 mg/mL</strong>임; 작은 입자는 더 가는 바늘로 잔주름에 주입할 수 있고, 큰 입자는 volumetric filling에 가장 적합함.<span class="ex-ref">p.3912</span></li>
 <li>Monophasic gel(crosslinked particles만 있음): <strong class="ex-n">24 mg/mL</strong>와 <strong class="ex-n">30 mg/mL</strong> 두 종류가 있음. 둘 다 crosslinking agent는 <strong>BDDE(1,4-butanediol diglycidyl ether)</strong>임.<span class="ex-ref">p.3912</span></li>
 <li>Avian-derived HA는 HA <strong class="ex-n">6 mg/mL</strong>를 함유하며 <strong>divinyl sulfide</strong>로 고도로 가교됨.<span class="ex-ref">p.3912</span></li>
 <li>HA는 친수성이어서 적은 질량으로 더 큰 부피를 만들 수 있음; tolerability가 매우 우수하며 <strong>skin testing이 필요 없음</strong>.<span class="ex-ref">p.3912–3913</span></li>

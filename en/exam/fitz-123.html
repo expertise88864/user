@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -608,7 +609,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <aside class="ex-trap"><strong>Common pitfall</strong>Phrynoderma, though classically associated with VAD, is a nonspecific finding, also seen in deficiencies of B-complex vitamins, vitamin C, vitamin E, EFA, in PEM and in general malnutrition. <span class="ex-ref">p.2205</span> Follicular hyperkeratosis may occur in both VAD and vitamin A toxicity. <span class="ex-ref">p.2208</span></aside>
 <h3>Vitamin A toxicity (see Table 123-8)</h3>
 <ul>
-<li>Acute toxicity: usually with intake exceeding the RDA by <strong class="ex-n">20 times (children)</strong> or <strong class="ex-n">100 times (adults)</strong>; chronic toxicity: <strong class="ex-n">&gt;25,000 IU daily for more than 6 years</strong> or <strong class="ex-n">&gt;100,000 IU for more than 6 months</strong>. Children appear more sensitive than adults. High risk: those treated with systemic vitamin A derivatives for acne, psoriasis, ichthyosis, and those self-administering large doses of supplements. <span class="ex-ref">p.2206–2207</span></li>
+<li>Acute toxicity: usually with intake exceeding the RDA by <strong class="ex-n">20 times (children)</strong> or <strong class="ex-n">100 times (adults)</strong>; chronic toxicity: <strong class="ex-n ex-n-long">&gt;25,000 IU daily for more than 6 years</strong> or <strong class="ex-n ex-n-long">&gt;100,000 IU for more than 6 months</strong>. Children appear more sensitive than adults. High risk: those treated with systemic vitamin A derivatives for acne, psoriasis, ichthyosis, and those self-administering large doses of supplements. <span class="ex-ref">p.2206–2207</span></li>
 <li>A randomized trial of topical tretinoin 0.1% for prevention of keratinocytic carcinoma in older men with 2 keratinocytic carcinomas in the previous 5 years was stopped 6 months early because of significantly increased all-cause mortality in the tretinoin group (post hoc analysis; more research needed). <span class="ex-ref">p.2207</span></li>
 <li>Acute: dry scaly skin, extensive desquamation, fissuring of the lips and oral commissures; headache, nausea, vomiting, blurred vision, <strong>pseudotumor cerebri</strong>, bone pain. <span class="ex-ref">p.2207</span></li>
 <li>Chronic (adults): <strong>one of the early skin signs is dryness of the lips</strong>, which may progress to generalized dryness, pruritus and scaling, palmoplantar peeling, alopecia, follicular hyperkeratosis, hyperpigmentation of the face and neck. Children: coarse hair and diffuse alopecia, generalized exfoliation, exfoliative cheilitis; pseudotumor cerebri may occur (bulging fontanelle in infants); bone changes are common, with premature epiphyseal closure and spontaneous fractures. <span class="ex-ref">p.2207–2208</span></li>
@@ -619,7 +620,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>Plant carotenes are converted to vitamin A in the GI tract, and about <strong class="ex-n">one-third</strong> are absorbed directly. Precipitating factors: hypothyroidism (reduced conversion to retinol), pancreatic/biliary/hepatic dysfunction, diabetes mellitus, nephrotic syndrome (hyperlipidemia), some patients with anorexia nervosa (increased vegetable intake), food faddists, nori, carrots, papayas, infants eating large amounts of pureed vegetables; mashing and cooking increase absorption, fiber decreases absorption. <span class="ex-ref">p.2208</span></li>
 <li>Does not cause hypervitaminosis A (conversion in the intestinal mucosa is too slow). <span class="ex-ref">p.2208</span></li>
 <li>Carotene is deposited in the stratum corneum; excreted via sebaceous glands and sweat; the yellow color appears first on the face (nasolabial folds, forehead), then spreads, especially to the palms, soles; particularly evident under artificial light. <span class="ex-ref">p.2208–2209</span></li>
-<li>Appears only when serum levels reach <strong class="ex-n">3–4 times normal (&gt;250 mcg/dL)</strong>, detectable about <strong class="ex-n">4–7 weeks</strong> after starting a high-carotene diet; usually fades gradually after intake is reduced. <span class="ex-ref">p.2209</span></li>
+<li>Appears only when serum levels reach <strong class="ex-n ex-n-long">3–4 times normal (&gt;250 mcg/dL)</strong>, detectable about <strong class="ex-n">4–7 weeks</strong> after starting a high-carotene diet; usually fades gradually after intake is reduced. <span class="ex-ref">p.2209</span></li>
 <li>Beta-carotene supplementation of <strong class="ex-n">20–30 mg/day</strong> is associated with increased risk of lung and gastric cancer, and also with increased risk of aggressive prostate cancer. <span class="ex-ref">p.2208</span></li>
 </ul>
 <aside class="ex-trap"><strong>Common pitfall</strong>Carotenoderma differs from jaundice: it <strong>does not involve the mucous membranes (e.g., sclera)</strong>. <span class="ex-ref">p.2209</span></aside>
@@ -635,7 +636,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>Risk groups: dietary insufficiency, malabsorption (GI surgery, celiac, pancreatic or biliary disease), elderly people with little sun exposure, anticonvulsant therapy, <mark class="ex-key">chronic renal failure, <strong>dark-skinned individuals</strong> in areas with insufficient sunlight</mark><span class="ex-qref">107-49</span>, unsupplemented exclusively breastfed infants. Of 166 US rickets cases: <strong class="ex-n">83%</strong> African American or black, <strong class="ex-n">96%</strong> breastfed. <span class="ex-ref">p.2209</span></li>
 <li>AAP (2003) recommends supplementation with <strong class="ex-n">200 IU</strong> for: all breastfed infants (unless consuming 500 mL/day of fortified formula or milk), non-breastfed infants consuming &lt;500 mL/day, and children and adolescents without regular sun exposure, not drinking at least 500 mL of fortified milk daily, or not taking a multivitamin containing at least 200 IU vitamin D. <span class="ex-ref">p.2209</span></li>
 <li>Vitamin D–deficient rickets is associated with congenital ichthyoses (lamellar ichthyosis, nonbullous ichthyosiform erythroderma, X-linked ichthyosis, epidermolytic hyperkeratosis) and xeroderma pigmentosum. <span class="ex-ref">p.2209</span></li>
-<li>Sunscreen: in theory, regular use at the recommended amount can lower 25-hydroxyvitamin D, but owing to insufficient real-world application and other reasons, it appears to have no significant effect on the incidence of deficiency; it has been calculated that midday summer sun exposure of <strong class="ex-n">5 minutes, 2–3 times per week</strong> is sufficient for Fitzpatrick skin type II. <span class="ex-ref">p.2210</span></li>
+<li>Sunscreen: in theory, regular use at the recommended amount can lower 25-hydroxyvitamin D, but owing to insufficient real-world application and other reasons, it appears to have no significant effect on the incidence of deficiency; it has been calculated that midday summer sun exposure of <strong class="ex-n ex-n-long">5 minutes, 2–3 times per week</strong> is sufficient for Fitzpatrick skin type II. <span class="ex-ref">p.2210</span></li>
 <li>Rickets (Table 123-9): rachitic rosary, craniotabes, frontal bossing, lateral bowing of the lower limbs, wrist widening, scoliosis, fractures, dental defects, rarely hypocalcemic seizures. Potentially fatal manifestation: <strong>dilated cardiomyopathy</strong> (resolves completely with vitamin D supplementation). <span class="ex-ref">p.2210</span></li>
 <li>The cutaneous findings of vitamin D–dependent rickets type II are clinically indistinguishable from <strong>generalized atrichia</strong> due to hairless gene mutations: hair present at birth, scalp and body hair shed within months with sparing of eyebrows and eyelashes, papules and cysts on the face and scalp. <span class="ex-ref">p.2210</span></li>
 </ul>
@@ -654,7 +655,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <thead><tr><th scope="col">Serum 25-hydroxyvitamin D</th><th scope="col">Interpretation</th></tr></thead>
 <tbody>
 <tr><td><mark class="ex-key"><strong class="ex-n">≥50 nmol/L（≥20 ng/mL）</strong></mark><span class="ex-qref">107-49</span></td><td>Normal</td></tr>
-<tr><td><strong class="ex-n">30–50 nmol/L（12–20 ng/mL）</strong></td><td>Inadequate for bone health</td></tr>
+<tr><td><strong class="ex-n ex-n-long">30–50 nmol/L（12–20 ng/mL）</strong></td><td>Inadequate for bone health</td></tr>
 <tr><td><strong class="ex-n">&lt;30 nmol/L（&lt;12 ng/mL）</strong></td><td>Deficiency</td></tr>
 </tbody>
 </table></div>
@@ -686,7 +687,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>Polished rice has the thiamine-containing husk removed, predisposing to deficiency. Risk factors in children: unsupplemented parenteral nutrition, infants breastfed by thiamine-deficient mothers, congestive heart failure, etc.; in adults, besides chronic alcoholism, also associated with bariatric surgery, congestive heart failure (most likely related to furosemide inhibiting absorption), etc. <span class="ex-ref">p.2212</span></li>
 <li>Early: irritability, apathy, restlessness, vomiting; with progression, Wernicke encephalopathy (ophthalmoplegia, ataxia, nystagmus) may occur; <strong>laryngeal nerve paralysis → aphonia</strong> is the classic sign of infantile beriberi. <span class="ex-ref">p.2212</span></li>
 <li>Adult: <strong>dry beriberi</strong> = symmetric distal sensorimotor peripheral neuropathy; <strong>wet beriberi</strong> = neuropathy + cardiac involvement (cardiomegaly, CHF, peripheral edema, tachycardia); red burning tongue may be seen. <span class="ex-ref">p.2212</span></li>
-<li>Diagnosis: erythrocyte thiamine transketolase (thiamine pyrophosphate effect, normal <strong class="ex-n">≤15%</strong>) is more reliable. Treatment: usually IV or IM <strong class="ex-n">50–100 mg/day × 7–14 days</strong>, then oral until full recovery. <span class="ex-ref">p.2212</span></li>
+<li>Diagnosis: erythrocyte thiamine transketolase (thiamine pyrophosphate effect, normal <strong class="ex-n">≤15%</strong>) is more reliable. Treatment: usually IV or IM <strong class="ex-n ex-n-long">50–100 mg/day × 7–14 days</strong>, then oral until full recovery. <span class="ex-ref">p.2212</span></li>
 </ul>
 <h3>Riboflavin deficiency（Ariboflavinosis）</h3>
 <ul>

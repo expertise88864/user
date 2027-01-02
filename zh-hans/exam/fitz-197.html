@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -714,7 +715,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li><mark class="ex-key">Previtamin D 合成的 peak action spectrum 为 <strong class="ex-n">300 ± 5 nm</strong></mark><span class="ex-qref">107-02</span>。<span class="ex-ref">p.3628</span></li>
 <li>Previtamin D3 与 vitamin D3 对 UV 敏感，持续照光会被 photodegraded 而失活，所以持续日晒并不会成比例产生 vitamin D，这也是过度日晒不会造成 vitamin D intoxication 的原因。<span class="ex-ref">p.3628</span></li>
 <li>需要的 UVB 不多：arms、hands、face 每周 2 或 3 次、每次 <strong class="ex-n">0.33 or 0.5 MED</strong> 即足够；例如住在 Boston 的 skin type II 者，7 月中午只需 <strong class="ex-n">5 minutes</strong>。<span class="ex-ref">p.3628</span></li>
-<li>另一研究：arms 与 legs 接受 <strong class="ex-n">0.5 MED</strong> UVB 可产生 <strong class="ex-n">3000 IU</strong>；light-skinned people 每周两次、中午日晒 <strong class="ex-n">5 to approximately 30 minutes</strong> 即可产生足够 vitamin D。<span class="ex-ref">p.3628</span></li>
+<li>另一研究：arms 与 legs 接受 <strong class="ex-n">0.5 MED</strong> UVB 可产生 <strong class="ex-n">3000 IU</strong>；light-skinned people 每周两次、中午日晒 <strong class="ex-n ex-n-long">5 to approximately 30 minutes</strong> 即可产生足够 vitamin D。<span class="ex-ref">p.3628</span></li>
 </ul>
 <h3>Diet &amp; supplements（饮食与补充）</h3>
 <ul>
@@ -828,7 +829,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <p class="ex-cite">Table 197-3，p.3632。</p>
 <ul>
 <li>Cutaneous lupus erythematosus 病人中，避光者与每天用防晒者的 25-hydroxyvitamin D 明显低于不避光者。<span class="ex-ref">p.3632</span></li>
-<li><strong>Lupus erythematosus</strong>：UV 诱发的皮肤病灶可在曝晒后<strong class="ex-n">最多数周（up to several weeks）</strong>才出现，病人不易察觉关联，需卫教；high UVB 与 UVA protection factor 的 broad-spectrum sunscreen 可预防所有 photosensitive CLE 病人的皮肤病灶（原文 prevents skin lesions in all patients）。<span class="ex-ref">p.3632</span></li>
+<li><strong>Lupus erythematosus</strong>：UV 诱发的皮肤病灶可在曝晒后<strong class="ex-n ex-n-long">最多数周（up to several weeks）</strong>才出现，病人不易察觉关联，需卫教；high UVB 与 UVA protection factor 的 broad-spectrum sunscreen 可预防所有 photosensitive CLE 病人的皮肤病灶（原文 prevents skin lesions in all patients）。<span class="ex-ref">p.3632</span></li>
 <li><strong>Xeroderma pigmentosum</strong>：罕见 autosomal recessive DNA repair 疾病；建议 UV-blocking clothing、large-brimmed hats，可加装覆盖全脸的 UV-blocking plastic shield，全覆式 UVA/UVB-blocking sunglasses，每日高效防晒，白天每 <strong class="ex-n">2 to 3 hours</strong> 补擦。<span class="ex-ref">p.3632</span></li>
 <li><strong>Erythropoietic protoporphyria</strong>：罕见 autosomal recessive（原文）inborn error of metabolism；累积的 protoporphyrin 被 <strong>blue light</strong> 活化，产生 singlet oxygen 反应，造成严重 neuropathic pain，常接着肿红。Beta-carotene、N-acetyl-L-cysteine、vitamin C 等治疗在 &gt;20 篇研究的 systematic review 中效果很小或无效；<strong>afamelanotide</strong>（α-MSH analog）经由 eumelanin synthesis 提供安全有效的光保护。<span class="ex-ref">p.3632</span></li>
 </ul>

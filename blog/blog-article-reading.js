@@ -1141,43 +1141,64 @@
       var wide = (text.match(/[\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uff00-\uffef]/g) || []).length;
       return wide + (text.length - wide) / 2;
     }
+    // A table that stays a table: give a column of words room for five characters a line, so the
+    // table slides sideways instead of standing its words on end. Numbers need no extra room.
+    function fitColumns(table) {
+      var need = [], rows = Array.from(table.rows), first = rows[0];
+      if (!first || first.cells.length < 3 || first.querySelector('[colspan]')) return;
+      rows.forEach(function (row) {
+        if (row.cells.length !== first.cells.length) return;
+        Array.from(row.cells).forEach(function (cell, i) {
+          var room = Math.min(weight(cell.textContent.trim()), row === first ? 3 : 5);
+          need[i] = Math.max(need[i] || 0, room);
+        });
+      });
+      Array.from(first.cells).forEach(function (cell, i) {
+        var box = getComputedStyle(cell);
+        cell.style.minWidth = 'calc(' + need[i] + 'em + ' + (parseFloat(box.paddingLeft) + parseFloat(box.paddingRight)) + 'px)';
+      });
+    }
     function run() {
       if (done || !phone.matches) return;
       done = true;
       prose.querySelectorAll('.dn-table-scroll>table.dn').forEach(function (table) {
-        var head = table.tHead && table.tHead.rows.length === 1 && table.tHead.rows[0];
-        if (!head || head.cells.length < 3 || table.tHead.querySelector('[colspan]') || table.querySelector('[rowspan]') || table.tFoot) return;
-        var rows = Array.from(table.tBodies).reduce(function (all, body) { return all.concat(Array.from(body.rows)); }, []);
-        // A row that is one cell across the table names the group under it.
-        rows = rows.filter(function (row) {
-          var group = row.cells.length < head.cells.length && Array.from(row.cells).every(function (cell, i) { return !i || !cell.textContent.trim(); });
-          if (group) row.classList.add('dn-group');
-          return !group;
-        });
-        var total = 0, cells = 0, longest = 0;
-        if (!rows.length || rows.some(function (row) { return row.cells.length !== head.cells.length; })) return;
-        rows.forEach(function (row) {
-          for (var i = 1; i < row.cells.length; i++) {
-            var size = weight(row.cells[i].textContent.trim());
-            total += size; cells++; longest = Math.max(longest, size);
-          }
-        });
-        // Room for one line of a column, in characters, on a 390px phone.
-        if (total / cells < 48 / head.cells.length && longest < 40) return;
-        table.classList.add('dn-stack');
-        table.setAttribute('role', 'table');
-        head.parentNode.setAttribute('role', 'rowgroup');
-        head.setAttribute('role', 'row');
-        Array.from(head.cells).forEach(function (cell) { cell.setAttribute('role', 'columnheader'); });
-        Array.from(table.tBodies).forEach(function (body) { body.setAttribute('role', 'rowgroup'); });
-        rows.forEach(function (row) {
-          row.setAttribute('role', 'row');
-          Array.from(row.cells).forEach(function (cell, i) {
-            cell.setAttribute('role', i || cell.tagName === 'TD' ? 'cell' : 'rowheader');
-            if (i) cell.setAttribute('data-label', head.cells[i].textContent.trim());
-          });
+        if (!stack(table)) fitColumns(table);
+      });
+    }
+    function stack(table) {
+      var head = table.tHead && table.tHead.rows.length === 1 && table.tHead.rows[0];
+      if (!head || head.cells.length < 3 || table.tHead.querySelector('[colspan]') || table.querySelector('[rowspan]') || table.tFoot) return false;
+      var rows = Array.from(table.tBodies).reduce(function (all, body) { return all.concat(Array.from(body.rows)); }, []);
+      // A row that is one cell across the table names the group under it.
+      rows = rows.filter(function (row) {
+        var group = row.cells.length < head.cells.length && Array.from(row.cells).every(function (cell, i) { return !i || !cell.textContent.trim(); });
+        if (group) row.classList.add('dn-group');
+        return !group;
+      });
+      var total = 0, cells = 0, longest = 0;
+      if (!rows.length || rows.some(function (row) { return row.cells.length !== head.cells.length; })) return false;
+      rows.forEach(function (row) {
+        for (var i = 1; i < row.cells.length; i++) {
+          var size = weight(row.cells[i].textContent.trim());
+          total += size; cells++; longest = Math.max(longest, size);
+        }
+      });
+      // Room for one line of a column, in characters, on a 390px phone.
+      if (total / cells < 48 / head.cells.length && longest < 40) return false;
+      table.classList.add('dn-stack');
+      table.setAttribute('role', 'table');
+      head.parentNode.setAttribute('role', 'rowgroup');
+      head.setAttribute('role', 'row');
+      Array.from(head.cells).forEach(function (cell) { cell.setAttribute('role', 'columnheader'); });
+      Array.from(table.tBodies).forEach(function (body) { body.setAttribute('role', 'rowgroup'); });
+      rows.forEach(function (row) {
+        row.setAttribute('role', 'row');
+        Array.from(row.cells).forEach(function (cell, i) {
+          cell.setAttribute('role', i || cell.tagName === 'TD' ? 'cell' : 'rowheader');
+          if (i) cell.setAttribute('data-label', head.cells[i].textContent.trim());
         });
       });
+      return true;
     }
     run();
     if (phone.addEventListener) phone.addEventListener('change', run);
@@ -1707,9 +1728,9 @@
     var tableSizeMap = { 'L': '16px', 'XL': '19px' };
     if (!Object.prototype.hasOwnProperty.call(sizeMap, savedSize)) savedSize = 'M';
     var lineHeightMap = { 'S': '1.8', 'M': '1.8', 'L': '1.85', 'XL': '1.9' };
-    // Reference lists are compact on screen (12px at M, assets/tw-mini.css);
+    // Reference lists are 14px at M (assets/tw-mini.css, D-61);
     // scale them with the chosen size, never below 12px.
-    var referenceSizeMap = { 'S': '12px', 'M': '12px', 'L': '14px', 'XL': '16px' };
+    var referenceSizeMap = { 'S': '12px', 'M': '14px', 'L': '16px', 'XL': '18px' };
     function applyFontSize(s) {
       var styleEl = document.getElementById('dn-font-size-style');
       // The default already ships in CSS before first paint. Re-injecting it
@@ -1734,7 +1755,7 @@
           ? 'article h2 { font-size: 1.55em !important; } article h3 { font-size: 1.28em !important; } article h4 { font-size: 1.12em !important; }'
           : '') +
         (tableSizeMap[s] ? '@media screen { article table.dn :is(th,td), article figcaption { font-size: ' + tableSizeMap[s] + ' !important; } }' : '') +
-        '@media screen { ol.references li, article ol.references li, .prose-zh ol.references li, .prose-en ol.references li, #proseZh ol.references li, #proseEn ol.references li, #references+ol li { font-size: ' + (referenceSizeMap[s] || referenceSizeMap.M) + ' !important; line-height: 1.5 !important; } }';
+        '@media screen { ol.references li, article ol.references li, .prose-zh ol.references li, .prose-en ol.references li, #proseZh ol.references li, #proseEn ol.references li, #references+ol li { font-size: ' + (referenceSizeMap[s] || referenceSizeMap.M) + ' !important; line-height: 1.6 !important; } }';
       try { localStorage.setItem('dn-font-size', s); } catch (e) {}
     }
     applyFontSize(savedSize);
