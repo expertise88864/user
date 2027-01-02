@@ -236,6 +236,11 @@ test('the page and its script keep the limits of D-36', () => {
   for (const h of hosts) assert.match(h, /(^|\.)cmuh\.(org|cmu\.edu)\.tw$/, `unexpected link to ${h}`);
 });
 
+test('text on the page keeps to one scale', () => {
+  const used = new Set([...read('./assets/cmuh/app.css').matchAll(/font-size:([^;}]+)/g)].map((m) => m[1]));
+  assert.deepEqual([...used].sort((a, b) => parseFloat(a) - parseFloat(b)), [12, 13, 14, 15, 16, 18, 20, 24, 32, 44, 72, 96].map((n) => `${n}px`));
+});
+
 test('the time to a number counts the people in front once', () => {
   const js = read('./assets/cmuh/app.js').split('\n');
   const { paceNow, eachNow, before } = vm.runInNewContext(`${['paceNow', 'eachNow', 'before'].map((f) => js.find((x) => x.startsWith(`function ${f}(`))).join('\n')};({paceNow,eachNow,before})`);
