@@ -662,8 +662,10 @@ nav[aria-label="breadcrumb" i] a{font-weight:400!important;text-decoration:under
 nav[aria-label="breadcrumb" i] a:hover{text-decoration-color:currentColor!important}
 .pg .crumbs{margin:0 0 20px}
 input::placeholder{text-overflow:ellipsis}
-/* The narrowest folding phones (280px): the site name gives way so the menu button stays on screen. */
-@media (max-width:319px){header.sticky a.flex-shrink-0{flex-shrink:1!important}}
+/* The narrowest phones, also with a wide system font: the site name gives way so the menu button stays on screen. */
+@media (max-width:359px){header.sticky a.flex-shrink-0{flex-shrink:1!important}.tool-table .pg-sev{white-space:normal}}
+/* Each date stays in one piece, unless the piece alone is wider than the phone. */
+[data-dn-article-dates]>span{display:inline-block;max-width:100%;white-space:normal!important}
 .pg h1{margin:0;color:var(--ink);font-weight:700}
 .pg-lede{margin:18px 0 0;font-size:18px;line-height:1.8}
 .pg strong{color:var(--ink)}

@@ -44,11 +44,15 @@ module.exports = async function checkDesign(browser) {
   const ARTICLE = '/blog/perioral-dermatitis-guide';
   const jobs = [
     () => visit('/', 390, 'light', async page => {
-      const box = selector => page.locator(selector).first().evaluate(el => { const r = el.getBoundingClientRect(); return { top: r.top + scrollY, width: r.width, height: r.height }; });
-      const cover = await box('.mag-card-cover:visible'), list = await box('#articles .article-list'), hub = await box('#dn-hub'), band = await box('.dn-docband');
+      // All boxes in one reading: the page still settles after langReady, so positions read one by one do not compare.
+      const boxes = selectors => page.evaluate(all => all.map(selector => {
+        const r = [...document.querySelectorAll(selector)].find(el => el.getClientRects().length).getBoundingClientRect();
+        return { top: r.top + scrollY, width: r.width, height: r.height };
+      }), selectors);
+      const [cover, list, hub, band] = await boxes(['.mag-card-cover', '#articles .article-list', '#dn-hub', '.dn-docband']);
       assert.ok(cover.width > 330 && cover.height > 220, 'the cover picture fills the phone width');
       assert.ok(cover.top < list.top && list.top < hub.top && hub.top < band.top, 'cover, then articles, topics and the band for physicians');
-      const first = await box('#dn-article-list .al-pic'), rest = await box('#dn-article-list > a:nth-of-type(2) .al-pic');
+      const [first, rest] = await boxes(['#dn-article-list .al-pic', '#dn-article-list > a:nth-of-type(2) .al-pic']);
       assert.ok(first.width > 330 && rest.width < 120, 'the newest article has the large drawing');
       assert.equal(await page.locator('.dn-body details').evaluate(el => el.open), false, 'the body map is folded');
       await page.locator('.dn-body summary').click();

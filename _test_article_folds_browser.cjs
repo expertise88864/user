@@ -173,10 +173,10 @@ module.exports = async function checkArticleFolds(browser) {
       assert.equal(await page.locator('.dn-table-scroll').first().evaluate(box => box.scrollWidth - box.clientWidth), 0);
     }, phone),
     // Nothing wider than the screen on the smallest phones, with every fold open.
-    ...['/index', '/en/index', '/ja/index', '/ko/blog/urticaria-overview', '/en/blog/psoriasis-overview', '/blog/alopecia-areata', '/exam/fitz-28', '/exam/fitz-161', '/ja/exam/fitz-3', '/blog/vitiligo', '/about']
+    ...['/index', '/en/index', '/ja/index', '/ko/blog/urticaria-overview', '/en/blog/psoriasis-overview', '/blog/alopecia-areata', '/exam/fitz-28', '/exam/fitz-161', '/ja/exam/fitz-3', '/blog/vitiligo', '/ja/tools', '/about']
       .flatMap(pathname => [280, 320].map(width => visit(pathname, width, async page => {
         await page.evaluate(() => document.querySelectorAll('main details').forEach(el => { el.open = true; }));
-        await page.addStyleTag({ content: '*{content-visibility:visible!important}' });
+        await page.addStyleTag({ content: '*{content-visibility:visible!important;font-family:Arial,"Liberation Sans",sans-serif!important}' });
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, `${pathname} at ${width}px`);
       }, phone))),
 
