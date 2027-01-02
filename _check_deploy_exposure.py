@@ -46,7 +46,7 @@ MUST_STAY_PRIVATE = (
     '_delivery.py', '_delivery_policy.json', '_run_ci.py', '_test_delivery.py', '_vercel_gate.cjs',
     '_cms_delivery.cjs', '_serve.mjs', '_site_settings.json', '_knowledge_graph.json',
     '.cms-delivery.json', '.site-settings-delivery.json', '.gitignore', '.vale.ini',
-    'AGENTS.md', 'CLAUDE.md', 'README.md', 'DECISIONS.md', 'TECH_DEBT.md', 'CODE_REVIEW.md',
+    'AGENTS.md', 'CLAUDE.md', 'README.md', 'DECISIONS.md', 'DESIGN.md', 'TECH_DEBT.md', 'CODE_REVIEW.md',
     'REMOTE_CI_DELIVERY.md', 'vercel.json', 'middleware.js', 'deploy.ps1', 'deploy.bat', 'set-domain.ps1',
     'new-article.ps1', '_setup_pagefind.bat', 'tools/pr_review.py', 'tools/codex_review.sh',
     '.github/workflows/delivery.yml', '.github/tools/html-validator/check.py', '.githooks/pre-push',

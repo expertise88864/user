@@ -60,14 +60,14 @@ function buildModal() {
   modal = document.createElement('div');
   modal.innerHTML = `
 <div class="pf-overlay" style="position:fixed;inset:0;background:rgba(15,23,42,.4);z-index:200;display:flex;align-items:flex-start;justify-content:center;padding-top:10vh">
-  <div class="pf-modal" style="background:#fff;border-radius:14px;width:min(620px,92%);max-height:80vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 50px -16px rgba(70,96,122,.55)">
-    <div style="padding:14px;border-bottom:1px solid #e8e4dc;display:flex;align-items:center;gap:10px">
+  <div class="pf-modal" style="background:#fff;border-radius:8px;width:min(620px,92%);max-height:80vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 50px -16px rgba(70,96,122,.55)">
+    <div style="padding:14px;border-bottom:1px solid #e0dbd1;display:flex;align-items:center;gap:10px">
       <span style="font-size:18px">🔍</span>
       <input class="pf-q" type="search" aria-label="搜尋衛教文章 / Search articles" placeholder="搜尋衛教文章..." autofocus style="flex:1;padding:10px 14px;font-size:16px;border:1px solid #e0dbd1;border-radius:8px;font-family:inherit"/>
       <button type="button" class="pf-close" aria-label="關閉" style="border:none;background:transparent;font-size:22px;cursor:pointer;color:#4d4a45">×</button>
     </div>
     <div class="pf-results" style="flex:1;overflow-y:auto;padding:8px"></div>
-    <div class="pf-foot" style="padding:8px 14px;border-top:1px solid #e8e4dc;font-size:12px;color:var(--muted,#6b675f)">
+    <div class="pf-foot" style="padding:8px 14px;border-top:1px solid #e0dbd1;font-size:12px;color:var(--muted,#6b675f)">
       Powered by <a href="https://pagefind.app" target="_blank" rel="noopener noreferrer">Pagefind</a> · 全文索引 · ESC 關閉
     </div>
   </div>
@@ -93,7 +93,7 @@ async function doSearch(q) {
   const list = modal.querySelector('.pf-results');
   if (!q || q.length < 1) { list.innerHTML = ''; return; }
   if (!pagefind) {
-    list.innerHTML = '<div style="padding:24px;text-align:center;color:#7f1d1d">Pagefind index 尚未建立。請執行 _setup_pagefind.bat 後重新部署。</div>';
+    list.innerHTML = '<div style="padding:24px;text-align:center;color:#991b1b">Pagefind index 尚未建立。請執行 _setup_pagefind.bat 後重新部署。</div>';
     return;
   }
   list.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted,#6b675f)">搜尋中...</div>';
@@ -116,7 +116,7 @@ async function doSearch(q) {
       a.addEventListener('mouseleave', () => { a.style.background = ''; a.style.borderColor = 'transparent'; });
     });
   } catch (e) {
-    list.innerHTML = '<div style="padding:24px;text-align:center;color:#7f1d1d">搜尋出錯，請稍後再試</div>';
+    list.innerHTML = '<div style="padding:24px;text-align:center;color:#991b1b">搜尋出錯，請稍後再試</div>';
   }
 }
 

@@ -63,8 +63,8 @@ NAV_CSS = (
     "max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;"
     "flex-direction:column;align-items:stretch;padding:14px 18px;border-bottom:1px solid var(--border,#e0dbd1);gap:2px}"
     ".dn-nav.open,.dn-nav.dn-nav-open{display:flex}"
-    ".dn-nav-link{min-height:44px;padding:11px 14px;font-size:14px;border-radius:10px;justify-content:flex-start}"
-    ".dn-nav-icon{width:auto;min-height:44px;height:auto;padding:11px 14px;border-radius:10px;justify-content:flex-start;gap:10px;font-size:14px}"
+    ".dn-nav-link{min-height:44px;padding:11px 14px;font-size:14px;border-radius:8px;justify-content:flex-start}"
+    ".dn-nav-icon{width:auto;min-height:44px;height:auto;padding:11px 14px;border-radius:8px;justify-content:flex-start;gap:10px;font-size:14px}"
     # Legacy per-ID label rules must not override the page's accessible locale.
     ".dn-nav-icon::after{display:inline;content:attr(aria-label)!important;white-space:nowrap;font-size:14px;font-weight:600}"
     ".dn-nav .dn-nav-divider{display:none}"

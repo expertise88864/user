@@ -373,6 +373,9 @@ CHECK_STEPS: list[list[str]] = [
     # <style id="dn-nav-critical"> block (e.g. via a REGEN reorder).
     [PY, "_check_nav_critical.py"],
     [PY, "_check_performance_budget.py"],
+    # D-61: corners, type sizes and light-mode colours come from DESIGN.md.
+    [PY, "-m", "unittest", "_test_design_spec"],
+    [PY, "_check_design_spec.py"],
     [PY, "_check_text_integrity.py"],
     # CODE_REVIEW TD-64 — absolute-cure / sponsorship claims. The repo marked
     # these `level: error` in styles/DermNotes/BannedYMYL.yml, but the only
