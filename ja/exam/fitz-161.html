@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -731,10 +732,10 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 </ul>
 <h3>Oral candidiasis</h3>
 <ul>
-<li>第一選択：clotrimazole <strong class="ex-n">10-mg troches を 1 日 5 回</strong>、または miconazole <strong class="ex-n">50-mg buccal tablets</strong> を <strong class="ex-n">1–2 週</strong>。<span class="ex-ref">p.2958</span></li>
-<li>代替：nystatin suspension <strong class="ex-n">100,000 units/mL を 4–6 mL、1 日 4 回、1–2 週</strong>。<span class="ex-ref">p.2958</span></li>
+<li>第一選択：clotrimazole <strong class="ex-n ex-n-long">10-mg troches を 1 日 5 回</strong>、または miconazole <strong class="ex-n">50-mg buccal tablets</strong> を <strong class="ex-n">1–2 週</strong>。<span class="ex-ref">p.2958</span></li>
+<li>代替：nystatin suspension <strong class="ex-n ex-n-long">100,000 units/mL を 4–6 mL、1 日 4 回、1–2 週</strong>。<span class="ex-ref">p.2958</span></li>
 <li>中等症から重症：fluconazole <strong class="ex-n">100–200 mg/day を 1–2 週</strong>必要なことがある（may require）。難治性または耐性の場合の代替（alternatives）：itraconazole、posaconazole、voriconazole、amphotericin B の溶液／懸濁液。<span class="ex-ref">p.2958</span></li>
-<li>Denture wearers：義歯の消毒は再感染を防ぐ重要な補助となる。<em>Candida</em> を除去する最も有効な方法には、effervescent denture tablets への浸漬、または希釈した漂白剤 <strong class="ex-n">1:32 またはそれより濃い濃度</strong>がある。<span class="ex-ref">p.2958</span></li>
+<li>Denture wearers：義歯の消毒は再感染を防ぐ重要な補助となる。<em>Candida</em> を除去する最も有効な方法には、effervescent denture tablets への浸漬、または希釈した漂白剤 <strong class="ex-n ex-n-long">1:32 またはそれより濃い濃度</strong>がある。<span class="ex-ref">p.2958</span></li>
 <li><mark class="ex-key">HIV-positive の患者には、再発の機会を減らすため HAART の開始が勧められる</mark><span class="ex-qref">106-37</span>。反復する場合は fluconazole <strong class="ex-n">150 mg を週 3 回</strong>長期に投与して抑制すると有用なことがある（can be helpful）。<span class="ex-ref">p.2958</span></li>
 </ul>
 <h3>Paronychia and onychomycosis</h3>
@@ -859,7 +860,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>範囲が広い場合や外用が無効の場合：<mark class="ex-key">oral fluconazole <strong class="ex-n">300 mg × 2 回、7 日間隔</strong></mark><span class="ex-qref">108-20</span>、または itraconazole <strong class="ex-n">200 mg/day × 7 日</strong>がいずれも有効である。fluconazole のほうが望ましい可能性がある（may）（原文の理由は「because of its more variable bioavailability」と書かれている）。<span class="ex-ref">p.2963</span></li>
 <li><strong>Oral ketoconazole はもはや推奨されない</strong>：US FDA は <strong class="ex-n">2016年5月19日</strong>に、皮膚と爪の真菌感染への使用を避けるよう警告した（肝障害と adrenal dysfunction のリスク）。<span class="ex-ref">p.2963</span></li>
 <li>mycologic cure が完全に得られても、色素変化（特に hypopigmented patches）は回復までに数か月（many months）かかることがあるため、あらかじめ患者に伝えておく。<span class="ex-ref">p.2963</span></li>
-<li>再発傾向が高いため、一部の患者（some patients）では長期の予防（prophylaxis）が必要になることがある：selenium sulfide shampoo または <mark class="ex-key">ketoconazole 2% shampoo</mark><span class="ex-qref">108-20</span> の定期使用、または itraconazole <strong class="ex-n">200 mg bid、月に 1 日、計 6 か月</strong>。<span class="ex-ref">p.2963</span></li>
+<li>再発傾向が高いため、一部の患者（some patients）では長期の予防（prophylaxis）が必要になることがある：selenium sulfide shampoo または <mark class="ex-key">ketoconazole 2% shampoo</mark><span class="ex-qref">108-20</span> の定期使用、または itraconazole <strong class="ex-n ex-n-long">200 mg bid、月に 1 日、計 6 か月</strong>。<span class="ex-ref">p.2963</span></li>
 </ul>
 <h3>Malassezia folliculitis</h3>
 <ul>

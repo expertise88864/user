@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -593,7 +594,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <h3>Cutaneous findings(피부 소견)</h3>
 <ul>
 <li>햇빛 또는 인공 광원에 노출된 부위에 erythema와 itchy wheals가 빠르게 나타남; 먼저 diffuse erythema가 생기고 이어서 whealing과 itch가 동반되며, burning과 stinging은 드묾. <span class="ex-ref">p.1650</span></li>
-<li>Wheals는 보통 노출 후 <strong class="ex-n">a few minutes up to 1 hour</strong> 내에 나타나며; 노출을 중단하면 보통 <strong class="ex-n">1 hour</strong> 내, 길어도 <strong class="ex-n">24 hours</strong> 내에 사라지고 눈에 보이는 피부 변화를 남기지 않음. <span class="ex-ref">p.1650</span></li>
+<li>Wheals는 보통 노출 후 <strong class="ex-n ex-n-long">a few minutes up to 1 hour</strong> 내에 나타나며; 노출을 중단하면 보통 <strong class="ex-n">1 hour</strong> 내, 길어도 <strong class="ex-n">24 hours</strong> 내에 사라지고 눈에 보이는 피부 변화를 남기지 않음. <span class="ex-ref">p.1650</span></li>
 <li><mark class="ex-key">SolU는 전형적으로 <strong>평소 의복으로 가려진</strong> 부위를 침범하고, 흔히 노출되는 <strong>hands와 face</strong>는 침범하지 않으며, 이는 오래 노출된 부위에 "hardening" 또는 tolerance가 생기기 때문으로 추정됨</mark><span class="ex-qref">112-32</span>. <span class="ex-ref">p.1650</span></li>
 <li>환자는 전형적으로 봄의 첫 맑은 날 오랫동안 햇볕을 쬔 후 첫 증상이 나타남. <span class="ex-ref">p.1650</span></li>
 <li>Rare variants: <strong>fixed SolU</strong>(광유도 whealing이 같은 위치에 반복 발생); <strong>delayed SolU</strong>(UV 노출 후 최대 수 시간 지연되어 발작). <span class="ex-ref">p.1650</span></li>
@@ -641,7 +642,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>검사 전에 sunscreens, photoactive medications, urticaria treatments를 사용하면 안 됨; antihistamines와 immunosuppressive medication은 충분한 washout이 필요함. <span class="ex-ref">p.1652</span></li>
 <li>도구: solar simulators(UVA, UVB filters 부착) 또는 monochromators(UVA, UVB, visible light)로 각각 UVA <strong class="ex-n">6 J/cm²</strong>, UVB <strong class="ex-n">60 mJ/cm²</strong>와 visible light를 검사함. <span class="ex-ref">p.1652</span></li>
 <li><strong>Positive</strong>: 조사 후 <strong class="ex-n">10 minutes</strong>에 검사 부위에 palpable하고 뚜렷이 보이는 itchy wheal and flare reaction이 나타남. <span class="ex-ref">p.1652</span></li>
-<li>Threshold testing: 양성인 경우 일련의 용량으로 검사함, 예: UVA <strong class="ex-n">2.4, 3.3, 4.2, 5.1, 6.0 J/cm²</strong>, UVB <strong class="ex-n">24, 33, 42, 51, 60 mJ/cm²</strong>; <strong>minimal urticarial dose</strong>를 얻으며, 이는 disease activity와 치료 반응의 지표임. <span class="ex-ref">p.1652</span></li>
+<li>Threshold testing: 양성인 경우 일련의 용량으로 검사함, 예: UVA <strong class="ex-n ex-n-long">2.4, 3.3, 4.2, 5.1, 6.0 J/cm²</strong>, UVB <strong class="ex-n ex-n-long">24, 33, 42, 51, 60 mJ/cm²</strong>; <strong>minimal urticarial dose</strong>를 얻으며, 이는 disease activity와 치료 반응의 지표임. <span class="ex-ref">p.1652</span></li>
 <li>Phototest가 음성이어도 history가 매우 전형적이면 SolU를 배제해서는 안 되며 <strong>sunlight phototesting</strong>을 권장함. <span class="ex-ref">p.1652</span></li>
 <li>위음성 원인: disease activity가 경미함(일부 환자는 증상이 있다 없다 하거나 erythema만 있음), 사전에 antihistamines 또는 wheal을 억제하는 다른 약물을 복용함, 검사 부위에 이전 광조사로 refractoriness가 생김. <span class="ex-ref">p.1652</span></li>
 </ul>
@@ -702,7 +703,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>표준 용량의 second-generation antihistamine에 반응이 불충분하면 용량을 최대 <strong class="ex-n">4-fold</strong>까지 늘려야 함(이 권고는 주로 다른 inducible urticaria 연구에 근거함). Antihistamines는 효과가 있으나 모든 환자에게 효과가 있는 것은 아니며, 많은 환자가 증량이 필요함. <span class="ex-ref">p.1653</span></li>
 <li><strong>Omalizumab</strong>(anti-IgE monoclonal antibody): sunscreens에 antihistamine을 더해도 조절이 불충분할 때 권장함. <span class="ex-ref">p.1653</span>
 <ul>
-<li>여러 case studies에서 최대 <strong class="ex-n">450 mg every 4 to 8 weeks</strong> 용량으로 complete 또는 partial response가 보고됨.</li>
+<li>여러 case studies에서 최대 <strong class="ex-n ex-n-long">450 mg every 4 to 8 weeks</strong> 용량으로 complete 또는 partial response가 보고됨.</li>
 <li>The best evidence: 프랑스의 open-label multicentric Phase II study(환자 <strong class="ex-n">10</strong>명)에서 <strong class="ex-n">300 mg every 4 weeks</strong>가 절반의 환자에게 이로웠음; 다른 두 보고에서는 개선이 없었음.</li>
 </ul></li>
 <li>다른 보고에서 일부(전부는 아님) 환자에게 효과가 있었던 것: <strong>ciclosporin</strong>, <strong>intravenous high-dose immunoglobulins</strong>. <span class="ex-ref">p.1653</span></li>

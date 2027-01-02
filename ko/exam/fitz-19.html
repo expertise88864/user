@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -731,7 +732,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <h2>8. Mutation Burden &amp; AK Progression(돌연변이 부담과 AK 진행)</h2>
 <ul>
 <li>1996년부터 whole-mounted skin에서 stable(돌연변이 가능성이 있는) p53을 발현하는 keratinocyte clones가 발견됨. <span class="ex-ref">p.317</span></li>
-<li>만성 일광 노출이 있으나 임상적·조직학적으로 정상으로 보이는 표피에는 약 <strong class="ex-n">five mutations per megabase</strong>가 있어 많은 인간 암보다 높음; <strong>피부암의 돌연변이 부담은 인간 암 중 가장 높으며</strong>, 가능한 예외는 mismatch repair-deficient colon carcinomas임. <span class="ex-ref">p.317</span></li>
+<li>만성 일광 노출이 있으나 임상적·조직학적으로 정상으로 보이는 표피에는 약 <strong class="ex-n ex-n-long">five mutations per megabase</strong>가 있어 많은 인간 암보다 높음; <strong>피부암의 돌연변이 부담은 인간 암 중 가장 높으며</strong>, 가능한 예외는 mismatch repair-deficient colon carcinomas임. <span class="ex-ref">p.317</span></li>
 <li>TP53 돌연변이는 apoptosis를 손상시키지만, 선택 우위를 보여 확장된 clones를 형성하려면 <strong>지속적인 UV 노출</strong>이 필요함. <span class="ex-ref">p.317</span></li>
 <li>Fig. 19-6: 표피 <strong class="ex-n">1-cm²</strong> 안에서 암 관련 유전자(NOTCH1–3, FAT1, TP53 등)에 반복 돌연변이를 가진 clones가 수백 개 관찰됨. <span class="ex-ref">p.318</span></li>
 <li>AK가 SCC로 진행할 추정 비율: <strong class="ex-n">0.6% at 1 year</strong>에서 <strong class="ex-n">2.6% in 4 years</strong>. <span class="ex-ref">p.317</span></li>
@@ -832,7 +833,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>DMBA가 activating <strong>Hras</strong> mutations를 일으키며, 가장 흔히 <strong>Q61</strong>(빈도 <strong class="ex-n">90%</strong> 초과), 이후 tumor promoter(가장 흔히 phorbol ester TPA)를 반복 도포함. <span class="ex-ref">p.322</span></li>
 <li>인간 SCC와의 중요한 차이: 이 모델은 ras 돌연변이가 이르고 Trp53 돌연변이가 늦음; <strong>인간은 TP53 돌연변이가 매우 일찍 발생하고 RAS 돌연변이는 덜 흔함</strong>. <span class="ex-ref">p.322</span></li>
 <li>UV 모델에는 immunocompetent <strong>Hairless mouse</strong>(기능적 Hr gene 결핍)가 가장 많이 쓰임; 종양의 후천 돌연변이 측면에서 DMBA/TPA 모델보다 인간에 더 가까움; SENCAR strain은 가장 민감한 것 중 하나임. <span class="ex-ref">p.323</span></li>
-<li>UV 모델은 Trp53 돌연변이가 일찍 발생함; SCC 18례의 median은 <strong class="ex-n">155 mutations per megabase</strong>; ras 돌연변이는 상대적으로 드묾. <span class="ex-ref">p.323</span></li>
+<li>UV 모델은 Trp53 돌연변이가 일찍 발생함; SCC 18례의 median은 <strong class="ex-n ex-n-long">155 mutations per megabase</strong>; ras 돌연변이는 상대적으로 드묾. <span class="ex-ref">p.323</span></li>
 </ul>
 </section>
 

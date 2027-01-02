@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -795,7 +796,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <h3>Papillon-Lefevre syndrome（PLS）</h3>
 <ul>
 <li>Rare AR。<strong>palmoplantar hyperkeratosis + 重度の進行性 periodontitis</strong> により、乳歯と永久歯が脱落し、歯槽骨に periosteal changes を生じる。歯周病の重症度は青年期にピークとなり、その後は加齢とともに低下する。<span class="ex-ref">p.834</span></li>
-<li>有病率は <strong class="ex-n">1 から 4 / 1,000,000</strong>、carrier rate は <strong class="ex-n">2 から 4 / 1000</strong>。約半数の症例に consanguinity がある。PPK は出生時または出生後数か月で出現することもあるが、多くの症例では PPK と periodontitis はいずれも <strong class="ex-n">sixth month から fourth year of life</strong> の間に発症する（多くは最初の歯の萌出から始まる）。<strong>皮膚症状と歯の症状の重症度には相関がない</strong>。<span class="ex-ref">p.834</span></li>
+<li>有病率は <strong class="ex-n">1 から 4 / 1,000,000</strong>、carrier rate は <strong class="ex-n">2 から 4 / 1000</strong>。約半数の症例に consanguinity がある。PPK は出生時または出生後数か月で出現することもあるが、多くの症例では PPK と periodontitis はいずれも <strong class="ex-n ex-n-long">sixth month から fourth year of life</strong> の間に発症する（多くは最初の歯の萌出から始まる）。<strong>皮膚症状と歯の症状の重症度には相関がない</strong>。<span class="ex-ref">p.834</span></li>
 <li>PPK：diffuse、erythematous、sharply demarcated な角化性局面で、transgrediens を伴う。hyperhidrosis、臭い、爪の異常を合併しうる。膝、肘、足首に psoriasiform な局面がみられることがある。感染を起こしやすい（pyogenic skin infections、hepatic または cerebral abscesses、pneumonia）。intellectual disability と dura mater calcification を合併しうる。atopic diathesis や IgE 上昇との関連が報告されている。acral lentiginous melanoma がやや多い可能性がある（少なくとも日本人患者で）。<span class="ex-ref">p.834</span></li>
 <li>Gene：<em>CTSC</em>（<strong>cathepsin C</strong>、別名 dipeptidyl peptidase I）の loss-of-function homozygous または compound heterozygous mutations。PLS と <strong>Haim-Munk syndrome</strong>（pes planus、arachnodactyly、acroosteolysis、onychogryphosis。インドの Cochin に多く、脳の石灰化と細菌感染の所見はない）は allelic であり、皮膚症状のない prepubertal periodontitis とも allelic である。<span class="ex-ref">p.834–835</span></li>
 <li>尿中に active CTSC がないことは信頼できるスクリーニング指標である。PLS 患者の成熟 neutrophils には azurophilic granule proteins（elastase、cathepsin G、proteinase 3）が欠如するが、明らかな immunodeficiency はない。Th2 phenotype がある。PLS の数例（several cases）で IgE 上昇がある。<span class="ex-ref">p.835</span></li>

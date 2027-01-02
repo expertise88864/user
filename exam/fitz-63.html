@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -546,7 +547,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>Incidence 由 <strong class="ex-n">0.6 增至 16</strong> per million inhabitants，prevalence 由 <strong class="ex-n">2 增至 233</strong> per million per year（視 case definition 與統計期間而異）；數字可能低估，因輕症常未被診斷。<span class="ex-ref">p.1086</span></li>
 <li>AT-A-GLANCE 重點：Raynaud phenomenon、circulating autoantibodies 與 skin sclerosis 幾乎必定存在，對早期診斷重要；依皮膚硬化範圍分為 2 個主要 subtype（diffuse、limited）；消化道、肺、腎、心臟的內臟侵犯可造成嚴重功能障礙並決定預後。<span class="ex-ref">p.1086</span></li>
 <li>SSc 是自體免疫風濕疾病中 case-specific mortality 最高者；死亡率隨族群、器官侵犯程度、subset、診斷年齡與性別而異。<span class="ex-ref">p.1086</span></li>
-<li><span class="ex-ref ex-ref-mckee">McKee p.797</span> 補充：估計 incidence 約 <strong class="ex-n">20 new cases per million per year</strong>；女性 <strong class="ex-n">3–4 : 1</strong>；最常在 fourth、fifth、sixth decades 發病；家族史被認為是已知最強的風險因子（regarded as the strongest risk factor），但每位家族成員的 absolute risk 低；juvenile SSc 約佔 <strong class="ex-n">3%</strong>，與成人相比 overlap syndromes 較多、存活較好；整體 5-year survival <strong class="ex-n">34%–73%</strong>。</li>
+<li><span class="ex-ref ex-ref-mckee">McKee p.797</span> 補充：估計 incidence 約 <strong class="ex-n ex-n-long">20 new cases per million per year</strong>；女性 <strong class="ex-n">3–4 : 1</strong>；最常在 fourth、fifth、sixth decades 發病；家族史被認為是已知最強的風險因子（regarded as the strongest risk factor），但每位家族成員的 absolute risk 低；juvenile SSc 約佔 <strong class="ex-n">3%</strong>，與成人相比 overlap syndromes 較多、存活較好；整體 5-year survival <strong class="ex-n">34%–73%</strong>。</li>
 <li>McKee 另記載：大型系列中 diffuse 與 limited 一樣常見，約 <strong class="ex-n">10%</strong> 屬 overlap syndromes。<span class="ex-ref ex-ref-mckee">McKee p.797</span></li>
 </ul>
 </section>
@@ -903,7 +904,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li><mark class="ex-key">RP 的藥物治療：<strong>calcium channel blockers（e.g. nifedipine）</strong>與 angiotensin II receptor antagonists 應視為 <strong>first-line</strong></mark><span class="ex-qref">109-31</span>；diltiazem 與 ACE inhibitors 的結果互相矛盾。<span class="ex-ref">p.1099</span> 替代方案（Table 63-7）：SSRIs、α-blockers、sympathectomy（可加 botulinum toxin injection）。</li>
 <li>Digital ulcers 局部處理：nonpharmacologic care、感染時抗生素、鎮痛、個別化 wound dressings（hydrocolloid membrane、Mepilex）。<span class="ex-ref">p.1099</span></li>
 <li><strong>Parenteral prostacyclin（e.g. iloprost）</strong>廣泛使用，幫助 digital ulcers 癒合並可能預防復發；IV prostacyclin 是 <strong>critical digital ischemia</strong> 的 mainstay；antiplatelet agents（aspirin、clopidogrel）也常用於 critical digital ischemia。<span class="ex-ref">p.1100</span></li>
-<li><mark class="ex-key"><strong>Bosentan</strong>（oral dual-specificity endothelin receptor antagonist）在 <strong class="ex-n">2 個大型 controlled trials</strong> 顯示可顯著<strong>減少新的 digital ulcers</strong>（vs placebo），但對已存在潰瘍的癒合<strong>沒有</strong>正向效果</mark><span class="ex-qref">109-31</span>。<span class="ex-ref">p.1100</span></li>
+<li><mark class="ex-key"><strong>Bosentan</strong>（oral dual-specificity endothelin receptor antagonist）在 <strong class="ex-n ex-n-long">2 個大型 controlled trials</strong> 顯示可顯著<strong>減少新的 digital ulcers</strong>（vs placebo），但對已存在潰瘍的癒合<strong>沒有</strong>正向效果</mark><span class="ex-qref">109-31</span>。<span class="ex-ref">p.1100</span></li>
 <li>Phosphodiesterase type 5 inhibitors（sildenafil、tadalafil）曾用於 RP 與 digital ulcers，但沒有前瞻性臨床試驗資料（off-label）。</li>
 <li>手術：digital microarteriolysis 可使單一指頭頑固潰瘍受益；盡量避免 amputation；lumbar sympathectomy 可能對下肢 RP 或潰瘍有幫助（通常先做暫時性手術評估效果）。</li>
 </ul>

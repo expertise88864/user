@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -857,7 +858,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <ul>
 <li><mark class="ex-key">Monoclonal <strong>anti-CD20</strong> antibody，<strong>2018 年 FDA 核准治療 PV</strong></mark><span class="ex-qref">103-11 109-19 110-36</span>；<mark class="ex-key">即使對標準免疫抑制治療無效的病例也非常有效</mark><span class="ex-qref">103-11</span>。<span class="ex-ref">p.923</span></li>
 <li><mark class="ex-key">作用於 <strong>B cells</strong>（antibody-producing plasmablasts 的前驅細胞）</mark><span class="ex-qref">109-19</span>；B cell 也處理自體抗原並呈現給 T cells。</li>
-<li><mark class="ex-key">FDA dose：<strong class="ex-n">1000 mg IV day 1 與 day 15</strong>；維持 <strong class="ex-n">500 mg</strong> 於第 <strong class="ex-n">12 個月</strong>及之後每 <strong class="ex-n">6 個月</strong>（依臨床），臨床復發時給 <strong class="ex-n">1000 mg</strong></mark><span class="ex-qref">110-36</span>。</li>
+<li><mark class="ex-key">FDA dose：<strong class="ex-n ex-n-long">1000 mg IV day 1 與 day 15</strong>；維持 <strong class="ex-n">500 mg</strong> 於第 <strong class="ex-n">12 個月</strong>及之後每 <strong class="ex-n">6 個月</strong>（依臨床），臨床復發時給 <strong class="ex-n">1000 mg</strong></mark><span class="ex-qref">110-36</span>。</li>
 <li>關鍵試驗（moderate to severe pemphigus）：first-line rituximab + short-term prednisone（<strong class="ex-n">0.5–1.0 mg/kg/d</strong>）vs 高劑量 prednisone（<strong class="ex-n">1.5 mg/kg/d</strong>）單用，停 prednisone 完全緩解 <strong class="ex-n">89% vs 34%</strong>；但似乎（appears）需維持劑量預防復發。</li>
 <li>Lymphoma regimen <strong class="ex-n">375 mg/m²</strong> weekly × 4（非 FDA 劑量）：一療程對復發／頑固型也有效，<strong class="ex-n">86%</strong> 皮膚完全癒合（不論是否仍用 prednisone）；約 <strong class="ex-n">80%</strong> 會復發需再治療；臨床復發後重複 rituximab 療程和／或追加 prednisone，<strong class="ex-n">48%</strong> PV、PF（含先前頑固者）最終停 prednisone 完全緩解。</li>
 <li>通常 <strong class="ex-n">3 months</strong> 內開始緩解；first-line 使用時停類固醇完全緩解的中位時間 <strong class="ex-n">9 months</strong>；兒童頑固型也有效。</li>

@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -733,8 +734,8 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 </table></div>
 <p class="ex-cite">Table 174-2, p.3206. 참고: 어떤 처방이든 기간은 최소 3 weeks이며 모든 병변이 완전히 epithelialized될 때까지 지속함.</p>
 <ul>
-<li>치료 첫 며칠 동안 뚜렷한 호전이 없으면 aminoglycoside(<strong class="ex-n">gentamicin 1 mg/kg IV every 8 hours</strong>)를 추가할 수 있음; 두 군 모두 경과가 aggressive하므로 pregnant 또는 HIV positive 환자에서 특히 중요함. <span class="ex-ref">p.3205</span></li>
-<li>Children with GI: short course of azithromycin <strong class="ex-n">20 mg/kg</strong>. GI가 있는 어머니에게서 태어난 영아: prophylaxis, azithromycin <strong class="ex-n">20 mg/kg once daily × 3 days</strong>. <span class="ex-ref">p.3205</span></li>
+<li>치료 첫 며칠 동안 뚜렷한 호전이 없으면 aminoglycoside(<strong class="ex-n ex-n-long">gentamicin 1 mg/kg IV every 8 hours</strong>)를 추가할 수 있음; 두 군 모두 경과가 aggressive하므로 pregnant 또는 HIV positive 환자에서 특히 중요함. <span class="ex-ref">p.3205</span></li>
+<li>Children with GI: short course of azithromycin <strong class="ex-n">20 mg/kg</strong>. GI가 있는 어머니에게서 태어난 영아: prophylaxis, azithromycin <strong class="ex-n ex-n-long">20 mg/kg once daily × 3 days</strong>. <span class="ex-ref">p.3205</span></li>
 <li>효과적으로 치료된 것처럼 보여도 <strong class="ex-n">6–18 months</strong> 뒤에 relapse할 수 있어 추적 관찰이 필요함. <span class="ex-ref">p.3205</span></li>
 <li>Long-standing cases는 secondary bacterial infections, fistula 및 abscess formation이 합병될 수 있어 surgical intervention이 필요하며, 항생제만으로는 효과가 없음. <span class="ex-ref">p.3205</span></li>
 <li>GI 환자는 다른 STIs, 특히 HIV와 syphilis를 선별검사해야 함. <span class="ex-ref">p.3205</span></li>

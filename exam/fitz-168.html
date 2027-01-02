@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -804,7 +805,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <ul>
 <li><mark class="ex-key">KS 是由 <strong>human herpesvirus-8（HHV-8）</strong> 引起的血管與淋巴管腫瘤</mark><span class="ex-qref">102-49 107-39 115-50</span>；subtypes：<strong>AIDS-related、classic/Mediterranean、endemic African、transplant-associated</strong>。<span class="ex-ref">p.3119</span></li>
 <li><mark class="ex-key">AIDS-related KS 是 <strong>AIDS-defining malignancy</strong></mark><span class="ex-qref">111-26</span>；HIV 流行初期，KS 是最早被注意到的 opportunistic sequela 之一，當時也常是 HIV/AIDS 的初始表現（was a frequent presenting sign）。</li>
-<li>ART 後美歐發生率下降，但在 sub-Saharan Africa 仍是最常見 HIV 相關癌症之一：HIV 感染者中發生率 <strong class="ex-n">164–334 / 100,000 person-years</strong>（與美國 prostate cancer 發生率相當）。</li>
+<li>ART 後美歐發生率下降，但在 sub-Saharan Africa 仍是最常見 HIV 相關癌症之一：HIV 感染者中發生率 <strong class="ex-n ex-n-long">164–334 / 100,000 person-years</strong>（與美國 prostate cancer 發生率相當）。</li>
 <li>新族群：ART 中已 virologic suppression、過去無 KS 卻<strong>新發生 KS</strong>（不同於 unmasking IRIS），皮膚科醫師站在辨識此族群的最前線（at the forefront）；ART 降低但無法使發生率歸零。</li>
 <li>Diagnosis：臨床外觀 + 切片，<strong>即使資源不足也強烈建議組織確認</strong>；組織不確定時可用 <strong>anti-latency-associated nuclear antigen（LANA）</strong> 染色確認 HHV-8。<span class="ex-ref">p.3119</span></li>
 <li>DDx：其他血管病灶、PIH、scar；oval plaques 可像 LP、PR、syphilis、psoriasis；violaceous 病灶可像 LP、psoriasis、LSC、acroangiodermatitis、stasis dermatitis；特別重要（of particular importance）的是 <strong>bacillary angiomatosis</strong> 可模仿 KS（未切片誤診可能導致不必要化療且預後差）。</li>

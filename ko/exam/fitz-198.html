@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -596,7 +597,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <thead><tr><th scope="col">Lamp type</th><th scope="col">Principle(원리)</th><th scope="col">Key points(요점)</th></tr></thead>
 <tbody>
 <tr><td>Incandescent(quartz halogen 포함)</td><td>전류가 tungsten filament를 통과함; halogen(bromine 또는 iodine)을 quartz에 봉입하면 더 높은 에너지의 photon을 낼 수 있음</td><td>효율이 낮고 수명이 짧음; 피부과에서는 주로 visible light가 필요한 phototesting과 PDT에 사용</td></tr>
-<tr><td>Arc（gas discharge）</td><td>고전압이 기체를 이온화(plasma)하고, 전자가 바닥 상태로 돌아가며 빛을 냄; 기체 종류가 스펙트럼을 결정함</td><td>최초의 효과적인 인공 UVR; 고압 mercury lines: <strong class="ex-n">297, 302, 313, 334, 365 nm</strong>; metal halide를 첨가하면 스펙트럼이 거의 연속적이 되고 출력이 높아 치료 시간이 짧지만 더 비쌈; 임상에서 쓰이는 metal halide lamp의 한 예는 <strong>UVA1 광원</strong>임</td></tr>
+<tr><td>Arc（gas discharge）</td><td>고전압이 기체를 이온화(plasma)하고, 전자가 바닥 상태로 돌아가며 빛을 냄; 기체 종류가 스펙트럼을 결정함</td><td>최초의 효과적인 인공 UVR; 고압 mercury lines: <strong class="ex-n ex-n-long">297, 302, 313, 334, 365 nm</strong>; metal halide를 첨가하면 스펙트럼이 거의 연속적이 되고 출력이 높아 치료 시간이 짧지만 더 비쌈; 임상에서 쓰이는 metal halide lamp의 한 예는 <strong>UVA1 광원</strong>임</td></tr>
 <tr><td>Fluorescent</td><td>Phosphor(fluorophore)가 흡수한 뒤 더 긴 파장의 빛을 다시 방출함</td><td><strong>가장 흔히 사용됨</strong>; <mark class="ex-key">low-pressure mercury lamp는 peak <strong class="ex-n">254 nm</strong>의 UVC를 생성</mark><span class="ex-qref">108-13</span>하고, phosphor를 통해 UVB/UVA로 변환됨; 311-nm NB-UVB, BB-UVB, PUVA용 UVA 램프는 모두 fluorescent임</td></tr>
 </tbody>
 </table></div>

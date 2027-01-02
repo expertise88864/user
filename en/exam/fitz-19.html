@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -731,7 +732,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <h2>8. Mutation Burden &amp; AK Progression</h2>
 <ul>
 <li>Since 1996, keratinocyte clones expressing stable (presumably mutant) p53 have been found in whole-mounted skin.<span class="ex-ref">p.317</span></li>
-<li>Chronically sun-exposed epidermis that is clinically and histologically normal in appearance carries about <strong class="ex-n">five mutations per megabase</strong>, more than many human cancers; <strong>the mutation burden of skin cancer is the highest among human cancers</strong>, with the possible exception of mismatch repair-deficient colon carcinomas.<span class="ex-ref">p.317</span></li>
+<li>Chronically sun-exposed epidermis that is clinically and histologically normal in appearance carries about <strong class="ex-n ex-n-long">five mutations per megabase</strong>, more than many human cancers; <strong>the mutation burden of skin cancer is the highest among human cancers</strong>, with the possible exception of mismatch repair-deficient colon carcinomas.<span class="ex-ref">p.317</span></li>
 <li>TP53 mutation impairs apoptosis, but <strong>continued UV exposure</strong> is needed for the selective advantage to show itself and expanded clones to form.<span class="ex-ref">p.317</span></li>
 <li>Fig. 19-6: several hundred clones carrying recurrent mutations in cancer-associated genes (NOTCH1–3, FAT1, TP53, etc.) can be seen within <strong class="ex-n">1-cm²</strong> of epidermis.<span class="ex-ref">p.318</span></li>
 <li>Estimates for progression of AK to SCC: <strong class="ex-n">0.6% at 1 year</strong> up to <strong class="ex-n">2.6% in 4 years</strong>.<span class="ex-ref">p.317</span></li>
@@ -832,7 +833,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>DMBA causes activating <strong>Hras</strong> mutations, most often at <strong>Q61</strong> (frequency more than <strong class="ex-n">90%</strong>), followed by repeated application of a tumor promoter (most often the phorbol ester TPA).<span class="ex-ref">p.322</span></li>
 <li>An important difference from human SCC: in this model the ras mutation is early and the Trp53 mutation late; <strong>in humans TP53 mutation occurs very early and RAS mutation is less common</strong>.<span class="ex-ref">p.322</span></li>
 <li>UV models most often use the immunocompetent <strong>Hairless mouse</strong> (which lacks a functional Hr gene); in terms of the mutations acquired by the tumors it is closer to humans than the DMBA/TPA model; the SENCAR strain is among the most sensitive.<span class="ex-ref">p.323</span></li>
-<li>In UV models Trp53 mutation occurs early; the median in 18 SCCs was <strong class="ex-n">155 mutations per megabase</strong>; ras mutation is relatively rare.<span class="ex-ref">p.323</span></li>
+<li>In UV models Trp53 mutation occurs early; the median in 18 SCCs was <strong class="ex-n ex-n-long">155 mutations per megabase</strong>; ras mutation is relatively rare.<span class="ex-ref">p.323</span></li>
 </ul>
 </section>
 

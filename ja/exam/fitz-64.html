@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -755,7 +756,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <h3>Systemic immunomodulators（全身免疫調節薬）</h3>
 <ul>
 <li><strong>Methotrexate</strong>（単独または systemic corticosteroids との併用）は level 1 の根拠があり、first-line の systemic treatment とみなされる。特に deep morphea や、急速に進行する例、障害をきたす例。<span class="ex-ref">p.1115</span></li>
-<li>併用治療の研究の多くは corticosteroids を induction に用いている：IV methylprednisolone <strong class="ex-n">30 mg/kg/day × 3 days per month</strong> または prednisone <strong class="ex-n">1 mg/kg/day</strong> を最初の <strong class="ex-n">3 to 4 months</strong> 継続。MTX は同時に開始：小児 <strong class="ex-n">0.6 mg/kg/week</strong>、成人 <strong class="ex-n">15 to 25 mg/week</strong>（経口または皮下）。多くの被験者で平均 <strong class="ex-n">2 to 5 months</strong> で反応がみられた（新規病変がなく、炎症が消退すること。sclerosis の消退ではない）。<span class="ex-ref">p.1115</span></li>
+<li>併用治療の研究の多くは corticosteroids を induction に用いている：IV methylprednisolone <strong class="ex-n ex-n-long">30 mg/kg/day × 3 days per month</strong> または prednisone <strong class="ex-n">1 mg/kg/day</strong> を最初の <strong class="ex-n">3 to 4 months</strong> 継続。MTX は同時に開始：小児 <strong class="ex-n">0.6 mg/kg/week</strong>、成人 <strong class="ex-n">15 to 25 mg/week</strong>（経口または皮下）。多くの被験者で平均 <strong class="ex-n">2 to 5 months</strong> で反応がみられた（新規病変がなく、炎症が消退すること。sclerosis の消退ではない）。<span class="ex-ref">p.1115</span></li>
 <li>小児 RCT：MTX + prednisone の 12 か月での有効率は <strong class="ex-n">67.4%</strong>、prednisone alone は <strong class="ex-n">29.2%</strong>。prednisone-only 群の再発の可能性は MTX 群の <strong class="ex-n">3 倍</strong>。<span class="ex-ref">p.1115–1116</span></li>
 <li>著者は、非活動性が <strong class="ex-n">6 months</strong> 続いた後、4 週ごとに <strong class="ex-n">2.5 to 5 mg</strong> ずつ減量する。平均 <strong class="ex-n">21 to 27 months</strong> 使用する。MTX 開始後 2 年で約 <strong class="ex-n">15%</strong> が再発する。<span class="ex-ref">p.1116</span></li>
 <li><strong>Mycophenolate mofetil</strong>：case series では、MTX に refractory な例や副作用に敏感な例で有用な可能性（potential utility）が示唆されている。著者は second-line の systemic treatment（MTX refractory、禁忌、不耐）として用いる。MTX + prednisone が無効だった 10 人は、平均 <strong class="ex-n">3.5 months</strong> 後に全員が改善した。<span class="ex-ref">p.1116</span></li>

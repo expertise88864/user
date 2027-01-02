@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -723,7 +724,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <h3>Oral candidiasis</h3>
 <ul>
 <li>第一線：clotrimazole <strong class="ex-n">10-mg troches 每天 5 次</strong>，或 miconazole <strong class="ex-n">50-mg buccal tablets</strong>，<strong class="ex-n">1–2 週</strong>。<span class="ex-ref">p.2958</span></li>
-<li>替代：nystatin suspension <strong class="ex-n">100,000 units/mL，4–6 mL，每天 4 次，1–2 週</strong>。<span class="ex-ref">p.2958</span></li>
+<li>替代：nystatin suspension <strong class="ex-n ex-n-long">100,000 units/mL，4–6 mL，每天 4 次，1–2 週</strong>。<span class="ex-ref">p.2958</span></li>
 <li>中重度：可能需（may require）fluconazole <strong class="ex-n">100–200 mg/day，1–2 週</strong>；頑固或抗藥者的替代選擇（alternatives）：itraconazole、posaconazole、voriconazole、amphotericin B 溶液／懸液。<span class="ex-ref">p.2958</span></li>
 <li>Denture wearers：假牙消毒是防止再感染的重要輔助；去除 <em>Candida</em> 最有效的方法包括 effervescent denture tablets 浸泡，或稀釋漂白水 <strong class="ex-n">1:32 或更濃</strong>。<span class="ex-ref">p.2958</span></li>
 <li><mark class="ex-key">HIV-positive 病人建議開始 HAART 以減少復發機會</mark><span class="ex-qref">106-37</span>；反覆發作者可用 fluconazole <strong class="ex-n">150 mg 每週 3 次</strong>長期抑制，可能有幫助（can be helpful）。<span class="ex-ref">p.2958</span></li>
@@ -850,7 +851,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>範圍廣或外用無效：<mark class="ex-key">oral fluconazole <strong class="ex-n">300 mg × 2 劑，間隔 7 天</strong></mark><span class="ex-qref">108-20</span>，或 itraconazole <strong class="ex-n">200 mg/day × 7 天</strong>，皆有效；fluconazole 可能（may）較可取（原文理由寫作「because of its more variable bioavailability」）。<span class="ex-ref">p.2963</span></li>
 <li><strong>Oral ketoconazole 不再建議</strong>：US FDA 於 <strong class="ex-n">2016 年 5 月 19 日</strong>警告不要用於皮膚與指甲黴菌感染（肝損傷與 adrenal dysfunction 風險）。<span class="ex-ref">p.2963</span></li>
 <li>即使已完全 mycologic cure，色素變化（尤其 hypopigmented patches）可能需好幾個月（many months）才恢復，應事先告知病人。<span class="ex-ref">p.2963</span></li>
-<li>因復發傾向高，部分病人（some patients）可能需長期預防（prophylaxis）：定期使用 selenium sulfide shampoo 或 <mark class="ex-key">ketoconazole 2% shampoo</mark><span class="ex-qref">108-20</span>，或 itraconazole <strong class="ex-n">200 mg bid，每月 1 天，共 6 個月</strong>。<span class="ex-ref">p.2963</span></li>
+<li>因復發傾向高，部分病人（some patients）可能需長期預防（prophylaxis）：定期使用 selenium sulfide shampoo 或 <mark class="ex-key">ketoconazole 2% shampoo</mark><span class="ex-qref">108-20</span>，或 itraconazole <strong class="ex-n ex-n-long">200 mg bid，每月 1 天，共 6 個月</strong>。<span class="ex-ref">p.2963</span></li>
 </ul>
 <h3>Malassezia folliculitis</h3>
 <ul>

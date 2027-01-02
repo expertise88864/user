@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -739,7 +740,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <h2>8. Mutation Burden &amp; AK Progression（変異負荷と AK の進展）</h2>
 <ul>
 <li>1996年以降、whole-mounted skin で stable（変異している可能性がある）p53 を発現する keratinocyte clones が見つかっている。<span class="ex-ref">p.317</span></li>
-<li>慢性的に日光に曝露されているが、臨床的にも組織学的にも正常に見える表皮には <strong class="ex-n">five mutations per megabase</strong> 程度あり、多くのヒトの癌より高い。<strong>皮膚癌の変異負荷はヒトの癌の中で最も高く</strong>、例外として mismatch repair-deficient colon carcinomas の可能性がある。<span class="ex-ref">p.317</span></li>
+<li>慢性的に日光に曝露されているが、臨床的にも組織学的にも正常に見える表皮には <strong class="ex-n ex-n-long">five mutations per megabase</strong> 程度あり、多くのヒトの癌より高い。<strong>皮膚癌の変異負荷はヒトの癌の中で最も高く</strong>、例外として mismatch repair-deficient colon carcinomas の可能性がある。<span class="ex-ref">p.317</span></li>
 <li>TP53 の変異は apoptosis を障害するが、選択的優位性を示して拡大する clones を形成するには<strong>持続的な UV 曝露</strong>が必要である。<span class="ex-ref">p.317</span></li>
 <li>Fig. 19-6：<strong class="ex-n">1-cm²</strong> の表皮内に、癌関連遺伝子（NOTCH1–3、FAT1、TP53 など）の反復変異を持つ clones が数百個みられる。<span class="ex-ref">p.318</span></li>
 <li>AK が SCC に進展する推定：<strong class="ex-n">0.6% at 1 year</strong> から <strong class="ex-n">2.6% in 4 years</strong>。<span class="ex-ref">p.317</span></li>
@@ -840,7 +841,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>DMBA は activating <strong>Hras</strong> mutations を生じ、最も多いのは <strong>Q61</strong>（頻度 <strong class="ex-n">90%</strong> を超える）。その後 tumor promoter（最も多いのは phorbol ester TPA）を反復塗布する。<span class="ex-ref">p.322</span></li>
 <li>ヒト SCC との重要な相違：このモデルでは ras 変異が早期、Trp53 変異が後期に生じるが、<strong>ヒトでは TP53 変異が非常に早期に生じ、RAS 変異は比較的少ない</strong>。<span class="ex-ref">p.322</span></li>
 <li>UV モデルでは immunocompetent の <strong>Hairless mouse</strong>（機能的 Hr gene を欠く）が最もよく用いられる。腫瘍の後天的変異という点では DMBA/TPA モデルよりヒトに近い。SENCAR strain は最も感受性の高い系統の 1 つ。<span class="ex-ref">p.323</span></li>
-<li>UV モデルでは Trp53 変異が早期に生じる。SCC 18 例の median は <strong class="ex-n">155 mutations per megabase</strong>。ras 変異は比較的まれ。<span class="ex-ref">p.323</span></li>
+<li>UV モデルでは Trp53 変異が早期に生じる。SCC 18 例の median は <strong class="ex-n ex-n-long">155 mutations per megabase</strong>。ras 変異は比較的まれ。<span class="ex-ref">p.323</span></li>
 </ul>
 </section>
 

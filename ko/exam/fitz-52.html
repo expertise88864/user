@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -858,7 +859,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <ul>
 <li><mark class="ex-key">Monoclonal <strong>anti-CD20</strong> antibody는 <strong>2018년 FDA가 PV 치료로 승인</strong></mark><span class="ex-qref">103-11 109-19 110-36</span>; <mark class="ex-key">표준 면역억제 치료에 반응하지 않는 경우에도 매우 효과적임</mark><span class="ex-qref">103-11</span>.<span class="ex-ref">p.923</span></li>
 <li><mark class="ex-key"><strong>B cells</strong>(antibody-producing plasmablasts의 전구 세포)에 작용함</mark><span class="ex-qref">109-19</span>; B cell은 자가항원을 처리해 T cells에 제시하기도 함.</li>
-<li><mark class="ex-key">FDA dose: <strong class="ex-n">1000 mg IV day 1과 day 15</strong>; 유지 <strong class="ex-n">500 mg</strong>을 <strong class="ex-n">12개월째</strong> 및 이후 <strong class="ex-n">6개월</strong>마다(임상에 따라), 임상적 재발 시 <strong class="ex-n">1000 mg</strong></mark><span class="ex-qref">110-36</span>.</li>
+<li><mark class="ex-key">FDA dose: <strong class="ex-n ex-n-long">1000 mg IV day 1과 day 15</strong>; 유지 <strong class="ex-n">500 mg</strong>을 <strong class="ex-n">12개월째</strong> 및 이후 <strong class="ex-n">6개월</strong>마다(임상에 따라), 임상적 재발 시 <strong class="ex-n">1000 mg</strong></mark><span class="ex-qref">110-36</span>.</li>
 <li>핵심 시험(moderate to severe pemphigus): first-line rituximab + short-term prednisone(<strong class="ex-n">0.5–1.0 mg/kg/d</strong>) vs 고용량 prednisone(<strong class="ex-n">1.5 mg/kg/d</strong>) 단독에서, prednisone을 끊은 완전 관해는 <strong class="ex-n">89% vs 34%</strong>; 그러나 재발 예방을 위해 유지 용량이 필요한 것으로 보임(appears).</li>
 <li>Lymphoma regimen <strong class="ex-n">375 mg/m²</strong> weekly × 4(FDA 용량 아님): 1회 치료로 재발형/난치형에도 효과가 있었으며, prednisone 사용 여부와 무관하게 <strong class="ex-n">86%</strong>에서 피부가 완전히 치유됨; 약 <strong class="ex-n">80%</strong>는 재발하여 재치료가 필요함; 임상적 재발 후 rituximab 치료를 반복하거나 및/또는 prednisone을 추가하여 PV, PF(이전 난치형 포함)의 <strong class="ex-n">48%</strong>가 최종적으로 prednisone을 끊은 완전 관해에 도달함.</li>
 <li>보통 <strong class="ex-n">3 months</strong> 내에 관해가 시작됨; first-line으로 사용했을 때 스테로이드를 끊은 완전 관해까지의 중앙값은 <strong class="ex-n">9 months</strong>; 소아의 난치형에도 효과가 있음.</li>

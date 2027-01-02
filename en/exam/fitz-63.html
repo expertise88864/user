@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -547,7 +548,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li>Incidence ranges from <strong class="ex-n">0.6 to 16</strong> per million inhabitants, prevalence from <strong class="ex-n">2 to 233</strong> per million per year (varying with case definition and study period); figures may be underestimates, as mild cases often go undiagnosed.<span class="ex-ref">p.1086</span></li>
 <li>AT-A-GLANCE key points: Raynaud phenomenon, circulating autoantibodies and skin sclerosis are almost always present and important for early diagnosis; 2 main subtypes (diffuse, limited) defined by extent of skin sclerosis; visceral involvement of GI tract, lungs, kidneys, heart can cause severe dysfunction and determines prognosis.<span class="ex-ref">p.1086</span></li>
 <li>SSc has the highest case-specific mortality among autoimmune rheumatic diseases; mortality varies with ethnicity, extent of organ involvement, subset, age at diagnosis and sex.<span class="ex-ref">p.1086</span></li>
-<li><span class="ex-ref ex-ref-mckee">McKee p.797</span> supplement: estimated incidence about <strong class="ex-n">20 new cases per million per year</strong>; female <strong class="ex-n">3–4 : 1</strong>; onset most often in the fourth, fifth, sixth decades; family history is regarded as the strongest risk factor known, but absolute risk for each family member is low; juvenile SSc accounts for about <strong class="ex-n">3%</strong>, with more overlap syndromes and better survival than in adults; overall 5-year survival <strong class="ex-n">34%–73%</strong>.</li>
+<li><span class="ex-ref ex-ref-mckee">McKee p.797</span> supplement: estimated incidence about <strong class="ex-n ex-n-long">20 new cases per million per year</strong>; female <strong class="ex-n">3–4 : 1</strong>; onset most often in the fourth, fifth, sixth decades; family history is regarded as the strongest risk factor known, but absolute risk for each family member is low; juvenile SSc accounts for about <strong class="ex-n">3%</strong>, with more overlap syndromes and better survival than in adults; overall 5-year survival <strong class="ex-n">34%–73%</strong>.</li>
 <li>McKee also notes: in large series diffuse and limited are equally common; about <strong class="ex-n">10%</strong> are overlap syndromes.<span class="ex-ref ex-ref-mckee">McKee p.797</span></li>
 </ul>
 </section>
@@ -904,7 +905,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li><mark class="ex-key">Drug therapy of RP: <strong>calcium channel blockers (e.g. nifedipine)</strong> and angiotensin II receptor antagonists should be considered <strong>first-line</strong></mark><span class="ex-qref">109-31</span>; results for diltiazem and ACE inhibitors are conflicting.<span class="ex-ref">p.1099</span> Alternatives (Table 63-7): SSRIs, α-blockers, sympathectomy (with or without botulinum toxin injection).</li>
 <li>Local care of digital ulcers: nonpharmacologic care, antibiotics for infection, analgesia, individualized wound dressings (hydrocolloid membrane, Mepilex).<span class="ex-ref">p.1099</span></li>
 <li><strong>Parenteral prostacyclin (e.g. iloprost)</strong> is widely used, helps digital ulcers heal and may prevent recurrence; IV prostacyclin is the mainstay for <strong>critical digital ischemia</strong>; antiplatelet agents (aspirin, clopidogrel) are also commonly used in critical digital ischemia.<span class="ex-ref">p.1100</span></li>
-<li><mark class="ex-key"><strong>Bosentan</strong> (oral dual-specificity endothelin receptor antagonist) significantly <strong>reduced new digital ulcers</strong> (vs placebo) in <strong class="ex-n">2 large controlled trials</strong>, but had <strong>no</strong> positive effect on healing of existing ulcers</mark><span class="ex-qref">109-31</span>.<span class="ex-ref">p.1100</span></li>
+<li><mark class="ex-key"><strong>Bosentan</strong> (oral dual-specificity endothelin receptor antagonist) significantly <strong>reduced new digital ulcers</strong> (vs placebo) in <strong class="ex-n ex-n-long">2 large controlled trials</strong>, but had <strong>no</strong> positive effect on healing of existing ulcers</mark><span class="ex-qref">109-31</span>.<span class="ex-ref">p.1100</span></li>
 <li>Phosphodiesterase type 5 inhibitors (sildenafil, tadalafil) have been used for RP and digital ulcers, but there are no prospective clinical trial data (off-label).</li>
 <li>Surgery: digital microarteriolysis may benefit refractory ulcers of a single digit; avoid amputation whenever possible; lumbar sympathectomy may help lower-limb RP or ulcers (usually a temporary procedure first to assess effect).</li>
 </ul>

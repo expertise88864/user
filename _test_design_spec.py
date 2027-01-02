@@ -50,6 +50,21 @@ class DesignSpecTest(unittest.TestCase):
         self.assertEqual(["border-radius: 14px", "color: #123456"],
                          spec_check.check_source("x.js", script, SPEC))
 
+    def test_script_styles_are_read_to_the_end_of_the_statement(self):
+        def found(script):
+            return spec_check.check_source("x.js", script, SPEC)
+        self.assertEqual(["border-radius: 14px"],
+                         found("t.style.cssText = 'margin:0;' + // why\n  'border-radius:14px;' +\n  'color:#262523';"))
+        self.assertEqual(["font-size: 11px"], found("t.style.cssText = ['margin:0', 'font-size:11px'].join(';');"))
+        self.assertEqual(["color: #123456"],
+                         found("t.style.cssText = 'font-family:\"Noto Sans\",serif;color:#123456';"))
+        self.assertEqual(["border-radius: 22px"],
+                         found("h = '<p style=\"margin:0;' +\n  'border-radius:22px\">';"))
+        self.assertEqual(["background-color: #123456"], found("t.style.backgroundColor = '#123456';"))
+        self.assertEqual([], found(
+            "t.style.cssText = 'border:1px solid ' + (on ? '#46607a;color:#fff' : 'var(--b,#e0dbd1);color:inherit');"))
+        self.assertEqual([], found("t.style.cssText = 'color:#262523'; u = 'border-radius:14px';"))
+
     def test_missing_list_fails(self):
         with self.assertRaises(ValueError):
             spec_check.load_spec("# no list\n")

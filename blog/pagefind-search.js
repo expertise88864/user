@@ -112,7 +112,7 @@ async function doSearch(q) {
   <div style="font-size:12px;line-height:1.6;color:#4d4a45;margin-top:2px">${sanitizeExcerpt(d.excerpt)}</div>
 </a>`).join('');
     list.querySelectorAll('a').forEach(a => {
-      a.addEventListener('mouseenter', () => { a.style.background = '#f6f7f8'; a.style.borderColor = '#e0dbd1'; });
+      a.addEventListener('mouseenter', () => { a.style.background = '#eef1f4'; a.style.borderColor = '#e0dbd1'; });
       a.addEventListener('mouseleave', () => { a.style.background = ''; a.style.borderColor = 'transparent'; });
     });
   } catch (e) {

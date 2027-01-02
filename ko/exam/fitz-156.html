@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -615,7 +616,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <li><mark class="ex-key">Weaponized anthrax는 위 항생제에 내성이 있을 수 있으므로 bioterrorism-associated anthrax가 확진 또는 의심될 때의 초기 치료로 <strong>fluoroquinolone</strong>을 권장하며, 임산부와 소아도 예외가 아님; 약제 감수성 결과를 얻으면 임상에 따라 다른 항생제로 바꿀 수 있음(may be switched)</mark><span class="ex-qref">102-43</span>.<span class="ex-ref">p.2828</span></li>
 <li>항생제는 activated bacilli를 죽이지만 toxins가 이미 일으킨 조직 손상은 바꾸지 못함; toxins 중화와 관련해서는 CDC가 human antianthrax immunoglobulin을 보유하고 있으며; FDA는 humanized monoclonal antibody <strong>raxibacumab</strong>(protective antigen 표적, inhalational anthrax에 사용)을 승인함.<span class="ex-ref">p.2828</span></li>
 <li>Cutaneous anthrax는 보통 uncomplicated하고 치료가 쉽지만 공중보건상의 이유로 입원이 권장됨; standard universal precautions가 적용되며 anthrax는 person-to-person으로 전염되지 않으므로 secondary respiratory transmission에 대한 특별한 예방은 필요하지 않음.<span class="ex-ref">p.2828</span></li>
-<li>2001 bioterrorism outbreak 이전의 treatment of choice는 parenteral crystalline penicillin G <strong class="ex-n">2 million units every 6 hours</strong>였음; 한 연구에서 penicillin 시작 후 <strong class="ex-n">6 hours</strong> 내에 vesicles 또는 eschar 아래 괴사 조직의 smears와 cultures가 음성으로 전환됨.<span class="ex-ref">p.2828</span></li>
+<li>2001 bioterrorism outbreak 이전의 treatment of choice는 parenteral crystalline penicillin G <strong class="ex-n ex-n-long">2 million units every 6 hours</strong>였음; 한 연구에서 penicillin 시작 후 <strong class="ex-n">6 hours</strong> 내에 vesicles 또는 eschar 아래 괴사 조직의 smears와 cultures가 음성으로 전환됨.<span class="ex-ref">p.2828</span></li>
 <li>원발성 cutaneous anthrax는 local edema가 사라지거나 병변이 1~2주 내에 마를 때까지 parenteral therapy를 지속함; edema가 가라앉은 뒤에는 경구로 바꾸어 <strong class="ex-n">60-day</strong> 치료를 마칠 수 있음.<span class="ex-ref">p.2828</span></li>
 <li>culture 또는 histopathology를 위한 검체 채취를 제외하면 <strong>incision and debridement는 필요하지 않음</strong>: 병변에는 배농할 고름이 없고 유효한 항생제가 없을 때 이런 처치는 bacteremic spread의 위험을 높임.<span class="ex-ref">p.2828</span></li>
 </ul>

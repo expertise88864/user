@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -805,7 +806,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <ul>
 <li><mark class="ex-key">KS는 <strong>human herpesvirus-8(HHV-8)</strong>에 의해 발생하는 혈관 및 림프관 종양</mark><span class="ex-qref">102-49 107-39 115-50</span>; subtypes: <strong>AIDS-related, classic/Mediterranean, endemic African, transplant-associated</strong>.<span class="ex-ref">p.3119</span></li>
 <li><mark class="ex-key">AIDS-related KS는 <strong>AIDS-defining malignancy</strong></mark><span class="ex-qref">111-26</span>; HIV 유행 초기에 KS는 가장 먼저 주목받은 opportunistic sequela 중 하나였으며, 당시에는 HIV/AIDS의 초기 증상인 경우도 많았음(was a frequent presenting sign).</li>
-<li>ART 이후 미국·유럽에서는 발생률이 감소했으나 sub-Saharan Africa에서는 여전히 가장 흔한 HIV 관련 암 중 하나임: HIV 감염자에서 발생률 <strong class="ex-n">164–334 / 100,000 person-years</strong>(미국 prostate cancer 발생률과 비슷).</li>
+<li>ART 이후 미국·유럽에서는 발생률이 감소했으나 sub-Saharan Africa에서는 여전히 가장 흔한 HIV 관련 암 중 하나임: HIV 감염자에서 발생률 <strong class="ex-n ex-n-long">164–334 / 100,000 person-years</strong>(미국 prostate cancer 발생률과 비슷).</li>
 <li>새로운 집단: ART 중 이미 virologic suppression 상태이고 과거 KS 병력이 없는데 <strong>KS가 새로 발생</strong>하는 경우(unmasking IRIS와는 다름); 피부과 의사가 이 집단을 알아보는 최전선(at the forefront)에 있음; ART는 발생률을 낮추지만 0으로 만들지는 못함.</li>
 <li>Diagnosis: 임상 양상 + 조직검사, <strong>자원이 부족한 환경에서도 조직학적 확인을 강력히 권장</strong>; 조직 소견이 불확실하면 <strong>anti-latency-associated nuclear antigen(LANA)</strong> 염색으로 HHV-8을 확인할 수 있음.<span class="ex-ref">p.3119</span></li>
 <li>DDx: 다른 혈관 병변, PIH, scar; oval plaques는 LP, PR, syphilis, psoriasis와 비슷할 수 있음; violaceous 병변은 LP, psoriasis, LSC, acroangiodermatitis, stasis dermatitis와 비슷할 수 있음; 특히 중요한(of particular importance) 것은 <strong>bacillary angiomatosis</strong>가 KS를 모방할 수 있다는 점(조직검사 없이 오진하면 불필요한 항암화학요법과 나쁜 예후로 이어질 수 있음).</li>

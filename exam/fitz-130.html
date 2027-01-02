@@ -86,7 +86,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-flag{margin-left:8px;font-size:12px;color:#854d0e;background:#fef3c7;border-radius:8px;padding:1px 6px}
 .ex-summary{font-size:14px;font-weight:600;margin:6px 0}
 .ex-items{list-style:none;padding:0;margin:0}
-.ex-items li{display:grid;grid-template-columns:2em auto 1fr;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
+.ex-items li{display:grid;grid-template-columns:2em auto minmax(0,1fr);overflow-wrap:break-word;gap:4px 8px;font-size:14px;line-height:1.75;padding:6px 0;border-bottom:1px solid var(--line)}
 .ex-item-key{font-weight:700}
 .ex-item-label{font-size:12px;font-weight:700;border-radius:8px;padding:1px 6px;height:fit-content}
 .ex-ok .ex-item-label{background:#dcfce7;color:#14532d}
@@ -108,7 +108,7 @@ a.ex-ref{text-decoration:underline;text-underline-offset:2px}
 .ex-tm-src-h{font-weight:700;font-size:12px;color:#2f4358}.ex-tm .ex-sources a{color:#2f4358}
 @media (max-width:560px){.ex-tm-rows{grid-template-columns:minmax(0,1fr);gap:0}.ex-tm-rows dd{margin-bottom:6px}}
 /* a long McKee reference inside the notes must wrap, or it widens the page on phones */
-.ex-note .ex-ref{white-space:normal;overflow-wrap:anywhere}
+:is(.ex-note,.ex-items) .ex-ref{white-space:normal;overflow-wrap:anywhere}
 .ex-links{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:32px 0 14px}
 @media (min-width:768px){.ex-links-group{display:inline-block;vertical-align:top;box-sizing:border-box;width:50%;padding-right:16px}}
 .ex-links li a{display:inline-block;min-height:24px}
@@ -229,6 +229,7 @@ mark.ex-key{background:linear-gradient(transparent 42%,#fde9a8 42%);color:inheri
 .ex-trap{border-left:4px solid #f87171;background:#fef2f2;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px;line-height:1.8}
 .ex-trap>strong:first-child{display:inline-block;background:#c62828;color:#fff;border-radius:8px;font-size:12px;padding:0 7px;margin-right:8px}
 .ex-n{font-family:inherit;font-weight:700;color:var(--ac);white-space:nowrap}
+.ex-n.ex-n-long{white-space:normal}
 .ex-notes-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:6px 0 14px;font-size:12px;color:var(--muted)}
 .ex-legend{display:inline-flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 .ex-legend-trap{border-left:3px solid #f87171;background:#fef2f2;padding:0 6px;border-radius:4px}
@@ -542,7 +543,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <ul>
 <li>Genome instability 是一大群遺傳性疾病的共同特徵，這些疾病都有顯著的皮膚異常，且許多有 increased cancer risk（多數但非全部）；原因是 DNA 的 repair 及／或 maintenance 受損。<span class="ex-ref">p.2342</span></li>
 <li>Malignant transformation 需要在單一細胞累積數個特定基因的突變，因此 <strong>mutator phenotype</strong> 常被視為致癌的前提。同樣的基因若因後天突變受損，也可使個別細胞出現 genome instability。<span class="ex-ref">p.2342</span></li>
-<li>這些疾病罕見（<strong class="ex-n">1 in 100,000 to 1 in 1,000,000</strong>），但 heterozygous carriers 較常見，可能占一般人口的 several percent；多數為 autosomal recessive，carriers 通常無臨床症狀，流行病學研究提示 carriers 可能也有較高的腫瘤風險。<span class="ex-ref">p.2342</span></li>
+<li>這些疾病罕見（<strong class="ex-n ex-n-long">1 in 100,000 to 1 in 1,000,000</strong>），但 heterozygous carriers 較常見，可能占一般人口的 several percent；多數為 autosomal recessive，carriers 通常無臨床症狀，流行病學研究提示 carriers 可能也有較高的腫瘤風險。<span class="ex-ref">p.2342</span></li>
 <li>Spontaneous genome instability（primary blood 或 skin cells 的 chromosome breakage 增加）見於 <strong>Bloom syndrome（BS）、ataxia telangiectasia（AT）、Fanconi anemia（FA）</strong>；XP 細胞則是接觸 UV 或 benzo[a]pyrene（cigarette smoke 內）等 DNA-damaging agents 之後才出現 genome instability。<span class="ex-ref">p.2342</span></li>
 <li><mark class="ex-key">Nucleotide excision repair（NER）處理 bulky DNA lesions（包括 UV-induced DNA photoproducts），在 XP、Cockayne syndrome（CS）、trichothiodystrophy（TTD）受損</mark><span class="ex-qref">103-20</span>；這三種病的細胞 cell death 與 mutagenesis 增加，但原文寫 only XP patients have an increased cancer risk，原因不明。<span class="ex-ref">p.2342</span></li>
 <li>XP、CS、TTD 部分致病基因的蛋白除了 DNA repair，也參與 transcription 與 cellular DNA damage responses，所以影響同一基因不同功能的突變似乎（appear to）參與一些與 DNA repair 無直接關聯的表型，並構成三者之間數種 overlap syndromes（Table 130-3）；TTD 的 multisystem 異常可能是 NER pathway proteins 的 transcription 功能失效所致。<span class="ex-ref">p.2342</span></li>
@@ -786,7 +787,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <h3>Definition &amp; epidemiology</h3>
 <ul>
 <li>1936 年 E. A. Cockayne 描述：cachectic dwarfism、deafness、pigmentary retinal degeneration（retina 呈 “salt-and-pepper” 外觀）。<span class="ex-ref">p.2355</span></li>
-<li>CS 是非常罕見的 autosomal recessive degenerative disease，有皮膚、眼、神經與 somatic 異常。Incidence 估計 West European native population <strong class="ex-n">1.8 per million</strong>，整體 <strong class="ex-n">2.7 per million live births</strong>。<span class="ex-ref">p.2355</span></li>
+<li>CS 是非常罕見的 autosomal recessive degenerative disease，有皮膚、眼、神經與 somatic 異常。Incidence 估計 West European native population <strong class="ex-n">1.8 per million</strong>，整體 <strong class="ex-n ex-n-long">2.7 per million live births</strong>。<span class="ex-ref">p.2355</span></li>
 <li>McKee：male predominance（4 : 1），多數報告病例為 British ancestry；與 premature aging 相關的 multisystem disease，影響 skin、teeth、eyes、skeleton、CNS。<span class="ex-ref ex-ref-mckee">McKee p.272</span></li>
 </ul>
 <h3>Clinical features</h3>
@@ -996,7 +997,7 @@ a.ex-chip{display:inline-flex;align-items:center;min-height:24px;box-sizing:bord
 <h2>14. Fanconi Anemia（FA）</h2>
 <ul>
 <li>FA 是 autosomal recessive（Fanconi anemia complementation group B 為 X-linked），特徵為 progressive pancytopenia、growth retardation、heart、kidney、limbs 的各種 congenital abnormalities，以及 cancer predisposition。<span class="ex-ref">p.2364</span></li>
-<li>Epidemiology：International Fanconi Anemia Registry 已有 &gt;1200 位患者；估計 incidence <strong class="ex-n">1 in 200,000 to 1 in 400,000</strong>，Afrikaners 較高（1 in 22,000），Ashkenazi Jews 較高（1 in 30,000）。<span class="ex-ref">p.2364</span></li>
+<li>Epidemiology：International Fanconi Anemia Registry 已有 &gt;1200 位患者；估計 incidence <strong class="ex-n ex-n-long">1 in 200,000 to 1 in 400,000</strong>，Afrikaners 較高（1 in 22,000），Ashkenazi Jews 較高（1 in 30,000）。<span class="ex-ref">p.2364</span></li>
 <li><strong>皮膚</strong>：近 <strong class="ex-n">80%</strong> 患者有皮膚異常；hyperpigmentation 自出生或童年早期出現，diffuse 並在 neck、joints、trunk 加重；也有 café-au-lait spots 與 achromic lesions。<span class="ex-ref">p.2364</span></li>
 <li><strong>非皮膚</strong>：hematopoietic 表現通常 <strong class="ex-n">10 歲前</strong>發病，最常使小兒科醫師診斷：hypocellular bone marrow 合併循環中 platelets、granulocytes、erythrocytes 逐漸減少。骨骼畸形常見，常有 thumb、metacarpals 或 radius 的 aplasia 或 hypoplasia；另有 short stature、renal deformities、strabismus、microphthalmia、hypogonadism 與 CNS 異常（hyperreflexia、mild mental retardation）。<span class="ex-ref">p.2364</span></li>
 <li><strong>併發症</strong>：acute myelogenous leukemia 頻率被報告升高 <strong class="ex-n">500-fold</strong>；存活於 aplastic anemia 或 leukemia（如骨髓移植後）者，常在 <strong class="ex-n">fifth decade</strong> 前發生 solid tumors，多為 head and neck 與 anogenital area 的 squamous cell carcinomas。<span class="ex-ref">p.2365</span></li>

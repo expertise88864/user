@@ -608,7 +608,9 @@ table.dn.dn-stack{display:block;width:100%!important;min-width:0!important}
 .max-w-3xl table.dn.dn-stack>tbody>.dn-group{padding:28px 0 10px;border-top:0;border-bottom:1.5px solid var(--ink)}
 .max-w-3xl table.dn.dn-stack>tbody>tr>[data-label]{margin-top:8px}
 .dn-stack [data-label]::before{content:attr(data-label);display:block;font-size:13px;line-height:1.5;font-weight:600;color:var(--muted)}
-.max-w-3xl .dn-table-scroll>table.dn:not(.dn-stack) tr>:first-child:not([colspan]){position:sticky;left:0;z-index:1;background:var(--bg)!important}
+/* Separate borders: shared ones are drawn under the fixed first column and vanish there. */
+.max-w-3xl .dn-table-scroll>table.dn:not(.dn-stack){border-collapse:separate;border-spacing:0}
+.max-w-3xl .dn-table-scroll>table.dn:not(.dn-stack) tr>:first-child:not([colspan]){position:sticky;left:0;z-index:1;background:linear-gradient(var(--bg),var(--bg)) 0 1px/100% 100% no-repeat!important}
 }
 article.max-w-3xl.max-w-3xl :is(ol.references,#references+ol){background:none;border:0;border-radius:0;box-shadow:none;margin:0;padding:0 0 0 28px}
 /* Physicians' part, author, related articles */
@@ -654,7 +656,14 @@ article.max-w-3xl.max-w-3xl :is(ol.references,#references+ol){background:none;bo
 .pg-head{padding:28px 0 32px;max-width:46rem}
 .crumbs{font-size:14px;color:var(--muted)}
 .crumbs a{color:var(--ac);font-weight:400;text-decoration:underline;text-decoration-color:var(--teal-bright,#a9bccd);text-underline-offset:4px}.crumbs a:hover{text-decoration-color:currentColor}
+/* Article pages carry the old look in the markup, so it has to be overruled here. */
+nav[aria-label="breadcrumb" i]{font-size:14px!important}
+nav[aria-label="breadcrumb" i] a{font-weight:400!important;text-decoration:underline!important;text-decoration-color:var(--teal-bright,#a9bccd)!important;text-underline-offset:4px}
+nav[aria-label="breadcrumb" i] a:hover{text-decoration-color:currentColor!important}
 .pg .crumbs{margin:0 0 20px}
+input::placeholder{text-overflow:ellipsis}
+/* The narrowest folding phones (280px): the site name gives way so the menu button stays on screen. */
+@media (max-width:319px){header.sticky a.flex-shrink-0{flex-shrink:1!important}}
 .pg h1{margin:0;color:var(--ink);font-weight:700}
 .pg-lede{margin:18px 0 0;font-size:18px;line-height:1.8}
 .pg strong{color:var(--ink)}
