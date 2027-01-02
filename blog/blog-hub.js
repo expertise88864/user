@@ -228,7 +228,7 @@
         '#dn-hub{ margin:18px 0 22px; }' +
         '.dn-hub-title{ font-family:inherit; font-size:22px; font-weight:700; color:var(--ink); margin:0 0 12px; }' +
         '.dn-search-row{ display:flex; align-items:center; gap:10px; margin:0 0 12px; flex-wrap:wrap; }' +
-        '#dn-search-input{ flex:1; min-width:200px; min-height:48px; padding:10px 14px 10px 42px; font-size:16px; color:var(--ink); border:1px solid var(--border); border-radius:12px; background:var(--surface,#fff) url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2346607a%27 stroke-width=%272.2%27 stroke-linecap=%27round%27><circle cx=%2711%27 cy=%2711%27 r=%277%27/><line x1=%2721%27 y1=%2721%27 x2=%2716.5%27 y2=%2716.5%27/></svg>") no-repeat 14px center; background-size:18px; }' +
+        '#dn-search-input{ flex:1; min-width:200px; min-height:52px; padding:10px 14px 10px 44px; font-size:16px; color:var(--ink); border:1px solid var(--ink); border-radius:8px; background:var(--surface,#fff) url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2346607a%27 stroke-width=%272.2%27 stroke-linecap=%27round%27><circle cx=%2711%27 cy=%2711%27 r=%277%27/><line x1=%2721%27 y1=%2721%27 x2=%2716.5%27 y2=%2716.5%27/></svg>") no-repeat 14px center; background-size:18px; }' +
         '#dn-search-input::placeholder{ color:var(--muted); opacity:1; }' +
         '#dn-search-input:focus{ border-color:var(--ac); outline:2px solid var(--ac); outline-offset:1px; }' +
         '#dn-search-status{ font-size:14px; color:var(--muted); }' +

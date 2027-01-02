@@ -129,22 +129,22 @@
 
     var card = document.createElement('section');
     card.id = 'dn-tip-card';
-    card.style.cssText = 'margin:36px auto 18px;max-width:48rem;padding:24px;background:linear-gradient(135deg,#fef3c7,#fde68a);border:1px solid #fbbf24;border-radius:16px;box-shadow:0 14px 30px -14px rgba(180,83,9,.30);text-align:center';
+    card.style.cssText = 'margin:36px auto 18px;max-width:48rem;padding:24px;background:linear-gradient(135deg,#fef3c7,#fde68a);border:1px solid #fcd34d;border-radius:8px;box-shadow:0 14px 30px -14px rgba(180,83,9,.30);text-align:center';
 
     // Single CTA → /support page (the centralised hub with Ko-fi + 街口 + FAQ).
     // Avoids duplicating payment options across every article and lets us
     // evolve the support page (add Patreon/LINE Pay etc.) without touching
     // 30+ articles.
     card.innerHTML =
-      '<div style="font-size:12px;text-transform:uppercase;letter-spacing:.22em;color:#78350f;font-weight:700;margin-bottom:8px" data-zh="如果這個網站對您有幫助" data-en="If this site has helped you">如果這個網站對您有幫助</div>' +
-      '<h3 style="font-family:inherit;font-size:22px;font-weight:700;margin:0 0 16px;color:#78350f" data-zh="請我喝杯咖啡" data-en="Buy me a coffee">請我喝杯咖啡</h3>' +
+      '<div style="font-size:12px;text-transform:uppercase;letter-spacing:.22em;color:#854d0e;font-weight:700;margin-bottom:8px" data-zh="如果這個網站對您有幫助" data-en="If this site has helped you">如果這個網站對您有幫助</div>' +
+      '<h3 style="font-family:inherit;font-size:22px;font-weight:700;margin:0 0 16px;color:#854d0e" data-zh="請我喝杯咖啡" data-en="Buy me a coffee">請我喝杯咖啡</h3>' +
       '<div style="display:flex;justify-content:center;margin-bottom:14px">' +
-        '<a href="/support" data-tip-provider="hub" style="display:inline-flex;align-items:center;gap:8px;padding:12px 26px;background:#46607a;color:#fff;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 6px 14px -6px rgba(14,124,134,.55);transition:transform .15s">' +
+        '<a href="/support" data-tip-provider="hub" style="display:inline-flex;align-items:center;gap:8px;padding:12px 26px;background:#46607a;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 6px 14px -6px rgba(14,124,134,.55);transition:transform .15s">' +
           '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>' +
           '<span data-zh="到贊助頁支持本站 →" data-en="Support this site →">到贊助頁支持本站 →</span>' +
         '</a>' +
       '</div>' +
-      '<p style="font-size:12px;color:#92400e;margin:0 auto;line-height:1.7;max-width:42em" data-zh="支援 Ko-fi 國際信用卡 / PayPal 與街口支付台灣本土。所有衛教文章與量表計算器都免費。" data-en="Supports Ko-fi (international card / PayPal) and JKOPay (Taiwan). All articles and tools are free.">支援 Ko-fi 國際信用卡 / PayPal 與街口支付台灣本土。所有衛教文章與量表計算器都免費。</p>';
+      '<p style="font-size:12px;color:#854d0e;margin:0 auto;line-height:1.7;max-width:42em" data-zh="支援 Ko-fi 國際信用卡 / PayPal 與街口支付台灣本土。所有衛教文章與量表計算器都免費。" data-en="Supports Ko-fi (international card / PayPal) and JKOPay (Taiwan). All articles and tools are free.">支援 Ko-fi 國際信用卡 / PayPal 與街口支付台灣本土。所有衛教文章與量表計算器都免費。</p>';
 
     article.parentNode.appendChild(card);
 
@@ -284,13 +284,13 @@
 
     var box = document.createElement('section');
     box.id = 'dn-next-reads';
-    box.style.cssText = 'margin:32px auto;max-width:48rem;padding:20px 24px;background:linear-gradient(135deg,#f6f7f8 0%,#fff 100%);border:1px solid var(--border);border-radius:16px';
+    box.style.cssText = 'margin:32px auto;max-width:48rem;padding:20px 24px;background:linear-gradient(135deg,#eef1f4 0%,#fff 100%);border:1px solid var(--border);border-radius:8px';
     ensureArticleFooterStyles();
     var html = '<div style="font-size:12px;text-transform:uppercase;letter-spacing:.22em;color:var(--teal-deep);font-weight:700;margin-bottom:10px"><span data-zh="繼續閱讀" data-en="Continue reading">繼續閱讀</span></div>';
     html += '<ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px">';
     ranked.forEach(function (a, i) {
       var isUnread = read.indexOf(a.slug) === -1;
-      html += '<li><a class="dn-next-read-link" href="/blog/' + a.slug + '" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid var(--border);text-decoration:none;color:inherit;transition:border-color .15s,transform .15s">';
+      html += '<li><a class="dn-next-read-link" href="/blog/' + a.slug + '" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid var(--border);text-decoration:none;color:inherit;transition:border-color .15s,transform .15s">';
       html += '<span style="font-size:12px;color:var(--teal-deep);font-weight:700;font-family:var(--sans)">0' + (i + 1) + '</span>';
       html += '<span style="flex:1;font-size:14px;font-weight:600;color:var(--ink)">' + a.title + '</span>';
       if (isUnread) html += '<span style="font-size:12px;padding:2px 7px;border-radius:9999px;background:#dcfce7;color:#14532d;font-weight:700" data-zh="新" data-en="NEW">新</span>';
@@ -356,7 +356,7 @@
     var card = document.createElement('section');
     card.id = 'dn-newsletter';
     // Slightly smaller margin-top so it sits flush with whatever comes above
-    card.style.cssText = 'margin:48px auto 24px;max-width:48rem;padding:24px;background:linear-gradient(135deg,#46607a,#46607a);color:#fff;border-radius:16px;box-shadow:0 14px 30px -14px rgba(70,96,122,.5)';
+    card.style.cssText = 'margin:48px auto 24px;max-width:48rem;padding:24px;background:#46607a;color:#fff;border-radius:8px;box-shadow:0 14px 30px -14px rgba(70,96,122,.5)';
     card.innerHTML =
       '<div style="font-size:12px;text-transform:uppercase;letter-spacing:.22em;font-weight:700;opacity:.85;margin-bottom:6px" data-zh="訂閱衛教更新" data-en="Subscribe">訂閱衛教更新</div>' +
       '<h3 style="font-family:inherit;font-size:22px;font-weight:700;margin:0 0 6px" data-zh="新文章上架,Email 通知你" data-en="Get an email when new articles publish">新文章上架,Email 通知你</h3>' +
@@ -417,7 +417,7 @@
     box.className = 'max-w-3xl mx-auto px-5 sm:px-8 my-6';
     box.innerHTML =
       '<div style="border-top:1.5px solid var(--ink);padding:20px 0;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">' +
-        '<div style="flex-shrink:0;width:64px;height:64px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#e1e8ee,#b9cbdb);box-shadow:0 4px 12px -4px rgba(70,96,122,.25), 0 0 0 3px rgba(124,147,168,.15)">' +
+        '<div style="flex-shrink:0;width:64px;height:64px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#eef1f4,#b9cbdb);box-shadow:0 4px 12px -4px rgba(70,96,122,.25), 0 0 0 3px rgba(124,147,168,.15)">' +
           '<picture>' +
             '<source type="image/webp" srcset="/blog/SUNN1327-400.webp" />' +
             '<img src="/blog/SUNN1327-400.jpg" alt="陳翊嘉醫師" width="64" height="64" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:center 18%" />' +

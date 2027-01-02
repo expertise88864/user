@@ -51,6 +51,7 @@
 > 讀者:之後接手的 AI 模型(Sonnet/Haiku 等級也要能照做)。規則具體、可執行;
 > 深入細節在四份姊妹檔:**PIPELINE.md**(建置管線)、**REVIEW_PLAYBOOKS.md**(review 手冊)、
 > **TECH_DEBT.md**(技術債登記簿)、**DECISIONS.md**(已定案、不得重議)。
+> 改外觀前先讀 **DESIGN.md**(顏色、圓角、字級、元件;D-61)。
 
 ## 這是什麼專案
 台灣皮膚科住院醫師(陳翊嘉)的靜態衛教網站,部署於 Vercel(push 到 main = 直接上 production)。
